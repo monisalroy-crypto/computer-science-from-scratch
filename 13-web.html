@@ -13,7 +13,7 @@
 .editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 @media(max-width:820px){.editor{grid-template-columns:minmax(0,1fr)}}
 .editor textarea{min-height:200px}
-.preview{border:1px solid var(--edge);border-radius:12px;background:#fff;color:#000;min-height:200px;padding:0;overflow:auto}
+.preview{border:1px solid var(--edge);border-radius:12px;background:#fff;color:#000;min-height:200px;padding:0;overflow:hidden}.preview iframe{display:block;width:100%;height:280px;border:0}
 .tree{font:14px/1.7 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;overflow-x:auto;white-space:pre}
 .tree .tg{color:var(--blue);font-weight:700}
 .box{display:grid;place-items:center;text-align:center;font-weight:600;border-radius:8px}
@@ -291,12 +291,12 @@ const EX={
  "Profile":['<h1>Sam Lee</h1>\n<p class="tagline">Learning computer science</p>\n<ul>\n  <li>Today: the web</li>\n  <li>Next: databases</li>\n</ul>\n<a href="#">Say hello</a>','h1 { color: #1240e0; font-family: sans-serif; }\n.tagline { color: gray; font-style: italic; }\nli { margin-bottom: 4px; }\na { background: #ffcc00; padding: 6px 10px; border-radius: 6px; }'],
  "Card":['<div class="card">\n  <h2>Lemon cake</h2>\n  <p>Fresh today. Only <b>£3</b>.</p>\n  <button>Add to basket</button>\n</div>','.card { border: 2px solid #ccc; border-radius: 12px; padding: 16px; max-width: 260px; font-family: sans-serif; }\nh2 { margin-top: 0; }\nbutton { background: #0b7a3e; color: white; border: none; padding: 10px; border-radius: 8px; }'],
  "Blank":['<h1>Hello!</h1>\n<p>Edit me.</p>','body { font-family: sans-serif; }']};
-const root=$("ePrev").attachShadow({mode:"open"});
+/* What you type is drawn in a sealed frame: no scripts, no forms, no loading from other sites */
+const fr=document.createElement("iframe");fr.setAttribute("sandbox","");fr.title="Preview of your page";$("ePrev").append(fr);
 function walk(n,d){let s="";for(const c of n.children){s+="  ".repeat(d)+`<span class="tg">${c.tagName.toLowerCase()}</span>`+(c.children.length?"":(c.textContent.trim()?` "${esc(c.textContent.trim().slice(0,30))}"`:""))+"\n"+walk(c,d+1)}return s}
 function render(){const h=$("eHtml").value.slice(0,4000),c=$("eCss").value.slice(0,4000);P.eh=h;P.ec=c;
- const doc=new DOMParser().parseFromString(h,"text/html");doc.querySelectorAll("script,iframe,object,embed").forEach(x=>x.remove());doc.querySelectorAll("*").forEach(el=>[...el.attributes].forEach(a=>{if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))el.removeAttribute(a.name)}));
- root.innerHTML=`<style>.body{padding:12px;font-family:serif;color:#000;background:#fff;min-height:176px}${c.replace(/<\/?style/gi,"").replace(/\bbody\b/g,".body")}</style><div class="body">${doc.body.innerHTML}</div>`;
- root.querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>e.preventDefault()));
+ const doc=new DOMParser().parseFromString(h,"text/html");
+ fr.srcdoc=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:"><base target="_blank"><style>body{margin:0;padding:12px;font-family:serif;color:#000;background:#fff}${c.replace(/<(?=\/)/g,"\\3c ")}</style></head><body>${doc.body.innerHTML}</body></html>`;
  $("eTree").innerHTML='<span class="tg">body</span>\n'+walk(doc.body,1)}
 ["eHtml","eCss"].forEach(id=>$(id).addEventListener("input",render));
 $("exBtns").innerHTML=Object.keys(EX).map(k=>`<button data-k="${k}">${k}</button>`).join("");

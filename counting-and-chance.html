@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counting and chance</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how to count choices without listing them, and how to put a number on luck. You flip coins, count ways to pick a team, meet the birthday surprise, find out what a positive test really means, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px;max-height:300px;overflow:auto}.chips span{font:600 16px var(--mono);border:1px solid var(--line);border-radius:8px;padding:5px 9px;background:var(--card)}
+.dice{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;font:600 15px var(--mono);text-align:center}.dice div{padding:8px 0;border:1px solid var(--line);border-radius:6px;background:var(--card)}.dice .hd{border-color:transparent;background:none;color:var(--soft)}.dice .hit{background:var(--hi);color:#15161c;border-color:#15161c}
+.seq{font:600 17px/1.9 var(--mono);overflow-wrap:anywhere}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin-top:10px}.key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:1px solid var(--edge)}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="foundations">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Counting and chance</h1>
+<p>How many passwords are possible? How likely is it that two people in a room share a birthday? If a test says "yes", should you believe it?</p>
+<p>All three need the same two skills: counting choices without listing them, and putting a number on luck. That number is called a <a class="term" href="#words" data-g="prob">probability</a>.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#chance">What chance means</a><a href="#count">Multiply the choices</a><a href="#order">Does the order matter?</a><a href="#rules">And, or, not</a><a href="#birthday">The birthday surprise</a><a href="#test">When a test says yes</a><a href="#random">How a computer makes luck</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="chance"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Putting a number on luck</h2>
+<div class="two">
+<div>
+<p>A probability runs from <b>0</b> (it can't happen) to <b>1</b> (it always happens). A fair coin lands on heads half the time, so its probability is 0.5. You can also say 50%, or "1 in 2".</p>
+<p>When every result is equally likely, divide: <b>the results you want ÷ all the results</b>. Rolling a six is 1 ÷ 6, which is about 17%.</p>
+<p>Chance doesn't promise anything about the next flip. It describes what happens over <b>many</b> flips. Try 10, then 1,000.</p>
+<div class="row"><button type="button" data-f="10" class="fl">Flip 10</button><button type="button" data-f="100" class="fl">Flip 100</button><button type="button" data-f="1000" class="fl primary">Flip 1,000</button><button type="button" id="flR">Start over</button></div>
+</div>
+<div class="panel"><svg id="flS" viewBox="0 0 340 190" role="img" aria-label="Share of heads after each flip" style="width:100%;height:auto"></svg><p class="msg" id="flM" aria-live="polite" style="margin:10px 0 0"></p></div>
+</div>
+<div class="note" style="margin-top:20px"><b>The coin has no memory.</b> After five heads in a row, the next flip is still 50%. Believing that tails is now "due" is such a common mistake that it has a name: the gambler's fallacy.</div>
+</div></section>
+
+<section class="band" id="count"><div class="in">
+<h2>Count by multiplying</h2>
+<div class="two">
+<div>
+<p>You have 3 tops and 2 pairs of trousers. Each top goes with either pair, so there are 3 × 2 = 6 outfits. You didn't need to list them.</p>
+<p>That's the main trick of counting: <b>when you make one choice and then another, multiply</b>.</p>
+<div class="ctl"><label>Tops: <span id="ouAV"></span><input type="range" id="ouA" min="1" max="6" value="3"></label><label>Trousers: <span id="ouBV"></span><input type="range" id="ouB" min="1" max="5" value="2"></label><label>Shoes: <span id="ouCV"></span><input type="range" id="ouC" min="1" max="4" value="1"></label></div>
+</div>
+<div class="panel"><p class="msg" id="ouM" aria-live="polite" style="margin-top:0"></p><div class="chips" id="ouL"></div></div>
+</div>
+<table class="stack" style="margin-top:22px"><thead><tr><th>Code</th><th>Choices for each place</th><th>How many in total</th></tr></thead><tbody>
+<tr><td>4-digit PIN</td><td>10 digits</td><td>10 × 10 × 10 × 10 = 10,000</td></tr>
+<tr><td>8 small letters</td><td>26 letters</td><td>26 to the power 8, about 209 billion</td></tr>
+<tr><td>12 small letters</td><td>26 letters</td><td>26 to the power 12, about 95 million billion</td></tr>
+</tbody></table>
+<p class="muted">Those totals only protect you if the code is picked at random. People choose 1234 far more often than chance would.</p>
+</div></section>
+
+<section class="band pale" id="order"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Picking from a group: does the order matter?</h2>
+<div class="two">
+<div>
+<p>Five friends run a race. Who comes first, second and third? Here the <b>order matters</b>, so it's a <a class="term" href="#words" data-g="perm">permutation</a>.</p>
+<p>Now pick three of the five to share a taxi. Ann, Ben and Cat is the same taxi as Cat, Ann and Ben. The <b>order doesn't matter</b>, so it's a <a class="term" href="#words" data-g="comb">combination</a>.</p>
+<p>There are always at least as many permutations, because each group gets counted once for every order it can stand in.</p>
+<div class="row" id="pcB"></div>
+<div class="ctl"><label>How many to pick: <span id="pcV"></span><input type="range" id="pcK" min="1" max="4" value="3"></label></div>
+</div>
+<div class="panel"><p class="msg" id="pcM" aria-live="polite" style="margin-top:0"></p><div class="chips" id="pcL" tabindex="0" aria-label="Every way to pick"></div></div>
+</div>
+<div class="note" style="margin-top:20px"><b>In Python:</b> <code>math.perm(5, 3)</code> gives 60 and <code>math.comb(5, 3)</code> gives 10. By that reasoning a "combination lock" should be called a permutation lock, because the order of the numbers matters.</div>
+</div></section>
+
+<section class="band" id="rules"><div class="in">
+<h2>Combining chances: and, or, not</h2>
+<div class="two">
+<div>
+<p>Roll two dice. There are 6 × 6 = 36 equally likely results, one for each square. Pick a question and count the squares that light up.</p>
+<div class="row" id="diB"></div>
+<p class="msg" id="diM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><div class="dice" id="diG" role="img"></div></div>
+</div>
+<div class="cards">
+<div class="card"><h3>And: multiply</h3><p>If one thing doesn't affect the other, multiply. Two sixes: 1/6 × 1/6 = 1/36. Such events are called <a class="term" href="#words" data-g="indep">independent</a>.</p></div>
+<div class="card"><h3>Or: add, then fix the overlap</h3><p>Add the two chances, then take away the results you counted twice.</p></div>
+<div class="card"><h3>Not: take it from 1</h3><p>"At least one six" is hard to count directly. "No sixes at all" is easy, so work that out and take it away from 1.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="birthday"><div class="in">
+<h2>The birthday surprise</h2>
+<div class="two">
+<div>
+<p>How many people do you need before it's more likely than not that two of them share a birthday? Many people guess 183, which is half of 365.</p>
+<p>Move the slider to find out. The trick is that you aren't matching <b>one</b> person's birthday. You're comparing every pair, and the number of pairs grows fast.</p>
+<div class="ctl"><label>People in the room: <span id="bdV"></span><input type="range" id="bdN" min="2" max="70" value="10"></label></div>
+<div class="row" style="margin-top:12px"><button type="button" id="bdR">Try 1,000 pretend rooms</button></div>
+</div>
+<div class="panel"><svg id="bdS" viewBox="0 0 340 190" role="img" style="width:100%;height:auto"></svg><p class="msg" id="bdM" aria-live="polite" style="margin:10px 0 0"></p></div>
+</div>
+<p style="margin-top:18px"><b>Why programmers care.</b> A hash turns any file or name into a number of fixed size, like giving it a birthday. Two different things can land on the same number, which is a <a class="term" href="#words" data-g="coll">collision</a>. The birthday surprise says it happens much sooner than you'd expect. That's one reason hashes used for security are so long. (This sum ignores 29 February and assumes every date is equally likely.)</p>
+</div></section>
+
+<section class="band" id="test"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>When a test says yes</h2>
+<div class="two">
+<div>
+<p>A test for a rare illness finds 90% of the people who have it. It wrongly says "yes" for 9% of the people who don't. Your test says yes. How worried should you be?</p>
+<p>Most people say 90%. Look at the picture of 1,000 people instead, and count only the ones who got a "yes".</p>
+<div class="ctl"><label>People who really have it: <span id="byAV"></span><input type="range" id="byA" min="1" max="50" value="1"></label><label>Test finds it: <span id="byBV"></span><input type="range" id="byB" min="50" max="100" value="90"></label><label>False alarms: <span id="byCV"></span><input type="range" id="byC" min="0" max="20" value="9"></label></div>
+</div>
+<div class="panel"><svg id="byS" viewBox="0 0 400 200" role="img" style="width:100%;height:auto"></svg><div class="key"><span><i style="background:var(--fill)"></i>Has it, test says yes</span><span><i style="background:var(--hi)"></i>Doesn't have it, test says yes</span><span><i style="background:var(--bad)"></i>Has it, test missed it</span></div><p class="msg" id="byM" aria-live="polite" style="margin:12px 0 0"></p></div>
+</div>
+<p style="margin-top:18px">Working backwards from "the test said yes" to "I have it" is called <a class="term" href="#words" data-g="bayes">Bayes' rule</a>. The same sum matters for spam filters, fraud alerts and security alarms. When the thing you're looking for is rare, even a good alarm is mostly false alarms. <b>These numbers are made up for the lesson.</b> For a real result, ask a doctor.</p>
+</div></section>
+
+<section class="band pale" id="random"><div class="in">
+<h2>How a computer makes luck</h2>
+<div class="two">
+<div>
+<p>A computer follows instructions exactly, so how can it roll a dice? Usually it fakes it. It starts with a number called a <a class="term" href="#words" data-g="seed">seed</a>, does a sum, and uses the answer as the next "random" number. Then it does the sum again.</p>
+<p>This tiny version uses <code>next = (5 × last + 3) % 16</code>. Change the seed, and watch the pattern.</p>
+<div class="ctl"><label>Seed: <span id="rnV"></span><input type="range" id="rnS" min="0" max="15" value="7"></label></div>
+</div>
+<div class="panel"><p class="seq" id="rnO" aria-live="polite" style="margin:0"></p><p class="msg" id="rnM" style="margin:10px 0 0"></p></div>
+</div>
+<div class="cards">
+<div class="card"><h3>Same seed, same luck</h3><p>This is useful. A game can rebuild the same world from one number, and a scientist can repeat an experiment exactly.</p></div>
+<div class="card"><h3>Not for secrets</h3><p>If someone can work out the pattern, they can predict what comes next. Python's <code>random</code> is fine for games. For passwords and keys, use <code>secrets</code>.</p></div>
+<div class="card"><h3>Where real surprise comes from</h3><p>The operating system collects unpredictable details, such as tiny differences in timing, and many processors have a circuit that measures electrical noise.</p></div>
+</div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://docs.python.org/3/library/math.html">Python, math.comb and math.perm</a>; <a href="https://docs.python.org/3/library/random.html">Python, random</a>; <a href="https://docs.python.org/3/library/secrets.html">Python, secrets</a>. The other numbers are worked out on this page.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"counting-and-chance.html",
+gl:[
+["prob","Probability","A number from 0 to 1 that says how likely something is.","A weather forecast: 70% chance of rain.","Heads on a fair coin is 0.5"],
+["perm","Permutation","A choice where the order matters.","First, second and third in a race.","5 runners, 3 places: 60 ways"],
+["comb","Combination","A choice where the order doesn't matter.","Three toppings on a pizza.","3 toppings from 5: 10 ways"],
+["indep","Independent","One result doesn't change the chance of the other.","Two coins flipped in different rooms.","Two dice"],
+["coll","Collision","Two different things that end up with the same number or place.","Two guests with the same birthday.","Two names in one hash drawer"],
+["bayes","Bayes' rule","A way to update how likely something is after you see a clue.","Hearing hooves: a horse is likelier than a zebra, because horses are more common.","Spam filters, medical tests"],
+["seed","Seed","The starting number for a computer's pretend luck.","The first domino in a line.","The number that builds a game world"]
+],
+quiz:[
+["What does a probability of 0 mean?",["It's very unlikely","It can't happen","It's a 50% chance","Nobody knows"],1,"0 is impossible and 1 is certain."],
+["A fair coin lands on heads five times in a row. What's the chance of heads next?",["Less than 50%","50%","More than 50%","0%"],1,"The coin has no memory."],
+["A café sells 4 drinks and 5 cakes. How many ways can you pick one of each?",["9","20","45","5"],1,"One choice and then another means multiply: 4 × 5."],
+["Which one is a combination, where order doesn't matter?",["A PIN","The top three in a race","Three pizza toppings","A phone number"],2,"Ham, olives and corn is the same pizza in any order."],
+["What's the chance of rolling two sixes with two dice?",["1 in 6","1 in 12","1 in 36","2 in 6"],2,"1/6 × 1/6 = 1/36."],
+["What's the easiest way to find the chance of at least one six?",["Add 1/6 for each dice","Work out the chance of no sixes and take it from 1","Multiply 1/6 by itself","Guess"],1,"\"Not\" is often the easy way in."],
+["About how many people are needed for a better than even chance of a shared birthday?",["23","57","183","365"],0,"23 people make 253 pairs, and every pair is a chance to match."],
+["An illness is very rare, and a test for it has some false alarms. Most people who get a \"yes\" could be...",["Ill","Healthy","Doctors","Tested twice"],1,"There are so many healthy people that a small share of them can outnumber the ill ones."],
+["Two games start from the same seed. What happens?",["The game crashes","They get the same \"random\" numbers","They get different numbers","The second runs faster"],1,"The numbers come from a sum, so the same start gives the same list."],
+["Which should you use to make a password in Python?",["random","secrets","math","The current time"],1,"The numbers from random can be predicted."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc}=SITE,F=n=>n.toLocaleString("en-GB"),pc=x=>{const v=x*100;return (v>0&&v<1?v.toFixed(1):v>99&&v<100?v.toFixed(1):Math.round(v))+"%"};
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+const T=(x,y,t,a="start")=>`<text x="${x}" y="${y}" font-size="14" text-anchor="${a}" fill="currentColor">${t}</text>`;
+
+/* coin: keep the running share, thinned out so the line stays short */
+let N=0,H=0,pts=[];
+function coin(){const X=n=>44+(N>1?(n-1)/(N-1):0)*286,Y=v=>150-v*130;let d="";const st=Math.max(1,Math.floor(pts.length/300));for(let i=0;i<pts.length;i+=st)d+=(d?"L":"M")+X(pts[i][0]).toFixed(1)+" "+Y(pts[i][1]).toFixed(1);if(pts.length)d+="L"+X(N)+" "+Y(H/N).toFixed(1);
+ $("flS").innerHTML=T(38,25,"100%","end")+T(38,90,"50%","end")+T(38,155,"0%","end")+`<line x1="44" x2="330" y1="85" y2="85" stroke="currentColor" stroke-dasharray="4 4"/><path d="M44 20V150H330" fill="none" stroke="currentColor"/>`+(d?`<path d="${d}" fill="none" stroke="var(--blue)" stroke-width="3"/>`:"")+T(187,178,N?`${F(N)} flips`:"No flips yet","middle");
+ $("flM").innerHTML=N?`<b>${F(H)}</b> heads in ${F(N)} flips: <b>${(H/N*100).toFixed(1)}%</b>. ${N<50?"With so few flips, anything from very low to very high is normal.":N<1000?"It's settling down. Keep going.":"The line gets pulled towards 50%. This is called the law of large numbers."}`:"Press a button to start."}
+document.querySelectorAll(".fl").forEach(b=>b.addEventListener("click",()=>{if(N>=50000)return;for(let i=0;i<+b.dataset.f;i++){N++;if(Math.random()<.5)H++;pts.push([N,H/N])}coin()}));$("flR").addEventListener("click",()=>{N=H=0;pts=[];coin()});
+
+/* outfits */
+function outfit(){const [a,b,c]=["ouA","ouB","ouC"].map(i=>{$(i+"V").textContent=$(i).value;return +$(i).value}),L=[];for(let i=1;i<=a;i++)for(let j=1;j<=b;j++)for(let k=1;k<=c;k++)L.push("T"+i+" P"+j+(c>1?" S"+k:""));$("ouM").innerHTML=`${a} × ${b} × ${c} = <b>${a*b*c} outfit${a*b*c>1?"s":""}</b>. T is a top, P is a pair of trousers${c>1?", S is a pair of shoes":""}.`;$("ouL").innerHTML=L.map(x=>`<span>${x}</span>`).join("")}
+["ouA","ouB","ouC"].forEach(i=>$(i).addEventListener("input",outfit));
+
+/* permutations and combinations of five friends */
+const FR="ABCDE".split("");let pm=0;
+function pick(){const k=+$("pcK").value,L=[],go=(s,from)=>{if(s.length==k)return L.push(s);FR.forEach((f,i)=>{if(pm==0?!s.includes(f):i>=from)go(s+f,i+1)})};go("",0);let f=1;for(let i=2;i<=k;i++)f*=i;const p=pm==0?L.length:L.length*f,top=Array.from({length:k},(_,i)=>5-i).join(" × ");
+ $("pcV").textContent=k+" of 5";$("pcM").innerHTML=pm==0?`Order matters: ${top} = <b>${p} ways</b>. One fewer friend is left for each place.`:`Order doesn't matter: ${p} ÷ ${f} = <b>${L.length} way${L.length>1?"s":""}</b>. ${k>1?`Each group of ${k} can stand in ${f} orders, so divide by ${f}.`:"With one person, there's no order to worry about."}`;
+ $("pcL").innerHTML=L.map(x=>`<span>${x}</span>`).join("")}
+btns("pcB",["Race: order matters","Taxi: order doesn't"],i=>{pm=i;on("pcB",i);pick()});$("pcK").addEventListener("input",pick);
+
+/* two dice */
+const DI=[["Two sixes",(a,b)=>a==6&&b==6,"Both must happen, so multiply: 1/6 × 1/6."],["At least one six",(a,b)=>a==6||b==6,"The first dice gives 6 squares and the second gives 6, but the corner was counted twice. 6 + 6 − 1 = 11."],["No sixes",(a,b)=>a!=6&&b!=6,"5/6 × 5/6. Together with \"at least one six\", it covers all 36 squares."],["They add up to 7",(a,b)=>a+b==7,"No total has more squares than 7. It can be made in six ways."],["A double",(a,b)=>a==b,"The second dice only has to match the first."]];
+function dice(i){on("diB",i);let h='<div class="hd"></div>',n=0;for(let b=1;b<7;b++)h+=`<div class="hd">${b}</div>`;for(let a=1;a<7;a++){h+=`<div class="hd">${a}</div>`;for(let b=1;b<7;b++){const y=DI[i][1](a,b);n+=y;h+=`<div class="${y?"hit":""}">${a+b}</div>`}}$("diG").innerHTML=h;$("diG").setAttribute("aria-label",`A grid of 36 results. ${n} are highlighted.`);$("diM").innerHTML=`<b>${n} of 36 squares, or ${pc(n/36)}.</b> ${DI[i][2]} The number in each square is the total.`}
+btns("diB",DI.map(d=>d[0]),dice);
+
+/* birthdays */
+const bd=n=>{let p=1;for(let i=0;i<n;i++)p*=(365-i)/365;return 1-p};let sim="";
+function birth(){const n=+$("bdN").value,X=k=>44+(k-2)/68*286,Y=v=>150-v*130;let d="";for(let k=2;k<=70;k++)d+=(k>2?"L":"M")+X(k).toFixed(1)+" "+Y(bd(k)).toFixed(1);$("bdV").textContent=n;
+ $("bdS").innerHTML=T(38,25,"100%","end")+T(38,90,"50%","end")+T(38,155,"0%","end")+`<line x1="44" x2="330" y1="85" y2="85" stroke="currentColor" stroke-dasharray="4 4"/><path d="M44 20V150H330" fill="none" stroke="currentColor"/><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="3"/><circle cx="${X(n)}" cy="${Y(bd(n))}" r="7" fill="var(--hi)" stroke="currentColor" stroke-width="2"/>`+T(187,178,"People in the room, 2 to 70","middle");$("bdS").setAttribute("aria-label",`With ${n} people the chance is ${pc(bd(n))}`);
+ $("bdM").innerHTML=`${n} people make <b>${n*(n-1)/2} pair${n>2?"s":""}</b>. The chance that at least two share a birthday is <b>${pc(bd(n))}</b>.${n==23?" This is the first number that gets past half.":""}${sim}`}
+$("bdN").addEventListener("input",()=>{sim="";birth()});$("bdR").addEventListener("click",()=>{const n=+$("bdN").value;let c=0;for(let r=0;r<1000;r++){const s=new Set();for(let i=0;i<n;i++)s.add(Math.random()*365|0);c+=s.size<n}sim=` In 1,000 pretend rooms, <b>${c}</b> had a match.`;birth()});
+
+/* 1,000 people */
+function bayes(){const a=+$("byA").value,b=+$("byB").value,c=+$("byC").value,ill=a*10,tp=Math.round(ill*b/100),fp=Math.round((1000-ill)*c/100),fn=ill-tp;$("byAV").textContent=`${a}% (${ill} in 1,000)`;$("byBV").textContent=b+"% of the time";$("byCV").textContent=c+"% of healthy people";
+ let h="";for(let i=0;i<1000;i++){const col=i<tp?"var(--fill)":i<ill?"var(--bad)":i<ill+fp?"var(--hi)":"color-mix(in srgb,var(--ink) 14%,transparent)",x=Math.floor(i/20),y=i%20;h+=`<rect x="${x*8+1}" y="${y*10+1}" width="6" height="8" fill="${col}"/>`}$("byS").innerHTML=h;const t=tp+fp;$("byS").setAttribute("aria-label",`1,000 people: ${tp} correctly told yes, ${fp} false alarms, ${fn} missed`);
+ $("byM").innerHTML=t?`<b>${t}</b> people got a "yes". Only <b>${tp}</b> of them really have it. So a "yes" means about a <b>${pc(tp/t)}</b> chance.`:"Nobody got a \"yes\"."}
+["byA","byB","byC"].forEach(i=>$(i).addEventListener("input",bayes));
+
+/* pretend luck */
+function lcg(){const s=+$("rnS").value;let x=s,L=[];for(let i=0;i<32;i++){x=(5*x+3)%16;L.push(x)}$("rnV").textContent=s;$("rnO").innerHTML=L.slice(0,16).join(" ")+` <span class="muted">then again:</span> `+L.slice(16).join(" ");$("rnM").innerHTML="It looks jumbled, but after 16 numbers it repeats exactly. Every seed gives the same loop from a different starting place. Python's version does the same kind of thing with far bigger numbers, so the loop is too long to ever reach the end of."}
+$("rnS").addEventListener("input",lcg);
+SITE.boot(()=>{coin();outfit();on("pcB",0);pick();dice(1);birth();bayes();lcg()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

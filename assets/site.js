@@ -1,7 +1,6 @@
 /* Shared code for every page: site bar, glossary, quiz, stepper, saved state. */
 {
 const TOPICS=COURSE.TOPICS;
-try{const M={"18-ai-ml.html":"19-ai-ml.html","19-big-ideas.html":"20-big-ideas.html","20-society.html":"21-society.html","05-operating-systems.html":"06-operating-systems.html","06-algorithms.html":"07-algorithms.html","07-programming.html":"08-programming.html","08-data-structures.html":"09-data-structures.html","09-json.html":"11-json.html","10-networks.html":"12-networks.html","11-databases.html":"14-databases.html","12-cloud.html":"15-cloud.html","13-security.html":"16-security.html","14-software-dev.html":"17-software-dev.html","15-ai-ml.html":"19-ai-ml.html","16-media.html":"05-media.html","17-programming-2.html":"10-programming-2.html","18-web.html":"13-web.html","19-society.html":"21-society.html","20-big-ideas.html":"20-big-ideas.html"};const v=JSON.parse(localStorage.getItem("cs-visited")||"{}");if(!v._v3){const n={_v3:1};for(const k in v){if(k==="_v2"||k==="_v3")continue;const good=TOPICS.some(t=>t[0]===k)&&!M[k];n[good?k:(M[k]||k)]=1}localStorage.setItem("cs-visited",JSON.stringify(n))}}catch(e){}
 const $=id=>document.getElementById(id);
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

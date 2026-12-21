@@ -224,7 +224,7 @@ svg.tree,svg.graph{width:100%;height:auto;display:block;max-width:640px}
 <section class="band pale" id="game"><div class="in">
 <h2>Pick the right structure</h2>
 <p>For each job, which structure fits best?</p>
-<div class="game" id="game"></div>
+<div class="game" id="pickGame"></div>
 </div></section>
 
 <section class="band" id="quiz-sec"><div class="in">
@@ -340,8 +340,8 @@ $("gSvg").addEventListener("keydown",e=>{const g=e.target.closest("[data-n]");if
 /* game */
 const G=[["Remember every move in a chess game so a player can take moves back, newest first.",1,"A stack: the newest move comes off first."],["Show a playlist where people jump to song number 12.",0,"A list: jump straight to any position."],["Match a username to that person's profile, among millions of users.",3,"A dictionary: look up by key, fast at any size."],["Hold customer support chats in the order they arrived.",2,"A queue: first come, first served."],["Work out the shortest drive between two towns.",4,"A graph: towns are nodes, roads are edges with distances."]];
 const GO=["List","Stack","Queue","Dictionary","Graph"];
-function game(){P.ga=P.ga||{};$("game").innerHTML=G.map((g,i)=>{const a=P.ga[i];return `<div class="q"><h3>${g[0]}</h3><div class="row">${GO.map((o,j)=>`<button data-g="${i}" data-o="${j}" class="${a!==undefined?(j==g[1]?"on":j==a?"":""):""}" ${a!==undefined?"disabled":""}>${o}</button>`).join("")}</div>${a!==undefined?`<p class="why"><b class="${a==g[1]?"ok":"no"}">${a==g[1]?"Right.":"Not the best fit."}</b> ${g[2]}</p>`:""}</div>`}).join("")}
-$("game").addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;P.ga[b.dataset.g]=+b.dataset.o;game()});
+function game(){P.ga=P.ga||{};$("pickGame").innerHTML=G.map((g,i)=>{const a=P.ga[i];return `<div class="q"><h3>${g[0]}</h3><div class="row">${GO.map((o,j)=>`<button data-g="${i}" data-o="${j}" class="${a!==undefined?(j==g[1]?"on":j==a?"":""):""}" ${a!==undefined?"disabled":""}>${o}</button>`).join("")}</div>${a!==undefined?`<p class="why"><b class="${a==g[1]?"ok":"no"}">${a==g[1]?"Right.":"Not the best fit."}</b> ${g[2]}</p>`:""}</div>`}).join("")}
+$("pickGame").addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;P.ga[b.dataset.g]=+b.dataset.o;game()});
 
 SITE.boot(()=>{hero(P.hero||"List");arr();stack();queue();dict(P.dk);tree();graph(P.gs);game()});
 }

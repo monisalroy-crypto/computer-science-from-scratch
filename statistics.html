@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistics for computing</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how to tell a real pattern from luck. You compare two buses with the same average, find the slow visits a website average hides, run pretend polls, shuffle an A/B test, fit a line, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.panel svg{width:100%;height:auto;display:block}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.ideas div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:15px;background:var(--card)}.ideas b{display:block}.ideas .hit{background:var(--hi);color:#15161c;border-color:#15161c}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="data">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Statistics for computing</h1>
+<p>You change a button from green to blue, and more people click it. Did the colour help, or did you get lucky?</p>
+<p><a class="term" href="#words" data-g="stat">Statistics</a> is the set of tools for answering that. The Data analysis lesson showed averages and charts. Here you'll learn how much to trust them.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#spread">Same average, different day</a><a href="#percent">What averages hide</a><a href="#sure">How sure can you be?</a><a href="#ab">Did the change work?</a><a href="#line">Drawing the best line</a><a href="#many">Test enough things</a><a href="#stream">An average without the list</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="spread"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>The average doesn't tell you enough</h2>
+<div class="two">
+<div>
+<p>Two buses both take 20 minutes on average. One is always close to 20. The other is sometimes 8 and sometimes 35. Which would you take to an exam?</p>
+<p>How far the values sit from the average is called the <a class="term" href="#words" data-g="spread">spread</a>. The usual measure is the <a class="term" href="#words" data-g="sd">standard deviation</a>. Read it as "a typical distance from the average".</p>
+<div class="row" id="spB"></div>
+<p class="msg" id="spM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="spS" viewBox="0 0 340 170" role="img"></svg></div>
+</div>
+<h3 style="margin-top:24px">How to work it out</h3>
+<ol><li>Find the average.</li><li>For each value, find how far it is from the average, and square that. Squaring stops the minuses cancelling the pluses.</li><li>Take the average of those squares.</li><li>Take the square root, to get back to minutes.</li></ol>
+</div></section>
+
+<section class="band" id="percent"><div class="in">
+<h2>The slow visits an average hides</h2>
+<div class="two">
+<div>
+<p>Your website answers in 200 milliseconds "on average". (A millisecond is a thousandth of a second.) It sounds fine, but some visitors are waiting for seconds.</p>
+<p>So engineers use <a class="term" href="#words" data-g="pct">percentiles</a>. Put every visit in order from fastest to slowest. The <b>95th percentile</b>, written <b>p95</b>, is the time that 95 out of 100 visits beat or match.</p>
+<div class="ctl"><label>Visits that hit a slow server: <span id="pcV"></span><input type="range" id="pcN" min="0" max="12" value="3"></label></div>
+</div>
+<div class="panel"><svg id="pcS" viewBox="0 0 340 150" role="img"></svg><div class="big" id="pcG"></div><p class="msg" id="pcM" aria-live="polite" style="margin:12px 0 0"></p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="sure"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>How sure can you be?</h2>
+<div class="two">
+<div>
+<p>You can't ask a whole town, so you ask a <a class="term" href="#words" data-g="sample">sample</a>. A different sample would give a slightly different answer. So an honest result comes with a range: "54%, give or take 5".</p>
+<p>That range is a <a class="term" href="#words" data-g="ci">confidence interval</a>. In this pretend town, exactly <b>55%</b> like tea best. Each bar is one poll with its range. Run 20 polls and see how many ranges include the true answer.</p>
+<div class="ctl"><label>People asked in each poll: <span id="ciV"></span><input type="range" id="ciN" min="0" max="5" value="2"></label></div>
+<div class="row" style="margin-top:12px"><button type="button" class="primary" id="ciR">Run 20 polls</button></div>
+</div>
+<div class="panel"><svg id="ciS" viewBox="0 0 340 250" role="img"></svg><p class="msg" id="ciM" aria-live="polite" style="margin:10px 0 0"></p></div>
+</div>
+<div class="note" style="margin-top:20px"><b>To halve the range, ask four times as many people.</b> That's why many national polls stop at one or two thousand. The range also only covers luck. It can't fix a poll that asked the wrong people.</div>
+</div></section>
+
+<section class="band" id="ab"><div class="in">
+<h2>Did the change work, or was it luck?</h2>
+<div class="two">
+<div>
+<p>In an <a class="term" href="#words" data-g="ab">A/B test</a>, half the visitors see version A and half see version B, picked at random. Here, 200 people saw each version. How many bought something?</p>
+<p>To check for luck, <b>pretend the version made no difference</b>. Then the labels A and B mean nothing, so you can shuffle them. Do that 1,000 times, and see how often luck alone makes a gap as big as yours.</p>
+<div class="ctl"><label>Bought with A: <span id="abAV"></span> of 200<input type="range" id="abA" min="5" max="60" value="20"></label><label>Bought with B: <span id="abBV"></span> of 200<input type="range" id="abB" min="5" max="60" value="30"></label></div>
+<div class="row" style="margin-top:12px"><button type="button" class="primary" id="abR">Shuffle 1,000 times</button></div>
+</div>
+<div class="panel"><svg id="abS" viewBox="0 0 340 190" role="img"></svg><p class="msg" id="abM" aria-live="polite" style="margin:10px 0 0"></p></div>
+</div>
+<p style="margin-top:18px">The share of shuffles that match or beat your gap is called the <a class="term" href="#words" data-g="pval">p-value</a>. Many people use 5% as the cut-off, but that number is only a habit. A small p-value says "luck alone would rarely do this". It does <b>not</b> say how big or how useful the change is.</p>
+</div></section>
+
+<section class="band pale" id="line"><div class="in">
+<h2>Drawing the best line</h2>
+<div class="two">
+<div>
+<p>Hotter days sell more ice cream. If you draw a line through the dots, you can guess the sales for a day you haven't seen. But which line is best?</p>
+<p>For each dot, measure how far the line misses it. Square each miss and add them up. The best line has the <b>smallest total</b>. Try to beat it by hand.</p>
+<div class="ctl"><label>Where the line starts: <span id="lnAV"></span><input type="range" id="lnA" min="-20" max="60" value="40"></label><label>How steep it is: <span id="lnBV"></span><input type="range" id="lnB" min="0" max="60" value="5"></label></div>
+<div class="row" style="margin-top:12px"><button type="button" id="lnR">Show the best line</button></div>
+</div>
+<div class="panel"><svg id="lnS" viewBox="0 0 340 230" role="img"></svg><p class="msg" id="lnM" aria-live="polite" style="margin:10px 0 0"></p></div>
+</div>
+<p style="margin-top:18px">This is <a class="term" href="#words" data-g="reg">linear regression</a>, and it's the simplest kind of machine learning. The AI lesson's neuron also learns by making its misses smaller. <b>Be careful outside the dots:</b> these days run from 14 to 30 degrees, so the line knows nothing about 45.</p>
+</div></section>
+
+<section class="band" id="many"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Test enough things and something will "work"</h2>
+<div class="two">
+<div>
+<p>Here are 20 changes to a website. <b>None of them does anything.</b> Each is tested with a 5% cut-off, so about 1 useless change in 20 will look like a winner by luck.</p>
+<p>If you only report the winner, you've fooled everyone, yourself included. Run it a few times.</p>
+<div class="row"><button type="button" class="primary" id="mnR">Test all 20</button></div>
+<p class="msg" id="mnM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><div class="ideas" id="mnG"></div></div>
+</div>
+<div class="cards">
+<div class="card"><h3>Decide first</h3><p>Before you start, write down what you'll measure and how many people you'll test.</p></div>
+<div class="card"><h3>Don't stop early</h3><p>If you check every hour and stop when you're ahead, luck gets many chances to fool you.</p></div>
+<div class="card"><h3>Test it again</h3><p>A real effect should show up a second time. A lucky one usually won't.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="stream"><div class="in">
+<h2>How it's built: an average without keeping the list</h2>
+<div class="two">
+<div>
+<p>A busy service may handle millions of visits an hour. Storing every time just to work out an average is wasteful. This version keeps only <b>three numbers</b>, however many values arrive.</p>
+<p>It's called Welford's method. Each new value nudges the average a little, and the nudges get smaller as the count grows.</p>
+<p><b>Limits.</b> The same trick doesn't work for percentiles, because they need the values in order. Monitoring tools usually count visits in ranges, such as 100 to 200 milliseconds, and accept a close answer. And you can't average two servers' p95 values to get the p95 for both.</p>
+</div>
+<div id="stE"></div>
+</div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://docs.python.org/3/library/statistics.html">Python, statistics</a>; <a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google, monitoring distributed systems</a>; <a href="https://www.itl.nist.gov/div898/handbook/">NIST, handbook of statistical methods</a>. All the data on this page is made up.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"statistics.html",
+gl:[
+["stat","Statistics","Tools for learning from data and saying how sure you are.","Tasting a spoonful to judge the whole pot of soup.","Averages, polls, A/B tests"],
+["spread","Spread","How far apart the values are.","Darts bunched together, or all over the board.","18, 20, 22 against 5, 20, 35"],
+["sd","Standard deviation","A typical distance from the average.","How far off a friend's \"I'll be there at 8\" usually is.","For 18, 20 and 22, about 1.6"],
+["pct","Percentile","The value that a given share of the data is at or below.","A baby's place on a growth chart.","p50 is the median, p95 is near the slow end"],
+["sample","Sample","The part of a group that you actually measure.","One spoonful of soup.","1,000 people from a whole country"],
+["ci","Confidence interval","A range that's likely to hold the true answer.","\"I'll arrive between 6 and 6:20.\"","54%, give or take 5"],
+["ab","A/B test","Showing two versions to random halves and comparing them.","Two recipes given to two tables.","A green button against a blue one"],
+["pval","P-value","How often luck alone would give a gap at least this big.","How often a fair coin would look this unfair.","0.03 means about 3 times in 100"],
+["reg","Linear regression","Finding the straight line that fits the dots best.","Laying a stick through a trail of pebbles.","Sales from temperature"]
+],
+quiz:[
+["Two buses take 20 minutes on average. What tells you which is more reliable?",["The average","The standard deviation","The colour of the bus","The number of stops"],1,"A smaller spread means fewer surprises."],
+["What does a p95 of 800 milliseconds mean?",["95 visits took 800 milliseconds","95% of visits took 800 milliseconds or less","The average is 800","5% of visits failed"],1,"The slowest 5% took at least that long."],
+["Why do engineers look at p95 as well as the average?",["It's always smaller","An average can hide a few very slow visits","It's easier to say","The average is illegal"],1,"A few people waiting for seconds barely move an average."],
+["You want to halve the \"give or take\" in a poll. How many people do you need?",["Twice as many","Four times as many","Half as many","The same number"],1,"The range shrinks with the square root of the number of people."],
+["A poll asks 10,000 people, but only at a football match. What's wrong?",["Nothing, it's huge","The range is too small to read","The people aren't like everyone else","It needs a p-value"],2,"Size can't fix asking the wrong people."],
+["In an A/B test, why shuffle the labels?",["To hide the results","To see how big a gap luck makes on its own","To make B win","To save memory"],1,"If luck often makes a gap that big, yours isn't strong evidence."],
+["A p-value is 0.01. What does it tell you?",["The change is very useful","Luck alone would rarely give a gap this big","There's a 1% chance you made a typing mistake","99% of people liked it"],1,"It says nothing about how useful the change is."],
+["What makes a line the best fit in linear regression?",["It touches the most dots","Its squared misses add up to the smallest total","It starts at zero","It's the steepest"],1,"That's why the method is called least squares."],
+["You test 20 useless ideas with a 5% cut-off. About how many will look like winners?",["None","1","10","20"],1,"5% of 20 is 1, on average."],
+["What can a running average skip?",["Counting the values","Keeping every value it has seen","Doing any sums","The first value"],1,"It only needs a few numbers, however long the list gets."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,RM,esc}=SITE,F=n=>n.toLocaleString("en-GB");
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+const T=(x,y,t,a="middle")=>`<text x="${x}" y="${y}" font-size="14" text-anchor="${a}" fill="currentColor">${t}</text>`;
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,sd=a=>{const m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)**2)))};
+
+/* two buses */
+const BUS=[["Bus 10",[18,19,19,20,20,20,20,21,21,22]],["Bus 47",[8,11,14,16,18,20,22,26,30,35]]];
+function bus(i){on("spB",i);const v=BUS[i][1],m=mean(v),s=sd(v),X=x=>20+x/40*300,seen={};
+ $("spS").innerHTML=`<rect x="${X(m-s)}" y="24" width="${X(m+s)-X(m-s)}" height="106" fill="var(--g)"/><line x1="${X(m)}" x2="${X(m)}" y1="24" y2="130" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M20 130H320" stroke="currentColor"/>`+T(X(m),17,"average "+m)+v.map(x=>{seen[x]=(seen[x]||0)+1;return `<circle cx="${X(x)}" cy="${132-seen[x]*20+6}" r="7" fill="var(--fill)" stroke="var(--card)" stroke-width="2"/>`}).join("")+[0,10,20,30,40].map(x=>T(X(x),149,x)).join("")+T(170,167,"Minutes for ten journeys");
+ $("spS").setAttribute("aria-label",`${BUS[i][0]}: ${v.join(", ")} minutes`);$("spM").innerHTML=`<b>${BUS[i][0]}: average ${m} minutes, standard deviation ${s.toFixed(1)}.</b> ${i?"Leave early. A normal day could easily be 12 minutes or 28.":"You can plan around this one."} The shaded band is one standard deviation each side.`}
+btns("spB",BUS.map(b=>b[0]),bus);
+
+/* percentiles: 100 visits */
+const FAST=Array.from({length:100},(_,i)=>90+Math.round(i*1.1));
+function perc(){const k=+$("pcN").value,v=FAST.slice(0,100-k).concat(Array.from({length:k},(_,i)=>2400+i*100)),P=p=>v[Math.ceil(p)-1],m=Math.round(mean(v)),X=x=>20+Math.min(x,3600)/3600*300;$("pcV").textContent=k+" in 100";
+ const B={};v.forEach(x=>{const b=Math.floor(x/100);B[b]=(B[b]||0)+1});const mx=Math.max(...Object.values(B));
+ $("pcS").innerHTML=Object.entries(B).map(([b,n])=>{const h=Math.max(4,n/mx*90);return `<rect x="${X(b*100)}" y="${110-h}" width="7" height="${h}" fill="${b>=20?"var(--bad)":"var(--fill)"}"/>`}).join("")+`<path d="M20 110H320" stroke="currentColor"/>`+[0,1,2,3].map(s=>T(X(s*1000),128,s+"s")).join("")+T(170,146,"How long each visit took");$("pcS").setAttribute("aria-label",`${100-k} fast visits and ${k} slow ones`);
+ $("pcG").innerHTML=[["Average",m],["p50, the middle",P(50)],["p95",P(95)],["p99",P(99)]].map(r=>`<div><span>${r[0]}</span><b>${F(r[1])} ms</b></div>`).join("");
+ $("pcM").innerHTML=k==0?"Every visit is quick, so all the numbers agree.":k<2?"One visitor waited for seconds. Even p99 misses them. Only the slowest value of all would show it.":k<6?`The middle visit is still quick, but <b>p99</b> has jumped. The average only says ${F(m)}, which describes nobody's visit.`:"Now <b>p95</b> has jumped too. Someone who opens 20 pages will probably meet a slow one."}
+$("pcN").addEventListener("input",perc);
+
+/* polls */
+const NS=[25,50,100,400,1000,4000];let polls=[];
+function pollRun(){const n=NS[$("ciN").value];polls=Array.from({length:20},()=>{let c=0;for(let i=0;i<n;i++)c+=Math.random()<.55;const p=c/n;return[p,1.96*Math.sqrt(p*(1-p)/n)]});pollDraw()}
+function pollDraw(){const n=NS[$("ciN").value],X=p=>20+Math.max(0,Math.min(1,p))*300;$("ciV").textContent=F(n);let hit=0;
+ $("ciS").innerHTML=polls.map(([p,e],i)=>{const ok=Math.abs(p-.55)<=e;hit+=ok;const y=26+i*10,c=ok?"var(--blue)":"var(--bad)";return `<line x1="${X(p-e)}" x2="${X(p+e)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="3" ${ok?"":'stroke-dasharray="6 3"'}/><circle cx="${X(p)}" cy="${y}" r="4" fill="${c}"/>`}).join("")+`<line x1="${X(.55)}" x2="${X(.55)}" y1="18" y2="224" stroke="currentColor" stroke-width="2"/>`+T(X(.55),13,"truth: 55%")+[0,.25,.5,.75,1].map(p=>T(X(p),244,p*100+"%")).join("");
+ const e=1.96*Math.sqrt(.55*.45/n)*100;$("ciS").setAttribute("aria-label",`20 polls, ${hit} of them include 55%`);$("ciM").innerHTML=`<b>${hit} of 20</b> ranges include the truth${hit<20?`, and ${20-hit} missed (dashed)`:""}. Asking ${F(n)} people gives about <b>±${e.toFixed(1)} points</b>. These are 95% ranges, so on average 1 in 20 will miss.`}
+$("ciN").addEventListener("input",pollRun);$("ciR").addEventListener("click",pollRun);
+
+/* shuffle test: put k buyers into two groups of 200 at random */
+function shuffle(k,times){const D=[];for(let r=0;r<times;r++){let a=0,left=200,tot=400;for(let i=0;i<k;i++){if(Math.random()<left/tot){a++;left--}tot--}D.push(k-2*a)}return D}
+let AB=null;function ab(run){const a=+$("abA").value,b=+$("abB").value,g=Math.abs(b-a);$("abAV").textContent=a;$("abBV").textContent=b;if(!run){AB=null;$("abS").innerHTML=T(170,95,"Press Shuffle to test your gap");$("abM").innerHTML=`B sold ${b==a?"the same as A":`<b>${Math.abs(b-a)} ${b>a?"more":"fewer"}</b> than A`}: ${b/2}% against ${a/2}%.`;return}
+ AB=shuffle(a+b,1000);const X=d=>170+Math.max(-44,Math.min(44,d))*3.4,C={};AB.forEach(d=>C[d]=(C[d]||0)+1);const mx=Math.max(...Object.values(C)),n=AB.filter(d=>Math.abs(d)>=g).length;
+ $("abS").innerHTML=Object.entries(C).map(([d,c])=>`<rect x="${X(+d)-2.6}" y="${140-c/mx*110}" width="5.2" height="${c/mx*110}" fill="${Math.abs(d)>=g?"var(--bad)":"var(--fill)"}"/>`).join("")+`<path d="M16 140H324" stroke="currentColor"/>`+[-40,-20,0,20,40].map(d=>T(X(d),158,d>0?"+"+d:d<0?"−"+-d:0)).join("")+(g?`<path d="M${X(b-a)} 24V140" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>`+T(Math.max(40,Math.min(300,X(b-a))),17,"your gap"):"")+T(170,180,"How many more B sold, by luck alone");$("abS").setAttribute("aria-label",`${n} of 1,000 shuffles made a gap of ${g} or more`);
+ const p=n/1000;$("abM").innerHTML=`Luck alone made a gap of ${g} or more, either way, in <b>${F(n)} of 1,000</b> shuffles (red). ${p<.01?"That's rare, so this is strong evidence of a real difference.":p<.05?"That's fairly rare. It's worth running the test again to be sure.":"That happens often enough that you shouldn't trust this gap yet. Test more people."}`}
+["abA","abB"].forEach(i=>$(i).addEventListener("input",()=>ab()));$("abR").addEventListener("click",()=>ab(true));
+
+/* best line */
+const PT=[[14,18],[16,29],[17,25],[19,38],[21,37],[22,49],[24,48],[26,61],[28,60],[30,72]],SSE=(a,b)=>PT.reduce((s,[x,y])=>s+(y-a-b*x)**2,0);
+const mx=mean(PT.map(p=>p[0])),my=mean(PT.map(p=>p[1])),BB=PT.reduce((s,[x,y])=>s+(x-mx)*(y-my),0)/PT.reduce((s,[x])=>s+(x-mx)**2,0),BA=my-BB*mx;
+let best=false;function line(){/* the line is measured from 10 degrees, where the chart starts */
+ const s=best?BA+BB*10:+$("lnA").value,b=best?BB:+$("lnB").value/10,a=s-b*10,X=x=>40+(x-10)/25*285,Y=y=>190-Math.max(-5,Math.min(95,y))*1.9;$("lnAV").textContent=Math.round(s)+" sales at 10°";$("lnBV").textContent=b.toFixed(1)+" more sales for each degree";
+ $("lnS").innerHTML=`<path d="M40 10V190H325" fill="none" stroke="currentColor"/>`+[0,40,80].map(y=>T(34,Y(y)+5,y,"end")).join("")+[10,20,30].map(x=>T(X(x),208,x+"°")).join("")+PT.map(([x,y])=>`<line x1="${X(x)}" x2="${X(x)}" y1="${Y(y)}" y2="${Y(a+b*x)}" stroke="var(--bad)" stroke-width="2"/>`).join("")+`<line x1="${X(10)}" y1="${Y(a+b*10)}" x2="${X(33)}" y2="${Y(a+b*33)}" stroke="var(--blue)" stroke-width="3"/>`+PT.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="currentColor"/>`).join("")+T(182,226,"Temperature and ice creams sold");
+ const e=SSE(a,b),m=SSE(BA,BB);$("lnS").setAttribute("aria-label","Ten dots and a line");$("lnM").innerHTML=best?`<b>The best line: total ${Math.round(e)}.</b> No straight line does better. For 25 degrees it guesses about ${Math.round(a+b*25)} sales.`:`Squared misses add up to <b>${F(Math.round(e))}</b>. The best possible is ${Math.round(m)}. ${e<m*1.15?'<span class="ok">Very close.</span>':e<m*3?"Getting close.":"Keep going."}`}
+["lnA","lnB"].forEach(i=>$(i).addEventListener("input",()=>{best=false;line()}));$("lnR").addEventListener("click",()=>{best=true;$("lnA").value=Math.round(BA+BB*10);$("lnB").value=Math.round(BB*10);line()});
+
+/* twenty useless ideas: each p-value is a fair random number when nothing works */
+const ID="Bigger logo,Blue button,Green button,Round corners,New font,Cat photo,Dog photo,Shorter title,Longer title,More stars,Fewer stars,Pale page,Dark page,Free badge,Bold price,Thin price,Left menu,Right menu,Wave icon,Smile icon".split(",");let runs=0,wins=0;
+function many(r){const p=ID.map(()=>r?Math.random():null),w=p.filter(x=>x!==null&&x<.05).length;if(r){runs++;wins+=w}$("mnG").innerHTML=ID.map((n,i)=>`<div class="${p[i]!==null&&p[i]<.05?"hit":""}"><b>${n}</b>${p[i]===null?"not tested":p[i]<.05?"looks like a win":"no difference"}</div>`).join("");
+ $("mnM").innerHTML=r?`<b>${w} "winner${w==1?"":"s"}"</b> this time, and every one is luck. After ${runs} run${runs>1?"s":""} the average is ${(wins/runs).toFixed(1)} each time.`:"Press the button to test them all."}
+$("mnR").addEventListener("click",()=>many(true));
+PY.mount($("stE"),{code:`count = 0
+average = 0
+total = 0        # squared misses so far
+
+for value in [18, 20, 22, 35]:
+    count += 1
+    miss = value - average
+    average += miss / count
+    total += miss * (value - average)
+    print(count, round(average, 2))
+
+spread = (total / count) ** 0.5
+print("Spread:", round(spread, 2))`,rows:14,step:true});
+SITE.boot(()=>{bus(1);perc();pollRun();ab();line();many()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

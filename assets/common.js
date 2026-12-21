@@ -19,6 +19,7 @@ const TOPICS=[
  ["computational-thinking.html","Computational thinking","How to turn a messy problem into steps that a computer could follow.","Plan a party in pieces, guide a robot, trace a flowchart.","foundations"],
  ["binary-and-logic.html","Binary and logic","How computers count with 0 and 1, and how true-or-false rules become wiring and code.","Light bulbs to make numbers, and see one rule as a circuit, a gate and an if.","foundations"],
  ["maths-you-use.html","Maths you actually use","Clock maths, doubling, groups and one-way sums, all in pictures.","Turn a clock, sort friends into groups, and share a secret in public.","foundations"],
+ ["counting-and-chance.html","Counting and chance","How to count choices without listing them, and put a number on luck.","Flip coins, meet the birthday surprise, and see what a positive test really means.","foundations"],
  ["electricity.html","Electricity and switches","How electricity carries a 0 or a 1, and how a transistor works.","Save an LED from burning out, and add noise until the bits fail.","physical"],
  ["electronics.html","Electronics in the real world","How a small computer senses things and controls lights, locks and motors.","Connect a lock safely, turn heat into a number, and tune a thermostat.","physical"],
  ["gates-to-cpu.html","Gates to CPU","How logic gates stack up into a working computer.","Build an adder and step a tiny CPU through a program.","physical"],
@@ -42,6 +43,7 @@ const TOPICS=[
  ["search-engines.html","How search engines work","How pages are found, noted down and put in order.","Send out a crawler, search a tiny index, and let links vote.","connected"],
  ["14-databases.html","Databases","Where apps keep their data, and how they ask for it with SQL.","Build SQL queries, join tables, and crash a bank transfer safely.","data"],
  ["18-data-analysis.html","Data analysis","Turning raw data into answers: cleaning, summarising, charts and honest conclusions.","Clean a messy table, group sales into charts, spot misleading graphs, test correlation.","data"],
+ ["statistics.html","Statistics for computing","How to tell a real pattern from plain luck.","Compare two buses, run pretend polls, and shuffle an A/B test.","data"],
  ["17-software-dev.html","Building software","How teams plan, write, test and ship apps, with Git.","Use a Git simulator, run unit tests, push code through a CI/CD pipeline.","building"],
  ["backend.html","Backend development","The part of an app you never see: receiving requests, checking them and answering.","Send requests to a working API, break its checks, log in, read a server log.","building"],
  ["mobile-apps.html","Mobile apps","How phone apps are built, kept apart, checked and updated.","Choose how to build one, decide its permissions, and roll out an update safely.","building"],
@@ -57,7 +59,9 @@ return {PARTS,TOPICS}})();
 {
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"{}")||{}}catch(e){return {}}};
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-window.SAVE={read,write};
+/* a quiz counts as finished at 7 out of 10 or better */
+const PASS=.7,passed=q=>q?.best!=null&&q.best/q.bestOf>=PASS;
+window.SAVE={read,write,passed,PASS};
 const here=location.pathname.split("/").pop();
 
 /* remember the last lesson opened, for "Continue" on the home page */
@@ -112,19 +116,22 @@ window.mountQuiz=(Q,get,file)=>{
  const mix=()=>{order=Q.map(q=>{const o=q[1].map((_,j)=>j);for(let j=o.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[o[j],o[r]]=[o[r],o[j]]}return o})};
  mix();
  const save=()=>{const all=read("cs-quiz"),old=all[file]||{},a=get().quiz,n=Object.keys(a).length,r=Q.filter((q,i)=>a[i]===q[2]).length;
-  const rec={print,a,of:Q.length};
+  const rec={print,a,of:Q.length};if(old.earlier&&old.best==null)rec.earlier=old.earlier;
   if(old.best!=null){rec.best=old.best;rec.bestOf=old.bestOf}
   if(n==Q.length&&(rec.best==null||r/Q.length>=rec.best/rec.bestOf)){rec.best=r;rec.bestOf=Q.length}
   all[file]=rec;write("cs-quiz",all)};
  const score=()=>{const a=get().quiz,n=Object.keys(a).length,r=Q.filter((q,i)=>a[i]===q[2]).length,left=Q.length-n;
   $("score").textContent=`${r} of ${Q.length}`;
-  $("scoreMsg").textContent=left?`${left} question${left==1?"":"s"} left.`:r==Q.length?"Perfect score. You're ready for the next lesson.":r>=Q.length*.75?"Good job. Look back at any you missed, then move on.":"Worth another look at the examples above, then try again."};
+  $("scoreMsg").textContent=left?`${left} question${left==1?"":"s"} left.`:r==Q.length?"Perfect score. You're ready for the next lesson.":r>=Q.length*PASS?"Good job. Look back at any you missed, then move on.":`You need ${Math.ceil(Q.length*PASS)} to finish this quiz. Look at the examples above, then try again.`};
  const mark=(i,a)=>{const box=$("quiz").children[i],q=Q[i];
   box.querySelectorAll(".opts button").forEach(b=>{const j=+b.dataset.o;b.setAttribute("aria-disabled","true");if(j==q[2])b.classList.add("right");else if(j==a)b.classList.add("wrong")});
   box.querySelector(".why").innerHTML=`<b>${a==q[2]?"Correct.":"Not quite."}</b> ${q[3]}`};
  const paint=()=>{
   if(!$("quiz"))return;
-  if(!loaded){loaded=true;const s=read("cs-quiz")[file];if(s&&s.print==print&&s.a&&!Object.keys(get().quiz||{}).length)get().quiz=s.a}
+  if(!loaded){loaded=true;const all=read("cs-quiz");let s=all[file];
+   /* the questions have changed since this score was saved, so it no longer counts */
+   if(s&&s.print!=print){const earlier=s.best!=null?{best:s.best,of:s.bestOf}:s.earlier;s=all[file]={print,a:{},of:Q.length,earlier};write("cs-quiz",all)}
+   if(s&&s.print==print&&s.a&&!Object.keys(get().quiz||{}).length)get().quiz=s.a}
   $("quiz").innerHTML=Q.map((q,i)=>`<div class="q" role="group" aria-labelledby="qt${i}"><h3 id="qt${i}">${i+1}. ${q[0]}</h3><div class="opts">${order[i].map(j=>`<button type="button" data-q="${i}" data-o="${j}">${q[1][j]}</button>`).join("")}</div><div class="why" role="status"></div></div>`).join("");
   for(const [i,a] of Object.entries(get().quiz))if(Q[i])mark(+i,a);
   score()};

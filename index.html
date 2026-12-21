@@ -97,17 +97,17 @@
 const {$,esc,TOPICS}=SITE;
 const {PARTS}=COURSE;
 const quiz=SAVE.read("cs-quiz"),last=SAVE.read("cs-last").file;
-const state=f=>{const q=quiz[f];if(q?.best!=null)return `Best quiz score: ${q.best} of ${q.bestOf}`;const n=q?.a?Object.keys(q.a).length:0;return n?`Quiz started: ${n} of ${q.of} answered`:seen[f]?"Opened, quiz not tried yet":"Not opened yet"};
+const state=f=>{const q=quiz[f];if(q?.best!=null)return `Best quiz score: ${q.best} of ${q.bestOf}`+(SAVE.passed(q)?"":`. You need ${Math.ceil(q.bestOf*SAVE.PASS)} to finish it`);const n=q?.a?Object.keys(q.a).length:0;if(!n&&q?.earlier)return `This quiz has changed. Your earlier best was ${q.earlier.best} of ${q.earlier.of}`;return n?`Quiz started: ${n} of ${q.of} answered`:seen[f]?"Opened, quiz not tried yet":"Not opened yet"};
 {const t=TOPICS.findIndex(t=>t[0]==last);if(t>=0){$("go").href=last;$("go").textContent=`Continue: ${TOPICS[t][1]}`}}
 let seen={};try{seen=JSON.parse(localStorage.getItem("cs-visited")||"{}")}catch(e){}
-const own=k=>TOPICS.map((t,i)=>[t,i]).filter(([t])=>t[4]==k),done=l=>l.filter(([t])=>quiz[t[0]]?.best!=null).length;
+const own=k=>TOPICS.map((t,i)=>[t,i]).filter(([t])=>t[4]==k),done=l=>l.filter(([t])=>SAVE.passed(quiz[t[0]])).length;
 $("nL").textContent=TOPICS.length;
 /* strata: most advanced part on top, widening down to the first */
 $("ladder").innerHTML=PARTS.map(([k,name],i)=>{const l=own(k),d=done(l);
  return `<a href="#part-${k}" data-group="${k}" class="${i==PARTS.length-1?"top":i?"":"end"}" style="--w:${100-i*(innerWidth<600?1.6:4)}%"><b>${i+1}</b><span>${esc(name)}</span><small>${d?`${d} of ${l.length} done`:`${l.length} lesson${l.length==1?"":"s"}`}</small></a>`}).reverse().join("");
 $("groups").innerHTML=PARTS.map(([k,name,what],i)=>{const l=own(k);
  return `<section class="grp" id="part-${k}" data-group="${k}"><div><h3>${i+1}. ${esc(name)}</h3><p>${esc(what)}</p><p class="muted">${done(l)} of ${l.length} quizzes finished</p></div><div class="tcards">${l.map(([t,i])=>`<a class="tcard${seen[t[0]]?" seen":""}" href="${t[0]}"><span class="num">${i+1}</span><h4>${esc(t[1])}</h4><p>${esc(t[2])}</p><span class="do">${esc(t[3])}</span><span class="st">${state(t[0])}</span></a>`).join("")}</div></section>`}).join("");
-const n=TOPICS.filter(t=>quiz[t[0]]?.best!=null).length;
+const n=TOPICS.filter(t=>SAVE.passed(quiz[t[0]])).length;
 $("progTxt").textContent=`You've finished ${n} of ${TOPICS.length} quizzes on this device.`;$("progBar").style.width=(n/TOPICS.length*100)+"%";
 }
 </script>
