@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding text with patterns</title>
+<meta name="claude:search" content="Part of a beginner computer science course: regular expressions, a short way to describe a pattern in text. You type a pattern and see the matches light up, solve six small challenges, tidy messy data with Python, see where patterns let you down, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.rx{display:grid;gap:12px}.rx label{font-size:14px;font-weight:600;color:var(--soft)}
+.rx input,.rx textarea{width:100%;font:17px/1.5 var(--mono)}
+.rx textarea{min-height:120px;resize:vertical;background:var(--card);color:var(--ink);border:1px solid var(--edge);border-radius:10px;padding:10px 12px}
+.hits{white-space:pre-wrap;overflow-wrap:anywhere;font:17px/1.8 var(--mono);border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+.hits mark{background:var(--hi);color:#15161c;border-radius:3px;padding:2px 0;outline:1px solid #15161c}
+.bits{display:flex;flex-wrap:wrap;gap:6px}.bits button{font:600 17px var(--mono);white-space:pre}
+.tests{list-style:none;padding:0;margin:0;display:grid;gap:6px}.tests li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);font:16px var(--mono)}.tests span{font:600 14px var(--sans,inherit)}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="thinking">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Finding text with patterns</h1>
+<p>You can search a document for "07700 900123". But how do you search for <b>any phone number</b>? You need a way to say "five digits, a space, then six digits".</p>
+<p>That's a <a class="term" href="#words" data-g="regex">regular expression</a>, or <b>regex</b> for short. It looks like a cat walked over the keyboard, but it's built from a few small pieces. You'll learn them one at a time.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#first">Your first patterns</a><a href="#play">Six challenges</a><a href="#code">Use it in Python</a><a href="#greedy">Why it grabs too much</a><a href="#limits">When not to use one</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="first"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Light up the matches</h2>
+<div class="two">
+<div>
+<p>Most characters simply match themselves: <code>cat</code> finds "cat". A few are special. Pick a pattern, watch what lights up, then change it yourself.</p>
+<div class="row" id="rxB"></div>
+<p class="msg" id="rxM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel rx"><div><label for="rxP">Pattern</label><input id="rxP" spellcheck="false" autocapitalize="off" autocomplete="off"></div><div><label for="rxT">Text to search</label><textarea id="rxT" spellcheck="false" maxlength="400"></textarea></div><div class="hits" id="rxH" aria-live="polite"></div></div>
+</div>
+<h3 style="margin-top:26px">The pieces</h3>
+<table class="stack"><thead><tr><th>Piece</th><th>What it matches</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>\d</code></td><td>One digit, 0 to 9</td><td><code>\d\d</code> matches 42</td></tr>
+<tr><td><code>\w</code></td><td>One letter, digit or underscore</td><td><code>\w\w\w</code> matches cat</td></tr>
+<tr><td><code>.</code></td><td>Any one character</td><td><code>c.t</code> matches cat, cot and c9t</td></tr>
+<tr><td><code>[ab]</code></td><td>One character from the list</td><td><code>gr[ae]y</code> matches gray and grey</td></tr>
+<tr><td><code>+</code></td><td>One or more of the thing before it</td><td><code>\d+</code> matches 7 and 2026</td></tr>
+<tr><td><code>*</code></td><td>None, one or more</td><td><code>go*al</code> matches gal and goooal</td></tr>
+<tr><td><code>?</code></td><td>One or none, so it's optional</td><td><code>colou?r</code> matches color and colour</td></tr>
+<tr><td><code>{5}</code></td><td>Exactly that many</td><td><code>\d{5}</code> matches 07700</td></tr>
+<tr><td><code>^ $</code></td><td>The start and the end</td><td><code>^\d+$</code> means digits and nothing else</td></tr>
+<tr><td><code>\</code></td><td>Takes away a special meaning</td><td><code>\.</code> matches a real full stop</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="play"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Six small challenges</h2>
+<div class="two">
+<div>
+<div class="row" id="chB"></div>
+<p id="chQ" style="margin-top:16px;font-size:19px"></p>
+<div class="rx"><div><label for="chP">Your pattern must match the whole text</label><input id="chP" spellcheck="false" autocapitalize="off" autocomplete="off"></div></div>
+<div class="row" style="margin-top:12px"><button type="button" id="chH">Give me a hint</button><button type="button" id="chA">Show an answer</button></div>
+<p class="msg" id="chM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><ul class="tests" id="chT"></ul></div>
+</div>
+</div></section>
+
+<section class="band pale" id="code"><div class="in">
+<h2>Tidy messy data with Python</h2>
+<div class="two">
+<div>
+<p>People type the same thing in ten different ways. Here are four entries from a phone number box. The plan is short: <b>remove everything that isn't a digit</b>, then check the length.</p>
+<p>Python's tool for this is called <code>re</code>. These three do most of the work:</p>
+<ul><li><code>re.findall</code> gives you every match.</li><li><code>re.sub</code> swaps each match for something else.</li><li><code>re.fullmatch</code> checks that the <b>whole</b> text fits.</li></ul>
+<p>The <code>r</code> in front of the quotes means "leave my backslashes alone". Always use it for patterns.</p>
+</div>
+<div class="panel"><pre style="margin:0">import re
+
+rows = ["07700 900123", "(07700) 900-456",
+        "07700.900789", "call me"]
+
+for row in rows:
+    digits = re.sub(r"\D", "", row)
+    if re.fullmatch(r"\d{11}", digits):
+        print(digits)
+    else:
+        print("Check this one:", row)</pre><p class="muted" style="margin:12px 0 6px">What it prints</p><pre style="margin:0">07700900123
+07700900456
+07700900789
+Check this one: call me</pre><p class="muted" style="margin:10px 0 0"><code>\D</code> with a capital means "not a digit". These numbers come from a range kept for films and examples.</p></div>
+</div>
+<div class="cards">
+<div class="card"><h3>In a text editor</h3><p>In VS Code, open Find and click the <code>.*</code> button. Now you can find and replace by pattern across a whole project.</p></div>
+<div class="card"><h3>In the terminal</h3><p><code>grep</code> searches files by pattern. The Terminal lesson uses it to find errors in a log.</p></div>
+<div class="card"><h3>In spreadsheets</h3><p>Google Sheets has REGEXMATCH, REGEXEXTRACT and REGEXREPLACE. The spelling of some pieces varies a little between tools.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="greedy"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Why it grabs too much</h2>
+<div class="two">
+<div>
+<p>By default, <code>+</code> and <code>*</code> are <a class="term" href="#words" data-g="greedy">greedy</a>: they take as much as they can. Ask for "a quote, anything, a quote" and you get everything from the <b>first</b> quote to the <b>last</b>.</p>
+<p>Adding <code>?</code> makes them take as little as possible. Listing what's allowed is often better still: "anything that isn't a quote".</p>
+<div class="row" id="grB"></div>
+</div>
+<div class="panel"><div class="hits" id="grH"></div><p class="msg" id="grM" aria-live="polite" style="margin-top:12px"></p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="limits"><div class="in">
+<h2>When a pattern is the wrong tool</h2>
+<div class="cards" style="margin-top:0">
+<div class="card"><h3>Checking an email address</h3><p>The full rules are far stranger than people expect, and strict patterns turn away real addresses. Check that there's an @ with something on each side, then <b>send a message</b> to it. That's the only real test.</p></div>
+<div class="card"><h3>Reading HTML or JSON</h3><p>These have pieces inside pieces, to any depth. A classic regular expression can't keep count of that. Use the proper reader, such as <code>json.loads</code> in Python.</p></div>
+<div class="card"><h3>Judging what's true</h3><p><code>\d\d/\d\d/\d{4}</code> happily matches 99/99/2026. A pattern checks the shape, not whether the date exists.</p></div>
+</div>
+<div class="two" style="margin-top:24px">
+<div>
+<h3>The pattern that never finishes</h3>
+<p>Many tools try one way to split up the text, then go back and try another. That's called <a class="term" href="#words" data-g="backtrack">backtracking</a>. With a pattern like <code>(a+)+b</code>, which puts a repeat inside a repeat, the number of ways can double with every extra letter.</p>
+<label for="btN"><b>Text:</b> <span id="btV"></span> letters "a", and no "b"</label><input type="range" id="btN" min="5" max="40" value="20" style="width:100%">
+</div>
+<div class="panel"><p class="msg" id="btM" aria-live="polite" style="margin:0"></p></div>
+</div>
+<p style="margin-top:14px">In July 2019, one pattern like this used up the processors at Cloudflare, a company that sits in front of many websites, and large parts of the web showed errors for about half an hour. So avoid a repeat inside a repeat, limit how long the text can be, or use a tool that doesn't backtrack.</p>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://docs.python.org/3/howto/regex.html">Python, regular expression how-to</a>; <a href="https://developer.mozilla.org/docs/Web/JavaScript/Guide/Regular_expressions">MDN, regular expressions</a>; <a href="https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/">Cloudflare, details of the July 2019 outage</a>; <a href="https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama">Ofcom, phone numbers for drama</a>.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"regex.html",
+gl:[
+["regex","Regular expression (regex)","A short description of a pattern in text.","\"A word that starts with B and has five letters\", as in a crossword.","\\d+ means one or more digits"],
+["match","Match","A piece of text that fits the pattern.","A key that fits the lock.","2026 matches \\d+"],
+["char","Character","One letter, digit, space or symbol.","One bead on a string.","a, 7, @, space"],
+["escape","Escape","Putting a backslash in front of a special character so that it means itself.","Saying \"the word 'stop'\", not telling someone to stop.","\\. is a real full stop"],
+["greedy","Greedy","Taking as much text as possible while still matching.","Someone who fills their plate at a buffet.","\".+\" runs to the last quote"],
+["backtrack","Backtracking","Going back to try another way when a match fails.","Trying another turning in a maze.","Can be very slow with a repeat inside a repeat"]
+],
+quiz:[
+["What does \\d match?",["The letter d","Any one digit","A whole number of any length","A dot"],1,"One digit. Use \\d+ for one or more."],
+["Which text does colou?r match?",["Only colour","Only color","Both color and colour","colouur"],2,"The ? makes the u optional."],
+["What does the + mean in \\d+?",["Add the numbers","One or more digits","Exactly one digit","A plus sign"],1,"It repeats the thing just before it."],
+["You want to match a real full stop. What do you write?",[".","\\.","[^.]","dot"],1,"On its own, a dot means any character. The backslash takes away that meaning."],
+["What does ^\\d{4}$ match?",["Any text with four digits in it somewhere","Exactly four digits and nothing else","Four letters","The number 4"],1,"^ is the start and $ is the end, so nothing else fits."],
+["Which does gr[ae]y NOT match?",["gray","grey","graey","All of them match"],2,"Square brackets stand for one character, not two."],
+["Why does \".+\" grab too much?",["It's broken","+ takes as much as it can, so it runs to the last quote","Quotes are special","It only works in Python"],1,"It's greedy. Use \".+?\" or \"[^\"]+\"."],
+["What's the best way to check that an email address is real?",["A very long pattern","Count the letters","Send a message to it","Check that it ends in .com"],2,"A pattern only checks the shape."],
+["The pattern \\d\\d/\\d\\d/\\d{4} matches 99/99/2026. Why?",["It's a real date","It checks the shape, not the meaning","There's a bug in the tool","2026 is special"],1,"Turn it into a real date in code to check that it exists."],
+["Which pattern could take a very long time on some text?",["cat","\\d{5}","(a+)+b","^a"],2,"It has a repeat inside a repeat, so there can be a huge number of ways to try."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* a repeat inside a repeated group, or a repeated choice, can run for ages, so the page refuses it */
+const risky=p=>{const q=p.replace(/\\./g,"x").replace(/\[[^\]]*\]/g,"x");return /\([^()]*([+*]|\{\d*,|\|)[^()]*\)\s*([+*]|\{)/.test(q)||/\)[+*?]*\)\s*[+*{]/.test(q)||(q.match(/[+*]/g)||[]).length>5||/\\[1-9]/.test(p)};
+function build(p,fl){if(!p)return{e:"Type a pattern."};if(p.length>80)return{e:"That pattern is too long for this page."};if(risky(p))return{e:"This page won't run that one. It has a repeat inside a repeat, or too many repeats. The last section explains why."};try{return{r:new RegExp(p,fl)}}catch{return{e:"That pattern isn't finished yet. Check the brackets."}}}
+function paint(p,t){const b=build(p,"gm");if(b.e)return{h:esc(t),n:-1,e:b.e};let h="",at=0,n=0,m;while((m=b.r.exec(t))){if(m[0]===""){b.r.lastIndex++;if(b.r.lastIndex>t.length)break;continue}h+=esc(t.slice(at,m.index))+`<mark>${esc(m[0])}</mark>`;at=m.index+m[0].length;n++}return{h:h+esc(t.slice(at)),n}}
+
+/* tester */
+const TXT="Order 1042 for Sam, 3 mugs, 07700 900123\nOrder 1043 for Bea, 12 cats, 07700 900456\nA grey cat, a gray cat, and a cot. Colour or color?";
+const EX=[["cat","Plain letters match themselves. Notice that it also finds the \"cat\" inside \"cats\"."],["\\d","One digit at a time. Each digit is its own match."],["\\d+","One or more digits together. Now whole numbers light up."],["\\d{5} \\d{6}","Five digits, a space, six digits. That's a phone number, and the order numbers are left alone."],["c.t","The dot stands for any one character, so it finds both cat and cot."],["gr[ae]y","Either letter in the brackets will do."],["[Cc]olou?r","A big or small C, and the u is optional."]];
+let note="";function test(){const r=paint($("rxP").value,$("rxT").value);$("rxH").innerHTML=r.h||"&nbsp;";$("rxM").innerHTML=r.n<0?`<span class="no">${esc(r.e)}</span>`:`<b>${r.n} match${r.n==1?"":"es"}.</b> ${note}`}
+btns("rxB",EX.map(e=>e[0]),i=>{on("rxB",i);$("rxP").value=EX[i][0];note=EX[i][1];test()});["rxP","rxT"].forEach(i=>$(i).addEventListener("input",()=>{on("rxB",-1);note="";test()}));
+
+/* challenges */
+const CH=[["Match a three-digit number.",["123","007","940"],["12","1234","12a"],"\\d matches one digit. You need three of them, or a number in curly brackets.","\\d{3}"],
+["Match \"file\" followed by a number of any length.",["file1","file27","file2026"],["file","files","myfile1"],"Write the word file, then one or more digits.","file\\d+"],
+["Match both spellings: \"organise\" and \"organize\".",["organise","organize"],["organice","organie","organisze"],"Square brackets hold the choices for one letter.","organi[sz]e"],
+["Match a time such as 09:30.",["09:30","23:59","00:00"],["9:30","09.30","09:3"],"Two digits, a colon, two digits.","\\d\\d:\\d\\d"],
+["Match a price in pounds. The pence are optional.",["£5","£12.50","£100"],["5","£","£5.5","£5.500"],"Put the full stop and two digits in round brackets, with a ? after them. The stop needs a backslash.","£\\d+(\\.\\d{2})?"],
+["Match a username: 3 to 10 characters, letters, digits or underscores.",["sam","bea_99","x1y2z3"],["me","much_too_long","sam smith","a-b-c"],"\\w covers letters, digits and underscores. {3,10} means from 3 to 10.","\\w{3,10}"]];
+let ci=0;const cdone=new Set(),mine={};
+function chal(){const c=CH[ci],p=$("chP").value,b=p?build(p,""):{e:""};let okN=0;const R=b.r?build("^(?:"+p+")$",""):b,row=(t,want)=>{const g=R.r?R.r.test(t):null,ok=g===want;if(ok)okN++;return `<li>${esc(t)}<span class="${g===null?"muted":ok?"ok":"no"}">${want?"should match":"should not match"}${g===null?"":ok?": right":": wrong"}</span></li>`};
+ $("chT").innerHTML=c[1].map(t=>row(t,true)).join("")+c[2].map(t=>row(t,false)).join("");const all=c[1].length+c[2].length;if(okN==all&&b.r)cdone.add(ci);
+ $("chM").innerHTML=!p?"Type a pattern and watch the list.":!R.r?`<span class="no">${esc(R.e||b.e)}</span>`:okN==all?`<span class="ok">Solved.</span> ${cdone.size==CH.length?"That's all six.":"Try the next one."}`:`${okN} of ${all} right so far.`}
+const go=i=>{ci=i;on("chB",i);$("chQ").textContent=CH[i][0];$("chP").value=mine[i]||"";chal()};btns("chB",CH.map((c,i)=>String(i+1)),go);
+$("chP").addEventListener("input",()=>{mine[ci]=$("chP").value;chal()});$("chH").addEventListener("click",()=>{$("chM").textContent=CH[ci][3]});$("chA").addEventListener("click",()=>{$("chP").value=mine[ci]=CH[ci][4];chal()});
+
+/* greedy */
+const GT='She said "hello" and he said "goodbye" to them.',GR=[['".+"',"Greedy. One long match, from the first quote to the last."],['".+?"',"With the ?, it stops at the first closing quote it can. Two matches."],['"[^"]+"',"A quote, then anything that isn't a quote, then a quote. Two matches, and it can't run past the end. The ^ inside brackets means \"not\"."]];
+const gr=i=>{on("grB",i);const r=paint(GR[i][0],GT);$("grH").innerHTML=r.h;$("grM").innerHTML=GR[i][1]};btns("grB",GR.map(g=>g[0]),gr);
+
+/* backtracking: 2^(n-1) ways to cut n letters into groups */
+function bt(){const n=+$("btN").value,w=2**(n-1),s=w/1e7;$("btV").textContent=n;$("btM").innerHTML=`There are <b>${w.toLocaleString("en-GB")}</b> ways to cut ${n} letters into groups. A simple tool may try them all before it gives up.<br><br>At 10 million tries a second, that's <b>${s<1?"under a second":s<120?Math.round(s)+" seconds":s<7200?Math.round(s/60)+" minutes":s<172800?Math.round(s/3600)+" hours":Math.round(s/86400)+" days"}</b>.`}
+$("btN").addEventListener("input",bt);
+SITE.boot(()=>{$("rxT").value=TXT;on("rxB",2);$("rxP").value=EX[2][0];note=EX[2][1];test();go(0);gr(0);bt()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

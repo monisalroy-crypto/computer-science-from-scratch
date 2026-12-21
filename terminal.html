@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The terminal, scripts, SSH and cron</title>
+<meta name="claude:search" content="Part of a beginner computer science course: control a computer by typing. You practise in a safe terminal on the page, join small commands together with pipes, save results to files, use variables, write a small script, control a computer far away with SSH, set jobs to run by themselves with cron, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.tty{background:#0b0c10;color:#e6e9f5;border-radius:12px;padding:14px;font:15px/1.55 var(--mono)}
+.tty .log{height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.tty .log b{color:#9fd8ff;font-weight:600}
+.tty form{display:flex;gap:8px;align-items:center;margin-top:10px;border-top:1px solid #383b47;padding-top:10px}
+.tty label{color:#9fd8ff;white-space:nowrap}
+.tty input{flex:1;min-width:0;background:transparent;border:0;color:#fff;font:inherit;min-height:44px;padding:0 6px}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.slots label{font-size:13px;font-weight:600;display:grid;gap:4px;align-content:end}.slots input{width:100%;font:600 18px var(--mono);text-align:center;padding:8px 2px}
+@media(max-width:480px){.slots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.goals{list-style:none;padding:0;margin:0;display:grid;gap:8px}.goals li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);font-size:16px}.goals .done{border-color:var(--good)}.goals .done b::after{content:" Done";color:var(--good)}
+.anat{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.anat button{font:600 18px var(--mono)}
+.pipe{display:grid;gap:10px}.pipe>div{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 12px}.pipe pre{margin:8px 0 0;max-height:190px;overflow:auto}.pipe code{font-weight:600}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="system">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>The terminal, scripts, SSH and cron</h1>
+<p>Before windows and icons, people controlled computers by <b>typing</b>. They still do, because for many jobs it's faster. Renaming 500 photos by hand takes an afternoon. In a terminal, it can be one line.</p>
+<p>It looks mysterious, but it's a conversation: you type a line, the computer answers. You'll also learn to type on a computer that's far away (SSH), and to have jobs run while you sleep (cron). The terminal on this page is a safe copy. Nothing you type here can touch your real files.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">Anatomy of a command</a><a href="#try">Practice terminal</a><a href="#pipes">Joining commands</a><a href="#vars">Variables and PATH</a><a href="#ssh">A computer far away: SSH</a><a href="#script">Your first script</a><a href="#cron">Jobs on a timer: cron</a><a href="#safe">Dangers and limits</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="what"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Every command has the same shape</h2>
+<div class="two">
+<div>
+<p>The <a class="term" href="#words" data-g="terminal">terminal</a> is the window. The <a class="term" href="#words" data-g="shell">shell</a> is the program inside it that reads what you type and runs it.</p>
+<p>Most commands read like a short order: <b>do this, in this way, to that</b>. Tap each part.</p>
+<div class="anat" id="anB"></div>
+<p class="msg" id="anM" aria-live="polite"></p>
+</div>
+<div class="panel"><h3>The six you'll use most</h3>
+<table class="ttab"><tbody>
+<tr><td><code>pwd</code></td><td>Where am I?</td></tr><tr><td><code>ls</code></td><td>What's in here?</td></tr><tr><td><code>cd photos</code></td><td>Go into the photos folder</td></tr><tr><td><code>cd ..</code></td><td>Go back up one folder</td></tr><tr><td><code>cat notes.txt</code></td><td>Show me this file</td></tr><tr><td><code>help</code></td><td>What can I type?</td></tr>
+</tbody></table></div>
+</div>
+</div></section>
+
+<section class="band" id="try"><div class="in">
+<h2>Your turn: a safe place to practise</h2>
+<p>Type a command and press Enter. You're in the home folder of a small online shop. Work through the jobs, or just explore.</p>
+<div class="two">
+<div class="tty"><div class="log" id="tLog" tabindex="0" role="log" aria-label="Terminal output"></div><form id="tForm"><label for="tIn" id="tCwd">~ $</label><input id="tIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command"></form></div>
+<div><ol class="goals" id="tGoals"></ol><div class="row" style="margin-top:12px"><button type="button" id="tShow">Show me the next one</button><button type="button" id="tReset">Start over</button></div><p class="msg" id="tMsg" aria-live="polite" style="margin-top:10px"></p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="pipes"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Small tools, joined together</h2>
+<div class="two">
+<div>
+<p>Each command does one small job. The clever part is the <a class="term" href="#words" data-g="pipe">pipe</a>, written <code>|</code>. It sends one command's answer straight into the next, like a line of people passing a bucket.</p>
+<p>The question: <b>which product did we sell most often?</b> Add one step at a time and read what comes out.</p>
+<div id="ppStep"></div>
+<p style="margin-top:16px">Two more symbols deal with files. <code>&gt;</code> saves the answer to a file, <b>replacing whatever was in it</b>. <code>&gt;&gt;</code> adds to the end instead.</p>
+</div>
+<div class="panel"><div class="pipe" id="ppV" aria-live="polite"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="vars"><div class="in">
+<h2>Variables, and how it finds commands</h2>
+<div class="two">
+<div>
+<p>The shell can remember values, like a program does. Set one with <code>NAME=Sam</code>, with <b>no spaces</b> around the equals sign. Use it with a dollar sign: <code>echo "Hello $NAME"</code>.</p>
+<p>Some are already set for you. They're called <a class="term" href="#words" data-g="envvar">environment variables</a>. Programs read them for settings, such as which database to use. Passwords and keys are often passed this way, so they don't have to be written in the code.</p>
+</div>
+<div class="panel"><h3>Why does it say "command not found"?</h3>
+<p>When you type <code>python</code>, the shell looks for a program with that name in a list of folders. The list is kept in a variable called <b>PATH</b>. If the program isn't in any of them, you get "command not found".</p>
+<p>So the message usually means one of three things: you mistyped it, it isn't installed, or its folder isn't in the list.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="ssh"><div class="in">
+<h2>Type on a computer far away: SSH</h2>
+<div class="two">
+<div>
+<p>Most servers have no screen and no keyboard. They sit in a building you'll never visit. <a class="term" href="#words" data-g="ssh">SSH</a> lets you open a terminal on one of them from your own desk. Everything you type is scrambled on the way, so nobody in between can read it.</p>
+<p>The command says who you are and which computer you want: <code>ssh you@shop.example</code></p>
+<div id="shStep"></div>
+</div>
+<div class="tty"><div class="log" id="shV" style="height:auto;min-height:260px" aria-live="polite"></div></div>
+</div>
+<h3 style="margin-top:26px">Keys are better than passwords</h3>
+<p>You can log in with a password, but programs all over the internet try to guess them day and night. A <a class="term" href="#words" data-g="sshkey">key pair</a> is far harder to break. It's two files that belong together:</p>
+<div class="cards">
+<div class="card"><h3>The private key</h3><p>Stays on your computer. <b>Never send it to anyone</b>, and never put it in your code. Protect it with a passphrase.</p></div>
+<div class="card"><h3>The public key</h3><p>Goes on the server. It's safe to share. The server uses it to check that you hold the private one, and the private key never leaves your computer.</p></div>
+<div class="card"><h3>Three commands</h3><p><code>ssh-keygen</code> makes the pair. <code>ssh-copy-id you@shop.example</code> puts the public half on the server. <code>scp notes.txt you@shop.example:</code> copies a file there.</p></div>
+</div>
+<div class="note"><b>If SSH warns that a server's identity has changed, stop.</b> Perhaps the server was rebuilt. Perhaps someone is pretending to be it. Ask the person who runs it before you carry on.</div>
+</div></section>
+
+<section class="band" id="script"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Save the steps, and it's a script</h2>
+<p>A <a class="term" href="#words" data-g="script">shell script</a> is a text file with commands in it, one per line. Run the file and it does them all. This one counts how often a word appears in the shop's log and saves a short report.</p>
+<div class="two">
+<div class="panel"><pre id="scP" style="margin:0"></pre></div>
+<div><div id="scStep"></div><h3 style="margin-top:20px">Run it</h3><div class="row" id="scB"></div><pre id="scO" aria-live="polite" style="margin-top:12px;min-height:80px"></pre></div>
+</div>
+</div></section>
+
+<section class="band pale" id="cron"><div class="in">
+<h2>Run it while you sleep: cron</h2>
+<div class="two">
+<div>
+<p>Now that the job is a script, a computer can start it for you. On Linux and Mac, a program called <a class="term" href="#words" data-g="cron">cron</a> checks once a minute whether anything is due. You give it a timetable, one line per job.</p>
+<p>Each line has <b>five time slots</b>, and then the command. A star means "every". Pick an example, or change the slots yourself.</p>
+<div class="row" id="crB"></div>
+<pre style="margin-top:14px" id="crL"></pre>
+</div>
+<div class="panel"><div class="slots" id="crF"></div><p class="msg" id="crM" aria-live="polite" style="margin-top:12px"></p><p class="muted" style="margin:10px 0 4px">The next five runs, by your clock</p><ol id="crN" style="margin:0"></ol></div>
+</div>
+<p style="margin-top:16px">Type <code>crontab -e</code> to edit your timetable and <code>crontab -l</code> to see it. The same five slots turn up in many cloud services.</p>
+<table class="stack"><thead><tr><th>Why didn't my job run?</th><th>What to do</th></tr></thead><tbody>
+<tr><td>The computer was off or asleep. Cron doesn't catch up on what it missed</td><td>Put important jobs on a server that's always on</td></tr>
+<tr><td>It works when you type it, but not in cron. Cron starts with fewer settings, so it may not find your programs</td><td>Write the full path, such as <code>/home/you/report.sh</code></td></tr>
+<tr><td>It failed and nobody noticed</td><td>Save what it says: add <code>&gt;&gt; report.log 2&gt;&amp;1</code> to the end. That keeps the errors too</td></tr>
+<tr><td>It ran at the wrong hour</td><td>Check the server's time zone. Many servers use UTC</td></tr>
+<tr><td>Two copies ran at once</td><td>A slow job was still going when the next one began. Leave more time, or have the script check first</td></tr>
+</tbody></table>
+<p>On Windows, the built-in tool for this is Task Scheduler. On a Mac, cron works, but Apple's own tool is called launchd.</p>
+</div></section>
+
+<section class="band" id="safe"><div class="in">
+<h2>Powerful, so be careful</h2>
+<table class="stack"><thead><tr><th>Watch out for</th><th>What happens</th><th>What to do</th></tr></thead><tbody>
+<tr><td><code>rm</code></td><td>Deletes at once. There's no recycle bin</td><td>Run <code>ls</code> with the same names first, to see what you'd lose</td></tr>
+<tr><td>Spaces in names</td><td><code>rm my file.txt</code> means two files, "my" and "file.txt"</td><td>Put quotes round it: <code>rm "my file.txt"</code></td></tr>
+<tr><td><code>&gt;</code></td><td>Replaces the whole file without asking</td><td>Use <code>&gt;&gt;</code> to add to the end</td></tr>
+<tr><td>Commands from the internet</td><td>One line can delete files or install something nasty</td><td>Never paste a line you can't explain. Scam pages ask you to do exactly this</td></tr>
+<tr><td><code>sudo</code></td><td>Runs as the administrator, with nothing to stop you</td><td>Only use it when you know why it's needed</td></tr>
+<tr><td>A script that fails halfway</td><td>By default it carries on with the next line</td><td>Put <code>set -e</code> at the top, so that it stops at the first failure</td></tr>
+</tbody></table>
+<div class="cards">
+<div class="card"><h3>On Mac or Linux</h3><p>Open the app called Terminal. The commands in this lesson work there. Your file names will be different, of course.</p></div>
+<div class="card"><h3>On Windows</h3><p>The built-in shell is PowerShell. <code>cd</code>, <code>ls</code> and <code>cat</code> work, but <code>grep</code> and others don't. To use this lesson's commands, install WSL, which runs Linux inside Windows.</p></div>
+<div class="card"><h3>When not to use a script</h3><p>Shell scripts are great for moving files and joining tools. Once you need lots of decisions or tricky data, Python is easier to read and to fix.</p></div>
+</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://www.gnu.org/software/bash/manual/bash.html">GNU Bash manual</a>; <a href="https://www.gnu.org/software/coreutils/manual/coreutils.html">GNU Coreutils manual</a>; <a href="https://swcarpentry.github.io/shell-novice/">Software Carpentry, The Unix Shell</a>; <a href="https://learn.microsoft.com/windows/wsl/install">Microsoft, install WSL</a>; <a href="https://man.openbsd.org/ssh.1">OpenSSH manual</a>; <a href="https://man7.org/linux/man-pages/man5/crontab.5.html">crontab manual</a>. The practice terminal is a small imitation with about 25 commands.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"terminal.html",
+gl:[
+["terminal","Terminal","A window where you control the computer by typing.","A text chat with your computer.","Terminal on a Mac, Windows Terminal"],
+["shell","Shell","The program that reads what you type and runs it.","A waiter who takes your order to the kitchen.","bash, zsh, PowerShell"],
+["option","Option (flag)","An extra that changes how a command works. It usually starts with a dash.","\"No ice, please.\"","ls -l shows more detail"],
+["argument","Argument","What the command should work on.","The dish you're ordering.","notes.txt in cat notes.txt"],
+["pipe","Pipe ( | )","Sends one command's output into the next command.","A line of people passing a bucket.","sort names.txt | head"],
+["envvar","Environment variable","A named setting that the shell keeps and passes to programs.","A note pinned up for all the staff to read.","HOME, PATH"],
+["script","Shell script","A text file of commands that runs from top to bottom.","A recipe card.","report.sh"],
+["ssh","SSH","Short for Secure Shell. It opens a terminal on another computer, over a scrambled connection.","A private phone line to a machine in another city.","ssh you@shop.example"],
+["sshkey","SSH key pair","Two matching files that prove who you are. The private one stays with you, and the public one goes on the server.","A key you keep, and a lock you can hand out.","id_ed25519 and id_ed25519.pub"],
+["cron","Cron job","A command that the computer starts by itself at set times.","An alarm clock that does the job as well as ringing.","0 2 * * * means 2 every morning"],
+["log","Log file","A file where a program writes down what it did and when.","A ship's diary.","log.txt"]
+],
+quiz:[
+["What does cd photos do?",["Copies the photos","Moves you into the photos folder","Deletes the photos","Shows the photos"],1,"cd is short for change directory. A directory is a folder."],
+["What does the | symbol do?",["Stops a command","Sends one command's output into the next","Deletes a line","Saves to a file"],1,"It's called a pipe."],
+["You type echo hello > diary.txt and diary.txt already had 10 pages in it. What's in it now?",["10 pages and then hello","Only hello","Nothing","An error"],1,"One > replaces the file. Use >> to add to the end."],
+["Which command finds the lines that contain ERROR?",["ls ERROR","cd ERROR log.txt","grep ERROR log.txt","cat ERROR"],2,"grep prints the lines that match."],
+["You see \"pithon: command not found\". What's the most likely cause?",["A virus","The internet is down","It's spelt wrong","The disk is full"],2,"The shell looked for a program with that exact name and found none."],
+["Which line sets a variable properly?",["NAME = Sam","NAME=Sam","$NAME=Sam","set NAME to Sam"],1,"There are no spaces around the equals sign, and no dollar sign when you set it."],
+["Why sort before uniq -c?",["To make it look nice","uniq only counts repeats that are next to each other","sort is faster","You don't need to"],1,"Sorting puts the same words side by side, so they can be counted."],
+["What's the danger with rm?",["It's slow","It only works at night","There's no recycle bin, so the file is gone","It needs the internet"],2,"Check with ls first."],
+["A web page says \"paste this line into your terminal to prove you're human\". What should you do?",["Paste it quickly","Close the page","Paste it twice","Paste it with sudo"],1,"No real check works like that. It's a common trick for getting people to install something harmful."],
+["What does ssh you@shop.example do?",["Sends an email","Opens a terminal on another computer, over a scrambled connection","Downloads a website","Deletes a user"],1,"It's how people look after servers they never see."],
+["Which file may you give to a server or a colleague?",["The private key","The public key","Both","Neither"],1,"The private key never leaves your computer."],
+["What does 0 2 * * * mean in cron?",["Every 2 minutes","At 2 in the morning, every day","On the 2nd of each month","Twice a day"],1,"Minute 0, hour 2, and every day, month and weekday."],
+["A cron job works when you type it but not at night. What's a likely reason?",["Cron is tired","Cron starts with fewer settings, so it can't find a program","It only works on Sundays","The script is too short"],1,"Write full paths, and save the errors in a log file."],
+["What is a shell script?",["A drawing of a shell","A text file of commands that run in order","A type of screen","A password"],1,"Write the steps once, and run them whenever you like."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/shell.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${n}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+const FILES={
+"notes.txt":"buy boxes\ncall the printer\nbuy tape\ncall the printer\n",
+"orders.csv":"1001,mug,8\n1002,tea,4\n1003,mug,8\n1004,poster,12\n1005,mug,8\n1006,tea,4\n1007,socks,6\n1008,tea,4\n1009,mug,8\n",
+"log.txt":"2026-12-01 INFO shop opened\n2026-12-01 INFO order 1001\n2026-12-01 ERROR card declined\n2026-12-02 INFO order 1002\n2026-12-02 WARNING slow page\n2026-12-03 ERROR printer offline\n2026-12-03 INFO order 1003\n2026-12-04 ERROR card declined\n",
+"report.sh":"# count a word in the shop's log\nWORD=$1\nCOUNT_FILE=report.txt\necho \"Lines with $WORD:\" > $COUNT_FILE\ngrep -c \"$WORD\" log.txt >> $COUNT_FILE\ngrep \"$WORD\" log.txt | tail -n 1 >> $COUNT_FILE\ncat $COUNT_FILE\n",
+"photos/cat.jpg":"(a picture)\n","photos/beach.jpg":"(a picture)\n"
+};
+
+/* anatomy */
+const AN=[["head","<b>The command.</b> What to do. <code>head</code> shows the start of a file."],["-n 3","<b>An option.</b> How to do it. Here it means \"3 lines\". Options usually start with a dash."],["log.txt","<b>The argument.</b> What to do it to. Here it's a file called log.txt."]];
+btns("anB",AN.map(a=>a[0]),i=>{on("anB",i);$("anM").innerHTML=AN[i][1]});
+
+/* practice terminal */
+let sh=SHELL.make(FILES),done=new Set();
+const G=[["See what's in this folder.","ls",(c,o)=>/^ls\b/.test(c)&&o.includes("log.txt")],["Read the notes.","cat notes.txt",(c,o)=>o.includes("buy boxes")&&!/^(ls|echo)/.test(c)],["Find the problems: show the lines in log.txt that say ERROR.","grep ERROR log.txt",(c,o)=>o.includes("printer offline")&&!o.includes("INFO")],["Count the orders in orders.csv.","wc -l orders.csv",(c,o)=>/^wc\b|\|\s*wc\b/.test(c)&&/\b9\b/.test(o)],["Save the ERROR lines in a new file called errors.txt.","grep ERROR log.txt > errors.txt",()=>{const t=sh.read("~/errors.txt")||"";return t.includes("printer offline")&&!t.includes("INFO")}],["Make a folder called backup and copy notes.txt into it.","mkdir backup && cp notes.txt backup",()=>(sh.read("~/backup/notes.txt")||"").includes("boxes")]];
+function goals(){$("tGoals").innerHTML=G.map((g,i)=>`<li class="${done.has(i)?"done":""}"><b>${i+1}.</b> ${g[0]}</li>`).join("");$("tCwd").textContent=sh.cwd()+" $"}
+function say(c,o,p){const l=$("tLog");l.insertAdjacentHTML("beforeend",`<div><b>${esc(p)} $</b> ${esc(c)}</div>${o?`<div>${esc(o)}</div>`:""}`);while(l.children.length>200)l.firstChild.remove();l.scrollTop=l.scrollHeight}
+function enter(c){const p=sh.cwd(),o=sh.run(c);say(c,o,p);const n=done.size;G.forEach((g,i)=>{if(!done.has(i)&&g[2](c.trim(),o))done.add(i)});goals();$("tMsg").innerHTML=done.size==G.length?'<span class="ok">All six done.</span> You can now find your way round a real terminal.':done.size>n?'<span class="ok">That\'s it.</span>':!o.trim()&&!/^cd\b/.test(c)&&c.trim()?"No answer usually means it worked.":""}
+const past=[];let pi=0;
+$("tForm").addEventListener("submit",e=>{e.preventDefault();const c=$("tIn").value;if(!c.trim())return;past.push(c);pi=past.length;$("tIn").value="";enter(c)});
+$("tIn").addEventListener("keydown",e=>{if(e.key=="ArrowUp"||e.key=="ArrowDown"){pi=Math.max(0,Math.min(past.length,pi+(e.key=="ArrowUp"?-1:1)));$("tIn").value=past[pi]||"";e.preventDefault()}});
+$("tShow").addEventListener("click",()=>{const i=G.findIndex((g,i)=>!done.has(i));if(i<0)return;if(sh.cwd()!="~")enter("cd ~");enter(G[i][1])});
+const again=()=>{sh=SHELL.make(FILES);done=new Set();$("tLog").innerHTML="<div>Practice terminal. Type help to see the commands.</div>";$("tMsg").textContent="";goals()};$("tReset").addEventListener("click",again);
+
+/* pipes */
+const PP=[["cut -d , -f 2 orders.csv","Each line looks like 1001,mug,8. Take only the second column, using the comma to split."],["sort","Put the same products next to each other."],["uniq -c","Squash repeats into one line and count them."],["sort -rn","Sort by number, biggest first."],["head -n 1","Keep only the top line. There's your answer: mugs."]];
+const psh=SHELL.make(FILES);
+stepper("ppStep",PP.map((p,i)=>({t:`<code>${esc(p[0])}</code><br>${p[1]}`,i})),s=>{const c=PP.slice(0,s.i+1).map(p=>p[0]);$("ppV").innerHTML=`<div>You'd type<pre>${esc(c.join(" | "))}</pre></div><div>What comes out<pre>${esc(psh.run(c.join(" | ")))}</pre></div>`});
+
+/* script */
+const SL=FILES["report.sh"].trimEnd().split("\n"),SX=[[0,"Lines that start with # are notes for people. The shell skips them."],[1,"<code>$1</code> is the first word you type after the script's name. Now the same script works for any word."],[2,"Keep the file name in one place, so it's easy to change."],[3,"<code>&gt;</code> starts a fresh report with a title."],[4,"<code>grep -c</code> counts the matching lines. <code>&gt;&gt;</code> adds the count below the title."],[5,"Add the most recent matching line too."],[6,"Show the finished report."]];
+stepper("scStep",SX.map(x=>({t:x[1],i:x[0]})),s=>{$("scP").innerHTML=SL.map((l,i)=>`<span style="display:block;padding:0 6px;${i==s.i?"background:#ffcc00;color:#15161c;border-radius:4px":""}">${esc(l)}</span>`).join("")});
+const RUNS=["ERROR","INFO","WARNING"];btns("scB",RUNS.map(r=>"bash report.sh "+r),i=>{on("scB",i);$("scO").textContent=SHELL.make(FILES).run("bash report.sh "+RUNS[i])});
+
+/* ssh: a pretend session */
+const SS=[["You type the command on your laptop.","~ $ ssh you@shop.example"],["It's your first visit, so SSH shows the server's fingerprint and asks if you trust it. Check it with whoever runs the server, and then type yes. SSH remembers it from now on.","The authenticity of host 'shop.example (203.0.113.7)' can't be established.\nED25519 key fingerprint is SHA256:q3Zk…example…9fA.\nAre you sure you want to continue connecting (yes/no)? yes"],["The server checks your key. Yours is protected by a passphrase, so you type that on your own computer.","Enter passphrase for key '/home/you/.ssh/id_ed25519':"],["You're in. Look at the prompt: it now shows the <b>server's</b> name. Every command runs over there, not on your laptop.","you@shop:~$ ls\nbackups  log.txt  website"],["Look at the last problem on the server. It's the same commands as before.","you@shop:~$ grep ERROR log.txt | tail -n 1\n2026-12-04 ERROR card declined"],["Type exit to come home. Always check which computer you're on before you delete anything.","you@shop:~$ exit\nConnection to shop.example closed.\n~ $"]];
+stepper("shStep",SS.map((x,i)=>({t:x[0],i})),s=>{$("shV").innerHTML=SS.slice(0,s.i+1).map((x,k)=>`<div style="${k==s.i?"color:#ffcc00":""}">${esc(x[1])}</div>`).join("")});
+
+/* cron: minute, hour, day of month, month, weekday */
+const CF=[["Minute",0,59],["Hour",0,23],["Day",1,31],["Month",1,12],["Weekday",0,7]],WD=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],MO=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const CX=[["Every night at 2","0 2 * * *"],["Every 15 minutes","*/15 * * * *"],["Mondays at 9","0 9 * * 1"],["Weekdays at 17:30","30 17 * * 1-5"],["First of the month","0 6 1 * *"]];
+function slot(t,[n,lo,hi]){const o=new Set();for(const p of t.split(",")){const m=/^(\*|(\d+)(?:-(\d+))?)(?:\/(\d+))?$/.exec(p);if(!m)return null;let a=m[1]=="*"?lo:+m[2],b=m[1]=="*"?hi:m[3]!=null?+m[3]:m[4]?hi:a,k=+(m[4]??1);if(a<lo||b>hi||a>b||k<1)return null;for(let i=a;i<=b;i+=k)o.add(n=="Weekday"?i%7:i)}return o}
+function nextRuns(f,from,n=5){const S=f.map((t,i)=>slot(t,CF[i]));if(S.some(x=>!x))return null;const out=[],d=new Date(from);d.setSeconds(0,0);d.setMinutes(d.getMinutes()+1);const domAny=f[2][0]=="*",dowAny=f[4][0]=="*";
+ for(let g=0;g<20000&&out.length<n;g++){const dm=S[2].has(d.getDate()),dw=S[4].has(d.getDay());if(!S[3].has(d.getMonth()+1)||!(domAny||dowAny?dm&&dw:dm||dw)){d.setDate(d.getDate()+1);d.setHours(0,0,0,0);continue}if(!S[1].has(d.getHours())){const h=d.getHours();d.setMinutes(0);d.setHours(h+1);continue}for(let m=d.getMinutes();m<60&&out.length<n;m++)if(S[0].has(m)){const x=new Date(d);x.setMinutes(m);out.push(x)}const h=d.getHours();d.setMinutes(0);d.setHours(h+1)}return out}
+const two=n=>String(n).padStart(2,"0"),list=a=>a.length>1?a.slice(0,-1).join(", ")+" and "+a.at(-1):a[0];
+function say5(f){const S=f.map((t,i)=>[...slot(t,CF[i])].sort((a,b)=>a-b)),st=t=>/^\*\/(\d+)$/.exec(t),one=x=>x.length==1;
+ let t=one(S[0])&&S[1].length<=4?"At "+list(S[1].map(h=>two(h)+":"+two(S[0][0]))):f[0]=="*"?"Every minute":st(f[0])?(+st(f[0])[1]==1?"Every minute":`At minute ${S[0].length>6?S[0].slice(0,3).join(", ")+" and so on":list(S[0])}`):`At minute ${list(S[0])}`;
+ if(!(one(S[0])&&S[1].length<=4))t+=S[1].length==24?(f[0]=="*"?"":" of every hour"):` during hour${one(S[1])?"":"s"} ${S[1].length>6?S[1][0]+", "+S[1][1]+" and so on to "+S[1].at(-1):list(S[1])}`;
+ const D=f[2][0]!="*"||S[2].length<31,W=f[4][0]!="*",wd=list(S[4].map(i=>WD[i])),dd=`day ${list(S[2])} of the month`;
+ t+=D&&W?`, on ${dd}, and also every ${wd}`:D?`, on ${dd}`:W&&S[4].length<7?`, every ${wd}`:S[1].length<=4&&one(S[0])?", every day":"";if(S[3].length<12)t+=`, in ${list(S[3].map(m=>MO[m-1]))}`;return t+"."}
+const cron5=()=>[...$("crF").querySelectorAll("input")].map(i=>i.value.trim());
+function cronShow(){const f=cron5(),bad=f.findIndex((t,i)=>!slot(t,CF[i]));$("crL").textContent=f.join(" ")+"  /home/you/report.sh ERROR";
+ if(bad>=0){$("crM").innerHTML=`<span class="no">${CF[bad][0]} isn't right.</span> Use a star, or numbers from ${CF[bad][1]} to ${CF[bad][2]}. You can write a list (1,15), a range (1-5) or steps (*/10).`;$("crN").innerHTML="";return}
+ const r=nextRuns(f,new Date());$("crM").innerHTML=`<b>${say5(f)}</b>`+(f[4].includes("7")?" Both 0 and 7 mean Sunday.":"");$("crN").innerHTML=r.length?r.map(d=>`<li>${WD[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]} ${d.getFullYear()}, ${two(d.getHours())}:${two(d.getMinutes())}</li>`).join(""):"<li>Never. No such date exists.</li>"}
+$("crF").innerHTML=CF.map(c=>`<label>${c[0]}<input spellcheck="false" autocomplete="off" maxlength="20" aria-label="${c[0]}, ${c[1]} to ${c[2]}, or a star"></label>`).join("");$("crF").addEventListener("input",()=>{on("crB",-1);cronShow()});
+const cronSet=i=>{on("crB",i);CX[i][1].split(" ").forEach((v,k)=>$("crF").querySelectorAll("input")[k].value=v);cronShow()};btns("crB",CX.map(c=>c[0]),cronSet);
+
+SITE.boot(()=>{cronSet(0);on("anB",0);$("anM").innerHTML=AN[0][1];again();on("scB",0);$("scO").textContent=SHELL.make(FILES).run("bash report.sh ERROR")});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

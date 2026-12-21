@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile apps</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how the apps on your phone are built, kept apart, checked and updated. You choose how to build an app, put it to sleep and wake it, decide what it may see, take it through the app store, release an update to a few people first, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+input[type=range]{width:100%}
+.sum{display:grid;gap:10px}.sum>div{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px;font-size:15px}.sum b{display:block;font:700 18px var(--display)}
+.phone{border:4px solid var(--ink);border-radius:26px;padding:16px 14px;max-width:300px;margin:0 auto;background:var(--card);min-height:280px;display:grid;align-content:start;gap:10px}
+.phone .app{border:2px solid var(--ink);border-radius:12px;padding:12px;background:var(--pale)}.phone .app.live{background:var(--hi);color:#15161c}.phone .app.gone{opacity:.45;border-style:dashed}
+.perm{list-style:none;padding:0;display:grid;gap:8px}.perm li{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px;font-size:16px}
+.peo{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin:12px 0}.peo i{aspect-ratio:1;border-radius:50%;background:var(--line)}.peo .got{background:var(--fill)}.peo .bad{background:var(--bad)}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="building">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Mobile apps</h1>
+<p>Most people use a phone far more than a laptop, yet a phone app has a harder life than a program on a laptop. It has a small battery and a patchy signal, and the phone may shut it down at any moment.</p>
+<p>This lesson follows one app, a simple shopping list, from the first idea to an update on thousands of phones.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#kinds">Ways to build one</a><a href="#life">The life of an app</a><a href="#box">Apps in their own box</a><a href="#store">Into the store</a><a href="#roll">Updating safely</a><a href="#hard">What makes it hard</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="kinds"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Three ways to build an app</h2>
+<div class="two">
+<div>
+<p>iPhones and Android phones don't run the same programs. So the first question is how many times you want to write your app.</p>
+<ul>
+<li><b><a class="term" href="#words" data-g="native">Native</a>:</b> write it twice, once for each kind of phone, using each one's own tools.</li>
+<li><b><a class="term" href="#words" data-g="cross">Cross-platform</a>:</b> write most of it once, and a toolkit turns it into both.</li>
+<li><b><a class="term" href="#words" data-g="webapp">Web app</a>:</b> make a website that behaves like an app.</li>
+</ul>
+<p>What matters most to you? Pick one.</p>
+<div class="row" id="kdB"></div>
+</div>
+<div class="panel"><p class="msg" id="kdM" aria-live="polite" style="margin:0"></p></div>
+</div>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Way</th><th>Made with</th><th>Good at</th><th>Not so good at</th></tr></thead><tbody>
+<tr><td>Native</td><td>Swift for iPhone, Kotlin for Android</td><td>Speed, and new phone features on day one</td><td>Two versions to write and look after</td></tr>
+<tr><td>Cross-platform</td><td>Flutter, React Native and others</td><td>One team, two kinds of phone</td><td>Some features still need special work for each phone</td></tr>
+<tr><td>Web app</td><td>HTML, CSS and JavaScript</td><td>Anyone with a link can use it, with nothing to install</td><td>Can't use everything on the phone, and is less visible in app stores</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="life"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>The phone can close your app at any time</h2>
+<div class="two">
+<div>
+<p>A phone has little memory and one small battery to share. So it decides which apps may run. The one on your screen comes first. An app you've left is paused, and if the phone needs room, it's closed <b>without asking</b>.</p>
+<p>A good app expects this and saves your work <b>early</b>. A bad one loses your list when the phone rings. Step through both.</p>
+<div class="row" id="lfB"></div>
+<div id="lfStep" style="margin-top:14px"></div>
+</div>
+<div class="phone" id="lfV"></div>
+</div>
+</div></section>
+
+<section class="band pale" id="box"><div class="in">
+<h2>Every app lives in its own box</h2>
+<div class="two">
+<div>
+<p>Your banking app and a free torch app sit on the same phone. What stops the torch from reading your bank details? The phone puts each app in a <a class="term" href="#words" data-g="sandbox">sandbox</a>: a sealed box with its own files. By default, apps can't look into each other's boxes.</p>
+<p>If an app wants something outside its box, such as the camera or your location, it has to ask <b>you</b>. That's a <a class="term" href="#words" data-g="perm">permission</a>.</p>
+<p>Here's a torch app that asks for a lot. Decide what to allow.</p>
+</div>
+<div class="panel"><ul class="perm" id="pmL" style="margin:0"></ul><p class="msg" id="pmM" aria-live="polite" style="margin-top:12px"></p></div>
+</div>
+<p style="margin-top:14px">A good habit: ask "does this app need that to do its job?" You can change your mind later in the phone's settings, and it's worth looking there once in a while.</p>
+</div></section>
+
+<section class="band" id="store"><div class="in">
+<h2>From your laptop to the store</h2>
+<div class="two"><div id="stStep"></div><div class="panel"><h3>What it costs to publish</h3>
+<div class="sum"><div><b>Google Play: US$25, once</b>New personal accounts must also run a test with at least 12 people for 14 days in a row before the app can go public.</div><div><b>Apple's App Store: a yearly fee</b>It's US$99 a year. You can try an app on your own iPhone for free.</div></div>
+<p class="muted" style="margin:10px 0 0">Checked in December 2026. The stores also take a share of most sales inside apps. Look up the current rules before you plan around them.</p></div></div>
+</div></section>
+
+<section class="band pale" id="roll"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Update a few people first</h2>
+<div class="two">
+<div>
+<p>You can fix a website in a minute. An app is different: the new version has to be checked, and then every phone has to download it. If it has a bad bug, you <b>can't reach into people's phones</b> and take it back.</p>
+<p>So careful teams use a <a class="term" href="#words" data-g="staged">staged rollout</a>. They give the update to a small share of people, watch for crashes, and only then carry on. This update has a bug that makes it crash for some people.</p>
+<label for="rlN"><b>Give it to:</b> <span id="rlV"></span></label><input type="range" id="rlN" min="0" max="5" value="1">
+<p class="msg" id="rlM" aria-live="polite" style="margin-top:10px"></p>
+</div>
+<div class="panel"><div class="peo" id="rlP" role="img"></div><p class="muted" style="margin:0">Each dot stands for about 100 people. Blue has the update, and red has it and crashes. The dots are rounded.</p></div>
+</div>
+<p style="margin-top:14px">Another safety net is a <a class="term" href="#words" data-g="flag">feature flag</a>: the new feature is already in the app, but switched off. The team turns it on from their server, and can turn it off again in seconds.</p>
+</div></section>
+
+<section class="band" id="hard"><div class="in">
+<h2>What makes phone apps hard</h2>
+<table class="stack"><thead><tr><th>Problem</th><th>Why it happens</th><th>What good apps do</th></tr></thead><tbody>
+<tr><td>No signal</td><td>People go into lifts, trains and basements</td><td>Save changes on the phone first, and send them later. If two phones changed the same thing, there must be a rule for who wins</td></tr>
+<tr><td>Old versions never die</td><td>Some people don't update for years</td><td>The server has to keep understanding old apps, or politely tell them to update</td></tr>
+<tr><td>Thousands of phone types</td><td>Different screens, speeds and Android versions</td><td>Layouts that stretch, and tests on real, cheap phones as well as new ones</td></tr>
+<tr><td>Battery</td><td>The screen, the radio and location use a lot</td><td>Send things in batches, and only ask for the exact location when it's needed</td></tr>
+<tr><td>Secrets in the app</td><td>Anyone can download an app and take it apart</td><td>Never put a password or secret key inside. Keep it on your own server</td></tr>
+<tr><td>Someone else owns the shop</td><td>The store can refuse an app, or change its rules</td><td>Read the rules early, and consider having a web version as well</td></tr>
+</tbody></table>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://source.android.com/docs/security/app-sandbox">Android, application sandbox</a>; <a href="https://developer.android.com/guide/components/activities/activity-lifecycle">Android, the activity lifecycle</a>; <a href="https://support.google.com/googleplay/android-developer/answer/6112435">Google Play, registration fee</a>; <a href="https://support.google.com/googleplay/android-developer/answer/14151465">Google Play, testing rules for new personal accounts</a>; <a href="https://support.google.com/googleplay/android-developer/answer/6346149">Google Play, staged rollouts</a>; <a href="https://developer.apple.com/support/compare-memberships/">Apple, comparing memberships</a>; <a href="https://developer.apple.com/support/enrollment/">Apple, enrolment and the annual fee</a>. The crash numbers are invented for the example.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"mobile-apps.html",
+gl:[
+["native","Native app","An app written with one kind of phone's own tools.","A suit made to measure.","Swift for iPhone, Kotlin for Android"],
+["cross","Cross-platform","Written mostly once, for more than one kind of phone.","One recipe that works in two kinds of oven.","Flutter, React Native"],
+["webapp","Web app","A website that behaves like an app.","A pop-up shop instead of a building.","Some can be added to the home screen"],
+["sandbox","Sandbox","A sealed space that keeps an app away from other apps and their data.","A hotel room: your key only opens yours.","A torch app can't read your banking app"],
+["perm","Permission","Your yes or no when an app wants something outside its box.","A visitor asking \"May I come in?\"","Camera, contacts, location"],
+["sign","Code signing","A digital seal that shows who made an app, and that nobody has changed it.","The seal on a medicine bottle.","Phones refuse an update with the wrong seal"],
+["staged","Staged rollout","Giving an update to a few people first, and then to more.","Tasting the soup before serving everyone.","1%, then 10%, then everyone"],
+["flag","Feature flag","A switch that turns part of an app on or off without a new version.","A light switch in another room.","Turn off a broken button for everyone"]
+],
+quiz:[
+["What does \"native\" mean for an app?",["It was made in your country","It's written with that phone's own tools","It works without a phone","It's free"],1,"For example, Swift for iPhone and Kotlin for Android."],
+["You leave an app and open another. What may the phone do to the first one?",["Nothing, ever","Pause it, and close it if memory runs short","Delete it","Send it to a friend"],1,"That's why apps should save your work early."],
+["Why can't a game read your banking app's files?",["Games are too slow","Each app has its own sealed box","Banks use bigger letters","It can"],1,"It's called a sandbox."],
+["A torch app asks for your contacts. What's the sensible answer?",["Yes, always","No, it doesn't need them to make light","Only on Mondays","Restart the phone"],1,"Ask whether it needs that for its job."],
+["What does code signing show?",["The app is beautiful","Who made it, and that it hasn't been changed","The app is free","The app has no bugs"],1,"The phone checks the seal before it installs an update."],
+["Why give an update to 1% of people first?",["To save paper","A bad bug then hurts few people, and you can stop","The other 99% don't like updates","It's the law"],1,"You can't take a bad update back from phones that already have it."],
+["Your app needs a secret key for a paid service. Where should it live?",["In the app's code","In the app's name","On your own server","In a comment"],2,"Anyone can take an app apart and look inside."],
+["A shopping list app has no signal. What should it do when you add milk?",["Show an error and forget it","Save it on the phone and send it later","Turn the phone off","Ask for your location"],1,"Then it works in the basement of the supermarket too."],
+["What can a feature flag do?",["Make the phone faster","Turn part of an app off without a new version","Translate the app","Charge the battery"],1,"The app asks the server which features are on."],
+["You want anyone with a link to try your idea today. What's the quickest way?",["A native app for both phones","A web app","A new phone","A shop"],1,"There's nothing to install and no store review."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* kinds */
+const KD=[["Try an idea this week","<b>Start with a web app.</b> There's one version, nothing to install, and you can change it whenever you like. If people love it, build the phone app later."],["Reach both kinds of phone with a small team","<b>Cross-platform is a good fit.</b> You write most of it once. Expect some extra work where the two phones differ."],["Get every bit of speed from the camera or 3D","<b>Go native.</b> You're closest to the phone, and new features arrive there first. The price is writing it twice."],["Work well with no signal","<b>Native or cross-platform.</b> Both can keep plenty of data on the phone. Web apps can work offline too, but the phone may clear their storage."]];
+const kd=i=>{on("kdB",i);$("kdM").innerHTML=KD[i][1]};btns("kdB",KD.map(k=>k[0]),kd);
+
+/* life */
+const LF=[["You open the list app and type <b>milk, eggs</b>.",0],["The phone rings. The app is <b>paused</b>, and the call takes the screen.",1],["It's a long call, and you open a game. The phone needs memory, so it <b>closes the list app</b>. You don't see this happen.",2],["You go back to the list. The app starts again from nothing.",3]];
+let good=1;const lfDraw=s=>{const k=s.k,app=(c,t,x)=>`<div class="app ${c}"><b>${t}</b><br>${x}</div>`,note=good&&k>0?"Saved on the phone: milk, eggs":k>0?"Saved on the phone: nothing":"Typing…";
+ $("lfV").innerHTML=k==0?app("live","Shopping list","milk<br>eggs")+`<div class="muted">${good?"It saves after every change.":"It saves only when you press Save."}</div>`:k==1?app("live","Phone call","Mum")+app("","Shopping list","Paused")+`<div class="muted">${note}</div>`:k==2?app("live","Game","Level 3")+app("gone","Shopping list","Closed by the phone")+`<div class="muted">${note}</div>`:app("live","Shopping list",good?"milk<br>eggs":"(empty)")+`<div class="${good?"ok":"no"}">${good?"Everything is still here. You never knew it had closed.":"Your list is gone."}</div>`};
+const lfS=stepper("lfStep",LF.map(x=>({t:x[0],k:x[1]})),lfDraw);const lf=i=>{good=1-i;on("lfB",i);lfS.set(0)};btns("lfB",["An app that saves early","An app that doesn't"],lf);
+
+/* permissions */
+const PM=[["Camera light","needed","It needs this one. On many phones, the light belongs to the camera."],["Contacts","no","Now it can copy the names and numbers of everyone you know."],["Location","no","Now it can record where you go, and that information can be sold."],["Microphone","no","A torch has no use for sound."]];const pa=[0,0,0,0];
+function perms(){$("pmL").innerHTML=PM.map((p,i)=>`<li><span>${p[0]}</span><button type="button" data-i="${i}" class="${pa[i]?"on":""}" aria-pressed="${!!pa[i]}" aria-label="${p[0]}: ${pa[i]?"allowed":"not allowed"}">${pa[i]?"Allowed":"Not allowed"}</button></li>`).join("");const x=PM.filter((p,i)=>pa[i]&&p[1]=="no");$("pmM").innerHTML=(pa[0]?'<span class="ok">The torch works.</span> ':"The torch can't switch the light on. ")+(x.length?x.map(p=>`<br><b>${p[0]}:</b> ${p[2]}`).join(""):pa[0]?"It has what it needs and nothing more. Your bank details were never in reach.":PM[0][2])}
+$("pmL").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;pa[i]^=1;perms();$("pmL").querySelectorAll("button")[i].focus()});
+
+stepper("stStep",[["<b>1. Build it.</b> Your code, pictures and settings are packed into one file."],["<b>2. Sign it.</b> You add a digital seal with your private key. Phones will only accept later updates with a matching seal, so nobody else can slip in a fake one."],["<b>3. Test it.</b> Friends or testers try it on their own phones. They find things you never thought of."],["<b>4. Describe it.</b> You add a name, pictures and an age rating, and you say what data the app collects."],["<b>5. It's reviewed.</b> The store checks it with programs, and people may look at it too. They look for crashes, harmful behaviour and broken rules. They can say no and tell you why."],["<b>6. It's live.</b> People can install it. Now the real work starts: reading reviews, fixing crashes and sending updates."]].map(x=>({t:x[0]})),()=>{});
+
+/* rollout: 200 dots of 100 people, about 1 in 8 of the phones crash */
+const RP=[0,1,5,20,50,100],BAD=new Set(Array.from({length:200},(_,i)=>i).filter(i=>i%8==1));
+function roll(){const p=RP[+$("rlN").value],n=p*2,b=n*100/8;$("rlV").textContent=p==0?"nobody":p==100?"everyone at once":p+"% of people";$("rlP").innerHTML=Array.from({length:200},(_,i)=>`<i class="${i<n?(BAD.has(i)?"bad":"got"):""}"></i>`).join("");$("rlP").setAttribute("aria-label",`${n*100} people have the update and about ${b} have crashes`);
+ $("rlM").innerHTML=!n?"Nobody has the update, so nobody can tell you whether it works.":`<b>${(n*100).toLocaleString("en-GB")}</b> people have it, and it crashes for about <b>${b.toLocaleString("en-GB")}</b>. ${p<=5?"You'd see it in the crash reports and stop here. Most people would never know.":p<100?"You'd still catch it, but more people are annoyed than necessary.":"Everyone got it before you noticed. Now you need a fix, another review, and for all of them to update again."}`}
+$("rlN").addEventListener("input",roll);
+SITE.boot(()=>{kd(0);lf(0);perms();roll()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

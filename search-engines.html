@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How search engines work</title>
+<meta name="claude:search" content="Part of a beginner computer science course: what happens before and after you press Search. You send a crawler round a tiny web, build an index and search it, watch links vote for the most important page, tune a ranking, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+#crS,#prS{width:100%;height:auto}
+.idx{width:100%;font-size:15px}.idx .hit td{background:var(--hi);color:#15161c}
+.res{display:grid;gap:10px;margin-top:12px}.res>div{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px;font-size:15px}.res b{display:block;font:700 18px var(--display)}
+.res .bar{display:block;height:10px;border-radius:5px;background:var(--blue);margin-top:8px;min-width:2px}
+.res mark{background:var(--hi);color:#15161c;padding:0 2px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="connected">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>How search engines work</h1>
+<p>You type a few words, and answers arrive in under a second. It feels as if the search engine just read the whole web for you. It didn't. It read it <b>beforehand</b>, and made notes.</p>
+<p>There are three jobs: <b>find</b> the pages, <b>note down</b> what's in them, and <b>choose</b> which to show you first. You'll do all three here, on a web of seven pages.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#crawl">1 Find the pages</a><a href="#index">2 Make notes</a><a href="#rank">3 Choose the order</a><a href="#mix">Mixing the signals</a><a href="#scale">How it stays fast</a><a href="#limits">What to watch for</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="crawl"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Follow the links</h2>
+<div class="two">
+<div>
+<p>Nobody keeps a list of every web page. So a program called a <a class="term" href="#words" data-g="crawler">crawler</a> starts from pages it knows, reads them, and collects every link it finds. Then it visits those, and so on.</p>
+<p>It keeps a to-do list of pages to visit, and remembers where it's been so that it doesn't go round in circles. <b>Try it:</b> press Next step and watch the list.</p>
+<div id="crStep"></div>
+</div>
+<div class="panel"><svg id="crS" viewBox="0 0 400 300" role="img"></svg></div>
+</div>
+<div class="note"><b>Did you spot the pages it never found?</b> Nothing links to them. Owners can tell a search engine about such pages by sending it a list, called a sitemap. They can also ask crawlers to stay away from parts of a site, with a small file called <a class="term" href="#words" data-g="robots">robots.txt</a>. Well-behaved crawlers respect it, but it isn't a lock.</div>
+</div></section>
+
+<section class="band" id="index"><div class="in">
+<h2>The index at the back of the book</h2>
+<div class="two">
+<div>
+<p>To find a word in a thick book, you don't read every page. You turn to the index at the back, which lists each word and the pages it's on. A search engine builds the same thing: an <a class="term" href="#words" data-g="index">inverted index</a>.</p>
+<p><b>Try it:</b> type one or more words. The page looks them up in the index and keeps the pages that have <b>all</b> of them. It never re-reads the pages.</p>
+<label for="ixQ"><b>Search the tiny web</b></label><input id="ixQ" type="text" autocomplete="off" spellcheck="false" style="width:100%;margin-top:6px">
+<div class="row" id="ixB" style="margin-top:10px"></div>
+<div class="res" id="ixR" aria-live="polite"></div>
+</div>
+<div class="panel"><h3>Part of the index</h3><table class="idx"><thead><tr><th>Word</th><th>Pages</th></tr></thead><tbody id="ixT"></tbody></table><p class="muted" style="margin:10px 0 0">Small words such as "the" are left out here. Endings are trimmed, so "cakes" and "cake" count as the same word.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="rank"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>A link is a vote</h2>
+<div class="two">
+<div>
+<p>Many pages may match. Which should come first? In 1998, Google's founders described an idea called <a class="term" href="#words" data-g="pagerank">PageRank</a>: a link is a kind of <b>vote</b>, and a vote from an important page counts for more.</p>
+<p>It sounds circular, because importance depends on importance. The answer is to start with every page equal and <b>pass the points along the links, again and again</b>, until the numbers settle.</p>
+<div class="row"><button type="button" class="primary" id="prN">Pass the points once</button><button type="button" id="prA">Until it settles</button><button type="button" id="prR">Start over</button></div>
+<p class="msg" id="prM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="prS" viewBox="0 0 400 300" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="mix"><div class="in">
+<h2>Mix the signals yourself</h2>
+<div class="two">
+<div>
+<p>Links are only one clue. Real search engines combine a great many, and the exact recipe is secret, partly so that it's harder to cheat. Here's a recipe with three. You searched for <b>cake recipe</b>.</p>
+<label for="mxA"><b>Words on the page:</b> <span id="mxAV"></span></label><input type="range" id="mxA" min="0" max="10" value="5" style="width:100%">
+<label for="mxB"><b>Votes from links:</b> <span id="mxBV"></span></label><input type="range" id="mxB" min="0" max="10" value="5" style="width:100%">
+<label for="mxC"><b>How recent it is:</b> <span id="mxCV"></span></label><input type="range" id="mxC" min="0" max="10" value="2" style="width:100%">
+<p class="msg" id="mxM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><div class="res" id="mxR" style="margin-top:0"></div></div>
+</div>
+</div></section>
+
+<section class="band pale" id="scale"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>How it stays fast, and up to date</h2>
+<div class="cards" style="margin-top:0">
+<div class="card"><h3>Split it up</h3><p>The index is far too big for one computer. It's cut into pieces called shards. Your question goes to many of them at the same time, and the best answers from each are combined.</p></div>
+<div class="card"><h3>Keep the lists in order</h3><p>If each word's page list is sorted, two lists can be compared in one pass, like merging two sorted piles of cards.</p></div>
+<div class="card"><h3>Remember popular answers</h3><p>Many people ask the same thing. Saving those answers for a short time avoids doing the work again.</p></div>
+<div class="card"><h3>Visit wisely</h3><p>A news site changes every minute, and an old recipe doesn't. Crawlers learn how often each page is worth another visit, without overloading the site.</p></div>
+</div>
+<h3 style="margin-top:26px">Beyond matching words</h3>
+<p>If you search for "why is my laptop hot", a good page might say "overheating" and never use the word "hot". Modern engines also turn text into lists of numbers called <a class="term" href="#words" data-g="embed">embeddings</a>, in which similar meanings sit close together. The AI lesson explains how machines learn such things.</p>
+</div></section>
+
+<section class="band" id="limits"><div class="in">
+<h2>What a search engine can't tell you</h2>
+<table class="stack"><thead><tr><th>Watch out for</th><th>Why</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Top doesn't mean true</td><td>Ranking measures signs of usefulness. It doesn't check every fact</td><td>Compare two or three independent sources</td></tr>
+<tr><td>Adverts at the top</td><td>Companies pay for those places. Google says nobody can pay for a better place in the ordinary results</td><td>Look for the word "Sponsored" or "Ad". Scammers buy adverts too</td></tr>
+<tr><td>Pages written to win</td><td>Some sites are made to please the ranking, not you</td><td>Ask who wrote it, and why</td></tr>
+<tr><td>AI summaries</td><td>They can mix up sources or state something wrong with confidence</td><td>Open the links and check anything important</td></tr>
+<tr><td>What's missing</td><td>Private pages, most of what's inside apps, and pages nobody has crawled don't show up</td><td>No result doesn't mean it doesn't exist</td></tr>
+</tbody></table>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://developers.google.com/search/docs/fundamentals/how-search-works">Google, how Search works</a>; <a href="http://infolab.stanford.edu/~backrub/google.html">Brin and Page, The Anatomy of a Large-Scale Hypertextual Web Search Engine (1998)</a>; <a href="https://www.rfc-editor.org/rfc/rfc9309">RFC 9309, robots.txt</a>; <a href="https://nlp.stanford.edu/IR-book/">Manning and others, Introduction to Information Retrieval</a>. The seven pages are made up, and the ranking is a simple model.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"search-engines.html",
+gl:[
+["crawler","Crawler","A program that visits web pages and follows their links to find more.","Exploring a town by taking every street you see.","Googlebot, Bingbot"],
+["index","Inverted index","A list of words, each with the pages it appears on.","The index at the back of a book.","cake: pages 1, 2 and 5"],
+["rank","Ranking","Putting the matching pages in order, with the most useful first.","Judging a baking contest.","Page 1 of the results"],
+["pagerank","PageRank","A score based on which pages link to a page, and how important those pages are.","A recommendation counts for more when it comes from someone trusted.","Described in 1998"],
+["robots","robots.txt","A file that asks crawlers not to visit some parts of a site.","A \"please keep off the grass\" sign.","example.com/robots.txt"],
+["embed","Embedding","A list of numbers that stands for a meaning, so that similar meanings are close together.","Shops on a map: bakers sit near other bakers.","\"hot laptop\" is close to \"overheating\""],
+["shard","Shard","One piece of a very large collection, kept on its own computer.","One volume of an encyclopedia.","Words A to C"]
+],
+quiz:[
+["What does a crawler do?",["Deletes old pages","Visits pages and follows their links","Writes pages","Sells adverts"],1,"That's how a search engine finds pages without a complete list."],
+["Why does a crawler remember where it's been?",["To show you your history","So it doesn't go round in circles","To save electricity in your house","It doesn't"],1,"Pages often link back to each other."],
+["What is an inverted index most like?",["The cover of a book","The index at the back of a book","A diary","A calculator"],1,"It goes from a word to the pages it's on."],
+["When you search, what does the search engine read?",["The whole web, at that moment","Its index, which it made earlier","Your emails","Only pages you've visited"],1,"That's why it's so quick."],
+["In PageRank, which link counts for most?",["Any link counts the same","A link from an important page","A link you made yourself","The newest link"],1,"Important pages pass on more points."],
+["A new page has no links to it. What might happen?",["It comes first","A crawler may not find it","It's deleted","It's shown to everyone"],1,"A sitemap can help."],
+["Does robots.txt keep a secret page safe?",["Yes, it's a lock","No, it's only a polite request","Yes, if it's long","Only at night"],1,"And it may even tell people where to look. Use a login for private things."],
+["A result has the word \"Sponsored\" next to it. What does that mean?",["It's the best answer","Someone paid for it to be there","A librarian chose it","It's always a scam"],1,"It may be fine, but it's an advert."],
+["Why is the index split into shards?",["It looks tidier","It's too big for one computer, and many can search at once","To hide pages","To make it slower"],1,"Each computer searches its own piece at the same time."],
+["The top result says something surprising. What should you do?",["Believe it, because it's first","Check another independent source","Share it","Search again until it changes"],1,"Ranking isn't fact-checking."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+/* the tiny web: name, text, links, place on the picture, age in days */
+const W=[
+["Home","Welcome to the baking club. Recipes, news and photos.",[1,2,3],200,40,30],
+["Cakes","Our cakes: lemon, carrot and more. Every recipe has photos.",[2,4],80,120,400],
+["Lemon","Lemon cake recipe. A simple cake recipe.",[1],70,230,900],
+["News","Club news: the cake contest is in June.",[0,4],320,120,2],
+["Contest","Contest rules. Bring one cake and the recipe.",[1],215,190,5],
+["Bread","A slow bread recipe for beginners.",[0],325,235,60],
+["Secret","A secret chocolate cake recipe. Nobody links here.",[1],200,275,1]];
+const pic=(id,label,state,sub)=>{let h="";W.forEach((p,i)=>p[2].forEach(j=>{const q=W[j],dx=q[3]-p[3],dy=q[4]-p[4],d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d,ex=q[3]-ux*38,ey=q[4]-uy*22,sx=p[3]+ux*34-uy*4,sy=p[4]+uy*20+ux*4;const a=Math.atan2(ey-sy,ex-sx),pt=v=>`${ex-9*Math.cos(a+v)},${ey-9*Math.sin(a+v)}`;h+=`<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="currentColor" stroke-width="1.5" opacity=".55"/><polygon points="${ex},${ey} ${pt(.45)} ${pt(-.45)}" fill="currentColor" opacity=".7"/>`}));
+ W.forEach((p,i)=>{const s=state(i);h+=`<rect x="${p[3]-36}" y="${p[4]-18}" width="72" height="36" rx="9" fill="${s==2?"#ffcc00":s==1?"var(--fill)":s==3?"var(--pale)":"var(--card)"}" stroke="currentColor" stroke-width="${s==3?3:2}" ${s==3?'stroke-dasharray="5 4"':""}/><text x="${p[3]}" y="${p[4]+(sub?-1:5)}" text-anchor="middle" font-size="14" font-weight="700" fill="${s==2?"#15161c":s==1?"#fff":"currentColor"}">${p[0]}</text>${sub?`<text x="${p[3]}" y="${p[4]+13}" text-anchor="middle" font-size="13" fill="${s==2?"#15161c":"currentColor"}">${sub(i)}</text>`:""}`});$(id).innerHTML=h;$(id).setAttribute("aria-label",label)};
+
+/* crawl */
+const CS=[];{const seen=[0],todo=[0],did=[];CS.push({t:"The crawler knows one page to start from: <b>Home</b>. To do: Home.",did:[],cur:-1,todo:[0]});while(todo.length){const p=todo.shift();const nw=W[p][2].filter(j=>!seen.includes(j));nw.forEach(j=>{seen.push(j);todo.push(j)});CS.push({t:`Visit <b>${W[p][0]}</b>. It links to ${W[p][2].map(j=>W[j][0]).join(", ")}. ${nw.length?`New: ${nw.map(j=>W[j][0]).join(", ")}.`:"Nothing new there."}<br>To do: ${todo.length?todo.map(j=>W[j][0]).join(", "):"nothing"}.`,did:[...did],cur:p,todo:[...todo]});did.push(p)}
+ const miss=W.map((_,i)=>i).filter(i=>!seen.includes(i));CS.push({t:`The list is empty, so it stops. It visited ${did.length} pages. It never found ${miss.map(i=>W[i][0]).join(" or ")}.`,did:[...did],cur:-1,todo:[]})}
+stepper("crStep",CS,s=>pic("crS",`Visited: ${s.did.map(i=>W[i][0]).join(", ")||"none"}`,i=>i==s.cur?2:s.did.includes(i)?1:s.todo.includes(i)?3:0));
+
+/* index, over the pages the crawler found */
+const STOP=new Set("a the to is in and for one here of".split(" ")),stem=w=>w.replace(/(?<=\w{3})s$/,""),toks=t=>(t.toLowerCase().match(/[a-z]+/g)||[]).filter(w=>!STOP.has(w)).map(stem);
+const FOUND=CS.at(-1).did.slice().sort(),IX=new Map();FOUND.forEach(i=>new Set(toks(W[i][0]+" "+W[i][1])).forEach(w=>{if(!IX.has(w))IX.set(w,[]);IX.get(w).push(i)}));
+const SHOW=["cake","recipe","lemon","carrot","contest","new","club","june"];
+function look(){const q=toks($("ixQ").value),rows=[...new Set([...q.filter(w=>IX.has(w)),...SHOW])].slice(0,10);$("ixT").innerHTML=rows.map(w=>`<tr class="${q.includes(w)?"hit":""}"><td>${esc(w)}</td><td>${IX.get(w).map(i=>W[i][0]).join(", ")}</td></tr>`).join("");
+ const miss=q.filter(w=>!IX.has(w)),r=q.length&&!miss.length?q.map(w=>IX.get(w)).reduce((a,b)=>a.filter(x=>b.includes(x))):[];
+ $("ixR").innerHTML=!q.length?"<p>Type a word to search.</p>":!r.length?`<p>${miss.length?`"${esc(miss[0])}" isn't in the index.`:"No page has all of those words."}</p>`:r.map(i=>`<div><b>${W[i][0]}</b>${W[i][1].replace(/[A-Za-z]+/g,w=>q.includes(stem(w.toLowerCase()))?`<mark>${w}</mark>`:w)}</div>`).join("")}
+$("ixQ").addEventListener("input",look);btns("ixB",["cake recipe","lemon","chocolate","club news"],i=>{$("ixQ").value=["cake recipe","lemon","chocolate","club news"][i];look()});
+
+/* PageRank with the usual 85 percent */
+const N=FOUND.length;let pr,rounds;const step=p=>{const o=W.map(()=>0);FOUND.forEach(i=>o[i]=.15/N);FOUND.forEach(i=>W[i][2].forEach(j=>o[j]+=.85*p[i]/W[i][2].length));return o};
+const start=()=>{pr=W.map((_,i)=>FOUND.includes(i)?1/N:0);rounds=0};let fin=(()=>{start();let p=pr;for(let i=0;i<200;i++)p=step(p);return p})();
+function pageR(msg){const top=FOUND.reduce((a,b)=>pr[b]>pr[a]+1e-9?b:a);pic("prS",FOUND.map(i=>`${W[i][0]} ${Math.round(pr[i]*100)}`).join(", "),i=>rounds&&i==top?2:0,i=>FOUND.includes(i)?Math.round(pr[i]*100)+" points":"not found");$("prM").innerHTML=msg||`After ${rounds} round${rounds==1?"":"s"}, <b>${W[top][0]}</b> has the most.`}
+$("prN").addEventListener("click",()=>{pr=step(pr);rounds++;pageR()});$("prA").addEventListener("click",()=>{let d=1;while(d>.0005&&rounds<200){const n=step(pr);d=Math.max(...n.map((x,i)=>Math.abs(x-pr[i])));pr=n;rounds++}pageR(`The numbers settled after ${rounds} rounds. <b>Cakes</b> comes out on top, because most other pages point to it, one way or another. Each page keeps a small share whatever happens, so nobody drops to nothing.`)});const prs=()=>{start();pageR(`Every page starts with an equal share of 100 points.`)};$("prR").addEventListener("click",prs);
+
+/* mix */
+const QW=["cake","recipe"],WS=FOUND.map(i=>{const t=toks(W[i][0]+" "+W[i][1]);return{i,w:QW.every(q=>t.includes(q))?t.filter(x=>QW.includes(x)).length/t.length:0}}).filter(x=>x.w);const mW=Math.max(...WS.map(x=>x.w)),mP=Math.max(...WS.map(x=>fin[x.i]));
+function mix(){const k=["mxA","mxB","mxC"].map(i=>{$(i+"V").textContent=$(i).value;return+$(i).value}),s=k[0]+k[1]+k[2];const r=WS.map(x=>({i:x.i,s:s?(k[0]*x.w/mW+k[1]*fin[x.i]/mP+k[2]/(1+W[x.i][5]/60))/s:0})).sort((a,b)=>b.s-a.s);
+ $("mxR").innerHTML=r.map((x,n)=>`<div><b>${n+1}. ${W[x.i][0]}</b>${W[x.i][1]}<br><span class="muted">${W[x.i][5]} days old</span><i class="bar" style="width:${Math.round(x.s*100)}%"></i></div>`).join("");$("mxM").innerHTML=!s?"With every clue switched off, there's no reason to prefer any page.":`<b>${W[r[0].i][0]}</b> comes first. ${k[2]>k[0]+k[1]?"You care most about new pages. That's right for news, but odd for a recipe.":"Slide one clue up and another down, and see whose page wins and whose loses."}`}
+["mxA","mxB","mxC"].forEach(i=>$(i).addEventListener("input",mix));
+SITE.boot(()=>{$("ixQ").value="cake recipe";look();prs();mix()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

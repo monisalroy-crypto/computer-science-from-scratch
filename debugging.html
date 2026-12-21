@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debugging and error messages</title>
+<meta name="claude:search" content="Part of a beginner computer science course: what to do when code goes wrong. You read a real error message piece by piece, hunt a bug by printing values, step through a program line by line, cut the problem in half, choose good words to search for, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.tb{background:#0b0c10;color:#e6e9f5;border-radius:12px;padding:12px;font:15px/1.5 var(--mono);display:grid;gap:4px}
+.tb button{display:block;width:100%;text-align:left;background:transparent;color:inherit;font:inherit;border:2px solid transparent;border-radius:8px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:44px}
+.tb button:hover{border-color:#8d93a8}.tb button.on{background:#ffcc00;color:#15161c}
+.srch{display:grid;gap:8px;margin:14px 0}.srch button{text-align:left;font-family:var(--mono);font-size:15px;white-space:normal;overflow-wrap:anywhere}
+.half{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin:14px 0}.half i{height:34px;border-radius:4px;background:var(--fill)}.half .out{opacity:.18}.half .mid{outline:3px solid var(--ink);outline-offset:1px}.half .bug{background:var(--bad)}
+@media(max-width:520px){.half{grid-template-columns:repeat(8,minmax(0,1fr))}}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="thinking">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Debugging and error messages</h1>
+<p>Every programmer's code breaks, every day. The difference between a beginner and an expert isn't fewer mistakes. It's having a <b>calm routine</b> for finding them.</p>
+<p>An error message isn't the computer telling you off. It's a note that says where it got stuck and why. This lesson teaches you to read that note, and what to do when there isn't one.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#read">Read the message</a><a href="#print">Print what you believe</a><a href="#step">Stop and look around</a><a href="#halve">Cut it in half</a><a href="#search">Search for it well</a><a href="#method">A routine for hard bugs</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="read"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Read an error from the bottom up</h2>
+<div class="two">
+<div>
+<p>When a Python program crashes, it prints a <a class="term" href="#words" data-g="trace">traceback</a>. It looks like a wall of text, but you only need three things from it: <b>what</b> went wrong, <b>where</b>, and <b>how it got there</b>.</p>
+<p>Start at the <b>last line</b>. Tap each part to see what it means.</p>
+<p class="msg" id="tbM" aria-live="polite"></p>
+</div>
+<div><div class="tb" id="tbV"></div><pre id="tbC" style="margin-top:12px"></pre></div>
+</div>
+<h3 style="margin-top:26px">The ones you'll meet first</h3>
+<table class="stack"><thead><tr><th>Python says</th><th>What it means</th><th>Check first</th></tr></thead><tbody>
+<tr><td>SyntaxError</td><td>It can't read the line at all</td><td>A missing bracket, quote or colon, often on the line <b>above</b></td></tr>
+<tr><td>IndentationError</td><td>The spaces at the start of a line don't line up</td><td>Use four spaces each time</td></tr>
+<tr><td>NameError</td><td>You used a name it has never heard of</td><td>Spelling, and capital letters</td></tr>
+<tr><td>TypeError</td><td>The wrong kind of thing, such as text plus a number</td><td>Did <code>input()</code> give you text?</td></tr>
+<tr><td>IndexError</td><td>You asked for item 5 in a shorter list</td><td>Counting starts at 0</td></tr>
+<tr><td>KeyError</td><td>That label isn't in the dictionary</td><td>Print the dictionary and look</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="print"><div class="in">
+<h2>No error, but the wrong answer</h2>
+<p>The harder bugs don't crash. The program runs and quietly gives a wrong answer. Then your job is to find the place where <b>what you believe</b> and <b>what's really there</b> part ways. Printing values is the simplest way to look.</p>
+<div class="two">
+<div>
+<p>This program should give the average of 4, 8 and 6, which is 6. It doesn't.</p>
+<ol><li>Run it and note the answer.</li><li>Add <code>print(n, total)</code> inside the loop, lined up with the line above it.</li><li>Run it again. Is the total what you expected each time?</li><li>Fix it.</li></ol>
+<div class="row"><button type="button" id="prH">Add the print for me</button><button type="button" id="prF">Show the fix</button></div>
+<p class="msg" id="prM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div id="prEd"></div>
+</div>
+</div></section>
+
+<section class="band pale" id="step"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Stop the program and look around</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="debugger">debugger</a> lets you pause a program in the middle. You mark a line with a <a class="term" href="#words" data-g="breakpoint">breakpoint</a>, the program stops there, and you can see every variable. Then you move on one line at a time.</p>
+<p>It beats printing when there's a lot to look at, because you don't have to decide in advance what to show.</p>
+<p><b>Try it:</b> press "Run step by step" and watch <code>biggest</code>. All the temperatures are below zero, so why does it say the warmest is 0?</p>
+<div class="row"><button type="button" id="dbF">Show the fix</button></div>
+<p class="msg" id="dbM" aria-live="polite" style="margin-top:12px"></p>
+<p>In VS Code, click just left of a line number to add a breakpoint. Then open the Run menu and choose Start Debugging.</p>
+</div>
+<div id="dbEd"></div>
+</div>
+</div></section>
+
+<section class="band" id="halve"><div class="in">
+<h2>Cut the problem in half</h2>
+<div class="two">
+<div>
+<p>It worked last week. Since then, there have been 16 changes, and one of them broke it. You could check them all. Or you could test the one in the <b>middle</b>.</p>
+<p>If the middle one works, the bug came later. If it's broken, the bug came at that point or earlier. Either way, half of them are gone.</p>
+<div class="row"><button type="button" class="primary" id="hvT">Test the marked one</button><button type="button" id="hvN">New bug</button></div>
+<p class="msg" id="hvM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><div class="half" id="hvV" role="img"></div><p class="muted" style="margin:0">Oldest change first. The outlined one is tested next.</p></div>
+</div>
+<p style="margin-top:14px">Git can do this for you, with a command called <code>git bisect</code>. The same trick works without Git: remove half of the code or half of the data, and see whether the problem is still there.</p>
+</div></section>
+
+<section class="band pale" id="search"><div class="in">
+<h2>Search for the error, not your story</h2>
+<div class="two">
+<div>
+<p>Someone has almost certainly had your error before. The trick is to search for the part that's <b>the same for everyone</b>, and to leave out your own file names and values.</p>
+<p>You got this message. Which search would you use?</p>
+<pre>File "C:\Users\sam\shop\main.py", line 12
+TypeError: can only concatenate str (not "int") to str</pre>
+<div class="srch" id="srB"></div>
+<p class="msg" id="srM" aria-live="polite"></p>
+</div>
+<div class="panel"><h3>Asking a person, or an AI assistant</h3>
+<p>Give them what they'd need to see it for themselves:</p>
+<ul><li>What you wanted to happen</li><li>What happened instead, with the <b>exact</b> message</li><li>The smallest piece of code that still goes wrong</li><li>What you've already tried</li></ul>
+<p>Cutting the code down to that smallest piece often shows you the answer before you've asked. Take out passwords and private data first.</p>
+<p>AI assistants can be confidently wrong. Test what they suggest, and make sure you understand it before you keep it.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="method"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>A routine for the hard ones</h2>
+<div class="two"><div><div id="mtStep"></div></div>
+<div class="panel"><h3>When the bug hides</h3>
+<ul>
+<li><b>It only happens sometimes.</b> Look for things that vary: the time, the order that jobs finish in, or random values. Two jobs racing each other is a common cause.</li>
+<li><b>It goes away when you look.</b> Printing slows a program down, and that can change who wins the race.</li>
+<li><b>It only happens for customers.</b> You can't pause their computer, so programs write a <a class="term" href="#words" data-g="log">log</a> as they go. Good logs say what happened, when, and to which order.</li>
+<li><b>The error is far from the cause.</b> A wrong value can travel a long way before something trips over it. Work backwards.</li>
+</ul></div></div>
+<div class="note"><b>The trade-off.</b> Printing is quick but messy. A debugger shows everything, but it's slow for a loop that runs a million times. Logs work anywhere, but only if you wrote them beforehand. Tests take the most effort and are the only one that stops the bug from coming back.</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://docs.python.org/3/tutorial/errors.html">Python tutorial, errors and exceptions</a>; <a href="https://docs.python.org/3/library/pdb.html">Python documentation, the debugger</a>; <a href="https://code.visualstudio.com/docs/python/debugging">VS Code, Python debugging</a>; <a href="https://git-scm.com/docs/git-bisect">Git, bisect</a>; <a href="https://stackoverflow.com/help/minimal-reproducible-example">Stack Overflow, how to make a small example</a>.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"debugging.html",
+gl:[
+["bug","Bug","A mistake in a program that makes it do the wrong thing.","A wrong step in a recipe.","Adding tax twice"],
+["trace","Traceback (stack trace)","The list a program prints when it crashes. It shows the path that led to the problem.","A trail of footprints.","Traceback (most recent call last): …"],
+["exception","Exception","An error that stops a program while it runs, unless the code handles it.","A fire alarm.","ValueError, KeyError"],
+["debugger","Debugger","A tool that pauses a program so you can look inside.","The pause button on a video.","The Run and Debug panel in VS Code"],
+["breakpoint","Breakpoint","A line where you ask the debugger to stop.","A bookmark that says \"stop here\".","A red dot beside line 12"],
+["log","Log","Notes that a program writes as it works.","A ship's diary.","10:42 order 1003 paid"],
+["test","Test","Code that checks other code gives the right answer.","Tasting the soup before serving.","average([4, 8, 6]) should be 6"]
+],
+quiz:[
+["Which part of a Python traceback should you read first?",["The first line","The middle","The last line","The file names"],2,"The last line says what went wrong. Then look just above it for where."],
+["NameError: name 'totl' is not defined. What's the likely cause?",["The computer is slow","A spelling mistake in a variable name","The file is missing","Too many numbers"],1,"Python has heard of total, but not totl."],
+["Your program doesn't crash but gives the wrong total. What's a good first step?",["Reinstall Python","Print the values as it runs and compare them with what you expect","Delete everything","Restart the computer"],1,"Find the first place where reality and your expectation differ."],
+["What is a breakpoint?",["Where the code broke","A line where you ask the program to pause","The end of the file","A type of error"],1,"It pauses there, so you can look at the variables."],
+["You have 16 changes and one caused the bug. Testing the middle one each time, how many tests do you need?",["2","4","8","16"],1,"16, 8, 4, 2, 1. That's four halvings."],
+["Which is the best thing to search for?",["my program doesn't work help","The exact error text, without your own file names","C:\\Users\\sam\\shop\\main.py","python"],1,"Use the part that would be the same for everyone."],
+["Python points at line 8 with a SyntaxError, but line 8 looks fine. Where should you look?",["Line 7","Line 100","The internet cable","Another program"],0,"An unclosed bracket or quote on the line above often shows up one line later."],
+["You changed five things at once and the bug has gone. What's the problem?",["Nothing","You don't know which change fixed it, or if one of them broke something else","The code is too long","Python will complain"],1,"Change one thing at a time, and test after each."],
+["What stops a fixed bug from quietly coming back?",["Hoping","A comment","A test that fails if it returns","A faster computer"],2,"The test runs every time the code changes."],
+["A bug only happens for customers. What helps most?",["Good logs","A bigger screen","Guessing","Adding breakpoints on their phone"],0,"You can't pause their device, so the program has to have written down what happened."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+
+/* traceback */
+const TC='def average(numbers):\n    return sum(numbers) / len(numbers)\n\ndef report(name, scores):\n    print(name, average(scores))\n\nreport("Amir", [7, 9])\nreport("Bea", [])';
+const TB=[["Traceback (most recent call last):","<b>The heading.</b> It says that a crash report follows, with the most recent step at the bottom."],
+['  File "scores.py", line 8, in <module>\n    report("Bea", [])',"<b>Where it started.</b> Line 8 of your file called <code>report</code> for Bea. \"Module\" just means the main part of the file."],
+['  File "scores.py", line 5, in report\n    print(name, average(scores))',"<b>One step further in.</b> On line 5, <code>report</code> called <code>average</code>."],
+['  File "scores.py", line 2, in average\n    return sum(numbers) / len(numbers)',"<b>Where it stopped.</b> Line 2 did the dividing. Look here second."],
+["ZeroDivisionError: division by zero","<b>What went wrong. Start here.</b> Something was divided by zero. Bea has no scores, so <code>len(numbers)</code> is 0. The line that crashed is fine. The real cause is the empty list from line 8."]];
+btns("tbV",TB.map(t=>t[0]),i=>{on("tbV",i);$("tbM").innerHTML=TB[i][1]});
+
+/* print debugging */
+const P0='numbers = [4, 8, 6]\nfor n in numbers:\n    total = 0\n    total = total + n\nprint("Average:", total / len(numbers))',P1=P0.replace("    total = total + n\n","    total = total + n\n    print(n, total)\n"),P2='numbers = [4, 8, 6]\ntotal = 0\nfor n in numbers:\n    total = total + n\n    print(n, total)\nprint("Average:", total / len(numbers))';
+const pe=PY.mount($("prEd"),{code:P0,rows:8,onRun:r=>{const o=r.out||"";$("prM").innerHTML=r.err?"It crashed this time. Read the last line of the message.":/Average: 6(\.0)?\s*$/.test(o)?'<span class="ok">Fixed.</span> The total now grows: 4, 12, 18.':o.trim().split("\n").length>1?"Look at the second number on each line. The total should grow, but it starts again every time. Which line sets it back to 0?":"It says 2, not 6. Now print the values inside the loop."}});
+$("prH").addEventListener("click",()=>{pe.set(P1);pe.run()});$("prF").addEventListener("click",()=>{pe.set(P2);pe.run()});
+
+/* stepping */
+const D0='temps = [-5, -2, -9]\nbiggest = 0\nfor t in temps:\n    if t > biggest:\n        biggest = t\nprint("Warmest:", biggest)';
+const de=PY.mount($("dbEd"),{code:D0,rows:7,onRun:r=>{$("dbM").innerHTML=/Warmest: -2/.test(r.out||"")?'<span class="ok">Fixed.</span> It now starts from a real temperature, so the answer is always one from the list.':/Warmest: 0/.test(r.out||"")?"It says 0, which isn't even in the list. Step through it: does the line under the if ever run?":""}});
+$("dbF").addEventListener("click",()=>{de.set(D0.replace("biggest = 0","biggest = temps[0]"));de.run()});
+
+/* halving */
+let lo,hi,bug,cnt;const mid=()=>(lo+hi)>>1;
+function half(msg){const d=lo==hi;$("hvV").innerHTML=Array.from({length:16},(_,i)=>`<i class="${i<lo||i>hi?"out":""} ${!d&&i==mid()?"mid":""} ${d&&i==lo?"bug":""}"></i>`).join("");$("hvV").setAttribute("aria-label",d?`Found: change ${lo+1}`:`${hi-lo+1} changes left. Next test: change ${mid()+1}`);$("hvT").disabled=d;$("hvM").innerHTML=msg}
+$("hvT").addEventListener("click",()=>{const m=mid(),b=m>=bug;cnt++;if(b)hi=m;else lo=m+1;half(lo==hi?`<span class="ok">Found it: change ${lo+1}.</span> It took ${cnt} tests, not 16.`:`Change ${m+1} ${b?"is broken, so the bug came then or earlier":"works, so the bug came later"}. ${hi-lo+1} left.`)});
+const fresh=()=>{lo=0;hi=15;cnt=0;bug=Math.floor(Math.random()*16);half("16 changes to check.")};$("hvN").addEventListener("click",fresh);
+
+/* search */
+const SR=[["why is my shop program broken","Too vague. A search engine can't tell what's wrong with it."],['main.py line 12 TypeError C:\\Users\\sam',"That's your file and your folder. Nobody else has them, so you'll find very little."],['python TypeError can only concatenate str (not "int") to str',"<span class=\"ok\">Yes.</span> It has the language and the exact message, and nothing personal. You'll learn that text was joined to a number, and that <code>str()</code> fixes it."],["concatenate","This gives you the meaning of the word, not the fix for your error."]];
+btns("srB",SR.map(s=>s[0]),i=>{on("srB",i);$("srM").innerHTML=(i==2?"":'<span class="no">Not quite.</span> ')+SR[i][1]});
+
+stepper("mtStep",[["<b>1. Make it happen on demand.</b> Find the exact steps that cause it every time. Until you can do that, you can't tell whether you've fixed it."],["<b>2. Make it small.</b> Remove everything that isn't needed for it to go wrong."],["<b>3. Guess one cause.</b> Say it out loud: \"I think the list is empty here.\" Explaining it to someone helps, even if that someone is a toy duck. Programmers really do this."],["<b>4. Test only that guess.</b> Change one thing. If you were wrong, put it back before you try the next."],["<b>5. Fix the cause, not the symptom.</b> Hiding the error message isn't a fix."],["<b>6. Add a test.</b> Then the bug can't quietly return. The Building software lesson shows how."]].map(x=>({t:x[0]})),()=>{});
+SITE.boot(()=>{on("tbV",4);$("tbM").innerHTML=TB[4][1];$("tbC").textContent=TC.split("\n").map((l,i)=>(i+1)+"  "+l).join("\n");pe.run();de.run();fresh()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

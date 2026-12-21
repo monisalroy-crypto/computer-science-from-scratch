@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email, messaging and live apps</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how a message reaches someone, and how apps stay up to date by themselves. You follow an email from Send to inbox, catch a fake sender, seal a message with PGP, compare asking again and again with an open line, sort out two people typing at once, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.hops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.hops div{border:2px solid var(--ink);border-radius:12px;padding:10px;background:var(--card);font-size:14px}.hops b{display:block;font:700 17px var(--display)}.hops .hit{background:var(--hi);color:#15161c}
+@media(max-width:680px){.hops{grid-template-columns:minmax(0,1fr)}}
+.mail{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;font-size:16px;overflow-wrap:anywhere}.mail p{margin:0 0 4px}
+.chk{list-style:none;padding:0;display:grid;gap:8px;margin:14px 0 0}.chk li{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 12px;font-size:15px}
+#wsS{width:100%;height:auto}
+.two-doc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.two-doc>div{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px;font-size:14px}.two-doc b{display:block;font:700 20px var(--mono);overflow-wrap:anywhere;margin-top:4px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="connected">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Email, messaging and live apps</h1>
+<p>Email works like the post: you hand over a letter, and it's passed along until it reaches the right letterbox. A chat app works more like a <b>phone line that stays open</b>.</p>
+<p>This lesson follows both. You'll see why scammers can pretend to be your bank, and how two people can type in the same document at once.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#journey">An email's journey</a><a href="#fake">Who really sent it?</a><a href="#live">Keeping up to date</a><a href="#together">Typing together</a><a href="#pgp">Sealing it yourself: PGP</a><a href="#limits">Privacy and trade-offs</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="journey"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>From Send to someone's inbox</h2>
+<p>Amy, at <code>amy@shop.example</code>, writes to <code>ben@mail.example</code>. Follow her message.</p>
+<div class="hops" id="emV"></div><div id="emStep"></div>
+<div class="note"><b>Two languages, two jobs.</b> <a class="term" href="#words" data-g="smtp">SMTP</a> is for <b>sending</b> and passing mail along. <a class="term" href="#words" data-g="imap">IMAP</a> is for <b>reading</b> it. IMAP keeps the mail on the server, so your phone and laptop show the same inbox. Webmail and some apps use their own way of reading.</div>
+</div></section>
+
+<section class="band" id="fake"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Anyone can write any name on the envelope</h2>
+<div class="two">
+<div>
+<p>Email was designed in a friendlier time. The "From" line is just text, so a scammer can type your bank's address there. Three checks were added later:</p>
+<ul>
+<li><b><a class="term" href="#words" data-g="spf">SPF</a>:</b> is this server on the list allowed to send for that address?</li>
+<li><b><a class="term" href="#words" data-g="dkim">DKIM</a>:</b> is there a digital seal, and is it unbroken?</li>
+<li><b><a class="term" href="#words" data-g="dmarc">DMARC</a>:</b> do those checks match the name in the From line, and what should happen if they don't?</li>
+</ul>
+<p>Look at each message. Would you let it in?</p>
+<div class="row" id="fkB"></div>
+</div>
+<div class="panel"><div class="mail" id="fkMail"></div><ul class="chk" id="fkC"></ul><p class="msg" id="fkM" aria-live="polite" style="margin-top:12px"></p></div>
+</div>
+<p style="margin-top:16px">Since February 2024, Gmail has required anyone who sends it more than 5,000 messages a day to have all three. Even so, passing the checks only proves <b>which address</b> sent it. It doesn't prove the sender is honest.</p>
+</div></section>
+
+<section class="band pale" id="live"><div class="in">
+<h2>How does a chat know there's a new message?</h2>
+<div class="two">
+<div>
+<p>Normally, a browser asks and a server answers. The server can't start the conversation. So how does a chat message appear without you doing anything?</p>
+<p><b>Keep asking.</b> The app asks "Anything new?" every few seconds. This is <a class="term" href="#words" data-g="poll">polling</a>. It's simple, but most answers are "no".</p>
+<p><b>Keep the line open.</b> With a <a class="term" href="#words" data-g="ws">WebSocket</a>, the two sides make one connection and leave it open. Either one can speak at any time.</p>
+<label for="wsN"><b>Ask every:</b> <span id="wsV"></span></label><input type="range" id="wsN" min="1" max="30" value="5" style="width:100%">
+<p class="msg" id="wsM" aria-live="polite" style="margin-top:10px"></p>
+</div>
+<div class="panel"><svg id="wsS" viewBox="0 0 400 230" role="img"></svg><p class="muted" style="margin:6px 0 0">One minute in a chat, in which three messages arrive.</p></div>
+</div>
+<table class="stack" style="margin-top:22px"><thead><tr><th>What you're doing</th><th>Good choice</th><th>Why</th></tr></thead><tbody>
+<tr><td>Checking the weather</td><td>Ask now and then</td><td>It changes slowly, so an open line would be wasted</td></tr>
+<tr><td>Chat, live scores, shared documents</td><td>An open line</td><td>Changes come at any moment, and people notice a delay</td></tr>
+<tr><td>A message when the app is closed</td><td>A push notification</td><td>Apple or Google keeps one line open to the phone, and every app shares it. That saves battery</td></tr>
+<tr><td>A video call</td><td>A faster, less careful kind of delivery</td><td>A lost moment of sound isn't worth waiting for. The Networks lesson explains this trade-off</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="together"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Two people, one document</h2>
+<div class="two">
+<div>
+<p>Amy and Ben have the same word open: <b>CAT</b>. At the same moment, Amy adds an S at the end and Ben adds an A and a space at the start. Each sees their own change at once. Then the changes cross on their way over.</p>
+<div class="row" id="dcB"></div>
+<div id="dcStep" style="margin-top:14px"></div>
+</div>
+<div class="panel"><div class="two-doc" id="dcV"></div><p class="msg" id="dcM" aria-live="polite" style="margin-top:12px"></p></div>
+</div>
+<p style="margin-top:14px">Shared documents use one of two families of answer. In one, each change is <b>adjusted</b> for the changes that came before it (operational transformation). In the other, every letter gets its own permanent name, so "after the T" always means the same place (CRDTs).</p>
+</div></section>
+
+<section class="band pale" id="pgp"><div class="in">
+<h2>Seal your own email with PGP</h2>
+<div class="two">
+<div>
+<p>The checks above are done by mail companies. <a class="term" href="#words" data-g="pgp">PGP</a> is a way to protect a message <b>yourself</b>, so that not even the mail company can read it. Phil Zimmermann created it in 1991. Its name is short for Pretty Good Privacy, and OpenPGP is the open standard that grew out of it.</p>
+<p>Amy and Ben each have two keys: a public one that anyone may have, and a private one that they never share. PGP can do two separate things with them:</p>
+<ul><li><b>Encrypt:</b> lock the message, so only one person can read it.</li><li><b>Sign:</b> prove who wrote it, and that nobody changed it.</li></ul>
+<p>Amy writes to Ben. Which keys should she use?</p>
+<h3>Lock it with…</h3><div class="row" id="pgE"></div>
+<h3 style="margin-top:14px">Sign it with…</h3><div class="row" id="pgS"></div>
+</div>
+<div class="panel"><ul class="chk" id="pgC" style="margin-top:0"></ul><p class="msg" id="pgM" aria-live="polite" style="margin-top:12px"></p></div>
+</div>
+<h3 style="margin-top:26px">What really happens to a long message</h3>
+<p>Public-key maths is slow. So PGP makes up a fresh random key, locks the <b>message</b> with that, and then locks only the <b>small random key</b> with Ben's public key. Ben's private key opens the small key, and the small key opens the message. Secure web pages use the same kind of mix.</p>
+<div class="cards">
+<div class="card"><h3>Where it's used today</h3><p>Companies use it to send each other files, such as payments and health records. Linux systems use it to check that software downloads are genuine. Journalists use it with their sources.</p></div>
+<div class="card"><h3>Why most people don't</h3><p>You have to look after your keys for years. Lose the private key and your old messages stay locked for good. The subject line and the addresses usually aren't hidden either.</p></div>
+<div class="card"><h3>The hardest part</h3><p>Is this really Ben's public key, or did a scammer put his name on theirs? Compare the key's fingerprint with Ben in person or by phone. Then you know.</p></div>
+</div>
+<div class="note"><b>One more trade-off.</b> If someone steals Ben's private key, they can open every old message that was locked for it. Apps such as Signal keep changing their keys, so a stolen key opens far less. For private chats, that's usually the better choice. PGP suits files and messages that must stay readable for years.</div>
+</div></section>
+
+<section class="band" id="limits"><div class="in">
+<h2>What these systems can and can't promise</h2>
+<div class="cards" style="margin-top:0">
+<div class="card"><h3>Email isn't sealed</h3><p>Email is usually protected on the way between servers, but the companies at each end can read what they store. Don't put passwords or card numbers in it.</p></div>
+<div class="card"><h3>End-to-end encryption</h3><p>Apps such as WhatsApp and Signal lock a message on your phone, and only the other person's phone can unlock it. The company in the middle can't read it, though it may still know who wrote to whom, and when.</p></div>
+<div class="card"><h3>Open lines cost memory</h3><p>A server has to hold every open connection. A million quiet users still means a million open lines, shared between many servers.</p></div>
+<div class="card"><h3>Lines drop</h3><p>Phones go into tunnels. A good app numbers its messages, reconnects, and asks "What did I miss since number 41?" It must also cope if one arrives twice.</p></div>
+</div>
+<div class="note"><b>Spam filters guess.</b> They weigh the checks above, the sender's history, the links and the words. Set them too loose and junk gets in. Set them too strict and a real message disappears. That's why it's worth looking in your spam folder now and then.</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://www.rfc-editor.org/rfc/rfc5321">RFC 5321, SMTP</a>; <a href="https://www.rfc-editor.org/rfc/rfc9051">RFC 9051, IMAP</a>; <a href="https://support.google.com/a/answer/81126">Google, email sender guidelines</a>; <a href="https://www.rfc-editor.org/rfc/rfc6455">RFC 6455, WebSocket</a>; <a href="https://developer.mozilla.org/docs/Web/API/WebSockets_API">MDN, WebSockets</a>; <a href="https://www.openpgp.org/about/history/">OpenPGP, history</a>; <a href="https://www.rfc-editor.org/rfc/rfc9580">RFC 9580, OpenPGP</a>. The names and addresses are made up.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"email-live.html",
+gl:[
+["server","Mail server","A computer that sends, receives and stores email.","A post office.","The one your email provider runs"],
+["smtp","SMTP","The language that computers use to send email and pass it along.","The postal van.","Your app hands your message to a server with it"],
+["imap","IMAP","The language an email app uses to read mail that's kept on the server.","Looking into a letterbox without emptying it.","Your phone and laptop show the same inbox"],
+["mx","MX record","A note in the internet's address book saying which server takes mail for a name.","The address of the right post office.","mail.example is handled by in.mail.example"],
+["spf","SPF","A public list of the servers allowed to send mail for a name.","A list of approved delivery drivers.","shop.example allows two servers"],
+["dkim","DKIM","A digital seal added by the sender's server. It breaks if someone changes what was sealed.","A wax seal on a letter.","Checked with a public key"],
+["dmarc","DMARC","A rule from the owner of a name about what to do with mail that fails the checks.","\"If the seal is broken, send it back.\"","none, quarantine or reject"],
+["pgp","PGP","A way to lock and sign messages and files yourself, using a public and a private key.","Your own envelope and wax seal, instead of trusting the postal service.","GnuPG is a free program for it"],
+["poll","Polling","Asking again and again whether anything has changed.","\"Are we there yet?\"","Checking every 5 seconds"],
+["ws","WebSocket","A connection between a browser and a server that stays open, so either side can send at any time.","A phone call, compared with sending letters.","Chat, live scores, shared documents"]
+],
+quiz:[
+["What is SMTP used for?",["Reading your inbox","Sending email and passing it between servers","Drawing web pages","Storing photos"],1,"IMAP is the one for reading."],
+["Your phone and laptop show the same inbox. Why?",["They copy from each other by Bluetooth","The mail stays on the server and both read it there","Luck","Each gets half of the mail"],1,"That's how IMAP works."],
+["An email says it's from your bank. What does the From line prove on its own?",["It's from the bank","Nothing, because anyone can type any name there","The bank is open","The email is safe"],1,"That's why SPF, DKIM and DMARC were added."],
+["What does DKIM add?",["A picture","A digital seal that breaks if the sealed parts are changed","A password","A faster server"],1,"The receiver checks the seal with a public key."],
+["A message passes all three checks. What do you know?",["The sender is honest","The links are safe","It really came from that address","It isn't spam"],2,"A scammer can own an address and set it up properly. Still check the name and the request."],
+["An app asks the server for news every 5 seconds. How many times is that in a minute?",["5","12","60","1"],1,"60 divided by 5 is 12, even if there's nothing new."],
+["What's special about a WebSocket?",["It works without the internet","The connection stays open, so either side can send at any time","It's always free","It only carries pictures"],1,"The server doesn't have to wait to be asked."],
+["Which job suits asking now and then, not an open line?",["A chat","A shared document","Tomorrow's weather","A live auction"],2,"It changes slowly."],
+["Two people edit the same word at once. What has to be handled?",["The position of each change may have moved","The colour of the text","The size of the screen","Nothing, it always works"],0,"If Ben adds letters at the start, \"position 3\" isn't where Amy meant any more."],
+["Amy wants only Ben to read her message. Which key locks it?",["Amy's private key","Amy's public key","Ben's public key","Ben's private key"],2,"Anyone can lock with Ben's public key, but only his private key opens it."],
+["Amy wants to prove that she wrote it. Which key does she sign with?",["Her own private key","Her own public key","Ben's public key","Ben's private key"],0,"Only she has it. Anyone can check the signature with her public key."],
+["With end-to-end encryption, who can read the message?",["The app's company","The internet provider","Only the people in the chat","Anyone on the same Wi-Fi"],2,"It's locked on one phone and unlocked on the other."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+
+/* journey */
+const HP=[["Amy's phone","writes the message"],["Her mail server","shop.example"],["DNS","the address book"],["Ben's mail server","mail.example"],["Ben's laptop","shows the inbox"]];
+stepper("emStep",[["Amy presses Send. Her app hands the message to her mail server, using SMTP.",0],["Her server looks at the part after the @, which is <code>mail.example</code>. It needs to know which computer takes mail for that name.",1],["It asks {DNS}, the internet's address book, for the MX record. The answer is <code>in.mail.example</code>.",2],["Her server passes the message on, again using SMTP. If Ben's server is busy or down, hers keeps trying, often for several days.",3],["Ben's server checks who sent it, and looks for spam and viruses. Then it stores the message in his mailbox.",3],["Ben opens his laptop. His app reads the mailbox, often using IMAP. The message is still on the server, so his phone will show it too.",4]].map(x=>({t:x[0].replace("{DNS}","DNS"),k:x[1]})),s=>{$("emV").innerHTML=HP.map((h,i)=>`<div class="${i==s.k?"hit":""}"><b>${h[0]}</b>${h[1]}</div>`).join("")});
+
+/* fakes */
+const FK=[["A receipt","Amy's Shop <amy@shop.example>","Your receipt for 2 mugs",[1,1,1],"<span class=\"ok\">Let it in.</span> The server is on the list, the seal is good, and both match the From line."],
+["A bank alert","Your Bank <help@bank.example>","Your account is locked. Log in now",[0,0,0],"<span class=\"no\">Keep it out.</span> The server isn't on the bank's list and there's no seal. Someone just typed the bank's address. The bank's DMARC rule says to reject it."],
+["A changed letter","Amy's Shop <amy@shop.example>","Please pay this new account number",[1,0,0],"<span class=\"no\">Be very careful.</span> The seal is broken, so the message was changed on the way. In this example the server on the list belongs to a mailing service, not to the shop, so nothing backs up the From line."],
+["A lookalike","Your Bank <help@bank-secure-login.example>","Confirm your details",[1,1,1],"<span class=\"no\">Still a scam.</span> Every check passes, because the scammer really owns <code>bank-secure-login.example</code>. The checks prove the address, not the person. <b>Read the address, not the name.</b>"]];
+const FC=[["SPF","server is on the list","server is not on the list"],["DKIM","seal is good","seal is missing or broken"],["DMARC","checks match the From line","checks don't match the From line"]];
+const fk=i=>{on("fkB",i);const f=FK[i];$("fkMail").innerHTML=`<p><b>From:</b> ${esc(f[1])}</p><p><b>Subject:</b> ${esc(f[2])}</p>`;$("fkC").innerHTML=FC.map((c,k)=>`<li><b>${c[0]}:</b> <span class="${f[3][k]?"ok":"no"}">${f[3][k]?"pass":"fail"}</span>, ${f[3][k]?c[1]:c[2]}</li>`).join("");$("fkM").innerHTML=f[4]};btns("fkB",FK.map(f=>f[0]),fk);
+
+/* polling */
+const MS=[7.4,31.2,48.9];
+function live(){const n=+$("wsN").value,q=Math.floor(60/n);$("wsV").textContent=n==1?"second":n+" seconds";const X=t=>20+t*6;let a="",wait=0;for(let i=1;i<=q;i++){const t=i*n,hit=MS.some(m=>m<=t&&m>t-n);a+=`<line x1="${X(t)}" x2="${X(t)}" y1="62" y2="88" stroke="${hit?"var(--blue)":"currentColor"}" stroke-width="${hit?5:1.5}" opacity="${hit?1:.5}"/>`}
+ for(const m of MS)wait+=Math.ceil(m/n)*n-m;wait/=3;const dots=y=>MS.map(m=>`<circle cx="${X(m)}" cy="${y}" r="7" fill="#ffcc00" stroke="currentColor" stroke-width="2"/>`).join("");
+ $("wsS").innerHTML=`<text x="20" y="24" font-size="15" font-weight="700" fill="currentColor">Keep asking: ${q} questions</text><line x1="20" x2="380" y1="75" y2="75" stroke="currentColor" stroke-width="2"/>${a}${dots(46)}<text x="20" y="138" font-size="15" font-weight="700" fill="currentColor">Open line: 1 connection</text><line x1="20" x2="380" y1="180" y2="180" stroke="var(--blue)" stroke-width="6"/>${dots(180)}<text x="20" y="218" font-size="14" fill="currentColor">Yellow dots: a message arrives</text>`;$("wsS").setAttribute("aria-label",`Asking makes ${q} requests in a minute. An open line needs one connection`);
+ $("wsM").innerHTML=`Asking takes <b>${q} questions</b> to deliver 3 messages, and each one waits <b>${wait.toFixed(1)} seconds</b> on average. An open line delivers them almost at once. ${n<4?"Asking this often is quick, but nearly every answer is \"no\".":n>15?"Few questions now, but the chat feels slow.":""}`}
+$("wsN").addEventListener("input",live);
+
+/* two people typing */
+const DS=[[["Both start with the same word.","CAT","CAT",""],["Each types. Amy's change is \"add S at position 3\". Ben's is \"add A and a space at position 0\".","CATS","A CAT",""],["The changes cross over. Each side simply does what the other's change says.","A CATS","A CSAT","<span class=\"no\">They don't match.</span> On Ben's screen, position 3 is now inside the word, so the S went in the wrong place."]],
+[["Both start with the same word.","CAT","CAT",""],["Each types, as before.","CATS","A CAT",""],["Before Ben's side adds the S, it adjusts the position. Ben put 2 characters in front, so 3 becomes 5.","A CATS","A CATS","<span class=\"ok\">They match.</span> Both screens end up the same, whatever order the changes arrive in."]]];
+const drawD=k=>{$("dcV").innerHTML=`<div>Amy's screen<b>${esc(k.a)}</b></div><div>Ben's screen<b>${esc(k.b)}</b></div>`;$("dcM").innerHTML=k.m};
+const dc=i=>{on("dcB",i);$("dcStep").replaceChildren();const d=document.createElement("div");d.id="dcInner";$("dcStep").append(d);stepper("dcInner",DS[i].map(x=>({t:x[0],a:x[1],b:x[2],m:x[3]})),drawD).set(0)};btns("dcB",["Without adjusting","With adjusting"],dc);
+/* PGP: which key does what */
+const PE=["Nothing","Ben's public key","Amy's public key","Amy's private key"],PG=["Nothing","Amy's private key"];let pe=1,ps=1;
+function pgp(){on("pgE",pe);on("pgS",ps);const open=pe==0||pe==3,ben=pe!=2;
+ $("pgC").innerHTML=[["Can Ben read it?",ben,ben?(pe==1?"Yes, with his private key":"Yes, but so can everyone"):"No. Only Amy's private key opens it"],["Is it hidden from the mail company?",!open,!open?"Yes, it sees only scrambled text":pe==3?"No. Amy's public key opens it, and anyone can have that":"No, it's plain text"],["Can Ben tell that Amy wrote it?",ps==1&&ben,!ben?"He can't open it at all":ps?"Yes, he checks it with Amy's public key":"No, anyone could have written it"],["Would Ben notice a change?",ps==1&&ben,!ben?"He can't open it at all":ps?"Yes, the signature would no longer fit":"Not reliably, because nothing is signed"]].map(x=>`<li><b>${x[0]}</b><br><span class="${x[1]?"ok":"no"}">${x[2]}</span></li>`).join("");
+ $("pgM").innerHTML=pe==1&&ps?'<span class="ok">That\'s the full seal.</span> Lock with <b>his public</b> key, sign with <b>your private</b> key.':pe==1?"Private, but Ben can't be sure who sent it. Add a signature.":pe==0&&ps?"Not private, but it can't be faked. That's right for a public notice or a software download.":pe==0?"This is ordinary email.":pe==2?"Amy has locked it for herself. It's a common first mistake.":"Locking with a private key hides nothing, because everyone can have the matching public key."}
+btns("pgE",PE,i=>{pe=i;pgp()});btns("pgS",PG,i=>{ps=i;pgp()});
+SITE.boot(()=>{pe=0;ps=0;pgp();fk(0);live();dc(0)});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>
