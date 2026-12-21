@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JSON and data formats</title>
-<meta name="claude:search" content="Topic 14 of a beginner computer science course on JSON and data formats, with a plain-language glossary. You fill a form and watch the JSON build itself, check JSON in a live validator that explains errors, click through nested data to see paths, fix broken JSON challenges, and compare the same data as JSON, CSV, XML and YAML, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course on JSON and data formats, with a plain-language glossary. You fill a form and watch the JSON build itself, check JSON in a live validator that explains errors, click through nested data to see paths, fix broken JSON challenges, and compare the same data as JSON, CSV, XML and YAML, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -32,7 +32,7 @@
 
 <header class="band"><div class="in hero">
 <div>
-<div class="tag">Computer science from scratch · Topic 14 of 25</div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>JSON and data formats</h1>
 <p>Programs constantly pass data to each other: your weather app asks a server for today's forecast, a game saves your progress, a website sends your order to a shop. They need a shared way to <b>write data down as text</b>. That's a <a class="term" href="#words" data-g="format">data format</a>.</p>
 <p>The most popular one today is <a class="term" href="#words" data-g="json">JSON</a> (say "JAY-son"), short for JavaScript Object Notation. It's just text, people can read it, and nearly every programming language can read and write it. Fill in the card and watch the JSON write itself.</p>
@@ -62,7 +62,7 @@
 <h2>Why programs need a shared format</h2>
 <div class="two">
 <div>
-<p>Inside a running program, data lives in memory as variables, lists and dictionaries (topics 9 and 11). But memory is private to that program, and it's wiped when the program closes.</p>
+<p>Inside a running program, data lives in memory as variables, lists and dictionaries (see the Programming basics and Data structures lessons). But memory is private to that program, and it's wiped when the program closes.</p>
 <p>To save data to a file, or send it over the internet to another computer, the program must turn it into a plain line of text or bytes. This is called <a class="term" href="#words" data-g="serial">serialising</a>. The program on the other end reads the text and rebuilds the data. That's <a class="term" href="#words" data-g="parse">parsing</a>.</p>
 <p>Both sides must agree on the format, just like two people must agree on a language. JSON is the agreement most of the web uses.</p>
 </div>
@@ -83,7 +83,7 @@
 <h2>The building blocks: only six kinds of value</h2>
 <p>All JSON is built from these. The first two hold other values; the last four are single values.</p>
 <div class="parts">
-<div><b>Object</b><code>{ "name": "Sam" }</code><p class="muted">Curly braces. Pairs of key and value, separated by commas. Like a dictionary from topic 11.</p></div>
+<div><b>Object</b><code>{ "name": "Sam" }</code><p class="muted">Curly braces. Pairs of key and value, separated by commas. Like a dictionary from the Data structures lesson.</p></div>
 <div><b>Array</b><code>[ 1, 2, 3 ]</code><p class="muted">Square brackets. Values in order. Like a list.</p></div>
 <div><b>String</b><code>"hello"</code><p class="muted">Text in <b>double</b> quotes.</p></div>
 <div><b>Number</b><code>42</code> <code>-3.5</code><p class="muted">No quotes. Whole or decimal.</p></div>
@@ -167,7 +167,7 @@ back = json.dumps(person)    <span class="c"># dictionary → text</span></pre>
 </div>
 </div>
 <p>Whatever the language, it's the same two moves: <b>parse</b> (text into data) and <b>serialise</b> (data into text). JSON files usually end in <code>.json</code>.</p>
-<div class="note"><b>Safety tip.</b> Never trust JSON from outside just because it parsed. It could hold a negative price or a 10,000-character name. Good programs check the values too. This idea is called <b>validation</b>, which you met in topic 10, and it comes back in topic 17.</div>
+<div class="note"><b>Safety tip.</b> Never trust JSON from outside just because it parsed. It could hold a negative price or a 10,000-character name. Good programs check the values too. This idea is called <b>validation</b>, which you met in the Programming, part 2 lesson, and it comes back in the Security lesson.</div>
 </div></section>
 
 <section class="band" id="apis"><div class="in">
@@ -175,7 +175,7 @@ back = json.dumps(person)    <span class="c"># dictionary → text</span></pre>
 <div class="two">
 <div>
 <p>An <a class="term" href="#words" data-g="api">API</a> is a set of rules for how one program can ask another for something. On the web, an app sends a request to a server's address, and the server answers, very often with JSON.</p>
-<p>For example, a weather app might ask a weather service for a city's forecast. The reply comes back as JSON, the app parses it, and draws the sun and cloud icons you see. You never see the JSON, but it's there behind most apps. Topic 18 goes further into APIs, with errors, keys and limits.</p>
+<p>For example, a weather app might ask a weather service for a city's forecast. The reply comes back as JSON, the app parses it, and draws the sun and cloud icons you see. You never see the JSON, but it's there behind most apps. The How apps talk lesson goes further into APIs, with errors, keys and limits.</p>
 <p>Other common places: app settings files, saved game data, configuration for websites and tools, and the messages sent to and from AI chatbots.</p>
 </div>
 <div>
@@ -206,7 +206,7 @@ back = json.dumps(person)    <span class="c"># dictionary → text</span></pre>
 <div>
 <p>JSON says <i>how</i> to write data down. Companies also have to agree on <i>what</i> to write: which facts, in which order, with which names. So most industries share a standard. Two samples are below.</p>
 <p>Big companies were swapping data by computer long before JSON. <a class="term" href="#words" data-g="edi">EDI</a> is still how many shops send orders to suppliers, and how US clinics send claims to insurers. It's short and strict. Each line is called a <b>segment</b>, the parts are split by <code>*</code>, and <code>~</code> ends the line.</p>
-<p><a class="term" href="#words" data-g="fhir">FHIR</a> (said "fire") is a newer standard for health records. It names each kind of record, such as a patient or a test result, and can write it as ordinary JSON. That's why health apps can use it through an API (topic 18).</p>
+<p><a class="term" href="#words" data-g="fhir">FHIR</a> (said "fire") is a newer standard for health records. It names each kind of record, such as a patient or a test result, and can write it as ordinary JSON. That's why health apps can use it through an API (see the How apps talk lesson).</p>
 <p>Tap a line to see what it says.</p>
 </div>
 <div class="panel">
@@ -335,7 +335,7 @@ $("fmtBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(
 
 /* EDI and FHIR, line by line */
 const WK=[["EDI order",[["ST*850*0001~","This starts message 0001. The code <b>850</b> says that it's a purchase order."],["BEG*00*SA*PO1234**20270115~","A new order, number <b>PO1234</b>, dated 15 January 2027. The empty space between two stars means \"nothing here\"."],["PO1*1*10*EA*2.50**VP*PEN-BLUE~","Line 1: <b>10</b> of them, each (EA) at <b>2.50</b>, supplier's product code <b>PEN-BLUE</b>."],["CTT*1~","A check: this order has 1 line. If the count doesn't match, something was lost."],["SE*5*0001~","The end of message 0001, which has 5 segments, counting this one."]]],
-["FHIR patient",[["{ \"resourceType\": \"Patient\",","Says which kind of record this is: a patient."],["  \"id\": \"example-7\",","The record's ID, so that other records can point to it, like a primary key (topic 15)."],["  \"name\": [ { \"family\": \"Lopez\", \"given\": [\"Ana\"] } ],","The name. It's a list, because a person can have more than one name."],["  \"birthDate\": \"1990-04-12\" }","Year, month, day. The standard fixes the order, so nobody mixes up 4 December and 12 April."]]]];
+["FHIR patient",[["{ \"resourceType\": \"Patient\",","Says which kind of record this is: a patient."],["  \"id\": \"example-7\",","The record's ID, so that other records can point to it, like a primary key (see the Databases lesson)."],["  \"name\": [ { \"family\": \"Lopez\", \"given\": [\"Ana\"] } ],","The name. It's a list, because a person can have more than one name."],["  \"birthDate\": \"1990-04-12\" }","Year, month, day. The standard fixes the order, so nobody mixes up 4 December and 12 April."]]]];
 function wk(i,j){P.wk=[i,j];document.querySelectorAll("#wkB button").forEach((b,k)=>b.classList.toggle("on",k==i));$("wkL").innerHTML=WK[i][1].map((l,k)=>`<button data-j="${k}" class="${k==j?"on":""}" style="text-align:left;font:600 14px/1.4 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere">${esc(l[0])}</button>`).join("");$("wkM").innerHTML=WK[i][1][j][1]}
 $("wkB").innerHTML=WK.map((w,i)=>`<button data-i="${i}">${w[0]}</button>`).join("");
 $("wkB").addEventListener("click",e=>{const b=e.target.closest("button");if(b)wk(+b.dataset.i,0)});$("wkL").addEventListener("click",e=>{const b=e.target.closest("button");if(b)wk(P.wk[0],+b.dataset.j)});

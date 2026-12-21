@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What happens when you tap Pay</title>
-<meta name="claude:search" content="Topic 22 of a beginner computer science course: one tap on a Pay button, followed from your finger to the bank and back. You step through twelve stages that join up touch screens, operating systems, encryption, networks, servers, databases and payments, break the journey with lost Wi-Fi, a refused card and a double tap, see what a shop learns about your card, and put the steps in order, then take a quiz.">
+<meta name="claude:search" content="Part of a beginner computer science course: one tap on a Pay button, followed from your finger to the bank and back. You step through twelve stages that join up touch screens, operating systems, encryption, networks, servers, databases and payments, break the journey with lost Wi-Fi, a refused card and a double tap, see what a shop learns about your card, and put the steps in order, then take a quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -29,11 +29,11 @@
 <link rel="stylesheet" href="assets/theme.css">
 <script src="assets/common.js"></script>
 </head>
-<body data-group="building">
+<body data-group="world">
 
 <header class="band"><div class="in hero">
 <div>
-<div class="tag">Computer science from scratch · Topic 22 of 25</div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>What happens when you tap Pay</h1>
 <p>You tap <b>Pay £24</b> for a pizza, and a few seconds later it says "Thank you". In that short time, the tap goes through almost everything in this course: switches, the operating system, encryption, the network, servers, databases and banks.</p>
 <p>This page follows that one tap all the way there and back. If you can tell this story, you understand how a computer system fits together. First, look at the same tap through four different pairs of eyes.</p>
@@ -54,7 +54,7 @@
 
 <section class="band pale" id="trip"><div class="in">
 <h2>The whole journey in twelve steps</h2>
-<p>This is a typical app with a card saved on your phone. Real shops differ in the details, but the shape is the same. Each step says which topic explains it.</p>
+<p>This is a typical app with a card saved on your phone. Real shops differ in the details, but the shape is the same. Each step says which lesson explains it.</p>
 <div class="panel">
 <div class="where" id="trW"></div>
 <div id="trStep"></div>
@@ -87,7 +87,7 @@
 
 <section class="band pale" id="faults"><div class="in">
 <h2>Now break it</h2>
-<p>The happy path is the easy part. Much of the skill in building software (topic 19) is deciding what happens when a step fails. Pick a fault, then compare a careless app with a careful one.</p>
+<p>The happy path is the easy part. Much of the skill in building software (see the Building software lesson) is deciding what happens when a step fails. Pick a fault, then compare a careless app with a careful one.</p>
 <div class="row" id="faB"></div>
 <div class="panel" style="margin-top:14px">
 <div class="where" id="faW"></div>
@@ -163,12 +163,12 @@ quiz:[
 ["What does your bank do in the few seconds after you tap Pay?",["Sends cash to the shop","Prints a receipt","Checks the card and the money, then says yes or no","Changes your PIN"],2,"This is authorisation. The money moves later."],
 ["Your bank app shows the payment as \"pending\". What does that mean?",["The amount is held, but hasn't moved yet","It failed","You paid twice","The shop closed"],0,"Settlement often takes one to three working days."],
 ["Why does the server look up the price itself, when the app already sent one?",["Phones can't store numbers","Someone could change what the app sends","It's faster","To use more electricity"],1,"Never trust data from the user's device. This is one of the most important rules in security."],
-["You double-tap Pay. What stops you being charged twice in a well-built app?",["Luck","The screen is too slow","The bank always guesses","Both requests carry the same label, so the second is recognised"],3,"That label is the idempotency key from topic 18. Switching the button off after the first tap helps too."],
+["You double-tap Pay. What stops you being charged twice in a well-built app?",["Luck","The screen is too slow","The bank always guesses","Both requests carry the same label, so the second is recognised"],3,"That label is the idempotency key from the How apps talk lesson. Switching the button off after the first tap helps too."],
 ["What does a shop get when you pay with Apple Pay?",["Your real card number and PIN","A device number and a one-time code","Your fingerprint","Your bank password"],1,"The real card number isn't sent to the shop."],
 ["The reply from the server gets lost on its way back. What should the app say?",["\"Payment failed, please pay again\"","Nothing at all","\"We're checking your payment\", and then ask the server","\"Thank you\", without checking"],2,"The payment may well have worked. Asking the server is the only honest way to find out."],
-["Which step uses a database transaction?",["Saving \"paid\" and reducing the stock together","Feeling your finger on the glass","Choosing a Wi-Fi channel","Drawing the tick on the screen"],0,"Both changes happen, or neither does (topic 15)."],
+["Which step uses a database transaction?",["Saving \"paid\" and reducing the stock together","Feeling your finger on the glass","Choosing a Wi-Fi channel","Drawing the tick on the screen"],0,"Both changes happen, or neither does (see the Databases lesson)."],
 ["Why can you see \"Thank you\" before the receipt email arrives?",["Email is always broken","The email job waits in a queue, and the shop doesn't make you wait for it","The bank writes the email","The email goes by post"],1,"Slow jobs that you don't need at once go in a queue."],
-["Someone on the café Wi-Fi records your traffic as you pay. What can they read?",["Your card number","Your order","Your face","Scrambled data, because of HTTPS"],3,"They may see which site you're talking to, but not what is said (topics 12 and 17)."],
+["Someone on the café Wi-Fi records your traffic as you pay. What can they read?",["Your card number","Your order","Your face","Scrambled data, because of HTTPS"],3,"They may see which site you're talking to, but not what is said (see the Networks and Security lessons)."],
 ["Who decides whether your card payment is approved?",["The pizza shop","The card network's website","Your bank","Your phone"],2,"The others pass the question along. The bank that gave you the card answers it."]
 ]};
 </script>
@@ -191,18 +191,18 @@ btns("hBtns",HV.map(h=>h[0]),hero);
 
 /* the journey: text, places lit, what's being carried, topics */
 const J=[
-["<b>Your finger touches the glass.</b> Skin changes the tiny electric field at that spot. A chip measures it and works out the position.",[0],"x = 540, y = 1890","Topics 1 to 4: sensors, numbers and chips"],
-["<b>The operating system is interrupted.</b> It works out which app is under your finger, and hands the touch to it.",[0],"Touch event for: Pizza app","Topic 6: operating systems"],
-["<b>The app's code runs.</b> It switches the button off so you can't press twice, and builds the request with a random label for this payment.",[0],'{ "basket": 88, "label": "7f3a" }',"Topics 9 and 14: functions and JSON"],
-["<b>You prove it's you.</b> The phone checks your face, fingerprint or passcode. Its protected chip then makes a one-time code for this payment.",[0],"device number + one-time code","Topic 17: proving who you are"],
-["<b>Everything is encrypted.</b> The app checks that it's really talking to the shop, then scrambles the message so nobody on the way can read it.",[0],"9c 41 e0 7b 22 …","Topic 17: encryption and HTTPS"],
-["<b>The message crosses the network.</b> It's cut into packets that hop from your Wi-Fi or mobile mast through many routers.",[1],"packet 1, packet 2, packet 3","Topic 12: networks"],
-["<b>The shop's servers receive it.</b> A load balancer picks a server that isn't too busy. That server unscrambles the message.",[2],"POST /payments","Topic 16: cloud computing"],
-["<b>The server checks everything itself.</b> It reads your basket from its own database and adds up the price again. It doesn't trust a price sent by a phone.",[2],"SELECT price … → £24","Topics 15 and 17: databases, and never trusting input"],
-["<b>The server asks the payment company.</b> The question travels on through the card network to your bank.",[2,3],"Take £24. Label 7f3a","Topic 18: APIs and safe retries"],
-["<b>Your bank decides.</b> Is the card valid? Is there enough money? Does this look like fraud? It says yes, and holds £24.",[4],"approved","Topics 20 and 21: spotting unusual patterns in data"],
-["<b>The server records it.</b> It saves \"paid\" in one transaction. It also tells the kitchen, and puts the receipt email in a queue.",[2],'event: "order 7 paid"',"Topics 15 and 18: transactions, events and queues"],
-["<b>The reply comes back.</b> It crosses the network again, and the app draws a tick and \"Thank you\". The tap is finished.",[1,0],"200 OK","Topics 5 and 13: pixels, and drawing a page"]];
+["<b>Your finger touches the glass.</b> Skin changes the tiny electric field at that spot. A chip measures it and works out the position.",[0],"x = 540, y = 1890","Covered in: sensors, numbers and chips"],
+["<b>The operating system is interrupted.</b> It works out which app is under your finger, and hands the touch to it.",[0],"Touch event for: Pizza app","Covered in: operating systems"],
+["<b>The app's code runs.</b> It switches the button off so you can't press twice, and builds the request with a random label for this payment.",[0],'{ "basket": 88, "label": "7f3a" }',"Covered in: functions and JSON"],
+["<b>You prove it's you.</b> The phone checks your face, fingerprint or passcode. Its protected chip then makes a one-time code for this payment.",[0],"device number + one-time code","Covered in: proving who you are"],
+["<b>Everything is encrypted.</b> The app checks that it's really talking to the shop, then scrambles the message so nobody on the way can read it.",[0],"9c 41 e0 7b 22 …","Covered in: encryption and HTTPS"],
+["<b>The message crosses the network.</b> It's cut into packets that hop from your Wi-Fi or mobile mast through many routers.",[1],"packet 1, packet 2, packet 3","Covered in: networks"],
+["<b>The shop's servers receive it.</b> A load balancer picks a server that isn't too busy. That server unscrambles the message.",[2],"POST /payments","Covered in: cloud computing"],
+["<b>The server checks everything itself.</b> It reads your basket from its own database and adds up the price again. It doesn't trust a price sent by a phone.",[2],"SELECT price … → £24","Covered in: databases, and never trusting input"],
+["<b>The server asks the payment company.</b> The question travels on through the card network to your bank.",[2,3],"Take £24. Label 7f3a","Covered in: APIs and safe retries"],
+["<b>Your bank decides.</b> Is the card valid? Is there enough money? Does this look like fraud? It says yes, and holds £24.",[4],"approved","Covered in: spotting unusual patterns in data"],
+["<b>The server records it.</b> It saves \"paid\" in one transaction. It also tells the kitchen, and puts the receipt email in a queue.",[2],'event: "order 7 paid"',"Covered in: transactions, events and queues"],
+["<b>The reply comes back.</b> It crosses the network again, and the app draws a tick and \"Thank you\". The tap is finished.",[1,0],"200 OK","Covered in: pixels, and drawing a page"]];
 stepper("trStep",J.map(j=>({t:j[0],d:j})),k=>{where("trW",k.d[1]);$("trC").innerHTML=`<b>What's being passed along:</b> <code>${esc(k.d[2])}</code>`;$("trT").textContent=k.d[3]},{auto:true});
 
 /* when money moves */

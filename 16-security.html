@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Security</title>
-<meta name="claude:search" content="Topic 17 of a beginner computer science course on computer security, with a plain-language glossary. You test how long a password would take to guess, scramble messages with a Caesar cipher, watch a tiny change transform a SHA-256 hash, follow how public and private keys lock messages, hunt for red flags in a sample phishing email, and see how two-step login stops a stolen password, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course on computer security, with a plain-language glossary. You test how long a password would take to guess, scramble messages with a Caesar cipher, watch a tiny change transform a SHA-256 hash, follow how public and private keys lock messages, hunt for red flags in a sample phishing email, and see how two-step login stops a stolen password, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -53,11 +53,11 @@
 <link rel="stylesheet" href="assets/theme.css">
 <script src="assets/common.js"></script>
 </head>
-<body data-group="connected">
+<body data-group="trust">
 
 <header class="band"><div class="in hero">
 <div>
-<div class="tag">Computer science from scratch · Topic 17 of 25</div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Security</h1>
 <p><b>Computer security</b> means keeping data and systems safe from people who shouldn't read, change or break them. It's built on three goals, often called the <b>CIA triad</b>: <b>C</b>onfidentiality (only the right people can see it), <b>I</b>ntegrity (nobody can secretly change it), and <b>A</b>vailability (it works when you need it).</p>
 <p>Most real attacks don't start with genius hacking. They start with a weak password or a convincing fake email. Type a password to see how long a computer would take to guess it.</p>
@@ -102,7 +102,7 @@
 <div class="card"><h3>Ransomware</h3><p>Encrypts your files and demands payment. Many gangs now also steal the data first and threaten to publish it.</p><p class="eg">"Double extortion".</p></div>
 <div class="card"><h3>Spyware and keyloggers</h3><p>Secretly watch what you do. A keylogger records every key you press, including passwords.</p><p class="eg">Two-step login limits the damage.</p></div>
 <div class="card"><h3>Botnet</h3><p>Thousands of infected devices (often cheap cameras and routers) controlled together by one attacker.</p><p class="eg">Used for DDoS floods and spam.</p></div>
-<div class="card"><h3>Rootkit</h3><p>Hides deep inside the operating system (topic 6) so normal tools can't see it.</p><p class="eg">Often needs a full wipe to remove.</p></div>
+<div class="card"><h3>Rootkit</h3><p>Hides deep inside the operating system (see the Operating systems lesson) so normal tools can't see it.</p><p class="eg">Often needs a full wipe to remove.</p></div>
 <div class="card"><h3>Zero-day</h3><p>Not a kind of malware but a kind of hole: a vulnerability the maker doesn't know about yet, so no patch exists. They're rare and valuable.</p><p class="eg">"Zero days" to fix it before it's used.</p></div>
 </div>
 </div></section>
@@ -213,7 +213,7 @@
 <li>A <b>public key</b> you can give to anyone. It's like an open padlock: anyone can snap it shut.</li>
 <li>A <b>private key</b> you never share. It's the only key that opens that padlock.</li>
 </ul>
-<p>This solves the sharing problem. Every time you visit an HTTPS site (topic 12), your browser uses public-key maths to agree a fresh secret key with the server, then both switch to fast symmetric encryption for the rest of the visit. A <b>certificate</b> proves the public key really belongs to that website.</p>
+<p>This solves the sharing problem. Every time you visit an HTTPS site (see the Networks lesson), your browser uses public-key maths to agree a fresh secret key with the server, then both switch to fast symmetric encryption for the rest of the visit. A <b>certificate</b> proves the public key really belongs to that website.</p>
 <p>Private keys can also make <b>digital signatures</b>: proof a message or app update truly came from its author and wasn't changed.</p>
 </div>
 <div class="panel">
@@ -270,19 +270,19 @@
 <section class="band pale" id="coders"><div class="in">
 <h2>Security for people who build software</h2>
 <div class="cards">
-<div class="card"><h3>Never trust input</h3><p>Anything typed by a user or sent by another program could be an attack. Check it (topic 10: validation).</p></div>
-<div class="card"><h3>SQL injection</h3><p>If an app glues user text straight into a SQL query (topic 15), a typed <code>' OR '1'='1</code> can change the query's meaning. The fix is <b>parameterised queries</b>, which keep data and commands separate.</p></div>
+<div class="card"><h3>Never trust input</h3><p>Anything typed by a user or sent by another program could be an attack. Check it (see the Programming, part 2 lesson: validation).</p></div>
+<div class="card"><h3>SQL injection</h3><p>If an app glues user text straight into a SQL query (see the Databases lesson), a typed <code>' OR '1'='1</code> can change the query's meaning. The fix is <b>parameterised queries</b>, which keep data and commands separate.</p></div>
 <div class="card"><h3>Least privilege</h3><p>Give each person and program only the access it needs, nothing more. A leaked low-level account then does little harm.</p></div>
 <div class="card"><h3>Keep secrets out of code</h3><p>Passwords and API keys pasted into code end up shared by accident. Store them in a secrets manager.</p></div>
-<div class="card"><h3>Patch quickly</h3><p>Libraries you use (topic 9) get security fixes. Update them, or you inherit their holes.</p></div>
+<div class="card"><h3>Patch quickly</h3><p>Libraries you use (see the Programming basics lesson) get security fixes. Update them, or you inherit their holes.</p></div>
 <div class="card"><h3>Backups</h3><p>Keep copies, including one offline, and test that you can restore them. This is how you recover from ransomware, though it can't stop thieves publishing what they copied.</p></div>
 <div class="card"><h3>Buffer overflow</h3><p>In languages like C, a program sets aside a fixed-size space in memory. If it copies in more data than fits without checking, the extra spills into neighbouring memory and can overwrite other data or even instructions. Attackers craft input to take control this way. Checking lengths, and memory-safe languages like Rust, Java and Python, prevent it.</p></div>
-<div class="card"><h3>Denial of service (DoS)</h3><p>Flooding a website with so much traffic that real users can't get through. Done from thousands of hijacked devices at once, it's a <b>DDoS</b>. CDNs and filtering services (topic 16) absorb and block the flood.</p></div>
+<div class="card"><h3>Denial of service (DoS)</h3><p>Flooding a website with so much traffic that real users can't get through. Done from thousands of hijacked devices at once, it's a <b>DDoS</b>. CDNs and filtering services (see the Cloud lesson) absorb and block the flood.</p></div>
 </div>
 <h3 style="margin-top:24px">Try it: SQL injection</h3>
 <div class="two">
 <div>
-<p>A careless login check builds its SQL (topic 15) by gluing in whatever the user typed:</p>
+<p>A careless login check builds its SQL (see the Databases lesson) by gluing in whatever the user typed:</p>
 <pre>query = <span class="s">"SELECT * FROM users WHERE name = '"</span> + name + <span class="s">"' AND password = '"</span> + pw + <span class="s">"'"</span></pre>
 <p>Type an ordinary name and password, then try the password <code>' OR '1'='1</code> and see what query the database actually receives. Then switch to the safe version.</p>
 <p>The safe version uses a <b>parameterised query</b>: the SQL and the user's text are sent separately, so the text can never become part of the command.</p>
@@ -301,7 +301,7 @@
 <section class="band" id="web-attacks"><div class="in">
 <h2>More attacks on websites</h2>
 <div class="cards">
-<div class="card"><h3>Cross-site scripting (XSS)</h3><p>A site shows text from one user to others (comments, names) without making it safe. An attacker types JavaScript (topic 13) instead of text, and it runs in every visitor's browser, where it can steal their login cookie.</p><p class="eg">Fix: escape the text so the browser shows it, never runs it.</p></div>
+<div class="card"><h3>Cross-site scripting (XSS)</h3><p>A site shows text from one user to others (comments, names) without making it safe. An attacker types JavaScript (see the Web pages lesson) instead of text, and it runs in every visitor's browser, where it can steal their login cookie.</p><p class="eg">Fix: escape the text so the browser shows it, never runs it.</p></div>
 <div class="card"><h3>Brute force and credential stuffing</h3><p>Trying thousands of passwords, or logins leaked from another site, against a login page.</p><p class="eg">Fix: rate limits, lockouts, two-step login.</p></div>
 <div class="card"><h3>Broken access control</h3><p>The app checks you're logged in but not <i>which</i> records you may see. Change <code>/invoice/1001</code> to <code>/invoice/1002</code> in the address bar and see someone else's bill.</p><p class="eg">Number 1 on the <a href="https://top10.owasp.org/2025/0x00_2025-Introduction/" target="_blank" rel="noopener">OWASP Top 10 list</a> (2025).</p></div>
 <div class="card"><h3>Supply-chain attacks</h3><p>Instead of attacking you, attackers poison something you trust: a library, an update, or a tool your company uses. SolarWinds (below) is the famous example.</p><p class="eg">Fix: check what you install, sign updates.</p></div>

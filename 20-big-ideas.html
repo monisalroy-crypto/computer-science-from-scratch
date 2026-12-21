@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Big ideas and history</title>
-<meta name="claude:search" content="Topic 24 of a beginner computer science course on the history and big ideas of computing, with a plain-language glossary. You explore a timeline from Babbage and Lovelace to the web and AI, run a Turing machine that adds one to a binary number, follow the halting problem paradox step by step, and race brute force against a quick rule of thumb on a travelling-salesperson map, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course on the history and big ideas of computing, with a plain-language glossary. You explore a timeline from Babbage and Lovelace to the web and AI, run a Turing machine that adds one to a binary number, follow the halting problem paradox step by step, and race brute force against a quick rule of thumb on a travelling-salesperson map, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -31,13 +31,13 @@ svg.map{width:100%;height:auto;display:block;background:var(--card);border:1px s
 <link rel="stylesheet" href="assets/theme.css">
 <script src="assets/common.js"></script>
 </head>
-<body data-group="building">
+<body data-group="advanced">
 
 <header class="band"><div class="in hero">
 <div>
-<div class="tag">Computer science from scratch · Topic 24 of 25</div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Big ideas and history</h1>
-<p>Computing wasn't invented in one go. It grew from looms, census machines, wartime code-breaking and some very deep questions about what can be worked out by rules at all. This topic meets the people behind it, and one of the strangest results in all of science: <b>some problems can never be solved by any computer, however powerful.</b></p>
+<p>Computing wasn't invented in one go. It grew from looms, census machines, wartime code-breaking and some very deep questions about what can be worked out by rules at all. This lesson meets the people behind it, and one of the strangest results in all of science: <b>some problems can never be solved by any computer, however powerful.</b></p>
 <p>Start with a <b>Turing machine</b>: Alan Turing's 1936 imaginary computer. A head reads one square of a tape, follows a rule, writes, and moves. This one adds 1 to a binary number. Press Play.</p>
 </div>
 <div class="stage">
@@ -71,7 +71,7 @@ svg.map{width:100%;height:auto;display:block;background:var(--card);border:1px s
 <p>But Turing showed two astonishing things:</p>
 <ol>
 <li>This tiny machine can carry out <b>any</b> step-by-step method that any computer can, given enough tape and time. Today's phone is far faster, but not able to compute anything a Turing machine can't, in principle. A language or machine with this power is called <a class="term" href="#words" data-g="complete">Turing complete</a>.</li>
-<li>A <b>universal</b> Turing machine can read another machine's rules from its tape and imitate it. That's the idea of a computer that runs any program you load, which is exactly what your computer does with apps (topics 2 to 4 and 6).</li>
+<li>A <b>universal</b> Turing machine can read another machine's rules from its tape and imitate it. That's the idea of a computer that runs any program you load, which is exactly what your computer does with apps (see the Maths to machine and Operating systems lessons).</li>
 </ol>
 <p>The idea that "anything that can be computed step by step can be computed by a Turing machine" is called the <b>Church–Turing thesis</b>, after Turing and Alonzo Church, who reached the same conclusion another way.</p>
 </div>
@@ -83,7 +83,7 @@ svg.map{width:100%;height:auto;display:block;background:var(--card);border:1px s
 <h2>The halting problem: a question no computer can answer</h2>
 <div class="two">
 <div>
-<p>Wouldn't it be useful to have a program that reads any other program and says whether it will eventually <b>finish</b>, or get stuck in an infinite loop forever (topic 9)? Turing proved in 1936 that such a program <b>cannot exist</b>. This is the <a class="term" href="#words" data-g="halting">halting problem</a>, and it was one of the first problems shown to be <a class="term" href="#words" data-g="undecidable">undecidable</a>.</p>
+<p>Wouldn't it be useful to have a program that reads any other program and says whether it will eventually <b>finish</b>, or get stuck in an infinite loop forever (see the Programming basics lesson)? Turing proved in 1936 that such a program <b>cannot exist</b>. This is the <a class="term" href="#words" data-g="halting">halting problem</a>, and it was one of the first problems shown to be <a class="term" href="#words" data-g="undecidable">undecidable</a>.</p>
 <p>The proof is a clever trap, like the old puzzle "this sentence is false". Step through it.</p>
 <p>This isn't about computers being too slow. No future technology can fix it. It's why no tool can find every bug in every program, and why antivirus software can never be perfect.</p>
 </div>
@@ -99,7 +99,7 @@ svg.map{width:100%;height:auto;display:block;background:var(--card);border:1px s
 <div class="two">
 <div>
 <p>Some problems can be solved, but only in <b>unreasonable time</b>. A delivery driver must visit every town once and return home by the shortest route. Checking every possible route works, but the number of routes explodes as towns are added. For n towns there are (n − 1)! ÷ 2 different round trips.</p>
-<p>In topic 8, sorting took about n log n steps: <b>reasonable</b> time, which grows politely. Trying every route grows <b>factorially</b>, which is far worse than even 2ⁿ. With 20 towns there are about 60 million billion routes. Checking a billion a second would still take about two years. With 30 towns it would take far longer than the age of the universe.</p>
+<p>In the Algorithms lesson, sorting took about n log n steps: <b>reasonable</b> time, which grows politely. Trying every route grows <b>factorially</b>, which is far worse than even 2ⁿ. With 20 towns there are about 60 million billion routes. Checking a billion a second would still take about two years. With 30 towns it would take far longer than the age of the universe.</p>
 <p>Nobody knows a fast method that always finds the best route. This links to the most famous open question in computer science, <a class="term" href="#words" data-g="pnp">P versus NP</a>: if a solution can be <i>checked</i> quickly, can it always be <i>found</i> quickly? Most experts suspect not, but nobody has proved it either way. The Clay Mathematics Institute offers a $1 million prize for a proof.</p>
 </div>
 <div class="panel">
@@ -130,22 +130,22 @@ svg.map{width:100%;height:auto;display:block;background:var(--card);border:1px s
 <h2>Can machines think?</h2>
 <div class="two">
 <div>
-<p>In 1950 Turing proposed the "imitation game", now called the <a class="term" href="#words" data-g="ttest">Turing test</a>: if a person chatting by text can't reliably tell a machine from a human, should we say the machine thinks? He predicted the question would become practical. Today's chatbots (topic 21) can hold convincing conversations, which has reopened the debate. Many researchers argue that sounding human isn't the same as understanding, and the question is still argued about.</p>
+<p>In 1950 Turing proposed the "imitation game", now called the <a class="term" href="#words" data-g="ttest">Turing test</a>: if a person chatting by text can't reliably tell a machine from a human, should we say the machine thinks? He predicted the question would become practical. Today's chatbots (the AI lesson) can hold convincing conversations, which has reopened the debate. Many researchers argue that sounding human isn't the same as understanding, and the question is still argued about.</p>
 </div>
 <div class="cards" style="margin-top:0">
-<div class="card"><h3>Moore's law</h3><p>Gordon Moore noticed in 1965 that the number of transistors on a chip doubled regularly (he later said about every two years). It held for decades and is now slowing (topics 2 to 4).</p></div>
+<div class="card"><h3>Moore's law</h3><p>Gordon Moore noticed in 1965 that the number of transistors on a chip doubled regularly (he later said about every two years). It held for decades and is now slowing (see the Maths to machine lesson).</p></div>
 <div class="card"><h3>Abstraction</h3><p>The biggest idea of all: hide the details of one layer so you can build the next. Transistors → gates → CPU → OS → apps → the web → AI.</p></div>
 </div>
 </div>
 </div></section>
 
 <section class="band pale" id="path"><div class="in">
-<h2>One topic to go</h2>
-<p>You've gone from switches and binary all the way to cloud, security, the web, data and AI. The last topic looks at what computing does to society. After that, some ideas for what to do next:</p>
+<h2>One part to go</h2>
+<p>You've gone from switches and binary all the way to cloud, security, the web, data and AI. The last part looks at what computing does to society. After that, some ideas for what to do next:</p>
 <div class="cards">
-<div class="card"><h3>Build something</h3><p>A small web page (topic 13) or a Python script (topics 9 and 10). Building is where it sticks.</p></div>
+<div class="card"><h3>Build something</h3><p>A small web page (see the Web pages lesson) or a Python script (see the Programming basics and Programming, part 2 lessons). Building is where it sticks.</p></div>
 <div class="card"><h3>Take a free course</h3><p>Harvard's CS50x, Khan Academy computing, or freeCodeCamp go deeper with real projects.</p></div>
-<div class="card"><h3>Retake the quizzes</h3><p>Go back to the <a href="index.html">main page</a> and revisit any topic you found hard.</p></div>
+<div class="card"><h3>Retake the quizzes</h3><p>Go back to the <a href="index.html">main page</a> and revisit any lesson you found hard.</p></div>
 </div>
 </div></section>
 
@@ -195,7 +195,7 @@ const TL=[
  ["1804","Jacquard's loom","Punched cards control the pattern a weaving loom makes: instructions stored outside the machine.","Early ideas"],
  ["1822","Babbage's Difference Engine","Charles Babbage designs a mechanical calculator for maths tables. Later (1837) he designs the Analytical Engine, a general-purpose machine with memory and a processing unit, never fully built.","Early ideas"],
  ["1843","Ada Lovelace's notes","Lovelace publishes notes on the Analytical Engine, including a method for computing Bernoulli numbers, often called the first published computer program. She foresaw machines working with music and symbols, not just numbers.","Early ideas"],
- ["1847","George Boole's logic","Boole turns logic into algebra with true and false, the basis of logic gates (topics 2 to 4).","Early ideas"],
+ ["1847","George Boole's logic","Boole turns logic into algebra with true and false, the basis of logic gates (see the Maths to machine lesson).","Early ideas"],
  ["1890","Hollerith's census machine","Herman Hollerith's punched-card tabulators process the US census far faster. His company later becomes part of IBM.","Early ideas"],
  ["1936","Turing machines","Alan Turing defines computation and proves some problems can't be solved by any machine.","War and electronics"],
  ["1944","Colossus","Tommy Flowers's Colossus at Bletchley Park, an early programmable electronic computer, helps break German Lorenz codes. It stays secret for decades.","War and electronics"],
@@ -206,13 +206,13 @@ const TL=[
  ["1969","ARPANET and the Moon","ARPANET, the internet's ancestor, sends its first message. The same year, Apollo 11's guidance computer helps land humans on the Moon; Margaret Hamilton led its flight software team.","Software and chips"],
  ["1971","The microprocessor","The Intel 4004 puts a whole CPU on one chip, with about 2,300 transistors.","Software and chips"],
  ["1970s–80s","Personal computers","The Apple II (1977), IBM PC (1981) and others bring computers into homes and offices. Unix (1969 onward) and C shape operating systems.","Personal and connected"],
- ["1983","TCP/IP","ARPANET switches to TCP/IP (topic 12), the protocols the internet still runs on.","Personal and connected"],
- ["1989","The World Wide Web","Tim Berners-Lee proposes the web at CERN; the first website goes online in 1991 (topic 13).","Personal and connected"],
- ["1991","Linux","Linus Torvalds releases Linux, which grows into the open-source OS behind most servers and Android (topic 6).","Personal and connected"],
- ["1998","Google","Google launches with PageRank, ranking pages by the links pointing to them (a graph, topic 11).","Personal and connected"],
- ["2006","Cloud computing","Amazon Web Services launches rentable storage and servers (topic 16).","Phones, cloud and AI"],
+ ["1983","TCP/IP","ARPANET switches to TCP/IP (see the Networks lesson), the protocols the internet still runs on.","Personal and connected"],
+ ["1989","The World Wide Web","Tim Berners-Lee proposes the web at CERN; the first website goes online in 1991 (see the Web pages lesson).","Personal and connected"],
+ ["1991","Linux","Linus Torvalds releases Linux, which grows into the open-source OS behind most servers and Android (see the Operating systems lesson).","Personal and connected"],
+ ["1998","Google","Google launches with PageRank, ranking pages by the links pointing to them (a graph, the Data structures lesson).","Personal and connected"],
+ ["2006","Cloud computing","Amazon Web Services launches rentable storage and servers (see the Cloud lesson).","Phones, cloud and AI"],
  ["2007","Smartphones","The iPhone launches; Android phones follow in 2008. Computers move into pockets.","Phones, cloud and AI"],
- ["2012","Deep learning takes off","A neural network called AlexNet wins an image-recognition contest by a wide margin, kicking off the deep learning boom (topic 21).","Phones, cloud and AI"],
+ ["2012","Deep learning takes off","A neural network called AlexNet wins an image-recognition contest by a wide margin, kicking off the deep learning boom (the AI lesson).","Phones, cloud and AI"],
  ["2017","Transformers","Google researchers publish the transformer design that most large language models now use.","Phones, cloud and AI"],
  ["2022","Chatbots for everyone","ChatGPT is released in November and reaches a huge audience within months. Claude and other assistants follow.","Phones, cloud and AI"]];
 const ERAS=["All",...new Set(TL.map(t=>t[3]))];

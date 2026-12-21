@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Computer science from scratch</title>
-<meta name="claude:search" content="A beginner website that teaches computer science from zero in 25 linked topics, including looking after your own computer, how apps talk to each other and what happens when you tap Pay, from what a computer is, binary and logic gates up through operating systems, algorithms, programming, data structures, JSON, networks, databases, cloud computing, security, data analysis, software engineering, AI, how web pages are built, digital media, computing and society, and the history and limits of computing. The home page shows the whole path as a clickable stack of layers plus topic cards that track which pages you've visited. Each topic page has a glossary, interactive demos and a quiz. Bold flat colours, one for each part of the course.">
+<meta name="claude:search" content="A beginner website that teaches computer science from zero in linked lessons across 11 parts, including looking after your own computer, how apps talk to each other and what happens when you tap Pay, from what a computer is, binary and logic gates up through operating systems, algorithms, programming, data structures, JSON, networks, databases, cloud computing, security, data analysis, software engineering, AI, how web pages are built, digital media, computing and society, and the history and limits of computing. The home page shows the whole path as a clickable stack of layers plus topic cards that track which pages you've visited. Each topic page has a glossary, interactive demos and a quiz. Bold flat colours, one for each part of the course.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -23,7 +23,7 @@
 .strata a{width:var(--w);display:flex;gap:12px;align-items:center;min-height:36px;padding:4px 16px;background:var(--g);color:var(--ink);text-decoration:none;font-weight:600;line-height:1.2;transition:transform .2s}
 .strata a:hover,.strata a:focus-visible{transform:translateY(-3px)}
 .strata a b{font:700 16px var(--display);min-width:1.9em}
-.strata a span{flex:1}
+.strata a span{flex:1;overflow-wrap:normal}.strata a small{white-space:nowrap}
 .strata a small{font-size:13px;font-weight:600}
 .strata .top{border-radius:14px 14px 0 0}.strata .end{border-radius:0 0 14px 14px}
 .strata .first{margin-top:7px}
@@ -58,15 +58,15 @@
 <div>
 <div class="tag">A free, self-paced course for complete beginners</div>
 <h1>Computer science from scratch</h1>
-<p>Twenty-five short topics that take you from "what even is a computer?" all the way up to the cloud, cybersecurity, AI, the web and computing's effect on society. No experience needed. Every page explains each new word before using it, lets you play with the idea, and ends with a quick quiz.</p>
-<p>Each layer is built from the one below it. Start at the bottom, or jump straight to whatever you're curious about. Every page links back here.</p>
-<div class="row" style="margin-top:24px"><a class="cta" id="go" href="01-what-is-a-computer.html">Start at topic 1</a><a class="cta quiet" href="#topics">See all topics</a></div>
+<p><span id="nL">Dozens of</span> lessons that take you from "what even is a computer?" all the way up to the cloud, security, AI and computing's effect on society. No experience needed. Every page explains each new word before using it, lets you play with the idea, and ends with a quick quiz.</p>
+<p>Each part is built on the ones below it. Start at the bottom, or jump straight to whatever you're curious about.</p>
+<div class="row" style="margin-top:24px"><a class="cta" id="go" href="01-what-is-a-computer.html">Start at lesson 1</a><a class="cta quiet" href="#topics">See all lessons</a></div>
 </div>
-<nav class="strata" id="ladder" aria-label="The whole path, from the most advanced topic down to the first"></nav>
+<nav class="strata" id="ladder" aria-label="The whole path, from the most advanced part down to the first"></nav>
 </div></header>
 
 <section class="band" id="topics"><div class="in">
-<h2>All topics</h2>
+<h2>All lessons</h2>
 <p id="progTxt" class="muted"></p>
 <div class="prog"><div id="progBar"></div></div>
 <div id="groups"></div>
@@ -77,7 +77,7 @@
 <div class="how">
 <div><b>Words first</b>Almost every page opens with "Words you'll need": each term in plain language, with an everyday comparison and examples. Dotted words take you back there.</div>
 <div><b>Play with it</b>Step-through diagrams, simulators and mini tools show the idea working, so it's not just reading.</div>
-<div><b>Connected</b>Pages point back to earlier topics, so you see how each layer uses the ones below.</div>
+<div><b>Connected</b>Pages point back to earlier lessons, so you see how each layer uses the ones below.</div>
 <div><b>Quiz at the end</b>A short quiz with explanations for every answer. Retake it as often as you like.</div>
 </div>
 <p class="muted" style="margin-top:18px">Works on phones, tablets, laptops and desktops. The pages you've opened and your quiz scores are saved only in this browser on this device.</p>
@@ -85,8 +85,8 @@
 
 <footer class="band"><div class="in">
 <h2>Ready?</h2>
-<p>Begin with what a computer is, or pick any topic above.</p>
-<div class="row"><a href="01-what-is-a-computer.html">Start at topic 1</a></div>
+<p>Begin with what a computer is, or pick any lesson above.</p>
+<div class="row"><a href="01-what-is-a-computer.html">Start at lesson 1</a></div>
 </div></footer>
 
 <script>window.PAGE={home:true,file:"index.html"};</script>
@@ -95,44 +95,18 @@
 <script>
 {
 const {$,esc,TOPICS}=SITE;
-const DO={
- "01-what-is-a-computer.html":"Sort everyday things into input, processing, memory and output.",
- "02-04-math-to-machine.html":"Flip switches, build logic gates and an adder, and step a tiny CPU.",
- "06-operating-systems.html":"Juggle apps on a CPU, manage memory and files, try the command line.",
- "07-algorithms.html":"Race five sorting methods, play guess-my-number, fill hash drawers.",
- "08-programming.html":"Watch variables change line by line and run real code in a playground.",
- "09-data-structures.html":"Push and pop a stack, run a queue, grow a tree, explore a friend graph.",
- "11-json.html":"Validate JSON live, fix broken snippets, compare JSON, CSV, XML and YAML.",
- "12-networks.html":"Follow a web request hop by hop, split messages into packets, decode a URL.",
- "14-databases.html":"Build SQL queries, join tables, and crash a bank transfer safely.",
- "15-cloud.html":"Compare IaaS, PaaS and SaaS, autoscale servers, see a CDN cut delay.",
- "16-security.html":"Test password strength, break a Caesar cipher, spot a phishing email.",
- "17-software-dev.html":"Use a Git simulator, run unit tests, push code through a CI/CD pipeline.",
- "18-data-analysis.html":"Clean a messy table, group sales into charts, spot misleading graphs, test correlation.",
- "19-ai-ml.html":"Train a model to tell apples from lemons, tune a neuron, predict the next word.",
- "05-media.html":"See emoji as bytes, paint pixels, sample a sound wave, squeeze files.",
- "10-programming-2.html":"Make pet objects, roll 10,000 dice, catch errors, save a pretend file.",
- "13-web.html":"Edit HTML and CSS live, watch the DOM tree, test colour contrast.",
- "21-society.html":"Follow a day's data trail, pick cookie settings, see bias in a hiring model.",
- "looking-after.html":"Solve mystery faults, read a spec sheet, test a backup plan against a fire.",
- "apps-talk.html":"Switch services off mid-order, replay a Kafka log, retry a payment safely.",
- "tap-pay.html":"Follow one payment for twelve steps, then break it and compare two apps.",
- "tech-at-work.html":"Visit six workplaces, tune a sensor alarm, decide who may see what.",
- "20-big-ideas.html":"Run a Turing machine, unpick the halting problem, race a rule of thumb."};
-const NUM=["1","2–4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25"];
+const {PARTS}=COURSE;
 const quiz=SAVE.read("cs-quiz"),last=SAVE.read("cs-last").file;
 const state=f=>{const q=quiz[f];if(q?.best!=null)return `Best quiz score: ${q.best} of ${q.bestOf}`;const n=q?.a?Object.keys(q.a).length:0;return n?`Quiz started: ${n} of ${q.of} answered`:seen[f]?"Opened, quiz not tried yet":"Not opened yet"};
 {const t=TOPICS.findIndex(t=>t[0]==last);if(t>=0){$("go").href=last;$("go").textContent=`Continue: ${TOPICS[t][1]}`}}
 let seen={};try{seen=JSON.parse(localStorage.getItem("cs-visited")||"{}")}catch(e){}
-const groups=[...new Set(TOPICS.map(t=>t[3]))];
-const KEY=["foundations","thinking","connected","building"];
-const WHAT=["What the machine is made of, from switches up.","How to tell a computer what to do.","What happens when computers talk to each other.","How it all gets used, and what it means for people."];
-const N=TOPICS.length;
-/* strata: most advanced on top, widening down to topic 1 */
-$("ladder").innerHTML=TOPICS.map((t,i)=>{const lastIn=TOPICS[i+1]?.[3]!==t[3];
- return `<a href="${t[0]}" data-group="${KEY[groups.indexOf(t[3])]}" class="${i==N-1?"top ":lastIn?"first ":""}${i?"":"end"}" style="--w:${100-i*1.7}%"><b>${NUM[i]}</b><span>${esc(t[1])}</span>${quiz[t[0]]?.best!=null?"<small>Quiz done</small>":seen[t[0]]?"<small>Opened</small>":""}</a>`}).reverse().join("");
-$("groups").innerHTML=groups.map((g,k)=>{const own=TOPICS.map((t,i)=>[t,i]).filter(([t])=>t[3]==g);
- return `<section class="grp" data-group="${KEY[k]}"><div><h3>${esc(g)}</h3><p>${WHAT[k]}</p><p class="muted">${own.filter(([t])=>quiz[t[0]]?.best!=null).length} of ${own.length} quizzes finished</p></div><div class="tcards">${own.map(([t,i])=>`<a class="tcard${seen[t[0]]?" seen":""}" href="${t[0]}"><span class="num">${NUM[i]}</span><h4>${esc(t[1])}</h4><p>${esc(t[2])}</p><span class="do">${esc(DO[t[0]]||"")}</span><span class="st">${state(t[0])}</span></a>`).join("")}</div></section>`}).join("");
+const own=k=>TOPICS.map((t,i)=>[t,i]).filter(([t])=>t[4]==k),done=l=>l.filter(([t])=>quiz[t[0]]?.best!=null).length;
+$("nL").textContent=TOPICS.length;
+/* strata: most advanced part on top, widening down to the first */
+$("ladder").innerHTML=PARTS.map(([k,name],i)=>{const l=own(k),d=done(l);
+ return `<a href="#part-${k}" data-group="${k}" class="${i==PARTS.length-1?"top":i?"":"end"}" style="--w:${100-i*(innerWidth<600?1.6:4)}%"><b>${i+1}</b><span>${esc(name)}</span><small>${d?`${d} of ${l.length} done`:`${l.length} lesson${l.length==1?"":"s"}`}</small></a>`}).reverse().join("");
+$("groups").innerHTML=PARTS.map(([k,name,what],i)=>{const l=own(k);
+ return `<section class="grp" id="part-${k}" data-group="${k}"><div><h3>${i+1}. ${esc(name)}</h3><p>${esc(what)}</p><p class="muted">${done(l)} of ${l.length} quizzes finished</p></div><div class="tcards">${l.map(([t,i])=>`<a class="tcard${seen[t[0]]?" seen":""}" href="${t[0]}"><span class="num">${i+1}</span><h4>${esc(t[1])}</h4><p>${esc(t[2])}</p><span class="do">${esc(t[3])}</span><span class="st">${state(t[0])}</span></a>`).join("")}</div></section>`}).join("");
 const n=TOPICS.filter(t=>quiz[t[0]]?.best!=null).length;
 $("progTxt").textContent=`You've finished ${n} of ${TOPICS.length} quizzes on this device.`;$("progBar").style.width=(n/TOPICS.length*100)+"%";
 }

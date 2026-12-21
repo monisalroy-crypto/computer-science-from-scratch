@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming practice</title>
+<meta name="claude:search" content="Part of a beginner computer science course where you write your own Python programs inside the page. You learn a four-step way to start any program, solve twelve exercises that check your answers, repair six broken programs, build a quiz game one version at a time, write tests, tidy up working code, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ex button.done::after{content:" (done)";font-weight:500}
+.task{font-size:18px}.chk{display:grid;gap:6px;margin:12px 0;font-size:15px}.chk div{border-bottom:1px solid var(--line);padding:6px 0;overflow-wrap:anywhere}
+.ans{margin-top:12px}
+.stage .pyed label{color:#dcdde4}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="thinking">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Programming practice</h1>
+<p>Reading about code is like reading about swimming. This page is the pool. You'll write small Python programs, run them here, and find out straight away whether they work.</p>
+<p>Everything runs inside this page, so nothing you type can harm your computer. New to variables, loops and functions? Do the <a href="08-programming.html">Programming basics</a> lesson first.</p>
+<div class="lvs"><a href="#start">Beginner</a><a href="#fix">Intermediate</a><a href="#tests">Advanced</a></div>
+</div>
+<div class="stage"><div id="heroEd"></div></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#start">How to start</a><a href="#solve">12 exercises</a><a href="#fix">6 broken programs</a><a href="#build">Build a quiz game</a><a href="#tests">Test it</a><a href="#tidy">Make it good</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="start"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>How to start when the screen is empty</h2>
+<p>Everyone freezes in front of an empty screen. These four steps get you moving, and they work for programs of any size.</p>
+<div class="two">
+<div id="stStep"></div>
+<div class="panel"><p style="font-weight:600;margin:0 0 8px">The program so far</p><pre id="stCode" style="margin:0"></pre><p class="muted" style="margin:12px 0 4px">What it prints</p><pre id="stOut" style="margin:0"></pre></div>
+</div>
+<div class="note" style="margin-top:20px"><b>The most useful habit:</b> write one or two lines, then run. If something breaks, you know it's in the lines you just wrote.</div>
+</div></section>
+
+<section class="band" id="solve"><div class="in">
+<h2>Twelve exercises, from one line to a real function</h2>
+<p>Pick one, write your answer, and press <b>Check my answer</b>. Stuck? Open a hint. There's no shame in looking at the answer, as long as you then close it and write it again yourself.</p>
+<p class="muted" id="exN"></p>
+<div class="ex" id="exB"></div>
+<div class="panel" id="exP"></div>
+</div></section>
+
+<section class="band pale" id="fix"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Six broken programs to repair</h2>
+<p>Most programming time goes on finding out why something doesn't work. That's called <a class="term" href="#words" data-g="debug">debugging</a>. Run each program, read the message, and change as little as you can.</p>
+<div class="cards" style="margin-bottom:16px">
+<div class="card"><h3>1. Read the last line</h3><p>It names the problem, such as <code>NameError</code>.</p></div>
+<div class="card"><h3>2. Go to the line number</h3><p>If that line looks fine, check the one above it.</p></div>
+<div class="card"><h3>3. Print what you have</h3><p>Not sure what's in a variable? Print it just before the problem, or use <b>Run step by step</b>.</p></div>
+</div>
+<p class="muted" id="fxN"></p>
+<div class="ex" id="fxB"></div>
+<div class="panel" id="fxP"></div>
+</div></section>
+
+<section class="band" id="build"><div class="in">
+<h2>Build a quiz game, one version at a time</h2>
+<p>Real programs aren't written in one go. Each version below works, then gets one new thing. Load a version, run it, read what's new, and try the small challenge before moving on.</p>
+<div class="ex" id="buB"></div>
+<p id="buT" style="min-height:3em"></p>
+<div class="panel"><div id="buEd"></div></div>
+</div></section>
+
+<section class="band pale" id="tests"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Let the computer check your code</h2>
+<div class="two">
+<div>
+<p>Checking by eye gets slow. Instead, write a <a class="term" href="#words" data-g="test">test</a>: a line that says what the answer <b>should</b> be. In Python, <code>assert</code> stops the program if something isn't true.</p>
+<p>Run the program on the right. The tests catch a mistake in <code>price_after_discount</code>. Fix the function, not the tests, until it prints "All tests passed".</p>
+<ul>
+<li>Test an ordinary case.</li>
+<li>Test the edges: zero, one, and the largest.</li>
+<li>When you find a bug, add a test for it. Then it can't creep back in.</li>
+</ul>
+</div>
+<div class="panel"><div id="teEd"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="tidy"><div class="in">
+<h2>Working isn't the same as good</h2>
+<p>All three of these print the same thing. Tap each to see what changed. Tidying code without changing what it does is called <a class="term" href="#words" data-g="refactor">refactoring</a>.</p>
+<div class="row" id="tiB"></div>
+<div class="two" style="margin-top:14px"><pre id="tiC" style="margin:0"></pre><div class="panel"><p id="tiT" style="margin:0" aria-live="polite"></p></div></div>
+<h3 style="margin-top:28px">What this page's Python leaves out</h3>
+<p>The Python here is a small version made for this site. It covers what beginners use: variables, <code>if</code>, loops, functions, lists, dictionaries, classes and errors, with parts of the <code>math</code>, <code>random</code>, <code>json</code> and <code>heapq</code> libraries. It can't open files, reach the internet or install packages, and it runs more slowly than the real one. The next lesson, <a href="coding-setup.html">Setting up to code</a>, puts the full Python on your own computer.</p>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://docs.python.org/3/tutorial/index.html">The Python Tutorial</a>. Every answer and every repaired program on this page was run in the full Python as well as in the small version here.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"programming-practice.html",
+gl:[
+["run","Run","To tell the computer to carry out your program.","Pressing Start on a washing machine.","The Run button; typing python hello.py"],
+["out","Output","What a program shows or sends out.","The receipt from a till.","Text from print(); a picture; a sound."],
+["in","Input","What a program is given to work with.","What you tell the waiter.","Something typed; a file; a tap."],
+["debug","Debugging","Finding out why a program goes wrong, and fixing it.","Finding which bulb broke the string of lights.","Printing a variable to see what it holds."],
+["err","Error message","Python's note about what went wrong and on which line.","A warning light that says which door is open.","NameError: name 'scroe' is not defined"],
+["test","Test","A check, written in code, that a piece of a program gives the right answer.","Weighing a known 1 kg bag to check the scales.","assert add(2, 3) == 5"],
+["refactor","Refactoring","Tidying code without changing what it does.","Rearranging a kitchen so that cooking is easier.","Renaming x to total_price."],
+["ret","Return","To hand a result back from a function to whoever called it.","A shop assistant fetching your shoes, not only shouting the size.","return price * 1.2"],
+["ver","Version","One saved, working stage of a program.","A draft of a letter.","Version 1 asks one question. Version 2 keeps score."]
+],
+quiz:[
+["You face an empty screen. What's a good first step?",["Write the whole program, then run it","Say in plain words what goes in and what comes out","Copy a long program from the internet","Choose a colour for the editor"],1,"If you can't say what it should do, you can't tell whether it works."],
+["How much should you write before running your code?",["All of it","About a hundred lines","A line or two","Nothing. Never run it"],2,"Small steps mean that a new mistake must be in the lines you just wrote."],
+["What does print do?",["Shows a value on the screen","Hands a value back to the code that called the function","Saves a file","Uses the office printer"],0,"print shows a value to a person. return hands it back to the program."],
+["What does return do?",["Starts the program again","Shows text on the screen","Repeats a loop","Hands a result back to the code that called the function"],3,"You can then store that result, add to it, or print it."],
+["Python says: NameError: name 'totl' is not defined. What's likely?",["The computer is full","A spelling mistake in a variable's name","The program needs the internet","Division by zero"],1,"Python only knows names exactly as you first wrote them."],
+["What does input() always give you in Python?",["A number","True or false","A list","Text"],3,"Even if someone types 7, you get the text \"7\". Use int() to turn it into a number."],
+["A program runs without errors but gives the wrong total. What helps most?",["Printing the values on the way, or stepping through it","Restarting the computer","Deleting it and starting again","Making the text bigger"],0,"Python can't tell you about a logic mistake. You have to look at the values."],
+["What is an assert line for?",["Making code run faster","Adding a comment","Stopping the program if something that should be true isn't","Asking the user a question"],2,"It turns \"I think this works\" into a check that runs every time."],
+["What is refactoring?",["Adding a new feature","Tidying code without changing what it does","Deleting the tests","Turning Python into another language"],1,"Good names and small functions make the next change easier."],
+["You looked at an answer. What helps you learn from it?",["Move on straight away","Copy and paste it","Close it and write it again yourself","Memorise every symbol"],2,"Writing it from memory shows you which part you hadn't understood."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,esc,st,stepper}=SITE;
+const saved=SAVE.read("cs-prac"),mark=k=>{saved[k]=1;SAVE.write("cs-prac",saved)};
+PY.mount($("heroEd"),{label:"Change the name, then press Run",rows:4,code:'name = "Sam"\nprint("Hello,", name)\nprint("Your name has", len(name), "letters")'}).run();
+
+/* how to start */
+const SQ=[["Say it in one sentence. <b>What goes in? What comes out?</b> Here: a list of prices goes in, and the total with a £3 delivery charge comes out.","# in: prices   out: total with delivery"],
+["Do <b>one example by hand</b>. Prices of 5 and 7 make 12. With delivery, that's 15. Now you know what right looks like.","# in: prices   out: total with delivery\n# example: 5 and 7 should give 15\nprices = [5, 7]\nprint(prices)"],
+["Write the <b>smallest part</b> that does something, and run it. Leave delivery for later.","# example: 5 and 7 should give 15\nprices = [5, 7]\ntotal = 0\nfor price in prices:\n    total = total + price\nprint(total)"],
+["Add the <b>next part</b>, run it again, and compare it with your example. 15. It matches.","# example: 5 and 7 should give 15\nprices = [5, 7]\ntotal = 0\nfor price in prices:\n    total = total + price\ntotal = total + 3\nprint(total)"]];
+stepper("stStep",SQ.map(s=>({t:s[0],c:s[1]})),k=>{$("stCode").textContent=k.c;$("stOut").textContent=PY.run(k.c).out||"(nothing yet)"});
+
+/* exercises. Each has a task, starting code, checks, hints and one answer. A check is [what to run after the code, or null, input, expected output]. */
+const EXS=[
+{n:"Say hello",t:"Print exactly this: <code>Hello, world!</code>",c:"# write your code under this line\n",k:[[null,"","Hello, world!"]],h:["The word is print, followed by brackets.","Text needs quotes around it."],a:'print("Hello, world!")'},
+{n:"Two boxes",t:"Print the area of the room, using the two variables. Don't type 20 yourself.",c:"width = 4\nlength = 5\n",k:[[null,"","20"]],pre:s=>s.replace(/^width *= *4 *$/m,"width = 6").replace(/^length *= *5 *$/m,"length = 7"),k2:[[null,"","42"]],h:["Area is width times length.","In Python, times is *."],a:"width = 4\nlength = 5\nprint(width * length)"},
+{n:"Join text",t:"Print <code>Ana is 30</code>, using the variables.",c:'name = "Ana"\nage = 30\n',k:[[null,"","Ana is 30"]],pre:s=>s.replace(/"Ana"/,'"Bo"').replace(/^age *= *30 *$/m,"age = 41"),k2:[[null,"","Bo is 41"]],h:["print can take several things, with commas between them. It puts a space between each.","print(name, \"is\", age)"],a:'name = "Ana"\nage = 30\nprint(name, "is", age)'},
+{n:"Double it",t:"Read a number with <code>input()</code> and print it doubled. The checks type the number for you.",c:"number = input()\n",k:[[null,"7","14"],[null,"50","100"]],i:"7",h:["input() gives you text. \"7\" * 2 is \"77\".","int(...) turns text into a whole number."],a:"number = int(input())\nprint(number * 2)"},
+{n:"Old enough?",t:"Read an age. Print <code>Yes</code> if it's 18 or more, and <code>No</code> if it isn't.",c:"age = int(input())\n",k:[[null,"20","Yes"],[null,"9","No"],[null,"18","Yes"]],i:"20",h:["Use if and else, each ending with a colon.","Is 18 included? Look at >= and >."],a:'age = int(input())\nif age >= 18:\n    print("Yes")\nelse:\n    print("No")'},
+{n:"Count up",t:"Print the numbers 1 to 5, each on its own line, using a loop.",c:"",k:[[null,"","1\n2\n3\n4\n5"]],need:/\b(for|while)\b/,needT:"The numbers are right. Now do it with a loop, so that it would work for 5,000 too.",h:["for number in range(...):","range(1, 6) starts at 1 and stops before 6."],a:"for number in range(1, 6):\n    print(number)"},
+{n:"Add them up",t:"Write a function <code>add_up(numbers)</code> that returns the total of a list. Use a loop, not <code>sum</code>.",c:"def add_up(numbers):\n    total = 0\n    # add each number to total\n    return total\n",k:[["print(add_up([1, 2, 3]))","","6"],["print(add_up([10]))","","10"],["print(add_up([]))","","0"]],ban:/\bsum\s*\(/,banT:"sum works, but write the loop yourself this time.",h:["for number in numbers:","Inside the loop: total = total + number"],a:"def add_up(numbers):\n    total = 0\n    for number in numbers:\n        total = total + number\n    return total"},
+{n:"Biggest",t:"Write <code>biggest(numbers)</code>, which returns the largest number in a list that has at least one. Don't use <code>max</code>.",c:"def biggest(numbers):\n    best = numbers[0]\n\n    return best\n",k:[["print(biggest([3, 9, 2]))","","9"],["print(biggest([5]))","","5"],["print(biggest([-4, -2, -9]))","","-2"]],ban:/\bmax\s*\(/,banT:"max works, but try it with a loop.",h:["Look at each number. If it's bigger than best, it becomes the new best.","if number > best:"],a:"def biggest(numbers):\n    best = numbers[0]\n    for number in numbers:\n        if number > best:\n            best = number\n    return best"},
+{n:"Count vowels",t:"Write <code>count_vowels(text)</code>, which returns how many letters are a, e, i, o or u. Capitals count too.",c:"def count_vowels(text):\n    count = 0\n\n    return count\n",k:[['print(count_vowels("banana"))',"","3"],['print(count_vowels("Umbrella"))',"","3"],['print(count_vowels("rhythm"))',"","0"]],h:["You can loop over text: for letter in text:","if letter.lower() in \"aeiou\":"],a:'def count_vowels(text):\n    count = 0\n    for letter in text:\n        if letter.lower() in "aeiou":\n            count = count + 1\n    return count'},
+{n:"Backwards word",t:"Write <code>same_backwards(word)</code>, which returns <code>True</code> if the word reads the same in both directions, such as level.",c:"def same_backwards(word):\n\n    return False\n",k:[['print(same_backwards("level"))',"","True"],['print(same_backwards("apple"))',"","False"],['print(same_backwards("a"))',"","True"]],h:["word[::-1] is the word backwards.","Return the answer to a question: is word the same as word[::-1]?"],a:"def same_backwards(word):\n    return word == word[::-1]"},
+{n:"FizzBuzz",t:"A classic interview question. Write <code>fizzbuzz(n)</code>. It returns <code>\"Fizz\"</code> if n divides by 3, <code>\"Buzz\"</code> if it divides by 5, <code>\"FizzBuzz\"</code> if it divides by both, and the number as text if not.",c:"def fizzbuzz(n):\n\n    return str(n)\n",k:[["print(fizzbuzz(9))","","Fizz"],["print(fizzbuzz(10))","","Buzz"],["print(fizzbuzz(30))","","FizzBuzz"],["print(repr(fizzbuzz(7)))","","'7'"]],h:["% gives the remainder, so n % 3 == 0 means that n divides by 3.","Check for both first. If you check 3 first, 30 never reaches the last check."],a:'def fizzbuzz(n):\n    if n % 15 == 0:\n        return "FizzBuzz"\n    if n % 3 == 0:\n        return "Fizz"\n    if n % 5 == 0:\n        return "Buzz"\n    return str(n)'},
+{n:"Count words",t:"Write <code>count_words(text)</code>. It returns a dictionary with how many times each word appears. This is the start of how search works.",c:"def count_words(text):\n    counts = {}\n    for word in text.split():\n        # your code here\n        pass\n    return counts\n",k:[['print(count_words("red blue red"))',"","{'red': 2, 'blue': 1}"],['print(count_words("hi"))',"","{'hi': 1}"],['print(count_words(""))',"","{}"]],h:["counts[word] fails if the word isn't there yet. Check with: if word in counts:","counts.get(word, 0) gives the count so far, or 0."],a:"def count_words(text):\n    counts = {}\n    for word in text.split():\n        counts[word] = counts.get(word, 0) + 1\n    return counts"}];
+const FIX=[
+{n:"The shopping list",t:"It should print <code>Milk</code>.",c:'print("Milk)',k:[[null,"","Milk"]],h:["Quotes come in pairs."],a:'print("Milk")'},
+{n:"The score",t:"It should print <code>10</code>.",c:"score = 0\nscore = score + 10\nprint(scroe)",k:[[null,"","10"]],h:["Compare the spelling on lines 2 and 3."],a:"score = 0\nscore = score + 10\nprint(score)"},
+{n:"The birthday",t:"It should print <code>Next year you'll be 31</code>.",c:'age = "30"\nprint("Next year you\'ll be", age + 1)',k:[[null,"","Next year you'll be 31"]],h:["The quotes make 30 a piece of text. You can't add 1 to text.","Take the quotes away, or use int(age)."],a:'age = 30\nprint("Next year you\'ll be", age + 1)'},
+{n:"The last item",t:"It should print the last day, <code>Wed</code>.",c:'days = ["Mon", "Tue", "Wed"]\nprint(days[3])',k:[[null,"","Wed"]],h:["Counting starts at 0, so the three days are at 0, 1 and 2.","days[-1] always means the last one."],a:'days = ["Mon", "Tue", "Wed"]\nprint(days[2])'},
+{n:"The endless countdown",t:"It should print 3, 2, 1 and then <code>Go!</code>",c:'n = 3\nwhile n > 0:\n    print(n)\nprint("Go!")',k:[[null,"","3\n2\n1\nGo!"]],h:["What changes n inside the loop?","Add n = n - 1, lined up with print(n)."],a:'n = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint("Go!")'},
+{n:"The wrong average",t:"No error this time, only a wrong answer. The average of 80, 90 and 100 is <code>90.0</code>.",c:"def average(numbers):\n    total = 0\n    for number in numbers:\n        total = total + number\n        return total / len(numbers)\n\nprint(average([80, 90, 100]))",k:[[null,"","90.0"]],pre:s=>s.replace(/\[80, *90, *100\]/,"[1, 2, 6]"),k2:[[null,"","3.0"]],h:["Use Run step by step. How many times does the loop go round?","return is inside the loop, so it leaves on the first trip. Move it left."],a:"def average(numbers):\n    total = 0\n    for number in numbers:\n        total = total + number\n    return total / len(numbers)\n\nprint(average([80, 90, 100]))"}];
+const norm=s=>s.replace(/[ \t]+$/gm,"").trim();
+/* runs every check and returns [passed, html] */
+function check(x,src){const rows=[];let ok=true,first=null;
+ const one=(s,[call,inp,want],hidden)=>{const r=PY.run(s+(call?"\n"+call:""),{input:inp,echo:false}),got=norm(r.out),good=!r.err&&got==want;if(!good){ok=false;first=first||r}
+  const what=hidden?"With other values":call?call.replace(/^print\((.*)\)$/,"$1"):inp?`Typing ${inp}`:"What it prints";
+  rows.push(`<div><b class="${good?"ok":"no"}">${good?"Pass":"Not yet"}</b> · ${esc(what)}: should give <code>${esc(want).replace(/\n/g,", ")||"nothing"}</code>${good?"":r.err?`, but it stopped with <code>${esc(r.err.type)}</code>${r.err.type!="Stopped"?" on line "+r.err.line:""}`:`, but gave <code>${esc(got).replace(/\n/g,", ").slice(0,120)||"nothing"}</code>`}</div>`)};
+ x.k.forEach(k=>one(src,k));if(ok&&x.k2){const s2=x.pre(src);if(s2!=src)x.k2.forEach(k=>one(s2,k,true))}
+ let extra="";if(ok&&x.need&&!x.need.test(src)){ok=false;extra=x.needT}if(ok&&x.ban&&x.ban.test(src.replace(/#.*/g,""))){ok=false;extra=x.banT}
+ return [ok,rows.join("")+(extra?`<p class="msg">${extra}</p>`:"")]}
+window.PRACTICE={EXS,FIX,check};
+function set(list,pre,B,P,N,word){let cur=0,ed=null,hint=0;
+ const count=()=>{const n=list.filter((_,i)=>saved[pre+i]).length;$(N).textContent=`${n} of ${list.length} ${word}. Saved on this device.`;[...$(B).children].forEach((b,i)=>{b.classList.toggle("on",i==cur);b.classList.toggle("done",!!saved[pre+i]);b.setAttribute("aria-pressed",i==cur)})};
+ const open=i=>{cur=i;hint=0;const x=list[i];$(P).innerHTML=`<h3>${i+1}. ${x.n}</h3><p class="task">${x.t}</p><div class="edt"></div><div class="row" style="margin-top:14px"><button type="button" class="primary" data-p="check">Check my answer</button><button type="button" data-p="hint">Give me a hint</button><button type="button" data-p="ans">Show an answer</button></div><div class="chk" aria-live="polite"></div><div class="hin" aria-live="polite"></div><div class="ans"></div>`;
+  ed=PY.mount($(P).querySelector(".edt"),{code:x.c,rows:Math.max(5,x.c.split("\n").length+1),input:x.i,quiet:true});count()};
+ $(B).innerHTML=list.map((x,i)=>`<button type="button" data-i="${i}">${i+1}. ${x.n}</button>`).join("");
+ $(B).addEventListener("click",e=>{const b=e.target.closest("button");if(b)open(+b.dataset.i)});
+ $(P).addEventListener("click",e=>{const a=e.target.closest("[data-p]")?.dataset.p,x=list[cur];if(!a)return;
+  if(a=="check"){const [ok,h]=check(x,ed.get());$(P).querySelector(".chk").innerHTML=h+(ok?`<p class="msg"><span class="ok">Correct.</span> ${cur<list.length-1?"Pick the next one when you're ready.":"That was the last one. Well done."}</p>`:"");if(ok){mark(pre+cur);count()}}
+  if(a=="hint"){hint=Math.min(hint+1,x.h.length);$(P).querySelector(".hin").innerHTML=x.h.slice(0,hint).map((t,i)=>`<p style="margin:6px 0"><b>Hint ${i+1}:</b> ${esc(t)}</p>`).join("")+(hint==x.h.length?'<p class="muted">No more hints.</p>':"")}
+  if(a=="ans")$(P).querySelector(".ans").innerHTML=`<p><b>One answer.</b> Yours can look different and still be right.</p><pre style="margin:0">${esc(x.a)}</pre>`});
+ open(0)}
+
+/* the quiz game, in versions */
+const V=[
+["1. One question",'answer = input("What is the capital of France? ")\nif answer == "Paris":\n    print("Correct!")\nelse:\n    print("Not quite. It\'s Paris.")',"Paris","The smallest version that does something. <b>Try:</b> type paris without a capital in the input box. What happens, and is that fair?"],
+["2. Forgive small slips",'answer = input("What is the capital of France? ")\nif answer.strip().lower() == "paris":\n    print("Correct!")\nelse:\n    print("Not quite. It\'s Paris.")'," paris ","<code>strip()</code> removes spaces at the ends and <code>lower()</code> makes everything small, so both sides match. <b>Try:</b> change the question to one of your own."],
+["3. Many questions",'questions = [\n    ["What is the capital of France?", "paris"],\n    ["How many legs does a spider have?", "8"],\n    ["What gas do plants take in?", "carbon dioxide"],\n]\nfor question, right in questions:\n    answer = input(question + " ")\n    if answer.strip().lower() == right:\n        print("Correct!")\n    else:\n        print("Not quite. It\'s", right)',"Paris\n6\ncarbon dioxide","The questions moved into a list, and one loop asks them all. The code no longer grows when the quiz does. <b>Try:</b> add a fourth question. Remember to add a fourth answer to the input box too."],
+["4. Keep score",'questions = [\n    ["What is the capital of France?", "paris"],\n    ["How many legs does a spider have?", "8"],\n    ["What gas do plants take in?", "carbon dioxide"],\n]\nscore = 0\nfor question, right in questions:\n    answer = input(question + " ")\n    if answer.strip().lower() == right:\n        print("Correct!")\n        score = score + 1\n    else:\n        print("Not quite. It\'s", right)\nprint(f"You got {score} of {len(questions)}")',"Paris\n6\ncarbon dioxide","<code>score</code> starts at 0 <b>before</b> the loop. Inside it, it would go back to 0 for every question. <b>Try:</b> print \"Perfect!\" if every answer was right."],
+["5. Use functions",'def ask(question, right):\n    """Ask one question. Return True if the answer is right."""\n    answer = input(question + " ")\n    if answer.strip().lower() == right:\n        print("Correct!")\n        return True\n    print("Not quite. It\'s", right)\n    return False\n\ndef play(questions):\n    score = 0\n    for question, right in questions:\n        if ask(question, right):\n            score = score + 1\n    print(f"You got {score} of {len(questions)}")\n\nplay([\n    ["What is the capital of France?", "paris"],\n    ["How many legs does a spider have?", "8"],\n    ["What gas do plants take in?", "carbon dioxide"],\n])',"Paris\n8\ncarbon dioxide","It does the same thing, but each part now has a name and one job. <b>Try:</b> give the player a second chance when an answer is wrong. Which function would you change?"]];
+const bu=PY.mount($("buEd"),{code:V[0][1],input:V[0][2],rows:14});
+function ver(i){st.p.bu=i;[...$("buB").children].forEach((b,k)=>{b.classList.toggle("on",k==i);b.setAttribute("aria-pressed",k==i)});$("buT").innerHTML=V[i][3];bu.set(V[i][1],V[i][2])}
+$("buB").innerHTML=V.map((v,i)=>`<button type="button" data-i="${i}">${v[0]}</button>`).join("");$("buB").addEventListener("click",e=>{const b=e.target.closest("button");if(b)ver(+b.dataset.i)});
+
+PY.mount($("teEd"),{rows:12,code:'def price_after_discount(price, percent):\n    return price - percent\n\nassert price_after_discount(100, 10) == 90\nassert price_after_discount(50, 10) == 45, "50 with 10% off is 45"\nassert price_after_discount(20, 0) == 20\nassert price_after_discount(20, 100) == 0\nprint("All tests passed")'});
+
+const TI=[["It works",'x = [12, 5, 8]\ny = 0\nfor i in range(0, 3):\n    y = y + x[i]\nif y > 20:\n    y = y - y * 0.1\nprint(y)',"It gives the right answer, and nobody can tell what it's for. What is y? Why 20? Why 0.1? You'll ask yourself the same thing in a month."],
+["Good names",'prices = [12, 5, 8]\ntotal = 0\nfor price in prices:\n    total = total + price\nif total > 20:\n    total = total - total * 0.1\nprint(total)',"The names now explain the code. The loop also works for any number of prices, because it no longer mentions 3."],
+["Small functions",'DISCOUNT_OVER = 20\nDISCOUNT = 0.1\n\ndef basket_total(prices):\n    total = sum(prices)\n    if total > DISCOUNT_OVER:\n        total = total - total * DISCOUNT\n    return total\n\nprint(basket_total([12, 5, 8]))',"The special numbers have names and sit in one place. The function can be tested and used again. The cost is a few more lines. For a program you'll run once, the second version is enough."]];
+function tidy(i){st.p.ti=i;[...$("tiB").children].forEach((b,k)=>{b.classList.toggle("on",k==i);b.setAttribute("aria-pressed",k==i)});$("tiC").textContent=TI[i][1]+"\n\n# prints "+PY.run(TI[i][1]).out.trim();$("tiT").textContent=TI[i][2]}
+$("tiB").innerHTML=TI.map((v,i)=>`<button type="button" data-i="${i}">${v[0]}</button>`).join("");$("tiB").addEventListener("click",e=>{const b=e.target.closest("button");if(b)tidy(+b.dataset.i)});
+
+set(EXS,"e","exB","exP","exN","exercises done");set(FIX,"f","fxB","fxP","fxN","programs repaired");
+SITE.boot(p=>{ver(p.bu||0);tidy(p.ti||0)});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

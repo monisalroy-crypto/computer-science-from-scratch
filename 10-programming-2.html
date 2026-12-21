@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Programming, part 2</title>
-<meta name="claude:search" content="Topic 10 of a beginner computer science course, the second programming lesson, with a plain-language glossary. You build pets from a class and call their methods, slice strings by index, watch local and global variables in a scope stepper, roll thousands of dice in a simulation, break and fix a calculator with error handling, validate a sign-up form, and save and load a pretend file, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course, the second programming lesson, with a plain-language glossary. You build pets from a class and call their methods, slice strings by index, watch local and global variables in a scope stepper, roll thousands of dice in a simulation, break and fix a calculator with error handling, validate a sign-up form, and save and load a pretend file, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -45,9 +45,9 @@
 
 <header class="band"><div class="in hero">
 <div>
-<div class="tag">Computer science from scratch · Topic 10 of 25</div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Programming, part 2</h1>
-<p>Topic 9 gave you the four basic building blocks: variables, decisions, loops and functions. Real programs need a few more tools: ways to <b>model things</b> (objects), cope when things <b>go wrong</b> (errors), <b>remember</b> things after the program closes (files), and keep code <b>tidy</b> as it grows (scope).</p>
+<p>The Programming basics lesson gave you the four basic building blocks: variables, decisions, loops and functions. Real programs need a few more tools: ways to <b>model things</b> (objects), cope when things <b>go wrong</b> (errors), <b>remember</b> things after the program closes (files), and keep code <b>tidy</b> as it grows (scope).</p>
 <p>Start with objects. A <a class="term" href="#words" data-g="class">class</a> is a blueprint; each <a class="term" href="#words" data-g="object">object</a> made from it has its own data. Make some pets and look after them.</p>
 </div>
 <div class="stage">
@@ -109,7 +109,7 @@ biscuit.feed()</pre>
 <h2>Strings: text you can slice</h2>
 <div class="two">
 <div>
-<p>A <a class="term" href="#words" data-g="string">string</a> is a list of characters, so each character has an <b>index</b>, a position number that starts at 0. Lists work the same way, as you'll see in topic 11. You can pick one character, take a <b>slice</b>, change case, search inside it, or count its length.</p>
+<p>A <a class="term" href="#words" data-g="string">string</a> is a list of characters, so each character has an <b>index</b>, a position number that starts at 0. Lists work the same way, as you'll see in the Data structures lesson. You can pick one character, take a <b>slice</b>, change case, search inside it, or count its length.</p>
 <pre>word = <span class="s">"COMPUTER"</span>
 word[<span class="n">0</span>]        <span class="c"># "C"</span>
 word[<span class="n">0</span>:<span class="n">4</span>]      <span class="c"># "COMP"  (from 0 up to, not including, 4)</span>
@@ -132,7 +132,7 @@ word.lower()   <span class="c"># "computer"</span>
 <div class="two">
 <div>
 <p>A variable made inside a function is <a class="term" href="#words" data-g="scope">local</a>: it only exists while that function runs, and other code can't see it. A variable made outside every function is <b>global</b>: everything can see it.</p>
-<p>Why not make everything global? Because in a big program, any line anywhere could change it, and bugs become very hard to trace. Good code keeps variables as local as possible and passes values in and out through parameters and return values (topic 9).</p>
+<p>Why not make everything global? Because in a big program, any line anywhere could change it, and bugs become very hard to trace. Good code keeps variables as local as possible and passes values in and out through parameters and return values (see the Programming basics lesson).</p>
 <div id="scStep"></div>
 </div>
 <div class="panel">
@@ -146,7 +146,7 @@ word.lower()   <span class="c"># "computer"</span>
 <h2>Randomness and simulations</h2>
 <div class="two">
 <div>
-<p>Games, shuffles and simulations need random numbers. Computers usually make them with a <a class="term" href="#words" data-g="prng">pseudo-random</a> generator: a formula that produces numbers that look random. Start it from the same <b>seed</b> and you get the same sequence, which is handy for testing. For passwords and encryption (topic 17), special secure generators are used instead.</p>
+<p>Games, shuffles and simulations need random numbers. Computers usually make them with a <a class="term" href="#words" data-g="prng">pseudo-random</a> generator: a formula that produces numbers that look random. Start it from the same <b>seed</b> and you get the same sequence, which is handy for testing. For passwords and encryption (see the Security lesson), special secure generators are used instead.</p>
 <pre><span class="k">import</span> random
 roll = random.randint(<span class="n">1</span>, <span class="n">6</span>)   <span class="c"># 1 to 6</span></pre>
 <p>A <a class="term" href="#words" data-g="sim">simulation</a> uses a program to imitate something real, many times over, to see what usually happens. Roll two dice thousands of times: 7 comes up most because more pairs add to 7 (six ways out of 36) than to 2 or 12 (one way each). Scientists use simulations for weather, traffic and disease spread, and the same idea tests risky things safely.</p>
@@ -163,7 +163,7 @@ roll = random.randint(<span class="n">1</span>, <span class="n">6</span>)   <spa
 <h2>Errors: plan for things going wrong</h2>
 <div class="two">
 <div>
-<p>Users type letters where numbers should go. Files go missing. The Wi-Fi drops. If code doesn't plan for this, the program crashes with an <a class="term" href="#words" data-g="exception">exception</a> (a runtime error, from topic 9).</p>
+<p>Users type letters where numbers should go. Files go missing. The Wi-Fi drops. If code doesn't plan for this, the program crashes with an <a class="term" href="#words" data-g="exception">exception</a> (a runtime error, from the Programming basics lesson).</p>
 <p><b>Error handling</b> catches the problem and responds sensibly instead of crashing:</p>
 <pre><span class="k">try</span>:
     a = float(<span class="k">input</span>(<span class="s">"First number: "</span>))
@@ -188,7 +188,7 @@ roll = random.randint(<span class="n">1</span>, <span class="n">6</span>)   <spa
 <h2>Input validation: check before you trust</h2>
 <div class="two">
 <div>
-<p><a class="term" href="#words" data-g="validate">Validation</a> checks that input makes sense before using it. It's a key part of <b>defensive design</b>: assume users will make mistakes, and that attackers will try odd input on purpose (topic 17). Common checks:</p>
+<p><a class="term" href="#words" data-g="validate">Validation</a> checks that input makes sense before using it. It's a key part of <b>defensive design</b>: assume users will make mistakes, and that attackers will try odd input on purpose (see the Security lesson). Common checks:</p>
 <ul>
 <li><b>Presence:</b> something was typed.</li>
 <li><b>Length:</b> not too short or long.</li>
@@ -215,7 +215,7 @@ roll = random.randint(<span class="n">1</span>, <span class="n">6</span>)   <spa
 <h2>Files: remembering after the program closes</h2>
 <div class="two">
 <div>
-<p>Variables live in memory (RAM), which is wiped when a program ends (topic 6). To keep data, a program writes it to a <a class="term" href="#words" data-g="file">file</a> in storage. Three basic steps: <b>open</b> the file, <b>read or write</b>, <b>close</b> it.</p>
+<p>Variables live in memory (RAM), which is wiped when a program ends (see the Operating systems lesson). To keep data, a program writes it to a <a class="term" href="#words" data-g="file">file</a> in storage. Three basic steps: <b>open</b> the file, <b>read or write</b>, <b>close</b> it.</p>
 <pre><span class="c"># add a line to the end ("a" = append)</span>
 <span class="k">with</span> open(<span class="s">"scores.txt"</span>, <span class="s">"a"</span>) <span class="k">as</span> f:
     f.write(<span class="s">"Ana,120\n"</span>)
@@ -224,7 +224,7 @@ roll = random.randint(<span class="n">1</span>, <span class="n">6</span>)   <spa
 <span class="k">with</span> open(<span class="s">"scores.txt"</span>, <span class="s">"r"</span>) <span class="k">as</span> f:
     <span class="k">for</span> line <span class="k">in</span> f:
         <span class="k">print</span>(line)</pre>
-<p>Mode <code>"w"</code> (write) wipes the file first and starts fresh; <code>"a"</code> (append) adds to the end; <code>"r"</code> reads. Structured data is often saved as CSV or JSON (topic 14), and once data grows or many users share it, a database (topic 15) takes over.</p>
+<p>Mode <code>"w"</code> (write) wipes the file first and starts fresh; <code>"a"</code> (append) adds to the end; <code>"r"</code> reads. Structured data is often saved as CSV or JSON (see the JSON lesson), and once data grows or many users share it, a database (see the Databases lesson) takes over.</p>
 </div>
 <div class="panel">
 <div class="row"><input id="fName" value="Ana" aria-label="Name" style="width:7em"><input id="fScore" value="120" aria-label="Score" style="width:5em"><button class="primary" id="fApp">Append line</button><button id="fWrite">Write (replace all)</button><button id="fRead">Read file</button></div>
@@ -239,7 +239,7 @@ roll = random.randint(<span class="n">1</span>, <span class="n">6</span>)   <spa
 <h2>Paradigms: different styles of programming</h2>
 <p>A <a class="term" href="#words" data-g="paradigm">paradigm</a> is a style or way of organising code. Most modern languages let you mix them. Here's the same job, adding up the even numbers in a list, three ways:</p>
 <div class="paradigm">
-<div class="card"><h3>Procedural</h3><p>Step-by-step instructions that change variables. What you learned in topic 9.</p><pre style="font-size:13px">total = <span class="n">0</span>
+<div class="card"><h3>Procedural</h3><p>Step-by-step instructions that change variables. What you learned in the Programming basics lesson.</p><pre style="font-size:13px">total = <span class="n">0</span>
 <span class="k">for</span> n <span class="k">in</span> nums:
     <span class="k">if</span> n % <span class="n">2</span> == <span class="n">0</span>:
         total += n</pre></div>

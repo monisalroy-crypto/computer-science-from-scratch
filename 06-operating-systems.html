@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Operating systems</title>
-<meta name="claude:search" content="Topic 6 of a beginner computer science course, explaining what an operating system like Windows, macOS, Android or iOS actually does, with a plain-language glossary, a section on the kernel, and sections on the command line, user accounts, updates, virtual memory, interrupts, battery, networking and virtual machines. You step through everyday tasks on a layered diagram of you, apps, the operating system and hardware, watch apps take turns on the processor, fill up memory, see how files are stored, step through a computer starting up, and take a short quiz. Bold flat colour for each part of the course.">
+<meta name="claude:search" content="Part of a beginner computer science course, explaining what an operating system like Windows, macOS, Android or iOS actually does, with a plain-language glossary, a section on the kernel, and sections on the command line, user accounts, updates, virtual memory, interrupts, battery, networking and virtual machines. You step through everyday tasks on a layered diagram of you, apps, the operating system and hardware, watch apps take turns on the processor, fill up memory, see how files are stored, step through a computer starting up, and take a short quiz. Bold flat colour for each part of the course.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -203,11 +203,10 @@ nav.jump .scroll{overflow-x:auto}
 <link rel="stylesheet" href="assets/theme.css">
 <script src="assets/common.js"></script>
 </head>
-<body data-group="foundations">
-<nav class="sitebar" aria-label="Site"><div class="in"><a class="home" href="index.html">All topics<span class="lg"> (home)</span></a><span class="pn"><a href="05-media.html">Back<span class="lg">: Pixels, sound and compression</span></a><a href="looking-after.html">Next<span class="lg">: Looking after your computer</span></a></span></div></nav>
+<body data-group="system">
 
 <header class="band"><div class="in">
-<div class="tag">Computer science from scratch · Topic 6 of 25</div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Operating systems</h1>
 <p>The operating system is the manager that sits between your apps and the <a class="term" href="#words" data-g="hardware">hardware</a>. Windows, macOS, Android and iOS are all operating systems.</p>
 </div></header>
@@ -410,7 +409,7 @@ nav.jump .scroll{overflow-x:auto}
 <section class="band pale" id="network"><div class="in two">
 <div>
 <h2>Getting online</h2>
-<p>Apps don't talk to the Wi-Fi chip either. When a browser wants a web page, it asks the kernel for a connection. The part of the kernel that handles this is called the <a class="term" href="#words" data-g="netstack">network stack</a>. Topic 12 covers the internet in detail. For now, here's the operating system's part.</p>
+<p>Apps don't talk to the Wi-Fi chip either. When a browser wants a web page, it asks the kernel for a connection. The part of the kernel that handles this is called the <a class="term" href="#words" data-g="netstack">network stack</a>. The Networks lesson covers the internet in detail. For now, here's the operating system's part.</p>
 </div>
 <div>
 <div class="boot" id="nBar"></div>
@@ -438,7 +437,7 @@ nav.jump .scroll{overflow-x:auto}
 <div>
 <p>Modern CPUs have several <b>cores</b>, each able to run its own work at the same moment. Programs split work into <b>threads</b> that can run side by side. Doing many things at once is called <b>concurrency</b>, and running them truly simultaneously on several cores is <b>parallel computing</b>. It's how a phone plays music while you browse, and how big jobs finish faster.</p>
 <p>But when two threads share data, timing matters. Adding 1 to a number is really three steps: <b>read</b> it, <b>add</b> 1, <b>write</b> it back. If two threads interleave those steps, one update can be lost. This bug is a <b>race condition</b>, and it's notoriously hard to find because it only happens with unlucky timing.</p>
-<p>The fix is a <b>lock</b>: a thread must hold the lock to touch the shared number, so the other waits its turn. Databases do the same thing with transactions (topic 15).</p>
+<p>The fix is a <b>lock</b>: a thread must hold the lock to touch the shared number, so the other waits its turn. Databases do the same thing with transactions (see the Databases lesson).</p>
 <div class="xnote"><b>Speed-up has limits.</b> Doubling the cores doesn't double the speed if part of the job must happen in order. A job that's 10% one-step-at-a-time can never run more than 10 times faster, however many cores you add (Amdahl's law).</div>
 </div>
 <div class="panel">
@@ -465,8 +464,8 @@ nav.jump .scroll{overflow-x:auto}
 
 <footer class="band"><div class="in">
 <h2>Next: Algorithms</h2>
-<p>The operating system decides which app goes next and where a file fits. Those decisions follow step-by-step recipes called algorithms, which come in topic 8. First, the next topic puts what you know to use: looking after your own computer.</p>
-<div class="sitenext"><a href="looking-after.html">Go to the next topic: Looking after your computer</a><a href="index.html">Back to all topics</a></div>
+<p>The operating system decides which app goes next and where a file fits. Those decisions follow step-by-step recipes called algorithms, which come in the Algorithms lesson. First, the next lesson puts what you know to use: looking after your own computer.</p>
+<div class="sitenext"></div>
 </div></footer>
 
 <script>

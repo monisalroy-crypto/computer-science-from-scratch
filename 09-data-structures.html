@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data structures</title>
-<meta name="claude:search" content="Topic 11 of a beginner computer science course on data structures, with a plain-language glossary. You pick items from a numbered list, push and pop plates on a stack, serve a queue, look up a phone book dictionary, grow a binary search tree, explore a graph of friends, and play a pick-the-right-structure game before a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course on data structures, with a plain-language glossary. You pick items from a numbered list, push and pop plates on a stack, serve a queue, look up a phone book dictionary, grow a binary search tree, explore a graph of friends, and play a pick-the-right-structure game before a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -41,7 +41,7 @@ svg.tree,svg.graph{width:100%;height:auto;display:block;max-width:640px}
 
 <header class="band"><div class="in hero">
 <div>
-<div class="tag">Computer science from scratch · Topic 11 of 25</div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Data structures</h1>
 <p>A <a class="term" href="#words" data-g="ds">data structure</a> is a way of organising data in memory so a program can use it well. Same data, different shape, very different speed.</p>
 <p>You already use them every day without the names. Your browser's <b>Back</b> button is a <b>stack</b>. A printer's waiting jobs are a <b>queue</b>. Your contacts app is a <b>dictionary</b>. Your folders are a <b>tree</b>. A map app's roads are a <b>graph</b>.</p>
@@ -65,9 +65,9 @@ svg.tree,svg.graph{width:100%;height:auto;display:block;max-width:640px}
 <h2>Why the shape of data matters</h2>
 <div class="two">
 <div>
-<p>In topic 8 you saw that a <b>sorted</b> list can be searched in about 20 checks for a million items, while a jumbled one may need a million. The data didn't change, only how it was arranged. That's the whole point of data structures.</p>
+<p>In the Algorithms lesson you saw that a <b>sorted</b> list can be searched in about 20 checks for a million items, while a jumbled one may need a million. The data didn't change, only how it was arranged. That's the whole point of data structures.</p>
 <p>Each structure is good at some jobs and bad at others. Choosing one is a trade-off, like choosing between a backpack, a filing cabinet and a bookshelf. All hold things, but you'd use each differently.</p>
-<p>Remember from topics 2 to 4 that memory (RAM) is one long row of numbered slots, each with an <a class="term" href="#words" data-g="addr">address</a>. Every structure here is a clever way of laying things out in that row, or of linking slots together.</p>
+<p>Remember from the Maths to machine lesson that memory (RAM) is one long row of numbered slots, each with an <a class="term" href="#words" data-g="addr">address</a>. Every structure here is a clever way of laying things out in that row, or of linking slots together.</p>
 </div>
 <div class="cards" style="margin-top:0">
 <div class="card"><h3>Add</h3><p>How fast can I put something new in?</p></div>
@@ -132,8 +132,8 @@ svg.tree,svg.graph{width:100%;height:auto;display:block;max-width:640px}
 <ul>
 <li>Documents waiting for a <b>printer</b>.</li>
 <li>Messages waiting to be sent, or videos waiting to upload.</li>
-<li>In topic 6, the OS kept a queue of programs waiting for their turn on the CPU.</li>
-<li>In topic 8, the map search spread out "like ripples" by using a queue.</li>
+<li>In the Operating systems lesson, the OS kept a queue of programs waiting for their turn on the CPU.</li>
+<li>In the Algorithms lesson, the map search spread out "like ripples" by using a queue.</li>
 </ul>
 </div>
 <div class="panel">
@@ -151,11 +151,11 @@ svg.tree,svg.graph{width:100%;height:auto;display:block;max-width:640px}
 <div class="two">
 <div>
 <p>A <a class="term" href="#words" data-g="dict">dictionary</a> (also called a map, hash map or object) stores pairs: a <a class="term" href="#words" data-g="key">key</a> and its <b>value</b>. You look up the key and get the value, just like a word and its meaning.</p>
-<p>Inside, it's usually the <b>hash table</b> from topic 8: a rule turns the key into a drawer number, so finding "Mum" doesn't mean checking every contact. It takes about the same time whether you have 10 contacts or 10 million.</p>
+<p>Inside, it's usually the <b>hash table</b> from the Algorithms lesson: a rule turns the key into a drawer number, so finding "Mum" doesn't mean checking every contact. It takes about the same time whether you have 10 contacts or 10 million.</p>
 <p>Keys must be unique. You can't have two different entries both called "Mum".</p>
 <pre>phone = {<span class="s">"Mum"</span>: <span class="s">"555-0101"</span>, <span class="s">"Ali"</span>: <span class="s">"555-0199"</span>}
 <span class="k">print</span>(phone[<span class="s">"Ali"</span>])   <span class="c"># 555-0199</span></pre>
-<p>In topic 14 you'll see that <b>JSON</b>, the most common way apps send data, is built from dictionaries and lists.</p>
+<p>In the JSON lesson you'll see that <b>JSON</b>, the most common way apps send data, is built from dictionaries and lists.</p>
 </div>
 <div class="panel">
 <h3>Look up a contact</h3>

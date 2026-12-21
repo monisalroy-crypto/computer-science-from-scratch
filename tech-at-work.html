@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Technology at work</title>
-<meta name="claude:search" content="Topic 23 of a beginner computer science course: the technology that almost every organisation runs on, explained in general terms. You visit a shop, hospital, bank, factory, delivery firm and school to see the same eight parts, work out what 99.9% uptime means, choose ways to automate a job, compare databases, warehouses and lakes, tune a sensor alarm, decide who may see what, and replace an old system safely, then take a quiz.">
+<meta name="claude:search" content="Part of a beginner computer science course: the technology that almost every organisation runs on, explained in general terms. You visit a shop, hospital, bank, factory, delivery firm and school to see the same eight parts, work out what 99.9% uptime means, choose ways to automate a job, compare databases, warehouses and lakes, tune a sensor alarm, decide who may see what, and replace an old system safely, then take a quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -24,14 +24,14 @@
 <link rel="stylesheet" href="assets/theme.css">
 <script src="assets/common.js"></script>
 </head>
-<body data-group="building">
+<body data-group="world">
 
 <header class="band"><div class="in hero">
 <div>
-<div class="tag">Computer science from scratch · Topic 23 of 25</div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Technology at work</h1>
 <p>A hospital and a shoe shop look nothing alike. Behind the scenes, though, they run on <b>the same few kinds of technology</b>: something for the people they serve, something that runs the business, somewhere to keep data, and ways to join it all up.</p>
-<p>This page is a general map of that technology. It joins up the topics you've done, and fills in the ideas that you'll hear in almost any job. Pick a workplace to start.</p>
+<p>This page is a general map of that technology. It joins up the lessons you've done, and fills in the ideas that you'll hear in almost any job. Pick a workplace to start.</p>
 </div>
 <div class="stage">
 <div class="row" id="hBtns"></div>
@@ -81,7 +81,7 @@
 <h2>Letting the computer do the routine work</h2>
 <p>Much office work follows the same steps every time. There are several ways to hand it over to a computer. The best choice depends on what the systems involved can do.</p>
 <div class="cards">
-<div class="card"><h3>Scheduled job</h3><p>A program that starts at a set time (topic 16).</p><p class="eg">Send the sales report at 6 every morning.</p></div>
+<div class="card"><h3>Scheduled job</h3><p>A program that starts at a set time (see the Cloud lesson).</p><p class="eg">Send the sales report at 6 every morning.</p></div>
 <div class="card"><h3><a class="term" href="#words" data-g="flow">Workflow</a></h3><p>A chain of steps that starts when something happens, often with a person's approval in the middle.</p><p class="eg">A holiday request goes to the manager, then to payroll.</p></div>
 <div class="card"><h3><a class="term" href="#words" data-g="lowcode">Low-code tool</a></h3><p>Build a small app or workflow from ready-made blocks, with little or no code.</p><p class="eg">A form that fills in a table and sends an email.</p></div>
 <div class="card"><h3><a class="term" href="#words" data-g="rpa">RPA</a></h3><p>Robotic process automation: a software robot that clicks and types in other programs, as a person would.</p><p class="eg">Copying from an old system that has no API. It breaks if the screen changes.</p></div>
@@ -95,10 +95,10 @@
 <p>One piece of data, such as a single sale, can end up in several places. Each place is good at a different job. Step through and follow it.</p>
 <div class="panel"><div class="flow" id="daF" style="margin-top:0"></div><div id="daStep"></div></div>
 <div class="scroll"><table class="stack" style="margin-top:16px"><thead><tr><th>Place</th><th>Good at</th><th>Not so good at</th></tr></thead><tbody>
-<tr><td><b>Working database</b> (topic 15)</td><td>Many small, quick reads and changes</td><td>Huge questions over years of data</td></tr>
-<tr><td><b>Data warehouse</b> (topic 20)</td><td>Reports on clean, organised data from many systems</td><td>Raw files, pictures and sound</td></tr>
+<tr><td><b>Working database</b> (see the Databases lesson)</td><td>Many small, quick reads and changes</td><td>Huge questions over years of data</td></tr>
+<tr><td><b>Data warehouse</b> (see the Data analysis lesson)</td><td>Reports on clean, organised data from many systems</td><td>Raw files, pictures and sound</td></tr>
 <tr><td><b><a class="term" href="#words" data-g="lake">Data lake</a></b></td><td>Keeping huge amounts of raw data of any kind, cheaply</td><td>Quick answers. Without good labels, nobody can find anything</td></tr>
-<tr><td><b>Event stream</b> (topic 18)</td><td>Acting on news within seconds</td><td>Being the only long-term record, unless it's set up for that</td></tr>
+<tr><td><b>Event stream</b> (see the How apps talk lesson)</td><td>Acting on news within seconds</td><td>Being the only long-term record, unless it's set up for that</td></tr>
 <tr><td><b>Spreadsheet</b></td><td>Quick sums and small lists</td><td>Being the only copy of something important that many people edit</td></tr>
 </tbody></table></div>
 <div class="note"><b>Who looks after the data?</b> Companies need rules for what each number means, who may use it, and how long to keep it. This is called <b>data governance</b>. Without it, two teams can both report "sales" and get different answers.</div>
@@ -133,7 +133,7 @@
 <div>
 <p>In a company, people shouldn't all see everything. Three ideas do most of the work:</p>
 <ul>
-<li><b><a class="term" href="#words" data-g="sso">Single sign-on</a> (SSO):</b> sign in once, and open all your work apps. If that one account is stolen, the thief gets a lot, so it needs a second step (topic 17).</li>
+<li><b><a class="term" href="#words" data-g="sso">Single sign-on</a> (SSO):</b> sign in once, and open all your work apps. If that one account is stolen, the thief gets a lot, so it needs a second step (see the Security lesson).</li>
 <li><b><a class="term" href="#words" data-g="role">Roles</a>:</b> give permissions to a job, not to a person. New staff get the role. When they leave, take it away.</li>
 <li><b><a class="term" href="#words" data-g="least">Least privilege</a>:</b> give each person only what their work needs.</li>
 </ul>
@@ -220,14 +220,14 @@ function hero(i){P.h=i;pick("hBtns",i);$("hL").innerHTML=WL.map((l,j)=>`<div><b>
 btns("hBtns",W.map(w=>w[0]),hero);
 
 /* eight parts */
-const M=[["Apps for people","What customers and staff see and touch: websites, phone apps, tills, and screens in a warehouse.","A booking page. A cash machine. A nurse's tablet.","Topics 13 and 19"],
-["Core business systems","The systems that run the organisation. An ERP looks after money, stock and staff. A CRM looks after customers. Many fields have their own kind too.","A patient record system. A bank's accounts system. A school timetable.","Topic 19"],
-["Working databases","Where today's facts are kept, and changed safely by many people at once.","Orders, accounts, appointments.","Topic 15"],
-["Connections","How systems pass messages: APIs, webhooks, queues, event streams, and files sent on a schedule.","A shop tells a delivery firm that a parcel is ready.","Topics 14 and 18"],
-["Reports and AI","Pipelines copy data into a warehouse. People then use dashboards, and models look for patterns.","Sales by week. A warning about a strange payment.","Topics 20 and 21"],
-["Automation","Work that runs without a person: scheduled jobs, workflows and software robots.","Bills go out on the 1st. Backups run at 2 in the morning.","Topic 16, and below on this page"],
-["Computers and networks","What everything runs on: laptops, servers, the cloud, Wi-Fi, and the links between offices.","Rented cloud servers. A handheld scanner on Wi-Fi.","Topics 6, 7, 12 and 16"],
-["Security and support","Keeping the wrong people out, letting the right people in, and helping when something breaks.","Sign-in, updates, backups, the help desk.","Topics 7 and 17"]];
+const M=[["Apps for people","What customers and staff see and touch: websites, phone apps, tills, and screens in a warehouse.","A booking page. A cash machine. A nurse's tablet.","Covered in: Web pages and Building software"],
+["Core business systems","The systems that run the organisation. An ERP looks after money, stock and staff. A CRM looks after customers. Many fields have their own kind too.","A patient record system. A bank's accounts system. A school timetable.","Covered in: Building software"],
+["Working databases","Where today's facts are kept, and changed safely by many people at once.","Orders, accounts, appointments.","Covered in: Databases"],
+["Connections","How systems pass messages: APIs, webhooks, queues, event streams, and files sent on a schedule.","A shop tells a delivery firm that a parcel is ready.","Covered in: JSON and How apps talk"],
+["Reports and AI","Pipelines copy data into a warehouse. People then use dashboards, and models look for patterns.","Sales by week. A warning about a strange payment.","Covered in: Data analysis and AI"],
+["Automation","Work that runs without a person: scheduled jobs, workflows and software robots.","Bills go out on the 1st. Backups run at 2 in the morning.","Covered in: Cloud, and below on this page"],
+["Computers and networks","What everything runs on: laptops, servers, the cloud, Wi-Fi, and the links between offices.","Rented cloud servers. A handheld scanner on Wi-Fi.","Covered in: Operating systems, Looking after your computer, Networks and Cloud"],
+["Security and support","Keeping the wrong people out, letting the right people in, and helping when something breaks.","Sign-in, updates, backups, the help desk.","Covered in: Looking after your computer and Security"]];
 function mp(i){P.m=i;pick("mpB",i);const m=M[i];$("mpP").innerHTML=`<h3>${m[0]}</h3><p>${m[1]}</p><p><b>For example:</b> ${m[2]}</p><p class="muted" style="margin:0">Learn more: ${m[3]}</p>`}
 btns("mpB",M.map((m,i)=>`${i+1}. ${m[0]}`),mp);
 

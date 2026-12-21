@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI and machine learning</title>
-<meta name="claude:search" content="Topic 21 of a beginner computer science course on artificial intelligence and machine learning, with a plain-language glossary. You place example fruits on a chart and train a simple model to draw the line between them, adjust the weights of one artificial neuron, watch a tiny language model predict the next word, see text split into tokens, explore overfitting, and learn the limits and risks of AI, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course on artificial intelligence and machine learning, with a plain-language glossary. You place example fruits on a chart and train a simple model to draw the line between them, adjust the weights of one artificial neuron, watch a tiny language model predict the next word, see text split into tokens, explore overfitting, and learn the limits and risks of AI, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -39,11 +39,11 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <link rel="stylesheet" href="assets/theme.css">
 <script src="assets/common.js"></script>
 </head>
-<body data-group="building">
+<body data-group="smart">
 
 <header class="band"><div class="in hero">
 <div>
-<div class="tag">Computer science from scratch · Topic 21 of 25</div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>AI and machine learning</h1>
 <p><b>Artificial intelligence</b> (AI) means computers doing tasks that normally need human intelligence: understanding speech, recognising faces, translating, writing. Most modern AI is built with <a class="term" href="#words" data-g="ml">machine learning</a>: instead of a programmer writing every rule, the computer <b>finds the patterns itself from examples</b>.</p>
 <p>Try it. Tap the chart to add apples (red circles) and lemons (yellow diamonds) by size and colour, then press <b>Train</b>. The model learns a line that separates them, then guesses for new fruit.</p>
@@ -69,7 +69,7 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <div>
 <p>These three terms fit inside each other like nesting dolls:</p>
 <ul>
-<li><b>AI</b> is the big goal: machines that act intelligently. It includes old methods like hand-written rules and game search (topic 8's map search is a classic AI method).</li>
+<li><b>AI</b> is the big goal: machines that act intelligently. It includes old methods like hand-written rules and game search (see the Algorithms lesson's map search is a classic AI method).</li>
 <li><b>Machine learning</b> is one way to get there: learn from data instead of hand-written rules.</li>
 <li><a class="term" href="#words" data-g="deep">Deep learning</a> is a kind of machine learning that uses large <b>neural networks</b> with many layers. It powers today's speech recognition, image recognition and chatbots.</li>
 </ul>
@@ -208,7 +208,7 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <h2>Tokens: how models see text</h2>
 <div class="two">
 <div>
-<p>Models don't read text the way we do. Text is split into <a class="term" href="#words" data-g="token">tokens</a>: common words are often one token, while rare or long words are split into pieces. Each token becomes a number, and the network works with numbers (topics 2 to 4: it's all numbers underneath).</p>
+<p>Models don't read text the way we do. Text is split into <a class="term" href="#words" data-g="token">tokens</a>: common words are often one token, while rare or long words are split into pieces. Each token becomes a number, and the network works with numbers (see the Maths to machine lesson: it's all numbers underneath).</p>
 <p>Models have a limit on how many tokens they can consider at once, called the <b>context window</b>. Usage of AI services is often priced per token.</p>
 <p class="muted">This demo splits text with a simple rule for illustration. Real tokenizers learn their pieces from data and split text differently.</p>
 </div>
@@ -260,9 +260,9 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <div class="card"><h3>Hallucinations</h3><p>Language models can state false things confidently, including made-up facts, quotes or sources. They predict likely-sounding text, which isn't always true text. Check anything important.</p></div>
 <div class="card"><h3>Bias</h3><p>Models learn from human-made data, including its unfairness. A hiring model trained on past decisions can copy past discrimination.</p></div>
 <div class="card"><h3>Privacy</h3><p>Training data and the things you type can include personal information. Read a service's data policy before sharing anything sensitive.</p></div>
-<div class="card"><h3>Deepfakes and scams</h3><p>AI can fake voices, faces and convincing messages. Topic 17's advice matters more than ever: verify through another channel.</p></div>
+<div class="card"><h3>Deepfakes and scams</h3><p>AI can fake voices, faces and convincing messages. The Security lesson's advice matters more than ever: verify through another channel.</p></div>
 <div class="card"><h3>Energy and cost</h3><p>Training and running big models uses a great deal of computing power, electricity and water for cooling in data centres.</p></div>
-<div class="card"><h3>Bigger questions</h3><p>Bias, privacy, deepfakes, copyright and the environment are covered in depth in <a href="21-society.html">topic 25, Computers and society</a>.</p></div>
+<div class="card"><h3>Bigger questions</h3><p>Bias, privacy, deepfakes, copyright and the environment are covered in depth in <a href="21-society.html">the Computers and society lesson</a>.</p></div>
 <div class="card"><h3>No real understanding?</h3><p>Researchers still debate how much these systems "understand". Either way, they can fail in ways a person wouldn't, so keep a human in charge of decisions that matter.</p></div>
 </div>
 </div></section>
@@ -278,12 +278,12 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <li><b>Verify facts,</b> numbers and sources it gives you, especially for health, money and law.</li>
 <li><b>Use it to learn, not to skip learning.</b> Ask it to quiz you, explain a mistake, or give a hint instead of the answer.</li>
 <li><b>Give it a role and an example.</b> "You're a patient maths tutor. Here's the kind of answer I like: …" steers tone and format.</li>
-<li><b>Break big jobs into steps</b> (decomposition, topic 8): outline first, then each part.</li>
+<li><b>Break big jobs into steps</b> (decomposition, the Algorithms lesson): outline first, then each part.</li>
 <li><b>Iterate.</b> Treat the first answer as a draft and say what to change.</li>
 <li><b>Protect secrets.</b> Don't paste passwords, ID numbers or private data unless you know how it's handled.</li>
 </ul>
 </div>
-<div class="note" style="margin-top:0"><b>Where AI fits in the whole path.</b> An AI model is a program (topic 9) built from huge arrays of numbers (topic 11), trained on data often stored as JSON and in databases (topics 14 and 15), run on GPUs in cloud data centres (topic 16), reached over the internet with HTTPS (topics 12 and 17), and built by software teams (topic 19). Underneath, it's billions of multiply-and-add operations done by logic gates (topics 2 to 4). Everything you've learned connects here.</div>
+<div class="note" style="margin-top:0"><b>Where AI fits in the whole path.</b> An AI model is a program (see the Programming basics lesson) built from huge arrays of numbers (see the Data structures lesson), trained on data often stored as JSON and in databases (see the JSON and Databases lessons), run on GPUs in cloud data centres (see the Cloud lesson), reached over the internet with HTTPS (see the Networks and Security lessons), and built by software teams (see the Building software lesson). Underneath, it's billions of multiply-and-add operations done by logic gates (see the Maths to machine lesson). Everything you've learned connects here.</div>
 </div>
 </div></section>
 

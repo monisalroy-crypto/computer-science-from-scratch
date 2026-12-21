@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backend development</title>
+<meta name="claude:search" content="Part of a beginner computer science course on the backend, the part of an app you never see. You send requests to a small working library API and watch its data change, follow one request through a server, write the checks that keep bad data out, tell login from permission, choose the right reply when things go wrong, read real server code, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.reqline{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin-bottom:10px}
+.reqline label,.lab{font-size:14px;font-weight:600;color:var(--soft);display:block;margin-bottom:4px}
+.reqline input{width:100%;font-family:var(--mono)}
+#apBody{min-height:0;margin-bottom:10px;font-size:16px}
+.resp{color-scheme:dark;background:#0b0c10;color:#d7e0ff;border-radius:14px;padding:14px;font:15px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;min-height:7em}
+.resp b{color:#9be38f}.resp b.e{color:#ffb4ab}
+.perm2{display:grid;gap:8px;margin-top:12px}.perm2 div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}
+.mini{display:grid;gap:8px}.mini .r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;background:var(--card);border-radius:12px;padding:12px 14px;font-size:15px}
+.sit{display:grid;gap:14px}.sit>div{border-bottom:1px solid var(--line);padding-bottom:14px}.sit p{margin:0 0 8px}.sit .row button{min-width:4em}
+.flow .box{flex-basis:118px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="building">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Backend development</h1>
+<p>When you buy a ticket on your phone, the screen you tap is the <a class="term" href="#words" data-g="fe">front end</a>. Somewhere else, a <a class="term" href="#words" data-g="server">server</a> checks the price, takes the payment and saves your seat. That hidden part is the <a class="term" href="#words" data-g="be">backend</a>.</p>
+<p>In this lesson you'll use a small working backend, break it, and see how to protect it. Nothing here leaves your browser: the "server" is pretend, but it follows the same rules as a real one.</p>
+<div class="lvs"><a href="#what">Beginner</a><a href="#trip">Intermediate</a><a href="#code">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600">One tap, seen from both sides</p><div class="mini" id="hR"></div><div id="hStep"></div></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What it does</a><a href="#rest">Use a real API</a><a href="#trip">Inside the server</a><a href="#valid">Check the data</a><a href="#auth">Who are you?</a><a href="#errors">When it goes wrong</a><a href="#code">Real server code</a><a href="#trade">Limits and choices</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="what"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>What a backend does, and why it exists</h2>
+<p>Why not do everything on your phone? Because a phone belongs to its owner, who could change anything on it. Prices, seats and passwords need one trusted place that everyone shares.</p>
+<div class="cards">
+<div class="card"><h3>Keeps shared data</h3><p>One true copy, usually in a <a class="term" href="#words" data-g="db">database</a>.</p><p class="eg">Two people can't both buy seat 14A.</p></div>
+<div class="card"><h3>Applies the rules</h3><p>It decides, even if the app on the phone says something else.</p><p class="eg">The price is £24, whatever the phone claims.</p></div>
+<div class="card"><h3>Checks who you are</h3><p>It lets you see your orders and nobody else's.</p><p class="eg">Logging in to your bank.</p></div>
+<div class="card"><h3>Talks to other systems</h3><p>It asks the bank, sends the email and tells the warehouse.</p><p class="eg">Your ticket arrives by email.</p></div>
+</div>
+<div class="note" style="margin-top:20px"><b>Think of a restaurant.</b> The menu and tables are the front end. The kitchen is the backend. The waiter carrying orders in and plates out is the <a class="term" href="#words" data-g="api">API</a>.</div>
+</div></section>
+
+<section class="band" id="rest"><div class="in">
+<h2>Send requests to a working API</h2>
+<p>This backend looks after a list of books. You ask for things by sending a <a class="term" href="#words" data-g="req">request</a>: a <a class="term" href="#words" data-g="method">method</a>, which says what you want to do, and a path, which says what to do it to. Try the examples, then change them.</p>
+<div class="row" id="apB" style="margin-bottom:16px"></div>
+<div class="two">
+<div class="panel">
+<div class="reqline"><div><label for="apM">Method</label><select id="apM"><option>GET</option><option>POST</option><option>PATCH</option><option>DELETE</option></select></div><div><label for="apP">Path</label><input id="apP" autocapitalize="off" autocomplete="off" spellcheck="false"></div></div>
+<label class="lab" for="apBody">Data to send, as JSON</label><textarea id="apBody" rows="3" spellcheck="false" autocapitalize="off"></textarea>
+<button class="primary" id="apGo">Send</button>
+<p class="lab" style="margin:16px 0 4px">Reply</p><div class="resp" id="apR" aria-live="polite"></div>
+</div>
+<div><h3>What the server is storing</h3><table><thead><tr><th>id</th><th>title</th><th>year</th></tr></thead><tbody id="apT"></tbody></table><p class="msg" id="apW" style="margin-top:12px" aria-live="polite"></p></div>
+</div>
+<table class="stack" style="margin-top:22px"><thead><tr><th>Method</th><th>Plain meaning</th><th>Safe to send twice?</th></tr></thead><tbody>
+<tr><td>GET</td><td>Show me this</td><td>Yes. It changes nothing</td></tr>
+<tr><td>POST</td><td>Add a new one</td><td>No. You may get two</td></tr>
+<tr><td>PATCH</td><td>Change part of this one</td><td>It depends on the change</td></tr>
+<tr><td>PUT</td><td>Replace this one with what I'm sending</td><td>Yes. The end result is the same</td></tr>
+<tr><td>DELETE</td><td>Remove this one</td><td>Yes. It's still gone the second time</td></tr>
+</tbody></table>
+<p style="margin-top:14px">Naming things with paths and using these methods in this way is a style called <a class="term" href="#words" data-g="rest">REST</a>. Because so many APIs follow it, once you know one, you can guess your way round the next.</p>
+</div></section>
+
+<section class="band pale" id="trip"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>What happens inside, step by step</h2>
+<p>Every request passes the same checkpoints. If one says no, the request goes straight back with a reason, and the later steps never run. Pick a request and follow it.</p>
+<div class="row" id="trB"></div>
+<div class="flow" id="trF"></div>
+<div id="trStep"></div>
+</div></section>
+
+<section class="band" id="valid"><div class="in">
+<h2>Never trust what arrives</h2>
+<div class="two">
+<div>
+<p><a class="term" href="#words" data-g="val">Validation</a> means checking data before you use it. The app on the phone should check too, because it's quicker for the user. But anyone can send a request without using your app, so <b>the server must always check for itself</b>.</p>
+<p>This function decides whether a new booking is allowed. It misses some bad bookings. Run it, read the checks at the bottom, and fix it until all of them pass.</p>
+<p>Good replies say <b>which field</b> is wrong and <b>how to put it right</b>. "Error" on its own helps nobody.</p>
+</div>
+<div class="panel"><div id="vaEd"></div><button type="button" id="vaA" style="margin-top:12px">Show one answer</button><pre id="vaP" hidden style="margin-top:12px"></pre></div>
+</div>
+</div></section>
+
+<section class="band pale" id="auth"><div class="in">
+<h2>Two questions: who are you, and may you?</h2>
+<div class="two">
+<div>
+<p><b><a class="term" href="#words" data-g="authn">Authentication</a></b> asks who you are. <b><a class="term" href="#words" data-g="authz">Authorisation</a></b> asks what you're allowed to do. They sound alike, but they fail in different ways. A hotel key card proves you're a guest. It still doesn't open someone else's room.</p>
+<p>After you log in, the server gives your app a hard-to-guess <a class="term" href="#words" data-g="token">token</a>. The app sends it with every request, so you don't have to type your password each time.</p>
+<p>Choose who's asking, and see what the server answers.</p>
+<div class="row" id="auB"></div>
+</div>
+<div class="panel"><div class="perm2" id="auT" aria-live="polite"></div><p class="msg" id="auM" style="margin-top:12px"></p></div>
+</div>
+<h3 style="margin-top:28px">How to store a password</h3>
+<p>Don't store it. Store a <a class="term" href="#words" data-g="hash">hash</a> of it, made with a slow method designed for passwords, such as Argon2id. Add a random <a class="term" href="#words" data-g="salt">salt</a> to each one, so that two people with the same password get different hashes. If the database is stolen, the thief still has to guess each password separately. In practice, use a well-tested library and never invent your own method.</p>
+</div></section>
+
+<section class="band" id="errors"><div class="in">
+<h2>When it goes wrong, say so clearly</h2>
+<p>The first digit of the <a class="term" href="#words" data-g="code">status code</a> tells the caller whose problem it is. <b>2</b> means it worked. <b>4</b> means the request needs changing. <b>5</b> means the server failed. Pick the best reply for each situation.</p>
+<div class="two"><div class="sit" id="siL"></div>
+<div>
+<h3>Two audiences, two messages</h3>
+<p>The customer needs to know what to do next. The developer needs the details. Send the first in the reply, and write the second in the server's <a class="term" href="#words" data-g="log">log</a>.</p>
+<p class="lab">What the customer gets</p>
+<pre style="white-space:pre-wrap">500
+{ "error": "Something went wrong on our side.
+  Nothing was charged. Please try again.",
+  "ref": "a81f" }</pre>
+<p class="lab">What the log keeps</p>
+<pre style="white-space:pre-wrap">14:02:11 ERROR ref=a81f POST /bookings
+  customer=4417 database did not answer in 5 s</pre>
+<p>The shared reference lets support find the right line. Never put passwords or card numbers in a log, and never show the customer the inside details. They help attackers.</p>
+</div></div>
+</div></section>
+
+<section class="band pale" id="code"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>What the code looks like</h2>
+<p>This is a real backend in Python, using a small <a class="term" href="#words" data-g="fw">framework</a> called Flask. The framework handles the network, so you only write what makes your app different. Tap a part to see what it does.</p>
+<div class="two"><pre id="coC" style="margin:0;font-size:14px"></pre><div><div class="row" id="coB"></div><p class="msg" id="coT" style="margin-top:14px" aria-live="polite"></p>
+<p>To run it yourself, set up a project as in <a href="coding-setup.html">Setting up to code</a>. Install Flask with <code>pip install flask</code>, save the code as <code>app.py</code>, and type <code>flask run</code>. Then open <code>http://127.0.0.1:5000/books/1</code> in your browser. That address means "this computer", so nobody else can see it.</p>
+<p class="muted">These books live in memory, so they vanish when the program stops. A real backend would keep them in a database.</p></div></div>
+</div></section>
+
+<section class="band" id="trade"><div class="in">
+<h2>Limits, and the choices professionals make</h2>
+<p>A backend that works for ten people can still fail for ten thousand. Try it. Each request here takes the server one tenth of a second, and each copy of the server handles one request at a time.</p>
+<div class="two"><div>
+<label for="loR">Requests each second: <b id="loRV"></b></label><br><input type="range" id="loR" min="1" max="100" style="width:100%">
+<br><label for="loS">Copies of the server: <b id="loSV"></b></label><br><input type="range" id="loS" min="1" max="10" style="width:100%"></div>
+<div class="panel"><div class="big" id="loO"></div><p class="msg" id="loM" style="margin-top:12px" aria-live="polite"></p></div></div>
+<p style="margin-top:16px">Adding copies only works if any copy can answer any request. So the servers keep nothing important in their own memory. Logins and data live in a shared store. This is called being <a class="term" href="#words" data-g="stateless">stateless</a>.</p>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>Send long lists in pages of 20</td><td>Quick replies, less memory</td><td>The app must ask again for more</td></tr>
+<tr><td>Limit how many requests one person can send</td><td>One user can't swamp everyone</td><td>Honest heavy users get told to wait</td></tr>
+<tr><td>Put slow work in a queue</td><td>A fast "we've got it" for the user</td><td>The work isn't finished yet when they see it</td></tr>
+<tr><td>Keep the old version when the API changes</td><td>Old apps keep working</td><td>Two versions to look after</td></tr>
+<tr><td>Use GraphQL, where the caller lists the fields it wants</td><td>One request fetches exactly what a screen needs</td><td>More work to protect and to speed up</td></tr>
+</tbody></table>
+<p>The How apps talk lesson covers queues, limits and safe retries, and the Cloud lesson covers adding copies.</p>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">MDN, HTTP status codes</a>; <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP, password storage</a>; <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html">OWASP, authentication</a>. The Flask code on this page was run and tested.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"backend.html",
+gl:[
+["fe","Front end","The part of an app you see and tap.","The dining room of a restaurant.","A web page; the screens of a phone app."],
+["be","Backend","The hidden part that stores data, applies the rules and answers requests.","The kitchen.","The computers behind a bank's app."],
+["server","Server","A computer, or a program on it, that waits for requests and answers them.","A shop assistant at a counter.","A web server; a mail server."],
+["api","API","The list of requests that a program accepts from other programs, and what it answers.","A menu and a waiter.","GET /books gives you the list of books."],
+["req","Request and response","A message asking for something, and the answer that comes back.","An order slip and a plate of food.","GET /books/1 and the book's details."],
+["method","HTTP method","The word at the start of a request that says what to do.","The verb in a sentence.","GET, POST, PATCH, PUT, DELETE"],
+["rest","REST","A popular style for web APIs: paths name things, and methods act on them.","A library where every shelf is labelled the same way.","DELETE /books/3"],
+["code","Status code","A three-digit number in every reply that says how it went.","A traffic light.","200 worked; 404 not found; 500 server failed"],
+["db","Database","An organised store for data that lasts after the program stops.","A filing cabinet with an excellent clerk.","PostgreSQL; MySQL; SQLite"],
+["val","Validation","Checking that data is complete and sensible before using it.","A guard checking tickets at the gate.","The quantity must be a whole number from 1 to 10."],
+["authn","Authentication","Checking who someone is.","Showing your passport.","A password and a code from your phone."],
+["authz","Authorisation","Checking what someone is allowed to do.","Your ticket says which seat is yours.","Only staff can change prices."],
+["token","Token","A long random text that shows you've already logged in.","A wristband at a festival.","Kept in a cookie or in the app, and it expires."],
+["hash","Hash","A scrambled result that can't be turned back into the original.","A smoothie. You can't get the fruit back.","Argon2id turns a password into a hash."],
+["salt","Salt","Random text added to a password before hashing, different for each person.","A secret pinch of something in every smoothie.","Stops one lookup list from cracking everyone."],
+["log","Log","A diary that a program keeps of what it did and what failed.","A ship's logbook.","14:02 ERROR database did not answer"],
+["fw","Framework","Ready-made code that does the common jobs, so you fill in the rest.","A house with the walls already up.","Flask and Django for Python; Express for JavaScript"],
+["stateless","Stateless","The server remembers nothing of its own between requests.","Any cashier can serve you, because your account isn't in one cashier's head.","Any of ten servers can answer you."]
+],
+quiz:[
+["Which job belongs to the backend?",["Making a button blue","Deciding the final price of an order","Scrolling the page","Choosing the font"],1,"The user's device can be tampered with. Rules about money belong on the server."],
+["What does GET /books/2 ask for?",["Two new books","To delete book 2","The details of book number 2","The second page of the website"],2,"GET reads. The path says what to read."],
+["You press Pay twice, and a plain POST is sent twice. What might happen?",["Two orders","Nothing, ever","The first order is deleted","The server turns into a client"],0,"POST adds something new each time. The How apps talk lesson shows how a label on the request prevents this."],
+["Your phone app already checks the form. Why check again on the server?",["Servers get bored","It makes the page prettier","To slow down fast users","Someone can send a request without using your app"],3,"Checks on the phone help honest users. Checks on the server protect the data."],
+["You're logged in as Ana and you ask for Omar's order. What should the server do?",["Show it, because you're logged in","Refuse, because you may not see it","Ask for a photo","Log Omar out"],1,"You passed authentication. This is authorisation, and the answer is no."],
+["Which status code means \"you need to log in first\"?",["200","401","404","500"],1,"Its official name is Unauthorized, but it means that the server doesn't know who you are. 403 is for \"I know you, and no\"."],
+["How should a server keep passwords?",["As plain text, so support can help","Hashed with a slow password method and a salt","Written backwards","In the log"],1,"Then a stolen database doesn't hand over the passwords."],
+["The database stops answering. What should the customer see?",["The full error, with the database address","Nothing at all","A clear apology, what to do next, and a reference","A 200, so that they don't worry"],2,"The technical details go in the log, where only the team can read them."],
+["What does a status code starting with 5 mean?",["It worked","The request needs changing","The page moved","The server failed"],3,"4 points at the request. 5 points at the server."],
+["Why do servers avoid keeping logins in their own memory?",["So that any copy can answer any request","Memory is forbidden","It makes passwords longer","So that people must log in every time"],0,"With a shared store, you can add copies, and one can fail without logging everyone out."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,RM,esc,st,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${n}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+
+stepper("hStep",[["You tap Buy.","Sends: seat 14A, please","Waiting for requests"],["The request arrives.","Shows a spinner","Who is this? Is the seat free? What does it cost?"],["The server decides.","Still waiting","Takes the payment, then saves the seat"],["The answer comes back.","Shows your ticket","Writes it in the log and waits for the next one"]].map(x=>({t:x[0],x})),k=>$("hR").innerHTML=`<div class="r"><b>Your phone</b><span>${k.x[1]}</span></div><div class="r"><b>The server</b><span>${k.x[2]}</span></div>`);
+
+/* a small working API */
+let B,next;const reset=()=>{B=[{id:1,title:"Matilda",year:1988},{id:2,title:"Holes",year:1998},{id:3,title:"Wonder",year:2012}];next=4};reset();
+const WHY={200:"It worked, and here's the result.",201:"A new book was made. The reply includes its id.",204:"It worked, and there's nothing to send back.",400:"The server understood where to send it, but the data isn't right.",404:"There's nothing at that path.",405:"The path exists, but not with that method."};
+function api(m,path,body){const err=(c,t)=>[c,{error:t}];const p=path.trim().replace(/\/+$/,"").split("?")[0]||"/",g=/^\/books(?:\/([^/]+))?$/.exec(p);if(!g)return err(404,`There's nothing at ${p}. Try /books`);
+ const read=()=>{let d;try{d=JSON.parse(body)}catch(e){return "The data isn't valid JSON"}return d&&typeof d=="object"&&!Array.isArray(d)?d:"Send one JSON object, in curly brackets"};
+ const bad=(d,part)=>{for(const k in d)if(k!="title"&&k!="year")return `Unknown field: ${k}`;if(!part&&!("title"in d))return "title is needed";if("title"in d&&(typeof d.title!="string"||!d.title.trim()||d.title.length>60))return "title must be text, 1 to 60 letters";if("year"in d&&(!Number.isInteger(d.year)||d.year<1000||d.year>2100))return "year must be a whole number from 1000 to 2100"};
+ if(g[1]===undefined){if(m=="GET")return[200,B];if(m!="POST")return err(405,`${m} needs one book, such as /books/2`);const d=read();if(typeof d=="string")return err(400,d);const e=bad(d);if(e)return err(400,e);if(B.length>=8)return err(400,"This practice server only holds 8 books. Delete one first");const b={id:next++,title:d.title.trim(),...("year"in d?{year:d.year}:{})};B.push(b);return[201,b]}
+ if(!/^\d+$/.test(g[1]))return err(404,`No book with id ${g[1]}`);const i=B.findIndex(b=>b.id==+g[1]);if(m=="POST")return err(405,"To add a book, POST to /books. The server chooses the id");if(i<0)return err(404,`No book with id ${g[1]}`);
+ if(m=="GET")return[200,B[i]];if(m=="DELETE"){B.splice(i,1);return[204,null]}
+ const d=read();if(typeof d=="string")return err(400,d);if(!Object.keys(d).length)return err(400,"Send at least one field to change");const e=bad(d,true);if(e)return err(400,e);if("title"in d)d.title=d.title.trim();Object.assign(B[i],d);return[200,B[i]]}
+const RQ=[["See all books","GET","/books",""],["See one book","GET","/books/2",""],["Add a book","POST","/books",'{ "title": "Dune", "year": 1965 }'],["Fix a year","PATCH","/books/3",'{ "year": 2013 }'],["Remove a book","DELETE","/books/1",""],["Ask for a missing one","GET","/books/99",""],["Send bad data","POST","/books",'{ "title": "", "year": "soon" }']];
+const TX={200:"OK",201:"Created",204:"No Content",400:"Bad Request",404:"Not Found",405:"Method Not Allowed"};
+const table=()=>$("apT").innerHTML=B.map(b=>`<tr><td>${b.id}</td><td>${esc(b.title)}</td><td>${b.year??""}</td></tr>`).join("")||'<tr><td colspan="3">No books left. Add one.</td></tr>';
+function send(){const [c,d]=api($("apM").value,$("apP").value,$("apBody").value);$("apR").innerHTML=`<b class="${c>=400?"e":""}">${c} ${TX[c]}</b>\n${d===null?"(no data)":esc(JSON.stringify(d,null,2))}`;$("apW").textContent=WHY[c];table()}
+const bodyOn=()=>{const off=/GET|DELETE/.test($("apM").value);$("apBody").disabled=off;$("apBody").placeholder=off?"Not needed for this method":""};
+const ask=i=>{if(i==RQ.length){reset();table();$("apW").textContent="The three starting books are back.";$("apR").textContent="";on("apB",-1);return}on("apB",i);const r=RQ[i];$("apM").value=r[1];$("apP").value=r[2];$("apBody").value=r[3];bodyOn();send()};btns("apB",[...RQ.map(r=>r[0]),"Put the books back"],ask);
+$("apGo").addEventListener("click",()=>{on("apB",-1);send()});$("apM").addEventListener("change",bodyOn);
+
+/* checkpoints */
+const CP=["Route","Log in","Allowed?","Valid?","Do it","Log","Reply"],CT=["Which piece of code handles this path and method?","Is there a token, and is it still good?","May this person do this?","Is the data complete and sensible?","Read or change the database.","Write down what happened.","Send the status code and the data."];
+const TR=[["Ana books a seat",6,"201 Created. The seat is saved and Ana gets her ticket."],["No login",1,"401 Unauthorized. The server doesn't know who's asking."],["Ana opens the staff page",2,"403 Forbidden. The server knows it's Ana, and Ana isn't staff."],["Seat 99Z",3,"400 Bad Request. There's no such seat, so the database is never touched."],["Database is down",4,"500 Internal Server Error. The request was fine. The server couldn't do its part."]];
+btns("trB",TR.map(t=>t[0]),trip);
+function trip(i){st.p.tr=i;on("trB",i);const [,stop,end]=TR[i],s=[];for(let k=0;k<=Math.min(stop,4);k++)s.push({t:`<b>${CP[k]}</b> ${CT[k]} ${k==stop?'<span class="no">No.</span>':'<span class="ok">Yes.</span>'}`,k,bad:k==stop});
+ for(const k of [5,6])s.push({t:k==5?`<b>Log.</b> ${CT[5]} This happens whether it worked or not.`:`<b>Reply.</b> ${end}`,k});const n=document.createElement("div");n.id="trStep";$("trStep").replaceWith(n);
+ stepper("trStep",s,q=>$("trF").innerHTML=CP.map((c,k)=>`<div class="box ${k==q.k?"h":s.findIndex(z=>z.k==k)<s.indexOf(q)&&s.some(z=>z.k==k)?"d":""}"><b>${c}</b><span>${k==stop&&s.indexOf(q)>=s.findIndex(z=>z.k==k)&&stop<5?"stopped here":s.some(z=>z.k==k)?"":"skipped"}</span></div>`).join("")).set(0)}
+
+/* validation */
+const VC='def check(booking):\n    name = booking.get("name")\n    seats = booking.get("seats")\n    if not name:\n        return "name is needed"\n    # What about seats?\n    return "ok"\n\ntests = [\n    [{"name": "Ana", "seats": 2}, "ok"],\n    [{"name": "", "seats": 2}, "name is needed"],\n    [{"name": "Ana", "seats": 0}, "seats must be 1 to 10"],\n    [{"name": "Ana", "seats": 500}, "seats must be 1 to 10"],\n    [{"name": "Ana", "seats": "two"}, "seats must be a whole number"],\n    [{"name": "Ana"}, "seats must be a whole number"],\n]\npassed = 0\nfor booking, wanted in tests:\n    got = check(booking)\n    if got == wanted:\n        passed = passed + 1\n    else:\n        print(booking, "gave:", got)\n        print("   wanted:", wanted)\nprint(f"{passed} of {len(tests)} checks passed")';
+const VA='    if type(seats) != int:\n        return "seats must be a whole number"\n    if seats < 1 or seats > 10:\n        return "seats must be 1 to 10"';
+window.VALID=[VC,VA];
+const va=PY.mount($("vaEd"),{rows:14,code:VC});$("vaA").addEventListener("click",()=>{$("vaP").hidden=false;$("vaP").textContent="# put this where the question is\n"+VA+"\n\n# The type is checked first. If it came second,\n# comparing \"two\" with 1 would stop the program."});
+
+/* login and permission */
+const WHO=[["Nobody (not logged in)",null],["Ana, a customer","ana"],["Omar, a customer","omar"],["Sam, on the staff","staff"]],DOOR=[["See the list of films",()=>200],["See Ana's order",w=>!w?401:w=="ana"||w=="staff"?200:403],["Cancel Omar's order",w=>!w?401:w=="omar"||w=="staff"?200:403],["Change a ticket price",w=>!w?401:w=="staff"?200:403]];
+const AM=["Anyone can see the films. For the rest, the server first needs to know who you are, so it says 401.","Ana is known, so there are no more 401s. The 403s mean: I know who you are, and the answer is no.","Omar can reach Omar's own order, but not Ana's. Forgetting this check is one of the most common security holes in real APIs.","Staff can do everything here. In real systems, people get only the access that their job needs."];
+btns("auB",WHO.map(w=>w[0]),i=>{st.p.au=i;auth(i)});
+function auth(i){on("auB",i);$("auT").innerHTML=DOOR.map(([n,f])=>{const c=f(WHO[i][1]);return `<div><span>${n}</span><b class="${c==200?"ok":"no"}">${{200:"200 Yes",401:"401 Log in first",403:"403 Not allowed"}[c]}</b></div>`}).join("");$("auM").textContent=AM[i]}
+
+/* choose a status code */
+const SI=[["Someone asks for order 5512, which doesn't exist.",[200,404,500],404,"The path makes sense, but there's nothing there."],["A new account was made.",[201,404,503],201,"201 means that something new was created."],["One user sends 400 requests in a minute.",[201,429,500],429,"429 means too many requests. The reply can say how long to wait."],["Your code tries to divide by zero.",[400,404,500],500,"The caller did nothing wrong. The server has a bug."],["Two people grab the last seat. One was a moment later.",[409,401,200],409,"409 means that the request clashes with how things are now. The seat has just gone."],["The site is closed for repairs until 3 o'clock.",[404,403,503],503,"503 means not available for now. Try again later."]],si={};
+function sit(){$("siL").innerHTML=SI.map(([q,o,a,w],i)=>`<div><p>${i+1}. ${q}</p><div class="row">${o.map(c=>`<button type="button" data-q="${i}" data-c="${c}" class="${si[i]==c?"on":""}" aria-pressed="${si[i]==c}">${c}</button>`).join("")}</div>${si[i]?`<p style="margin-top:8px"><span class="${si[i]==a?"ok":"no"}">${si[i]==a?"Right.":"Not quite."}</span> ${si[i]==a?w:"Whose problem is it: the request's or the server's? Or did it work?"}</p>`:""}</div>`).join("")}
+$("siL").addEventListener("click",e=>{const b=e.target.closest("button");if(b){si[b.dataset.q]=+b.dataset.c;sit()}});
+
+/* real code */
+const CODE="from flask import Flask, jsonify, request\n\napp = Flask(__name__)\nbooks = {1: {\"id\": 1, \"title\": \"Matilda\", \"year\": 1988}}\n\n@app.get(\"/books/<int:book_id>\")\ndef get_book(book_id):\n    if book_id not in books:\n        return jsonify(error=\"No such book\"), 404\n    return jsonify(books[book_id])\n\n@app.post(\"/books\")\ndef add_book():\n    data = request.get_json(silent=True)\n    if not isinstance(data, dict):\n        return jsonify(error=\"Send a JSON object\"), 400\n    title = data.get(\"title\")\n    if not isinstance(title, str) or not title.strip():\n        return jsonify(error=\"title is needed\"), 400\n    new_id = max(books, default=0) + 1\n    books[new_id] = {\"id\": new_id, \"title\": title.strip()}\n    return jsonify(books[new_id]), 201";
+const CP2=[["Start the app",0,4,"Bring in Flask, make the app, and set up some data. A real app would connect to a database here."],["Read one book",5,10,"The line starting with @ is the route: GET requests for /books/ and a number run this function. If the book isn't there, it answers 404 with a reason."],["Check the data",11,19,"POST adds a book. Nothing is saved until the checks pass: is it a JSON object, and is there a real title? If not, it answers 400 and stops."],["Save and answer",19,22,"The server picks the id, not the caller. Then it answers 201, which means created, with the new book."]];
+btns("coB",CP2.map(c=>c[0]),code);function code(i){st.p.co=i;on("coB",i);const [,a,b,t]=CP2[i];$("coC").innerHTML=CODE.split("\n").map((l,k)=>`<span style="opacity:${k>=a&&k<b?1:.55}">${esc(l)}</span>`).join("\n");$("coT").textContent=t}
+
+/* load */
+function load(){const r=+$("loR").value,s=+$("loS").value,cap=s*10;st.p.lo=[r,s];$("loRV").textContent=r;$("loSV").textContent=s;$("loO").innerHTML=`<div><b>${cap}</b><span>it can answer each second</span></div><div><b>${Math.max(0,r-cap)}</b><span>more waiting after each second</span></div>`;
+ $("loM").innerHTML=r>cap?`<span class="no">Falling behind.</span> After a minute, ${((r-cap)*60).toLocaleString("en-GB")} people are waiting. The line keeps growing until you add copies or requests slow down.`:r>cap*.8?"It copes, but only just. One busy moment, or one copy failing, and a line starts to form.":'<span class="ok">Comfortable.</span> There\'s room for a busy moment. Too many spare copies cost money for nothing.'}
+$("loR").addEventListener("input",load);$("loS").addEventListener("input",load);
+
+SITE.boot(p=>{ask(0);trip(p.tr||0);auth(p.au??1);sit();code(p.co||0);const l=p.lo||[24,2];$("loR").value=l[0];$("loS").value=l[1];load()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

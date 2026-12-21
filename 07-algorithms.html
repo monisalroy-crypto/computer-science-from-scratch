@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Algorithms</title>
-<meta name="claude:search" content="Topic 8 of a beginner computer science course, explaining algorithms as step-by-step recipes, with a plain-language glossary. You step through five sorting methods (insertion, selection, bubble, merge and quicksort) on the same five numbers, race one-by-one search against binary search, play a guess-my-number game, drop names into hash table drawers, watch a map search spread like ripples, compare how work grows with Big O bars, and take a short quiz. Bold flat colour for each part of the course.">
+<meta name="claude:search" content="Part of a beginner computer science course, explaining algorithms as step-by-step recipes, with a plain-language glossary. You step through five sorting methods (insertion, selection, bubble, merge and quicksort) on the same five numbers, race one-by-one search against binary search, play a guess-my-number game, drop names into hash table drawers, watch a map search spread like ripples, compare how work grows with Big O bars, and take a short quiz. Bold flat colour for each part of the course.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -167,11 +167,10 @@ nav.jump .scroll{overflow-x:auto}
 <script src="assets/common.js"></script>
 </head>
 <body data-group="thinking">
-<nav class="sitebar" aria-label="Site"><div class="in"><a class="home" href="index.html">All topics<span class="lg"> (home)</span></a><span class="pn"><a href="looking-after.html">Back<span class="lg">: Looking after your computer</span></a><a href="08-programming.html">Next<span class="lg">: Programming basics</span></a></span></div></nav>
 
 <header class="band"><div class="in hero">
 <div>
-<div class="tag">Computer science from scratch · Topic 8 of 25</div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Algorithms</h1>
 <p>An <a class="term" href="#words" data-g="algo">algorithm</a> is a clear, step-by-step recipe for solving a problem. This lesson looks at two jobs computers do all day: <b>sorting</b> (putting things in order) and <b>searching</b> (finding one thing).</p>
 <p>The big idea: <b>how</b> you do a job matters more than how fast your computer is. In a sorted list of one billion items, a smart search needs at most <b>30 checks</b>. Checking one by one could need a billion.</p>
@@ -394,7 +393,7 @@ END</pre>
 <h2>Think like a computer scientist</h2>
 <div class="two">
 <div>
-<p>Before writing any algorithm, computer scientists use four thinking habits, often called <b>computational thinking</b>:</p>
+<p>These are the four habits from the <a href="computational-thinking.html">Computational thinking</a> lesson, as they apply to algorithms:</p>
 <ul>
 <li><b>Decomposition:</b> break a big problem into smaller ones. "Plan a party" becomes guests, food, music, place.</li>
 <li><b>Pattern recognition:</b> spot what's similar to problems you've solved before. Sorting names is like sorting numbers.</li>
@@ -433,7 +432,7 @@ print(biggest)</pre>
     return n * factorial(n - 1)   # recursive case
 
 factorial(4)   # 4 × 3 × 2 × 1 = 24</pre>
-<p>Each call waits on the <b>call stack</b> (topic 11) until the one above it returns. Merge sort, earlier on this page, is recursive: sort each half, by sorting each half of that, and so on. Recursion is also natural for trees, like folders inside folders.</p>
+<p>Each call waits on the <b>call stack</b> (see the Data structures lesson) until the one above it returns. Merge sort, earlier on this page, is recursive: sort each half, by sorting each half of that, and so on. Recursion is also natural for trees, like folders inside folders.</p>
 </div>
 <div class="panel">
 <div class="xrow"><button id="xrNext" class="primary">Next step</button><button id="xrReset">Start over</button></div>
@@ -447,7 +446,7 @@ factorial(4)   # 4 × 3 × 2 × 1 = 24</pre>
 <section class="band" id="strategies"><div class="in">
 <h2>Three more strategies: greedy, remember, and shortest routes</h2>
 <div class="xcards">
-<div class="xcard"><h3>Greedy</h3><p>Make the best-looking choice at each step and never look back. Giving change with the biggest coin first is greedy, and works for normal coins. But with coins of 1, 3 and 4, making 6 greedily gives 4 + 1 + 1 (three coins) when 3 + 3 (two) is better. Greedy is fast, not always best: a cousin of the heuristics in topic 24.</p></div>
+<div class="xcard"><h3>Greedy</h3><p>Make the best-looking choice at each step and never look back. Giving change with the biggest coin first is greedy, and works for normal coins. But with coins of 1, 3 and 4, making 6 greedily gives 4 + 1 + 1 (three coins) when 3 + 3 (two) is better. Greedy is fast, not always best: a cousin of the heuristics in the Big ideas lesson.</p></div>
 <div class="xcard"><h3>Dynamic programming</h3><p>Remember answers to small problems so you never solve the same one twice. Working out the 30th Fibonacci number by plain recursion makes well over a million calls, because it recalculates the same values again and again. Storing each answer as you go needs only 30 or so steps.</p></div>
 <div class="xcard"><h3>Shortest routes</h3><p><b>Dijkstra's algorithm</b> (published in 1959) finds the shortest path on a map with distances, by always extending the closest unfinished place first. <b>A*</b> adds a guess of the remaining distance to head the right way sooner. Sat-navs and games use ideas like these.</p></div>
 </div>
@@ -476,8 +475,8 @@ factorial(4)   # 4 × 3 × 2 × 1 = 24</pre>
 
 <footer class="band"><div class="in">
 <h2>Next: Programming basics</h2>
-<p>You've seen algorithms as ideas. In the next topic you'll see how they're written as code a computer can run: instructions, variables, decisions and loops.</p>
-<div class="sitenext"><a href="08-programming.html">Go to the next topic: Programming basics</a><a href="index.html">Back to all topics</a></div>
+<p>You've seen algorithms as ideas. In the programming lessons you'll see how they're written as code a computer can run: instructions, variables, decisions and loops.</p>
+<div class="sitenext"></div>
 </div></footer>
 
 <script>

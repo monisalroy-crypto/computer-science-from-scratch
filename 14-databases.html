@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Databases</title>
-<meta name="claude:search" content="Topic 15 of a beginner computer science course on databases, with a plain-language glossary. You build SQL queries with dropdowns and see the matching rows light up, join two tables, compare searching with and without an index, try a bank transfer that crashes halfway with and without a transaction, and compare SQL tables with NoSQL documents, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course on databases, with a plain-language glossary. You build SQL queries with dropdowns and see the matching rows light up, join two tables, compare searching with and without an index, try a bank transfer that crashes halfway with and without a transaction, and compare SQL tables with NoSQL documents, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -28,11 +28,11 @@
 <link rel="stylesheet" href="assets/theme.css">
 <script src="assets/common.js"></script>
 </head>
-<body data-group="connected">
+<body data-group="data">
 
 <header class="band"><div class="in hero">
 <div>
-<div class="tag">Computer science from scratch · Topic 15 of 25</div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Databases</h1>
 <p>A <a class="term" href="#words" data-g="db">database</a> is an organised store of data that many people and programs can search and change at once, safely, without losing anything.</p>
 <p>Every app you use sits on one. Your bank balance, your online orders, your messages, your followers: all rows in a database somewhere. Apps ask questions using a language called <a class="term" href="#words" data-g="sql">SQL</a>. Try one: pick a question and watch the matching rows light up.</p>
@@ -116,7 +116,7 @@
 <div class="two">
 <div>
 <p>Often you don't want the rows themselves. You want a summary: how many customers in each city? <code>GROUP BY</code> puts rows with the same value into one pile, then works out one answer for each pile.</p>
-<p>The answer comes from a small function: <code>COUNT(*)</code> counts the rows, <code>AVG(age)</code> takes the average, and <code>SUM</code> and <code>MAX</code> do what they say. You'll use this a lot in topic 20, Data analysis.</p>
+<p>The answer comes from a small function: <code>COUNT(*)</code> counts the rows, <code>AVG(age)</code> takes the average, and <code>SUM</code> and <code>MAX</code> do what they say. You'll use this a lot in the Data analysis lesson, Data analysis.</p>
 <div class="row" id="gbB"></div>
 </div>
 <div><div class="sql" id="gbS"></div><div class="scroll"><table class="tbl" id="gbT"></table></div></div>
@@ -161,8 +161,8 @@
 <h2>Indexes: why big databases are still fast</h2>
 <div class="two">
 <div>
-<p>Without help, finding <code>WHERE email = '...'</code> means checking every row, one by one. That's linear search from topic 8.</p>
-<p>An <a class="term" href="#words" data-g="index">index</a> is an extra sorted structure (usually a kind of tree, from topic 11) that lets the database jump straight to the right rows. It's the index at the back of a book: you don't read every page to find "volcanoes".</p>
+<p>Without help, finding <code>WHERE email = '...'</code> means checking every row, one by one. That's linear search from the Algorithms lesson.</p>
+<p>An <a class="term" href="#words" data-g="index">index</a> is an extra sorted structure (usually a kind of tree, from the Data structures lesson) that lets the database jump straight to the right rows. It's the index at the back of a book: you don't read every page to find "volcanoes".</p>
 <p>The cost: indexes take extra space, and every insert must update them too. So you add them on columns you search often, not on everything.</p>
 </div>
 <div class="panel">
@@ -181,7 +181,7 @@
 <p>Moving £100 from Ana to Ben takes two steps: take 100 from Ana, add 100 to Ben. What if the server crashes between them? Ana loses £100 and Ben never gets it.</p>
 <p>A <a class="term" href="#words" data-g="tx">transaction</a> groups steps so they <b>all</b> happen, or <b>none</b> do. If anything fails, the database rolls back to how it was. Banks, shops and booking systems depend on this.</p>
 <p>Databases promise four things, known as <b>ACID</b>: <b>A</b>tomic (all or nothing), <b>C</b>onsistent (rules always hold), <b>I</b>solated (two transactions at once don't mix each other up), <b>D</b>urable (once saved, it survives a power cut).</p>
-<p><b>Isolation</b> stops race conditions (topic 6): if two people try to buy the last concert ticket at the same instant, the database locks that row so one purchase finishes before the other starts. Only one of them gets the ticket.</p>
+<p><b>Isolation</b> stops race conditions (see the Operating systems lesson): if two people try to buy the last concert ticket at the same instant, the database locks that row so one purchase finishes before the other starts. Only one of them gets the ticket.</p>
 </div>
 <div class="panel">
 <label class="chk"><input type="checkbox" id="txOn" checked> Use a transaction</label>
@@ -197,12 +197,12 @@
 <h2>SQL versus NoSQL</h2>
 <div class="two">
 <div>
-<p><a class="term" href="#words" data-g="nosql">NoSQL</a> databases store data in other shapes. The most common kind, a <b>document database</b> like MongoDB, stores each record as a JSON-like document (topic 14). Everything about one customer, including their orders, can sit in one document.</p>
+<p><a class="term" href="#words" data-g="nosql">NoSQL</a> databases store data in other shapes. The most common kind, a <b>document database</b> like MongoDB, stores each record as a JSON-like document (see the JSON lesson). Everything about one customer, including their orders, can sit in one document.</p>
 <ul>
 <li><b>SQL (relational):</b> strict tables, strong rules, powerful joins. Great for money, stock levels and anything that must always add up.</li>
 <li><b>NoSQL:</b> flexible shapes, easy to spread across many servers. Popular for huge, fast-changing data like feeds, sensor readings and caches.</li>
 </ul>
-<p>Other NoSQL kinds: <b>key-value stores</b> like Redis (a giant dictionary, very fast), and <b>graph databases</b> like Neo4j (built for the friend networks from topic 11).</p>
+<p>Other NoSQL kinds: <b>key-value stores</b> like Redis (a giant dictionary, very fast), and <b>graph databases</b> like Neo4j (built for the friend networks from the Data structures lesson).</p>
 </div>
 <div>
 <p class="muted">The same customer, as a document:</p>
@@ -256,7 +256,7 @@ quiz:[
 ["What does a JOIN do?",["Combines rows from two tables where a column matches","Joins two databases into one forever","Adds a new column","Sorts a table"],0,"Each order is matched to its customer by ID."],
 ["Why add an index?",["To make searches on that column much faster","To make the table prettier","To delete duplicates","To encrypt data"],0,"Like a book's index. It costs some space and slows writes a little."],
 ["A transfer crashes halfway inside a transaction. What happens?",["Half the money moves","Everything is rolled back, as if it never started","The database is deleted","Both accounts get £100"],1,"All or nothing: the A in ACID."],
-["A document database like MongoDB stores records as...",["Spreadsheets","JSON-like documents","Pictures","Only numbers"],1,"Which ties straight back to topic 14."],
+["A document database like MongoDB stores records as...",["Spreadsheets","JSON-like documents","Pictures","Only numbers"],1,"Which ties straight back to the JSON lesson."],
 ["Which kind of database fits a bank's account balances best?",["A relational (SQL) database with transactions","A plain text file","A photo album","Any spreadsheet"],0,"Money must always add up, so strong rules and transactions matter."]
 ]};
 </script>

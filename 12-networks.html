@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Networks and the internet</title>
-<meta name="claude:search" content="Topic 12 of a beginner computer science course on networks and the internet, with a plain-language glossary. You follow a web page request step by step from phone to router to DNS to server, take apart a web address, split a message into packets that arrive out of order and get rebuilt, look up domain names, meet HTTP status codes, and see why distance adds delay, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course on networks and the internet, with a plain-language glossary. You follow a web page request step by step from phone to router to DNS to server, take apart a web address, split a message into packets that arrive out of order and get rebuilt, look up domain names, meet HTTP status codes, and see why distance adds delay, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -40,7 +40,7 @@ svg.net{width:100%;height:auto;display:block}
 
 <header class="band"><div class="in hero">
 <div>
-<div class="tag">Computer science from scratch · Topic 12 of 25</div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Networks and the internet</h1>
 <p>A <a class="term" href="#words" data-g="network">network</a> is two or more computers connected so they can share data. The <b>internet</b> is a network of networks: millions of them, joined together, all following the same rules.</p>
 <p>Press <b>Next step</b> to follow what happens in the second after you type a web address on your phone.</p>
@@ -65,7 +65,7 @@ svg.net{width:100%;height:auto;display:block}
 <div class="card"><h3>Home network (LAN)</h3><p>A Local Area Network joins the devices in one home, school or office. Your phone, laptop and smart TV talk to one box: the <a class="term" href="#words" data-g="router">router</a>.</p><p class="eg">Connected by Wi-Fi or by cables (Ethernet).</p></div>
 <div class="card"><h3>Your internet provider (ISP)</h3><p>Your router connects to an Internet Service Provider through fibre, cable, phone line or mobile signal. The ISP's network links to other big networks.</p><p class="eg">Comcast, BT, Vodafone, Jio and so on.</p></div>
 <div class="card"><h3>The internet backbone</h3><p>Huge networks of fibre-optic cable, including cables laid along the sea floor between continents, carry most of the world's traffic.</p><p class="eg">Hundreds of undersea cables link the continents.</p></div>
-<div class="card"><h3>Servers</h3><p>A <a class="term" href="#words" data-g="server">server</a> is a computer that waits for requests and answers them. Websites, email and apps live on servers, often in big buildings called data centres.</p><p class="eg">More on this in the Cloud topic.</p></div>
+<div class="card"><h3>Servers</h3><p>A <a class="term" href="#words" data-g="server">server</a> is a computer that waits for requests and answers them. Websites, email and apps live on servers, often in big buildings called data centres.</p><p class="eg">More on this in the Cloud lesson.</p></div>
 </div>
 <div class="note"><b>The internet versus the web.</b> They're not the same thing. The internet is the network itself: the cables, routers and rules. The <b>World Wide Web</b> is one service that runs on it: pages and links you open in a browser. Email, video calls and online games also use the internet but aren't "the web".</div>
 </div></section>
@@ -75,7 +75,7 @@ svg.net{width:100%;height:auto;display:block}
 <div class="two">
 <div>
 <p>To deliver a letter you need an address. To deliver data you need an <a class="term" href="#words" data-g="ip">IP address</a> (IP means Internet Protocol, the rule book for addressing).</p>
-<p>The classic kind, <b>IPv4</b>, is four numbers from 0 to 255 joined by dots, like <code>192.168.1.20</code>. Each number is one <b>byte</b> (8 bits, from topic 2), so there are 2³² ≈ 4.3 billion possible addresses. That's fewer than the number of devices online, so they ran out.</p>
+<p>The classic kind, <b>IPv4</b>, is four numbers from 0 to 255 joined by dots, like <code>192.168.1.20</code>. Each number is one <b>byte</b> (8 bits, from the Maths to machine lesson), so there are 2³² ≈ 4.3 billion possible addresses. That's fewer than the number of devices online, so they ran out.</p>
 <p>The newer <b>IPv6</b> uses 128 bits, written in hexadecimal like <code>2001:db8::1</code>. That's about 3.4 × 10³⁸ addresses: enough to never run out.</p>
 <p>Your home devices get <b>private</b> addresses (often starting 192.168.) that only work inside your home. The router shares one <b>public</b> address with the outside world and keeps track of which reply belongs to which device.</p>
 </div>
@@ -134,7 +134,7 @@ svg.net{width:100%;height:auto;display:block}
 <h2>HTTP: how browsers and servers talk</h2>
 <div class="two">
 <div>
-<p>Once your browser has the server's address, it sends a <b>request</b> using <a class="term" href="#words" data-g="http">HTTP</a>, the language of the web. The server sends back a <b>response</b>: a status code, some details, and the content (a web page, a picture, or data written as JSON, which you'll meet in topic 14).</p>
+<p>Once your browser has the server's address, it sends a <b>request</b> using <a class="term" href="#words" data-g="http">HTTP</a>, the language of the web. The server sends back a <b>response</b>: a status code, some details, and the content (a web page, a picture, or data written as JSON, which you'll meet in the JSON lesson).</p>
 <pre><span class="c">Request (browser to server)</span>
 <span class="k">GET</span> /shoes/red HTTP/1.1
 Host: shop.example.com
@@ -145,7 +145,7 @@ Content-Type: text/html
 
 &lt;html&gt;...the page...&lt;/html&gt;</pre>
 <p>Common request types: <b>GET</b> (fetch something), <b>POST</b> (send something new, like a form), <b>PUT</b> (replace), <b>DELETE</b> (remove).</p>
-<p><b>HTTPS</b> is HTTP with encryption (the S means secure). Your browser marks it with a padlock or a settings icon beside the address, and warns you when it's missing. It means nobody between you and the server can read or change the data. More in the Security topic.</p>
+<p><b>HTTPS</b> is HTTP with encryption (the S means secure). Your browser marks it with a padlock or a settings icon beside the address, and warns you when it's missing. It means nobody between you and the server can read or change the data. More in the Security lesson.</p>
 </div>
 <div>
 <h3>Status codes: tap one</h3>
@@ -192,10 +192,10 @@ Content-Type: text/html
 <div class="cards">
 <div class="card"><h3>Wi-Fi</h3><p>Your router sends and receives data as radio waves, usually on 2.4 GHz (reaches further, through walls) or 5 GHz (faster, shorter range). Newer routers also use 6 GHz.</p><p class="eg">Walls, distance and neighbours' networks all weaken it.</p></div>
 <div class="card"><h3>Mobile (4G, 5G)</h3><p>Your phone talks by radio to the nearest cell tower, which connects to the mobile company's network and on to the internet.</p><p class="eg">As you move, your phone is handed from tower to tower.</p></div>
-<div class="card"><h3>Cables and fibre</h3><p>Copper cables carry electrical signals. Fibre-optic cables carry pulses of light down thin glass strands, over far greater distances with less loss.</p><p class="eg">Topics 2 to 4: it's still 1s and 0s, as voltage or light.</p></div>
+<div class="card"><h3>Cables and fibre</h3><p>Copper cables carry electrical signals. Fibre-optic cables carry pulses of light down thin glass strands, over far greater distances with less loss.</p><p class="eg">The Maths to machine lesson: it's still 1s and 0s, as voltage or light.</p></div>
 <div class="card"><h3>MAC addresses</h3><p>Every network chip also has a hardware address, like <code>3C:22:FB:1A:09:7E</code>, used to deliver data within one local network. IP addresses get data across the internet; MAC addresses handle the last hop. When you join Wi-Fi, a service called DHCP hands your device an IP address automatically.</p><p class="eg">Phones often use a random MAC per network for privacy.</p></div>
 <div class="card"><h3>Checksums</h3><p>Bits can get flipped by interference on the way. Each packet carries a <b>checksum</b>: a small number calculated from its contents. The receiver recalculates it; if they don't match, the packet was damaged and is thrown away or re-sent.</p><p class="eg">The simplest version is a parity bit: an extra bit that makes the count of 1s even.</p></div>
-<div class="card"><h3>Firewalls</h3><p>A firewall checks traffic coming in and out and blocks what isn't allowed. Your router and your operating system both have one.</p><p class="eg">More in the Security topic.</p></div>
+<div class="card"><h3>Firewalls</h3><p>A firewall checks traffic coming in and out and blocks what isn't allowed. Your router and your operating system both have one.</p><p class="eg">More in the Security lesson.</p></div>
 </div>
 </div></section>
 

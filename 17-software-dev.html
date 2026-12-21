@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Building software</title>
-<meta name="claude:search" content="Topic 19 of a beginner computer science course on how software is built, with a plain-language glossary. You move tasks across a sprint board, make commits and branches in a Git simulator and merge them, run unit tests that catch a bug, watch a CI/CD pipeline go from code to release, and compare waterfall with agile, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course on how software is built, with a plain-language glossary. You move tasks across a sprint board, make commits and branches in a Git simulator and merge them, run unit tests that catch a bug, watch a CI/CD pipeline go from code to release, and compare waterfall with agile, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -39,9 +39,9 @@ svg.git{width:100%;height:auto;display:block}
 
 <header class="band"><div class="in hero">
 <div>
-<div class="tag">Computer science from scratch · Topic 19 of 25</div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Building software</h1>
-<p>Writing code (topic 9) is only part of making software. Real apps are built by <b>teams</b> who must agree what to build, split up the work, keep track of every change, test that nothing broke, and release updates safely to millions of people.</p>
+<p>Writing code (see the Programming basics lesson) is only part of making software. Real apps are built by <b>teams</b> who must agree what to build, split up the work, keep track of every change, test that nothing broke, and release updates safely to millions of people.</p>
 <p>This is <b>software engineering</b>. Most teams work in short cycles of a week or two, tracking tasks on a board like this one. Move the cards along.</p>
 </div>
 <div class="stage">
@@ -89,10 +89,10 @@ svg.git{width:100%;height:auto;display:block}
 <div class="card"><h3>Designer</h3><p>Plans how it looks and how easy it is to use (UX and UI).</p></div>
 <div class="card"><h3>Software engineer</h3><p>Writes and reviews code. Often split into front end (what you see), back end (servers and databases) or full stack (both).</p></div>
 <div class="card"><h3>QA / tester</h3><p>Checks quality: hunts bugs, writes automated tests.</p></div>
-<div class="card"><h3>DevOps / platform engineer</h3><p>Builds the pipelines and cloud setup (topic 16) that test and release code.</p></div>
-<div class="card"><h3>Security engineer</h3><p>Finds and fixes weaknesses (topic 17) before attackers do.</p></div>
-<div class="card"><h3>Data analyst / scientist</h3><p>Turns data (topics 15, 20 and 21) into answers and predictions.</p></div>
-<div class="card"><h3>Cloud / IT support</h3><p>Keeps systems, networks and devices running (topics 6, 12 and 16).</p></div>
+<div class="card"><h3>DevOps / platform engineer</h3><p>Builds the pipelines and cloud setup (see the Cloud lesson) that test and release code.</p></div>
+<div class="card"><h3>Security engineer</h3><p>Finds and fixes weaknesses (see the Security lesson) before attackers do.</p></div>
+<div class="card"><h3>Data analyst / scientist</h3><p>Turns data (see the Databases, Data analysis and AI lessons) into answers and predictions.</p></div>
+<div class="card"><h3>Cloud / IT support</h3><p>Keeps systems, networks and devices running (see the Operating systems, Networks and Cloud lessons).</p></div>
 </div>
 <p class="muted" style="margin-top:10px">Other computing careers include machine learning engineer, game developer, embedded systems engineer (code inside cars, appliances and medical devices), technical writer and UX researcher. Most roles value problem-solving and clear communication as much as any one language.</p>
 </div></section>
@@ -186,7 +186,7 @@ svg.git{width:100%;height:auto;display:block}
 <div class="cards">
 <div class="card"><h3><a class="term" href="#words" data-g="crm">CRM</a></h3><p>Customer relationship management. One place for everything about customers: who they are, what they asked, what they bought, and who should ring them next.</p><p class="eg">Used by sales, marketing and support. Examples: Salesforce, HubSpot.</p></div>
 <div class="card"><h3><a class="term" href="#words" data-g="erp">ERP</a></h3><p>Enterprise resource planning. One system for running the company itself: money, stock, buying, production and staff.</p><p class="eg">Used by finance, warehouses and HR. Examples: SAP, Oracle, Microsoft Dynamics 365.</p></div>
-<div class="card"><h3>The joins between them</h3><p>A sale in the CRM should become an order in the ERP without anyone typing it again. That link is made with APIs, queues or files (topic 18). Topic 23 shows the whole map.</p><p class="eg">When a join breaks, orders go missing. Finding out why is an everyday job.</p></div>
+<div class="card"><h3>The joins between them</h3><p>A sale in the CRM should become an order in the ERP without anyone typing it again. That link is made with APIs, queues or files (see the How apps talk lesson). The Technology at work lesson shows the whole map.</p><p class="eg">When a join breaks, orders go missing. Finding out why is an everyday job.</p></div>
 </div>
 <div class="panel" style="margin-top:16px"><p style="font-weight:600;margin:0 0 8px">Buy or build? Choose a need</p><div class="row" id="bbB"></div><p class="msg" id="bbM" style="margin:12px 0 0" aria-live="polite"></p></div>
 <p class="src">Source: <a href="https://www.ibm.com/think/topics/erp-vs-crm">IBM, ERP and CRM compared</a>.</p>
@@ -197,7 +197,7 @@ svg.git{width:100%;height:auto;display:block}
 <div class="two">
 <div>
 <p><a class="term" href="#words" data-g="oss">Open source</a> software publishes its code for anyone to read, use, change and share, under a licence that sets the rules. Volunteers and companies around the world fix bugs and add features through pull requests.</p>
-<p>Much of the world runs on it: Linux (topic 6), the Python language, the Firefox browser, most web servers, and many of the libraries inside nearly every app. The Android operating system is built on Linux.</p>
+<p>Much of the world runs on it: Linux (see the Operating systems lesson), the Python language, the Firefox browser, most web servers, and many of the libraries inside nearly every app. The Android operating system is built on Linux.</p>
 </div>
 <div>
 <p><b>How to start building things yourself</b></p>
@@ -270,11 +270,11 @@ $("heroBoard").addEventListener("click",e=>{const b=e.target.closest("button[dat
 const CY=[["Plan","Gather requirements"],["Design","Screens and structure"],["Build","Write the code"],["Test","Check it works"],["Release","Ship to users"],["Maintain","Fix, improve, repeat"]];
 const CS=[
  {t:"<b>Plan.</b> Talk to restaurants and diners. Write requirements as <a class='term' href='#words' data-g='story'>user stories</a>: \"As a diner, I want to see my order's status, so I know when to expect it.\""},
- {t:"<b>Design.</b> Sketch screens. Decide the parts: phone app, server, database of orders (topic 15), and the JSON messages between them (topic 14)."},
- {t:"<b>Build.</b> Developers write the code in small pieces, each on its own Git branch, using the ideas from topics 9 and 11."},
+ {t:"<b>Design.</b> Sketch screens. Decide the parts: phone app, server, database of orders (see the Databases lesson), and the JSON messages between them (see the JSON lesson)."},
+ {t:"<b>Build.</b> Developers write the code in small pieces, each on its own Git branch, using the ideas from the Programming basics and Data structures lessons."},
  {t:"<b>Test.</b> Automated tests run on every change. Testers try odd cases: an empty basket, a 200-pizza order, no internet."},
- {t:"<b>Release.</b> The new version goes to the app stores and cloud servers (topic 16), often to a small group first."},
- {t:"<b>Maintain.</b> Watch for crashes, fix bugs, patch security holes (topic 17), and plan the next features. Then the cycle starts again."}];
+ {t:"<b>Release.</b> The new version goes to the app stores and cloud servers (see the Cloud lesson), often to a small group first."},
+ {t:"<b>Maintain.</b> Watch for crashes, fix bugs, patch security holes (see the Security lesson), and plan the next features. Then the cycle starts again."}];
 stepper("cycStep",CS,(k,i)=>{$("cycFlow").innerHTML=CY.map((c,j)=>`<div class="box${j==i?" h":j<i?" d":""}"><b>${c[0]}</b><span>${c[1]}</span></div>`).join("")});
 
 /* git sim */

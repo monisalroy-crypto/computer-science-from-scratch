@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How apps talk to each other</title>
-<meta name="claude:search" content="Topic 18 of a beginner computer science course on how apps talk to each other: APIs, webhooks, message queues, event streaming with Kafka, microservices, safe retries and Sign in with Google. You send sample API requests and read the replies, place online orders while switching services off, move readers along an event log, retry a payment without paying twice, and pick the right tool for real jobs, then take a quiz.">
+<meta name="claude:search" content="Part of a beginner computer science course on how apps talk to each other: APIs, webhooks, message queues, event streaming with Kafka, microservices, safe retries and Sign in with Google. You send sample API requests and read the replies, place online orders while switching services off, move readers along an event log, retry a payment without paying twice, and pick the right tool for real jobs, then take a quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -40,7 +40,7 @@
 
 <header class="band"><div class="in hero">
 <div>
-<div class="tag">Computer science from scratch · Topic 18 of 25</div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>How apps talk to each other</h1>
 <p>You press one button to order a pair of shoes. Behind that button, <b>several separate programs</b> have to pass messages: the shop, the bank, the warehouse and the email sender. They're often run by different companies.</p>
 <p>This page shows the main ways they do it, and what happens when one of them stops working. Step through one order first.</p>
@@ -63,7 +63,7 @@
 <h2>APIs: asking another program for something</h2>
 <div class="two">
 <div>
-<p>You met the <a class="term" href="#words" data-g="api">API</a> in topic 14: a menu of things that one program lets another ask for. Now look at what a real conversation contains.</p>
+<p>You met the <a class="term" href="#words" data-g="api">API</a> in the JSON lesson: a menu of things that one program lets another ask for. Now look at what a real conversation contains.</p>
 <ul>
 <li><b>The <a class="term" href="#words" data-g="req">request</a></b> says what you want. It has a <b>method</b> (<code>GET</code> means "show me", <code>POST</code> means "here's something new") and an <b>address</b>, called an endpoint.</li>
 <li><b>The <a class="term" href="#words" data-g="key">API key</a></b> says who's asking. It's a secret, so it belongs on the server and never inside a web page that anyone can read.</li>
@@ -103,7 +103,7 @@
 
 <section class="band pale" id="queue"><div class="in">
 <h2>Message queues: a waiting line that loses nothing</h2>
-<p>A <a class="term" href="#words" data-g="queue">message queue</a> sits between two programs. One puts jobs in. The other takes them out when it's ready, and tells the queue when each job is finished. It's the queue from topic 11, kept safe on its own server.</p>
+<p>A <a class="term" href="#words" data-g="queue">message queue</a> sits between two programs. One puts jobs in. The other takes them out when it's ready, and tells the queue when each job is finished. It's the queue from the Data structures lesson, kept safe on its own server.</p>
 <p><b>Try this:</b> place two orders. Then switch Email off and place two more. Do it both ways and compare what happens to the customer.</p>
 <div class="panel">
 <div class="row" id="quMode"></div>
@@ -184,7 +184,7 @@
 </div>
 <div>
 <div class="flow" id="siFlow" style="margin-top:0"></div>
-<div class="note"><b>Good and bad.</b> You have one less password to make up and lose. But if you lose your Google account, you may lose the way in to every site that uses it, so protect it well (topic 17). Read the permission screen too: "see your name and email" is normal, and "read all your files" needs a very good reason.</div>
+<div class="note"><b>Good and bad.</b> You have one less password to make up and lose. But if you lose your Google account, you may lose the way in to every site that uses it, so protect it well (see the Security lesson). Read the permission screen too: "see your name and email" is normal, and "read all your files" needs a very good reason.</div>
 </div>
 </div>
 </div></section>
@@ -195,7 +195,7 @@
 <div class="card"><h3>Uber: Kafka</h3><p>Events from the rider and driver apps flow through Kafka. In 2021, Uber said that it handled trillions of messages a day, and that more than 300 of its microservices used Kafka as a queue.</p></div>
 <div class="card"><h3>Netflix: microservices</h3><p>Netflix describes hundreds of microservices. What members do in the app goes through Kafka, so that other systems can read it live.</p></div>
 <div class="card"><h3>Stripe: webhooks</h3><p>Shops are told about payments by webhook. Stripe advises them to put those messages in a queue, so that a rush doesn't swamp their servers.</p></div>
-<div class="card"><h3>US health plans: APIs</h3><p>Many government-backed health plans must offer four data-sharing APIs, mostly from January 2027. They use FHIR, a health data format from topic 14.</p></div>
+<div class="card"><h3>US health plans: APIs</h3><p>Many government-backed health plans must offer four data-sharing APIs, mostly from January 2027. They use FHIR, a health data format from the JSON lesson.</p></div>
 </div>
 </div></section>
 
@@ -228,7 +228,7 @@ gl:[
  ["queue","Message queue","A safe waiting line of jobs between two programs.","Order slips on a rail in a kitchen.","RabbitMQ, Amazon SQS."],
  ["event","Event","A short record that something happened, with the time.","A line in a diary.","\"Order 7 placed at 14:02.\""],
  ["kafka","Kafka","Free software that stores events in order, so that many programs can read them.","A ship's log that every officer can read, and nobody rubs out.","Used for payments, deliveries, sensors and website activity."],
- ["topic","Topic (in Kafka)","A named list of events of one kind. Nothing to do with the topics of this course.","One labelled notebook on a shelf.","A topic called orders."],
+ ["topic","Topic (in Kafka)","A named list of events of one kind. Nothing to do with the lessons of this course.","One labelled notebook on a shelf.","A topic called orders."],
  ["micro","Microservice","A small program that does one job and talks to others over a network.","One stall in a food market, not a whole restaurant.","A service that only sends emails."],
  ["idem","Idempotency key","A label sent with a request, so that repeats of it are recognised and done only once.","A numbered cloakroom ticket: showing it twice doesn't get you two coats.","A random code attached to one payment."],
  ["token","Token","A signed note that proves who you are or what you may do, without your password.","A festival wristband.","What a site receives after you sign in with Google."]
@@ -267,7 +267,7 @@ stepper("hStep",[
 
 /* API */
 const AK="X-Api-Key: sample_key_123";
-const A=[["Ask for order 7",`GET /orders/7\n${AK}`,`200 OK\n\n{ "order": 7,\n  "item": "Red shoes",\n  "status": "packed" }`,"<b>It worked.</b> The shop sent back the order as JSON (topic 14)."],
+const A=[["Ask for order 7",`GET /orders/7\n${AK}`,`200 OK\n\n{ "order": 7,\n  "item": "Red shoes",\n  "status": "packed" }`,"<b>It worked.</b> The shop sent back the order as JSON (see the JSON lesson)."],
 ["Make a new order",`POST /orders\n${AK}\n\n{ "item": "Blue hat",\n  "quantity": 1 }`,`201 Created\n\n{ "order": 8,\n  "status": "new" }`,"<b>It worked, and something new was made.</b> The reply tells you its number."],
 ["Ask for order 999",`GET /orders/999\n${AK}`,`404 Not Found\n\n{ "error": "No order 999" }`,"<b>Not found.</b> The shop understood you, but there's no such order."],
 ["Forget the key",`GET /orders/7`,`401 Unauthorized\n\n{ "error": "Who are you?\n   Send an API key." }`,"<b>No key, no answer.</b> The shop doesn't know who's asking."],
@@ -315,7 +315,7 @@ $("kfRd").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)
 const MI=[["One big program",()=>`<div>Shop, payment, stock and email in one program</div>`,"Everything is together. It's easy to build and test."],
 ["One big program, email crashes",()=>`<div class="x">The whole program has stopped</div>`,"A bad enough fault in one part can stop the lot. Nobody can buy anything."],
 ["Small programs, email crashes",()=>`<div class="r"><div>Shop</div><div>Payment</div><div>Stock</div><div class="x">Email: stopped</div></div>`,"People can still buy. Emails wait in a queue until that part is fixed."],
-["Small programs, sale day",()=>`<div class="r"><div>Shop 1</div><div>Shop 2</div><div>Shop 3</div><div>Payment</div><div>Stock</div><div>Email</div></div>`,"Only the shop part is busy, so only that part gets more copies (topic 16)."]];
+["Small programs, sale day",()=>`<div class="r"><div>Shop 1</div><div>Shop 2</div><div>Shop 3</div><div>Payment</div><div>Stock</div><div>Email</div></div>`,"Only the shop part is busy, so only that part gets more copies (see the Cloud lesson)."]];
 function mi(i){P.mi=i;pick("miBtns",i);$("miP").innerHTML=MI[i][1]();$("miMsg").textContent=MI[i][2]}
 btns("miBtns",MI.map(m=>m[0]),mi);
 
@@ -336,7 +336,7 @@ stepper("siStep",[
 {t:"A page from <b>Google</b> opens. Look at the address: it should end in google.com. A fake one is a common trick.",on:[0,2]},
 {t:"You sign in there, or you're signed in already. Google tells you what the shop wants to know, such as your name and email.",on:[0,2]},
 {t:"You agree. Google sends the shop a <b>signed token</b>: \"This is Sam, sam@example.com\".",on:[2,1]},
-{t:"The shop checks Google's signature (topic 17 explains signatures), and knows the note is genuine and unchanged.",on:[1]},
+{t:"The shop checks Google's signature (see the Security lesson explains signatures), and knows the note is genuine and unchanged.",on:[1]},
 {t:"You're in. The shop never saw your Google password.",on:[0,1]}],k=>flow("siFlow",SI,k.on));
 
 /* which tool */

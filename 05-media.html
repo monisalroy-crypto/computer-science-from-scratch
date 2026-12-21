@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pixels, sound and compression</title>
-<meta name="claude:search" content="Topic 5 of a beginner computer science course on how text, pictures and sound become numbers, with a plain-language glossary. You type text and see its Unicode code points and UTF-8 bytes, paint a pixel grid and change colour depth, sample a sound wave at different rates, work out file sizes, squeeze text with run-length encoding, and watch lossy compression make a picture blocky, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course on how text, pictures and sound become numbers, with a plain-language glossary. You type text and see its Unicode code points and UTF-8 bytes, paint a pixel grid and change colour depth, sample a sound wave at different rates, work out file sizes, squeeze text with run-length encoding, and watch lossy compression make a picture blocky, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -30,13 +30,13 @@ canvas{width:100%;max-width:360px;height:auto;image-rendering:pixelated;border:1
 <link rel="stylesheet" href="assets/theme.css">
 <script src="assets/common.js"></script>
 </head>
-<body data-group="foundations">
+<body data-group="physical">
 
 <header class="band"><div class="in hero">
 <div>
-<div class="tag">Computer science from scratch · Topic 5 of 25</div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Pixels, sound and compression</h1>
-<p>In topics 2 to 4 you saw that computers only store 1s and 0s. So how does a computer hold a selfie, a song or an emoji? The trick is always the same: <b>agree a code that turns the thing into numbers</b>, then store the numbers in binary.</p>
+<p>In the Maths to machine lesson you saw that computers only store 1s and 0s. So how does a computer hold a selfie, a song or an emoji? The trick is always the same: <b>agree a code that turns the thing into numbers</b>, then store the numbers in binary.</p>
 <p>Type anything below, emoji included, and see the numbers your computer actually stores.</p>
 </div>
 <div class="stage">
@@ -88,7 +88,7 @@ canvas{width:100%;max-width:360px;height:auto;image-rendering:pixelated;border:1
 <h2>Images: a grid of coloured dots</h2>
 <div class="two">
 <div>
-<p>A digital picture is a grid of tiny squares called <a class="term" href="#words" data-g="pixel">pixels</a>. Each pixel stores a colour as numbers. Most screens mix <b>red, green and blue</b> light (RGB), each from 0 to 255: (255, 0, 0) is bright red, (0, 0, 0) is black, (255, 255, 255) is white. In hexadecimal (topics 2 to 4) that's how web colours like <code>#FF0000</code> are written.</p>
+<p>A digital picture is a grid of tiny squares called <a class="term" href="#words" data-g="pixel">pixels</a>. Each pixel stores a colour as numbers. Most screens mix <b>red, green and blue</b> light (RGB), each from 0 to 255: (255, 0, 0) is bright red, (0, 0, 0) is black, (255, 255, 255) is white. In hexadecimal (see the Maths to machine lesson) that's how web colours like <code>#FF0000</code> are written.</p>
 <ul>
 <li><a class="term" href="#words" data-g="res">Resolution</a> is how many pixels: a 12-megapixel photo is about 4,000 × 3,000.</li>
 <li><a class="term" href="#words" data-g="depth">Colour depth</a> is how many bits each pixel uses. 1 bit gives 2 colours, 8 bits gives 256, and 24 bits (8 each for R, G, B) gives about 16.7 million.</li>
@@ -137,7 +137,7 @@ canvas{width:100%;max-width:360px;height:auto;image-rendering:pixelated;border:1
 
 <section class="band pale" id="why"><div class="in">
 <h2>Why we compress</h2>
-<p><a class="term" href="#words" data-g="compress">Compression</a> means storing the same thing in fewer bits. Smaller files load faster (topic 12), cost less to store (topic 16), and fit more on your phone. There are two kinds:</p>
+<p><a class="term" href="#words" data-g="compress">Compression</a> means storing the same thing in fewer bits. Smaller files load faster (see the Networks lesson), cost less to store (see the Cloud lesson), and fit more on your phone. There are two kinds:</p>
 <div class="cards">
 <div class="card"><h3>Lossless</h3><p>Squeezes out repetition. Decompress and you get back <b>exactly</b> the original, bit for bit.</p><p class="eg">ZIP files, PNG images, FLAC audio. Essential for text, code and documents, where one changed bit would be a mistake.</p></div>
 <div class="card"><h3>Lossy</h3><p>Throws away detail people are unlikely to notice. Much smaller files, but the original can never be fully restored.</p><p class="eg">JPEG photos, MP3 and AAC music, streaming video.</p></div>

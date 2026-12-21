@@ -1,12 +1,71 @@
-/* Loaded in the head of every topic page: saved progress, quiz, phone table labels, keyboard focus. */
+/* Loaded in the head of every page: the course order, site bar, saved progress, quiz, phone table labels, keyboard focus.
+   To add a lesson, put it in TOPICS below. Numbers, Back and Next links and the home page follow from the order here. */
+window.COURSE=(()=>{
+const PARTS=[
+ ["foundations","Foundations","What a computer is, and how to think a problem through."],
+ ["physical","The physical computer","What the machine is made of, from switches up."],
+ ["system","System software","The software that runs everything else."],
+ ["thinking","Programming and algorithms","How to tell a computer what to do."],
+ ["connected","Connected computing","What happens when computers talk to each other."],
+ ["data","Data systems","Where data is kept, and how it turns into answers."],
+ ["building","Building software","How real apps are made and kept running."],
+ ["trust","Trust and security","How systems and people stay safe."],
+ ["smart","Intelligent computing","How computers learn from examples."],
+ ["advanced","Advanced computer science","The big questions, and what computers can never do."],
+ ["world","Technology in the real world","How it all gets used, and what it means for people."]];
+/* file, title, one-line summary, what you do there, part */
+const TOPICS=[
+ ["01-what-is-a-computer.html","What a computer is","The big picture: input, processing, memory, output.","Sort everyday things into input, processing, memory and output.","foundations"],
+ ["computational-thinking.html","Computational thinking","How to turn a messy problem into steps that a computer could follow.","Plan a party in pieces, guide a robot, trace a flowchart.","foundations"],
+ ["02-04-math-to-machine.html","From maths to machine","Binary, electricity, transistors, logic gates and the CPU, step by step.","Flip switches, build logic gates and an adder, and step a tiny CPU.","physical"],
+ ["05-media.html","Pixels, sound and compression","How text, pictures and sound become numbers, and how files shrink.","See emoji as bytes, paint pixels, sample a sound wave, squeeze files.","physical"],
+ ["06-operating-systems.html","Operating systems","How Windows, macOS, Android and Linux run everything else.","Juggle apps on a CPU, manage memory and files, try the command line.","system"],
+ ["looking-after.html","Looking after your computer","Spec sheets, backups and a calm way to fix things.","Solve mystery faults, read a spec sheet, test a backup plan against a fire.","system"],
+ ["07-algorithms.html","Algorithms","Step-by-step recipes for sorting and searching, and why speed matters.","Race five sorting methods, play guess-my-number, fill hash drawers.","thinking"],
+ ["08-programming.html","Programming basics","Variables, decisions, loops and functions, with Python you can run.","Watch variables change line by line, and run Python in a playground.","thinking"],
+ ["programming-practice.html","Programming practice","Write your own programs, from one line to a small project, and fix broken ones.","Solve 12 checked exercises, repair 6 broken programs, build a quiz game.","thinking"],
+ ["coding-setup.html","Setting up to code","VS Code, the terminal, folders and packages: running code on your own computer.","Practise the terminal safely, read error messages, build a project folder.","thinking"],
+ ["10-programming-2.html","Programming, part 2","Objects, errors, files, scope and randomness.","Make pet objects, roll 10,000 dice, catch errors, save a pretend file.","thinking"],
+ ["09-data-structures.html","Data structures","Lists, stacks, queues, trees and maps: ways to organise data.","Push and pop a stack, run a queue, grow a tree, explore a friend graph.","thinking"],
+ ["12-networks.html","Networks and the internet","How a message gets from your phone to a server and back.","Follow a web request hop by hop, split messages into packets, decode a URL.","connected"],
+ ["13-web.html","How a web page is built","HTML, CSS and JavaScript: what your browser does with a page.","Edit HTML and CSS live, watch the DOM tree, test colour contrast.","connected"],
+ ["11-json.html","JSON and data formats","How programs write data down so other programs can read it.","Validate JSON live, fix broken snippets, compare JSON, CSV, XML and YAML.","connected"],
+ ["apps-talk.html","How apps talk to each other","APIs, webhooks, queues and Kafka: how programs pass messages.","Switch services off mid-order, replay a Kafka log, retry a payment safely.","connected"],
+ ["14-databases.html","Databases","Where apps keep their data, and how they ask for it with SQL.","Build SQL queries, join tables, and crash a bank transfer safely.","data"],
+ ["18-data-analysis.html","Data analysis","Turning raw data into answers: cleaning, summarising, charts and honest conclusions.","Clean a messy table, group sales into charts, spot misleading graphs, test correlation.","data"],
+ ["17-software-dev.html","Building software","How teams plan, write, test and ship apps, with Git.","Use a Git simulator, run unit tests, push code through a CI/CD pipeline.","building"],
+ ["backend.html","Backend development","The part of an app you never see: receiving requests, checking them and answering.","Send requests to a working API, break its checks, log in, read a server log.","building"],
+ ["15-cloud.html","Cloud computing","Renting other people's computers: servers, storage and services.","Compare IaaS, PaaS and SaaS, autoscale servers, see a CDN cut delay.","building"],
+ ["16-security.html","Security","Passwords, encryption, scams and how to stay safe.","Test password strength, break a Caesar cipher, spot a phishing email.","trust"],
+ ["19-ai-ml.html","AI and machine learning","How computers learn from examples, and how chatbots work.","Train a model to tell apples from lemons, tune a neuron, predict the next word.","smart"],
+ ["20-big-ideas.html","Big ideas and history","The people who invented computing, and what computers can never do.","Run a Turing machine, unpick the halting problem, race a rule of thumb.","advanced"],
+ ["tap-pay.html","What happens when you tap Pay","One tap, followed from your finger to the bank and back.","Follow one payment for twelve steps, then break it and compare two apps.","world"],
+ ["tech-at-work.html","Technology at work","The systems almost every organisation runs on, from sensors to sign-in.","Visit six workplaces, tune a sensor alarm, decide who may see what.","world"],
+ ["21-society.html","Computers and society","Privacy, bias, copyright, accessibility and the planet.","Follow a day's data trail, pick cookie settings, see bias in a hiring model.","world"]
+];
+return {PARTS,TOPICS}})();
 {
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"{}")||{}}catch(e){return {}}};
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 window.SAVE={read,write};
 const here=location.pathname.split("/").pop();
 
-/* remember the last topic page opened, for "Continue" on the home page */
+/* remember the last lesson opened, for "Continue" on the home page */
 addEventListener("DOMContentLoaded",()=>{const f=window.PAGE?.file||here;if(window.PAGE?.home||!f||f=="index.html")return;write("cs-last",{file:f})});
+
+/* site bar, lesson tag and next links, all from the order in COURSE */
+addEventListener("DOMContentLoaded",()=>{
+ if(window.PAGE?.home)return;const T=COURSE.TOPICS,i=T.findIndex(t=>t[0]==(window.PAGE?.file||here));if(i<0)return;
+ const seen=read("cs-visited");seen[T[i][0]]=1;write("cs-visited",seen);
+ const esc=s=>s.replace(/&/g,"&amp;"),prev=T[i-1],next=T[i+1],part=COURSE.PARTS.find(p=>p[0]==T[i][4]);
+ const tag=document.getElementById("lessonTag");if(tag)tag.textContent=`Lesson ${i+1} of ${T.length} · ${part[1]}`;
+ const bar=document.createElement("nav");bar.className="sitebar";bar.setAttribute("aria-label","Site");
+ bar.innerHTML=`<div class="in"><a class="home" href="index.html">All lessons<span class="lg"> (home)</span></a><span class="pn">${prev?`<a href="${prev[0]}">Back<span class="lg">: ${esc(prev[1])}</span></a>`:""}${next?`<a href="${next[0]}">Next<span class="lg">: ${esc(next[1])}</span></a>`:""}</span></div>`;
+ document.body.prepend(bar);
+ const links=(next?`<a href="${next[0]}">Go to the next lesson: ${esc(next[1])}</a>`:"")+'<a href="index.html">Back to all lessons</a>';
+ const sn=document.querySelector(".sitenext"),ft=document.getElementById("siteFooter");if(sn)sn.innerHTML=links;
+ if(ft)ft.innerHTML=`<div class="in"><h2>${next?"Next: "+esc(next[1]):"You reached the end of the path"}</h2><p>${next?esc(next[2]):"You've covered every lesson. Go back to any page to review, or retake the quizzes."}</p><div class="row">${links}</div></div>`;
+});
 
 /* On phones each table row becomes a stack, so every cell needs its column's name */
 const label=()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}};
@@ -49,7 +108,7 @@ window.mountQuiz=(Q,get,file)=>{
   all[file]=rec;write("cs-quiz",all)};
  const score=()=>{const a=get().quiz,n=Object.keys(a).length,r=Q.filter((q,i)=>a[i]===q[2]).length,left=Q.length-n;
   $("score").textContent=`${r} of ${Q.length}`;
-  $("scoreMsg").textContent=left?`${left} question${left==1?"":"s"} left.`:r==Q.length?"Perfect score. You're ready for the next topic.":r>=Q.length*.75?"Good job. Look back at any you missed, then move on.":"Worth another look at the examples above, then try again."};
+  $("scoreMsg").textContent=left?`${left} question${left==1?"":"s"} left.`:r==Q.length?"Perfect score. You're ready for the next lesson.":r>=Q.length*.75?"Good job. Look back at any you missed, then move on.":"Worth another look at the examples above, then try again."};
  const mark=(i,a)=>{const box=$("quiz").children[i],q=Q[i];
   box.querySelectorAll(".opts button").forEach(b=>{const j=+b.dataset.o;b.setAttribute("aria-disabled","true");if(j==q[2])b.classList.add("right");else if(j==a)b.classList.add("wrong")});
   box.querySelector(".why").innerHTML=`<b>${a==q[2]?"Correct.":"Not quite."}</b> ${q[3]}`};

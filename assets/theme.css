@@ -11,9 +11,16 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 /* one ground colour for each part of the course */
 [data-group=foundations]{--g:light-dark(#ffd54a,#574100)}
+[data-group=physical]{--g:light-dark(#ffc08a,#563000)}
+[data-group=system]{--g:light-dark(#c3e88d,#2c4a12)}
 [data-group=thinking]{--g:light-dark(#ffb39e,#54251a)}
 [data-group=connected]{--g:light-dark(#a5d8ff,#0f3a5a)}
+[data-group=data]{--g:light-dark(#9be3d0,#0d463a)}
 [data-group=building]{--g:light-dark(#d5c5ff,#382a63)}
+[data-group=trust]{--g:light-dark(#ffb3c7,#5b1c33)}
+[data-group=smart]{--g:light-dark(#b9c6ff,#26336e)}
+[data-group=advanced]{--g:light-dark(#e6c3ee,#4c2456)}
+[data-group=world]{--g:light-dark(#dccfae,#463a1c)}
 
 body{font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.015em;text-wrap:balance}
@@ -108,3 +115,23 @@ footer .row a+a,.sitenext a+a{background:#34363f;color:#f2f2ee}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 body{overflow-wrap:break-word}.msg,.pkt,.panel p,.panel b,.stage p{overflow-wrap:anywhere}
+
+/* levels: each lesson runs from "what is it" to "how is it built" */
+.lv{display:inline-block;font:600 14px/1 var(--body);letter-spacing:0;padding:7px 10px;border-radius:8px;border:1px solid var(--edge);color:var(--ink);background:var(--card);margin-bottom:14px}
+.lvs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.lvs a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;background:color-mix(in srgb,var(--ink) 10%,transparent);text-decoration:none;font-weight:600;font-size:15px}
+.lvs a:hover{background:color-mix(in srgb,var(--ink) 18%,transparent)}
+
+/* the Python editor drawn by py.js */
+.pyed label{display:block;font-size:14px;font-weight:600;color:var(--soft);margin:0 0 6px}
+.pyed textarea{color-scheme:dark;background:#0b0c10;color:#e4e8f7;min-height:0;font-size:16px;white-space:pre;overflow-x:auto;tab-size:4;margin-bottom:12px;display:block}
+.pyed .pyin{color-scheme:inherit;background:var(--card);color:var(--ink)}
+.pyout{margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;min-height:3.4em;max-height:22em;overflow-y:auto}
+.pyout.bad{color:#ffb4ab}
+.pyhint{font-size:15px;margin-top:8px}.pyhint:empty{display:none}
+.pytr{margin-top:12px}.pyln{color-scheme:dark;background:#0b0c10;color:#d7e0ff;border-radius:14px;padding:12px 0;font:15px/1.6 var(--mono);overflow:auto;max-height:19em;position:relative}
+.pyln div{white-space:pre;padding:0 14px;width:max-content;min-width:100%}.pyln i{display:inline-block;width:2em;color:#9a9dab;font-style:normal}
+.pyln .now{background:var(--hi);color:#15161c}.pyln .now i{color:#15161c}
+.pymsg{margin:10px 0 8px;font-size:15px}.pyvars{display:grid;gap:8px;margin-bottom:12px}
+.pyvars div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 16px}.pyvars b{flex-basis:100%;font-size:14px;color:var(--soft)}
+.pyvars span{overflow-wrap:anywhere}

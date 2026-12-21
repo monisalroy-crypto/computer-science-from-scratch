@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting up to code</title>
+<meta name="claude:search" content="Part of a beginner computer science course: moving from code in a web page to code on your own computer. You follow install steps for Windows, Mac or Linux, write a first program in VS Code, practise the terminal in a safe copy, read common setup errors, see why projects keep their own packages, sort files for sharing, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.win{color-scheme:dark;background:#1e2026;color:#f2f2ee;border-radius:14px;overflow:hidden;font-size:15px;display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr)}
+.win>div{padding:12px;border:3px solid transparent}.win .fl{background:#17181d}.win .tm{grid-column:1/-1;background:#0b0c10}
+.win .h{border-color:var(--hi)}.win b{display:block;font-size:14px;color:#afb1bb;margin-bottom:6px}.win pre{padding:0;margin:0;background:none;white-space:pre-wrap;overflow-wrap:anywhere}
+.win ul{list-style:none;padding:0;margin:0}
+.steps li{margin-bottom:12px}
+.term2{color-scheme:dark;background:#0b0c10;color:#d7e0ff;border-radius:14px;padding:14px;font:15px/1.6 var(--mono)}
+.tlog{white-space:pre-wrap;overflow-wrap:anywhere;height:290px;overflow-y:auto}.tlog b{color:#9be38f;font-weight:600}.tlog i{color:#ffb4ab;font-style:normal}
+.tin{display:flex;gap:8px;align-items:center;margin-top:10px}.tin input{flex:1;min-width:0;background:#1e2026;color:#fff;font:16px var(--mono)}
+.goals{list-style:none;padding:0;display:grid;gap:8px}.goals li{max-width:none;border-bottom:1px solid var(--line);padding:6px 0}
+.shelf{display:grid;gap:10px}.shelf div{border-radius:12px;padding:12px 14px;background:var(--card);border:1px solid var(--line);font-size:15px}.shelf b{display:block}
+.sort{display:grid;gap:8px}.sort>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}.sort p{grid-column:1/-1;margin:0}
+@media(max-width:600px){.win,.sort>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="thinking">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Setting up to code</h1>
+<p>So far, your code has run inside this website. This lesson moves it to <b>your own computer</b>, where a program can open files, use the internet and be shared with other people.</p>
+<p>You need three things, and all of them are free: somewhere to write code, Python itself, and a way to run it. Tap each one.</p>
+<div class="lvs"><a href="#what">Beginner</a><a href="#term">Intermediate</a><a href="#bp">Advanced</a></div>
+</div>
+<div class="stage">
+<div class="row" id="hB" style="margin-bottom:12px"></div>
+<div class="win" id="hW"></div>
+<p class="msg" id="hM" style="margin:12px 0 0" aria-live="polite"></p>
+</div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What you need</a><a href="#install">Install it</a><a href="#first">Your first program</a><a href="#term">Try the terminal</a><a href="#errors">When it won't work</a><a href="#packages">Packages</a><a href="#bp">Pause a program</a><a href="#share">A tidy project</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="what"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>What you need, and what each part does</h2>
+<div class="cards">
+<div class="card"><h3>A code editor</h3><p>A program for writing code. It colours the words and points out slips. This lesson uses <a class="term" href="#words" data-g="vsc">VS Code</a>.</p><p class="eg">Word is for letters. An editor is for code.</p></div>
+<div class="card"><h3>Python</h3><p>The <a class="term" href="#words" data-g="interp">interpreter</a> that reads your file and carries it out. Your computer can't run Python code without it.</p><p class="eg">You need a player before you can watch a film.</p></div>
+<div class="card"><h3>A terminal</h3><p>A window where you type <a class="term" href="#words" data-g="cmd">commands</a> instead of clicking. VS Code has one built in.</p><p class="eg">Asking for something by name, not pointing at it.</p></div>
+<div class="card"><h3>A folder</h3><p>One folder for each project, so that its files stay together. Programmers call a file's address its <a class="term" href="#words" data-g="path">path</a>.</p><p class="eg">One ring binder for each school subject.</p></div>
+</div>
+<p style="margin-top:18px">A phone isn't a good place for this lesson's setup steps. You can read them here on a phone, but do them on a laptop or desktop.</p>
+</div></section>
+
+<section class="band" id="install"><div class="in">
+<h2>Install Python and VS Code</h2>
+<p>Choose your computer. Get each program only from the official place named here.</p>
+<div class="row" id="osB"></div>
+<div class="panel" style="margin-top:14px"><ol class="steps" id="osL"></ol></div>
+<p class="muted" style="margin-top:10px">Checked in December 2026. Menus and version numbers change, so follow the official page if it differs.</p>
+</div></section>
+
+<section class="band pale" id="first"><div class="in">
+<h2>Your first program, step by step</h2>
+<div class="two"><div id="fiStep"></div><div class="win" id="fiW"></div></div>
+</div></section>
+
+<section class="band" id="term"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Practise the terminal safely</h2>
+<div class="two">
+<div>
+<p>This is a pretend terminal with pretend files, so you can't break anything. These commands work the same way in PowerShell on Windows and in Terminal on a Mac or Linux.</p>
+<p>The part before your typing is the <a class="term" href="#words" data-g="prompt">prompt</a>. It shows which folder you're in.</p>
+<ul class="goals" id="tGoals"></ul>
+<p class="msg" id="tMsg" aria-live="polite"></p>
+</div>
+<div class="term2"><div class="tlog" id="tLog" role="log" tabindex="0" aria-label="Terminal output"></div><form class="tin" id="tForm"><label for="tIn" id="tP"></label><input id="tIn" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"><button class="primary">Enter</button></form></div>
+</div>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Command</th><th>What it does</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>pwd</code></td><td>Says which folder you're in (print working directory)</td><td><code>pwd</code></td></tr>
+<tr><td><code>ls</code></td><td>Lists what's in the folder</td><td><code>ls</code></td></tr>
+<tr><td><code>cd</code></td><td>Moves to another folder. Two dots mean "up one"</td><td><code>cd projects</code>, <code>cd ..</code></td></tr>
+<tr><td><code>mkdir</code></td><td>Makes a new folder</td><td><code>mkdir photos</code></td></tr>
+<tr><td><code>cat</code></td><td>Shows what's inside a text file</td><td><code>cat notes.txt</code></td></tr>
+<tr><td><code>python</code></td><td>Runs a Python file. On a Mac or Linux, type <code>python3</code></td><td><code>python hello.py</code></td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band pale" id="errors"><div class="in">
+<h2>When it won't work: the usual messages</h2>
+<p>Almost everyone meets these while setting up. They look alarming, but each has a plain meaning and a short fix.</p>
+<div class="row" id="erB"></div>
+<div class="two" style="margin-top:14px"><pre id="erC" style="margin:0;white-space:pre-wrap"></pre><div class="panel" id="erT" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band" id="packages"><div class="in">
+<h2>Borrowing other people's code</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="pkg">package</a> is code that someone else wrote and shared. Python's packages live on a public site called PyPI, and a tool called <a class="term" href="#words" data-g="pip">pip</a> fetches them for you.</p>
+<p>Two projects may need different versions of the same package. So each project gets its own private shelf, called a <a class="term" href="#words" data-g="venv">virtual environment</a>. Try both ways of storing them.</p>
+<div class="row" id="pkB"></div>
+<p class="msg" id="pkM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="shelf" id="pkS"></div>
+</div>
+<h3 style="margin-top:28px">The commands, once per project</h3>
+<div class="row" id="pcB"></div>
+<pre id="pcC" style="margin-top:12px"></pre>
+<div class="note"><b>Before you install a package,</b> check its name letter by letter. Criminals publish harmful packages with names that are one slip away from popular ones. The Security lesson says more about this.</div>
+</div></section>
+
+<section class="band pale" id="bp"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Pause a program while it runs</h2>
+<div class="two">
+<div>
+<p>Printing values is a good way to find a mistake. VS Code has a stronger one, the <a class="term" href="#words" data-g="bpt">breakpoint</a>: a mark that makes the program <b>stop on that line</b> and show you every variable.</p>
+<ol>
+<li>Click just left of a line number, or press <b>F9</b>. A red dot appears.</li>
+<li>Press <b>F5</b> and choose <b>Python File</b>. The program runs until the dot.</li>
+<li>Look at the variables, then press <b>F10</b> to run one line at a time.</li>
+<li>Press <b>F5</b> to carry on, or <b>Shift+F5</b> to stop.</li>
+</ol>
+<p>"Run step by step" here works in a similar way. This program should add up to 12. Step through it and find out why it doesn't.</p>
+</div>
+<div class="panel"><div id="bpEd"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="share"><div class="in">
+<h2>A project that other people can run</h2>
+<p>When you share a project, people need your code and a list of what it uses. They don't need files that their computer can make again, and they must never get your passwords. For each item, decide whether to share it.</p>
+<div class="two"><div class="sort" id="soL"></div>
+<div>
+<pre style="margin-top:0">my-project/
+  main.py            your program
+  README.md          what it is, how to run it
+  requirements.txt   the packages it needs
+  .gitignore         what Git must leave out
+  .venv/             private shelf (not shared)
+  .env               passwords (never shared)</pre>
+<p class="msg" id="soM" aria-live="polite"></p>
+</div></div>
+<h3 style="margin-top:28px">Choices, and what they cost</h3>
+<table class="stack"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>Write exact versions in requirements.txt</td><td>It runs the same way next year</td><td>You must update them yourself to get security fixes</td></tr>
+<tr><td>Use many packages</td><td>Less to write</td><td>More code from strangers, and more that can break</td></tr>
+<tr><td>Code in a browser, not on your computer</td><td>Nothing to install</td><td>You depend on a website and a connection</td></tr>
+<tr><td>Ask an AI tool to write the code</td><td>A fast first draft</td><td>You still have to understand it, test it and fix it</td></tr>
+</tbody></table>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://docs.python.org/3/using/windows.html">Python on Windows</a>; <a href="https://docs.python.org/using/mac.html">Python on macOS</a>; <a href="https://code.visualstudio.com/docs/python/python-tutorial">VS Code, Python tutorial</a>; <a href="https://packaging.python.org/guides/installing-using-pip-and-virtualenv/">Python Packaging Guide, pip and virtual environments</a>.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"coding-setup.html",
+gl:[
+["vsc","VS Code","A free code editor made by Microsoft. It's short for Visual Studio Code.","A workbench with the tools within reach.","Works on Windows, Mac and Linux."],
+["interp","Interpreter","The program that reads your code and carries it out.","A live translator at a meeting.","python.exe on Windows; python3 on a Mac."],
+["term","Terminal","A window where you type commands and read the answers.","Texting your computer.","PowerShell on Windows; Terminal on a Mac."],
+["cmd","Command","One typed instruction for the computer.","\"Sit!\" to a well-trained dog.","ls; cd projects; python hello.py"],
+["prompt","Prompt","The short text that shows the terminal is ready for you. It often names the folder you're in.","A shop assistant saying \"Next, please\".","~/projects $"],
+["path","Path","The address of a file or folder on your computer.","House, street, town, country.","C:\\\\Users\\\\Sam\\\\projects\\\\hello.py"],
+["ext","Extension","An add-on for VS Code. Also the letters after the dot in a file name.","A new attachment for a food mixer.","The Python extension; .py in hello.py"],
+["pkg","Package","Code that someone else wrote and shared for others to use.","A ready-made sauce.","requests fetches web pages; pandas works with tables."],
+["pip","pip","The tool that fetches and installs Python packages.","An app store that you type to.","pip install requests"],
+["venv","Virtual environment","A private set of packages for one project.","A separate toolbox for each job.","A folder called .venv inside the project"],
+["dep","Dependency","Something your program needs in order to work.","A toy that needs batteries.","A weather app depends on the requests package."],
+["bpt","Breakpoint","A mark on a line that makes the program pause there.","A bookmark that stops the film.","The red dot beside a line number in VS Code."]
+],
+quiz:[
+["What does the Python interpreter do?",["Checks your spelling","Reads your code and carries it out","Designs web pages","Stores your photos"],1,"The editor is where you write. The interpreter is what runs it."],
+["You type cd projects in a terminal. What happens?",["A folder called projects is deleted","A CD plays","You move into the folder called projects","The computer restarts"],2,"cd stands for change directory. Directory is another word for folder."],
+["The terminal says: can't open file 'hello.py': No such file or directory. What's most likely?",["Python is broken","Your code has a bug","The internet is down","You're in a different folder from the file"],3,"Use pwd to see where you are and ls to see what's there. Then move with cd."],
+["What is pip for?",["Installing Python packages","Drawing pictures","Speeding up your computer","Saving your file"],0,"It fetches packages from PyPI and installs them."],
+["Why give each project its own virtual environment?",["It makes the code shorter","It hides your code","Two projects can use different versions without upsetting each other","Python won't start without one"],2,"Each project gets its own private shelf of packages."],
+["Python says: ModuleNotFoundError: No module named 'requests'. What should you check first?",["That the package is installed in the environment you're using","That the screen is bright enough","That your file is long enough","That you're using a mouse"],0,"Often the package went into a different environment from the one that's running."],
+["Which file should never be shared?",["main.py","README.md","requirements.txt","The one that holds your passwords"],3,"Once a password has been in a shared project, treat it as stolen and change it."],
+["What does requirements.txt hold?",["The rules of Python","The list of packages the project needs","Your marks","Error messages"],1,"Someone else can install everything on the list with one command."],
+["What does a breakpoint do?",["Breaks the program for good","Deletes a line","Pauses the program on a line so that you can look at the variables","Takes a break every hour"],2,"Then you can move on one line at a time and watch the values change."],
+["Where should you get Python from?",["The first advert in a search","The official Python site or your computer's official store","A link in an email","A video's comments"],1,"Fake download pages are a common way to spread harmful software."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,RM,esc,st,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${n}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+const win=(f,e,t,h)=>`<div class="fl${h==0?" h":""}"><b>Files</b><ul>${f.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="${h==1?"h":""}"><b>Editor</b><pre>${esc(e)}</pre></div><div class="tm${h==2?" h":""}"><b>Terminal</b><pre>${esc(t)}</pre></div>`;
+
+/* header */
+const H=["<b>Files.</b> Everything for one project sits in one folder. <code>.py</code> at the end means a Python file.","<b>The editor.</b> You write and save your program here. Saving doesn't run it.","<b>The terminal.</b> You ask Python to run the file, and the answer appears here."];
+btns("hB",["Files","Editor","Terminal"],i=>hero(i));
+function hero(i){on("hB",i);$("hW").innerHTML=win(["my-project","  hello.py"],'print("Hello from my computer")',"> python hello.py\nHello from my computer",i);$("hM").innerHTML=H[i]}
+
+/* install */
+const OS={Windows:["Open the <b>Microsoft Store</b> and install the <b>Python install manager</b>, or download it from <a href=\"https://www.python.org/downloads/\">python.org/downloads</a>. They're the same program.","Open a terminal: press the Windows key, type <b>PowerShell</b> and press Enter.","Type <code>python</code> and press Enter. The first time, it may fetch the newest Python. When you see <code>&gt;&gt;&gt;</code>, Python is running. Type <code>exit()</code> to leave.","Get <b>VS Code</b> from <a href=\"https://code.visualstudio.com/\">code.visualstudio.com</a> and install it.","In VS Code, press <b>Ctrl+Shift+X</b>, search for <b>Python</b>, and install the one made by Microsoft."],
+Mac:["Download the macOS installer from <a href=\"https://www.python.org/downloads/\">python.org/downloads</a>, open it and follow the steps.","Open a terminal: press <b>Cmd+Space</b>, type <b>Terminal</b> and press Enter.","Type <code>python3 --version</code>. It should answer with a version number. On a Mac, the command is <code>python3</code>, not <code>python</code>.","Get <b>VS Code</b> from <a href=\"https://code.visualstudio.com/\">code.visualstudio.com</a> and move it to your Applications folder.","In VS Code, press <b>Cmd+Shift+X</b>, search for <b>Python</b>, and install the one made by Microsoft."],
+Linux:["Python 3 is usually there already. Open a terminal and type <code>python3 --version</code> to check.","If it's missing, or if step 5 of the project commands fails, install it with your system's own tool. On Ubuntu: <code>sudo apt install python3 python3-venv</code>.","Get <b>VS Code</b> from your software store or <a href=\"https://code.visualstudio.com/\">code.visualstudio.com</a>.","In VS Code, press <b>Ctrl+Shift+X</b>, search for <b>Python</b>, and install the one made by Microsoft."]};
+OS.Linux[1]=OS.Linux[1].replace("if step 5 of the project commands fails","if making a virtual environment fails later");
+const ON=Object.keys(OS);btns("osB",ON,os);
+function os(i){st.p.os=i;on("osB",i);$("osL").innerHTML=OS[ON[i]].map(x=>`<li>${x}</li>`).join("")}
+
+/* first program */
+const FI=[["Make a folder called <b>my-project</b>, somewhere easy to find, such as Documents.",["my-project"],"","",0],
+["In VS Code, choose <b>File</b>, then <b>Open Folder</b>, and pick my-project. Open the <b>folder</b>, not a single file. VS Code may ask whether you trust the authors. That's you, so say yes.",["my-project"],"","",0],
+["Choose <b>File</b>, then <b>New File</b>, and name it <b>hello.py</b>. The <code>.py</code> tells the editor that it's Python.",["my-project","  hello.py"],"","",0],
+["Type the program and save it with <b>Ctrl+S</b> (<b>Cmd+S</b> on a Mac). A dot on the file's tab means it isn't saved yet.",["my-project","  hello.py"],'name = input("Your name? ")\nprint("Hello,", name)',"",1],
+["Press the <b>Run Python File</b> button, a small triangle at the top right. A terminal opens and your program starts.",["my-project","  hello.py"],'name = input("Your name? ")\nprint("Hello,", name)',"> python hello.py\nYour name? ",2],
+["Click in the terminal, type your name and press Enter. <b>You've run a program on your own computer.</b>",["my-project","  hello.py"],'name = input("Your name? ")\nprint("Hello,", name)',"> python hello.py\nYour name? Sam\nHello, Sam",2]];
+stepper("fiStep",FI.map(x=>({t:x[0],x})),k=>$("fiW").innerHTML=win(k.x[1],k.x[2],k.x[3],k.x[4]));
+
+/* terminal */
+const fresh=()=>({"":{d:1},"projects":{d:1},"projects/greeter":{d:1},"projects/greeter/hello.py":{t:'print("Hello from the terminal!")\nfor i in range(3):\n    print("Line", i + 1)'},"projects/greeter/broken.py":{t:'print("Starting")\nprint(nmae)'},"projects/greeter/notes.txt":{t:"Run hello.py first.\nThen try broken.py and read the message."},"photos":{d:1},"todo.txt":{t:"1. Learn cd and ls\n2. Run a program"}});
+let fs=fresh(),cwd="",log="",hist=[],hp=0,did=new Set();
+const GO=["Find out where you are with <code>pwd</code>","See what's here with <code>ls</code>","Get into the folder <code>projects/greeter</code> with <code>cd</code>","Run <code>hello.py</code> with <code>python</code>","Run <code>broken.py</code> and read the last line","Go up one folder and make a new folder with <code>mkdir</code>"];
+const show=p=>"~"+(p?"/"+p:"");
+const kids=p=>Object.keys(fs).filter(k=>k&&k!=p&&(p?k.startsWith(p+"/"):true)&&!k.slice(p?p.length+1:0).includes("/")).map(k=>k.slice(p?p.length+1:0)).sort();
+const res=a=>{let o=a[0]=="~"||a[0]=="/"?[]:cwd?cwd.split("/"):[];for(const s of a.replace(/\\/g,"/").replace(/^~/,"").split("/")){if(!s||s==".")continue;if(s=="..")o.pop();else o.push(s)}return o.join("/")};
+function goals(){$("tGoals").innerHTML=GO.map((g,i)=>`<li>${did.has(i)?'<b class="ok">Done:</b> ':`${i+1}. `}${g}</li>`).join("");$("tMsg").innerHTML=did.size==6?'<span class="ok">All six done.</span> That\'s most of what you need day to day. Press the up arrow key to bring back an earlier command.':""}
+function run(line){const [c,...a]=line.trim().split(/\s+/),x=a.join(" ");let o="",bad=false;const e=t=>{o=t;bad=true};
+ if(!line.trim())return;
+ if(c=="pwd"){o="/home/you"+(cwd?"/"+cwd:"");did.add(0)}
+ else if(c=="ls"||c=="dir"){const p=x?res(x):cwd;if(!fs[p]?.d)e(`ls: ${x}: there is no folder with that name`);else{o=kids(p).map(k=>fs[(p?p+"/":"")+k].d?k+"/":k).join("\n")||"(empty)";did.add(1)}}
+ else if(c=="cd"){const p=x?res(x):"";if(fs[p]?.d){if(did.has(2)&&p!=cwd&&cwd.startsWith(p))up=true;cwd=p;if(p=="projects/greeter")did.add(2)}else e(fs[p]?`cd: ${x} is a file, not a folder`:`cd: ${x}: there is no folder with that name. Try ls`)}
+ else if(c=="mkdir"){const p=res(x||"");if(!x)e("mkdir: give the new folder a name, such as mkdir photos");else if(fs[p])e(`mkdir: ${x} is already there`);else if(p.includes("/")&&!fs[p.split("/").slice(0,-1).join("/")]?.d)e("mkdir: the folder above it doesn't exist");else{fs[p]={d:1};if(up)did.add(5)}}
+ else if(c=="cat"||c=="type"){const f=fs[res(x)];f?.t!=null&&x?o=f.t:e(`cat: ${x||"(no name)"}: there is no file with that name`)}
+ else if(c=="python"||c=="python3"||c=="py"){const f=fs[res(x)];if(x=="--version")o="Python 3 (the small practice version)";else if(!x)e("Here, give python a file to run, such as python hello.py");else if(f?.t==null)e(`python: can't open file '${x}': No such file or directory`);else if(!x.endsWith(".py"))e("That's a text file, not a program.");else{const r=PY.run(f.t);o=r.out.trimEnd();if(r.err){log+=esc(o)+"\n";e(`Traceback (most recent call last):\n  File "${x}", line ${r.err.line}\n${r.err.type}: ${r.err.msg}`)}if(x.endsWith("hello.py"))did.add(3);if(x.endsWith("broken.py"))did.add(4)}}
+ else if(c=="clear"||c=="cls"){log="";return}
+ else if(c=="help")o="Commands here: pwd, ls, cd, mkdir, cat, python, clear";
+ else if(c=="rm"||c=="del")e("Deleting is switched off here. In a real terminal there is no bin: a deleted file is gone.");
+ else if(c=="pip"||c=="pip3")e("There's no internet in this practice terminal. The packages section shows this command.");
+ else e(`${c}: that command isn't known here. Type help to see the list`);
+ if(o)log+=(bad?`<i>${esc(o)}</i>`:esc(o))+"\n"}
+let up=false;
+function paintT(){$("tLog").innerHTML=log;$("tLog").scrollTop=1e6;$("tP").textContent=show(cwd)+" $";goals()}
+$("tForm").addEventListener("submit",e=>{e.preventDefault();const v=$("tIn").value;if(!v.trim())return;log+=`<b>${esc(show(cwd))} $</b> ${esc(v)}\n`;hist.push(v);hp=hist.length;run(v);$("tIn").value="";paintT()});
+$("tIn").addEventListener("keydown",e=>{if(e.key!="ArrowUp"&&e.key!="ArrowDown")return;e.preventDefault();hp=Math.max(0,Math.min(hist.length,hp+(e.key=="ArrowUp"?-1:1)));$("tIn").value=hist[hp]||""});
+
+/* errors */
+const ER=[["python is not recognized","python : The term 'python' is not recognized as the name of a cmdlet, function, script file, or operable program.","Windows can't find Python.","Python isn't installed, or the terminal was open before you installed it.","Close the terminal and open a new one. If it still fails, install Python again from the official place. On a Mac or Linux, a similar message says <code>command not found: python</code>. There, type <code>python3</code>."],
+["No such file","python: can't open file '/home/you/hello.py': [Errno 2] No such file or directory","Python is fine, but the file isn't in this folder.","You're in the wrong folder, or the name is spelled differently. <code>hello.py.txt</code> is a common trap.","Type <code>pwd</code> and <code>ls</code> to see where you are, then <code>cd</code> to the right folder."],
+["No module named","Traceback (most recent call last):\n  File \"main.py\", line 1, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'","The program needs a package that isn't there.","It was never installed, or it's in another environment.","Turn on the project's virtual environment, then <code>pip install requests</code>. In VS Code, run <b>Python: Select Interpreter</b> and pick the one in <code>.venv</code>."],
+["externally-managed-environment","error: externally-managed-environment\n\nThis environment is externally managed","Your system is protecting its own copy of Python.","On many Linux systems and with Homebrew on a Mac, other programs rely on that copy.","Make a virtual environment for your project and install there. Don't force it."],
+["IndentationError","  File \"hello.py\", line 2\n    print(\"Hi\")\n    ^\nIndentationError: expected an indented block after 'if' statement on line 1","The spaces at the start of a line are wrong.","The lines inside an <code>if</code>, a loop or a function must be pushed to the right.","Put four spaces in front of line 2. Pressing Tab in VS Code does this for you."],
+["Scripts are disabled","activate : File ...\\Activate.ps1 cannot be loaded because running scripts is disabled on this system.","PowerShell is blocking the script that turns on your environment.","It's a Windows safety setting.","Easiest fix: in VS Code's terminal menu, choose <b>Command Prompt</b> instead of PowerShell, then run the same command again."]];
+btns("erB",ER.map(e=>e[0]),er);
+function er(i){st.p.er=i;on("erB",i);const e=ER[i];$("erC").textContent=e[1];$("erT").innerHTML=`<p><b>It means:</b> ${e[2]}</p><p><b>Usual cause:</b> ${e[3]}</p><p style="margin:0"><b>What to do:</b> ${e[4]}</p>`}
+
+/* packages */
+btns("pkB",["One shared shelf","A shelf for each project"],pk);
+function pk(i){st.p.pk=i;on("pkB",i);$("pkS").innerHTML=i==0?'<div><b>Shared by everything</b>charts, version 2</div><div><b>Old school project</b>needs charts version 1: <span class="no">broken</span></div><div><b>New weather project</b>needs charts version 2: <span class="ok">works</span></div>':'<div><b>Old school project</b>its own shelf: charts, version 1: <span class="ok">works</span></div><div><b>New weather project</b>its own shelf: charts, version 2: <span class="ok">works</span></div>';
+ $("pkM").textContent=i==0?"The new project updated the package, and the old project stopped working. There was only room for one version.":"Each project keeps the version it was built with. This costs a little disk space."}
+const PC=["py -m venv .venv\n.venv\\Scripts\\activate\npy -m pip install requests\npy -m pip freeze > requirements.txt","python3 -m venv .venv\nsource .venv/bin/activate\npython3 -m pip install requests\npython3 -m pip freeze > requirements.txt"],PN=["# make the private shelf","# turn it on, each time you open a new terminal","# fetch a package","# write down what the project uses"];
+btns("pcB",["Windows","Mac or Linux"],pc);function pc(i){st.p.pc=i;on("pcB",i);$("pcC").innerHTML=PC[i].split("\n").map((l,k)=>`<span class="c">${PN[k]}</span>\n${esc(l)}`).join("\n")}
+
+PY.mount($("bpEd"),{rows:7,code:"prices = [3, 4, 5]\ntotal = 0\nfor price in prices:\n    total = price\nprint(total)"});
+
+/* sharing */
+const SO=[["main.py",1,"Yes. It's the program itself."],["requirements.txt",1,"Yes. It tells people which packages to install."],[".venv/",0,"No. It's large, and it only suits your computer. Anyone can rebuild it from requirements.txt."],[".env, with your passwords",0,"Never. Put its name in .gitignore before your first upload."],["README.md",1,"Yes. It's the first thing people read."],["__pycache__/",0,"No. Python makes this folder by itself to start faster."]],so={};
+function share(){$("soL").innerHTML=SO.map(([n,y,w],i)=>`<div><b>${n}</b><span class="row"><button type="button" data-n="${i}" data-v="1" class="${so[i]===1?"on":""}">Share</button><button type="button" data-n="${i}" data-v="0" class="${so[i]===0?"on":""}">Leave out</button></span>${so[i]!=null?`<p><span class="${so[i]==y?"ok":"no"}">${so[i]==y?"Right.":"Not quite."}</span> ${w}</p>`:""}</div>`).join("");const n=Object.keys(so).length,r=SO.filter((x,i)=>so[i]===x[1]).length;$("soM").textContent=n?`${r} of ${SO.length} right so far.`:"Try all six."}
+$("soL").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;so[b.dataset.n]=+b.dataset.v;share()});
+
+const mac=/Mac|iPhone|iPad/.test(navigator.userAgent),lin=/Linux|CrOS/.test(navigator.userAgent)&&!/Android/.test(navigator.userAgent);
+SITE.boot(p=>{hero(1);os(p.os??(mac?1:lin?2:0));log="Welcome. Type help to see the commands.\n";paintT();er(p.er||0);pk(p.pk||0);pc(p.pc??(mac||lin?1:0));share()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

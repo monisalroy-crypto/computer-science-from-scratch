@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data analysis</title>
-<meta name="claude:search" content="Topic 20 of a beginner computer science course on data analysis, with a plain-language glossary. You follow the analysis process, clean a messy table, calculate mean, median and mode, group cafe sales into bar charts, change histogram bins, test correlation on a scatter plot, spot a misleading chart, take random samples, and finish with a quiz.">
+<meta name="claude:search" content="Part of a beginner computer science course on data analysis, with a plain-language glossary. You follow the analysis process, clean a messy table, calculate mean, median and mode, group cafe sales into bar charts, change histogram bins, test correlation on a scatter plot, spot a misleading chart, take random samples, and finish with a quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -32,11 +32,11 @@ label.sel{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
 <link rel="stylesheet" href="assets/theme.css">
 <script src="assets/common.js"></script>
 </head>
-<body data-group="building">
+<body data-group="data">
 
 <header class="band"><div class="in hero">
 <div>
-<div class="tag">Computer science from scratch · Topic 20 of 25</div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Data analysis</h1>
 <p>Every app, shop and hospital collects data: sales, clicks, temperatures, test results. On its own, a big table of numbers tells you very little. <b>Data analysis</b> is the craft of turning raw data into answers you can trust, and then into decisions.</p>
 <p>All through this page you'll analyse three weeks of sales from a small café. Here's its first question: <b>does the weather change what people buy?</b></p>
@@ -61,7 +61,7 @@ label.sel{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
 <h2>The data analysis process</h2>
 <div class="two">
 <div>
-<p>Analysts follow roughly the same seven steps, whether the data is 20 rows in a spreadsheet or billions of rows in the cloud (topic 16). The most important step is the first: a clear <b>question</b>. "Look at the data and find something interesting" usually finds nothing useful.</p>
+<p>Analysts follow roughly the same seven steps, whether the data is 20 rows in a spreadsheet or billions of rows in the cloud (see the Cloud lesson). The most important step is the first: a clear <b>question</b>. "Look at the data and find something interesting" usually finds nothing useful.</p>
 <p>The steps loop: an answer often raises a new question. Step through how the café owner used it.</p>
 </div>
 <div class="stage">
@@ -81,7 +81,7 @@ label.sel{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
 <li><b>Numbers</b> (quantitative): temperature, sales, age. You can add them up and average them.</li>
 <li><b>Categories</b> (qualitative): weather, day of the week, city. You count them and group by them.</li>
 </ul>
-<p>Data usually arrives as a spreadsheet, a CSV or JSON file (topic 14), or from a database with SQL (topic 15).</p>
+<p>Data usually arrives as a spreadsheet, a CSV or JSON file (see the JSON lesson), or from a database with SQL (see the Databases lesson).</p>
 </div>
 <div>
 <p style="font-weight:600;margin:0 0 6px">The café's data (first 7 of 21 days)</p>
@@ -124,7 +124,7 @@ label.sel{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
 <li><a class="term" data-g="mode">Mode</a>: the value that appears most often. Works for categories too ("most popular cake").</li>
 <li><b>Range</b>: biggest minus smallest. A quick idea of <a class="term" data-g="spread">spread</a>.</li>
 </ul>
-<p>When mean and median are far apart, there are <a class="term" data-g="outlier">outliers</a> or the data is lopsided. Topic 21 has a demo of a billionaire walking into a café.</p>
+<p>When mean and median are far apart, there are <a class="term" data-g="outlier">outliers</a> or the data is lopsided. The AI lesson has a demo of a billionaire walking into a café.</p>
 <p><b>Try it:</b> type any numbers separated by commas. Try adding one huge number.</p>
 </div>
 <div class="panel">
@@ -140,7 +140,7 @@ label.sel{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
 <h2>Group and compare</h2>
 <div class="two">
 <div>
-<p>The most common move in all of data analysis: <b>split the rows into groups, then summarise each group</b>. "Total sales by day of the week." "Average spend by city." In a spreadsheet this is a <a class="term" data-g="pivot">pivot table</a>; in SQL it's <code>GROUP BY</code> (topic 15); in Python's pandas library it's <code>groupby</code>.</p>
+<p>The most common move in all of data analysis: <b>split the rows into groups, then summarise each group</b>. "Total sales by day of the week." "Average spend by city." In a spreadsheet this is a <a class="term" data-g="pivot">pivot table</a>; in SQL it's <code>GROUP BY</code> (see the Databases lesson); in Python's pandas library it's <code>groupby</code>.</p>
 <p><b>Try it:</b> choose how to group the café's 21 days and what to measure. The code underneath does the same thing.</p>
 <div class="row">
 <label class="sel">Group by<select id="gBy"><option value="wd">Day of the week</option><option value="weather">Weather</option><option value="week">Week</option></select></label>
@@ -259,7 +259,7 @@ label.sel{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
 <h2>Tools and jobs</h2>
 <div class="cards">
 <div class="card"><h3>Spreadsheets</h3><p>Excel and Google Sheets: sorting, filtering, formulas like <code>=AVERAGE(B2:B22)</code>, pivot tables and charts. Where most people start, and still used everywhere.</p></div>
-<div class="card"><h3>SQL</h3><p>Asks databases for exactly the rows and summaries you need (topic 15). Probably the most requested skill in analyst job adverts.</p></div>
+<div class="card"><h3>SQL</h3><p>Asks databases for exactly the rows and summaries you need (see the Databases lesson). Probably the most requested skill in analyst job adverts.</p></div>
 <div class="card"><h3>Python</h3><p>The pandas library for tables, and matplotlib or seaborn for charts. Handles data far too big for a spreadsheet, and makes the work repeatable.</p></div>
 <div class="card"><h3>R</h3><p>A language built by statisticians, popular in research and universities.</p></div>
 <div class="card"><h3>Dashboards (BI tools)</h3><p>Power BI, Tableau and Data Studio connect to data and build <a class="term" data-g="dash">dashboards</a> that update themselves.</p></div>
@@ -274,18 +274,18 @@ print(cafe.groupby("weather")["iced"].mean())   <span class="c"># group and comp
 print(cafe["temp"].corr(cafe["iced"]))           <span class="c"># correlation r</span></pre>
 <div class="cards">
 <div class="card"><h3>Data analyst</h3><p>Answers business questions with SQL, spreadsheets and dashboards, and explains the results to people who aren't technical.</p></div>
-<div class="card"><h3>Data scientist</h3><p>More statistics and programming: experiments, predictions and machine learning models (topic 21).</p></div>
+<div class="card"><h3>Data scientist</h3><p>More statistics and programming: experiments, predictions and machine learning models (the AI lesson).</p></div>
 <div class="card"><h3>Data engineer</h3><p>Builds the pipelines that collect, clean and store data so analysts can use it.</p></div>
 </div>
-<div class="note" style="margin-top:16px"><b>Data is about people.</b> Customer data must be kept secure (topic 17), used only for what people agreed to, and analysed fairly. Topic 25 looks at privacy and bias in depth.</div>
+<div class="note" style="margin-top:16px"><b>Data is about people.</b> Customer data must be kept secure (see the Security lesson), used only for what people agreed to, and analysed fairly. The Society lesson looks at privacy and bias in depth.</div>
 </div></section>
 
 <section class="band" id="pipe"><div class="in">
 <h2>At work: pipelines and data warehouses</h2>
 <div class="two">
 <div>
-<p>In a real company, the data you need is spread over many systems: the website, the tills, the CRM (topic 19). Asking the live shop database a huge question could slow it down for customers.</p>
-<p>So companies copy the data into a <a class="term" href="#words" data-g="wh">data warehouse</a>: a separate database built for big questions, with years of history. The set of steps that moves it there is a <a class="term" href="#words" data-g="etl">data pipeline</a>, often started by a scheduled job at night (topic 16).</p>
+<p>In a real company, the data you need is spread over many systems: the website, the tills, the CRM (see the Building software lesson). Asking the live shop database a huge question could slow it down for customers.</p>
+<p>So companies copy the data into a <a class="term" href="#words" data-g="wh">data warehouse</a>: a separate database built for big questions, with years of history. The set of steps that moves it there is a <a class="term" href="#words" data-g="etl">data pipeline</a>, often started by a scheduled job at night (see the Cloud lesson).</p>
 <div id="etStep"></div>
 </div>
 <div>
@@ -415,7 +415,7 @@ $("smIn").addEventListener("input",()=>{P.sm=$("smIn").value;summ()});
 /* group */
 function grp(){const k=$("gBy").value,m=$("gM").value,a=$("gAgg").value;P.g=[k,m,a];const[l,v]=groupBy(k,m,a);bars("gChart",l,v,{h:240});
  const col={wd:"weekday",weather:"weather",week:"week"}[k];
- $("gCode").innerHTML=`<span class="c">-- SQL (topic 15)</span>\nSELECT ${col}, ${a=="sum"?"SUM":"AVG"}(${m}) FROM cafe GROUP BY ${col};\n\n<span class="c"># Python with pandas</span>\ncafe.groupby("${col}")["${m}"].${a=="sum"?"sum":"mean"}()`;
+ $("gCode").innerHTML=`<span class="c">-- SQL (see the Databases lesson)</span>\nSELECT ${col}, ${a=="sum"?"SUM":"AVG"}(${m}) FROM cafe GROUP BY ${col};\n\n<span class="c"># Python with pandas</span>\ncafe.groupby("${col}")["${m}"].${a=="sum"?"sum":"mean"}()`;
  const i=v.indexOf(Math.max(...v)),j=v.indexOf(Math.min(...v));
  $("gMsg").textContent=`Highest: ${l[i]} (${Math.round(v[i]*10)/10}). Lowest: ${l[j]} (${Math.round(v[j]*10)/10}).`+(k=="weather"&&a=="sum"?" Careful: totals depend on how many days had each weather. Averages are fairer here.":"")+(k=="wd"&&m=="cakes"?" Cakes are driven by weekends, not weather.":"")}
 ["gBy","gM","gAgg"].forEach(id=>$(id).addEventListener("change",grp));

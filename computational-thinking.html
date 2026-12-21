@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computational thinking</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how to turn a messy problem into steps a computer could follow. You guide a robot, split a big job into small ones, spot the pattern in repeated messages, hide details on a map, follow flowcharts beside pseudocode and Python, test a plan until it breaks, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-width:300px}
+.grid5 div{aspect-ratio:1;border-radius:8px;background:var(--card);display:grid;place-items:center;font:700 14px var(--body)}
+.grid5 .wall{background:var(--edge);color:var(--bg)}.grid5 .goal{outline:3px dashed var(--hi);outline-offset:-5px}.grid5 .bot{background:var(--hi);color:#15161c}
+.grid5 svg{width:70%}
+.cmds{display:flex;flex-wrap:wrap;gap:6px;min-height:34px;margin:12px 0;font-size:15px}.cmds span{padding:4px 10px;border-radius:8px;background:var(--card)}.cmds .now{background:var(--hi);color:#15161c}
+.tree{display:grid;gap:8px}.tree button{text-align:left;width:100%}.tree ul{margin:8px 0 4px;padding-left:1.4em;font-size:16px}
+.words{display:flex;flex-wrap:wrap;gap:6px}.words button{padding:8px 12px}
+.lines{font:15px/1.55 var(--mono);color-scheme:dark;background:#0b0c10;color:#d7e0ff;border-radius:14px;padding:12px 0;overflow-x:auto}
+.lines div{white-space:pre;padding:2px 14px;width:max-content;min-width:100%}.lines .now{background:var(--hi);color:#15161c}
+svg.fc,svg.map{width:100%;height:auto;display:block;background:var(--card);border-radius:14px;border:1px solid var(--line)}
+.fc text,.map text{font:600 15px var(--body);fill:var(--ink)}.fc .nd{fill:var(--bg);stroke:var(--edge);stroke-width:2}.fc .on .nd{fill:var(--hi);stroke:var(--ink)}.fc .on text{fill:#15161c}.fc path{fill:none;stroke:var(--edge);stroke-width:2}.fc .ar{fill:var(--edge);stroke:none}
+.tests{display:grid;gap:8px;margin-top:12px}.tests div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:8px;border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="foundations">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Computational thinking</h1>
+<p>Before anyone writes code, they work out <b>what the steps are</b>. That skill is called <a class="term" href="#words" data-g="ct">computational thinking</a>. You can learn it without touching a programming language, and you already use bits of it when you follow a recipe or plan a trip.</p>
+<p>A computer does exactly what you say, not what you meant. Try it with the robot: get it to the dashed square.</p>
+<div class="lvs"><a href="#why">Beginner</a><a href="#abstract">Intermediate</a><a href="#cost">Advanced</a></div>
+</div>
+<div class="stage">
+<div class="grid5" id="rbG" role="img"></div>
+<div class="cmds" id="rbC" aria-live="polite"></div>
+<div class="row"><button data-c="F">Forward</button><button data-c="L">Turn left</button><button data-c="R">Turn right</button></div>
+<div class="row" style="margin-top:8px"><button class="primary" id="rbRun">Run the steps</button><button id="rbUndo">Undo</button><button id="rbClr">Clear</button></div>
+<p class="msg" id="rbM" style="margin:12px 0 0" aria-live="polite"></p>
+</div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#why">The four moves</a><a href="#split">Break it up</a><a href="#pattern">Find the pattern</a><a href="#abstract">Leave things out</a><a href="#flow">Write the steps</a><a href="#test">Try to break it</a><a href="#cost">Two good plans</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="why"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Four moves that turn a mess into a plan</h2>
+<p>Big problems feel impossible because we look at them all at once. These four moves make them smaller. The rest of this page takes them one at a time.</p>
+<div class="cards">
+<div class="card"><h3>1. Break it up</h3><p>Split the big job into smaller jobs until each one is easy. This is called <a class="term" href="#words" data-g="decomp">decomposition</a>.</p><p class="eg">Cooking dinner: shop, chop, cook, serve.</p></div>
+<div class="card"><h3>2. Spot what repeats</h3><p>Find the parts that are the same each time, so you only solve them once. This is <a class="term" href="#words" data-g="pattern">pattern recognition</a>.</p><p class="eg">Every text message to a customer has the same shape.</p></div>
+<div class="card"><h3>3. Leave out what doesn't matter</h3><p>Keep only the details this problem needs. This is <a class="term" href="#words" data-g="abs">abstraction</a>.</p><p class="eg">A train map shows stops, not trees.</p></div>
+<div class="card"><h3>4. Write the steps</h3><p>Put them in an exact order that anyone could follow. That list of steps is an <a class="term" href="#words" data-g="algo">algorithm</a>.</p><p class="eg">A recipe, or directions to your house.</p></div>
+</div>
+<div class="note" style="margin-top:20px"><b>Why it matters:</b> people who struggle with programming are often stuck on the plan, not the code. If you can't say the steps in plain words, no programming language will help yet.</div>
+</div></section>
+
+<section class="band" id="split"><div class="in">
+<h2>Break it up until each piece is easy</h2>
+<p>Pick a big job, then tap a piece to open it. Stop splitting when you could hand a piece to a friend and they'd need no more help.</p>
+<div class="row" id="spB"></div>
+<div class="tree" id="spT" style="margin-top:14px"></div>
+<p class="msg" id="spM" aria-live="polite" style="margin-top:12px"></p>
+<p>Good pieces have two features. Each one does <b>one clear thing</b>, and you can <b>check it by itself</b>. That's how teams share the work on a real app: one person builds the login, another builds the search.</p>
+</div></section>
+
+<section class="band pale" id="pattern"><div class="in">
+<h2>Spot what stays the same and what changes</h2>
+<div class="two">
+<div>
+<p>A delivery firm sends messages like these all day:</p>
+<ul><li>Hi Ana, your parcel arrives on Monday.</li><li>Hi Omar, your parcel arrives on Friday.</li><li>Hi Li, your parcel arrives on Tuesday.</li></ul>
+<p>Nobody wants to type them one by one. Tap the words that <b>change</b> from message to message. They become blanks that a computer can fill in.</p>
+</div>
+<div class="panel">
+<div class="words" id="paW"></div>
+<p class="msg" id="paM" aria-live="polite" style="margin-top:14px"></p>
+<pre id="paC" hidden style="margin-top:10px"></pre>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="abstract"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Leave out what doesn't matter</h2>
+<div class="two">
+<div>
+<p>Your question is: <b>which stops do I pass on the way from Home to Work?</b> Turn details on and off. Which ones do you need to answer it?</p>
+<div class="row" id="abB"></div>
+<p class="msg" id="abM" aria-live="polite" style="margin-top:14px"></p>
+<p>The simple map is a <a class="term" href="#words" data-g="model">model</a>: a smaller version of the real thing, made for one purpose. For a different question, such as "will I get wet walking there?", you'd keep different details. There's no single right model, only one that fits the question.</p>
+<p>Computers are built this way too. When you tap a photo app, you don't think about memory chips. Each layer hides the one below it.</p>
+</div>
+<svg class="map" id="abS" viewBox="0 0 420 320" role="img" aria-label="A map of five stops from Home to Work"></svg>
+</div>
+</div></section>
+
+<section class="band pale" id="flow"><div class="in">
+<h2>Three ways to write the same steps</h2>
+<p>A <a class="term" href="#words" data-g="flow">flowchart</a> is a picture of the steps. <a class="term" href="#words" data-g="pseudo">Pseudocode</a> is the steps in short plain lines. Code is the steps in a language a computer can run. All three below say the same thing. Change the number, then walk through and watch them move together.</p>
+<div class="row" id="flB"></div>
+<div class="row" style="margin:12px 0"><label for="flN" id="flL"></label><input type="number" id="flN" style="width:6em"></div>
+<div class="two">
+<svg class="fc" id="flS" viewBox="0 0 440 400" role="img"></svg>
+<div>
+<h3>Pseudocode</h3><div class="lines" id="flP"></div>
+<h3 style="margin-top:16px">Python</h3><div class="lines" id="flC"></div>
+<div id="flStep"></div>
+</div>
+</div>
+<p style="margin-top:16px"><b>Reading a flowchart:</b> rounded shapes are the start and end, slanted boxes are where information comes in or goes out, rectangles are things to do, and diamonds are yes-or-no questions. An arrow that goes back up is a <a class="term" href="#words" data-g="loop">loop</a>.</p>
+</div></section>
+
+<section class="band" id="test"><div class="in">
+<h2>Try to break your plan</h2>
+<div class="two">
+<div>
+<p>A plan that works once may still be wrong. Good testers choose awkward cases on purpose. An awkward case at the very edge of what's allowed is called an <a class="term" href="#words" data-g="edge">edge case</a>.</p>
+<p>This plan is meant to find <b>the lowest of three prices</b>:</p>
+<ol><li>If the first price is lower than the second and the third, answer the first.</li><li>If the second is lower than the first and the third, answer the second.</li><li>If not, answer the third.</li></ol>
+<p>It looks right. Try the test cases and find the one that breaks it.</p>
+</div>
+<div class="panel">
+<div class="row" id="teB"></div>
+<div class="tests" id="teT" aria-live="polite"></div>
+<p class="msg" id="teM" style="margin-top:12px"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="cost"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Two plans can both be right, and one can be far better</h2>
+<div class="two">
+<div>
+<p>Everyone at a party shakes hands once with everyone else. How many handshakes is that?</p>
+<p><b>Plan A</b> counts them one by one. <b>Plan B</b> notices a pattern: each person shakes hands with everyone except themselves, and that counts every handshake twice. So the answer is people × (people − 1) ÷ 2.</p>
+<p>Both give the same answer. Move the slider to see how much work each one takes.</p>
+<label for="coN">People: <b id="coV"></b></label><br><input type="range" id="coN" min="2" max="1000" value="10" style="width:100%">
+</div>
+<div class="panel"><div class="big" id="coO"></div><p class="msg" id="coM" style="margin-top:12px" aria-live="polite"></p></div>
+</div>
+<h3 style="margin-top:28px">Choices people make when they plan real systems</h3>
+<table class="stack"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>Start from the big picture and split it down</td><td>The pieces fit together from the start</td><td>You may find out late that one piece is very hard</td></tr>
+<tr><td>Start from small pieces and join them up</td><td>Something works early</td><td>The pieces may not fit the whole</td></tr>
+<tr><td>Hide more detail</td><td>Easier to think about</td><td>When a hidden part goes wrong, you may not see why</td></tr>
+<tr><td>Solve the general problem, not only today's</td><td>You can use the answer again</td><td>More work now, for uses that may never come</td></tr>
+</tbody></table>
+<h3 style="margin-top:28px">Where it stops working</h3>
+<p>Some goals can't be written as exact steps until people agree on what they mean. "Sort these by price" is exact. "Choose the fairest one" isn't: a computer can only follow <b>somebody's</b> rule for fairness. Deciding on the rule is a job for people, and the Computers and society lesson comes back to it.</p>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://www.computingatschool.org.uk/media/25qllrsp/qscomputational-thinking.pdf">Computing at School, computational thinking</a>; <a href="https://librarycarpentry.github.io/lc-computational-thinking/intro.html">Library Carpentry, computational thinking</a>. The handshake count is worked out on this page by both plans.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"computational-thinking.html",
+gl:[
+["ct","Computational thinking","Working out a problem as clear steps that a person or a computer could follow.","Writing directions for a visitor who has never seen your town.","Planning a trip; working out how a game should keep score."],
+["decomp","Decomposition","Splitting a big job into smaller jobs.","Cutting a pizza so that you can eat it.","A party becomes guests, food, music and tidying up."],
+["pattern","Pattern recognition","Noticing what is the same each time, so you can solve it once.","Seeing that every birthday card needs a name and a message.","Every receipt has a shop, a date, items and a total."],
+["abs","Abstraction","Keeping the details that matter for this problem and leaving out the rest.","A train map with no trees or houses.","A contact is a name and a number, not a whole person."],
+["algo","Algorithm","An exact list of steps that solves a problem.","A recipe.","How to tie a shoelace; how a sat nav finds a route."],
+["model","Model","A simpler version of something real, made to answer a question.","A doll's house used to plan where furniture goes.","A weather forecast; a map; a budget."],
+["flow","Flowchart","A picture of steps, with arrows showing the order and diamonds for questions.","A board game path with choices.","\"Is it plugged in? No: plug it in.\""],
+["pseudo","Pseudocode","Steps written in short, plain lines that look a bit like code. No computer runs it.","Notes for a recipe before you write it out neatly.","IF it is raining THEN take an umbrella"],
+["loop","Loop","Steps that repeat until something is true.","Stir until the sauce is thick.","Ask for the PIN again until it's right."],
+["edge","Edge case","An unusual input at the limit of what's allowed. Plans often break there.","Checking a door opens for the tallest and the shortest person.","Zero items in a basket; two prices that are equal."]
+],
+quiz:[
+["What is computational thinking?",["Working out clear steps that solve a problem","Typing code very quickly","Thinking about how computers look inside","Doing sums in your head"],0,"It comes before the code. You can do it with pen and paper."],
+["You split \"make a school play\" into script, costumes, tickets and lights. Which move is that?",["Abstraction","Decomposition","A loop","An edge case"],1,"Decomposition means breaking a big job into smaller ones."],
+["When should you stop splitting a job into pieces?",["After exactly four pieces","Never","When each piece is easy to do and to check","When it fills a page"],2,"A piece is small enough when someone could do it without more explaining."],
+["A train map leaves out houses and trees. What is that called?",["A mistake","Decomposition","A flowchart","Abstraction"],3,"It keeps only what helps you catch the right train."],
+["In a flowchart, what does a diamond show?",["The start","A yes-or-no question","Something to print","The end"],1,"Two arrows leave it: one for yes and one for no."],
+["An arrow in a flowchart goes back up to an earlier box. What does it make?",["A loop","An error","The end","A new program"],0,"The steps between the two points repeat."],
+["What is pseudocode for?",["Making programs run faster","Hiding code from other people","Planning the steps in plain words before choosing a language","Fixing broken computers"],2,"No computer runs it. It's for people."],
+["A plan finds the lowest of three prices. Which test is most likely to break it?",["5, 8 and 9","Two prices that are equal","1, 2 and 3","Prices in pounds"],1,"Equal values are a classic edge case. \"Lower than\" is false when two numbers are the same."],
+["The robot drove into a wall because the steps told it to. Whose job is it to fix that?",["The robot should have known","Nobody's, it's random","The wall's","The person who wrote the steps"],3,"Computers do exactly what they're told. The plan has to change."],
+["Two plans both give the right answer. Why might you still choose one over the other?",["One may take far fewer steps","Right answers come in different sizes","Longer plans are always better","There's never a reason"],0,"With 1,000 people, counting handshakes takes 499,500 steps. The formula takes three."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,st,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${n}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+
+/* robot: 5 by 5, starts bottom left facing up */
+{const W=["1,3","1,2","3,1","3,2"],G=[4,0],N={F:"Forward",L:"Turn left",R:"Turn right"},D=[[0,-1],[1,0],[0,1],[-1,0]],FACE=["up","right","down","left"];
+let c=[],r,run=null;
+const home=()=>r={x:0,y:4,d:0};
+const draw=now=>{let h="";for(let y=0;y<5;y++)for(let x=0;x<5;x++){const b=r.x==x&&r.y==y;h+=`<div class="${b?"bot ":""}${W.includes(x+","+y)?"wall":""}${x==G[0]&&y==G[1]?" goal":""}">${b?`<svg viewBox="0 0 24 24" style="transform:rotate(${r.d*90}deg)"><path d="M12 3l8 17-8-4-8 4z" fill="#15161c"/></svg>`:""}</div>`}
+ $("rbG").innerHTML=h;$("rbG").setAttribute("aria-label",`Grid of 5 by 5. The robot is in column ${r.x+1}, row ${r.y+1}, facing ${FACE[r.d]}. The goal is in column 5, row 1.`);$("rbC").innerHTML=c.length?c.map((k,i)=>`<span class="${i===now?"now":""}">${i+1}. ${N[k]}</span>`).join(""):"No steps yet"};
+const say=t=>$("rbM").innerHTML=t;
+const stop=()=>{clearInterval(run);run=null};
+document.querySelectorAll("[data-c]").forEach(b=>b.addEventListener("click",()=>{stop();if(c.length<30)c.push(b.dataset.c);home();draw();say("Steps are only a plan until you run them.")}));
+$("rbUndo").addEventListener("click",()=>{stop();c.pop();home();draw()});$("rbClr").addEventListener("click",()=>{stop();c=[];home();draw();say("Start again. The arrow shows which way the robot faces.")});
+$("rbRun").addEventListener("click",()=>{stop();home();if(!c.length){say("Give it some steps first.");return}let i=0;
+ const go=()=>{if(i>=c.length){stop();draw();say(r.x==G[0]&&r.y==G[1]?`<b>It made it, in ${c.length} steps.</b> You just wrote an algorithm.`:"The steps ran out before the goal. The robot didn't guess the rest. Add more.");return}
+  const k=c[i];if(k=="L")r.d=(r.d+3)%4;else if(k=="R")r.d=(r.d+1)%4;else{const x=r.x+D[r.d][0],y=r.y+D[r.d][1];if(x<0||y<0||x>4||y>4||W.includes(x+","+y)){draw(i);stop();say(`<b>Bump at step ${i+1}.</b> It did what you said, not what you meant. Undo back to there and change the plan.`);return}r.x=x;r.y=y}
+  draw(i);i++};
+ if(RM){while(run!==0&&i<=c.length){const b=i;go();if(i==b)break}}else{run=setInterval(go,420)}});
+home();draw();say("One way: go up to the top, then turn right.")}
+
+/* decomposition */
+const J=[["Plan a birthday party",[["Guests",["Write the list","Send the invitations","Count the replies"]],["Food",["Ask about allergies","Order the cake","Buy drinks for the number who said yes"]],["The room",["Book it","Put up decorations","Clean up after"]]],"Food needs the number of guests. Splitting a job also shows you <b>which pieces must come first</b>."],
+["Build a photo-sharing app",[["Sign in",["Make an account","Check the password","Reset a forgotten password"]],["Photos",["Choose a photo","Shrink it","Save it on the server"]],["The feed",["Find photos from friends","Put the newest first","Show ten at a time"]]],"Three people could build these at the same time. That's how real teams work."],
+["Run a school library",[["Books",["Add a new book","Mark a lost book","Search by title"]],["Members",["Add a pupil","Limit how many books each can have"]],["Loans",["Lend a book","Take it back","Send a reminder when it's late"]]],"Loans need books and members to exist first. Each piece will become a part of the program."]];
+let jb=0,op=new Set();
+function split(i){if(i!==jb){op=new Set();jb=i}on("spB",i);st.p.sp=i;$("spT").innerHTML=J[i][1].map(([n,l],k)=>`<div><button type="button" data-k="${k}" aria-expanded="${op.has(k)}">${n}${op.has(k)?"":" (tap to split)"}</button>${op.has(k)?`<ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div>`).join("");
+ $("spM").innerHTML=op.size==3?`<span class="ok">All split.</span> ${J[i][2]}`:`${op.size} of 3 pieces opened.`}
+btns("spB",J.map(j=>j[0]),split);$("spT").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=+b.dataset.k;op.has(k)?op.delete(k):op.add(k);split(jb)});
+
+/* pattern */
+const PW="Hi|Ana,|your|parcel|arrives|on|Monday.".split("|"),blank=new Set();
+function pat(){$("paW").innerHTML=PW.map((w,i)=>`<button type="button" data-w="${i}" class="${blank.has(i)?"on":""}" aria-pressed="${blank.has(i)}">${blank.has(i)?"____":w}</button>`).join("");
+ const good=blank.has(1)&&blank.has(6),extra=[...blank].filter(i=>i!=1&&i!=6).length;
+ $("paM").innerHTML=!blank.size?"Tap a word to turn it into a blank.":extra?`"${PW[[...blank].find(i=>i!=1&&i!=6)]}" is the same in every message, so it can stay. Tap it again.`:good?'<span class="ok">That\'s the pattern.</span> One sentence with two blanks covers every customer. In Python, it looks like this:':"Good. One more thing changes. Compare the three messages.";
+ $("paC").hidden=!(good&&!extra);$("paC").innerHTML='<span class="k">def</span> message(name, day):\n    <span class="k">return</span> <span class="s">f"Hi {name}, your parcel arrives on {day}."</span>'}
+$("paW").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.w;blank.has(i)?blank.delete(i):blank.add(i);pat()});
+
+/* abstraction map */
+const AB=["Trees and river","Buildings","Exact bends in the road","Stops and lines"],ab=new Set([0,1,2,3]);
+const SP=[[50,250,"Home"],[120,180,"Park"],[210,205,"School"],[290,120,"Market"],[370,70,"Work"]];
+function amap(){[...$("abB").children].forEach((b,i)=>{b.classList.toggle("on",ab.has(i));b.setAttribute("aria-pressed",ab.has(i))});let h="";
+ if(ab.has(0)){h+='<path d="M0 90C90 60 120 130 200 110S330 200 420 170" fill="none" stroke="light-dark(#a5d8ff,#1d5b87)" stroke-width="22"/>';for(const [x,y] of [[30,40],[80,60],[150,50],[330,250],[380,230],[250,280],[180,270],[60,150],[260,40]])h+=`<circle cx="${x}" cy="${y}" r="11" fill="light-dark(#c3e88d,#3f6a1b)"/>`}
+ if(ab.has(1))for(const [x,y,w,q] of [[70,210,26,22],[150,140,30,20],[230,230,34,24],[310,150,24,30],[330,40,28,20],[90,280,40,22],[240,150,22,26],[390,110,22,24]])h+=`<rect x="${x}" y="${y}" width="${w}" height="${q}" fill="light-dark(#d9d9d3,#4a4d58)"/>`;
+ if(ab.has(3)){h+=ab.has(2)?'<path d="M50 250C40 210 90 225 100 200S105 185 120 180C150 160 160 230 180 220S200 215 210 205C240 200 235 150 260 150S270 125 290 120C320 125 320 90 340 95S350 70 370 70" fill="none" stroke="var(--fill)" stroke-width="5"/>':`<polyline points="${SP.map(p=>p[0]+","+p[1]).join(" ")}" fill="none" stroke="var(--fill)" stroke-width="5"/>`;for(const [x,y,n] of SP)h+=`<circle cx="${x}" cy="${y}" r="9" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><text x="${x}" y="${y+28}" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:5px">${n}</text>`}
+ $("abS").innerHTML=h;
+ $("abM").innerHTML=!ab.has(3)?'<span class="no">Now you can\'t answer the question.</span> The stops were the one thing you needed.':ab.size==1?'<span class="ok">That\'s all you need.</span> Park, School, Market. Everything else was making it harder to see.':`You can answer it, but ${ab.size-1} extra detail${ab.size==2?" is":"s are"} in the way. Turn off anything you don't need.`}
+btns("abB",AB,i=>{ab.has(i)?ab.delete(i):ab.add(i);amap()});
+
+/* flowcharts */
+const nd=(k,x,y,w,h,t)=>({k,x,y,w,h,t});
+const FL=[{name:"Ticket price",lab:"Your age",def:9,min:0,max:120,
+ nodes:{s:nd("r",220,30,110,38,"Start"),i:nd("p",220,95,170,42,"Read age"),q:nd("d",220,180,180,76,"Age under 12?"),y:nd("b",105,270,150,44,"price = 5"),n:nd("b",335,270,150,44,"price = 9"),o:nd("p",220,330,170,42,"Show price"),e:nd("r",220,382,110,32,"End")},
+ arrows:[["M220 49V74"],["M220 116V142"],["M130 180H105V248",105,170,"Yes"],["M310 180H335V248",335,170,"No"],["M105 292V330H129"],["M335 292V330H311"],["M220 351V366"]],
+ ps:["READ age","IF age is under 12","    SET price to 5","OTHERWISE","    SET price to 9","SHOW price"],py:["age = int(input())","if age < 12:","    price = 5","else:","    price = 9","print(price)"],
+ steps:v=>[{t:"Start here.",n:"s"},{t:`Read the age. It's <b>${v}</b>.`,n:"i",l:0},{t:`Is ${v} under 12? <b>${v<12?"Yes":"No"}</b>.`,n:"q",l:1},v<12?{t:"Follow the Yes arrow. The price is <b>5</b>.",n:"y",l:2}:{t:"Follow the No arrow. The price is <b>9</b>.",n:"n",l:4},{t:`Show the price: <b>£${v<12?5:9}</b>.`,n:"o",l:5},{t:v==12?"Done. Notice that 12 pays full price, because 12 is not <b>under</b> 12. That's an edge case.":"Done. Try the age 12. What should happen?",n:"e"}]},
+{name:"Countdown",lab:"Start from",def:3,min:0,max:5,
+ nodes:{s:nd("r",220,30,110,38,"Start"),i:nd("p",220,95,170,42,"Read n"),q:nd("d",220,180,170,76,"n above 0?"),o:nd("p",220,268,150,42,"Show n"),y:nd("b",220,340,150,42,"Take 1 from n"),g:nd("p",372,268,112,42,"Show Go!"),e:nd("r",372,340,90,34,"End")},
+ arrows:[["M220 49V74"],["M220 116V142"],["M220 218V247",242,238,"Yes"],["M305 180H372V247",340,170,"No"],["M220 289V319"],["M145 340H50V180H135"],["M372 289V323"]],
+ ps:["READ n","WHILE n is above 0","    SHOW n","    TAKE 1 from n","SHOW \"Go!\""],py:["n = int(input())","while n > 0:","    print(n)","    n = n - 1","print(\"Go!\")"],
+ steps:v=>{const o=[{t:"Start here.",n:"s"},{t:`Read n. It's <b>${v}</b>.`,n:"i",l:0}];let k=v;for(;;){o.push({t:`Is ${k} above 0? <b>${k>0?"Yes, so go round again":"No, so leave the loop"}</b>.`,n:"q",l:1});if(k<=0)break;o.push({t:`Show <b>${k}</b>.`,n:"o",l:2});o.push({t:`Take 1 away. n is now <b>${k-1}</b>. Follow the arrow back up.`,n:"y",l:3});k--}o.push({t:"Show <b>Go!</b>",n:"g",l:4},{t:v==0?"Done. Starting from 0, the loop never ran at all. That's an edge case, and the plan coped with it.":"Done. Every trip round the loop took n closer to 0, so it had to stop.",n:"e"});return o}}];
+let fl=0;
+const shape=n=>n.k=="d"?`<polygon class="nd" points="${n.x-n.w/2},${n.y} ${n.x},${n.y-n.h/2} ${n.x+n.w/2},${n.y} ${n.x},${n.y+n.h/2}"/>`:n.k=="p"?`<polygon class="nd" points="${n.x-n.w/2+14},${n.y-n.h/2} ${n.x+n.w/2},${n.y-n.h/2} ${n.x+n.w/2-14},${n.y+n.h/2} ${n.x-n.w/2},${n.y+n.h/2}"/>`:`<rect class="nd" x="${n.x-n.w/2}" y="${n.y-n.h/2}" width="${n.w}" height="${n.h}" rx="${n.k=="r"?n.h/2:4}"/>`;
+const tip=d=>{const m=[...d.matchAll(/([MVH])([\d.]+)(?: ([\d.]+))?/g)];let x=0,y=0,px=0,py=0;for(const a of m){px=x;py=y;if(a[1]=="M"){x=+a[2];y=+a[3]}else if(a[1]=="V")y=+a[2];else x=+a[2]}const dx=Math.sign(x-px),dy=Math.sign(y-py);return `<polygon class="ar" points="${x},${y} ${x-dx*9-dy*5},${y-dy*9-dx*5} ${x-dx*9+dy*5},${y-dy*9+dx*5}"/>`};
+let flow=null;
+function flowPaint(k){const F=FL[fl];$("flS").innerHTML=F.arrows.map(a=>`<path d="${a[0]}"/>${tip(a[0])}${a[3]?`<text x="${a[1]}" y="${a[2]}" text-anchor="middle">${a[3]}</text>`:""}`).join("")+Object.entries(F.nodes).map(([id,n])=>`<g class="${k.n==id?"on":""}">${shape(n)}<text x="${n.x}" y="${n.y+5}" text-anchor="middle">${n.t}</text></g>`).join("");
+ $("flS").setAttribute("aria-label",`Flowchart: ${F.name}. Now at: ${F.nodes[k.n].t}`);
+ for(const [id,L] of [["flP",F.ps],["flC",F.py]])$(id).innerHTML=L.map((l,i)=>`<div class="${k.l===i?"now":""}">${esc(l)}</div>`).join("")}
+function flowSet(i,v){fl=i;const F=FL[i];on("flB",i);$("flL").textContent=F.lab;const q=$("flN");q.min=F.min;q.max=F.max;if(v==null||isNaN(v)){v=F.def;q.value=v}v=Math.max(F.min,Math.min(F.max,Math.round(v)));const old=$("flStep");const n=document.createElement("div");n.id="flStep";old.replaceWith(n);stepper("flStep",F.steps(v),flowPaint).set(0)}
+btns("flB",FL.map(f=>f.name),i=>flowSet(i));$("flN").addEventListener("input",()=>{if($("flN").value!=="")flowSet(fl,+$("flN").value)});
+
+/* tests */
+const TC=[[4,7,9],[8,3,5],[6,9,2],[5,5,9],[0,4,6]],tried=new Set();
+const plan=(a,b,c)=>a<b&&a<c?a:b<a&&b<c?b:c;
+function tests(){[...$("teB").children].forEach((b,i)=>b.classList.toggle("on",tried.has(i)));$("teT").innerHTML=[...tried].map(i=>{const t=TC[i],g=plan(...t),w=Math.min(...t);return `<div><span>${t.map(x=>"£"+x).join(", ")}</span><span>should be £${w}</span><span class="${g==w?"ok":"no"}">plan says £${g}</span></div>`}).join("");
+ $("teM").innerHTML=tried.has(3)?'<b>Found it.</b> With £5, £5 and £9, neither 5 is <b>lower than</b> the other, so both checks fail and the plan answers £9. Changing "lower than" to "lower than or equal to" fixes it.':tried.size>=3?"All fine so far. What's special about the ones you haven't tried?":"Pick a test case."}
+btns("teB",TC.map(t=>t.join(", ")),i=>{tried.add(i);tests()});
+
+/* cost */
+function cost(){const n=+$("coN").value,h=n*(n-1)/2,f=x=>x.toLocaleString("en-GB");st.p.co=n;$("coV").textContent=n;$("coO").innerHTML=`<div><b>${f(h)}</b><span>handshakes</span></div><div><b>${f(h)}</b><span>steps for plan A</span></div><div><b>3</b><span>steps for plan B</span></div>`;$("coM").textContent=n<5?"For a tiny party, either plan is fine.":n<200?"Double the people and plan A takes about four times as long.":"Plan B still takes one subtraction, one multiplication and one division. Spotting the pattern saved nearly all the work."}
+$("coN").addEventListener("input",cost);
+
+SITE.boot(p=>{split(p.sp||0);pat();amap();flowSet(0);tests();$("coN").value=p.co||10;cost()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

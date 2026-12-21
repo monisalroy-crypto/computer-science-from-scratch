@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cloud computing</title>
-<meta name="claude:search" content="Topic 16 of a beginner computer science course on cloud computing, with a plain-language glossary. You switch between running your own servers, IaaS, PaaS and SaaS to see who manages each layer, drag website traffic and watch autoscaling add servers behind a load balancer, stack virtual machines and containers, see how a content delivery network cuts delay, and sort everyday apps into service types, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course on cloud computing, with a plain-language glossary. You switch between running your own servers, IaaS, PaaS and SaaS to see who manages each layer, drag website traffic and watch autoscaling add servers behind a load balancer, stack virtual machines and containers, see how a content delivery network cuts delay, and sort everyday apps into service types, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -34,11 +34,11 @@ svg.world{width:100%;height:auto;display:block}
 <link rel="stylesheet" href="assets/theme.css">
 <script src="assets/common.js"></script>
 </head>
-<body data-group="connected">
+<body data-group="building">
 
 <header class="band"><div class="in hero">
 <div>
-<div class="tag">Computer science from scratch · Topic 16 of 25</div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Cloud computing</h1>
 <p><b>"The cloud" is other people's computers.</b> Instead of buying and running your own servers, you rent computing power, storage and ready-made services from a provider over the internet, and pay for what you use, like electricity from the grid.</p>
 <p>The biggest providers are Amazon Web Services (AWS), Microsoft Azure and Google Cloud. Netflix, banks, your phone's photo backup and most apps you use run on clouds like these. Switch between the options to see who looks after what.</p>
@@ -86,9 +86,9 @@ svg.world{width:100%;height:auto;display:block}
 <h2>Where the cloud physically is</h2>
 <div class="two">
 <div>
-<p>The cloud lives in <a class="term" href="#words" data-g="dc">data centres</a>: warehouse-sized buildings filled with racks of servers, huge cooling systems, backup generators and fast fibre connections. They're the same kind of computers you met in topics 2 to 4 and 6, just tens of thousands of them.</p>
+<p>The cloud lives in <a class="term" href="#words" data-g="dc">data centres</a>: warehouse-sized buildings filled with racks of servers, huge cooling systems, backup generators and fast fibre connections. They're the same kind of computers you met in the Maths to machine and Operating systems lessons, just tens of thousands of them.</p>
 <p>Providers group data centres into <a class="term" href="#words" data-g="region">regions</a> (a city or area, such as "Frankfurt") and, inside each region, separate <b>availability zones</b>: data centres with their own power and cooling, kept well apart, up to about 100 km. Run your app in two zones, and a fire or power cut in one doesn't take you offline.</p>
-<p>You choose regions to be close to your users (less delay, topic 12) and to follow laws about where certain data, like health records, may be stored.</p>
+<p>You choose regions to be close to your users (less delay, the Networks lesson) and to follow laws about where certain data, like health records, may be stored.</p>
 </div>
 <div class="flow">
 <div class="box d"><b>Region</b><span>e.g. one city area</span></div>
@@ -122,7 +122,7 @@ svg.world{width:100%;height:auto;display:block}
 
 <section class="band" id="virt"><div class="in">
 <h2>How one machine becomes many: VMs and containers</h2>
-<p>A cloud provider doesn't give each customer a whole physical computer. It splits big machines up using <a class="term" href="#words" data-g="vm">virtual machines</a>, which you met in topic 6, or lighter <a class="term" href="#words" data-g="container">containers</a>.</p>
+<p>A cloud provider doesn't give each customer a whole physical computer. It splits big machines up using <a class="term" href="#words" data-g="vm">virtual machines</a>, which you met in the Operating systems lesson, or lighter <a class="term" href="#words" data-g="container">containers</a>.</p>
 <div class="cols3">
 <div class="card"><h3>One physical server</h3><div class="vm"><div class="ap">App</div><div class="os">Operating system</div><div class="hw">Hardware</div></div><p class="eg" style="margin-top:8px">Simple, but often mostly idle.</p></div>
 <div class="card"><h3>Virtual machines</h3><div class="vm"><div class="row" style="gap:4px;flex-wrap:nowrap"><div class="ap" style="flex:1">App</div><div class="ap" style="flex:1">App</div><div class="ap" style="flex:1">App</div></div><div class="row" style="gap:4px;flex-wrap:nowrap"><div class="os" style="flex:1">OS</div><div class="os" style="flex:1">OS</div><div class="os" style="flex:1">OS</div></div><div class="hv">Hypervisor</div><div class="hw">Hardware</div></div><p class="eg" style="margin-top:8px">Each VM is a full pretend computer with its own OS. Strongly separated, but heavy. A <b>hypervisor</b> shares out the real hardware.</p></div>
@@ -157,8 +157,8 @@ svg.world{width:100%;height:auto;display:block}
 <h2>Serverless and managed services</h2>
 <div class="two">
 <div>
-<p><a class="term" href="#words" data-g="serverless">Serverless</a> doesn't mean there are no servers. It means you never see or manage them. You upload a single function (topic 9), and the provider runs it only when something triggers it, like a photo upload, and charges per run, often by the millisecond. With no traffic, you pay close to nothing.</p>
-<p>Clouds also rent out <b>managed services</b> so you don't build everything yourself: databases (topic 15), file storage, login systems, email sending, AI models (topic 21), and more. Many offer hundreds of services.</p>
+<p><a class="term" href="#words" data-g="serverless">Serverless</a> doesn't mean there are no servers. It means you never see or manage them. You upload a single function (see the Programming basics lesson), and the provider runs it only when something triggers it, like a photo upload, and charges per run, often by the millisecond. With no traffic, you pay close to nothing.</p>
+<p>Clouds also rent out <b>managed services</b> so you don't build everything yourself: databases (see the Databases lesson), file storage, login systems, email sending, AI models (the AI lesson), and more. Many offer hundreds of services.</p>
 </div>
 <div>
 <div class="flow">
@@ -179,7 +179,7 @@ svg.world{width:100%;height:auto;display:block}
 <p>Plenty of work should happen without anyone pressing a button: nightly backups, a sales report at 6, or a weekly clean-up. A <a class="term" href="#words" data-g="cron">scheduled job</a> runs a program at set times. The timetable is often written in a short code called <b>cron</b>, with five parts: minute, hour, day of the month, month, day of the week. A star means "every".</p>
 <p>Someone still has to check that it worked. A job that fails silently for a month is a classic problem, so good teams get an alert if it doesn't finish.</p>
 <h3>Infrastructure as code</h3>
-<p>You could build your servers by clicking around a website. But could you do it again, exactly the same, after a disaster? With <a class="term" href="#words" data-g="iac">infrastructure as code</a>, you describe what you want in a text file, and a tool such as Terraform builds it. The file is kept in Git (topic 19), so you can see who changed what, and go back.</p>
+<p>You could build your servers by clicking around a website. But could you do it again, exactly the same, after a disaster? With <a class="term" href="#words" data-g="iac">infrastructure as code</a>, you describe what you want in a text file, and a tool such as Terraform builds it. The file is kept in Git (see the Building software lesson), so you can see who changed what, and go back.</p>
 </div>
 <div style="display:grid;gap:16px">
 <div class="panel">
@@ -204,7 +204,7 @@ svg.world{width:100%;height:auto;display:block}
 <h2>CDNs: copies close to you</h2>
 <div class="two">
 <div>
-<p>A <a class="term" href="#words" data-g="cdn">CDN</a> (content delivery network) keeps copies of pictures, videos and pages on servers all over the world, called <b>edge</b> servers. You're served from the nearest one, so data travels a short distance (topic 12: distance means delay).</p>
+<p>A <a class="term" href="#words" data-g="cdn">CDN</a> (content delivery network) keeps copies of pictures, videos and pages on servers all over the world, called <b>edge</b> servers. You're served from the nearest one, so data travels a short distance (see the Networks lesson: distance means delay).</p>
 <p>When you stream a film, it very likely comes from a CDN server in or near your city, not from the company's head office. Tap a city to see the difference.</p>
 </div>
 <div class="panel">

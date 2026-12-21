@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Looking after your computer</title>
-<meta name="claude:search" content="Topic 7 of a beginner computer science course on looking after a phone or computer. You read a laptop spec sheet line by line, match ports and cables, solve mystery faults in a Fix it game, find out what is making a device slow or full, test a backup plan against a dead drive, theft and ransomware, and wipe an old device safely, then take a quiz.">
+<meta name="claude:search" content="Part of a beginner computer science course on looking after a phone or computer. You read a laptop spec sheet line by line, match ports and cables, solve mystery faults in a Fix it game, find out what is making a device slow or full, test a backup plan against a dead drive, theft and ransomware, and wipe an old device safely, then take a quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -34,14 +34,14 @@
 <link rel="stylesheet" href="assets/theme.css">
 <script src="assets/common.js"></script>
 </head>
-<body data-group="foundations">
+<body data-group="system">
 
 <header class="band"><div class="in hero">
 <div>
-<div class="tag">Computer science from scratch · Topic 7 of 25</div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Looking after your computer</h1>
 <p>Most computer trouble is one of a few ordinary things: something is <b>full</b>, something is <b>unplugged</b>, one <b>setting</b> is wrong, or an app has got stuck. You can find out which with a calm routine, and no special skill.</p>
-<p>This page uses what you learned in topics 1 to 6. Start with three common complaints. Each one is a different part running out.</p>
+<p>This page uses what you learned in the What a computer is, Maths to machine, Pixels and sound and Operating systems lessons. Start with three common complaints. Each one is a different part running out.</p>
 </div>
 <div class="stage">
 <div class="row" id="hBtns"></div>
@@ -89,7 +89,7 @@
 <h2>A calm routine for fixing anything</h2>
 <div class="two">
 <div>
-<p>People who fix computers for a living don't know every answer. They have a method for narrowing it down. It's the same idea as binary search in topic 8: each check should rule out as much as possible.</p>
+<p>People who fix computers for a living don't know every answer. They have a method for narrowing it down. It's the same idea as binary search in the Algorithms lesson: each check should rule out as much as possible.</p>
 <div id="rtStep"></div>
 </div>
 <div><div class="flow" id="rtFlow" style="margin-top:0"></div>
@@ -125,7 +125,7 @@
 <div class="cards">
 <div class="card"><h3>Full storage slows things down</h3><p>The system needs free space for updates and temporary files. Videos and unused apps are usually the biggest things to remove.</p></div>
 <div class="card"><h3>Ending an app loses unsaved work</h3><p>Wait a minute first. If it's still stuck, end it and open it again.</p></div>
-<div class="card"><h3>Ignore pop-ups that say you have a virus</h3><p>A web page can't scan your computer. Never ring the number on it. Close the tab. Topic 17 shows how these scams work.</p></div>
+<div class="card"><h3>Ignore pop-ups that say you have a virus</h3><p>A web page can't scan your computer. Never ring the number on it. Close the tab. The Security lesson shows how these scams work.</p></div>
 </div>
 </div></section>
 
@@ -178,7 +178,7 @@
 <li><b>Erase it with a factory reset.</b> Look for "Erase all content and settings", "Factory reset" or "Reset this PC, remove everything".</li>
 </ol>
 </div>
-<div class="note" style="margin-top:0"><b>Why isn't deleting enough?</b> Deleting usually removes only the entry in the list of files (topic 6). The data can stay on the drive until something writes over it, and recovery tools can sometimes find it. The device's own full erase is made for this. If a drive is broken and held private things, ask a recycler that destroys drives.</div>
+<div class="note" style="margin-top:0"><b>Why isn't deleting enough?</b> Deleting usually removes only the entry in the list of files (see the Operating systems lesson). The data can stay on the drive until something writes over it, and recovery tools can sometimes find it. The device's own full erase is made for this. If a drive is broken and held private things, ask a recycler that destroys drives.</div>
 </div>
 </div></section>
 
@@ -186,7 +186,7 @@
 <h2>"The internet isn't working"</h2>
 <p>Three questions find most faults. Each one cuts the problem in half. Answer them for a real or imagined problem.</p>
 <div class="panel"><div id="nt"></div></div>
-<p style="margin-top:14px">Topic 12 explains each part of that journey: Wi-Fi, router, DNS and server.</p>
+<p style="margin-top:14px">The Networks lesson explains each part of that journey: Wi-Fi, router, DNS and server.</p>
 </div></section>
 
 
@@ -246,7 +246,7 @@ btns("hBtns",H.map(h=>h[0]),hero);
 const S=[["Processor","8-core, up to 4.6 GHz","How fast can it work? A <b>core</b> is a worker inside the CPU, and GHz is how many billion ticks it makes a second. Compare within one brand and year. A newer chip can beat an older one with a bigger number."],
 ["Memory","16 GB RAM","How much can be open at once? This is the desk. On many thin laptops you can't add more later, so choose with care."],
 ["Storage","512 GB SSD","How much can it keep? This is the cupboard. The system takes some of it, so you never get the full number for your own files."],
-["Screen","14-inch, 1920 × 1200","How big and how sharp? The two numbers are pixels across and down (topic 5)."],
+["Screen","14-inch, 1920 × 1200","How big and how sharp? The two numbers are pixels across and down (see the Pixels and sound lesson)."],
 ["Battery","55 Wh, up to 12 hours","How long away from a socket? \"Up to\" was measured doing light work. Expect less with video calls or a bright screen."],
 ["Ports","2 × USB-C, 1 × USB-A, HDMI","What can I plug in? Check this against the things you already own."],
 ["Wireless","Wi-Fi 6E, Bluetooth 5.3","How does it connect without cables? A higher Wi-Fi number is newer. You only get the extra speed if your router supports it too."]];
@@ -294,7 +294,7 @@ $("fxAns").addEventListener("click",e=>{const b=e.target.closest("button");if(b)
 $("fxMsg").addEventListener("click",e=>{if(e.target.closest("[data-again]")){P.fs[P.fx]={c:[],a:null};fx(P.fx)}});
 
 /* file types */
-const X=[["report.docx","docx","A <b>Word document</b>. Text you can edit. Word, Google Docs and Pages can open it."],["ticket.pdf","pdf","A <b>PDF</b>. It looks the same on every device, so it's good for tickets, forms and printing."],["beach.jpg","jpg","A <b>photo</b>, squeezed small by throwing away detail you hardly notice (topic 5)."],["logo.png","png","A <b>picture</b> with nothing thrown away. Good for screenshots and drawings."],["budget.xlsx","xlsx","A <b>spreadsheet</b> from Excel. Google Sheets and Numbers can open it too."],["photos.zip","zip","A <b>zipped folder</b>: many files squeezed into one. Open it, then use Extract to take the files out."],["setup.exe","exe","A <b>Windows program</b>. Opening it runs it. Only open one if you went looking for it on the maker's own site."],["invoice.pdf.exe","exe","<b class=\"no\">A trap.</b> Only the last part counts, so this is a program made to look like a PDF. Delete it."]];
+const X=[["report.docx","docx","A <b>Word document</b>. Text you can edit. Word, Google Docs and Pages can open it."],["ticket.pdf","pdf","A <b>PDF</b>. It looks the same on every device, so it's good for tickets, forms and printing."],["beach.jpg","jpg","A <b>photo</b>, squeezed small by throwing away detail you hardly notice (see the Pixels and sound lesson)."],["logo.png","png","A <b>picture</b> with nothing thrown away. Good for screenshots and drawings."],["budget.xlsx","xlsx","A <b>spreadsheet</b> from Excel. Google Sheets and Numbers can open it too."],["photos.zip","zip","A <b>zipped folder</b>: many files squeezed into one. Open it, then use Extract to take the files out."],["setup.exe","exe","A <b>Windows program</b>. Opening it runs it. Only open one if you went looking for it on the maker's own site."],["invoice.pdf.exe","exe","<b class=\"no\">A trap.</b> Only the last part counts, so this is a program made to look like a PDF. Delete it."]];
 function ex(i){P.ex=i;pick("exBtns",i);const [n,e,t]=X[i];$("exName").innerHTML=esc(n.slice(0,-e.length))+`<i>${e}</i>`;$("exMsg").innerHTML=t}
 btns("exBtns",X.map(x=>x[0]),ex);
 

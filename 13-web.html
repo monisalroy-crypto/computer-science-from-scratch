@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How a web page is built</title>
-<meta name="claude:search" content="Topic 13 of a beginner computer science course on how web pages are built, with a plain-language glossary. You edit HTML and CSS in a live editor and see the page and its DOM tree update, toggle the three layers of a page on and off, click a button wired up with JavaScript, step through what a browser does after it receives a page, see how cookies keep you logged in, and test colour contrast for accessibility, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course on how web pages are built, with a plain-language glossary. You edit HTML and CSS in a live editor and see the page and its DOM tree update, toggle the three layers of a page on and off, click a button wired up with JavaScript, step through what a browser does after it receives a page, see how cookies keep you logged in, and test colour contrast for accessibility, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -30,7 +30,7 @@ input[type=color]{width:60px;height:44px;padding:2px}
 
 <header class="band"><div class="in hero">
 <div>
-<div class="tag">Computer science from scratch · Topic 13 of 25</div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>How a web page is built</h1>
 <p>Every web page, including this one, is made of three kinds of code, each with one job:</p>
 <ul>
@@ -57,7 +57,7 @@ input[type=color]{width:60px;height:44px;padding:2px}
 
 <section class="band pale" id="journey"><div class="in">
 <h2>What your browser does with a page</h2>
-<p>Topic 12 followed a request to the server and back. Here's what happens after the HTML arrives.</p>
+<p>The Networks lesson followed a request to the server and back. Here's what happens after the HTML arrives.</p>
 <div class="flow" id="jFlow"></div>
 <div id="jStep"></div>
 </div></section>
@@ -127,11 +127,11 @@ input[type=color]{width:60px;height:44px;padding:2px}
 <h2>JavaScript: making pages react</h2>
 <div class="two">
 <div>
-<p>JavaScript is a full programming language (you used it in topic 9's playground) built into every browser. Its main jobs on a page:</p>
+<p>JavaScript is a full programming language built into every browser. It has the variables, loops and functions you met in Python, with different punctuation. Its main jobs on a page:</p>
 <ul>
 <li><b>Listen for events:</b> a click, a key press, scrolling.</li>
 <li><b>Change the DOM:</b> add, remove or edit elements without reloading the page.</li>
-<li><b>Talk to servers:</b> fetch fresh data, often written as JSON, a text format that's the next topic, and show it.</li>
+<li><b>Talk to servers:</b> fetch fresh data, often written as JSON, a text format that has the next lesson to itself, and show it.</li>
 </ul>
 <pre><span class="k">const</span> btn = document.querySelector(<span class="s">"#likeBtn"</span>);
 <span class="k">let</span> likes = <span class="n">0</span>;
@@ -153,7 +153,7 @@ btn.addEventListener(<span class="s">"click"</span>, () =&gt; {
 <h2>Front end and back end</h2>
 <div class="two">
 <div>
-<p>The <a class="term" href="#words" data-g="frontend">front end</a> is everything that runs in your browser: HTML, CSS and JavaScript. The <b>back end</b> runs on the server: code (often Python, JavaScript, Java, Go or PHP) that checks logins, reads the database (topic 15) and builds responses.</p>
+<p>The <a class="term" href="#words" data-g="frontend">front end</a> is everything that runs in your browser: HTML, CSS and JavaScript. The <b>back end</b> runs on the server: code (often Python, JavaScript, Java, Go or PHP) that checks logins, reads the database (see the Databases lesson) and builds responses.</p>
 <ul>
 <li>A <b>static</b> site sends the same files to everyone, like this one. Simple, fast and cheap to host.</li>
 <li>A <b>dynamic</b> site builds pages per person: your feed, your basket, your inbox.</li>
@@ -178,9 +178,9 @@ btn.addEventListener(<span class="s">"click"</span>, () =&gt; {
 <p>When you log in, the server sends a small <a class="term" href="#words" data-g="cookie">cookie</a>: a name and value your browser stores and sends back with every later request to that site. Usually it's a random <b>session ID</b>, like a cloakroom ticket. The server looks it up to know who you are.</p>
 <ul>
 <li><b>First-party cookies</b> come from the site you're visiting: logins, baskets, settings.</li>
-<li><b>Third-party cookies</b> come from other companies whose code is embedded in the page, often advertisers. They can follow you across many sites to build a profile. That's what many cookie banners are about (more in topic 25).</li>
+<li><b>Third-party cookies</b> come from other companies whose code is embedded in the page, often advertisers. They can follow you across many sites to build a profile. That's what many cookie banners are about (more in the Society lesson).</li>
 </ul>
-<p>Pages can also keep data in the browser with <b>local storage</b>. This site uses it to remember which topics you've visited, and it never leaves your device.</p>
+<p>Pages can also keep data in the browser with <b>local storage</b>. This site uses it to remember which lessons you've visited, and it never leaves your device.</p>
 </div>
 <div class="panel">
 <div class="cookie" id="ckPic"></div>
@@ -216,7 +216,7 @@ btn.addEventListener(<span class="s">"click"</span>, () =&gt; {
 <div class="cards">
 <div class="card"><h3>View source</h3><p>Right-click a page and choose "View page source", or open developer tools (F12 on most desktop browsers), to see its HTML, CSS and network requests.</p></div>
 <div class="card"><h3>Frameworks</h3><p>Big sites often use libraries like React, Vue or Angular to build complex front ends from reusable pieces.</p></div>
-<div class="card"><h3>Hosting</h3><p>A static site can be hosted cheaply on services like GitHub Pages or a cloud storage bucket behind a CDN (topic 16).</p></div>
+<div class="card"><h3>Hosting</h3><p>A static site can be hosted cheaply on services like GitHub Pages or a cloud storage bucket behind a CDN (see the Cloud lesson).</p></div>
 <div class="card"><h3>Learn by building</h3><p>Make one page about something you like. Add a stylesheet. Add one button with JavaScript. Then publish it.</p></div>
 </div>
 </div></section>
@@ -277,18 +277,18 @@ function demo(){const css=$("lCss").checked,js=$("lJs").checked;P.l=[css,js];
 /* journey */
 const JF=[["Receive HTML","Text arrives"],["Build DOM","Tree of elements"],["Fetch extras","CSS, JS, images"],["Apply CSS","Work out styles"],["Layout","Sizes and positions"],["Paint","Pixels on screen"],["Run JS","Listen for clicks"]];
 const JS=[
- {t:"The HTML file arrives over HTTPS (topic 12). It's just text."},
+ {t:"The HTML file arrives over HTTPS (see the Networks lesson). It's just text."},
  {t:"The browser <b>parses</b> it (reads it and works out its structure) into the <b>DOM</b>: a tree of elements, from &lt;html&gt; down to each paragraph."},
- {t:"It spots links to other files: stylesheets, scripts, images, fonts. It requests each one, often several at once, many from a CDN (topic 16)."},
+ {t:"It spots links to other files: stylesheets, scripts, images, fonts. It requests each one, often several at once, many from a CDN (see the Cloud lesson)."},
  {t:"It matches every CSS rule to the elements it selects, working out each element's final colour, font and size."},
  {t:"<b>Layout:</b> it calculates where every box goes for this screen width. Resize the window and it does this again."},
- {t:"<b>Paint:</b> it turns the boxes, text and images into pixels (topic 5), usually with help from the graphics chip."},
+ {t:"<b>Paint:</b> it turns the boxes, text and images into pixels (see the Pixels and sound lesson), usually with help from the graphics chip."},
  {t:"JavaScript runs, attaching event listeners. When you click, scripts can change the DOM, and the browser re-does layout and paint for the parts that changed. All of this often takes well under a second."}];
 stepper("jStep",JS,(k,i)=>{$("jFlow").innerHTML=JF.map((f,j)=>`<div class="box${j==i?" h":j<i?" d":""}"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("")},{auto:true});
 
 /* editor */
 const EX={
- "Profile":['<h1>Sam Lee</h1>\n<p class="tagline">Learning computer science</p>\n<ul>\n  <li>Topic 13: the web</li>\n  <li>Next: databases</li>\n</ul>\n<a href="#">Say hello</a>','h1 { color: #1240e0; font-family: sans-serif; }\n.tagline { color: gray; font-style: italic; }\nli { margin-bottom: 4px; }\na { background: #ffcc00; padding: 6px 10px; border-radius: 6px; }'],
+ "Profile":['<h1>Sam Lee</h1>\n<p class="tagline">Learning computer science</p>\n<ul>\n  <li>Today: the web</li>\n  <li>Next: databases</li>\n</ul>\n<a href="#">Say hello</a>','h1 { color: #1240e0; font-family: sans-serif; }\n.tagline { color: gray; font-style: italic; }\nli { margin-bottom: 4px; }\na { background: #ffcc00; padding: 6px 10px; border-radius: 6px; }'],
  "Card":['<div class="card">\n  <h2>Lemon cake</h2>\n  <p>Fresh today. Only <b>£3</b>.</p>\n  <button>Add to basket</button>\n</div>','.card { border: 2px solid #ccc; border-radius: 12px; padding: 16px; max-width: 260px; font-family: sans-serif; }\nh2 { margin-top: 0; }\nbutton { background: #0b7a3e; color: white; border: none; padding: 10px; border-radius: 8px; }'],
  "Blank":['<h1>Hello!</h1>\n<p>Edit me.</p>','body { font-family: sans-serif; }']};
 const root=$("ePrev").attachShadow({mode:"open"});
