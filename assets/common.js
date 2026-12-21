@@ -17,7 +17,11 @@ const PARTS=[
 const TOPICS=[
  ["01-what-is-a-computer.html","What a computer is","The big picture: input, processing, memory, output.","Sort everyday things into input, processing, memory and output.","foundations"],
  ["computational-thinking.html","Computational thinking","How to turn a messy problem into steps that a computer could follow.","Plan a party in pieces, guide a robot, trace a flowchart.","foundations"],
- ["02-04-math-to-machine.html","From maths to machine","Binary, electricity, transistors, logic gates and the CPU, step by step.","Flip switches, build logic gates and an adder, and step a tiny CPU.","physical"],
+ ["binary-and-logic.html","Binary and logic","How computers count with 0 and 1, and how true-or-false rules become wiring and code.","Light bulbs to make numbers, and see one rule as a circuit, a gate and an if.","foundations"],
+ ["maths-you-use.html","Maths you actually use","Clock maths, doubling, groups and one-way sums, all in pictures.","Turn a clock, sort friends into groups, and share a secret in public.","foundations"],
+ ["electricity.html","Electricity and switches","How electricity carries a 0 or a 1, and how a transistor works.","Save an LED from burning out, and add noise until the bits fail.","physical"],
+ ["electronics.html","Electronics in the real world","How a small computer senses things and controls lights, locks and motors.","Connect a lock safely, turn heat into a number, and tune a thermostat.","physical"],
+ ["gates-to-cpu.html","Gates to CPU","How logic gates stack up into a working computer.","Build an adder and step a tiny CPU through a program.","physical"],
  ["05-media.html","Pixels, sound and compression","How text, pictures and sound become numbers, and how files shrink.","See emoji as bytes, paint pixels, sample a sound wave, squeeze files.","physical"],
  ["06-operating-systems.html","Operating systems","How Windows, macOS, Android and Linux run everything else.","Juggle apps on a CPU, manage memory and files, try the command line.","system"],
  ["looking-after.html","Looking after your computer","Spec sheets, backups and a calm way to fix things.","Solve mystery faults, read a spec sheet, test a backup plan against a fire.","system"],

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electricity and switches</title>
+<meta name="claude:search" content="Part of a beginner computer science course: the small amount of electricity you need to understand a computer. You slide a resistor to dim or save an LED, add noise to a signal until its bits can no longer be read, switch two kinds of transistor on and off, see why chips get hot, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+input[type=range]{width:100%}.mono{font-family:var(--mono)}
+:root{--sky:#9fd8ff}
+/* hero + ladder */
+.ladder{display:grid;gap:5px}
+.ladder a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;align-items:center;text-decoration:none;border-radius:10px;padding:7px 12px;background:#2a2c35;color:#fff;border:2px solid transparent;font-size:15px;min-height:40px}
+.ladder a b{font:700 18px Gabarito,Figtree,sans-serif}
+.ladder a span{font-size:13px;color:#c4d1ff;text-align:right}
+.ladder a:hover{border-color:#fff}
+.ladder a.math{background:var(--hi);color:#0b0d14;border-color:#0b0d14}.ladder a.math span{color:#3b3000}
+.ladder a.phys{background:var(--sky);color:#0b0d14;border-color:#0b0d14}.ladder a.phys span{color:#0d3a55}
+.ladder a.meet{outline:3px dashed #fff;outline-offset:2px}
+.ladder a.now{border-color:#fff;box-shadow:0 0 0 3px #fff inset}
+.legs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px}
+.legs>div{display:grid;gap:5px}
+.legs h4{margin:4px 0 0;font:600 13px Figtree,sans-serif;color:#dfe6ff;text-align:center}
+.legs a{grid-template-columns:2.2em minmax(0,1fr)}.legs a span{grid-column:2;text-align:left}
+@media(max-width:480px){.ladder a span{display:none}}
+/* ladder check */
+.check{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:0;border:2px solid var(--blue);border-radius:14px;overflow:hidden;margin:6px 0 18px;background:var(--card)}
+.check>div{padding:10px 14px;font-size:15px}
+.check .no{background:var(--fill);color:#fff;font:700 28px Gabarito,Figtree,sans-serif;display:grid;place-items:center;align-content:center;min-width:2.4em}
+.check .no small{display:block;font:600 11px Figtree,sans-serif;text-align:center}
+.check b{display:block;font-size:13px;color:var(--soft)}
+.check>div+div+div{border-left:2px solid var(--line)}
+@media(max-width:640px){.check{grid-template-columns:auto minmax(0,1fr)}.check .no{grid-row:span 2}.check>div+div+div{border-left:0;border-top:2px solid var(--line)}}
+/* bits */
+.bulbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:10px 0}
+.bulb{display:grid;justify-items:center;gap:2px;padding:8px 2px;border-radius:12px;min-height:84px}
+.bulb i{width:clamp(26px,6vw,40px);height:clamp(26px,6vw,40px);border-radius:50%;border:2px solid var(--edge);background:var(--card);transition:background .2s,box-shadow .2s}
+.bulb.lit i{background:var(--hi);box-shadow:0 0 18px var(--hi)}
+.bulb small{font-size:12px;color:var(--soft);font-weight:600}
+.bulb b{font:700 18px Gabarito,Figtree,sans-serif}
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-top:12px}
+.reads div{background:var(--pale);border-radius:12px;padding:10px 12px}
+.reads b{display:block;font:700 26px Gabarito,Figtree,sans-serif;color:var(--blue);overflow-wrap:anywhere}
+.reads span{font-size:13px;color:var(--soft)}
+.swatch{display:inline-block;width:1.2em;height:1.2em;border-radius:4px;border:1px solid var(--edge);vertical-align:-3px}
+/* toggles */
+.tog{min-width:92px}
+.tog.on{background:var(--hi);color:#0b0d14;border-color:#0b0d14}
+.lamp{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;border:2px solid var(--edge);font:700 26px Gabarito,Figtree,sans-serif;background:var(--card);transition:background .2s,box-shadow .2s}
+.lamp.on{background:var(--hi);color:#0b0d14;box-shadow:0 0 24px var(--hi)}
+.lamp.q{background:var(--bad);color:var(--bg)}
+.tt td,.tt th{text-align:center}
+.tt tr.cur td{background:var(--hi);color:#0b0d14;font-weight:700}
+.tt tr.seen td:last-child{font-weight:700}
+svg.circ{width:100%;max-width:460px;height:auto;display:block;color:var(--ink)}
+.wire{stroke:currentColor;stroke-width:4;fill:none}
+.wire.live{stroke:var(--blue)}
+/* noise */
+.volts{display:grid;grid-template-columns:3em minmax(0,1fr);gap:6px;margin-top:12px}
+.vaxis{position:relative;height:220px;font-size:12px;color:var(--soft)}
+.vaxis span{position:absolute;right:4px;transform:translateY(50%)}
+.vplot{position:relative;height:220px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;padding:0 6px;align-items:end}
+.zone{position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,#c2261b33 0 8px,transparent 8px 16px);border-block:2px dashed var(--bad);pointer-events:none}
+.vbar{position:relative;background:var(--blue);border-radius:6px 6px 0 0;transition:height .25s}
+.vbar.bad{background:var(--bad)}
+.vlab{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;padding:4px 6px 0;margin-left:calc(3em + 6px);text-align:center;font-size:13px}
+.vlab b{display:block;font:700 18px Gabarito,Figtree,sans-serif}
+.vlab .bad{color:var(--bad)}
+/* transistor */
+.tx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px}
+@media(max-width:520px){.tx{grid-template-columns:minmax(0,1fr)}}
+.tx .card h3{display:flex;justify-content:space-between;gap:8px}
+.state{font:700 16px Figtree,sans-serif;padding:2px 10px;border-radius:8px}
+.state.on{background:var(--good);color:var(--bg)}.state.off{background:var(--pale);color:var(--soft)}
+svg.mos{width:100%;height:auto;display:block}
+/* gates */
+.gpick{display:flex;flex-wrap:wrap;gap:6px}
+svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.facts span{background:var(--pale);border-radius:8px;padding:6px 10px;font-size:14px}
+.facts b{font-family:Gabarito,Figtree,sans-serif}
+.fade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:760px){.fade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fade div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.fade svg{width:100%;height:70px;display:block;color:var(--ink)}
+.fade b{display:block;font-size:14px;margin-top:6px}
+/* adder */
+.fa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;direction:ltr}
+.fabox{border:1px solid var(--edge);border-radius:12px;padding:8px;text-align:center;background:var(--card);transition:background .25s}
+.fabox.done{background:var(--pale)}
+.fabox.now{background:var(--hi);color:#0b0d14}
+.fabox small{display:block;font-size:12px;color:inherit;opacity:.75}
+.fabox .bits{font:700 18px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.fabox .sum{font:700 28px Gabarito,Figtree,sans-serif}
+@media(max-width:560px){.fa{gap:4px}.fabox{padding:6px 2px}.fabox .bits{font-size:14px}.fabox .sum{font-size:22px}.fabox small{font-size:11px}}
+.cflow{font-size:13px;color:var(--soft);text-align:center;margin-top:4px}
+.result{font:700 clamp(22px,4vw,30px) Gabarito,Figtree,sans-serif;color:var(--blue);margin-top:12px}
+/* alu */
+.alu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:520px){.alu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.alu div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:var(--card);opacity:.75;transition:opacity .2s}
+.alu div.pick{opacity:1;border-color:var(--blue);background:var(--pale)}
+.alu b{display:block;font:700 20px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.flags{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.flag{display:grid;justify-items:center;gap:4px;font-size:13px;text-align:center;width:84px}
+.flag .lamp{width:48px;height:48px;font-size:18px}
+.flag button{min-height:36px;padding:4px 8px;font-size:13px}
+.verdict{min-height:1.6em;font-weight:600}
+/* memory */
+.wave{display:grid;grid-template-columns:4.5em repeat(10,minmax(0,1fr));gap:3px;font-size:13px;align-items:center;margin-top:12px}
+.wave .c{height:26px;border-radius:4px;background:var(--pale);display:grid;place-items:center;font-weight:700}
+.wave .c.h{background:var(--fill);color:#fff}
+.wave .c.k{background:var(--hi);color:#0b0d14}
+.grid4{display:grid;grid-template-columns:4em repeat(4,minmax(0,1fr));gap:6px;margin-top:12px;max-width:420px}
+.grid4 span{font-size:13px;color:var(--soft);text-align:center;align-self:center}
+.grid4 i{height:38px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.grid4 i.r{border-color:var(--blue);background:var(--pale)}
+.grid4 i.x{background:var(--hi);border-color:#0b0d14}
+.grid4 span.on{color:var(--blue);font-weight:700}
+/* cpu */
+.cpu{display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);gap:8px;margin-top:12px}
+.cpu .col{display:grid;gap:8px}
+.blk{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);transition:background .2s,border-color .2s}
+.blk small{display:block;font-size:12px;color:var(--soft);font-weight:600}
+.blk b{font:700 16px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.blk em{font-style:normal;font-size:13px;color:var(--soft);margin-left:6px}
+.blk.out{background:var(--hi);border-color:#0b0d14;color:#0b0d14}.blk.out small,.blk.out em{color:#0b0d14}
+.blk.in{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue) inset}
+.bus{border-radius:12px;background:var(--pale);border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:8px;transition:background .2s}
+.bus.live{background:var(--hi);color:#0b0d14;border-color:#0b0d14}
+.bus b{font:700 15px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;writing-mode:vertical-rl}
+.sigs{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.sigs span{font:600 13px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;padding:4px 7px;border-radius:6px;background:var(--pale);color:var(--soft)}
+.sigs span.on{background:var(--fill);color:#fff}
+.ram td{font-size:14px;padding:5px 8px}.ram td.mono{white-space:nowrap}
+.ram tr.mar td{background:var(--hi);color:#0b0d14}
+.ram tr.pc td:first-child{box-shadow:inset 5px 0 0 var(--blue)}
+.say{font-size:17px;min-height:3.2em;margin-top:10px}
+@media(max-width:560px){.cpu{grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr)}.blk b{font-size:14px}.blk em{display:none}}
+/* pipeline + pyramid */
+.pipe{display:grid;gap:3px;margin-top:10px}
+.pipe div{display:grid;gap:3px}
+.pipe i{font-style:normal;height:30px;border-radius:5px;display:grid;place-items:center;font:700 13px Figtree,sans-serif;background:var(--pale);color:var(--soft)}
+.pipe i.s{background:var(--fill);color:#fff}
+.lat{display:grid;gap:8px;margin-top:12px}
+.lat button{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;text-align:left;font-weight:600;border-color:var(--line);padding:6px 10px}
+.lat button.on{background:var(--pale);color:var(--ink);border-color:var(--blue)}
+.lat .track{background:var(--pale);border-radius:6px;height:26px;position:relative;overflow:hidden}
+.lat button.on .track{background:var(--card)}
+.lat .fill{height:100%;background:var(--blue);border-radius:6px;transition:width .4s}
+.lat em{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;background:var(--card);padding:1px 6px;border-radius:5px}
+.wait{font:700 clamp(20px,3.4vw,28px) Gabarito,Figtree,sans-serif;color:var(--blue);min-height:2.4em;margin-top:12px}
+@media(max-width:560px){.lat button{grid-template-columns:minmax(0,1fr)}}
+/* code panels */
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:460px){.panels{grid-template-columns:minmax(0,1fr)}}
+.panels div{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);opacity:.7;transition:opacity .3s,border-color .3s}
+.panels div.show{opacity:1}
+.panels div.now{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue) inset}
+.panels small{display:block;font-size:12px;color:var(--soft);font-weight:600}
+.panels b{display:block;font:700 18px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;margin:6px 0;overflow-wrap:anywhere}
+.panels p{font-size:14px;margin:0}
+/* traces */
+.trace{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;margin-top:12px}
+@media(max-width:640px){.trace{grid-template-columns:minmax(0,1fr)}}
+.mini{display:grid;gap:3px}
+.mini span{font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--pale);color:var(--soft);transition:background .2s}
+.mini span.on{background:var(--hi);color:#0b0d14}
+@media(max-width:640px){.mini{grid-template-columns:repeat(7,minmax(0,1fr))}.mini span{text-align:center;padding:4px 0}.mini span em{display:none}}
+.mini span em{font-style:normal;font-weight:400}
+.tstep{font-size:14px;color:var(--soft)}
+.ttitle{font:700 22px Gabarito,Figtree,sans-serif;margin:4px 0 6px}
+.tlook{font:600 16px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--pale);border-radius:10px;padding:10px 12px;margin:10px 0;overflow-wrap:anywhere}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--blue)}
+.ledv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.ledv div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}.ledv b{display:block;font:700 22px var(--display)}.ledv span{font-size:14px;color:var(--soft)}
+#ledS{width:100%;height:auto}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="physical">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Electricity and switches</h1>
+<p>The Binary and logic lesson used 0 and 1 as ideas. A real computer needs them as <b>something you can touch</b>. This lesson shows how electricity carries a 0 or a 1, and how one tiny switch can flip another.</p>
+<p>You don't need to know any physics. Think of water in pipes, and you'll be most of the way there.</p>
+<div class="lvs"><a href="#ohm">Beginner</a><a href="#r3">Intermediate</a><a href="#heat">Advanced</a></div>
+</div>
+<nav class="ladder" id="ladder" aria-label="The ladder of fourteen rungs"></nav>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#ohm">Push, flow and squeeze</a><a href="#r3">3 Voltage as bits</a><a href="#r4">4 Transistors</a><a href="#heat">Why chips get hot</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="ohm"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Push, flow and squeeze</h2>
+<div class="two">
+<div>
+<p>Three words cover most of electricity:</p>
+<ul>
+<li><b><a class="term" href="#words" data-g="voltage">Voltage</a></b> is the push, like the pressure in a water pipe. It's measured in volts (V).</li>
+<li><b><a class="term" href="#words" data-g="current">Current</a></b> is how much flows. It's measured in amps (A). Small parts use thousandths of an amp, called milliamps (mA).</li>
+<li><b><a class="term" href="#words" data-g="resist">Resistance</a></b> is how hard it is to flow, like a narrow bit of pipe. It's measured in ohms (Ω).</li>
+</ul>
+<p>More push gives more flow. More squeeze gives less. That's <b>Ohm's law</b>: <code>voltage = current × resistance</code>.</p>
+<p>Below is a small light called an <a class="term" href="#words" data-g="led">LED</a>, with a <a class="term" href="#words" data-g="resistor">resistor</a> to protect it. <b>Try it:</b> slide the resistance down and watch the current climb.</p>
+</div>
+<div class="panel">
+<svg id="ledS" viewBox="0 0 360 170" role="img"></svg>
+<div class="ledv" id="ledV"></div>
+<label for="ledR"><b>Resistor:</b> <span id="ledRV"></span></label><input type="range" id="ledR" min="0" max="100" value="55">
+<p class="msg" id="ledM" aria-live="polite" style="margin-top:10px"></p>
+</div>
+</div>
+<div class="note"><b>Stay safe.</b> Projects that run from small batteries or a USB cable are fine for beginners. Never open or wire anything that plugs into the wall. Mains electricity can kill.</div>
+</div></section>
+
+<section class="band" id="r3"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Computers use voltage <em>ranges</em>, not exact voltages, for 0 and 1</h2>
+<div class="check"><div class="no"><small>Rung</small>3</div><div><b>Built from ▼</b>Basic physics, the second leg of the ladder. It gives Rung 1's 0s and 1s a physical form.</div><div><b>Used by ▲</b>Rung 4, because a transistor is a switch controlled by voltage, and every rung above, because every bit is a voltage on a wire.</div></div>
+<div class="two">
+<div>
+<p><a class="term" href="#words" data-g="voltage">Voltage</a> is electrical "pressure", like water pressure in a pipe. <a class="term" href="#words" data-g="current">Current</a> is the flow, like how much water moves. <a class="term" href="#words" data-g="resist">Resistance</a> is a narrow bit of pipe. <a class="term" href="#words" data-g="ground">Ground</a> is 0 volts, the reference everything is measured from. A <a class="term" href="#words" data-g="circuit">circuit</a> is a complete loop: an open switch is a gap (0), a closed one lets current flow (1).</p>
+<p>Real signals wobble. So in classic 5-volt logic (called TTL), a <b>sender</b> must put out at least 2.7 V for a 1 and at most 0.4 V for a 0. A <b>receiver</b> reads 2.0 V or more as 1 and 0.8 V or less as 0. Anything in between is a <b>forbidden zone</b>.</p>
+<p>The gaps between what senders promise and receivers need are <b>noise margins</b>: 0.7 V on the high side and 0.4 V on the low side. And every gate sends out a fresh, clean signal, so noise gets cleaned up at every step instead of piling up. That is the main reason computers are digital.</p>
+<p class="muted">Today's chips run on much lower voltages than 5 V, but the idea of bands with a forbidden zone is the same.</p>
+</div>
+<div class="panel">
+<h3>Add noise to the signal</h3>
+<p class="muted">The sender sends the bits 1 0 1 1 0 0 1 0 (as 3.4 V and 0.2 V, example values inside the allowed bands). The striped band is the receiver's forbidden zone.</p>
+<label for="noise"><b>Noise:</b> up to ±<span id="nv">0.0</span> V</label>
+<input type="range" id="noise" min="0" max="2" step="0.05" value="0">
+<div class="volts"><div class="vaxis" id="vaxis"></div><div class="vplot" id="vplot"></div></div>
+<div class="vlab" id="vlab"></div>
+<p class="verdict" id="nmsg" aria-live="polite" style="margin-top:10px"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="r4"><div class="in">
+<h2>The switch shrank from a clicking relay to billions of specks of silicon</h2>
+<div class="check"><div class="no"><small>Rung</small>4</div><div><b>Built from ▼</b>Rung 3. A transistor is silicon treated so that a voltage on one terminal controls the current through the other two.</div><div><b>Used by ▲</b>Rung 5, where transistors are wired in small groups to make logic gates.</div></div>
+<div class="two">
+<div>
+<p>Computers have always been built from switches that electricity can flip. Only the material changed, and each step made the switch smaller, faster and cooler.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Year</th><th>Switch</th><th>What happened</th></tr></thead>
+<tbody>
+<tr><td>1937</td><td>Relay</td><td>An electromagnet pulls a metal contact. Shannon shows relay circuits can do logic.</td></tr>
+<tr><td>1946</td><td>Vacuum tube</td><td>ENIAC uses more than 17,000 glass tubes and weighs about 30 tons.</td></tr>
+<tr><td>Dec 1947</td><td>Transistor</td><td>The first one works at Bell Labs, on a slab of germanium.</td></tr>
+<tr><td>1958–59</td><td>Integrated circuit</td><td>Kilby, then Noyce, put several parts on one piece; Noyce's silicon approach can be mass-produced.</td></tr>
+<tr><td>1959–60</td><td>MOS transistor</td><td>Atalla and Kahng build the type used today.</td></tr>
+<tr><td>1963</td><td>CMOS</td><td>Pairs of opposite transistors that use almost no power when idle.</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">The key idea: <b>a switch flipped by electricity can be flipped by another switch's output.</b> Switches can control switches. That's what makes logic gates possible.</p>
+<p><a class="term" href="#words" data-g="semi">Silicon</a> conducts poorly on its own. <b>Doping</b> mixes in a little of another element. Phosphorus adds spare electrons (n-type); boron leaves gaps called holes (p-type). Sandwiching one type between two regions of the other makes a transistor.</p>
+</div>
+<div class="panel">
+<h3>Two kinds of transistor</h3>
+<p>Today's transistor (a MOSFET) has a <b>source</b>, a <b>drain</b>, and a <b>gate</b> sitting on a thin insulator between them. A voltage on the gate opens or closes a channel between source and drain, like a drawbridge. <b>NMOS</b> turns on with a 1. <b>PMOS</b> is its mirror twin and turns on with a 0.</p>
+<div class="row"><button class="tog" id="gv">Gate voltage: 0 (low)</button></div>
+<div class="tx" id="tx"></div>
+<p class="muted" style="margin-top:10px">Simplified pictures. On diagrams, PMOS gets a small circle (a "bubble") on its gate, and a bubble always means "inverted".</p>
+</div>
+</div>
+<div class="cards">
+<div class="card"><h3>How many switches on one chip?</h3><p><b>Apple M4 (2024):</b> 28 billion.<br><b>NVIDIA Blackwell (2024):</b> 208 billion.<br><b>NVIDIA Rubin (announced Jan 2026):</b> about 336 billion.<br><b>Apple M5 (Oct 2025):</b> Apple hasn't published a count.</p></div>
+<div class="card"><h3>"3 nm" isn't a size</h3><p>Chips are printed onto silicon wafers with light, layer by layer. Factory names like "3 nm" stopped matching any real measurement in the mid-1990s. Treat them as labels for "newer generation".</p></div>
+<div class="card"><h3>Why chips get hot</h3><p>Every switch flip moves a little charge and makes heat. Since about 2005–2007, heat has kept clock speeds around 4–6 GHz, so chips added more cores instead. Moore's law (doubling about every two years) is slowing, not cleanly dead.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="heat"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Why chips get hot, and why that matters</h2>
+<div class="two">
+<div>
+<p>Each time a transistor switches, it fills or empties a tiny store of charge, and that energy ends up as heat. One flip is nothing. Billions of transistors flipping billions of times a second is a lot.</p>
+<p>A common rule for this kind of heat is: <b>voltage × voltage × speed</b>. Because voltage counts twice, lowering it a little saves more than slowing down a little. Try both.</p>
+<label for="htV"><b>Voltage:</b> <span id="htVV"></span></label><input type="range" id="htV" min="60" max="140" value="100">
+<label for="htF"><b>Clock speed:</b> <span id="htFV"></span></label><input type="range" id="htF" min="50" max="200" value="100">
+</div>
+<div class="panel"><div class="big"><div><b id="htO"></b><span>heat, compared with the starting point</span></div><div><b id="htS"></b><span>speed, compared with the starting point</span></div></div><p class="msg" id="htM" aria-live="polite" style="margin-top:12px"></p></div>
+</div>
+<h3 style="margin-top:26px">What designers trade</h3>
+<table class="stack"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>Lower the voltage</td><td>Less heat, longer battery life</td><td>Smaller safety cushions, so noise matters more</td></tr>
+<tr><td>Raise the clock speed</td><td>Each job finishes sooner</td><td>More heat, and often a higher voltage to keep up</td></tr>
+<tr><td>Add more cores</td><td>More work at once without a faster clock</td><td>Only helps when the work can be shared out</td></tr>
+<tr><td>Switch off idle parts</td><td>Saves power that would leak away</td><td>They take a moment to wake up</td></tr>
+</tbody></table>
+<p style="margin-top:14px">This is why a phone slows down when it gets hot. It lowers its own speed and voltage to cool off.</p>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law/all">SparkFun, voltage, current, resistance and Ohm's law</a>; <a href="https://learn.sparkfun.com/tutorials/logic-levels">SparkFun, logic levels</a>; <a href="https://www.computerhistory.org/siliconengine/">Computer History Museum, the silicon engine</a>; Apple and NVIDIA announcements for the transistor counts; <a href="https://spectrum.ieee.org/">IEEE Spectrum</a> on the names of chip generations. The LED numbers use a 5 V supply and a red LED that takes about 2 V.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"electricity.html",
+gl:[
+["voltage", "Voltage", "Electrical \"pressure\" pushing charge along a wire, in volts (V).", "Water pressure in a pipe.", "A phone battery is about 3.7 V."],
+["current", "Current", "The flow of electric charge, in amps (A).", "How much water flows through the pipe.", "A switch closed: current flows."],
+["resist", "Resistance", "How much something resists current, in ohms (Ω).", "A narrow section of pipe.", "Ohm's law: R = V / I."],
+["resistor","Resistor","A small part that limits how much current can flow.","A narrow section of pipe.","A 220 Ω resistor in front of an LED."],
+["led","LED","A part that lights up when a small current flows through it. Short for light-emitting diode.","A tiny lamp that's easily overfed.","The charging light on a phone cable."],
+["ground", "Ground", "The 0-volt reference point every voltage is measured from.", "Sea level, which heights are measured from.", "A battery's negative end."],
+["circuit", "Circuit", "A closed loop that current can flow around.", "A racetrack with no gap.", "Battery, switch, bulb, back to battery."],
+["semi", "Semiconductor", "A material, usually silicon, that can be tuned to conduct or not.", "A tap that can be opened or closed.", "Silicon with a little boron or phosphorus mixed in."],
+["transistor", "Transistor", "A tiny switch turned on and off by a voltage, not a finger.", "A light switch flipped by electricity.", "NMOS: on when its gate is 1."],
+["gate", "Logic gate", "A tiny circuit with 1–2 bits in and 1 bit out, following one fixed rule.", "A tiny decision-maker that always follows its rule.", "AND, OR, NOT, NAND, XOR."],
+["clock", "Clock", "A signal that ticks on and off steadily to keep every part in step.", "A metronome, or a conductor's baton.", "4 GHz = 4 billion ticks a second."]
+],
+quiz:[
+["In classic 5 V TTL logic, a receiver sees 1.4 V. What does it read?", ["Nothing reliable: it's in the forbidden zone", "A 1", "A 0", "The number 1.4"], 0, "0.8 V to 2.0 V is undefined."],
+["An NMOS transistor's gate is at 0. What are NMOS and PMOS doing?", ["NMOS off, PMOS on", "Both on", "NMOS on, PMOS off", "Both off"], 0, "NMOS needs a 1; PMOS turns on with a 0."],
+["Is a \"3 nm\" chip's transistor really 3 nanometres?", ["No, it's a label for a generation; real features are bigger", "Yes, exactly", "It's the width of the whole chip", "It's the length of the wires"], 0, "Node names stopped matching real sizes in the mid-1990s."],
+["In the water-pipe picture, what is voltage?",["The water","The pressure pushing it","The narrow part of the pipe","The bucket"],1,"Voltage pushes. Current flows. Resistance squeezes."],
+["The voltage stays the same and you double the resistance. What happens to the current?",["It doubles","It stays the same","It halves","It reverses"],2,"Ohm's law: current is voltage divided by resistance."],
+["Why does an LED need a resistor?",["To make it a different colour","To keep the current low enough not to burn it out","To store electricity","To connect it to Wi-Fi"],1,"Without something to limit it, far too much current flows."],
+["Why do computers read a range of voltages as 1, not one exact voltage?",["Ranges use less paper","Exact voltages are illegal","It makes the numbers bigger","Real signals wobble, and a range leaves room for that"],3,"The gap between the ranges is a safety cushion."],
+["What makes a transistor so useful?",["It shines","It's a switch that another switch's output can flip","It stores photos","It never needs power"],1,"Switches that control switches are what make logic gates possible."],
+["You lower a chip's voltage to half and keep the speed. By this lesson's rule, the heat becomes about…",["the same","half","a quarter","double"],2,"Voltage counts twice: a half times a half is a quarter."],
+["Which project is safe for a beginner?",["Rewiring a wall socket","Opening a microwave","An LED on a small battery","Repairing a plugged-in lamp"],2,"Small batteries are fine. Leave anything that plugs into the wall to a trained person."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const bin=(v,n)=>v.toString(2).padStart(n,"0"),b8=v=>{const s=bin(v,8);return s.slice(0,4)+" "+s.slice(4)};
+const clamp=v=>Math.max(0,Math.min(15,Math.round(+v||0)));
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${n}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+let st={g:"bit",bits:0,target:null,wire:"ser",A:0,B:0,noise:0,gv:0,gate:"AND",gA:0,gB:0,adA:6,adB:7,sub:0,col:0,alA:7,alB:1,c1:0,c0:0,guess:[0,0,0,0],shown:0,S:0,R:0,Q:0,D:0,FQ:0,wave:[],addr:9,cpu:0,pipe:"seq",lat:-1,pn:0,t1:0,t2:0,quiz:{}};
+
+/* the ladder joins the three lessons */
+const LAD=[[14,"Apps","a text editor","sw"],[13,"Operating system","Windows, macOS","sw"],[12,"Programming languages","x = a + b","sw"],[11,"Machine code","01 d0 = add","sw"],[10,"The whole machine","keyboard to screen","r10"],[9,"CPU","fetch, decode, execute","r9"],[8,"Memory and clock","registers, RAM","r8"],[7,"ALU","add, compare","r7"],[6,"Adders","half and full adders","r6"],[5,"Logic gates","NAND = 4 transistors","r5"],[4,"Transistors","switch flipped by voltage","r4"],[3,"Electricity","0–0.8 V reads as 0","r3"],[2,"Boolean logic","AND, OR, NOT","r2"],[1,"Binary numbers","156 = 10011100","r1"]],HOME={r1:"binary-and-logic.html",r2:"binary-and-logic.html",r3:"electricity.html",r4:"electricity.html"},MINE="electricity.html";
+const rl=(r,c="")=>{const f=HOME[r[3]]||"gates-to-cpu.html";return `<a href="${f==MINE?"":f}#${r[3]}" class="${c}${f==MINE?" now":""}"><b>${r[0]}</b>${r[1]}<span>${r[2]}</span></a>`};
+const L=n=>LAD.find(r=>r[0]==n);
+$("ladder").innerHTML=LAD.filter(r=>r[0]>=5).map(r=>rl(r,r[0]==5?"meet":"")).join("")+`<div class="legs"><div>${rl(L(2),"math")}${rl(L(1),"math")}<h4>Maths leg (ideas)</h4></div><div>${rl(L(4),"phys")}${rl(L(3),"phys")}<h4>Physics leg (stuff)</h4></div></div>`;
+
+/* LED and resistor: 5 V supply, a red LED takes about 2 V, so 3 V is left across the resistor */
+const RS=[0,47,68,100,150,220,330,470,680,1000,2200,4700];
+function led(){const R=RS[Math.round(+$("ledR").value/100*(RS.length-1))],I=R?3/R*1000:Infinity,burn=I>30,dim=Math.min(1,I/20),lit=!burn&&I>0;$("ledRV").textContent=R?`${R.toLocaleString("en-GB")} Ω`:"none";
+ $("ledS").innerHTML=`<g fill="none" stroke="currentColor" stroke-width="3"><path d="M40 60V30H130M230 30H300V62M300 104V145H40V100"/>${R?`<path d="M130 30l8-12 14 24 14-24 14 24 14-24 14 24 14-24 8 12"/>`:'<path d="M130 30H230"/>'}</g><path d="M22 66H58M30 78H50M22 88H58M30 100H50" stroke="currentColor" stroke-width="4"/><text x="66" y="88" font-size="15" fill="currentColor">5 V</text><circle cx="300" cy="83" r="${burn?20:20+dim*12}" fill="${burn?"none":"#ff3b30"}" opacity="${burn?1:.15+dim*.35}"/><circle cx="300" cy="83" r="19" fill="${burn?"#55575f":"#ff3b30"}" fill-opacity="${burn?1:.25+dim*.75}" stroke="currentColor" stroke-width="3"/><text x="262" y="126" font-size="15" text-anchor="end" fill="currentColor">${burn?"LED: burnt out":"LED"}</text><text x="180" y="62" font-size="15" text-anchor="middle" fill="currentColor">${R?R.toLocaleString("en-GB")+" Ω":"no resistor"}</text>`;
+ $("ledS").setAttribute("aria-label",`Battery, ${R?R+" ohm resistor":"no resistor"} and an LED that is ${burn?"burnt out":dim>.6?"bright":"dim"}`);
+ $("ledV").innerHTML=`<div><b>5 V</b><span>push from the supply</span></div><div><b>3 V</b><span>left after the LED takes its 2 V</span></div><div><b>${R?I.toFixed(I<10?1:0)+" mA":"far too much"}</b><span>current</span></div>`;
+ $("ledM").innerHTML=!R?'<span class="no">Nothing is holding the current back,</span> so the LED burns out almost at once.':(burn?`<span class="no">Too much.</span> `:I>=20.5?"Bright, but over the usual limit, so it won't last. ":I>8?'<span class="ok">Good.</span> ':"Safe but dim. ")+`3 V ÷ ${R} Ω = ${(I/1000).toFixed(4)} A, which is ${I.toFixed(1)} mA. An ordinary small LED is made for about 20 mA or less.`}
+$("ledR").addEventListener("input",led);
+
+/* ---------- rung 3: noise ---------- */
+const NB=[1,0,1,1,0,0,1,0],OFF=[-0.9,0.8,-0.5,-1,0.35,1,-0.7,0.6],VMAX=5;
+$("vaxis").innerHTML=[0,0.8,2,2.7,5].map(v=>`<span style="bottom:${v/VMAX*100}%">${v} V</span>`).join("");
+function paintNoise(){
+ const a=st.noise;$("nv").textContent=a.toFixed(2);$("noise").value=a;
+ let bad=0,und=0;
+ const r=NB.map((b,i)=>{let v=(b?3.4:0.2)+OFF[i]*a;v=Math.max(0,Math.min(VMAX,v));const rd=v>=2?1:v<=0.8?0:null;if(rd===null)und++;else if(rd!==b)bad++;return [v,rd,b]});
+ $("vplot").innerHTML=`<div class="zone" style="bottom:${0.8/VMAX*100}%;height:${1.2/VMAX*100}%"></div>`+r.map(([v,rd,b])=>`<div class="vbar${rd!==b?" bad":""}" style="height:${Math.max(1,v/VMAX*100)}%" title="${v.toFixed(2)} V"></div>`).join("");
+ $("vlab").innerHTML=r.map(([v,rd,b])=>`<div class="${rd!==b?"bad":""}"><b>${rd===null?"?":rd}</b>${v.toFixed(1)} V</div>`).join("");
+ $("nmsg").textContent=und||bad?`${und+bad} of 8 bits can't be read correctly. The noise is bigger than the safety cushion.`:a==0?"No noise: every bit reads correctly. Drag the slider.":"Still all correct. The wobble is smaller than the safety cushion, so the receiver reads every bit right.";
+ $("nmsg").style.color=und||bad?"var(--bad)":"var(--good)";
+}
+$("noise").addEventListener("input",e=>{st.noise=+e.target.value;paintNoise()});
+/* ---------- rung 4: transistors ---------- */
+function mos(on,p){
+ return `<svg class="mos" viewBox="0 0 220 120" role="img" aria-label="${p?"PMOS":"NMOS"} ${on?"on":"off"}"><rect x="10" y="50" width="200" height="60" rx="8" fill="${p?"#cfe8ff":"#ffe9a6"}" stroke="currentColor" stroke-width="2"/><text x="110" y="100" text-anchor="middle" font-size="12" fill="#0b0d14">${p?"n-type body":"p-type body"}</text><rect x="20" y="50" width="50" height="26" fill="${p?"#ffe9a6":"#cfe8ff"}" stroke="#0b0d14"/><rect x="150" y="50" width="50" height="26" fill="${p?"#ffe9a6":"#cfe8ff"}" stroke="#0b0d14"/><text x="45" y="67" text-anchor="middle" font-size="11" fill="#0b0d14">source</text><text x="175" y="67" text-anchor="middle" font-size="11" fill="#0b0d14">drain</text><rect x="72" y="40" width="76" height="8" fill="#9aa3bf"/><rect x="72" y="18" width="76" height="22" rx="4" fill="${on?"#1240e0":"#5a6283"}"/><text x="110" y="33" text-anchor="middle" font-size="12" fill="#fff">gate${p?" ○":""}</text>${on?`<rect x="70" y="52" width="80" height="8" fill="#1240e0"/>`:""}</svg>`;
+}
+function paintTx(){
+ const g=st.gv;$("gv").textContent="Gate voltage: "+(g?"1 (high)":"0 (low)");$("gv").classList.toggle("on",!!g);
+ const n=!!g,p=!g;
+ $("tx").innerHTML=`<div class="card"><h3>NMOS <span class="state ${n?"on":"off"}">${n?"ON":"OFF"}</span></h3>${mos(n,0)}<p class="muted">${n?"A channel forms: current flows from source to drain.":"No channel: no path."}</p></div><div class="card"><h3>PMOS <span class="state ${p?"on":"off"}">${p?"ON":"OFF"}</span></h3>${mos(p,1)}<p class="muted">${p?"On with a 0: current flows.":"Off with a 1: no path."}</p></div>`;
+}
+$("gv").addEventListener("click",()=>{st.gv^=1;paintTx()});
+
+/* heat */
+function heat(){const v=+$("htV").value/100,f=+$("htF").value/100,h=v*v*f;$("htVV").textContent=Math.round(v*100)+"%";$("htFV").textContent=Math.round(f*100)+"%";$("htO").textContent=Math.round(h*100)+"%";$("htS").textContent=Math.round(f*100)+"%";$("htM").textContent=v<.85&&f>1.3?"In practice, this chip would start making mistakes. Fast switching needs enough voltage behind it.":h>1.6?"Too hot for a phone or a thin laptop. It needs a big fan, or it must slow down.":h<.6?"Cool and easy on the battery.":"Close to where you started. Try lowering the voltage first, then the speed, and compare."}
+$("htV").addEventListener("input",heat);$("htF").addEventListener("input",heat);
+SITE.boot(()=>{led();paintNoise();paintTx();heat()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

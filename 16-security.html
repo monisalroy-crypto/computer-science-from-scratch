@@ -202,6 +202,7 @@
 <div id="cBrute" style="font:14px/1.6 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;margin-top:8px;max-height:260px;overflow:auto"></div>
 </div>
 </div>
+<details class="hood"><summary>Under the hood: the maths of scrambling</summary><div><p>The Caesar cipher is clock maths: move each letter along, and wrap round from Z to A.</p><p>Modern encryption such as AES is much more than that. It repeats several steps many times: swapping bytes using a fixed table, moving them around, mixing them together, and combining them with the key using XOR. XOR is handy because doing it twice with the same key brings the original back.</p><p>Public and private keys rely on sums that are easy forwards and hard to undo. Try one in <a href="maths-you-use.html#oneway">Maths you actually use</a>, and see XOR in <a href="gates-to-cpu.html#r5">Gates to CPU</a>.</p></div></details>
 </div></section>
 
 <section class="band" id="keys"><div class="in">

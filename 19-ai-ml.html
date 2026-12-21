@@ -155,6 +155,7 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <div class="ball" id="ball">Σ</div>
 <div><p id="nSum" style="font:15px 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere"></p><div class="verdict" id="nOut"></div><p class="muted">The squashing step here is the sigmoid function, which turns any total into a number between 0 and 1.</p></div>
 </div>
+<details class="hood"><summary>Under the hood: what the chip is doing</summary><div><p>A neuron multiplies each input by its weight, adds the results, and passes the total through one more simple step. Multiplying and adding are what the circuits in <a href="gates-to-cpu.html#r6">Gates to CPU</a> are built to do.</p><p>A large model needs billions of these sums for each word. That's why AI runs on GPUs and AI chips, which have thousands of small multiply-and-add circuits working at the same time.</p></div></details>
 </div></section>
 
 <section class="band" id="nets"><div class="in">
@@ -208,7 +209,7 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <h2>Tokens: how models see text</h2>
 <div class="two">
 <div>
-<p>Models don't read text the way we do. Text is split into <a class="term" href="#words" data-g="token">tokens</a>: common words are often one token, while rare or long words are split into pieces. Each token becomes a number, and the network works with numbers (see the Maths to machine lesson: it's all numbers underneath).</p>
+<p>Models don't read text the way we do. Text is split into <a class="term" href="#words" data-g="token">tokens</a>: common words are often one token, while rare or long words are split into pieces. Each token becomes a number, and the network works with numbers (see the Binary and logic lesson: it's all numbers underneath).</p>
 <p>Models have a limit on how many tokens they can consider at once, called the <b>context window</b>. Usage of AI services is often priced per token.</p>
 <p class="muted">This demo splits text with a simple rule for illustration. Real tokenizers learn their pieces from data and split text differently.</p>
 </div>
@@ -283,7 +284,7 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <li><b>Protect secrets.</b> Don't paste passwords, ID numbers or private data unless you know how it's handled.</li>
 </ul>
 </div>
-<div class="note" style="margin-top:0"><b>Where AI fits in the whole path.</b> An AI model is a program (see the Programming basics lesson) built from huge arrays of numbers (see the Data structures lesson), trained on data often stored as JSON and in databases (see the JSON and Databases lessons), run on GPUs in cloud data centres (see the Cloud lesson), reached over the internet with HTTPS (see the Networks and Security lessons), and built by software teams (see the Building software lesson). Underneath, it's billions of multiply-and-add operations done by logic gates (see the Maths to machine lesson). Everything you've learned connects here.</div>
+<div class="note" style="margin-top:0"><b>Where AI fits in the whole path.</b> An AI model is a program (see the Programming basics lesson) built from huge arrays of numbers (see the Data structures lesson), trained on data often stored as JSON and in databases (see the JSON and Databases lessons), run on GPUs in cloud data centres (see the Cloud lesson), reached over the internet with HTTPS (see the Networks and Security lessons), and built by software teams (see the Building software lesson). Underneath, it's billions of multiply-and-add operations done by logic gates (see the Gates to CPU lesson). Everything you've learned connects here.</div>
 </div>
 </div></section>
 

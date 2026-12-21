@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary and logic</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how computers count with only 0 and 1, and how true-or-false rules become wiring and code. You light bulbs to build numbers, wire two switches to a lamp, watch one rule as a circuit, a gate, a table and a Python if statement, compare two rules with a truth table, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+input[type=range]{width:100%}.mono{font-family:var(--mono)}
+:root{--sky:#9fd8ff}
+/* hero + ladder */
+.ladder{display:grid;gap:5px}
+.ladder a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;align-items:center;text-decoration:none;border-radius:10px;padding:7px 12px;background:#2a2c35;color:#fff;border:2px solid transparent;font-size:15px;min-height:40px}
+.ladder a b{font:700 18px Gabarito,Figtree,sans-serif}
+.ladder a span{font-size:13px;color:#c4d1ff;text-align:right}
+.ladder a:hover{border-color:#fff}
+.ladder a.math{background:var(--hi);color:#0b0d14;border-color:#0b0d14}.ladder a.math span{color:#3b3000}
+.ladder a.phys{background:var(--sky);color:#0b0d14;border-color:#0b0d14}.ladder a.phys span{color:#0d3a55}
+.ladder a.meet{outline:3px dashed #fff;outline-offset:2px}
+.ladder a.now{border-color:#fff;box-shadow:0 0 0 3px #fff inset}
+.legs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px}
+.legs>div{display:grid;gap:5px}
+.legs h4{margin:4px 0 0;font:600 13px Figtree,sans-serif;color:#dfe6ff;text-align:center}
+.legs a{grid-template-columns:2.2em minmax(0,1fr)}.legs a span{grid-column:2;text-align:left}
+@media(max-width:480px){.ladder a span{display:none}}
+/* ladder check */
+.check{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:0;border:2px solid var(--blue);border-radius:14px;overflow:hidden;margin:6px 0 18px;background:var(--card)}
+.check>div{padding:10px 14px;font-size:15px}
+.check .no{background:var(--fill);color:#fff;font:700 28px Gabarito,Figtree,sans-serif;display:grid;place-items:center;align-content:center;min-width:2.4em}
+.check .no small{display:block;font:600 11px Figtree,sans-serif;text-align:center}
+.check b{display:block;font-size:13px;color:var(--soft)}
+.check>div+div+div{border-left:2px solid var(--line)}
+@media(max-width:640px){.check{grid-template-columns:auto minmax(0,1fr)}.check .no{grid-row:span 2}.check>div+div+div{border-left:0;border-top:2px solid var(--line)}}
+/* bits */
+.bulbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:10px 0}
+.bulb{display:grid;justify-items:center;gap:2px;padding:8px 2px;border-radius:12px;min-height:84px}
+.bulb i{width:clamp(26px,6vw,40px);height:clamp(26px,6vw,40px);border-radius:50%;border:2px solid var(--edge);background:var(--card);transition:background .2s,box-shadow .2s}
+.bulb.lit i{background:var(--hi);box-shadow:0 0 18px var(--hi)}
+.bulb small{font-size:12px;color:var(--soft);font-weight:600}
+.bulb b{font:700 18px Gabarito,Figtree,sans-serif}
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-top:12px}
+.reads div{background:var(--pale);border-radius:12px;padding:10px 12px}
+.reads b{display:block;font:700 26px Gabarito,Figtree,sans-serif;color:var(--blue);overflow-wrap:anywhere}
+.reads span{font-size:13px;color:var(--soft)}
+.swatch{display:inline-block;width:1.2em;height:1.2em;border-radius:4px;border:1px solid var(--edge);vertical-align:-3px}
+/* toggles */
+.tog{min-width:92px}
+.tog.on{background:var(--hi);color:#0b0d14;border-color:#0b0d14}
+.lamp{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;border:2px solid var(--edge);font:700 26px Gabarito,Figtree,sans-serif;background:var(--card);transition:background .2s,box-shadow .2s}
+.lamp.on{background:var(--hi);color:#0b0d14;box-shadow:0 0 24px var(--hi)}
+.lamp.q{background:var(--bad);color:var(--bg)}
+.tt td,.tt th{text-align:center}
+.tt tr.cur td{background:var(--hi);color:#0b0d14;font-weight:700}
+.tt tr.seen td:last-child{font-weight:700}
+svg.circ{width:100%;max-width:460px;height:auto;display:block;color:var(--ink)}
+.wire{stroke:currentColor;stroke-width:4;fill:none}
+.wire.live{stroke:var(--blue)}
+/* noise */
+.volts{display:grid;grid-template-columns:3em minmax(0,1fr);gap:6px;margin-top:12px}
+.vaxis{position:relative;height:220px;font-size:12px;color:var(--soft)}
+.vaxis span{position:absolute;right:4px;transform:translateY(50%)}
+.vplot{position:relative;height:220px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;padding:0 6px;align-items:end}
+.zone{position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,#c2261b33 0 8px,transparent 8px 16px);border-block:2px dashed var(--bad);pointer-events:none}
+.vbar{position:relative;background:var(--blue);border-radius:6px 6px 0 0;transition:height .25s}
+.vbar.bad{background:var(--bad)}
+.vlab{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;padding:4px 6px 0;margin-left:calc(3em + 6px);text-align:center;font-size:13px}
+.vlab b{display:block;font:700 18px Gabarito,Figtree,sans-serif}
+.vlab .bad{color:var(--bad)}
+/* transistor */
+.tx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px}
+@media(max-width:520px){.tx{grid-template-columns:minmax(0,1fr)}}
+.tx .card h3{display:flex;justify-content:space-between;gap:8px}
+.state{font:700 16px Figtree,sans-serif;padding:2px 10px;border-radius:8px}
+.state.on{background:var(--good);color:var(--bg)}.state.off{background:var(--pale);color:var(--soft)}
+svg.mos{width:100%;height:auto;display:block}
+/* gates */
+.gpick{display:flex;flex-wrap:wrap;gap:6px}
+svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.facts span{background:var(--pale);border-radius:8px;padding:6px 10px;font-size:14px}
+.facts b{font-family:Gabarito,Figtree,sans-serif}
+.fade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:760px){.fade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fade div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.fade svg{width:100%;height:70px;display:block;color:var(--ink)}
+.fade b{display:block;font-size:14px;margin-top:6px}
+/* adder */
+.fa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;direction:ltr}
+.fabox{border:1px solid var(--edge);border-radius:12px;padding:8px;text-align:center;background:var(--card);transition:background .25s}
+.fabox.done{background:var(--pale)}
+.fabox.now{background:var(--hi);color:#0b0d14}
+.fabox small{display:block;font-size:12px;color:inherit;opacity:.75}
+.fabox .bits{font:700 18px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.fabox .sum{font:700 28px Gabarito,Figtree,sans-serif}
+@media(max-width:560px){.fa{gap:4px}.fabox{padding:6px 2px}.fabox .bits{font-size:14px}.fabox .sum{font-size:22px}.fabox small{font-size:11px}}
+.cflow{font-size:13px;color:var(--soft);text-align:center;margin-top:4px}
+.result{font:700 clamp(22px,4vw,30px) Gabarito,Figtree,sans-serif;color:var(--blue);margin-top:12px}
+/* alu */
+.alu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:520px){.alu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.alu div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:var(--card);opacity:.75;transition:opacity .2s}
+.alu div.pick{opacity:1;border-color:var(--blue);background:var(--pale)}
+.alu b{display:block;font:700 20px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.flags{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.flag{display:grid;justify-items:center;gap:4px;font-size:13px;text-align:center;width:84px}
+.flag .lamp{width:48px;height:48px;font-size:18px}
+.flag button{min-height:36px;padding:4px 8px;font-size:13px}
+.verdict{min-height:1.6em;font-weight:600}
+/* memory */
+.wave{display:grid;grid-template-columns:4.5em repeat(10,minmax(0,1fr));gap:3px;font-size:13px;align-items:center;margin-top:12px}
+.wave .c{height:26px;border-radius:4px;background:var(--pale);display:grid;place-items:center;font-weight:700}
+.wave .c.h{background:var(--fill);color:#fff}
+.wave .c.k{background:var(--hi);color:#0b0d14}
+.grid4{display:grid;grid-template-columns:4em repeat(4,minmax(0,1fr));gap:6px;margin-top:12px;max-width:420px}
+.grid4 span{font-size:13px;color:var(--soft);text-align:center;align-self:center}
+.grid4 i{height:38px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.grid4 i.r{border-color:var(--blue);background:var(--pale)}
+.grid4 i.x{background:var(--hi);border-color:#0b0d14}
+.grid4 span.on{color:var(--blue);font-weight:700}
+/* cpu */
+.cpu{display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);gap:8px;margin-top:12px}
+.cpu .col{display:grid;gap:8px}
+.blk{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);transition:background .2s,border-color .2s}
+.blk small{display:block;font-size:12px;color:var(--soft);font-weight:600}
+.blk b{font:700 16px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.blk em{font-style:normal;font-size:13px;color:var(--soft);margin-left:6px}
+.blk.out{background:var(--hi);border-color:#0b0d14;color:#0b0d14}.blk.out small,.blk.out em{color:#0b0d14}
+.blk.in{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue) inset}
+.bus{border-radius:12px;background:var(--pale);border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:8px;transition:background .2s}
+.bus.live{background:var(--hi);color:#0b0d14;border-color:#0b0d14}
+.bus b{font:700 15px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;writing-mode:vertical-rl}
+.sigs{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.sigs span{font:600 13px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;padding:4px 7px;border-radius:6px;background:var(--pale);color:var(--soft)}
+.sigs span.on{background:var(--fill);color:#fff}
+.ram td{font-size:14px;padding:5px 8px}.ram td.mono{white-space:nowrap}
+.ram tr.mar td{background:var(--hi);color:#0b0d14}
+.ram tr.pc td:first-child{box-shadow:inset 5px 0 0 var(--blue)}
+.say{font-size:17px;min-height:3.2em;margin-top:10px}
+@media(max-width:560px){.cpu{grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr)}.blk b{font-size:14px}.blk em{display:none}}
+/* pipeline + pyramid */
+.pipe{display:grid;gap:3px;margin-top:10px}
+.pipe div{display:grid;gap:3px}
+.pipe i{font-style:normal;height:30px;border-radius:5px;display:grid;place-items:center;font:700 13px Figtree,sans-serif;background:var(--pale);color:var(--soft)}
+.pipe i.s{background:var(--fill);color:#fff}
+.lat{display:grid;gap:8px;margin-top:12px}
+.lat button{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;text-align:left;font-weight:600;border-color:var(--line);padding:6px 10px}
+.lat button.on{background:var(--pale);color:var(--ink);border-color:var(--blue)}
+.lat .track{background:var(--pale);border-radius:6px;height:26px;position:relative;overflow:hidden}
+.lat button.on .track{background:var(--card)}
+.lat .fill{height:100%;background:var(--blue);border-radius:6px;transition:width .4s}
+.lat em{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;background:var(--card);padding:1px 6px;border-radius:5px}
+.wait{font:700 clamp(20px,3.4vw,28px) Gabarito,Figtree,sans-serif;color:var(--blue);min-height:2.4em;margin-top:12px}
+@media(max-width:560px){.lat button{grid-template-columns:minmax(0,1fr)}}
+/* code panels */
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:460px){.panels{grid-template-columns:minmax(0,1fr)}}
+.panels div{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);opacity:.7;transition:opacity .3s,border-color .3s}
+.panels div.show{opacity:1}
+.panels div.now{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue) inset}
+.panels small{display:block;font-size:12px;color:var(--soft);font-weight:600}
+.panels b{display:block;font:700 18px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;margin:6px 0;overflow-wrap:anywhere}
+.panels p{font-size:14px;margin:0}
+/* traces */
+.trace{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;margin-top:12px}
+@media(max-width:640px){.trace{grid-template-columns:minmax(0,1fr)}}
+.mini{display:grid;gap:3px}
+.mini span{font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--pale);color:var(--soft);transition:background .2s}
+.mini span.on{background:var(--hi);color:#0b0d14}
+@media(max-width:640px){.mini{grid-template-columns:repeat(7,minmax(0,1fr))}.mini span{text-align:center;padding:4px 0}.mini span em{display:none}}
+.mini span em{font-style:normal;font-weight:400}
+.tstep{font-size:14px;color:var(--soft)}
+.ttitle{font:700 22px Gabarito,Figtree,sans-serif;margin:4px 0 6px}
+.tlook{font:600 16px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--pale);border-radius:10px;padding:10px 12px;margin:10px 0;overflow-wrap:anywhere}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--blue)}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:16px}
+.four svg{width:100%;height:auto;max-height:150px}
+.four .panel h3{margin-bottom:8px}
+.ttab{width:100%;font-size:15px}.ttab .cur td{background:var(--hi);color:#15161c}.ttab td,.ttab th{text-align:center}
+.eqi{display:grid;gap:8px;margin-bottom:12px}.eqi input{width:100%;font-family:var(--mono)}
+.eqi label{font-size:14px;font-weight:600;color:var(--soft)}
+.ttab .dif td{background:color-mix(in srgb,var(--bad) 16%,var(--card))}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="foundations">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Binary and logic</h1>
+<p>Inside a computer there are no letters, pictures or songs. There are only switches that are <b>off</b> or <b>on</b>. This lesson shows how two simple ideas turn those switches into something useful: counting with 0 and 1, and rules about true and false.</p>
+<p>You need no maths beyond adding. The next steps up are in two later lessons, Electricity and switches and Gates to CPU. Together, the three climb this ladder. The highlighted rungs are the ones in this lesson.</p>
+<div class="lvs"><a href="#r1">Beginner</a><a href="#code">Intermediate</a><a href="#alg">Advanced</a></div>
+</div>
+<nav class="ladder" id="ladder" aria-label="The ladder of fourteen rungs"></nav>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#r1">1 Binary</a><a href="#r2">2 Logic</a><a href="#code">From switch to code</a><a href="#same">Same rule or not?</a><a href="#alg">Tidy a rule</a><a href="#limit">Where numbers run out</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="r1"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Two digits are enough to write any number, letter, colour or sound</h2>
+<div class="check"><div class="no"><small>Rung</small>1</div><div><b>Built from ▼</b>Nothing. This is the foundation: a way of writing numbers.</div><div><b>Used by ▲</b>Rung 2 (logic reads 1 as true, 0 as false) and Rung 3 (electricity makes 0 and 1 physical as low and high voltage).</div></div>
+<div class="two">
+<div>
+<p>Computers only use 0 (off) and 1 (on). The reason is physical: telling "low" from "high" is easy even when electrical noise jiggles the signal. Telling "lights on" from "lights off" in a dim room is easy. Judging one of ten brightness levels is not.</p>
+<p>In normal numbers, each column is worth 10 times the one to its right (ones, tens, hundreds). In <a class="term" href="#words" data-g="binary">binary</a>, each column is worth <b>2 times</b>: 1, 2, 4, 8, 16, 32, 64, 128. Eight of these switches make a <a class="term" href="#words" data-g="byte">byte</a>, which can hold 0 to 255.</p>
+<p><b>Try it:</b> tap the bulbs. Add up the numbers under the lit ones.</p>
+<p>A short way to write binary is <a class="term" href="#words" data-g="hex">hexadecimal</a>: one hex digit (0–9, then A–F) stands for exactly 4 bits. Web colours use it: <code>#FF0000</code> is pure red.</p>
+<p><b>Everything becomes numbers by agreement.</b> Text uses a code where 'A' = 65. A picture is a grid of pixels, each three numbers for red, green and blue. Sound is measured 44,100 times a second on a CD, each measurement stored as a number. <b>Meaning comes from the agreed format, not from the bits.</b> The same byte can be a number, a letter or a colour.</p>
+</div>
+<div class="panel">
+<h3>Eight bulbs, one byte</h3>
+<div class="bulbs" id="bulbs"></div>
+<div class="reads" id="reads"></div>
+<div class="row" style="margin-top:14px"><button id="chal">Give me a number to make</button><button id="clr">Turn all off</button></div>
+<p class="verdict" id="chalMsg" aria-live="polite" style="margin-top:10px"></p>
+</div>
+</div>
+<div class="cards">
+<div class="card"><h3>Kilobyte: 1000 or 1024?</h3><p>Officially "kilo" means 1000. The 1024-based units have their own names: KiB, MiB, GiB. That's why a "1 GB" drive shows as about 0.931 GiB. Nothing is missing; two rulers are in use.</p></div>
+<div class="card"><h3>Negative numbers</h3><p>They use a trick called two's complement, which lets the same adder circuit subtract. You'll try it in Rung 6.</p></div>
+<div class="card"><h3>Why 0.1 + 0.2 isn't 0.3</h3><p>Just as 1/3 never ends in decimal (0.333…), 0.1 never ends in binary, so it gets rounded. Python and JavaScript print 0.1 + 0.2 as 0.30000000000000004.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="r2"><div class="in">
+<h2>Boole made logic into algebra, and Shannon made that algebra into wiring</h2>
+<div class="check"><div class="no"><small>Rung</small>2</div><div><b>Built from ▼</b>Rung 1, by reading 1 as "true" and 0 as "false".</div><div><b>Used by ▲</b>Rung 5, where each logic rule becomes a physical gate, and every circuit above it.</div></div>
+<div class="two">
+<div>
+<p><a class="term" href="#words" data-g="bool">Boolean logic</a> has three basic moves. <b>AND</b> gives 1 only if both inputs are 1. <b>OR</b> gives 1 if at least one is 1. <b>NOT</b> flips a bit. A <a class="term" href="#words" data-g="truth">truth table</a> lists every possible input and its output.</p>
+<p>George Boole (1815–1864) turned logic into algebra in books from 1847 and 1854. (Historians note his own system differs from the modern "Boolean algebra", which others shaped later.)</p>
+<p>In <b>1937</b>, Claude Shannon's MIT master's thesis showed that this algebra describes circuits of switches. Two switches <b>in a row</b> (series) light a lamp only if both are closed: that's <b>AND</b>. Two switches <b>side by side</b> (parallel) light it if either is closed: that's <b>OR</b>. Maths could now become wiring.</p>
+<p><b>Try it:</b> pick a wiring, then predict the lamp before you flip each switch. The truth table fills in as you go.</p>
+</div>
+<div class="panel">
+<div class="row"><button id="wSer" class="on" aria-pressed="true">Series (in a row)</button><button id="wPar" aria-pressed="false">Parallel (side by side)</button></div>
+<svg class="circ" id="circ" viewBox="0 0 360 170" role="img" aria-label="Battery, two switches and a lamp"></svg>
+<div class="row"><button class="tog" id="sA">Switch A: open</button><button class="tog" id="sB">Switch B: open</button></div>
+<div class="scroll" style="margin-top:12px"><table class="tt" id="tt2"></table></div>
+</div>
+</div>
+<div class="scroll" style="margin-top:18px"><table class="stack">
+<thead><tr><th>Rule</th><th>Gives 1 when…</th><th>Everyday version</th></tr></thead>
+<tbody>
+<tr><td>AND</td><td>both inputs are 1</td><td>Dessert if you finish dinner AND do your homework</td></tr>
+<tr><td>OR</td><td>at least one input is 1</td><td>A doorbell rings from the front OR the back button</td></tr>
+<tr><td>NOT</td><td>the input is 0</td><td>A fridge light that's on when the door is NOT closed</td></tr>
+<tr><td>XOR</td><td>exactly one input is 1</td><td>A hallway light with a switch at each end</td></tr>
+<tr><td>NAND</td><td>not both are 1</td><td>A seatbelt light that stays on unless both belts are fastened</td></tr>
+</tbody></table></div>
+<p class="note">One more rule matters later. <b>De Morgan's law</b>: NOT(A AND B) = (NOT A) OR (NOT B). "Not (raining and cold)" means "not raining, or not cold". Rung 5 uses it to build every gate from one kind of gate.</p>
+</div></section>
+
+<section class="band pale" id="code"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>One rule, four ways to write it</h2>
+<p>Here's the idea that ties computing together. The same rule can be a circuit, a symbol, a table or a line of code. Pick a rule, flip A and B, and watch all four agree.</p>
+<div class="row" id="ruB"></div>
+<div class="row" style="margin-top:10px"><button type="button" class="tog" id="ruA"></button><button type="button" class="tog" id="ruBb"></button></div>
+<div class="four">
+<div class="panel"><h3>Switches</h3><svg id="ruS" viewBox="0 0 260 130" role="img"></svg><p class="muted" id="ruSt" style="margin:8px 0 0"></p></div>
+<div class="panel"><h3>Logic gate</h3><svg id="ruG" viewBox="0 0 190 100" role="img"></svg></div>
+<div class="panel"><h3>Truth table</h3><table class="ttab" id="ruT"></table></div>
+<div class="panel"><h3>Python</h3><pre id="ruP" style="margin:0"></pre></div>
+</div>
+<p class="msg" id="ruM" aria-live="polite" style="margin-top:14px"></p>
+<p>So when you write an <code>if</code> in Python, you're describing the same kind of rule that Shannon wired up in 1937. Between your line of code and the switches, there are several layers of translation. The Gates to CPU lesson walks through them.</p>
+</div></section>
+
+<section class="band" id="same"><div class="in">
+<h2>Are these two rules the same?</h2>
+<div class="two">
+<div>
+<p>Two rules can look different and mean exactly the same thing. To find out, try <b>every possible input</b>. With three inputs that's only eight rows, so a computer can check it at once.</p>
+<p>Use the words <code>and</code>, <code>or</code> and <code>not</code>, brackets, and the letters A, B and C.</p>
+<div class="row" id="eqB"></div>
+<p class="msg" id="eqM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><div class="eqi"><label for="eq1">First rule</label><input id="eq1" spellcheck="false" autocapitalize="off" autocomplete="off"><label for="eq2">Second rule</label><input id="eq2" spellcheck="false" autocapitalize="off" autocomplete="off"></div><table class="ttab" id="eqT"></table></div>
+</div>
+</div></section>
+
+<section class="band pale" id="alg"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Tidy a rule with algebra</h2>
+<p>Checking every row stops being practical when there are many inputs, because each new input doubles the rows. <a class="term" href="#words" data-g="boolalg">Boolean algebra</a> lets you shorten a rule step by step, knowing that every step is safe. A shorter rule means fewer gates in a chip, and code that's easier to read.</p>
+<table class="stack"><thead><tr><th>Law</th><th>In symbols</th><th>In plain words</th></tr></thead><tbody>
+<tr><td>Nothing added</td><td>A and True = A</td><td>"You may go if it's dry and the sky exists" is just "if it's dry"</td></tr>
+<tr><td>Repeats</td><td>A or A = A</td><td>Saying it twice changes nothing</td></tr>
+<tr><td>Opposites</td><td>A and not A = False</td><td>A door can't be open and not open</td></tr>
+<tr><td>Double not</td><td>not not A = A</td><td>"I'm not not coming" means I'm coming</td></tr>
+<tr><td>Sharing out</td><td>(A and B) or (A and C) = A and (B or C)</td><td>"Tea with milk or tea with lemon" is "tea, with milk or lemon"</td></tr>
+<tr><td>De Morgan</td><td>not (A and B) = (not A) or (not B)</td><td>"Not both" means at least one is missing</td></tr>
+</tbody></table>
+<div class="two" style="margin-top:22px"><div id="algStep"></div><div class="panel"><p class="muted" style="margin:0 0 6px">The rule now</p><pre id="algR" style="margin:0;white-space:pre-wrap"></pre></div></div>
+</div></section>
+
+<section class="band" id="limit"><div class="in">
+<h2>Where numbers run out</h2>
+<div class="two">
+<div>
+<p>A computer gives each number a fixed amount of room, and strange things happen at the edges. Move the slider past the end.</p>
+<label for="ovN"><b>Add to 250:</b> <span id="ovV"></span></label><input type="range" id="ovN" min="0" max="12" value="3">
+<p class="msg" id="ovM" aria-live="polite" style="margin-top:10px"></p>
+<p>This is called <a class="term" href="#words" data-g="overflow">overflow</a>. Python avoids it for whole numbers by making more room, which costs a little speed. Languages such as C leave the size to you.</p>
+</div>
+<div class="panel"><p>Numbers with a decimal point have a different limit. They're stored in <a class="term" href="#words" data-g="float">floating point</a>, which keeps about 15 to 17 significant digits. Run this, then try the fix.</p><div id="flEd"></div></div>
+</div>
+<p style="margin-top:16px">Because of this, programs that handle money count in pence or cents, as whole numbers, or use a special decimal type.</p>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://en.wikipedia.org/wiki/A_Symbolic_Analysis_of_Relay_and_Switching_Circuits">Shannon's 1937 thesis</a>; <a href="https://cs50.harvard.edu/x/2025/notes/0/">CS50, lecture 0 notes</a>; <a href="https://physics.nist.gov/cgi-bin/cuu/Info/Units/binary.html">NIST, binary prefixes</a>; <a href="https://docs.python.org/3/tutorial/floatingpoint.html">Python tutorial, floating point</a>.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"binary-and-logic.html",
+gl:[
+["bit", "Bit", "One 0-or-1 value. The smallest piece of information.", "One light switch: off or on.", "A single 1."],
+["byte", "Byte", "8 bits in a row. Holds a number from 0 to 255.", "A row of 8 light switches.", "01000001 is one byte."],
+["binary", "Binary", "Writing numbers with only the digits 0 and 1.", "An odometer with only 0s and 1s on its wheels.", "156 = 10011100."],
+["hex", "Hexadecimal (hex)", "A shorthand for binary. One hex digit (0–9, A–F) stands for 4 bits.", "Writing a long phone number in short groups.", "10011100 = 0x9C. #FF0000 is red."],
+["bool", "Boolean logic", "Math about true/false (1/0) using AND, OR and NOT.", "\"Dessert if you finish dinner AND do homework.\"", "1 AND 0 = 0. 1 OR 0 = 1."],
+["truth", "Truth table", "A table listing every possible input and the output for each.", "A complete answer key.", "AND has 4 rows for two inputs."],
+["boolalg","Boolean algebra","Rules for changing one true-or-false statement into another that means the same.","Simplifying a long sentence without changing its meaning.","not not A = A"],
+["circuit","Circuit","A loop that electricity can flow around.","A racetrack with no gap.","Battery, switch, lamp, and back to the battery."],
+["gate","Logic gate","A tiny circuit that takes bits in, follows one rule and gives one bit out.","A tiny decision-maker.","AND, OR, NOT, NAND, XOR"],
+["overflow","Overflow","When an answer needs more room than it was given.","A car's distance counter rolling over from 99999 to 00000.","In 8 bits, 250 + 10 gives 4."],
+["float","Floating point","The usual way to store numbers with a decimal point. It keeps a limited number of digits.","Rounding a third to 0.333.","0.1 + 0.2 gives 0.30000000000000004"],
+["abstr", "Abstraction / layer", "Hiding the messy details of one level so the next can just use it.", "Driving a car without knowing how the engine works.", "A programmer writes a + b without thinking about transistors."]
+],
+quiz:[
+["What is 156 in binary?", ["10011100", "11001001", "10101010", "01011100"], 0, "128 + 16 + 8 + 4 = 156, so the bulbs for 128, 16, 8 and 4 are lit: 10011100 (0x9C in hex)."],
+["Why do computers use only two digits?", ["Two voltage ranges are easy to tell apart, even with noise", "Binary is quicker to type", "Ten digits won't fit on a chip", "Boole's rules require it"], 0, "Low vs high is easy to read reliably, with a forbidden zone and safety cushions in between."],
+["What is −5 in 8-bit two's complement?", ["11111011", "10000101", "11111010", "00000101"], 0, "5 = 00000101. Flip: 11111010. Add 1: 11111011."],
+["Two switches in a row light a lamp only when both are closed. Which rule is that?",["AND","OR","NOT","XOR"],0,"In a row means AND. Side by side means OR."],
+["What does OR give when both inputs are 1?",["0","1","2","An error"],1,"OR needs at least one. Both is fine. XOR is the one that says no to both."],
+["Which is the same as \"not (raining and cold)\"?",["not raining and not cold","raining or cold","not raining or not cold","raining and not cold"],2,"This is De Morgan's law. It's enough for one of the two to be missing."],
+["A rule has 5 inputs. How many rows does its truth table have?",["10","25","5","32"],3,"Each input doubles the rows: 2 × 2 × 2 × 2 × 2 = 32."],
+["Why does 250 + 10 give 4 in an 8-bit number?",["The computer is broken","8 bits only go up to 255, so it wraps round","Computers can't add","10 is read as binary"],1,"260 is 4 more than 256, and there's no ninth bit to hold the rest."],
+["Why does 0.1 + 0.2 print 0.30000000000000004?",["Python has a bug","The screen is too narrow","0.1 can't be written exactly in binary, so it's rounded","Adding is slow"],2,"It's like writing a third as 0.333. A tiny difference is left over."],
+["The byte 01000001 could mean 65 or the letter A. What decides?",["The byte itself","The agreed format that the program is using","The time of day","The size of the screen"],1,"Bits have no meaning on their own. The program has to know what they stand for."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const bin=(v,n)=>v.toString(2).padStart(n,"0"),b8=v=>{const s=bin(v,8);return s.slice(0,4)+" "+s.slice(4)};
+const clamp=v=>Math.max(0,Math.min(15,Math.round(+v||0)));
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${n}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+let st={g:"bit",bits:0,target:null,wire:"ser",A:0,B:0,noise:0,gv:0,gate:"AND",gA:0,gB:0,adA:6,adB:7,sub:0,col:0,alA:7,alB:1,c1:0,c0:0,guess:[0,0,0,0],shown:0,S:0,R:0,Q:0,D:0,FQ:0,wave:[],addr:9,cpu:0,pipe:"seq",lat:-1,pn:0,t1:0,t2:0,quiz:{}};
+
+/* the ladder joins the three lessons */
+const LAD=[[14,"Apps","a text editor","sw"],[13,"Operating system","Windows, macOS","sw"],[12,"Programming languages","x = a + b","sw"],[11,"Machine code","01 d0 = add","sw"],[10,"The whole machine","keyboard to screen","r10"],[9,"CPU","fetch, decode, execute","r9"],[8,"Memory and clock","registers, RAM","r8"],[7,"ALU","add, compare","r7"],[6,"Adders","half and full adders","r6"],[5,"Logic gates","NAND = 4 transistors","r5"],[4,"Transistors","switch flipped by voltage","r4"],[3,"Electricity","0–0.8 V reads as 0","r3"],[2,"Boolean logic","AND, OR, NOT","r2"],[1,"Binary numbers","156 = 10011100","r1"]],HOME={r1:"binary-and-logic.html",r2:"binary-and-logic.html",r3:"electricity.html",r4:"electricity.html"},MINE="binary-and-logic.html";
+const rl=(r,c="")=>{const f=HOME[r[3]]||"gates-to-cpu.html";return `<a href="${f==MINE?"":f}#${r[3]}" class="${c}${f==MINE?" now":""}"><b>${r[0]}</b>${r[1]}<span>${r[2]}</span></a>`};
+const L=n=>LAD.find(r=>r[0]==n);
+$("ladder").innerHTML=LAD.filter(r=>r[0]>=5).map(r=>rl(r,r[0]==5?"meet":"")).join("")+`<div class="legs"><div>${rl(L(2),"math")}${rl(L(1),"math")}<h4>Maths leg (ideas)</h4></div><div>${rl(L(4),"phys")}${rl(L(3),"phys")}<h4>Physics leg (stuff)</h4></div></div>`;
+
+/* ---------- rung 1: bulbs ---------- */
+const VAL=[128,64,32,16,8,4,2,1];
+function paintBits(){
+ $("bulbs").innerHTML=VAL.map((v,i)=>{const on=(st.bits&v)>0;return `<button class="bulb${on?" lit":""}" data-v="${v}" aria-pressed="${on}" aria-label="Bulb worth ${v}, ${on?"on":"off"}"><i></i><b>${on?1:0}</b><small>${v}</small></button>`}).join("");
+ document.querySelectorAll(".bulb").forEach(b=>b.addEventListener("click",()=>{st.bits^=+b.dataset.v;paintBits();checkChal()}));
+ const v=st.bits,ch=v>=32&&v<=126?`'${String.fromCharCode(v)}'`:"(no printable letter)";
+ const sum=VAL.filter(x=>v&x).join(" + ")||"0";
+ $("reads").innerHTML=`<div><span>As binary</span><b class="mono">${b8(v)}</b></div><div><span>As a number</span><b>${v}</b><span>${sum}</span></div><div><span>As hex</span><b>0x${v.toString(16).toUpperCase().padStart(2,"0")}</b></div><div><span>As a letter (text code)</span><b>${ch}</b></div><div><span>As a red level</span><b><i class="swatch" style="background:rgb(${v},0,0)"></i> ${v} of 255</b></div>`;
+}
+function checkChal(){
+ if(st.target==null)return;
+ if(st.bits==st.target){$("chalMsg").textContent=`Yes! ${st.target} = ${b8(st.target)}.`;st.target=null}
+ else $("chalMsg").textContent=`Make ${st.target}. You have ${st.bits} so far.`;
+}
+$("chal").addEventListener("click",()=>{const T=[5,13,42,65,100,156,200,255];st.target=T[Math.floor(Math.random()*T.length)];st.bits=0;paintBits();checkChal()});
+$("clr").addEventListener("click",()=>{st.bits=0;paintBits();checkChal()});
+/* ---------- rung 2: switches ---------- */
+function sw(x1,x2,y,closed,live){const c=live?"wire live":"wire";return `<circle cx="${x1}" cy="${y}" r="5" fill="currentColor"/><circle cx="${x2}" cy="${y}" r="5" fill="currentColor"/><line class="${c}" x1="${x1}" y1="${y}" x2="${closed?x2:x2-12}" y2="${closed?y:y-26}"/>`}
+function paintCirc(){
+ const A=st.A,B=st.B,ser=st.wire=="ser",on=ser?(A&&B):(A||B),w=on?"wire live":"wire";
+ let s=`<line class="${w}" x1="30" y1="60" x2="30" y2="150"/><line x1="18" y1="66" x2="42" y2="66" stroke="currentColor" stroke-width="4"/><line x1="24" y1="76" x2="36" y2="76" stroke="currentColor" stroke-width="4"/><text x="48" y="80" font-size="12" fill="currentColor">battery</text>`;
+ s+=`<polyline class="${w}" points="30,150 320,150 320,108"/>`;
+ if(ser){
+  s+=`<polyline class="${w}" points="30,60 30,40 80,40"/>`+sw(80,140,40,A,on)+`<line class="${w}" x1="140" y1="40" x2="180" y2="40"/>`+sw(180,240,40,B,on)+`<polyline class="${w}" points="240,40 320,40 320,72"/>`;
+  s+=`<text x="105" y="64" font-size="14" font-weight="700" fill="currentColor">A</text><text x="205" y="64" font-size="14" font-weight="700" fill="currentColor">B</text>`;
+ }else{
+  s+=`<polyline class="${w}" points="30,60 30,40 90,40"/><polyline class="${A&&on?"wire live":"wire"}" points="90,40 90,22 120,22"/><polyline class="${B&&on?"wire live":"wire"}" points="90,40 90,72 120,72"/>`+sw(120,180,22,A,A&&on)+sw(120,180,72,B,B&&on)+`<polyline class="${A&&on?"wire live":"wire"}" points="180,22 220,22 220,40"/><polyline class="${B&&on?"wire live":"wire"}" points="180,72 220,72 220,40"/><polyline class="${w}" points="220,40 320,40 320,72"/>`;
+  s+=`<text x="134" y="12" font-size="14" font-weight="700" fill="currentColor">A</text><text x="134" y="100" font-size="14" font-weight="700" fill="currentColor">B</text>`;
+ }
+ s+=`<circle cx="320" cy="90" r="18" fill="${on?"#ffcc00":"none"}" stroke="currentColor" stroke-width="4"/><text x="290" y="94" text-anchor="end" font-size="12" fill="currentColor">lamp ${on?"ON":"off"}</text>`;
+ $("circ").innerHTML=s;
+ $("sA").textContent="Switch A: "+(A?"closed (1)":"open (0)");$("sB").textContent="Switch B: "+(B?"closed (1)":"open (0)");
+ $("sA").classList.toggle("on",!!A);$("sB").classList.toggle("on",!!B);
+ const seen=st["seen"+st.wire]||(st["seen"+st.wire]=[]);const k=A*2+B;if(!seen.includes(k))seen.push(k);
+ const name=ser?"A AND B":"A OR B";
+ $("tt2").innerHTML=`<tr><th>A</th><th>B</th><th>Lamp (${name})</th></tr>`+[0,1,2,3].map(i=>{const a=i>>1,b=i&1,o=ser?a&b:a|b;return `<tr class="${i==k?"cur":""}"><td>${a}</td><td>${b}</td><td>${seen.includes(i)?o:"?"}</td></tr>`}).join("");
+ $("wSer").classList.toggle("on",ser);$("wPar").classList.toggle("on",!ser);$("wSer").setAttribute("aria-pressed",ser);$("wPar").setAttribute("aria-pressed",!ser);
+}
+$("sA").addEventListener("click",()=>{st.A^=1;paintCirc()});$("sB").addEventListener("click",()=>{st.B^=1;paintCirc()});
+$("wSer").addEventListener("click",()=>{st.wire="ser";paintCirc()});$("wPar").addEventListener("click",()=>{st.wire="par";paintCirc()});
+
+/* one rule, four ways */
+const RU=[
+["A and B",(a,b)=>a&b,"AND","In a row: both must be closed.","raining and cold"],
+["A or B",(a,b)=>a|b,"OR","Side by side: either one is enough.","raining or cold"],
+["not A",a=>1-a,"NOT","This switch is built the other way round. Pressing it breaks the circuit.","not raining"],
+["not (A and B)",(a,b)=>1-(a&b),"NAND","Two reversed switches side by side. The lamp goes out only when you press both.","not (raining and cold)"],
+["not A or not B",(a,b)=>(1-a)|(1-b),"De Morgan","The same wiring as the rule before it. That's De Morgan's law: these two rules are one rule.","not raining or not cold"]];
+let rA=1,rB=0,ru=0;
+const swi=(x,y,closed,l)=>`<circle cx="${x}" cy="${y}" r="4" fill="currentColor"/><circle cx="${x+44}" cy="${y}" r="4" fill="currentColor"/><line x1="${x}" y1="${y}" x2="${closed?x+44:x+36}" y2="${closed?y:y-20}" stroke="currentColor" stroke-width="4"/><text x="${x+22}" y="${y+20}" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">${l}</text>`;
+const ln=p=>`<polyline points="${p}" fill="none" stroke="currentColor" stroke-width="3"/>`;
+function rules(){const [n,f,g,why,py]=RU[ru],one=ru==2,inv=ru>1,o=f(rA,rB);on("ruB",ru);
+ $("ruA").textContent="A = "+rA;$("ruBb").textContent="B = "+rB;$("ruA").classList.toggle("on",!!rA);$("ruBb").classList.toggle("on",!!rB);$("ruBb").disabled=one;
+ const ca=inv?!rA:!!rA,cb=inv?!rB:!!rB,la=inv?"not A":"A",lb=inv?"not B":"B";
+ $("ruS").innerHTML=(ru==0?ln("10,40 40,40")+swi(40,40,ca,la)+ln("84,40 110,40")+swi(110,40,cb,lb)+ln("154,40 215,40 215,52"):one?ln("10,40 75,40")+swi(75,40,ca,la)+ln("119,40 215,40 215,52"):ln("10,40 40,40 40,24 70,24")+ln("40,40 40,74 70,74")+swi(70,24,ca,la)+swi(70,74,cb,lb)+ln("114,24 145,24 145,40 215,40 215,52")+ln("114,74 145,74 145,40"))+ln("215,88 215,118 10,118 10,90")+ln("10,40 10,72")+`<line x1="0" y1="78" x2="20" y2="78" stroke="currentColor" stroke-width="4"/><line x1="4" y1="86" x2="16" y2="86" stroke="currentColor" stroke-width="4"/><circle cx="215" cy="70" r="17" fill="${o?"#ffcc00":"none"}" stroke="currentColor" stroke-width="3"/>`;
+ $("ruS").setAttribute("aria-label",`${why} The lamp is ${o?"on":"off"}.`);$("ruSt").textContent=why;
+ const body=ru==0||ru==3?'<path d="M60 20H88A30 30 0 0 1 88 80H60Z"':ru==2?'<path d="M60 20L112 50L60 80Z"':'<path d="M54 20Q92 20 118 50Q92 80 54 80Q72 50 54 20Z"',bub=(x,y)=>`<circle cx="${x}" cy="${y}" r="6" fill="var(--card)" stroke="currentColor" stroke-width="3"/>`,dm=ru==4;
+ $("ruG").innerHTML=(one?ln("10,50 60,50"):ln(`10,34 ${dm?48:62},34`)+ln(`10,66 ${dm?48:62},66`))+ln("118,50 150,50")+body+' fill="var(--card)" stroke="currentColor" stroke-width="3"/>'+(dm?bub(52,34)+bub(52,66):inv?bub(one?118:124,50):"")+`<text x="4" y="${one?42:26}" font-size="14" font-weight="700" fill="currentColor">A=${rA}</text>${one?"":`<text x="4" y="92" font-size="14" font-weight="700" fill="currentColor">B=${rB}</text>`}<circle cx="164" cy="50" r="14" fill="${o?"#ffcc00":"none"}" stroke="currentColor" stroke-width="3"/><text x="164" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="${o?"#15161c":"currentColor"}">${o}</text>`;
+ $("ruG").setAttribute("aria-label",`${g} gate. The output is ${o}.`);
+ $("ruT").innerHTML=`<tr><th>A</th>${one?"":"<th>B</th>"}<th>Out</th></tr>`+(one?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]]).map(r=>`<tr class="${r[0]==rA&&(one||r[1]==rB)?"cur":""}">${r.map(x=>`<td>${x}</td>`).join("")}<td>${f(...r)}</td></tr>`).join("");
+ const src=`raining = ${rA?"True":"False"}\n${one?"":`cold = ${rB?"True":"False"}\n`}if ${py}:\n    print("Lamp on")\nelse:\n    print("Lamp off")`;$("ruP").textContent=src+"\n\n# prints: "+PY.run(src).out.trim();
+ $("ruM").innerHTML=`<b>${n}</b> is <b>${o?"true (1)":"false (0)"}</b> right now. ${ru==3?"The small circle on the gate means \"flip the answer\".":ru==4?"Here the circles are on the inputs. Compare its table with the rule to its left.":""}`}
+btns("ruB",RU.map(r=>r[0]),i=>{ru=i;rules()});$("ruA").addEventListener("click",()=>{rA^=1;rules()});$("ruBb").addEventListener("click",()=>{rB^=1;rules()});
+
+/* are they the same */
+const EQ=[["De Morgan","not (A and B)","not A or not B"],["A common slip","not (A and B)","not A and not B"],["Sharing out","(A and B) or (A and C)","A and (B or C)"],["Brackets matter","A or B and C","(A or B) and C"]];
+function same(){const v=[$("eq1").value,$("eq2").value],bad=v.map(x=>!/\S/.test(x)?"is empty":(x.match(/[A-Za-z]+/g)||[]).find(w=>!["A","B","C","and","or","not","True","False"].includes(w))?`has a word I don't know: ${(x.match(/[A-Za-z]+/g)||[]).find(w=>!["A","B","C","and","or","not","True","False"].includes(w))}`:/[^A-Za-z() ]/.test(x)?"has a symbol that isn't allowed here":""),k=bad.findIndex(x=>x);
+ const stop=t=>{$("eqM").innerHTML=t;$("eqT").innerHTML=""};if(k>=0){stop(esc(`The ${k?"second":"first"} rule ${bad[k]}.`));return}
+ const use=["A","B","C"].filter(l=>v.some(x=>new RegExp(`\\b${l}\\b`).test(x)));if(!use.length)use.push("A");const rows=[];
+ for(let i=0;i<2**use.length;i++){const val=use.map((l,j)=>i>>(use.length-1-j)&1),set=use.map((l,j)=>`${l} = ${val[j]?"True":"False"}`).join("\n");const o=v.map(x=>PY.run(`${set}\nprint(1 if (${x}) else 0)`));const e=o.findIndex(r=>r.err);if(e>=0){stop(`The ${e?"second":"first"} rule isn't finished. Check the brackets and the words between the letters.`);return}rows.push([val,...o.map(r=>r.out.trim())])}
+ const d=rows.filter(r=>r[1]!=r[2]).length;$("eqT").innerHTML=`<tr>${use.map(u=>`<th>${u}</th>`).join("")}<th>First</th><th>Second</th></tr>`+rows.map(r=>`<tr class="${r[1]!=r[2]?"dif":""}">${r[0].map(x=>`<td>${x}</td>`).join("")}<td>${r[1]}</td><td>${r[2]}${r[1]!=r[2]?" (differs)":""}</td></tr>`).join("");
+ $("eqM").innerHTML=d?`<span class="no">Not the same.</span> They differ in ${d} of ${rows.length} rows. One different row is enough.`:`<span class="ok">The same rule.</span> All ${rows.length} rows match, and there are no other cases to check. That makes it a proof.`}
+const eqSet=i=>{on("eqB",i);$("eq1").value=EQ[i][1];$("eq2").value=EQ[i][2];same()};btns("eqB",EQ.map(e=>e[0]),eqSet);["eq1","eq2"].forEach(i=>$(i).addEventListener("input",()=>{on("eqB",-1);same()}));
+
+/* algebra */
+stepper("algStep",[["A cinema's rule: let someone in if they have a ticket and are a member, or have a ticket and are not a member.","(ticket and member)\nor (ticket and not member)"],["<b>Share out.</b> Both halves need a ticket, so take it outside the brackets.","ticket and (member or not member)"],["<b>Opposites.</b> Everyone is either a member or not, so that part is always true.","ticket and True"],["<b>Nothing added.</b> \"And True\" changes nothing. Membership never mattered.","ticket"]].map(x=>({t:x[0],r:x[1]})),k=>$("algR").textContent=k.r);
+
+/* overflow */
+function over(){const n=+$("ovN").value,t=250+n,w=t%256;$("ovV").textContent=n;$("ovM").innerHTML=t>255?`<span class="no">250 + ${n} gives ${w}.</span> The true answer, ${t}, needs nine bits: ${bin(t,9)}. The ninth has nowhere to go, so ${b8(w)} is left.`:`<span class="ok">250 + ${n} = ${t}.</span> In 8 bits: ${b8(t)}.`}
+$("ovN").addEventListener("input",over);
+PY.mount($("flEd"),{rows:6,code:'print(0.1 + 0.2)\nprint(0.1 + 0.2 == 0.3)\n\n# the fix: count in pence\nprint(10 + 20 == 30)'}).run();
+
+SITE.boot(()=>{paintBits();checkChal();paintCirc();rules();eqSet(0);over()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

@@ -75,7 +75,7 @@ svg.net{width:100%;height:auto;display:block}
 <div class="two">
 <div>
 <p>To deliver a letter you need an address. To deliver data you need an <a class="term" href="#words" data-g="ip">IP address</a> (IP means Internet Protocol, the rule book for addressing).</p>
-<p>The classic kind, <b>IPv4</b>, is four numbers from 0 to 255 joined by dots, like <code>192.168.1.20</code>. Each number is one <b>byte</b> (8 bits, from the Maths to machine lesson), so there are 2³² ≈ 4.3 billion possible addresses. That's fewer than the number of devices online, so they ran out.</p>
+<p>The classic kind, <b>IPv4</b>, is four numbers from 0 to 255 joined by dots, like <code>192.168.1.20</code>. Each number is one <b>byte</b> (8 bits, from the Binary and logic lesson), so there are 2³² ≈ 4.3 billion possible addresses. That's fewer than the number of devices online, so they ran out.</p>
 <p>The newer <b>IPv6</b> uses 128 bits, written in hexadecimal like <code>2001:db8::1</code>. That's about 3.4 × 10³⁸ addresses: enough to never run out.</p>
 <p>Your home devices get <b>private</b> addresses (often starting 192.168.) that only work inside your home. The router shares one <b>public</b> address with the outside world and keeps track of which reply belongs to which device.</p>
 </div>
@@ -192,11 +192,12 @@ Content-Type: text/html
 <div class="cards">
 <div class="card"><h3>Wi-Fi</h3><p>Your router sends and receives data as radio waves, usually on 2.4 GHz (reaches further, through walls) or 5 GHz (faster, shorter range). Newer routers also use 6 GHz.</p><p class="eg">Walls, distance and neighbours' networks all weaken it.</p></div>
 <div class="card"><h3>Mobile (4G, 5G)</h3><p>Your phone talks by radio to the nearest cell tower, which connects to the mobile company's network and on to the internet.</p><p class="eg">As you move, your phone is handed from tower to tower.</p></div>
-<div class="card"><h3>Cables and fibre</h3><p>Copper cables carry electrical signals. Fibre-optic cables carry pulses of light down thin glass strands, over far greater distances with less loss.</p><p class="eg">The Maths to machine lesson: it's still 1s and 0s, as voltage or light.</p></div>
+<div class="card"><h3>Cables and fibre</h3><p>Copper cables carry electrical signals. Fibre-optic cables carry pulses of light down thin glass strands, over far greater distances with less loss.</p><p class="eg">The Electricity and switches lesson: it's still 1s and 0s, as voltage or light.</p></div>
 <div class="card"><h3>MAC addresses</h3><p>Every network chip also has a hardware address, like <code>3C:22:FB:1A:09:7E</code>, used to deliver data within one local network. IP addresses get data across the internet; MAC addresses handle the last hop. When you join Wi-Fi, a service called DHCP hands your device an IP address automatically.</p><p class="eg">Phones often use a random MAC per network for privacy.</p></div>
 <div class="card"><h3>Checksums</h3><p>Bits can get flipped by interference on the way. Each packet carries a <b>checksum</b>: a small number calculated from its contents. The receiver recalculates it; if they don't match, the packet was damaged and is thrown away or re-sent.</p><p class="eg">The simplest version is a parity bit: an extra bit that makes the count of 1s even.</p></div>
 <div class="card"><h3>Firewalls</h3><p>A firewall checks traffic coming in and out and blocks what isn't allowed. Your router and your operating system both have one.</p><p class="eg">More in the Security lesson.</p></div>
 </div>
+<details class="hood"><summary>Under the hood: what a 1 looks like on its way to you</summary><div><p>Inside a chip, a 1 is a higher voltage and a 0 is a lower one. In a fibre cable, they become changes in light. Over Wi-Fi, they become changes in a radio wave.</p><p>Every signal fades and picks up noise as it travels. Each router reads the bits and sends out a fresh, clean copy, so small errors don't pile up. Extra check bits help spot the ones that do go wrong. See <a href="electricity.html#r3">Electricity and switches</a> to add noise to a signal yourself.</p></div></details>
 </div></section>
 
 <section class="band" id="quiz-sec"><div class="in">

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maths you actually use</title>
+<meta name="claude:search" content="Part of a beginner computer science course: the handful of maths ideas that keep turning up in computing, shown with moving pictures. You turn a clock that explains remainders, chain simple machines together, watch doubling and halving, sort friends into groups, and try a sum that is easy forwards and hard backwards. Ends with a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:560px){.ck{grid-template-columns:minmax(0,1fr)}}
+.ck svg{width:100%;max-width:280px;margin:auto;display:block}
+input[type=range]{width:100%}
+.mach{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0;font:700 20px var(--display)}
+.mach span{border:2px solid var(--ink);border-radius:12px;padding:12px 14px;background:var(--card)}.mach .n{border-color:transparent;background:var(--hi);color:#15161c}
+.grow{display:grid;gap:10px;margin-top:14px}.grow>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
+.grow b{font:700 20px var(--display);text-align:right;overflow-wrap:anywhere}.grow small{grid-column:1/-1;color:var(--soft);font-size:14px}
+@media(max-width:560px){.grow>div{grid-template-columns:minmax(0,1fr)}.grow b{text-align:left}}
+.halv{display:grid;gap:5px;margin-top:12px}.halv i{display:block;height:16px;border-radius:4px;background:var(--blue);min-width:3px}
+#vnS{width:100%;height:auto}
+.pw{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:12px 0}.pw div{border:1px solid var(--line);border-radius:8px;text-align:center;padding:6px 2px;font-size:14px;background:var(--card)}.pw b{display:block;font-size:17px}.pw .hit{background:var(--hi);color:#15161c}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="foundations">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Maths you actually use</h1>
+<p>You don't need to be good at maths to understand computers. A few small ideas do most of the work, and you already use several of them every day.</p>
+<p>This lesson is about pictures, not exams. If a section feels like too much, skip it. You can come back when another lesson mentions it.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#clock">Clock maths</a><a href="#func">Functions as machines</a><a href="#double">Doubling and halving</a><a href="#sets">Groups and overlaps</a><a href="#logs">What a logarithm is</a><a href="#oneway">Easy one way</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="clock"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Clock maths: what's left over</h2>
+<div class="two">
+<div>
+<p>It's 10 o'clock. What time is it in 5 hours? You'd say 3, not 15. You went past 12 and started again.</p>
+<p>That's <a class="term" href="#words" data-g="modulo">modulo</a>, or the <b>remainder</b>. In Python it's written with a percent sign: <code>15 % 12</code> gives <code>3</code>. Read it as "15, on a clock with 12 numbers". It has nothing to do with percentages.</p>
+<p><b>Try it:</b> move the slider and watch the hand go round. Then change the size of the clock.</p>
+<div class="row" id="ckB"></div>
+</div>
+<div class="panel"><div class="ck"><svg id="ckS" viewBox="0 0 220 220" role="img"></svg><div><label for="ckN"><b>Number:</b> <span id="ckV"></span></label><input type="range" id="ckN" min="0" max="60" value="15"><p class="msg" id="ckM" aria-live="polite" style="margin-top:10px"></p></div></div></div>
+</div>
+<div class="cards">
+<div class="card"><h3>Even or odd?</h3><p><code>n % 2</code> is 0 for even numbers and 1 for odd ones. It's how a table gets stripes on every other row.</p></div>
+<div class="card"><h3>Back to the start</h3><p>After the last song in a playlist, <code>(song + 1) % songs</code> goes back to the first.</p></div>
+<div class="card"><h3>Which drawer?</h3><p>A hash table turns a name into a big number, then uses <code>% drawers</code> to pick a drawer. The Data structures lesson shows it.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="func"><div class="in">
+<h2>A function is a machine</h2>
+<div class="two">
+<div>
+<p>Put something in, and get something out. The same thing in always gives the same thing out. In maths, that's a <a class="term" href="#words" data-g="function">function</a>. A program's functions follow the same idea, though they can also do things like save a file.</p>
+<p>The useful part is <b>joining machines together</b>. The first one's answer goes into the second. Large programs are built like this, from small pieces.</p>
+<p><b>Try it:</b> swap the order. Does the answer stay the same?</p>
+<label for="fnN"><b>Number in:</b> <span id="fnV"></span></label><input type="range" id="fnN" min="0" max="12" value="4">
+<div class="row" style="margin-top:12px"><button type="button" class="primary" id="fnSw">Swap the order</button></div>
+</div>
+<div class="panel"><div class="mach" id="fnM" aria-live="polite"></div><p class="msg" id="fnT"></p><pre id="fnP" style="margin:0"></pre></div>
+</div>
+</div></section>
+
+<section class="band pale" id="double"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Doubling and halving are one idea</h2>
+<p>Fold a piece of paper and it gets twice as thick. Keep doubling and the numbers explode. Now run it backwards: keep halving a huge number, and you reach 1 surprisingly soon. Computing uses both directions.</p>
+<div class="two">
+<div class="panel">
+<label for="dbN"><b>Steps:</b> <span id="dbV"></span></label><input type="range" id="dbN" min="1" max="30" value="10">
+<div class="grow" id="dbG"></div>
+</div>
+<div class="panel">
+<h3>The same thing backwards</h3>
+<p>Start with that many names in order. Look at the middle one and throw away the wrong half.</p>
+<div class="halv" id="dbH" aria-hidden="true"></div>
+<p class="msg" id="dbM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+</div>
+<h3 style="margin-top:26px">Where you'll meet it</h3>
+<table class="stack"><thead><tr><th>Lesson</th><th>What grows or shrinks</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Binary and logic</td><td>Each extra bit doubles the values you can store</td><td>8 bits give 256 values. 32 bits give over 4 billion</td></tr>
+<tr><td>Algorithms</td><td>Each guess in binary search halves what's left</td><td>A million names take 20 looks at most</td></tr>
+<tr><td>Security</td><td>Each extra letter in a password multiplies the guesses by 26</td><td>Length helps more than one odd symbol</td></tr>
+<tr><td>Big ideas</td><td>The ways to order a list of stops multiply by a bigger number each time</td><td>This grows even faster than doubling, so some puzzles can't be solved by trying everything</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="sets"><div class="in">
+<h2>Groups and overlaps</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="set">set</a> is a group of different things, in no particular order. You use sets when you ask who can come on <b>both</b> days, or which of your contacts <b>aren't</b> on an app.</p>
+<p>Five friends are choosing snacks. Pick a question and see which part of the picture answers it.</p>
+<div class="row" id="vnB"></div>
+<p class="msg" id="vnM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="vnS" viewBox="0 0 400 210" role="img"></svg><pre id="vnP" style="margin:10px 0 0"></pre></div>
+</div>
+<p style="margin-top:14px">Did you notice the words <b>and</b>, <b>or</b> and <b>not</b>? They're the same rules as in the Binary and logic lesson. Databases use them too, to match up two lists.</p>
+</div></section>
+
+<section class="band pale" id="logs"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>A logarithm counts the halvings</h2>
+<div class="two">
+<div>
+<p>The word sounds frightening, but the question is simple: <b>how many times can I halve this before I reach 1?</b> That count is the <a class="term" href="#words" data-g="log">logarithm</a>, written <code>log₂</code> or "log base 2".</p>
+<p>Make the number a thousand times bigger, and the count only goes up by about 10. That's why a good search still feels instant when the data gets huge.</p>
+<label for="lgN"><b>How many items?</b> <span id="lgV"></span></label><input type="range" id="lgN" min="1" max="12" value="6">
+</div>
+<div class="panel"><div class="grow" id="lgG" style="margin-top:0"></div></div>
+</div>
+<div class="note"><b>Limits.</b> Halving only works if the list is already in order. Sorting takes time, and so does keeping it sorted as new things arrive. For a list you'll search once, checking every item can be quicker.</div>
+</div></section>
+
+<section class="band" id="oneway"><div class="in">
+<h2>Easy one way, hard to undo</h2>
+<div class="two">
+<div>
+<p>Mixing two paints is easy. Unmixing them isn't. Some sums are like that too, and they help keep your messages private.</p>
+<p>Take the number 3, multiply it by itself a secret number of times, and put the answer on a clock with 17 numbers. Going forwards is quick. To go <b>backwards</b> and find the secret, the simple way is to try them all, because the answers jump around.</p>
+<label for="owN"><b>Secret number:</b> <span id="owV"></span></label><input type="range" id="owN" min="1" max="16" value="7">
+<p class="msg" id="owM" aria-live="polite" style="margin-top:10px"></p>
+</div>
+<div class="panel"><p class="muted" style="margin:0">3 multiplied by itself, on a clock with 17 numbers</p><div class="pw" id="owG"></div></div>
+</div>
+<h3 style="margin-top:26px">How two strangers can agree on a secret</h3>
+<div class="two"><div id="dhStep"></div><div class="panel"><pre id="dhR" style="margin:0;white-space:pre-wrap"></pre></div></div>
+<p style="margin-top:14px">This is <a class="term" href="#words" data-g="dh">Diffie–Hellman</a>, from 1976. A clock with 17 numbers is a toy that anyone could crack by hand. Real versions use numbers hundreds of digits long, or a related idea called elliptic curves.</p>
+<div class="note"><b>Limits.</b> Nobody has proved that undoing it must be hard. It's hard with every method people know for ordinary computers. A large enough quantum computer could do it, which is why new methods are being introduced now.</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://docs.python.org/3/reference/expressions.html#binary-arithmetic-operations">Python documentation, the % operator</a>; <a href="https://docs.python.org/3/tutorial/datastructures.html#sets">Python tutorial, sets</a>; <a href="https://ee.stanford.edu/~hellman/publications/24.pdf">Diffie and Hellman, New Directions in Cryptography (1976)</a>; <a href="https://www.nist.gov/pqcrypto">NIST, post-quantum cryptography</a>.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"maths-you-use.html",
+gl:[
+["modulo","Modulo (%)","What's left over after dividing. It wraps numbers round, like a clock.","10 o'clock plus 5 hours is 3 o'clock.","15 % 12 = 3, 7 % 2 = 1"],
+["function","Function","A rule that turns what you put in into one answer.","A vending machine: the same button gives the same snack.","double(4) gives 8"],
+["power","Power","A number multiplied by itself several times.","Folding paper: 2, 4, 8, 16 layers.","2 to the power 10 = 1,024"],
+["log","Logarithm","How many times you can divide a number down until you reach 1.","How many folds were made in the paper?","log₂ of 1,024 is 10"],
+["set","Set","A group of different things, with no order and no repeats.","The guests at a party. Nobody is on the list twice.","{\"tea\", \"cake\"}"],
+["factorial","Factorial (!)","A number multiplied by every whole number below it. It counts the ways to put things in order.","The ways to seat people in a row.","4! = 4 × 3 × 2 × 1 = 24"],
+["prime","Prime number","A number above 1 that only divides evenly by 1 and itself.","A chocolate bar you can't break into equal rows, except one long row.","2, 3, 5, 7, 11, 13, 17"],
+["dh","Diffie–Hellman","A way for two people to agree on a secret while others listen.","Each adds a secret colour to the same shared paint.","Used in many secure web connections"]
+],
+quiz:[
+["What does 17 % 5 give?",["3","2","3.4","85"],1,"5 goes into 17 three times, which makes 15. There are 2 left over."],
+["Today is Friday. Which sum finds the day in 100 days?",["100 / 7","100 × 7","100 % 7","100 + 7"],2,"The week is a clock with 7 days. 100 % 7 is 2, so it's Sunday."],
+["Double a number and then add 3. Is that the same as adding 3 and then doubling?",["Yes, always","No, the order matters","Only for odd numbers","Only in Python"],1,"Start with 4. The first way gives 11 and the second gives 14."],
+["8 bits can store 256 values. How many can 9 bits store?",["257","264","512","2,304"],2,"Each extra bit doubles it."],
+["You have 1,000 names in order and halve the list each time. About how many looks do you need?",["10","100","500","1,000"],0,"1,000 is close to 1,024, which is 2 doubled ten times over."],
+["Who likes tea but not cake? Which part of the picture is that?",["The overlap","Everything in both circles","Outside both circles","The tea circle without the overlap"],3,"You take the tea group and remove anyone who's also in the cake group."],
+["What does a logarithm (base 2) tell you?",["How many times you can halve a number until you reach 1","Half of a number","The number written backwards","The biggest number a computer can hold"],0,"It counts the halvings."],
+["Which grows fastest as n gets bigger?",["n","2 × n","2 to the power n","n factorial"],3,"Doubling multiplies by 2 each step. Factorial multiplies by a bigger number every step."],
+["Why is a sum that's easy forwards and hard backwards useful?",["It makes screens brighter","Others can see the answer without being able to work out your secret","It uses less paper","It sorts lists"],1,"Secure connections depend on sums like this."],
+["When is halving a list NOT a good way to search it?",["When it's in order","When it's long","When it isn't in order","When it has names in it"],2,"If it's out of order, looking at the middle tells you nothing about which half to throw away."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${n}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+const F=n=>n.toLocaleString("en-GB"),big=n=>n<1e15?F(n):"about 1 followed by "+Math.floor(Math.log10(n))+" zeros";
+const DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+/* clock */
+const CK=[[12,"12 hours"],[7,"7 days"],[5,"5 songs"],[2,"Even or odd"]];let cks=0;
+function clock(){const [m]=CK[cks],n=+$("ckN").value,r=n%m,q=Math.floor(n/m);on("ckB",cks);$("ckV").textContent=n;
+ const at=(k,d)=>{const a=k/m*2*Math.PI-Math.PI/2;return[110+d*Math.cos(a),110+d*Math.sin(a)]};let h='<circle cx="110" cy="110" r="104" fill="var(--card)" stroke="currentColor" stroke-width="3"/>';
+ for(let k=0;k<m;k++){const [x,y]=at(k,82);h+=`<circle cx="${x}" cy="${y}" r="17" fill="${k==r?"#ffcc00":"none"}"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="${m==7?13:16}" font-weight="700" fill="${k==r?"#15161c":"currentColor"}">${m==7?DAYS[k]:k}</text>`}
+ const [x,y]=at(r,56);$("ckS").innerHTML=h+`<line x1="110" y1="110" x2="${x}" y2="${y}" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="110" r="6" fill="currentColor"/>`;$("ckS").setAttribute("aria-label",`A clock with ${m} positions, pointing to ${r}`);
+ $("ckM").innerHTML=`<b><code>${n} % ${m}</code> = ${r}</b><br>${q?`It went round ${q} full time${q>1?"s":""}, which is ${q*m}. ${r} ${r==1?"is":"are"} left over.`:"It hasn't gone all the way round yet, so nothing changes."}${m==12&&r==0?" On a wall clock, 0 is written as 12.":m==7?` Counting from Sunday as 0, that's ${["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][r]}.`:m==2?` So ${n} is ${r?"odd":"even"}.`:""}`}
+btns("ckB",CK.map(c=>c[1]),i=>{cks=i;clock()});$("ckN").addEventListener("input",clock);
+
+/* machines */
+let fo=0;const FN=[["double",x=>2*x,"× 2"],["add_three",x=>x+3,"+ 3"]];
+function mach(){const n=+$("fnN").value,[a,b]=fo?[FN[1],FN[0]]:FN,x=a[1](n),y=b[1](x),o=a[1](b[1](n));$("fnV").textContent=n;
+ $("fnM").innerHTML=`<span class="n">${n}</span>${a[2]&&`<span>${a[2]}</span>`}<span class="n">${x}</span><span>${b[2]}</span><span class="n">${y}</span>`;
+ $("fnT").innerHTML=`In this order you get <b>${y}</b>. The other way round gives ${o}. The order matters.`;
+ $("fnP").textContent=`def double(x):\n    return x * 2\n\ndef add_three(x):\n    return x + 3\n\nprint(${b[0]}(${a[0]}(${n})))
+# ${y}`}
+$("fnN").addEventListener("input",mach);$("fnSw").addEventListener("click",()=>{fo^=1;mach()});
+
+/* doubling */
+function dbl(){const n=+$("dbN").value,p=2**n;let f=1;for(let i=2;i<=n;i++)f*=i;$("dbV").textContent=n;
+ $("dbG").innerHTML=[["Adding 2 each time",F(2*n),"Steady. This is how a savings jar fills."],["Doubling each time",F(p),`${n} bit${n>1?"s":""} can store this many different values.`],["Guesses for a "+n+"-letter password",big(26**n),"Small letters only. Each one multiplies the guesses by 26."],["Ways to order "+n+(n>1?" stops":" stop"),big(f),"Multiplied by a bigger number each time, so in the end it beats them all."]].map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b><small>${r[2]}</small></div>`).join("");
+ let h="";for(let i=0;i<=n;i++)h+=`<i style="width:${100/2**i}%;height:${n>16?8:16}px"></i>`;$("dbH").innerHTML=h;
+ $("dbM").innerHTML=`<b>${F(p)}</b> names take only <b>${n}</b> halving${n>1?"s":""} to get down to 1.`}
+$("dbN").addEventListener("input",dbl);
+
+/* sets */
+const VN=[["Both","a & b","tea & cake",(a,b)=>a&&b,"In the tea group <b>and</b> in the cake group. This is the overlap."],["Either","a | b","tea | cake",(a,b)=>a||b,"In the tea group <b>or</b> the cake group, or in both. Nobody is counted twice."],["Tea, not cake","a - b","tea - cake",(a,b)=>a&&!b,"In the tea group and <b>not</b> in the cake group."],["Only one of them","a ^ b","tea ^ cake",(a,b)=>a!=b,"In one group but not both. It's the same rule as XOR."]];
+const PPL=[["Amir",1,0,108,85],["Bea",1,0,108,135],["Chen",1,1,200,85],["Dana",1,1,200,135],["Eli",0,1,310,110]];
+function venn(i){on("vnB",i);const v=VN[i],f=v[3],Y="#ffcc00";
+ const L="M200 38A85 85 0 1 0 200 178A85 85 0 0 1 200 38Z",R="M200 38A85 85 0 1 1 200 178A85 85 0 0 0 200 38Z",M="M200 38A85 85 0 0 1 200 178A85 85 0 0 1 200 38Z";
+ $("vnS").innerHTML=[[L,f(1,0)],[R,f(0,1)],[M,f(1,1)]].map(([d,o])=>`<path d="${d}" fill="${o?Y:"var(--card)"}" stroke="currentColor" stroke-width="3"/>`).join("")+`<text x="60" y="20" font-size="16" font-weight="700" fill="currentColor">Likes tea</text><text x="265" y="20" font-size="16" font-weight="700" fill="currentColor">Likes cake</text>`+PPL.map(p=>`<text x="${p[3]}" y="${p[4]}" text-anchor="middle" font-size="16" fill="${f(p[1],p[2])?"#15161c":"currentColor"}">${p[0]}</text>`).join("");
+ const src=`tea = {"Amir", "Bea",\n       "Chen", "Dana"}\ncake = {"Chen", "Dana", "Eli"}\nprint(sorted(${v[2]}))`;$("vnP").textContent=src+"\n\n# "+PY.run(src).out.trim();
+ const w=PPL.filter(p=>f(p[1],p[2])).map(p=>p[0]);$("vnS").setAttribute("aria-label",`Two overlapping circles, tea and cake. Highlighted: ${w.join(", ")}`);$("vnM").innerHTML=v[4]+` The answer is ${w.length>1?w.slice(0,-1).join(", ")+" and "+w.at(-1):w[0]}.`}
+btns("vnB",VN.map(v=>v[0]),venn);
+
+/* logs */
+function logs(){const k=+$("lgN").value,n=10**k,l=Math.ceil(Math.log2(n));$("lgV").textContent=F(n);const s=n/1e6;
+ $("lgG").innerHTML=[["Halvings (log₂, rounded up)",F(l),"Looks needed by a search that halves the list."],["Looks, one by one",F(n),"In the worst case, when it's the last one or isn't there."],["Time at a million looks a second",s<1?"under a second":s<120?F(Math.round(s))+(s==1?" second":" seconds"):s<7200?F(Math.round(s/60))+" minutes":s<172800?F(Math.round(s/3600*10)/10)+" hours":F(Math.round(s/86400*10)/10)+" days","For one by one. The halving search takes a tiny fraction of a second."]].map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b><small>${r[2]}</small></div>`).join("")}
+$("lgN").addEventListener("input",logs);
+
+/* one way */
+const PW=[];for(let i=1,v=1;i<=16;i++){v=v*3%17;PW.push(v)}
+function ow(){const n=+$("owN").value;$("owV").textContent=n;$("owG").innerHTML=PW.map((v,i)=>`<div class="${i==n-1?"hit":""}">${i+1}<b>${v}</b></div>`).join("");$("owM").innerHTML=`<b><code>3 ** ${n} % 17</code> = ${PW[n-1]}</b><br>If I told you only ${PW[n-1]}, you'd have to hunt through the table to find ${n}.`}
+$("owN").addEventListener("input",ow);
+stepper("dhStep",[["Amy and Ben agree on two numbers in public: 3, and a clock with 17 numbers. Everyone can see them.","Public: 3 and 17"],["Each picks a secret and tells nobody. Amy picks 5. Ben picks 7.","Public: 3 and 17\n\nAmy's secret: 5\nBen's secret: 7"],["Each does the one-way sum and sends the answer. A listener sees both answers but not the secrets.","Amy sends: 3 ** 5 % 17 = 5\nBen sends: 3 ** 7 % 17 = 11"],["Each uses their own secret on the number they <b>received</b>. Both get 10.","Amy: 11 ** 5 % 17 = 10\nBen:  5 ** 7 % 17 = 10\n\nShared secret: 10"],["It works because both multiplied 3 by itself 5 × 7 = 35 times, only in a different order. The listener never saw 10.","3 ** 35 % 17 = 10"]].map(x=>({t:x[0],r:x[1]})),k=>$("dhR").textContent=k.r);
+
+SITE.boot(()=>{clock();mach();dbl();venn(0);logs();ow()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

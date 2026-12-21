@@ -68,7 +68,7 @@ input[type=range]{width:100%;min-height:44px;padding:0;border:0;accent-color:var
 <div>
 <p>In the Algorithms lesson you met <b>algorithms</b>: step-by-step recipes. A <a class="term" href="#words" data-g="program">program</a> is an algorithm written in a <a class="term" href="#words" data-g="lang">programming language</a>, so a computer can carry it out.</p>
 <p>Computers are fast but completely literal. A person reading "add a pinch of salt" fills in the gaps. A computer can't. If you misspell one word or forget one bracket, it stops and shows an error. That's why code looks strict: every symbol has one exact meaning.</p>
-<p>Remember from the Maths to machine lesson that the CPU only understands <b>machine code</b>: patterns of 1s and 0s. Nobody wants to write that. So we write in languages that look closer to English, and a translator program does the rest. A <b>compiler</b> translates everything ahead of time. Python first turns your code into simpler steps called <b>bytecode</b>, and an <b>interpreter</b> carries those out.</p>
+<p>Remember from the Gates to CPU lesson that the CPU only understands <b>machine code</b>: patterns of 1s and 0s. Nobody wants to write that. So we write in languages that look closer to English, and a translator program does the rest. A <b>compiler</b> translates everything ahead of time. Python first turns your code into simpler steps called <b>bytecode</b>, and an <b>interpreter</b> carries those out.</p>
 </div>
 <div>
 <h3>How your code reaches the CPU</h3>
@@ -143,6 +143,7 @@ input[type=range]{width:100%;min-height:44px;padding:0;border:0;accent-color:var
 <div class="codeview" id="ifCode"></div>
 </div>
 <div class="note"><b>Combining conditions.</b> <code>and</code> means both must be true. <code>or</code> means at least one must be true. <code>not</code> flips true to false. Example: <code>if raining and temp &lt; 10:</code> means "cold <i>and</i> wet".</div>
+<details class="hood"><summary>Under the hood: what an if becomes</summary><div><p>To check <code>score &gt; 10</code>, a processor can take 10 away from the score and throw the answer away. It only looks at a few one-bit notes about the result, such as "was it zero?" and "was it negative?". Those notes are called flags, and they decide which instruction runs next.</p><p>Python adds many steps of its own on top, but underneath it comes down to this. See the <a href="gates-to-cpu.html#r7">Gates to CPU</a> lesson, and flip one rule between switches and code in <a href="binary-and-logic.html#code">Binary and logic</a>.</p></div></details>
 </div></section>
 
 <section class="band" id="loops"><div class="in">
@@ -256,7 +257,7 @@ quiz:[
 ["In most languages, what does score = score + 1 do?",["Nothing, it's impossible","Checks if score equals score plus one","Takes the current score, adds 1, and stores the result back in score","Deletes score"],2,"A single = means \"store into\", not \"is equal to\"."],
 ["Which symbol checks if two values are equal in Python and JavaScript?",["=","==","=>","+"],1,"Two equals signs ask a question. One stores a value. (JavaScript also has === for an even stricter check.)"],
 ["What type is the value \"42\" (with quotes)?",["Number","Boolean","String (text)","Function"],2,"Quotes make it text. \"42\" + \"1\" gives \"421\", not 43."],
-["What does a boolean hold?",["Any number","Only true or false","A list","A name"],1,"Named after George Boole. The Maths to machine lesson showed that logic gates work with true and false too."],
+["What does a boolean hold?",["Any number","Only true or false","A list","A name"],1,"Named after George Boole. The Binary and logic lesson showed that logic gates work with true and false too."],
 ["Which is best for \"keep asking for a password until it's right\"?",["A for loop that runs 3 times","A while loop","A variable","A comment"],1,"A while loop repeats as long as a condition (password is wrong) stays true."],
 ["What is a function?",["A named block of steps you can reuse","A number","A type of bug","A screen"],0,"Write once, call many times."],
 ["The code runs without crashing but gives the wrong total. What kind of bug is this?",["Syntax error","Runtime error","Logic error","Not a bug"],2,"Logic errors are the sneaky ones: the computer did exactly what you said, not what you meant."],

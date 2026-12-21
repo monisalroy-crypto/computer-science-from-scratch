@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electronics in the real world</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how a small computer senses and moves things. You choose how to switch on a light, a lock and a motor without burning out the computer, turn a temperature into a number that a program can check, dim a light by blinking it, run a thermostat, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+input[type=range]{width:100%}
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0}
+.chain div{border:2px solid var(--ink);border-radius:12px;padding:10px;background:var(--card);font-size:14px}.chain b{display:block;font:700 18px var(--display);overflow-wrap:anywhere}
+@media(max-width:760px){.chain{grid-template-columns:minmax(0,1fr)}}
+.chain .hit{background:var(--hi);color:#15161c}
+#ldS,#pwS,#thS,#bdS{width:100%;height:auto}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="physical">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Electronics in the real world</h1>
+<p>A door lock, a thermostat and a washing machine all have a small computer inside. It can only do two physical things: <b>measure a voltage</b> and <b>put out a small voltage</b>. Everything else is clever wiring around it.</p>
+<p>This lesson connects the ones and zeros to things that move, heat and light up. You don't need to buy anything. Everything here runs on the page.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#loop">Sense, decide, act</a><a href="#loads">Small signal, big job</a><a href="#sense">From heat to a number</a><a href="#pwm">Dimming by blinking</a><a href="#thermo">Build a thermostat</a><a href="#limits">What can go wrong</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="loop"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Sense, decide, act</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="micro">microcontroller</a> is a tiny, cheap computer on one chip. It runs one program, over and over, for as long as it has power.</p>
+<ol>
+<li><b>Sense.</b> A <a class="term" href="#words" data-g="sensor">sensor</a> turns something real, such as heat, into a voltage.</li>
+<li><b>Decide.</b> The program checks the number with an ordinary <code>if</code>.</li>
+<li><b>Act.</b> The program switches a <a class="term" href="#words" data-g="pin">pin</a> on or off. That pin controls a light, a motor or a lock.</li>
+</ol>
+<p>Then it starts again, often many times a second.</p>
+</div>
+<div class="panel"><svg id="bdS" viewBox="0 0 400 190" role="img" aria-label="A sensor feeds a microcontroller, which controls a lamp, and the lamp's effect is sensed again"></svg><div id="lpStep"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="loads"><div class="in">
+<h2>A small signal for a big job</h2>
+<div class="two">
+<div>
+<p>A pin on a popular learning board, the Arduino Uno, gives 5 volts but is only meant to supply about <b>20 mA</b>. That's enough for a small light. It's nowhere near enough for a lock or a motor.</p>
+<p>So the pin doesn't do the heavy work. It <b>flips a switch</b>, and the switch lets a stronger supply do it. It's like pressing a button to open a garage door: your finger isn't lifting the door.</p>
+<h3>1. What do you want to switch on?</h3><div class="row" id="ldB"></div>
+<h3 style="margin-top:16px">2. How will you connect it?</h3><div class="row" id="ldH"></div>
+</div>
+<div class="panel"><svg id="ldS" viewBox="0 0 400 200" role="img"></svg><p class="msg" id="ldM" aria-live="polite" style="margin-top:12px"></p></div>
+</div>
+<div class="note"><b>Stay safe.</b> Keep to batteries and USB power. For anything that plugs into the wall, use a ready-made smart plug from a shop you trust. Never open one or wire your own.</div>
+</div></section>
+
+<section class="band pale" id="sense"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>From heat to a number</h2>
+<p>A program can't check "warm". It needs a number. Drag the temperature and follow it all the way to a decision.</p>
+<label for="snT"><b>Room temperature:</b> <span id="snV"></span></label><input type="range" id="snT" min="-10" max="50" value="25">
+<div class="chain" id="snC"></div>
+<div class="two"><div>
+<p>The part that turns a voltage into a number is an <a class="term" href="#words" data-g="adc">ADC</a>. This one splits 0 to 5 volts into <b>1,024 steps</b>, because it has 10 bits and 2 multiplied by itself ten times is 1,024.</p>
+<p>The program then does the sum backwards to get a temperature. Notice that it isn't exactly what you set. The steps are small, but they're still steps. The Pixels and sound lesson shows the same thing with music.</p>
+</div><div class="panel"><pre id="snP" style="margin:0"></pre></div></div>
+</div></section>
+
+<section class="band" id="pwm"><div class="in">
+<h2>Dimming a light by blinking it</h2>
+<div class="two">
+<div>
+<p>A digital pin is on or off. So how does a program make a light half as bright? It switches it on and off <b>hundreds of times a second</b>. Your eye can't follow, so you see the average.</p>
+<p>This is <a class="term" href="#words" data-g="pwm">PWM</a>. It also sets the speed of small motors.</p>
+<label for="pwN"><b>Time spent on:</b> <span id="pwV"></span></label><input type="range" id="pwN" min="0" max="100" value="50" step="5">
+<p class="msg" id="pwM" aria-live="polite" style="margin-top:10px"></p>
+</div>
+<div class="panel"><svg id="pwS" viewBox="0 0 400 190" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="thermo"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Why a good thermostat waits</h2>
+<div class="two">
+<div>
+<p>The obvious rule is "below 20, heater on. Otherwise, off." Right at 20, though, tiny wobbles make it flick on and off again and again. Relays wear out, and heaters don't like it.</p>
+<p>The fix is a <b>gap</b>. Turn on a little below the target, and turn off a little above it. Engineers call this <a class="term" href="#words" data-g="hyst">hysteresis</a>.</p>
+<label for="thG"><b>Gap each side:</b> <span id="thV"></span></label><input type="range" id="thG" min="0" max="20" value="0">
+<p class="msg" id="thM" aria-live="polite" style="margin-top:10px"></p>
+</div>
+<div class="panel"><svg id="thS" viewBox="0 0 400 220" role="img"></svg><p class="muted" style="margin:6px 0 0">Two simulated hours. The bar along the bottom shows when the heater is on.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="limits"><div class="in">
+<h2>What can go wrong, and what engineers do</h2>
+<table class="stack"><thead><tr><th>Problem</th><th>Why it happens</th><th>What people do</th></tr></thead><tbody>
+<tr><td>A kick from the coil</td><td>Locks, relays and motors contain coils. Switch one off and it pushes back with a sharp spike of voltage</td><td>Add a <a class="term" href="#words" data-g="diode">diode</a> across the coil, so the spike goes round in a circle and fades</td></tr>
+<tr><td>One press counts as five</td><td>The metal inside a button bounces for a few thousandths of a second</td><td>Ignore any more presses for a moment. This is called debouncing</td></tr>
+<tr><td>Readings jump about</td><td>Electrical noise adds small wobbles</td><td>Take several readings and average them</td></tr>
+<tr><td>Small changes are missed</td><td>The steps are too big</td><td>Use an ADC with more bits, which costs more or takes longer</td></tr>
+<tr><td>The program gets stuck</td><td>Bugs happen, and nobody is there to restart a fridge</td><td>Use a watchdog: a timer that restarts the chip if the program stops checking in</td></tr>
+<tr><td>The power fails</td><td>Batteries go flat</td><td>Decide beforehand what's safe. A fire door should unlock. A safe should stay locked</td></tr>
+</tbody></table>
+<h3 style="margin-top:26px">How small are the steps?</h3>
+<label for="rsN"><b>Bits in the ADC:</b> <span id="rsV"></span></label><input type="range" id="rsN" min="4" max="16" value="10">
+<p class="msg" id="rsM" aria-live="polite"></p>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://store.arduino.cc/products/arduino-uno-rev3">Arduino Uno Rev3, tech specs</a>; <a href="https://learn.adafruit.com/tmp36-temperature-sensor/overview">Adafruit, TMP36 temperature sensor</a>; <a href="https://www.adafruit.com/products/1512">Adafruit, 12 V lock-style solenoid</a>, which draws 650 mA; <a href="https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law/all">SparkFun, Ohm's law</a>. The buzzer and motor currents are typical examples. The thermostat is a simple simulation, not a model of a real room.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"electronics.html",
+gl:[
+["micro","Microcontroller","A small computer on one chip that runs one program.","A worker with one job.","Inside toys, kettles, cars, and the Arduino Uno"],
+["pin","Pin","A metal leg on a chip where a signal goes in or out.","A doorbell button, or the bell.","Pin 13 switches a small light."],
+["sensor","Sensor","A part that turns something real into an electrical signal.","A nose, an ear or a fingertip.","Temperature, light, movement, distance"],
+["adc","ADC","Short for analogue-to-digital converter. It turns a voltage into a number.","Reading a ruler: you pick the nearest mark.","0.75 volts becomes 153"],
+["relay","Relay","A switch moved by an electromagnet.","Pressing a button that presses a bigger button.","The click when a heater turns on"],
+["transistor","Transistor","A tiny switch with no moving parts, turned on by a small voltage.","A tap turned by a trickle of water.","It can switch a motor or a strip of lights."],
+["pwm","PWM","Short for pulse-width modulation. Switching something on and off very fast to control its average power.","Flicking a light switch faster than anyone can see.","Dimming an LED"],
+["diode","Diode","A part that lets current flow one way only.","A one-way street.","Protects a chip from a motor's voltage spike"],
+["hyst","Hysteresis","Using two limits, one to turn on and one to turn off, to stop flickering.","You put a coat on at 10 degrees but don't take it off until 14.","Thermostats and fridges"]
+],
+quiz:[
+["What are the three steps that a small control computer repeats?",["Load, print, close","Sense, decide, act","Copy, paste, save","Fetch, sell, deliver"],1,"It measures something, checks it, and switches something."],
+["A pin can supply about 20 mA. A door lock needs 650 mA. What should you do?",["Connect it straight to the pin","Use two pins","Use the pin to control a transistor or relay that switches a separate supply","Make the program run faster"],2,"The pin only gives the order. A stronger supply does the work."],
+["What does an ADC do?",["Turns a voltage into a number","Turns a number into a picture","Stores electricity","Connects to Wi-Fi"],0,"Once it's a number, the program can use an ordinary if."],
+["A 10-bit ADC has how many steps?",["10","100","1,024","1,000,000"],2,"2 multiplied by itself ten times is 1,024."],
+["How does a program make an LED look half as bright?",["It asks nicely","It turns it on and off very fast, on for half the time","It halves the program","It uses a smaller screen"],1,"This is PWM. Your eye sees the average."],
+["Why does a thermostat turn on and off at slightly different temperatures?",["To save memory","Because sensors are always wrong","To stop it flicking on and off all the time","To confuse people"],2,"The gap means that tiny wobbles don't trigger it."],
+["Why put a diode across a lock or motor?",["To make it quieter","To absorb the voltage spike when it's switched off","To make it stronger","To change its colour"],1,"Coils push back when they're switched off, and the spike can damage the chip."],
+["You want your phone to turn on a kettle. What's the safe choice?",["Wire a relay into the kettle","Connect the plug to an Arduino","A ready-made smart plug that's rated for the kettle","Tape the switch down"],2,"Leave mains electricity to finished, tested products."],
+["The sensor reads 24.7 when the room is 25.0. What's a likely reason?",["The program is broken","The ADC works in steps, so it lands on the nearest one below","25 isn't a real number","The room moved"],1,"With 10 bits, each step here is about half a degree."],
+["A fire door has an electric lock. What should it do if the power fails?",["Unlock","Stay locked","Flash","Restart"],0,"People must be able to get out. Engineers decide the safe state beforehand."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${n}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+const box=(x,y,w,h,t,hit,sub)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${hit?"#ffcc00":"var(--card)"}" stroke="currentColor" stroke-width="3"/><text x="${x+w/2}" y="${y+h/2+(sub?-3:5)}" text-anchor="middle" font-size="15" font-weight="700" fill="${hit?"#15161c":"currentColor"}">${t}</text>${sub?`<text x="${x+w/2}" y="${y+h/2+16}" text-anchor="middle" font-size="13" fill="${hit?"#15161c":"currentColor"}">${sub}</text>`:""}`;
+const arr=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),p=d=>`${x2-10*Math.cos(a+d)},${y2-10*Math.sin(a+d)}`;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="3"/><polygon points="${x2},${y2} ${p(.5)} ${p(-.5)}" fill="currentColor"/>`};
+
+/* loop */
+stepper("lpStep",[["<b>Sense.</b> A light sensor by the front door gives a low voltage, because it's getting dark.",0],["<b>Decide.</b> The program asks: <code>if light &lt; 200:</code> The answer is yes.",1],["<b>Act.</b> The program turns the pin on, and the porch lamp lights up.",2],["<b>Again.</b> A moment later it checks once more. In the morning, the same <code>if</code> turns the lamp off.",0]].map(x=>({t:x[0],k:x[1]})),s=>{$("bdS").innerHTML=box(8,30,104,60,"Sensor",s.k==0,"light")+box(148,30,104,60,"Program",s.k==1,"if…")+box(288,30,104,60,"Lamp",s.k==2,"on or off")+arr(114,60,144,60)+arr(254,60,284,60)+`<path d="M340 94V150H60V104" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="7 6"/><polygon points="60,94 54,106 66,106" fill="currentColor"/><text x="200" y="172" text-anchor="middle" font-size="14" fill="currentColor">and round again</text>`});
+
+/* loads */
+const LD=[["Small light","LED and resistor","10 mA at 5 V"],["Buzzer","Buzzer","30 mA at 5 V"],["Door lock","12 V lock","650 mA at 12 V"],["Toy motor","Motor","250 mA at 5 V"],["Kettle","Kettle","mains power"]],HOW=["Straight to the pin","Transistor","Relay board"];let la=0,lh=0;
+const LR=[
+["The pin can manage this. The resistor keeps the current near 10 mA.","It works, but you don't need it. The pin could do this alone.","It works, but a relay clicks and wears out. It's far too much for one small light."],
+["This asks for more than the 20 mA the pin is meant for. It might beep, but you'd be straining the chip.","A transistor handles this easily and silently.","It works, but a transistor is cheaper, smaller and silent."],
+["The lock needs over 30 times what the pin is meant to give, and 12 volts, not 5. It won't open, and the pin may be damaged.","The pin turns on the transistor, and a separate 12 V supply moves the lock. Choose a transistor made for this much current, and add a diode across the lock.","The pin controls the relay board, and the relay connects the 12 V supply to the lock. You'll hear it click."],
+["Motors take a lot of current, most of all when they start. This could damage the pin.","This is the usual choice. It can also change the speed, by switching very fast. Add a diode across the motor.","It turns the motor on and off, but a relay is too slow to control the speed."],
+["Never do this. It would destroy the board and could kill you.","Never do this. A small transistor isn't made for mains power, and it's dangerous.","Some relays are rated for mains, but wiring one yourself is dangerous. Use a ready-made smart plug that's rated for a kettle."]],
+OK=[[1,1,1],[0,1,1],[0,1,1],[0,1,1],[0,0,0]];
+function loads(){on("ldB",la);on("ldH",lh);const l=LD[la],ok=OK[la][lh],mid=lh>0;
+ $("ldS").innerHTML=box(8,20,104,64,"Pin",0,"5 V, 20 mA")+(mid?box(148,20,104,64,lh==1?"Transistor":"Relay",0,"the switch")+box(148,136,104,54,la==4?"Mains":la==2?"12 V supply":"5 V supply",0)+arr(114,52,144,52)+arr(254,52,284,52)+arr(200,134,200,90):arr(114,52,284,52))+box(288,20,104,64,l[0],ok&&1,ok?"on":la==4?"danger":"not safe")+`<text x="340" y="106" text-anchor="middle" font-size="13" fill="currentColor">${l[2]}</text>`+(ok?"":`<path d="M${mid?256:186} 38l28 28m0-28l-28 28" stroke="var(--bad)" stroke-width="6" stroke-linecap="round"/>`);
+ $("ldS").setAttribute("aria-label",`${HOW[lh]} to ${l[0]}, ${l[2]}: ${ok?"works":"not safe"}`);$("ldM").innerHTML=`<span class="${ok?"ok":"no"}">${ok?"That works.":la==4?"Dangerous.":"Not a good idea."}</span> ${LR[la][lh]}`}
+btns("ldB",LD.map(l=>l[0]),i=>{la=i;loads()});btns("ldH",HOW,i=>{lh=i;loads()});
+
+/* sensor: TMP36 gives 0.5 V at 0 C plus 0.01 V a degree; 10-bit ADC over 5 V */
+function sense(){const t=+$("snT").value,v=.5+t/100,n=Math.floor(v*1024/5+1e-9),back=(n*5/1024-.5)*100,cold=back<20;$("snV").textContent=t+" °C";
+ $("snC").innerHTML=[[t+" °C","The real temperature"],[v.toFixed(2)+" V","What the sensor puts out"],[n,"What the ADC makes of it, from 0 to 1,023"],[n.toString(2).padStart(10,"0"),"The same number in binary, as the chip holds it"],[cold?"Heater on":"Heater off",`What the if decides`]].map((x,i)=>`<div class="${i==4?"hit":""}"><b>${x[0]}</b>${x[1]}</div>`).join("");
+ $("snP").textContent=`reading = ${n}\nvolts = reading * 5 / 1024\ntemp = (volts - 0.5) * 100\nprint(round(temp, 1))   # ${back.toFixed(1)}\n\nif temp < 20:\n    print("Heater on")\nelse:\n    print("Heater off")`}
+$("snT").addEventListener("input",sense);
+
+/* pwm */
+function pwm(){const d=+$("pwN").value;$("pwV").textContent=d+"%";let p="M10 150";for(let i=0;i<4;i++){const x=10+i*70,w=70*d/100;p+=d==0?`H${x+70}`:d==100?`V50H${x+70}`:`V50H${x+w}V150H${x+70}`}
+ $("pwS").innerHTML=`<text x="10" y="30" font-size="14" fill="currentColor">Pin on or off over time</text><path d="${p}" fill="none" stroke="currentColor" stroke-width="3"/><line x1="10" x2="290" y1="${150-d}" y2="${150-d}" stroke="var(--blue)" stroke-width="3" stroke-dasharray="7 6"/><text x="10" y="176" font-size="14" fill="currentColor">Dashed line: the average, ${(d/20).toFixed(2)} V</text><circle cx="346" cy="98" r="34" fill="#ffcc00" fill-opacity="${d/100}" stroke="currentColor" stroke-width="3"/>`;$("pwS").setAttribute("aria-label",`The pin is on for ${d} percent of the time`);
+ $("pwM").innerHTML=d==0?"Always off, so the light is dark.":d==100?"Always on. This is full brightness.":`On for ${d} parts in every 100. The average is ${(d/20).toFixed(2)} V, though the pin only ever gives 0 or 5.`}
+$("pwN").addEventListener("input",pwm);
+
+/* thermostat: a room that warms at 0.25 a minute with the heater, cools at 0.12 without, plus sensor wobble */
+function thermo(){const g=+$("thG").value/10;$("thV").textContent=g?g.toFixed(1)+" °C":"none";let t=18,h=0,sw=0,seed=7,lo=99,hi=0,p="",b="";const Y=v=>170-(v-17)*25;
+ for(let m=0;m<120;m++){seed=(seed*1103515245+12345)%2147483648;const r=t+(seed/2147483648-.5)*.3;const w=h;if(r<20-g)h=1;else if(r>20+g||(!g&&r>=20))h=0;if(w!=h)sw++;t+=h?.25:-.12;const x=40+m*2.9;p+=`${m?"L":"M"}${x.toFixed(1)} ${Y(t).toFixed(1)}`;if(h)b+=`<rect x="${x}" y="190" width="3" height="14" fill="var(--blue)"/>`;if(m>30){lo=Math.min(lo,t);hi=Math.max(hi,t)}}
+ $("thS").innerHTML=[18,20,22].map(v=>`<line x1="40" x2="388" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="${v==20?3:1}"/><text x="34" y="${Y(v)+5}" text-anchor="end" font-size="14" fill="currentColor">${v}°</text>`).join("")+`<path d="${p}" fill="none" stroke="currentColor" stroke-width="3"/>${b}<text x="34" y="202" text-anchor="end" font-size="13" fill="currentColor">On</text>`;$("thS").setAttribute("aria-label",`Room temperature over two hours. The heater switched ${sw} times`);
+ $("thM").innerHTML=`The heater switched <b>${sw} times</b>. After it warmed up, the room stayed between ${lo.toFixed(1)} and ${hi.toFixed(1)} °C. ${g==0?"That's a lot of switching. Add a gap.":g<=1?"Far less switching, and the room still feels steady.":"Very little switching, but now you'd notice the room getting cold. It's a trade-off."}`}
+$("thG").addEventListener("input",thermo);
+
+/* resolution */
+function res(){const n=+$("rsN").value,s=5/2**n;$("rsV").textContent=n;$("rsM").innerHTML=`<b>${(2**n).toLocaleString("en-GB")}</b> steps between 0 and 5 volts. With this sensor, each step is about <b>${s*100<.01?(s*100).toFixed(4):s*100<1?(s*100).toFixed(2):(s*100).toFixed(1)} °C</b>. ${n<8?"You'd miss most changes in a room.":n<13?"Good enough for a room.":"Finer than the sensor itself is accurate, so the extra digits don't tell you much."}`}
+$("rsN").addEventListener("input",res);
+
+SITE.boot(()=>{loads();sense();pwm();thermo();res()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>
