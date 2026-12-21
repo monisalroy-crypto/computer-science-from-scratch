@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixels, sound and compression</title>
+<meta name="claude:search" content="Topic 5 of a beginner computer science course on how text, pictures and sound become numbers, with a plain-language glossary. You type text and see its Unicode code points and UTF-8 bytes, paint a pixel grid and change colour depth, sample a sound wave at different rates, work out file sizes, squeeze text with run-length encoding, and watch lossy compression make a picture blocky, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.chars{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ch{border:1px solid var(--edge);border-radius:10px;padding:6px 8px;background:var(--card);text-align:center;min-width:64px}
+.ch b{display:block;font:700 24px Gabarito,Figtree,sans-serif}
+.ch small{display:block;font:12px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color:var(--soft)}
+.stage .ch{background:#fff;color:#0b0d14;border-color:#fff}.stage .ch small{color:#4a5068}
+.grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;max-width:320px;touch-action:none;user-select:none}
+.grid button{min-height:0;padding:0;border:0;aspect-ratio:1;border-radius:3px;cursor:pointer;outline:1px solid var(--line)}
+.pal{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.pal button{width:44px;height:44px;padding:0;border:3px solid var(--line)}
+.pal button.on{border-color:var(--ink);outline:3px solid var(--blue)}
+.hexout{white-space:pre;overflow-x:auto;font:13px/1.5 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;max-height:150px;overflow:auto}
+svg.wave{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--edge);border-radius:12px}
+input[type=range]{width:100%;min-height:44px;padding:0;border:0;accent-color:var(--blue)}
+.rle{font:600 17px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;background:var(--pale);border-radius:10px;padding:10px;min-height:2.4em}
+canvas{width:100%;max-width:360px;height:auto;image-rendering:pixelated;border:1px solid var(--edge);border-radius:10px;display:block}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.calc label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="foundations">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag">Computer science from scratch · Topic 5 of 25</div>
+<h1>Pixels, sound and compression</h1>
+<p>In topics 2 to 4 you saw that computers only store 1s and 0s. So how does a computer hold a selfie, a song or an emoji? The trick is always the same: <b>agree a code that turns the thing into numbers</b>, then store the numbers in binary.</p>
+<p>Type anything below, emoji included, and see the numbers your computer actually stores.</p>
+</div>
+<div class="stage">
+<label for="heroIn" style="font-weight:600;color:#dfe6ff">Type some text</label>
+<input id="heroIn" value="Hi 👋" style="width:100%;margin-top:6px">
+<div class="chars" id="heroChars"></div>
+<p id="heroSum" style="color:#dfe6ff;margin-top:10px"></p>
+</div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#sizes">Bits to gigabytes</a><a href="#text">Text</a><a href="#images">Images</a><a href="#sound">Sound</a><a href="#why">Why compress</a><a href="#lossless">Lossless</a><a href="#lossy">Lossy</a><a href="#video">Video</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="sizes"><div class="in">
+<h2>From bits to gigabytes</h2>
+<div class="two">
+<div>
+<p>One <a class="term" href="#words" data-g="bit">bit</a> is a single 1 or 0. Eight bits make a <a class="term" href="#words" data-g="byte">byte</a>, which can hold 256 different values (0 to 255). Everything else is counted in bytes.</p>
+<p>A small catch: in most everyday use, 1 kilobyte (KB) is 1,000 bytes. But some software, including Windows when it shows file sizes, counts 1,024 bytes instead (strictly that's a kibibyte, KiB). That's why a "1 TB" drive shows up as about 931 GB on some computers. Nothing is missing; it's two ways of counting.</p>
+</div>
+<div class="bars" id="sizeBars"></div>
+</div>
+</div></section>
+
+<section class="band" id="text"><div class="in">
+<h2>Text: every character has a number</h2>
+<div class="two">
+<div>
+<p><a class="term" href="#words" data-g="ascii">ASCII</a> (1963) gave each English letter, digit and symbol a number from 0 to 127. Capital A is 65, B is 66, lowercase a is 97, and a space is 32. That's enough for English, but not for é, ñ, Arabic, Hindi, Chinese or emoji.</p>
+<p><a class="term" href="#words" data-g="unicode">Unicode</a> fixes this. It's one giant list that gives a number (a <b>code point</b>) to over 150,000 characters from almost every writing system, plus symbols and emoji. The first 128 are the same as ASCII, so old English text still works.</p>
+<p>Code points are stored using an <a class="term" href="#words" data-g="utf8">encoding</a>. The web almost always uses <b>UTF-8</b>: English letters take 1 byte, most European and Middle Eastern letters 2, most Asian characters 3, and emoji 4. Look at the top of this page: "Hi" is 2 bytes, the wave emoji alone is 4.</p>
+<div class="note"><b>Why you sometimes see boxes or gibberish.</b> If a program reads UTF-8 bytes as if they were an older encoding, é can turn into "Ã©". If your device's fonts don't have a drawing for a newer emoji, you'll see an empty box. The number arrived fine; there was no picture for it.</div>
+</div>
+<div class="panel">
+<h3>Look up a character</h3>
+<div class="row"><input id="cpIn" value="é" maxlength="4" aria-label="Character" style="width:5em;font-size:24px"><button class="primary" id="cpGo">Show its numbers</button></div>
+<div id="cpOut" style="margin-top:12px"></div>
+<p class="muted">Try A, a, 7, ñ, अ, 中, € or 😀.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="images"><div class="in">
+<h2>Images: a grid of coloured dots</h2>
+<div class="two">
+<div>
+<p>A digital picture is a grid of tiny squares called <a class="term" href="#words" data-g="pixel">pixels</a>. Each pixel stores a colour as numbers. Most screens mix <b>red, green and blue</b> light (RGB), each from 0 to 255: (255, 0, 0) is bright red, (0, 0, 0) is black, (255, 255, 255) is white. In hexadecimal (topics 2 to 4) that's how web colours like <code>#FF0000</code> are written.</p>
+<ul>
+<li><a class="term" href="#words" data-g="res">Resolution</a> is how many pixels: a 12-megapixel photo is about 4,000 × 3,000.</li>
+<li><a class="term" href="#words" data-g="depth">Colour depth</a> is how many bits each pixel uses. 1 bit gives 2 colours, 8 bits gives 256, and 24 bits (8 each for R, G, B) gives about 16.7 million.</li>
+</ul>
+<p>Paint on the grid. Each square is one pixel. The panel shows the numbers that would be stored.</p>
+</div>
+<div class="panel">
+<div class="row"><label for="depthSel" class="muted">Colour depth</label><select id="depthSel"><option value="1">1 bit (2 colours)</option><option value="2">2 bits (4 colours)</option><option value="24" selected>24 bits (millions)</option></select><button id="gClear">Clear</button></div>
+<div class="pal" id="pal"></div>
+<div class="grid" id="grid" role="group" aria-label="8 by 8 pixel grid"></div>
+<p class="msg" id="gInfo"></p>
+<div class="hexout" id="gHex"></div>
+</div>
+</div>
+<h3 style="margin-top:24px">How big is an uncompressed photo?</h3>
+<div class="calc">
+<label>Width (pixels)<input id="iw" type="number" value="4000" min="1"></label>
+<label>Height (pixels)<input id="ih" type="number" value="3000" min="1"></label>
+<label>Colour depth (bits)<select id="ib"><option>1</option><option>8</option><option selected>24</option><option>32</option></select></label>
+</div>
+<p class="msg" id="iOut" style="margin-top:10px"></p>
+</div></section>
+
+<section class="band" id="sound"><div class="in">
+<h2>Sound: measuring a wave many times a second</h2>
+<div class="two">
+<div>
+<p>Sound is a wave of air pressure. A microphone turns it into a changing voltage. To store it, the computer measures the height of that wave many times a second; each measurement is a <a class="term" href="#words" data-g="sample">sample</a>.</p>
+<ul>
+<li><b>Sample rate:</b> how many measurements per second. CDs use 44,100 (44.1 kHz). Human hearing tops out around 20,000 Hz, and you need at least two samples per wave to capture a pitch, which is why 44.1 kHz was enough.</li>
+<li><b>Bit depth:</b> how precisely each sample is measured. CDs use 16 bits, so 65,536 possible levels.</li>
+</ul>
+<p>Move the sliders. The blue line is the real sound; the orange steps are what gets stored. Fewer samples or fewer bits make a rougher copy.</p>
+</div>
+<div class="panel">
+<svg class="wave" id="wave" viewBox="0 0 600 220" role="img" aria-label="A sound wave and its samples"></svg>
+<label class="muted" for="sr">Samples across this stretch: <b id="srShow"></b></label>
+<input type="range" id="sr" min="4" max="60" value="16">
+<label class="muted" for="bd">Bit depth: <b id="bdShow"></b></label>
+<input type="range" id="bd" min="1" max="6" value="3">
+<p class="msg" id="snd"></p>
+</div>
+</div>
+<div class="note"><b>Size of CD-quality sound.</b> 44,100 samples × 16 bits × 2 channels (stereo) = 1,411,200 bits per second. That's about 176 KB every second, or roughly 10.6 MB per minute. A 3-minute song would be about 32 MB uncompressed. An MP3 of the same song is typically 3 to 7 MB. That's compression.</div>
+</div></section>
+
+<section class="band pale" id="why"><div class="in">
+<h2>Why we compress</h2>
+<p><a class="term" href="#words" data-g="compress">Compression</a> means storing the same thing in fewer bits. Smaller files load faster (topic 12), cost less to store (topic 16), and fit more on your phone. There are two kinds:</p>
+<div class="cards">
+<div class="card"><h3>Lossless</h3><p>Squeezes out repetition. Decompress and you get back <b>exactly</b> the original, bit for bit.</p><p class="eg">ZIP files, PNG images, FLAC audio. Essential for text, code and documents, where one changed bit would be a mistake.</p></div>
+<div class="card"><h3>Lossy</h3><p>Throws away detail people are unlikely to notice. Much smaller files, but the original can never be fully restored.</p><p class="eg">JPEG photos, MP3 and AAC music, streaming video.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="lossless"><div class="in">
+<h2>Lossless: run-length encoding</h2>
+<div class="two">
+<div>
+<p>The simplest lossless method is <a class="term" href="#words" data-g="rle">run-length encoding</a> (RLE): instead of writing the same thing many times in a row, write how many times and the thing once. "WWWWWBBB" becomes "5W3B".</p>
+<p>It works brilliantly on images with big flat areas (like simple icons or old fax pages) and badly on text, where letters rarely repeat. Try "hello" and watch it get <b>bigger</b>. No compression method can shrink every possible file.</p>
+<p>Real tools like ZIP combine smarter ideas. One is <b>Huffman coding</b>: give common symbols short codes and rare ones long codes, the way Morse code gives E a single dot. Another spots repeated phrases and replaces later copies with "go back 40 characters and copy 12".</p>
+</div>
+<div class="panel">
+<label for="rleIn" class="muted">Type a pattern (letters only)</label>
+<input id="rleIn" value="WWWWWWWWBBBWWWWWWWWWWWBBBBBB" style="width:100%">
+<div class="row" style="margin-top:8px" id="rlePre"></div>
+<p class="muted" style="margin-top:10px">Encoded:</p>
+<div class="rle" id="rleOut"></div>
+<p class="msg" id="rleMsg"></p>
+<p class="muted">Decoded again (should match exactly):</p>
+<div class="rle" id="rleBack"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="lossy"><div class="in">
+<h2>Lossy: throw away what you won't miss</h2>
+<div class="two">
+<div>
+<p><b>JPEG</b> splits a photo into 8 × 8 blocks and keeps the broad shading of each block while dropping fine detail and some colour information. Your eyes notice brightness changes more than colour changes, so a lot can go unnoticed. Push the quality too low and you see the blocks.</p>
+<p><b>MP3 and AAC</b> use a model of human hearing: quiet sounds right next to loud ones are masked, so they're dropped.</p>
+<p>This demo imitates the effect on a drawn picture: fewer colours and bigger blocks mean less data, and a worse picture. (Real JPEG maths is cleverer, but the trade-off is the same.)</p>
+</div>
+<div class="panel">
+<canvas id="cv" width="96" height="64" aria-label="Picture getting blockier as quality drops"></canvas>
+<label class="muted" for="q">Quality: <b id="qShow"></b></label>
+<input type="range" id="q" min="1" max="5" value="5">
+<p class="msg" id="qMsg"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="video"><div class="in">
+<h2>Video: pictures plus a clever trick</h2>
+<div class="two">
+<div>
+<p>Video is a series of pictures shown fast, often 24 to 60 per second. Uncompressed 1080p video at 30 frames a second with 24-bit colour would be 1920 × 1080 × 24 × 30 ≈ 1.5 billion bits per second. Nobody could stream that.</p>
+<p>Video formats such as H.264 and AV1 use lossy compression on each picture, and also notice that <b>most of a frame is the same as the one before</b>. So they mostly store what changed and which way things moved. A newsreader talking against a still background compresses very well; confetti and fast sport don't.</p>
+</div>
+<div class="big">
+<div><b>≈ 1.5 Gbps</b><span>1080p, 30 fps, uncompressed</span></div>
+<div><b>≈ 5 Mbps</b><span>a typical 1080p stream (it varies by service)</span></div>
+<div><b>≈ 300×</b><span>smaller after compression</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"05-media.html",
+gl:[
+ ["bit","Bit","A single binary digit: 0 or 1.","A light switch: off or on.","The smallest unit of data."],
+ ["byte","Byte","8 bits. Can hold 256 different values.","One letter of English text.","01000001 is 65, the code for A."],
+ ["ascii","ASCII","An early code giving numbers 0 to 127 to English letters, digits and symbols.","A secret-code wheel with 128 slots.","A = 65, a = 97, space = 32."],
+ ["unicode","Unicode","A worldwide list giving a number (code point) to characters from almost every language, plus symbols and emoji.","One huge dictionary for every alphabet.","é = U+00E9, 😀 = U+1F600."],
+ ["utf8","UTF-8 (encoding)","A way of storing Unicode numbers as bytes, using 1 to 4 bytes per character.","Packing small items in small boxes, big ones in big boxes.","A takes 1 byte; many emoji take 4, and some are several characters joined together and take more."],
+ ["pixel","Pixel","One tiny square of colour in a digital image.","One tile in a mosaic.","A phone screen has millions."],
+ ["res","Resolution","How many pixels an image has, wide by high.","How many tiles in the mosaic.","1920 × 1080."],
+ ["depth","Colour depth","How many bits are used for each pixel's colour.","How many paint pots you're allowed.","24-bit colour: about 16.7 million colours."],
+ ["rgb","RGB","Making colours by mixing red, green and blue light, each 0 to 255.","Three dimmer switches for three coloured lamps.","(255, 165, 0) is orange."],
+ ["sample","Sample and sample rate","A sample is one measurement of a sound wave. The sample rate is how many per second.","Taking snapshots of a wave at the beach.","44,100 samples per second on a CD."],
+ ["compress","Compression","Storing data in fewer bits.","Vacuum-packing clothes for a suitcase.","ZIP, JPEG, MP3."],
+ ["lossless","Lossless","Compression that can be undone perfectly.","Folding a shirt: unfold it and it's the same shirt.","ZIP, PNG, FLAC."],
+ ["lossy","Lossy","Compression that throws some detail away for good.","Summarising a book: shorter, but some lines are gone.","JPEG, MP3, streaming video."],
+ ["rle","Run-length encoding","Writing repeated items as a count and the item.","\"Five eggs\" instead of \"egg egg egg egg egg\".","WWWWBB → 4W2B"],
+ ["metadata","Metadata","Data about data.","The label on a jam jar, not the jam.","A photo's date, camera model and location."]
+],
+quiz:[
+["How many bits are in a byte?",["2","8","10","1,000"],1,"8 bits, giving 256 possible values."],
+["What number is capital A in ASCII and Unicode?",["1","65","97","255"],1,"Lowercase a is 97."],
+["Why was Unicode needed?",["ASCII was too fast","ASCII only covered English characters","To make files bigger","For sound"],1,"Unicode covers almost every writing system, plus emoji."],
+["In UTF-8, how many bytes does a typical emoji take?",["1","2","4","16"],2,"English letters take 1; emoji take 4."],
+["A 1-bit image can show how many colours?",["1","2","256","16.7 million"],1,"1 bit: 0 or 1, usually black or white."],
+["Uncompressed, a 1000 × 1000 image with 24-bit colour is about...",["3 KB","3 MB","3 GB","24 bytes"],1,"1,000,000 pixels × 3 bytes = 3,000,000 bytes."],
+["What does a higher sample rate give you?",["Louder sound","A more accurate copy of the sound wave","Smaller files","Fewer channels"],1,"More measurements per second, but a bigger file."],
+["Which is lossless?",["JPEG","MP3","ZIP","Streaming video"],2,"Unzip and you get back exactly the original."],
+["Run-length encode \"AAAABB\".",["4A2B","A4B2","6AB","AB"],0,"Count, then the letter."],
+["Why must text documents use lossless compression?",["They're too small","Losing even one character could change the meaning","Lossy is illegal","They can't be compressed"],1,"Fine for a slightly blurry photo; not fine for a bank statement."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,st}=SITE;const P=st.p;
+const hex=(n,l=2)=>n.toString(16).toUpperCase().padStart(l,"0");
+/* hero text */
+function hero(){const t=$("heroIn").value.slice(0,24);P.ht=t;const enc=new TextEncoder();let total=0;
+ $("heroChars").innerHTML=[...t].map(c=>{const b=enc.encode(c);total+=b.length;return `<div class="ch"><b>${c==" "?"␣":esc(c)}</b><small>U+${hex(c.codePointAt(0),4)}</small><small>${c.codePointAt(0)}</small><small>${b.length} byte${b.length>1?"s":""}</small></div>`}).join("");
+ $("heroSum").textContent=`${[...t].length} characters, ${total} bytes in UTF-8 (${total*8} bits).`}
+$("heroIn").addEventListener("input",hero);
+
+/* sizes */
+const SZ=[["1 bit","a single 0 or 1",1],["1 byte","8 bits: one English letter",8],["1 kilobyte (KB)","1,000 bytes: a short email",8e3],["1 megabyte (MB)","1,000 KB: a minute of MP3 music",8e6],["1 gigabyte (GB)","1,000 MB: roughly half an hour of HD streaming",8e9],["1 terabyte (TB)","1,000 GB: a large laptop drive",8e12]];
+$("sizeBars").innerHTML=SZ.map(s=>`<div class="bar"><b>${s[0]}</b><div class="track"><div class="fill" style="width:${Math.max(2,Math.log10(s[2])/Math.log10(8e12)*100)}%"></div><em>${s[1]}</em></div></div>`).join("")+'<p class="muted">Bars use a log scale: each step is about 1,000 times the last.</p>';
+
+/* code point */
+function cp(){const c=[...$("cpIn").value][0];if(!c){$("cpOut").textContent="Type one character.";return}P.cp=c;const n=c.codePointAt(0);const b=[...new TextEncoder().encode(c)];
+ $("cpOut").innerHTML=`<div class="big"><div><b>${esc(c)}</b><span>character</span></div><div><b>${n.toLocaleString()}</b><span>code point (U+${hex(n,4)})</span></div><div><b>${b.length}</b><span>byte${b.length>1?"s":""} in UTF-8</span></div></div><p style="margin-top:10px;font:14px 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere">Bytes: ${b.map(x=>hex(x)).join(" ")}<br>Bits: ${b.map(x=>x.toString(2).padStart(8,"0")).join(" ")}</p><p class="muted">${n<128?"This one is in the original ASCII set too.":"Not in ASCII. Needs Unicode."}</p>`}
+$("cpGo").addEventListener("click",cp);
+
+/* pixel grid */
+const PALS={1:["#000000","#ffffff"],2:["#000000","#555555","#aaaaaa","#ffffff"],24:["#000000","#ffffff","#ff0000","#00a000","#1240e0","#ffcc00","#ff8800","#9933cc"]};
+let cur=1,down=false;
+function grid(){P.px=P.px||Array(64).fill(1);const d=+$("depthSel").value;P.depth=d;const pal=PALS[d];
+ P.px=P.px.map(v=>v<pal.length?v:(v%pal.length));if(cur>=pal.length)cur=0;
+ $("pal").innerHTML=pal.map((c,i)=>`<button data-c="${i}" class="${i==cur?"on":""}" style="background:${c}" aria-label="Colour ${c}"></button>`).join("");
+ $("grid").innerHTML=P.px.map((v,i)=>`<button type="button" data-i="${i}" aria-label="Row ${(i>>3)+1}, column ${i%8+1}, colour ${v+1}" style="background:${pal[v]}"></button>`).join("");
+ const bits=64*d;$("gInfo").innerHTML=`64 pixels × ${d} bit${d>1?"s":""} = <b>${bits} bits</b> (${bits/8} bytes).`;
+ const cells=d==24?P.px.map(v=>pal[v].slice(1).toUpperCase()):P.px.map(v=>v.toString(2).padStart(d,"0"));$("gHex").textContent=Array.from({length:8},(_,r)=>cells.slice(r*8,r*8+8).join(" ")).join("\n")}
+$("pal").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=+b.dataset.c;grid()});
+const paint=e=>{const c=e.target.closest("[data-i]");if(!c)return;P.px[+c.dataset.i]=cur;c.style.background=PALS[P.depth][cur];grid()};
+$("grid").addEventListener("pointerdown",e=>{down=true;paint(e)});
+$("grid").addEventListener("pointerover",e=>{if(down)paint(e)});
+addEventListener("pointerup",()=>down=false);
+$("grid").addEventListener("click",e=>{if(!e.detail)paint(e)}); /* keyboard */
+$("depthSel").addEventListener("change",grid);
+$("gClear").addEventListener("click",()=>{P.px=Array(64).fill(P.depth==24?1:PALS[P.depth].length-1);grid()});
+
+/* image size */
+function fmt(b){return b>=1e9?(b/1e9).toFixed(2)+" GB":b>=1e6?(b/1e6).toFixed(1)+" MB":b>=1e3?(b/1e3).toFixed(1)+" KB":b+" bytes"}
+function isz(){const w=+$("iw").value||0,h=+$("ih").value||0,b=+$("ib").value;P.isz=[w,h,b];const bytes=w*h*b/8;$("iOut").innerHTML=`${w.toLocaleString()} × ${h.toLocaleString()} = ${(w*h).toLocaleString()} pixels × ${b} bits ÷ 8 = <b>${fmt(bytes)}</b> uncompressed. A JPEG of a typical photo this size is often around a tenth of that.`}
+["iw","ih","ib"].forEach(id=>$(id).addEventListener("input",isz));
+
+/* sound */
+function wave(){const n=+$("sr").value,bd=+$("bd").value;P.sr=n;P.bd=bd;const lv=2**bd;$("srShow").textContent=n;$("bdShow").textContent=`${bd} bit${bd>1?"s":""} (${lv} levels)`;
+ const f=x=>Math.sin(x*Math.PI*4)*0.6+Math.sin(x*Math.PI*10)*0.25;const Y=v=>110-v*95;
+ let d="";for(let i=0;i<=300;i++){const x=i/300;d+=(i?"L":"M")+(x*600).toFixed(1)+" "+Y(f(x)).toFixed(1)}
+ const q=v=>Math.round((v+1)/2*(lv-1))/(lv-1)*2-1;let s="";for(let i=0;i<n;i++){const x0=i/n,x1=(i+1)/n,v=q(f(x0));s+=(i?"L":"M")+(x0*600).toFixed(1)+" "+Y(v).toFixed(1)+"L"+(x1*600).toFixed(1)+" "+Y(v).toFixed(1)}
+ let dots="";for(let i=0;i<n;i++){const x=i/n;dots+=`<circle cx="${x*600}" cy="${Y(q(f(x)))}" r="4" fill="#ff8800"/>`}
+ $("wave").innerHTML=`<line x1="0" y1="110" x2="600" y2="110" stroke="var(--line)"/><path d="${d}" fill="none" stroke="#1240e0" stroke-width="3"/><path d="${s}" fill="none" stroke="#ff8800" stroke-width="3"/>${dots}`;
+ $("snd").textContent=`Stored: ${n} samples × ${bd} bits = ${n*bd} bits for this stretch.${n<10?" Too few samples: the quick wiggles are lost completely.":""}${bd<3?" Too few levels: the shape is crushed into steps, which sounds harsh.":""}`}
+["sr","bd"].forEach(id=>$(id).addEventListener("input",wave));
+
+/* RLE */
+const enc=s=>s.replace(/(.)\1*/g,m=>m.length+m[0]);
+const dec=s=>s.replace(/(\d+)(\D)/g,(_,n,c)=>c.repeat(+n));
+function rle(){const t=$("rleIn").value.replace(/[^A-Za-z]/g,"").slice(0,80);P.rle=t;const e=enc(t);$("rleOut").textContent=e||"…";$("rleBack").textContent=dec(e)||"…";
+ const pct=t.length?Math.round((1-e.length/t.length)*100):0;$("rleMsg").innerHTML=!t?"":pct>0?`<span class="ok">${t.length} → ${e.length} characters: ${pct}% smaller.</span>`:`<span class="no">${t.length} → ${e.length} characters: ${-pct}% bigger!</span> No repeats to squeeze.`}
+$("rleIn").addEventListener("input",rle);
+const PRE={"Icon row":"WWWWWWWWBBBWWWWWWWWWWWBBBBBB","Sky":"BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBWWWW","Word":"hello"};
+$("rlePre").innerHTML=Object.keys(PRE).map(k=>`<button data-k="${k}">${k}</button>`).join("");
+$("rlePre").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("rleIn").value=PRE[b.dataset.k];rle()});
+
+/* lossy canvas */
+const cv=$("cv"),cx=cv.getContext("2d");
+function scene(){const g=cx.createLinearGradient(0,0,0,64);g.addColorStop(0,"#5b9bff");g.addColorStop(1,"#dfefff");cx.fillStyle=g;cx.fillRect(0,0,96,64);
+ cx.fillStyle="#ffcc00";cx.beginPath();cx.arc(74,16,9,0,7);cx.fill();cx.fillStyle="#2e8b57";cx.beginPath();cx.moveTo(0,64);cx.lineTo(28,30);cx.lineTo(52,52);cx.lineTo(70,38);cx.lineTo(96,64);cx.fill();
+ cx.fillStyle="#c2261b";cx.fillRect(18,48,16,12);cx.fillStyle="#fff";cx.fillRect(23,52,5,8)}
+function lossy(){const q=+$("q").value;P.q=q;$("qShow").textContent=["","very low","low","medium","high","original"][q];scene();if(q==5){$("qMsg").textContent="Full detail: 96 × 64 pixels, millions of possible colours.";return}
+ const blk=[0,8,4,2,1][q],levels=[0,3,5,8,16][q];const img=cx.getImageData(0,0,96,64),d=img.data;
+ for(let by=0;by<64;by+=blk)for(let bx=0;bx<96;bx+=blk){let r=0,g=0,b=0,n=0;for(let y=by;y<by+blk&&y<64;y++)for(let x=bx;x<bx+blk&&x<96;x++){const i=(y*96+x)*4;r+=d[i];g+=d[i+1];b+=d[i+2];n++}
+  const qz=v=>Math.round(v/n/255*(levels-1))/(levels-1)*255;r=qz(r);g=qz(g);b=qz(b);
+  for(let y=by;y<by+blk&&y<64;y++)for(let x=bx;x<bx+blk&&x<96;x++){const i=(y*96+x)*4;d[i]=r;d[i+1]=g;d[i+2]=b}}
+ cx.putImageData(img,0,0);const blocks=Math.ceil(96/blk)*Math.ceil(64/blk);$("qMsg").textContent=`Kept ${blocks.toLocaleString()} blocks instead of 6,144 pixels, with ${levels} shades per colour channel. Roughly ${Math.round(blocks*Math.log2(levels)*3/(6144*24)*100)}% of the original data.`}
+$("q").addEventListener("input",lossy);
+
+SITE.boot(()=>{$("heroIn").value=P.ht??"Hi 👋";hero();$("cpIn").value=P.cp||"é";cp();if(P.depth)$("depthSel").value=P.depth;grid();if(P.isz){[$("iw").value,$("ih").value,$("ib").value]=P.isz}isz();$("sr").value=P.sr||16;$("bd").value=P.bd||3;wave();$("rleIn").value=P.rle??PRE["Icon row"];rle();$("q").value=P.q||5;lossy()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

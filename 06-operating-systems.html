@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operating systems</title>
+<meta name="claude:search" content="Topic 6 of a beginner computer science course, explaining what an operating system like Windows, macOS, Android or iOS actually does, with a plain-language glossary, a section on the kernel, and sections on the command line, user accounts, updates, virtual memory, interrupts, battery, networking and virtual machines. You step through everyday tasks on a layered diagram of you, apps, the operating system and hardware, watch apps take turns on the processor, fill up memory, see how files are stored, step through a computer starting up, and take a short quiz. Bold flat colour for each part of the course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:20px}
+p{margin:0 0 .9em;max-width:68ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header.band{background:#1240e0;color:#fff;padding-block:22px}
+header p{color:#dfe6ff;margin:0}
+header .tag{font-size:14px;color:#c4d1ff;margin-bottom:6px}
+.pale{background:var(--pale)}
+button{font:600 16px/1.2 Figtree,system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:10px;border:2px solid var(--blue);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:var(--pale)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.on,button.primary{background:var(--fill);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.muted{color:var(--soft);font-size:14px}
+.panel{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:18px}
+.stepno{font-size:14px;color:var(--soft);margin-bottom:4px}
+.steptext{font-size:18px;min-height:3.3em}
+/* stack */
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.stack{display:grid;gap:6px}
+.layer{border-radius:14px;padding:10px 12px;border:1px solid var(--edge)}
+.layer>b{display:block;font-family:Gabarito,Figtree,sans-serif;font-size:15px;margin-bottom:6px}
+.layer.l0{background:var(--card)}
+.layer.l1{background:var(--pale)}
+.layer.l2{background:#1240e0;color:#fff;border-color:#1240e0}
+.layer.l3{background:light-dark(#e6e6e1,#2a2c34)}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.t{font-size:14px;font-weight:600;padding:7px 10px;border-radius:8px;background:var(--card);color:var(--ink);border:2px solid transparent;transition:background .25s,transform .25s}
+.l2 .t{background:#0a2fae;color:#fff}
+.t.hot{background:var(--hi)!important;color:#0b0d14!important;border-color:#0b0d14;transform:scale(1.06)}
+.arrow{text-align:center;font-size:14px;color:var(--soft);height:18px;line-height:18px}
+.arrow.hot{color:var(--blue);font-weight:700}
+/* jobs */
+.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.job h3{color:var(--blue)}
+.job p{font-size:15px;margin:0 0 .4em}
+.job .eg{font-size:14px;color:var(--soft)}
+/* cpu sim */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.core{display:flex;align-items:center;gap:14px;margin:14px 0}
+.chip{width:110px;height:110px;flex:none;border-radius:12px;border:2px solid var(--edge);display:grid;place-items:center;text-align:center;font:700 15px Gabarito,Figtree,sans-serif;background:var(--card);padding:6px}
+.timeline{display:flex;height:36px;border:1px solid var(--edge);border-radius:8px;overflow:hidden;margin:10px 0}
+.timeline span{flex:1;border-right:1px solid var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:6px}
+.legend button{font-weight:400;font-size:15px}
+.legend button i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* memory */
+.ram{display:flex;height:56px;border:2px solid var(--edge);border-radius:10px;overflow:hidden;background:var(--card);margin:12px 0 6px}
+.ram span{display:grid;place-items:center;color:#fff;font-size:13px;font-weight:600;overflow:hidden;white-space:nowrap;border-right:2px solid var(--bg);transition:flex-basis .4s}
+.ramlab{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+#memMsg{min-height:3em;font-weight:600}
+/* files */
+.disk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin:12px 0}
+.disk span{aspect-ratio:1;border-radius:3px;background:var(--line);display:grid;place-items:center;font-size:11px;color:#fff;font-weight:600}
+.disk span.hot{outline:3px solid var(--hi);outline-offset:-1px}
+.files{display:grid;gap:6px}
+.files button{text-align:left;font-weight:400;display:flex;gap:10px;align-items:center}
+.files button i{width:14px;height:14px;border-radius:3px;flex:none}
+#fileMsg{min-height:3em}
+/* boot */
+.boot{display:flex;gap:4px;margin:14px 0}
+.boot span{flex:1;height:10px;border-radius:5px;background:var(--line)}
+.boot span.done{background:var(--blue)}
+.screen{background:#0b0c10;color:#e8ecff;border-radius:14px;border:6px solid #34363f;aspect-ratio:16/9;max-width:520px;display:grid;place-items:center;text-align:center;padding:16px;font:600 17px Gabarito,Figtree,sans-serif}
+/* os compare */
+.oses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.os{border-left:6px solid var(--blue);background:var(--card);padding:12px 14px;border-radius:0 12px 12px 0}
+.os b{font-family:Gabarito,Figtree,sans-serif;font-size:20px}
+.os div{font-size:15px;margin-top:4px}
+.os span{color:var(--soft)}
+/* quiz */
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.q h3{font-size:18px;font-family:Figtree,sans-serif;font-weight:600}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;font-weight:400}
+.opts button.right{background:var(--good);border-color:var(--good);color:var(--bg);opacity:1}
+.opts button.wrong{background:var(--bad);border-color:var(--bad);color:var(--bg);opacity:1}
+.why{margin-top:10px;font-size:15px}
+#score{font-family:Gabarito,Figtree,sans-serif;font-size:clamp(28px,5vw,44px);color:var(--blue)}
+footer.band{background:#1240e0;color:#fff}footer p{color:#dfe6ff}
+/* added topics */
+nav.jump{background:var(--pale);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+nav.jump .scroll{display:flex;gap:6px;max-width:1240px;margin:0 auto;padding-bottom:2px}
+nav.jump a{flex:none;font-size:14px;font-weight:600;color:var(--blue);text-decoration:none;padding:8px 10px;border-radius:8px;white-space:nowrap}
+nav.jump a:hover{background:var(--card)}
+code{font:15px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--pale);padding:1px 5px;border-radius:4px}
+.term-win{background:#0b0c10;color:#d7e0ff;font:15px/1.5 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;border-radius:12px 12px 0 0;padding:12px;height:230px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.term-win .c{color:#7fe0a0}.term-win .e{color:#ff9b90}
+.tline{display:flex;gap:6px;align-items:center;background:#0b0c10;padding:8px 12px;border-radius:0 0 12px 12px;color:#7fe0a0;font:16px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.tline input{flex:1;min-width:0;font:16px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:#23252d;color:#fff;border:2px solid #454854;border-radius:8px;padding:9px 10px;min-height:44px}
+.tline input:focus-visible{outline:3px solid #5b7fff}
+#tQuick button{font:15px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.fwin{border:1px solid var(--edge);border-radius:12px;overflow:hidden;background:var(--card)}
+.fbar{background:var(--pale);padding:10px 12px;font-weight:600;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fbar button{min-height:36px;padding:4px 10px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;padding:14px;min-height:150px}
+.fi{display:grid;justify-items:center;gap:4px;text-align:center;font-size:14px;border:0;background:none;padding:6px;min-height:auto;font-weight:400}
+.fi svg{width:46px;height:38px}
+.fi.file{cursor:default}
+.meter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.meter div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.meter b{display:block;font:700 30px Gabarito,Figtree,sans-serif;color:var(--blue)}
+.meter span{font-size:13px;color:var(--soft)}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-height:220px;overflow:auto}
+.log li{font-size:15px;padding:6px 10px;border-radius:8px;background:var(--card)}
+.log li.w{color:var(--soft)}.log li.k{background:var(--hi);color:#0b0d14;font-weight:600}.log li.x{color:var(--bad)}
+.pcards{display:grid;gap:10px}
+.nest{display:grid;gap:0}
+.nest div{border:1px solid var(--edge);border-radius:12px;padding:10px 12px 12px;margin:0;font-weight:600;font-size:15px}
+.nest div div{margin-top:8px}
+.nest .n0{background:light-dark(#e6e6e1,#2a2c34)}
+.nest :is(.n1,.n3,.n4){color:var(--ink)}
+.nest .n1{background:var(--card)}
+.nest .n2{background:#1240e0;color:#fff;border-color:#1240e0}
+.nest .n3{background:var(--pale);color:var(--ink);border-style:dashed}
+.nest .n4{background:var(--card)}
+.nest .sib{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:8px;border:0;padding:0;margin-top:8px}
+.nest .sib>div{margin:0}
+.nest span{display:block;font-weight:400;font-size:13px;opacity:.85}
+
+/* glossary */
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.terms button{font-weight:600;font-size:15px}
+.gcard{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.gcard{grid-template-columns:minmax(0,1fr)}}
+.gcard h3{grid-column:1/-1;font-size:28px;color:var(--blue);margin:0}
+.gcard div b{display:block;font-size:14px;color:var(--soft);font-weight:600;margin-bottom:2px}
+a.term{color:inherit;text-decoration:underline dotted 2px;text-underline-offset:3px;cursor:help}
+a.term:focus-visible{outline:3px solid var(--blue)}
+header a.term,.l2 a.term{color:#fff}
+/* kernel rings */
+svg#rings{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
+.ring{cursor:pointer;stroke:var(--bg);stroke-width:3}
+.ring:focus-visible{outline:none;stroke:var(--hi);stroke-width:5}
+.ring.sel{stroke:var(--hi);stroke-width:6}
+.rl{font:700 14px Gabarito,Figtree,sans-serif;text-anchor:middle;pointer-events:none}
+.compare{display:grid;gap:8px;margin:12px 0}
+.crow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.crow span{padding:8px 12px;border-radius:8px;font-weight:600;font-size:14px;border:1px solid var(--edge);background:var(--card)}
+.crow.k span{background:#1240e0;color:#fff;border-color:#1240e0;flex:1;text-align:center}
+.crow.hw span{background:light-dark(#e6e6e1,#2a2c34)}
+.carrow{text-align:center;color:var(--soft);font-size:14px}
+.carrow.mess{color:var(--bad);font-weight:700}
+.issues{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.issues li{background:var(--card);border-left:6px solid var(--bad);padding:10px 12px;border-radius:0 10px 10px 0;font-size:15px}
+.issues.ok li{border-left-color:var(--good)}
+.modes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:minmax(0,1fr)}}
+.mode{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.mode p{font-size:15px;margin:0}
+details{margin-top:8px;font-size:15px}
+details summary{cursor:pointer;font-weight:600;color:var(--blue);min-height:32px;padding-top:4px}
+details p{margin:.5em 0 0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+.sitebar{background:#0b0d14;color:#fff;padding:8px max(5vw,16px)}
+.sitebar .in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto}
+.sitebar a{color:#fff;font:600 15px Figtree,system-ui,sans-serif;text-decoration:none;padding:8px 10px;border-radius:8px;display:inline-block}
+.sitebar a:hover{background:#1f2440}.sitebar .home{background:#1240e0}
+.sitebar .pn{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:600px){.sitebar .lg{display:none}.sitebar .in{flex-wrap:nowrap}}
+nav.jump .scroll{overflow-x:auto}
+.sitenext{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}.sitenext a{color:#fff;font-weight:600}
+</style>
+<style>
+.xnote{border-left:4px solid var(--blue);background:var(--pale);padding:12px 14px;border-radius:0 10px 10px 0;margin:12px 0}
+.xcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:14px}
+.xcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.xcard h3{color:var(--blue);font-size:19px}
+.xout{background:#000;color:#9be38f;font:15px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;border-radius:10px;padding:10px 14px;min-height:3em;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.xtbl{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);margin-top:10px}
+.xtbl th,.xtbl td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.xtbl th{background:var(--pale)}
+.xtbl tr.h td{background:var(--hi);color:#0b0d14}
+.xstack{display:flex;flex-direction:column-reverse;gap:4px;min-height:200px;border:2px solid var(--edge);border-top:0;border-radius:0 0 14px 14px;padding:8px;max-width:320px}
+.xframe{background:var(--fill);color:#fff;border-radius:8px;padding:6px 10px;font:600 14px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.xframe.top{background:var(--hi);color:#0b0d14}
+.xrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.xbig{font:700 30px Gabarito,Figtree,sans-serif;color:var(--blue)}
+.xlanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.xlane{border:1px solid var(--line);border-radius:12px;padding:10px;font:14px/1.7 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--card);min-height:150px}
+.xlane div.h{background:var(--hi);color:#0b0d14;border-radius:4px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="foundations">
+<nav class="sitebar" aria-label="Site"><div class="in"><a class="home" href="index.html">All topics<span class="lg"> (home)</span></a><span class="pn"><a href="05-media.html">Back<span class="lg">: Pixels, sound and compression</span></a><a href="looking-after.html">Next<span class="lg">: Looking after your computer</span></a></span></div></nav>
+
+<header class="band"><div class="in">
+<div class="tag">Computer science from scratch · Topic 6 of 25</div>
+<h1>Operating systems</h1>
+<p>The operating system is the manager that sits between your apps and the <a class="term" href="#words" data-g="hardware">hardware</a>. Windows, macOS, Android and iOS are all operating systems.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#kernel">Kernel</a><a href="#layers">Layers</a><a href="#jobs-sec">Six jobs</a><a href="#cpu">Taking turns</a><a href="#memory">Memory</a><a href="#files-sec">Files</a><a href="#boot">Start-up</a><a href="#cli">Command line</a><a href="#accounts">Accounts</a><a href="#install">Installs and updates</a><a href="#interrupts">Interrupts</a><a href="#power">Battery</a><a href="#network">Getting online</a><a href="#vm">Virtual machines</a><a href="#concurrency">Two things at once</a><a href="#oses-sec">Windows, macOS…</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>This lesson uses a handful of technical words. Each one is explained here in plain language, with an everyday comparison. Tap a word to see it. Anywhere later in the lesson, a word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="kernel"><div class="in">
+<h2>What is a kernel?</h2>
+<p>The <b>kernel</b> is the core of the operating system. It is the one piece of software that is allowed to give orders straight to the hardware: the processor, memory, storage, screen, camera and so on. Everything else, including the rest of the operating system and every app, has to ask the kernel to do things for it.</p>
+<p><b>Think of a car.</b> The kernel is the engine and gearbox, hidden under the bonnet doing the real work. The rest of the operating system is the dashboard, the steering wheel and the pedals: the parts you see and touch. Apps are the trips you take. You never reach into the engine yourself. You press the pedal, and the car does the rest.</p>
+<div class="two" style="margin-top:18px">
+<div>
+<svg id="rings" viewBox="0 0 320 320" role="img" aria-label="Rings diagram: apps on the outside, then the rest of the operating system, then the kernel, with hardware at the centre"></svg>
+<p class="muted" style="text-align:center;margin-top:6px">Tap a ring to see what that layer does. The further in, the closer to the hardware.</p>
+</div>
+<div class="panel" aria-live="polite"><div class="stepno" id="ringNo"></div><div id="ringText" style="font-size:17px"></div></div>
+</div>
+
+<h3 style="margin-top:32px">Why have a kernel at all?</h3>
+<p>Imagine three apps all trying to use the same hardware with nobody in charge. Switch between the two pictures to see the difference.</p>
+<div class="row" role="group" aria-label="With or without a kernel"><button id="kNo">Without a kernel</button><button id="kYes" class="on">With a kernel</button></div>
+<div class="two" style="margin-top:14px">
+<div class="compare" id="kDia"></div>
+<ul class="issues" id="kList"></ul>
+</div>
+
+<h3 style="margin-top:32px">Two modes: the kernel's private room</h3>
+<p>The processor itself has a protected setting built into the chip. The kernel runs in <b>kernel mode</b>, where it can do anything. Apps run in <b>user mode</b>, where they're fenced in: they can't touch hardware or other apps' memory. To get anything done they make a <a class="term" href="#words" data-g="syscall">system call</a>, which is a request to the kernel, like passing an order slip through the hatch into a kitchen that only staff may enter.</p>
+<div class="modes">
+<div class="mode"><h3>If an app crashes</h3><p>Only that app closes. The kernel and everything else keep running, because the app was fenced in.</p></div>
+<div class="mode"><h3>If the kernel crashes</h3><p>The whole device stops, because nothing is left in charge. On Windows this is the famous "blue screen". The device has to restart.</p></div>
+</div>
+<p style="margin-top:16px">Every operating system has a kernel. Windows uses one called the Windows NT kernel. macOS and iOS use one called XNU. Android is built on the Linux kernel, the same one used by Linux computers and most web servers.</p>
+</div></section>
+
+<section class="band" id="layers"><div class="in hero">
+<div><div class="stack" id="stack" aria-label="Diagram of the layers: you, apps, the rest of the operating system, the kernel, hardware"></div>
+<p class="muted" style="margin-top:8px">The blue layer is the kernel. Apps can send requests straight to it. The layer above it is the part of the operating system you see, such as the home screen and settings.</p></div>
+<div>
+<h2>Follow a request down and back</h2>
+<p>Here is the whole picture, top to bottom. Apps never touch the hardware directly. They ask the operating system, and its <a class="term" href="#words" data-g="kernel">kernel</a> does the work for them. The answer then travels back up to you. Pick a task and step through it. The highlighted boxes show who is involved at each step.</p>
+<div class="row" id="scens" style="margin-bottom:14px"></div>
+<div class="panel" aria-live="polite">
+<div class="stepno" id="stepNo"></div>
+<div class="steptext" id="stepText"></div>
+<div class="row" style="margin-top:10px"><button id="back">Back</button><button id="next" class="primary">Next step</button></div>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="jobs-sec"><div class="in">
+<h2>The six jobs of an operating system</h2>
+<p>Think of a restaurant. The apps are the customers placing orders, the hardware is the kitchen, and the operating system is the manager who decides who gets served, which table they sit at, and keeps everyone safe.</p>
+<div class="jobs" id="jobs"></div>
+</div></section>
+
+<section class="band" id="cpu"><div class="in two">
+<div>
+<h2>Taking turns on the processor</h2>
+<p>A processor <a class="term" href="#words" data-g="core">core</a> can only run one thing at a time. The operating system gives each running app a tiny slice of time, often a few thousandths of a second, then switches to the next. It switches so fast that everything looks like it runs at once. Modern chips have several cores, so a few apps really can run side by side, but there are still far more tasks than cores.</p>
+<p class="muted">Tap apps to open or close them. Use slow motion to see the switching.</p>
+<div class="legend" id="apps"></div>
+</div>
+<div>
+<div class="core"><div class="chip" id="core">Idle</div><div><b>Core 1, running now</b><div class="muted" id="coreSub">Nothing is open.</div></div></div>
+<div class="muted">Last 24 time slices</div>
+<div class="timeline" id="tl"></div>
+<div class="row"><button id="speed">Slow motion: on</button><button id="pause">Pause</button></div>
+</div>
+</div></section>
+
+<section class="band pale" id="memory"><div class="in two">
+<div>
+<h2>Sharing out memory</h2>
+<p>Every open app needs space in <a class="term" href="#words" data-g="ram">memory (RAM)</a>. The operating system hands out that space and stops apps from reading each other's memory. When memory runs out, phones and computers deal with it differently. Computers use <a class="term" href="#words" data-g="virtmem">virtual memory</a>.</p>
+<div class="row" style="margin-bottom:10px"><div class="row" role="group" aria-label="Device"><button id="mPhone" class="on">Phone</button><button id="mPc">Computer</button></div></div>
+<div class="row" id="memApps"></div>
+<div class="row" style="margin-top:8px"><button id="memReset">Close everything</button></div>
+</div>
+<div>
+<div class="ramlab"><span>Memory (8 GB)</span><span id="memUsed">0 GB used</span></div>
+<div class="ram" id="ram"></div>
+<div class="ramlab" id="swapLab" hidden><span>Virtual memory on storage (slower)</span><span id="swapUsed"></span></div>
+<div class="ram" id="swap" hidden></div>
+<p id="memMsg" aria-live="polite">Open some apps to fill memory. Sizes are rough examples.</p>
+<details><summary>What is virtual memory?</summary><p>Computers give each app the illusion of having lots of memory to itself. The kernel keeps a map from each app's pretend addresses to real places in RAM. When RAM fills up, it quietly moves parts that aren't being used right now into a reserved area of storage, and changes the map. Windows calls that area the page file. Mac and Linux call it swap. Storage is much slower than RAM, so a computer that leans on it heavily feels sluggish. That's why adding more RAM can speed up an old computer. Phones mostly close background apps instead, and many also squeeze data in memory to make it smaller.</p></details>
+</div>
+</div></section>
+
+<section class="band" id="files-sec"><div class="in two">
+<div>
+<h2>Keeping track of files</h2>
+<p>You see neat folders and file names. Underneath, storage is just millions of numbered blocks, and a file is often spread across blocks that aren't next to each other. The operating system's <a class="term" href="#words" data-g="fs">file system</a> keeps the map of which blocks belong to which file.</p>
+<div class="files" id="files"></div>
+</div>
+<div>
+<div class="muted">Storage blocks (tiny example)</div>
+<div class="disk" id="disk"></div>
+<p id="fileMsg" aria-live="polite">Tap a file to see where it really lives.</p>
+<p class="muted">When you delete a file, the blocks usually aren't wiped straight away. The map just marks them as free to reuse. That's why deleted files can sometimes be recovered.</p>
+</div>
+</div></section>
+
+<section class="band pale" id="boot"><div class="in two">
+<div>
+<h2>What happens when you press the power button</h2>
+<p>The operating system lives in storage. Starting up, called <a class="term" href="#words" data-g="boot">booting</a>, is the process of getting it into memory and running.</p>
+<div class="boot" id="bootBar"></div>
+<div class="panel" aria-live="polite"><div class="stepno" id="bootNo"></div><div class="steptext" id="bootText"></div>
+<div class="row" style="margin-top:10px"><button id="bootBack">Back</button><button id="bootNext" class="primary">Next step</button></div></div>
+</div>
+<div><div class="screen" id="scr"></div></div>
+</div></section>
+
+<section class="band" id="cli"><div class="in">
+<h2>Two ways to give orders: tapping or typing</h2>
+<p>Most people use a <a class="term" href="#words" data-g="gui">graphical user interface</a>: icons, windows and menus you tap or click. Underneath there's an older way that's still used every day by programmers and IT staff: the <a class="term" href="#words" data-g="cli">command line</a>, where you type short text commands. Both ask the same operating system to do the same things. The command line is faster for repeat jobs and works on servers that have no screen at all.</p>
+<p>Try it. Type a command, or tap one of the buttons, and watch the folder window on the right change too. These are the commands used on Mac and Linux. On Windows, the PowerShell window understands <code>ls</code>, <code>pwd</code>, <code>cd</code> and <code>clear</code> too. The older Command Prompt uses <code>dir</code> and <code>cls</code> instead.</p>
+<div class="two" style="margin-top:14px">
+<div>
+<div class="term-win" id="tOut" aria-live="polite"></div>
+<form id="tForm" class="tline"><label for="cmd">$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type a command, e.g. ls"><button class="primary">Run</button></form>
+<div class="row" id="tQuick" style="margin-top:8px"></div>
+</div>
+<div>
+<div class="fwin"><div class="fbar" id="fPath"></div><div class="fgrid" id="fGrid"></div></div>
+<p class="muted" style="margin-top:8px">The same folder, shown the graphical way. Tap a folder to open it.</p>
+</div>
+</div>
+<details><summary>What each command means</summary><p><code>pwd</code> shows where you are (print working directory). <code>ls</code> lists what's in the folder. <code>cd Photos</code> moves into the Photos folder, and <code>cd ..</code> moves back up one. <code>mkdir Recipes</code> makes a new folder called Recipes. <code>clear</code> wipes the screen.</p></details>
+</div></section>
+
+<section class="band pale" id="accounts"><div class="in two">
+<div>
+<h2>User accounts and admin rights</h2>
+<p>One computer can have several <b>user accounts</b>, one per person. Each account has its own password, its own files and its own settings. The operating system makes sure one person can't open another person's files.</p>
+<p>Some accounts are <a class="term" href="#words" data-g="admin">administrators</a> (admins). Only an admin can make changes that affect everyone, like installing apps or changing security settings. Everyone else has a <b>standard</b> account. This is why your computer asks for a password before installing something: it's checking you're allowed, and making sure a sneaky program isn't installing itself without you knowing.</p>
+<p class="muted">On a phone there's normally just one user, so the same idea shows up as app permissions instead.</p>
+</div>
+<div>
+<div class="row" role="group" aria-label="Who is signed in" style="margin-bottom:10px"><button id="uAlex" class="on">Signed in as Alex (admin)</button><button id="uSam">Signed in as Sam (standard)</button></div>
+<div class="row" id="uActs"></div>
+<div class="panel" style="margin-top:12px" aria-live="polite"><div class="stepno" id="uNo">Pick something to try</div><div class="steptext" id="uText">Choose who is signed in, then try an action.</div></div>
+<p class="muted" style="margin-top:6px">Alex and Sam are example people.</p>
+</div>
+</div></section>
+
+<section class="band" id="install"><div class="in two">
+<div>
+<h2>Installing apps and updates</h2>
+<p>Installing an app means copying its files into storage and telling the operating system it exists. An <b>update</b> replaces some of those files with newer versions. Operating system updates matter most: they often fix <b>security holes</b>, mistakes in the code that criminals could use to get in. Installing updates promptly is one of the simplest ways to stay safe.</p>
+<p>Why do some updates need a restart? The kernel and other core files are in use the whole time the device is on, so they can't be swapped out safely while running. The restart lets the new versions load from the start.</p>
+<div class="row" role="group" aria-label="Which process" style="margin-top:12px"><button id="iApp" class="on">Install an app</button><button id="iOs">Update the OS</button></div>
+</div>
+<div>
+<div class="boot" id="iBar"></div>
+<div class="panel" aria-live="polite"><div class="stepno" id="iNo"></div><div class="steptext" id="iText"></div>
+<div class="row" style="margin-top:10px"><button id="iBack">Back</button><button id="iNext" class="primary">Next step</button></div></div>
+</div>
+</div></section>
+
+<section class="band pale" id="interrupts"><div class="in two">
+<div>
+<h2>Interrupts: the doorbell</h2>
+<p>How does the processor notice the instant you press a key, when it's busy with a thousand other things? It doesn't keep checking. Instead, the keyboard sends an <a class="term" href="#words" data-g="interrupt">interrupt</a>: an electrical signal that says "I need attention now". The processor pauses what it's doing, runs a short piece of kernel code to deal with the key, then carries on exactly where it stopped.</p>
+<p><b>Think of a doorbell.</b> Without one, you'd have to walk to the door every minute to check for visitors, wasting time on every trip when nobody's there. With a doorbell you get on with your day and only go when it rings. Checking over and over is called <b>polling</b>.</p>
+<p class="muted">Keyboards, mice, network cards, storage and timers all use interrupts. The timer interrupt is also how the scheduler takes the processor back from an app when its turn is up.</p>
+</div>
+<div>
+<div class="row" role="group" aria-label="Method" style="margin-bottom:10px"><button id="irOn" class="on">Doorbell (interrupts)</button><button id="irOff">Keep checking (polling)</button></div>
+<div class="row"><button id="irKey" class="primary">Press a key</button><button id="irReset">Reset</button></div>
+<div class="meter"><div><b id="irWork">0</b><span>useful work done</span></div><div><b id="irWaste">0</b><span>checks wasted</span></div><div><b id="irWait">–</b><span>wait for last key</span></div></div>
+<ol class="log" id="irLog" aria-live="polite"></ol>
+</div>
+</div></section>
+
+<section class="band" id="power"><div class="in two">
+<div>
+<h2>Saving battery</h2>
+<p>The operating system is also in charge of power. It constantly makes small decisions to stretch the battery, most of which you never notice. Switch on low power mode (called Low Power Mode on iPhone and Battery Saver on Android) to see what it does more of.</p>
+<button id="lpm" aria-pressed="false">Low power mode: off</button>
+<ul class="issues ok" id="pList" style="margin-top:12px"></ul>
+</div>
+<div>
+<h3>Sleep, hibernate or shut down?</h3>
+<div class="pcards">
+<div class="mode"><h3>Sleep</h3><p>The screen and most parts switch off, but memory stays powered so everything you had open is kept. Wakes in about a second. Uses a little battery.</p></div>
+<div class="mode"><h3>Hibernate</h3><p>The OS copies everything in memory to storage, then switches fully off. Uses no power. Waking takes longer, but your apps come back as you left them. Mostly a Windows laptop feature.</p></div>
+<div class="mode"><h3>Shut down</h3><p>Everything closes. On many Windows PCs, a feature called fast startup saves the kernel to storage and reloads it next time, so if something is misbehaving, choose <b>Restart</b> instead.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="network"><div class="in two">
+<div>
+<h2>Getting online</h2>
+<p>Apps don't talk to the Wi-Fi chip either. When a browser wants a web page, it asks the kernel for a connection. The part of the kernel that handles this is called the <a class="term" href="#words" data-g="netstack">network stack</a>. Topic 12 covers the internet in detail. For now, here's the operating system's part.</p>
+</div>
+<div>
+<div class="boot" id="nBar"></div>
+<div class="panel" aria-live="polite"><div class="stepno" id="nNo"></div><div class="steptext" id="nText"></div>
+<div class="row" style="margin-top:10px"><button id="nBack">Back</button><button id="nNext" class="primary">Next step</button></div></div>
+</div>
+</div></section>
+
+<section class="band" id="vm"><div class="in two">
+<div>
+<h2>Virtual machines: a computer inside a computer</h2>
+<p>A <a class="term" href="#words" data-g="vm2">virtual machine</a> is a pretend computer made entirely of software. A program called a <a class="term" href="#words" data-g="hyper">hypervisor</a> splits one real computer's processor, memory and storage into several pretend ones. Each pretend computer runs its own operating system, which believes it has real hardware all to itself.</p>
+<p><b>Think of a big house split into flats.</b> One building, but each flat has its own front door, kitchen and residents, and doesn't see the others.</p>
+<p>Why bother? To run Windows apps on a Mac, to test software safely (if it breaks, only the pretend computer breaks), and to run the internet: cloud companies rent out virtual machines, so one powerful server can host dozens of customers.</p>
+</div>
+<div>
+<div class="row" role="group" aria-label="Example" style="margin-bottom:10px"><button id="vMac" class="on">Windows on a Mac</button><button id="vCloud">A cloud server</button></div>
+<div id="vDia" class="nest"></div>
+</div>
+</div></section>
+
+<section class="band" id="concurrency"><div class="in">
+<h2>Doing two things at once, and how it goes wrong</h2>
+<div class="two">
+<div>
+<p>Modern CPUs have several <b>cores</b>, each able to run its own work at the same moment. Programs split work into <b>threads</b> that can run side by side. Doing many things at once is called <b>concurrency</b>, and running them truly simultaneously on several cores is <b>parallel computing</b>. It's how a phone plays music while you browse, and how big jobs finish faster.</p>
+<p>But when two threads share data, timing matters. Adding 1 to a number is really three steps: <b>read</b> it, <b>add</b> 1, <b>write</b> it back. If two threads interleave those steps, one update can be lost. This bug is a <b>race condition</b>, and it's notoriously hard to find because it only happens with unlucky timing.</p>
+<p>The fix is a <b>lock</b>: a thread must hold the lock to touch the shared number, so the other waits its turn. Databases do the same thing with transactions (topic 15).</p>
+<div class="xnote"><b>Speed-up has limits.</b> Doubling the cores doesn't double the speed if part of the job must happen in order. A job that's 10% one-step-at-a-time can never run more than 10 times faster, however many cores you add (Amdahl's law).</div>
+</div>
+<div class="panel">
+<p style="margin-top:0">Two threads each add 1 to a shared <code>likes</code> counter that starts at 100. The right answer is 102.</p>
+<label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" id="xcLock" style="width:24px;min-height:24px"> Use a lock</label>
+<div class="xrow" style="margin-top:10px"><button id="xcNext" class="primary">Next step</button><button id="xcReset">Start over</button></div>
+<div class="xlanes"><div class="xlane" id="xcA"></div><div class="xlane" id="xcB"></div></div>
+<p>Shared likes = <span class="xbig" id="xcVal">100</span></p>
+<p class="msg" id="xcMsg"></p>
+</div>
+</div>
+</div></section>
+<section class="band pale" id="oses-sec"><div class="in">
+<h2>Same jobs, different operating systems</h2>
+<p>They all do the six jobs above. They differ in which devices they run on, who makes them, and how they look.</p>
+<div class="oses" id="oses"></div>
+</div></section>
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<div id="quiz"></div>
+<div class="panel"><div id="score">0 of 16</div><p class="muted" id="scoreMsg" style="margin:0 0 10px">Answer every question to see how you did.</p><button id="qReset">Try again</button></div>
+</div></section>
+
+<footer class="band"><div class="in">
+<h2>Next: Algorithms</h2>
+<p>The operating system decides which app goes next and where a file fits. Those decisions follow step-by-step recipes called algorithms, which come in topic 8. First, the next topic puts what you know to use: looking after your own computer.</p>
+<div class="sitenext"><a href="looking-after.html">Go to the next topic: Looking after your computer</a><a href="index.html">Back to all topics</a></div>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FS0={"":["Documents","Photos","Music","notes.txt"],"Documents":["shopping.txt","report.docx"],"Photos":["holiday.jpg","cat.jpg","Birthday"],"Photos/Birthday":["cake.jpg"],"Music":["song.mp3"]};
+let st={fs:JSON.parse(JSON.stringify(FS0)),cwd:"",tlog:["Welcome. Type help to see the commands you can try."],user:"a",uact:null,ins:"app",istep:0,nstep:0,ir:{mode:"int",t:0,work:0,waste:0,pending:null,lastWait:null,log:[]},lpm:false,vm:"mac",g:"kernel",ring:"kern",kern:true,sc:"photo",step:0,open:["Music","Messages"],slow:true,mode:"phone",mem:[],file:null,boot:0,quiz:{}};
+
+/* ---------- layered stack ---------- */
+const L=[
+ ["l0","You",["Tap","Click","Type","Look","Listen"]],
+ ["l1","Apps",["Camera","Notes","Music","Messages","Game"]],
+ ["l1","Rest of the operating system (the parts you see)",["Home screen and windows","Settings","Notifications"]],
+ ["l2","Kernel (the hidden core of the operating system)",["Scheduler","Memory manager","File system","Drivers","Security checks"]],
+ ["l3","Hardware",["Processor","RAM","Storage","Screen","Camera","Speaker"]]
+];
+$("stack").innerHTML=L.map((l,i)=>`${i?`<div class="arrow" id="ar${i}">↓ ↑</div>`:""}<div class="layer ${l[0]}"><b>${l[1]}</b><div class="tiles">${l[2].map(t=>`<span class="t" data-t="${t}">${t}</span>`).join("")}</div></div>`).join("");
+
+const S={
+ photo:{n:"Take a photo",s:[
+  [["Tap","Camera"],[1],"You tap the shutter button in the Camera app. The app now needs the camera hardware, but it isn't allowed to touch it directly."],
+  [["Camera","Security checks"],[2,3],"The app makes a system call: a request to the kernel saying \"please give me a picture from the camera\". The kernel first checks permissions. You allowed the Camera app to use the camera, so the answer is yes. An app you never allowed would be refused."],
+  [["Drivers","Camera "],[4],"The kernel uses the camera's driver. A driver is a small piece of software that knows how to talk to one exact model of camera chip, a bit like an interpreter who speaks that chip's language. The camera captures the image."],
+  [["File system","Storage"],[4],"The kernel's file system finds free space in storage, writes the photo there, and notes down where it put it so it can find it again."],
+  [["Home screen and windows","Screen","Look"],[1,2,3,4],"The answer travels back up. The app gets its photo, the operating system draws the preview on screen, and you see your picture. All of this takes well under a second."]]},
+ save:{n:"Save a note",s:[
+  [["Type","Notes"],[1],"You type a shopping list in Notes and press Save."],
+  [["Notes","File system"],[2,3],"Notes has no idea where things go in storage, and doesn't need to. It makes a system call to the kernel: \"please save this text as shopping.txt in my folder\"."],
+  [["Security checks","File system"],[3],"The kernel checks that Notes is allowed to write in that folder. Each app is usually allowed only into its own space."],
+  [["File system","Storage"],[4],"The file system picks free storage blocks, writes the text into them, and updates its map of which blocks belong to shopping.txt."],
+  [["Notes","Home screen and windows","Look"],[1,2,3],"The kernel replies \"done\". Notes shows the note as saved. Even if the battery dies now, the list is safe in storage."]]},
+ multi:{n:"Music while texting",s:[
+  [["Listen","Type","Music","Messages"],[1],"Music is playing while you type a message. Both apps are running at the same time, so both are processes that want the processor."],
+  [["Scheduler","Processor"],[3,4],"The kernel's scheduler gives each process short turns on the processor, many times a second. Music gets a turn to prepare the next bit of sound, then Messages gets a turn to show your typing, and so on."],
+  [["Memory manager","RAM"],[3,4],"The kernel's memory manager gives each app its own private area of memory. Messages can't peek at Music's memory, and Music can't peek at your messages."],
+  [["Drivers","Speaker","Screen"],[4],"Through the drivers, sound goes to the speaker and your words appear on screen. To you, both seem to happen at once."]]},
+ game:{n:"Open a big game",s:[
+  [["Tap","Game"],[1],"You tap a large game to open it."],
+  [["File system","Storage"],[3,4],"The kernel's file system finds the game's files in storage and starts reading them."],
+  [["Memory manager","RAM"],[3,4],"The game needs a lot of memory. If there isn't enough free, a phone's kernel closes apps you haven't used for a while to make room. A computer instead moves some of them out to storage."],
+  [["Scheduler","Processor","Screen","Speaker"],[3,4],"The game starts running. The scheduler keeps giving it processor turns, and the drivers pass its pictures to the screen and its sound to the speaker."]]}
+};
+// "Camera " with a space targets the hardware camera, not the app
+function hot(list,arrows){
+ document.querySelectorAll(".t").forEach(t=>t.classList.remove("hot"));
+ document.querySelectorAll(".arrow").forEach(a=>a.classList.remove("hot"));
+ list.forEach(n=>{
+  const tiles=[...document.querySelectorAll(`.t[data-t="${n.trim()}"]`)];
+  const t=n.endsWith(" ")?tiles[tiles.length-1]:tiles[0];
+  t&&t.classList.add("hot");
+ });
+ arrows.forEach(i=>$("ar"+i)?.classList.add("hot"));
+}
+function paintStep(){
+ const sc=S[st.sc],s=sc.s[st.step];
+ hot(s[0],s[1]);
+ $("stepNo").textContent=`${sc.n}: step ${st.step+1} of ${sc.s.length}`;
+ $("stepText").textContent=s[2];
+ $("back").disabled=st.step==0;
+ $("next").textContent=st.step==sc.s.length-1?"Play again":"Next step";
+ document.querySelectorAll("#scens button").forEach(b=>b.classList.toggle("on",b.dataset.s==st.sc));
+}
+$("scens").innerHTML=Object.entries(S).map(([k,v])=>`<button data-s="${k}">${v.n}</button>`).join("");
+document.querySelectorAll("#scens button").forEach(b=>b.addEventListener("click",()=>{st.sc=b.dataset.s;st.step=0;paintStep()}));
+$("next").addEventListener("click",()=>{st.step=(st.step+1)%S[st.sc].s.length;paintStep()});
+$("back").addEventListener("click",()=>{if(st.step>0){st.step--;paintStep()}});
+
+/* ---------- jobs ---------- */
+const J=[
+ ["Run apps and share the processor","Decides which app gets the processor and for how long, so everything feels smooth.","Restaurant: deciding which order the kitchen cooks next.","A running program is called a process. Your phone may have hundreds of processes at once, most of them small background jobs you never see, like checking for messages. The part of the kernel that hands out turns is the scheduler. It gives more turns to what you're using right now, so the app on screen feels quick."],
+ ["Share out memory","Gives each app its own space in RAM and takes it back when the app closes.","Restaurant: seating guests at tables, and clearing tables when they leave.","Each app only sees its own space, as if it had the memory to itself. This is a big safety feature: a game can't read your banking app's memory. When memory runs out, the kernel decides what to close or move to storage."],
+ ["Organise files","Keeps folders and file names, and the map of where each file is stored.","Restaurant: keeping the stockroom labelled so things can be found.","This part is called the file system. It also records extra details for each file, like its size, when it was changed, and who is allowed to open it. Windows mostly uses a file system called NTFS, and Apple devices use one called APFS."],
+ ["Talk to devices","Uses drivers to work with keyboards, printers, cameras, Wi-Fi and more.","Restaurant: knowing how to work each oven and machine.","There are thousands of models of printer, mouse and graphics chip. Instead of every app learning every model, the device maker writes one driver, and the kernel uses it for all apps. That's why plugging in a new printer sometimes means installing a driver first."],
+ ["Keep things secure","Handles passwords, user accounts and app permissions, and keeps apps from snooping on each other.","Restaurant: only staff in the kitchen, and nobody eats off another table.","A permission is a yes or no rule about what an app may use, like your camera, microphone, location or contacts. On phones, the OS asks you the first time an app wants one. You can change these later in Settings. The OS also installs security updates to fix weaknesses."],
+ ["Give you a way to use it","Draws the home screen, windows, menus and taskbar, and turns your taps and clicks into actions.","Restaurant: the front of house, menus and waiters.","This is the part most people think of as the operating system, because it's what you see. It's called the user interface. Underneath, it's built on the kernel just like any app is. Two devices can share a kernel but look completely different: Android phones from different makers all use the Linux kernel."]
+];
+$("jobs").innerHTML=J.map(j=>`<div class="job"><h3>${j[0]}</h3><p>${j[1]}</p><p class="eg">${j[2]}</p><details><summary>More detail</summary><p>${j[3]}</p></details></div>`).join("");
+
+/* ---------- CPU scheduler ---------- */
+const AP=[["Music","#c4401b"],["Messages","#0d7d74"],["Browser","#7a4cc2"],["Game","#8f6a00"],["Email","#2b8a3e"]];
+const col=n=>AP.find(a=>a[0]==n)[1];
+let tl=[],ri=0,paused=RM,timer=null;if(RM)$("pause").textContent="Resume";
+function paintApps(){
+ $("apps").innerHTML=AP.map(([n,c])=>`<button data-a="${n}" class="${st.open.includes(n)?"on":""}" aria-pressed="${st.open.includes(n)}"><i style="background:${c}"></i>${n}</button>`).join("");
+ document.querySelectorAll("#apps button").forEach(b=>b.addEventListener("click",()=>{
+  const n=b.dataset.a;st.open=st.open.includes(n)?st.open.filter(x=>x!=n):[...st.open,n];paintApps()}));
+ $("coreSub").textContent=st.open.length?`${st.open.length} app${st.open.length>1?"s":""} taking turns.`:"Nothing is open.";
+}
+function tick(){
+ if(paused)return;
+ let cur=null;
+ if(st.open.length){ri=(ri+1)%st.open.length;cur=st.open[ri]}
+ tl.push(cur);if(tl.length>24)tl.shift();
+ const c=$("core");c.textContent=cur||"Idle";c.style.background=cur?col(cur):"";c.style.color=cur?"#fff":"";
+ $("tl").innerHTML=Array.from({length:24},(_,i)=>{const v=tl[i-(24-tl.length)];return `<span style="background:${v?col(v):"transparent"}"></span>`}).join("");
+}
+function run(){clearInterval(timer);timer=setInterval(tick,st.slow?700:90)}
+$("speed").addEventListener("click",()=>{st.slow=!st.slow;$("speed").textContent="Slow motion: "+(st.slow?"on":"off");run()});
+$("pause").addEventListener("click",()=>{paused=!paused;$("pause").textContent=paused?"Resume":"Pause"});
+
+/* ---------- memory ---------- */
+const MA=[["Home screen",1,"#5a6178"],["Messages",1,"#0d7d74"],["Music",1,"#c4401b"],["Browser",2,"#7a4cc2"],["Photo editor",2,"#2b8a3e"],["Game",3,"#8f6a00"]];
+const TOTAL=8,OSUSE=2;
+function paintMem(msg){
+ const ram=st.mem.filter(m=>!m.swap),sw=st.mem.filter(m=>m.swap);
+ const used=OSUSE+ram.reduce((a,m)=>a+m.s,0);
+ $("ram").innerHTML=`<span style="flex:0 0 ${OSUSE/TOTAL*100}%;background:#1240e0">OS</span>`+ram.map(m=>`<span style="flex:0 0 ${m.s/TOTAL*100}%;background:${m.c}">${m.n}</span>`).join("");
+ $("memUsed").textContent=`${used} of ${TOTAL} GB used`;
+ $("swap").hidden=$("swapLab").hidden=!sw.length;
+ $("swap").innerHTML=sw.map(m=>`<span style="flex:0 0 ${m.s/TOTAL*100}%;background:${m.c};opacity:.7">${m.n}</span>`).join("");
+ $("swapUsed").textContent=sw.length?sw.reduce((a,m)=>a+m.s,0)+" GB":"";
+ $("memApps").innerHTML=MA.map(([n,s])=>`<button data-m="${n}" class="${st.mem.some(m=>m.n==n)?"on":""}">${n} · ${s} GB</button>`).join("");
+ document.querySelectorAll("#memApps button").forEach(b=>b.addEventListener("click",()=>openMem(b.dataset.m)));
+ $("mPhone").classList.toggle("on",st.mode=="phone");$("mPc").classList.toggle("on",st.mode=="pc");
+ if(msg)$("memMsg").textContent=msg;
+}
+function openMem(n){
+ if(st.mem.some(m=>m.n==n)){st.mem=st.mem.filter(m=>m.n!=n);paintMem(`Closed ${n}. The OS takes its memory back.`);return}
+ const [,s,c]=MA.find(a=>a[0]==n);
+ const free=()=>TOTAL-OSUSE-st.mem.filter(m=>!m.swap).reduce((a,m)=>a+m.s,0);
+ let msg=`Opened ${n}. The OS gave it ${s} GB of its own.`;
+ const moved=[];
+ while(free()<s){
+  const v=st.mem.find(m=>!m.swap);if(!v)break;
+  if(st.mode=="phone"){st.mem=st.mem.filter(m=>m!==v)}else{v.swap=true}
+  moved.push(v.n);
+ }
+ st.mem.push({n,s,c});
+ if(moved.length)msg=st.mode=="phone"?`Memory was full, so the OS closed ${moved.join(" and ")} in the background to fit ${n}. Next time you open ${moved.length>1?"them":"it"}, ${moved.length>1?"they reload":"it reloads"} from the start.`:`Memory was full, so the OS moved ${moved.join(" and ")} to virtual memory on storage. Nothing closes, but switching back to ${moved.length>1?"them":"it"} will be slower.`;
+ paintMem(msg);
+}
+$("mPhone").addEventListener("click",()=>{st.mode="phone";st.mem=[];paintMem("Phone mode. Open apps until memory fills up.")});
+$("mPc").addEventListener("click",()=>{st.mode="pc";st.mem=[];paintMem("Computer mode. Open apps until memory fills up.")});
+$("memReset").addEventListener("click",()=>{st.mem=[];paintMem("Everything closed. Only the OS itself is still using memory.")});
+
+/* ---------- files ---------- */
+const F=[["holiday.jpg","Photos","#c4401b",[3,4,5,17,18,30]],["shopping.txt","Documents","#0d7d74",[9]],["song.mp3","Music","#7a4cc2",[12,13,25,26,27,40,41]],["report.docx","Documents","#2b8a3e",[21,22,34,46]]];
+function paintFiles(){
+ $("files").innerHTML=F.map((f,i)=>`<button data-f="${i}" class="${st.file===i?"on":""}"><i style="background:${f[2]}"></i>${f[1]} / ${f[0]}</button>`).join("");
+ document.querySelectorAll("#files button").forEach(b=>b.addEventListener("click",()=>{st.file=+b.dataset.f;paintFiles()}));
+ const own={};F.forEach((f,i)=>f[3].forEach(b=>own[b]=i));
+ $("disk").innerHTML=Array.from({length:48},(_,b)=>{const o=own[b];const on=o!==undefined;const show=on&&(st.file===null||st.file===o);return `<span class="${st.file===o&&on?"hot":""}" style="background:${show?F[o][2]:"var(--line)"}">${st.file===o&&on?F[o][3].indexOf(b)+1:""}</span>`}).join("");
+ if(st.file!==null){const f=F[st.file];$("fileMsg").textContent=`${f[0]} looks like one file, but it's stored in ${f[3].length} block${f[3].length>1?"s":""}: ${f[3].join(", ")}. The numbers show the order the OS reads them in.`}
+}
+
+/* ---------- boot ---------- */
+const B=[
+ ["Power on","Power reaches the processor. Memory is empty, because RAM forgets everything when switched off. So no operating system is running yet, and the processor needs to be told what to do first.",""],
+ ["Firmware wakes up","Firmware is a small program built permanently into a chip on the main board, so it's there even with nothing in memory. On PCs it's called BIOS or, on newer ones, UEFI. It runs a quick health check of memory, storage and other parts. Think of a caretaker unlocking the building and switching on the lights each morning.","Checking hardware…"],
+ ["Find the operating system","The firmware looks in storage for a boot loader: a tiny program whose only job is to start the operating system. If you have two operating systems installed, this is where you pick one.","Loading…"],
+ ["Load the kernel into memory","The boot loader copies the kernel, the core of the operating system, from storage into memory, then hands control of the processor to it. From this moment, the kernel is in charge.","Logo appears"],
+ ["Start drivers and services","The kernel loads a driver for each device it finds, like Wi-Fi, sound and touchscreen. Then it starts services: programs that run quietly in the background, such as the one that checks for updates or connects to Wi-Fi.","Starting…"],
+ ["Ready for you","The rest of the operating system starts, and shows the lock or login screen. Once you sign in, it opens your home screen or desktop. Every app you open from here on runs on top of the kernel.","12:30 · Tap to unlock"]
+];
+function paintBoot(){
+ const b=B[st.boot];
+ $("bootBar").innerHTML=B.map((_,i)=>`<span class="${i<=st.boot?"done":""}"></span>`).join("");
+ $("bootNo").textContent=`Step ${st.boot+1} of ${B.length}: ${b[0]}`;
+ $("bootText").textContent=b[1];
+ $("scr").textContent=b[2];
+ $("scr").style.background=st.boot==5?"linear-gradient(160deg,#1240e0,#0a2a8a)":"#05070d";
+ $("bootBack").disabled=st.boot==0;
+ $("bootNext").textContent=st.boot==B.length-1?"Restart":"Next step";
+}
+$("bootNext").addEventListener("click",()=>{st.boot=(st.boot+1)%B.length;paintBoot()});
+$("bootBack").addEventListener("click",()=>{if(st.boot>0){st.boot--;paintBoot()}});
+
+/* ---------- OS list ---------- */
+const O=[
+ ["Windows","Microsoft","Most PCs and laptops from many brands"],
+ ["macOS","Apple","Apple's Mac computers only"],
+ ["Linux","A free, open-source project anyone can change","Most web servers, many supercomputers, some desktops"],
+ ["Android","Google, built on the Linux kernel","Phones and tablets from Samsung, Google, Motorola and many others"],
+ ["iOS and iPadOS","Apple","iPhone and iPad only"],
+ ["ChromeOS","Google","Chromebook laptops, often used in schools"]
+];
+$("oses").innerHTML=O.map(o=>`<div class="os"><b>${o[0]}</b><div><span>Made by:</span> ${o[1]}</div><div><span>Runs on:</span> ${o[2]}</div></div>`).join("");
+
+/* ---------- command line ---------- */
+const isDir=(p)=>p in st.fs;
+const join=(a,b)=>a?a+"/"+b:b;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const FOLD='<svg viewBox="0 0 46 38"><path d="M2 8a3 3 0 0 1 3-3h12l4 4h20a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#4a78ff" stroke="#0b2fae" stroke-width="2"/></svg>';
+const FILE='<svg viewBox="0 0 46 38"><path d="M12 2h16l8 8v26H12z" fill="#fff" stroke="#4a5068" stroke-width="2"/><path d="M28 2v8h8" fill="none" stroke="#4a5068" stroke-width="2"/></svg>';
+function tPrint(html){st.tlog.push(html);if(st.tlog.length>60)st.tlog.shift();paintTerm()}
+function paintTerm(){
+ $("tOut").innerHTML=st.tlog.join("\n");$("tOut").scrollTop=1e6;
+ const cwd=st.cwd;
+ $("fPath").innerHTML=`${cwd?`<button id="fUp" aria-label="Up one folder">Up</button>`:""}<span>Home${cwd?" / "+esc(cwd.replace(/\//g," / ")):""}</span>`;
+ $("fUp")?.addEventListener("click",()=>runCmd("cd .."));
+ $("fGrid").innerHTML=(st.fs[cwd]||[]).map(n=>{const d=isDir(join(cwd,n));return d?`<button class="fi" data-n="${esc(n)}">${FOLD}${esc(n)}</button>`:`<div class="fi file">${FILE}${esc(n)}</div>`}).join("")||`<p class="muted">This folder is empty.</p>`;
+ document.querySelectorAll("#fGrid button.fi").forEach(b=>b.addEventListener("click",()=>runCmd("cd "+b.dataset.n)));
+}
+function runCmd(raw){
+ const line=raw.trim();if(!line)return;
+ tPrint(`<span class="c">$ ${esc(line)}</span>`);
+ const [c,...rest]=line.split(/\s+/);const arg=rest.join(" ");const cwd=st.cwd;
+ if(c=="ls"||c=="dir"){tPrint(esc((st.fs[cwd]||[]).map(n=>isDir(join(cwd,n))?n+"/":n).join("   ")||"(empty)"))}
+ else if(c=="pwd"){tPrint(esc("/home/you"+(cwd?"/"+cwd:"")))}
+ else if(c=="cd"){
+  if(!arg||arg=="~"){st.cwd=""}
+  else if(arg==".."){st.cwd=cwd.includes("/")?cwd.slice(0,cwd.lastIndexOf("/")):""}
+  else{const p=join(cwd,arg.replace(/\/$/,""));if(isDir(p))st.cwd=p;else tPrint(`<span class="e">cd: no such folder: ${esc(arg)}</span>`)}
+  paintTerm()}
+ else if(c=="mkdir"){
+  if(!arg||/[\/]/.test(arg))tPrint('<span class="e">usage: mkdir FolderName</span>');
+  else if((st.fs[cwd]||[]).includes(arg))tPrint(`<span class="e">mkdir: ${esc(arg)} already exists</span>`);
+  else{st.fs[cwd].push(arg);st.fs[join(cwd,arg)]=[];paintTerm()}}
+ else if(c=="clear"){st.tlog=[];paintTerm()}
+ else if(c=="help"){tPrint("Try: ls, pwd, cd Photos, cd .., mkdir Recipes, clear")}
+ else tPrint(`<span class="e">command not found: ${esc(c)}. Type help to see what works here.</span>`);
+}
+$("tForm").addEventListener("submit",e=>{e.preventDefault();runCmd($("cmd").value);$("cmd").value=""});
+$("tQuick").innerHTML=["ls","pwd","cd Photos","cd ..","mkdir Recipes","clear"].map(c=>`<button data-c="${c}">${c}</button>`).join("");
+document.querySelectorAll("#tQuick button").forEach(b=>b.addEventListener("click",()=>runCmd(b.dataset.c)));
+
+/* ---------- accounts ---------- */
+const UA=[
+ ["own","Open my own files",{a:["Allowed","Your files are yours. The OS opens them without asking."],s:["Allowed","Your files are yours. The OS opens them without asking."]}],
+ ["other","Open the other person's files",{a:["Blocked unless forced","Even an admin is normally kept out of other people's private folders. An admin can force access, but has to deliberately confirm with their password first."],s:["Blocked","These files belong to Alex. A standard account can't open them, so Sam can't read Alex's documents."]}],
+ ["inst","Install a new app",{a:["Asks you to confirm","You're allowed, but the OS still asks you to confirm: usually by clicking Yes on Windows, or typing your password on a Mac. That stops a sneaky program from installing itself silently."],s:["Needs an admin","The OS pops up a box asking for an admin's name and password. Sam has to ask Alex to type it."]}],
+ ["set","Turn off the firewall (a security setting)",{a:["Asks you to confirm","Security settings affect everyone on the computer, so the OS asks an admin to confirm."],s:["Needs an admin","Standard accounts can't weaken security for everyone. An admin has to approve."]}],
+ ["wall","Change my own wallpaper",{a:["Allowed","Personal settings only affect your account, so no password is needed."],s:["Allowed","Personal settings only affect your account, so no password is needed."]}]
+];
+function paintU(){
+ $("uAlex").classList.toggle("on",st.user=="a");$("uSam").classList.toggle("on",st.user=="s");
+ $("uActs").innerHTML=UA.map(u=>`<button data-u="${u[0]}" class="${st.uact==u[0]?"on":""}">${u[1]}</button>`).join("");
+ document.querySelectorAll("#uActs button").forEach(b=>b.addEventListener("click",()=>{st.uact=b.dataset.u;paintU()}));
+ const u=UA.find(x=>x[0]==st.uact);
+ if(u){const r=u[2][st.user];$("uNo").textContent=`${st.user=="a"?"Alex (admin)":"Sam (standard)"} tries to ${u[1].toLowerCase()}`;$("uText").innerHTML=`<b>${r[0]}.</b> ${r[1]}`}
+}
+$("uAlex").addEventListener("click",()=>{st.user="a";paintU()});
+$("uSam").addEventListener("click",()=>{st.user="s";paintU()});
+
+/* ---------- generic stepper ---------- */
+function stepper(key,steps,ids){
+ const p=()=>{const S2=steps();if(st[key]>=S2.length)st[key]=0;const s=S2[st[key]];
+  $(ids+"Bar").innerHTML=S2.map((_,i)=>`<span class="${i<=st[key]?"done":""}"></span>`).join("");
+  $(ids+"No").textContent=`Step ${st[key]+1} of ${S2.length}: ${s[0]}`;$(ids+"Text").textContent=s[1];
+  $(ids+"Back").disabled=st[key]==0;$(ids+"Next").textContent=st[key]==S2.length-1?"Start again":"Next step"};
+ $(ids+"Next").addEventListener("click",()=>{st[key]=(st[key]+1)%steps().length;p()});
+ $(ids+"Back").addEventListener("click",()=>{if(st[key]>0){st[key]--;p()}});
+ return p;
+}
+const INS={app:[
+ ["You tap Install","In the app store, you tap Install. The store app asks the kernel to download the app's package, a single bundle holding all its files."],
+ ["Check it's genuine","The OS checks the package's digital signature, a kind of tamper-proof seal from the developer. If the files were changed by anyone along the way, the seal breaks and the OS refuses to install it."],
+ ["Unpack into storage","The OS unpacks the files into the app's own folder in storage, separate from other apps."],
+ ["Register the app","The OS adds the icon to your home screen and notes which permissions the app may ask for, like camera or location."],
+ ["Ready","The first time you open it, the app becomes a process and the OS asks you about any permissions it wants."]],
+ os:[
+ ["Update arrives","The OS checks with its maker (Microsoft, Apple or Google, for example) and finds a new version. Its notes often say \"security fixes\"."],
+ ["Download and check","The update downloads in the background and the OS checks its digital signature, so only genuine updates are installed."],
+ ["Prepare","The OS copies the new files into place where it can, and saves your work and settings."],
+ ["Restart","The kernel and core files are in use while the device runs, so the device restarts to load the new ones."],
+ ["Done","The device boots with the new kernel and files. The security holes the update fixed are now closed."]]};
+const paintI=stepper("istep",()=>INS[st.ins],"i");
+$("iApp").addEventListener("click",()=>{st.ins="app";st.istep=0;$("iApp").classList.add("on");$("iOs").classList.remove("on");paintI()});
+$("iOs").addEventListener("click",()=>{st.ins="os";st.istep=0;$("iOs").classList.add("on");$("iApp").classList.remove("on");paintI()});
+const NET=[
+ ["App asks","You type a web address. The browser makes a system call: \"open a connection to this website\"."],
+ ["Find the address","The kernel's network stack looks up the website's numeric address, a bit like looking up a phone number from a name."],
+ ["Cut into packets","The request is cut into small pieces called packets, each labelled with where it's going and where it came from."],
+ ["Driver sends it","The Wi-Fi driver hands the packets to the Wi-Fi chip, which sends them out as radio waves."],
+ ["Replies come back","Reply packets arrive. The Wi-Fi chip raises an interrupt, the kernel puts the pieces back in order, and hands the web page to the browser, the right app among all the ones running."]];
+const paintN=stepper("nstep",()=>NET,"n");
+
+/* ---------- interrupts ---------- */
+let irT=null;
+function irLog(t,c){st.ir.log.unshift([t,c]);st.ir.log=st.ir.log.slice(0,8);paintIr()}
+function paintIr(){
+ $("irOn").classList.toggle("on",st.ir.mode=="int");$("irOff").classList.toggle("on",st.ir.mode=="poll");
+ $("irWork").textContent=st.ir.work;$("irWaste").textContent=st.ir.waste;$("irWait").textContent=st.ir.lastWait==null?"–":st.ir.lastWait==0?"instant":st.ir.lastWait+" ticks";
+ $("irLog").innerHTML=st.ir.log.map(([t,c])=>`<li class="${c}">${esc(t)}</li>`).join("");
+}
+function irTick(){
+ const r=st.ir;r.t++;
+ if(r.mode=="poll"&&r.t%3==0){
+  if(r.pending!=null){r.lastWait=r.t-r.pending;r.pending=null;irLog("Checked keyboard: key found! Dealing with it now.","k")}
+  else{r.waste++;irLog("Checked keyboard: nothing. Wasted a trip.","x")}
+ }else{r.work++;if(r.work%3==0)irLog("Working on a game frame…","w");else paintIr()}
+}
+$("irKey").addEventListener("click",()=>{const r=st.ir;
+ if(r.mode=="int"){r.lastWait=0;irLog("Doorbell! Interrupt: paused work, kernel handled the key, carried on.","k")}
+ else{if(r.pending==null)r.pending=r.t;irLog("Key pressed… waiting for the next check.","w")}});
+$("irOn").addEventListener("click",()=>{st.ir={mode:"int",t:0,work:0,waste:0,pending:null,lastWait:null,log:[]};paintIr()});
+$("irOff").addEventListener("click",()=>{st.ir={mode:"poll",t:0,work:0,waste:0,pending:null,lastWait:null,log:[]};paintIr()});
+$("irReset").addEventListener("click",()=>{st.ir={mode:st.ir.mode,t:0,work:0,waste:0,pending:null,lastWait:null,log:[]};paintIr()});
+
+/* ---------- power ---------- */
+const PW=[
+ ["Switches off parts not in use","Idle processor cores, the camera and Bluetooth are powered down when nothing needs them.",0],
+ ["Slows the processor when it's quiet","A slower processor uses much less power. It speeds up again the moment you need it.",0],
+ ["Sleeps after a short wait","The screen, the biggest battery user, dims and turns off when you stop using the device.",0],
+ ["Limits background apps","Apps you're not looking at get fewer turns and can't refresh as often.",1],
+ ["Pauses automatic downloads and syncing","Mail checks, photo uploads and app updates wait until later.",1],
+ ["Caps the processor's top speed","Everything runs a little slower but lasts longer.",1],
+ ["Shortens the time before the screen turns off","",1]];
+function paintP(){
+ $("lpm").textContent="Low power mode: "+(st.lpm?"on":"off");$("lpm").classList.toggle("on",st.lpm);$("lpm").setAttribute("aria-pressed",st.lpm);
+ $("pList").innerHTML=PW.filter(p=>!p[2]||st.lpm).map(p=>`<li><b>${p[0]}.</b> ${p[1]}${p[2]?" <span class=\"muted\">(low power mode)</span>":""}</li>`).join("");
+}
+$("lpm").addEventListener("click",()=>{st.lpm=!st.lpm;paintP()});
+
+/* ---------- virtual machines ---------- */
+function paintV(){
+ $("vMac").classList.toggle("on",st.vm=="mac");$("vCloud").classList.toggle("on",st.vm=="cloud");
+ $("vDia").innerHTML=st.vm=="mac"
+ ?`<div class="n0">Real hardware: a Mac's processor, memory, storage<span>The only physical computer here</span><div class="n2">macOS (the real operating system)<span>Its kernel controls the real hardware</span><div class="n1">Hypervisor app, such as Parallels or VMware Fusion<span>Pretends to be a whole computer</span><div class="n3">Virtual machine running Windows<span>Windows thinks this is real hardware</span><div class="n4">Windows apps<span>Run normally, in a window on your Mac</span></div></div></div></div></div>`
+ :`<div class="n0">One real server in a data centre<span>Lots of processor cores and memory</span><div class="n2">Hypervisor<span>Shares the server out and keeps each customer separate</span><div class="sib">${["Shop's website (Linux)","Bank app's database (Linux)","Company email (Windows)"].map(x=>`<div class="n3">Virtual machine<span>${x}</span></div>`).join("")}</div></div></div>`;
+}
+$("vMac").addEventListener("click",()=>{st.vm="mac";paintV()});
+$("vCloud").addEventListener("click",()=>{st.vm="cloud";paintV()});
+
+/* ---------- glossary ---------- */
+const GL=[
+ ["hardware","Hardware","The physical parts of a device that you could touch: chips, screen, battery, buttons.","The kitchen itself: ovens, fridge, counters.","Screen, processor, camera, keyboard."],
+ ["software","Software","Instructions that tell the hardware what to do. You can't touch it; it's information stored on the device.","Recipes. The kitchen does nothing useful without them.","Apps, games, and the operating system itself."],
+ ["app","App or program","A piece of software that does one job for you. App and program mean the same thing.","One recipe, like a recipe for soup.","Camera, WhatsApp, Excel, a web browser."],
+ ["os","Operating system (OS)","The main software that runs the whole device. It starts first, stays running, manages the hardware and lets apps use it.","The restaurant manager who runs the place so cooks and customers can focus on food.","Windows, macOS, Linux, Android, iOS."],
+ ["kernel","Kernel","The core part of the operating system, hidden from view. It is the only software allowed to control the hardware directly. Everything else asks it.","A car's engine and gearbox: you never touch them, but they do the real work when you press the pedal.","Android is built on the Linux kernel. Windows uses the Windows NT kernel."],
+ ["cpu","Processor (CPU)","The chip that carries out instructions, billions of tiny steps a second. CPU stands for central processing unit.","The chef, following a recipe step by step.","Chips made by Intel, AMD, Apple or Qualcomm."],
+ ["core","Core","One complete worker inside the processor. A chip with several cores can do several things at the very same moment.","A kitchen with several chefs instead of one.","Many phones and laptops have between 4 and 16 cores."],
+ ["ram","Memory (RAM)","Fast, short-term workspace for whatever is running right now. It empties when the power goes off.","The countertop: where you put what you're cooking with now.","A phone often has about 8 GB of RAM."],
+ ["storage","Storage","Long-term keeping for apps, photos and files. Slower than RAM, but it keeps everything with the power off.","The pantry and fridge.","SSD, hard drive, memory card."],
+ ["process","Process","A program that is running right now. The same app can be stored on your phone without being a process; it becomes one when you open it.","A recipe written in the book versus the dish actually being cooked.","Each open app, and many small background jobs."],
+ ["scheduler","Scheduler","The part of the kernel that decides which process gets to use the processor next, and for how long.","The head waiter deciding which order the chefs cook next.","Switching between Music and Messages many times a second."],
+ ["driver","Driver","A small piece of software that lets the kernel talk to one particular device. Device makers usually write them.","An interpreter who speaks one machine's language.","A printer driver, a graphics card driver."],
+ ["fs","File system","The operating system's method of naming, organising and finding files in storage, and keeping track of where each one is.","A library catalogue that tells you which shelf each book is on.","NTFS on Windows, APFS on Apple devices."],
+ ["perm","Permission","A yes or no rule about what an app is allowed to use or see.","A hotel key card that opens your room but not anyone else's.","Allowing an app to use your camera or location."],
+ ["syscall","System call","A request an app sends to the kernel when it needs something only the kernel can do, like reading a file or using the camera.","Passing an order slip through the hatch into a staff-only kitchen.","Open this file. Save this photo. Play this sound."],
+ ["firmware","Firmware","A small program built permanently into a chip, which runs first when you switch on. On PCs it's called BIOS or UEFI.","The caretaker who unlocks the building each morning, before anyone else arrives.","The screen you see for a moment when a PC starts."],
+ ["boot","Booting and boot loader","Booting means starting up. The boot loader is a tiny program whose only job is to load the operating system.","Opening the restaurant: lights on, then the manager arrives.","Pressing the power button and waiting for the lock screen."],
+ ["gui","Graphical user interface (GUI)","The picture-based way of using a device: icons, windows, menus and buttons you click or tap.","Ordering from a menu with photos by pointing at what you want.","The Windows desktop, the iPhone home screen."],
+ ["cli","Command line","A text-only way to use a computer: you type a command and press Enter, and the computer types back.","Ordering by saying exactly what you want, in a few precise words.","Terminal on Mac, Command Prompt or PowerShell on Windows."],
+ ["admin","Administrator (admin)","A user account that's allowed to make changes affecting everyone on the device, like installing apps.","The building manager who holds the master key.","The account set up first on a new computer is usually an admin."],
+ ["sig","Digital signature","A tamper-proof seal that proves software really came from its maker and hasn't been changed.","A wax seal on a letter: if it's broken, someone opened it.","App stores and OS updates are checked for one before installing."],
+ ["virtmem","Virtual memory","The kernel's trick of giving each app its own pretend memory, and moving parts it isn't using out to storage when real RAM is full.","Moving things off the countertop to a nearby shelf when the counter is full.","The page file on Windows, swap on Mac and Linux."],
+ ["interrupt","Interrupt","A signal from a device telling the processor \"I need attention now\". The processor pauses, deals with it, then carries on.","A doorbell, instead of checking the door every minute.","Key presses, mouse clicks, data arriving over Wi-Fi."],
+ ["netstack","Network stack","The part of the kernel that handles internet connections: it cuts data into packets, sends them, and puts replies back together.","The post room of a company: it packs, labels, sends and sorts mail.","Every app going online uses it."],
+ ["vm2","Virtual machine","A pretend computer made entirely of software, running its own operating system inside a real computer.","A flat inside a big house: its own front door and kitchen, but one building.","Running Windows in a window on a Mac. Cloud servers."],
+ ["hyper","Hypervisor","The program that creates virtual machines and shares out the real computer's hardware between them.","The landlord who divides the house into flats and keeps them separate.","VMware, Parallels, Hyper-V."],
+ ["open","Open source","Software whose instructions anyone can read, change and share for free.","A recipe printed publicly that any cook may adapt.","Linux, the Firefox browser."]
+];
+function showG(id){
+ const g=GL.find(x=>x[0]==id)||GL[0];st.g=g[0];
+ document.querySelectorAll("#terms button").forEach(b=>{const on=b.dataset.g==g[0];b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ $("gcard").innerHTML=`<h3>${g[1]}</h3><div><b>What it means</b>${g[2]}</div><div><b>Everyday comparison</b>${g[3]}</div><div><b>Examples</b>${g[4]}</div>`;
+}
+$("terms").innerHTML=GL.map(g=>`<button data-g="${g[0]}">${g[1]}</button>`).join("");
+document.querySelectorAll("#terms button").forEach(b=>b.addEventListener("click",()=>showG(b.dataset.g)));
+document.addEventListener("click",e=>{const a=e.target.closest("a.term");if(!a)return;e.preventDefault();showG(a.dataset.g);$("words").scrollIntoView({behavior:RM?"auto":"smooth"})});
+
+/* ---------- kernel rings ---------- */
+const R=[
+ ["apps",152,"var(--card)","var(--ink)",28,"Apps","Camera, WhatsApp, games, the web browser. They run fenced in, in user mode. To use any hardware they must ask the kernel with a system call."],
+ ["rest",114,"light-dark(#b9c7f7,#2a3a80)","var(--ink)",66,"Rest of the OS","The home screen, settings, file browser, app store and notifications. This is the part of the operating system you see and use. It also has to ask the kernel for anything involving hardware."],
+ ["kern",78,"#1240e0","#fff",102,"Kernel","The hidden core. Its main parts are the scheduler (shares the processor), the memory manager (shares RAM), the file system (organises storage), drivers (talk to each device) and security checks. It is the only layer allowed to give orders to the hardware."],
+ ["hw",42,"light-dark(#3a3f55,#c9cee0)","light-dark(#fff,#0b0d14)",165,"Hardware","The processor, RAM, storage, screen, camera, speaker and Wi-Fi chip. Hardware does exactly what it is told, and only the kernel tells it."]
+];
+$("rings").innerHTML=R.map(r=>`<circle class="ring" data-r="${r[0]}" tabindex="0" role="button" aria-label="${r[5]}" cx="160" cy="160" r="${r[1]}" style="fill:${r[2]}"/>`).join("")+R.map(r=>`<text class="rl" x="160" y="${r[4]}" style="fill:${r[3]}">${r[5]}</text>`).join("");
+function showRing(id){
+ st.ring=id;const r=R.find(x=>x[0]==id);
+ document.querySelectorAll(".ring").forEach(c=>c.classList.toggle("sel",c.dataset.r==id));
+ $("ringNo").textContent=r[5];$("ringText").textContent=r[6];
+}
+document.querySelectorAll(".ring").forEach(c=>{c.addEventListener("click",()=>showRing(c.dataset.r));c.addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();showRing(c.dataset.r)}})});
+
+/* ---------- with / without kernel ---------- */
+function paintK(){
+ const on=st.kern;
+ $("kYes").classList.toggle("on",on);$("kNo").classList.toggle("on",!on);
+ const apps=`<div class="crow"><span>Music</span><span>Game</span><span>Sneaky app</span></div>`,hw=`<div class="crow hw"><span>Speaker</span><span>Memory</span><span>Printer</span></div>`;
+ $("kDia").innerHTML=on?`${apps}<div class="carrow">↓ polite requests (system calls) ↓</div><div class="crow k"><span>Kernel checks, queues and translates</span></div><div class="carrow">↓ one clear order at a time ↓</div>${hw}`:`${apps}<div class="carrow mess">↓ ↘ ↙ everyone grabs the hardware at once ↓ ↘ ↙</div>${hw}`;
+ const no=["Music and the game send sound to the speaker at the same instant. You hear a garbled mess, or one cuts the other off.","The sneaky app reads your banking app's memory and steals your password. Nothing stops it.","Every app needs its own code for every printer and speaker model ever made. Most apps would not work with your device.","One app crashes and freezes the whole device."];
+ const yes=["The kernel mixes both sounds and sends one clean signal to the speaker.","The kernel keeps each app's memory private. The sneaky app's request is refused.","Apps just say \"print this\". The kernel uses the printer's driver, so any app works with any printer.","If one app crashes, the kernel cleans up after it and everything else keeps going."];
+ $("kList").className="issues"+(on?" ok":"");
+ $("kList").innerHTML=(on?yes:no).map(x=>`<li>${x}</li>`).join("");
+}
+$("kNo").addEventListener("click",()=>{st.kern=false;paintK()});
+$("kYes").addEventListener("click",()=>{st.kern=true;paintK()});
+
+/* ---------- quiz ---------- */
+const Q=[
+["What is the kernel?",["The screen's backlight","The core of the operating system, the only part that controls the hardware directly","A type of app you download","The case around the computer"],1,"The kernel is the hidden core. Apps and the rest of the OS ask it to use the hardware."],
+["How does an app ask the kernel to do something, like save a file?",["It makes a system call","It restarts the device","It talks to the hardware directly","It sends an email"],0,"A system call is the app's request to the kernel, like passing an order slip into the kitchen."],
+["An app crashes. What usually happens?",["The whole device stops","Only that app closes, and the kernel keeps everything else running","All your files are deleted","The kernel is uninstalled"],1,"Apps run fenced in (user mode), so a crash stays inside the app. Only a kernel crash stops the whole device."],
+["What is an operating system's main role?",["It's a type of app for browsing the web","It manages the hardware and gives apps a way to use it","It's the processor chip","It's another word for storage"],1,"The OS sits between apps and hardware, managing both."],
+["Which of these is NOT an operating system?",["Android","Windows","Google Chrome","macOS"],2,"Chrome is a web browser, which is an app. ChromeOS is the operating system on Chromebooks."],
+["Music plays while you type a message. How does one processor core handle both?",["It can't, one app must close","The OS switches between them very quickly","Each app has its own processor","The speaker does the music part"],1,"The OS's scheduler gives each app tiny turns, so fast that they seem to run at the same time."],
+["What is a driver?",["The person using the computer","A small piece of software that lets the OS talk to a specific device","The main processor","A type of storage"],1,"Each printer, camera or graphics chip has a driver the OS uses to control it."],
+["A phone runs out of memory. What does its OS usually do?",["Shuts the phone down","Closes apps you haven't used for a while","Deletes your photos","Nothing"],1,"Phones free memory by closing background apps. That's why an app sometimes reloads when you switch back."],
+["Where is the operating system kept when the device is switched off?",["In memory (RAM)","In storage","In the processor","In the screen"],1,"It lives in storage and gets copied into memory every time you start up."],
+["An app wants to use your camera. Who checks it's allowed?",["The camera itself","The operating system","The app decides by itself","Your Wi-Fi router"],1,"Permissions are part of the OS's security job."],
+["Typing cd Photos into the command line does what?",["Deletes the Photos folder","Moves you into the Photos folder","Copies all your photos","Takes a photo"],1,"cd means change directory. Directory is another word for folder."],
+["Why does a computer ask for an admin password before installing an app?",["To slow you down","So only allowed people can make changes, and nothing installs itself secretly","Because the app costs money","To back up your files"],1,"Installing affects everyone on the computer, so the OS checks you have admin rights."],
+["Your computer's RAM is full. What does virtual memory do?",["Deletes old files","Moves parts not being used right now into a reserved area of storage","Buys more RAM online","Turns the computer off"],1,"That area is called the page file on Windows and swap on Mac and Linux. It works, but storage is slower than RAM."],
+["How does the processor find out you pressed a key?",["It checks the keyboard all the time","The keyboard sends an interrupt, like ringing a doorbell","The screen tells it","It guesses"],1,"Interrupts save the processor from wasting time checking over and over (polling)."],
+["What's the difference between sleep and shut down?",["There is none","Sleep keeps memory powered so your apps stay open, shut down empties memory","Shut down keeps apps open","Sleep deletes your files"],1,"In sleep, RAM still has power, so everything is kept. Shut down closes everything. To clear a problem on Windows, Restart is the better choice."],
+["What is a virtual machine?",["A computer made of plastic","A pretend computer made of software, running its own OS inside a real one","A robot","A very fast processor"],1,"A hypervisor splits one real computer into several pretend ones."]
+];
+const paintQuiz=mountQuiz(Q,()=>st,"06-operating-systems.html");
+
+function start(d){
+ if(d&&d.sc&&S[d.sc]){st={...st,...d};if(st.step>=S[st.sc].s.length)st.step=0;if(st.boot>=B.length)st.boot=0}
+ $("speed").textContent="Slow motion: "+(st.slow?"on":"off");
+ paintTerm();paintU();paintI();paintN();paintIr();paintP();paintV();clearInterval(irT);irT=setInterval(irTick,700);showG(st.g);showRing(st.ring);paintK();paintStep();paintApps();paintMem();paintFiles();paintBoot();paintQuiz();tick();run();
+}
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script>try{const v=JSON.parse(localStorage.getItem("cs-visited")||"{}");v["06-operating-systems.html"]=1;localStorage.setItem("cs-visited",JSON.stringify(v))}catch(e){}</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const RACE=[["A","read likes → 100",null],["B","read likes → 100",null],["A","add 1 → 101",null],["B","add 1 → 101",null],["A","write 101",101],["B","write 101",101]];
+const LOCK=[["A","take the lock",null],["B","wants the lock… waits",null],["A","read 100, add 1, write 101",101],["A","release the lock",null],["B","take the lock",null],["B","read 101, add 1, write 102",102],["B","release the lock",null]];
+let k=-1;
+function draw(){const L=$("xcLock").checked?LOCK:RACE;let v=100;const a=[],b=[];L.forEach((s,i)=>{if(i<=k){(s[0]=="A"?a:b).push(`<div class="${i==k?"h":""}">${s[1]}</div>`);if(s[2]!=null)v=s[2]}});
+ $("xcA").innerHTML="<b>Thread A</b>"+a.join("");$("xcB").innerHTML="<b>Thread B</b>"+b.join("");$("xcVal").textContent=v;
+ $("xcMsg").innerHTML=k<L.length-1?"":L==RACE?'<span style="color:var(--bad);font-weight:600">Wrong: 101.</span> Both threads read 100 before either wrote, so one like was lost.':'<span style="color:var(--good);font-weight:600">Right: 102.</span> The lock made B wait, so the steps never overlapped.';$("xcNext").disabled=k>=L.length-1}
+$("xcNext").addEventListener("click",()=>{k++;draw()});$("xcReset").addEventListener("click",()=>{k=-1;draw()});$("xcLock").addEventListener("change",()=>{k=-1;draw()});draw();
+})();
+</script>
+
+<script src="assets/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud computing</title>
+<meta name="claude:search" content="Topic 16 of a beginner computer science course on cloud computing, with a plain-language glossary. You switch between running your own servers, IaaS, PaaS and SaaS to see who manages each layer, drag website traffic and watch autoscaling add servers behind a load balancer, stack virtual machines and containers, see how a content delivery network cuts delay, and sort everyday apps into service types, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.stackgrid{display:grid;gap:4px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 8em;gap:8px;align-items:center;border-radius:10px;padding:9px 12px;font-weight:600;transition:background .3s,color .3s}
+.lay span{font-size:13px;font-weight:600;text-align:right}
+.lay.you{background:var(--hi);color:#0b0d14}
+.lay.them{background:var(--fill);color:#fff}
+.stage .lay.them{background:#fff;color:#0b0d14}
+.srvs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;min-height:70px}
+.srv{width:54px;height:66px;border-radius:8px;background:var(--fill);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;position:relative;transition:transform .3s,opacity .3s}
+.srv i{position:absolute;bottom:6px;left:8px;right:8px;height:6px;border-radius:3px;background:#fff;opacity:.9}
+.srv.hot{background:var(--bad)}
+.load{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin-top:6px}
+.load div{height:100%;background:var(--good);transition:width .3s}
+.vm{display:grid;gap:4px;font-weight:600;text-align:center}
+.vm div{border-radius:8px;padding:8px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.cols3{grid-template-columns:minmax(0,1fr)}}
+.hw{background:#0b0d14;color:#fff}.os{background:#4a5068;color:#fff}.hv{background:#7a5af8;color:#fff}.ap{background:var(--hi);color:#0b0d14}.ce{background:#0b7a3e;color:#fff}
+svg.world{width:100%;height:auto;display:block}
+.cdnline{stroke:var(--bad);stroke-width:4}.cdnline.near{stroke:var(--good)}
+.dot{stroke:var(--ink);stroke-width:2}
+.wl{font:600 13px Figtree,sans-serif;fill:var(--ink)}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="connected">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag">Computer science from scratch · Topic 16 of 25</div>
+<h1>Cloud computing</h1>
+<p><b>"The cloud" is other people's computers.</b> Instead of buying and running your own servers, you rent computing power, storage and ready-made services from a provider over the internet, and pay for what you use, like electricity from the grid.</p>
+<p>The biggest providers are Amazon Web Services (AWS), Microsoft Azure and Google Cloud. Netflix, banks, your phone's photo backup and most apps you use run on clouds like these. Switch between the options to see who looks after what.</p>
+</div>
+<div class="stage">
+<div class="row" id="heroBtns"></div>
+<div class="stackgrid" id="heroStack" style="margin-top:12px"></div>
+<p id="heroTxt" style="margin-top:10px;color:#dfe6ff"></p>
+<p class="muted" style="color:#c4d1ff">Yellow: you manage it. White: the provider does.</p>
+</div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What it is</a><a href="#where">Data centres</a><a href="#models">IaaS, PaaS, SaaS</a><a href="#virt">VMs and containers</a><a href="#scale">Scaling</a><a href="#serverless">Serverless</a><a href="#auto">Automation</a><a href="#cdn">CDNs</a><a href="#cost">Costs and risks</a><a href="#sort">Sort them</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="what"><div class="in">
+<h2>What makes something "cloud"</h2>
+<div class="two">
+<div>
+<p>Before the cloud, a company launching a website bought servers, found a room with cooling and power, installed everything, and hoped they'd bought enough. Too few and the site crashed on a busy day. Too many and money sat idle.</p>
+<p>The US standards body NIST defines cloud computing by five features:</p>
+<ol>
+<li><b>On-demand self-service:</b> get a server in minutes from a website, without phoning anyone.</li>
+<li><b>Broad network access:</b> reach it over the internet from any device.</li>
+<li><b>Resource pooling:</b> many customers share huge pools of hardware, kept separate from each other.</li>
+<li><b>Rapid elasticity:</b> grow or shrink quickly as demand changes.</li>
+<li><b>Measured service:</b> usage is metered and you pay for what you use.</li>
+</ol>
+</div>
+<div class="cards" style="margin-top:0">
+<div class="card"><h3>Public cloud</h3><p>Shared provider hardware, open to anyone with a credit card.</p><p class="eg">AWS, Azure, Google Cloud.</p></div>
+<div class="card"><h3>Private cloud</h3><p>The same self-service style, but on hardware used by one organisation only.</p><p class="eg">Banks, governments.</p></div>
+<div class="card"><h3>Hybrid cloud</h3><p>A mix: sensitive systems in-house, the rest in a public cloud.</p><p class="eg">Common in hospitals and large firms.</p></div>
+<div class="card"><h3>You already use it</h3><p>Email in a browser, photo backup, streaming, shared documents.</p><p class="eg">Your files live in a data centre, not just your phone.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="where"><div class="in">
+<h2>Where the cloud physically is</h2>
+<div class="two">
+<div>
+<p>The cloud lives in <a class="term" href="#words" data-g="dc">data centres</a>: warehouse-sized buildings filled with racks of servers, huge cooling systems, backup generators and fast fibre connections. They're the same kind of computers you met in topics 2 to 4 and 6, just tens of thousands of them.</p>
+<p>Providers group data centres into <a class="term" href="#words" data-g="region">regions</a> (a city or area, such as "Frankfurt") and, inside each region, separate <b>availability zones</b>: data centres with their own power and cooling, kept well apart, up to about 100 km. Run your app in two zones, and a fire or power cut in one doesn't take you offline.</p>
+<p>You choose regions to be close to your users (less delay, topic 12) and to follow laws about where certain data, like health records, may be stored.</p>
+</div>
+<div class="flow">
+<div class="box d"><b>Region</b><span>e.g. one city area</span></div>
+<div class="box"><b>Zone A</b><span>Own power, cooling, network</span></div>
+<div class="box"><b>Zone B</b><span>Up to about 100 km away</span></div>
+<div class="box"><b>Zone C</b><span>Spare if both fail</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="models"><div class="in">
+<h2>IaaS, PaaS and SaaS: how much do you want to manage?</h2>
+<div class="two">
+<div>
+<p>Think of pizza:</p>
+<ul>
+<li><b>On-premises</b> (your own servers): make it at home. You buy everything and do everything.</li>
+<li><a class="term" href="#words" data-g="iaas">IaaS</a>, Infrastructure as a Service: rent a kitchen with an oven. You still cook. You get raw virtual servers and install your own operating system and software. Example: Amazon EC2.</li>
+<li><a class="term" href="#words" data-g="paas">PaaS</a>, Platform as a Service: takeaway. You choose the pizza; they make it. You upload your code and the platform runs it. Example: Google App Engine, Heroku.</li>
+<li><a class="term" href="#words" data-g="saas">SaaS</a>, Software as a Service: dine out. You just use finished software through a browser or app. Example: Gmail, Microsoft 365, Zoom.</li>
+</ul>
+<p>The further down this list, the less you manage, and the less control you have.</p>
+</div>
+<div class="panel">
+<div class="row" id="mBtns"></div>
+<div class="stackgrid" id="mStack" style="margin-top:12px"></div>
+<p class="msg" id="mTxt"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="virt"><div class="in">
+<h2>How one machine becomes many: VMs and containers</h2>
+<p>A cloud provider doesn't give each customer a whole physical computer. It splits big machines up using <a class="term" href="#words" data-g="vm">virtual machines</a>, which you met in topic 6, or lighter <a class="term" href="#words" data-g="container">containers</a>.</p>
+<div class="cols3">
+<div class="card"><h3>One physical server</h3><div class="vm"><div class="ap">App</div><div class="os">Operating system</div><div class="hw">Hardware</div></div><p class="eg" style="margin-top:8px">Simple, but often mostly idle.</p></div>
+<div class="card"><h3>Virtual machines</h3><div class="vm"><div class="row" style="gap:4px;flex-wrap:nowrap"><div class="ap" style="flex:1">App</div><div class="ap" style="flex:1">App</div><div class="ap" style="flex:1">App</div></div><div class="row" style="gap:4px;flex-wrap:nowrap"><div class="os" style="flex:1">OS</div><div class="os" style="flex:1">OS</div><div class="os" style="flex:1">OS</div></div><div class="hv">Hypervisor</div><div class="hw">Hardware</div></div><p class="eg" style="margin-top:8px">Each VM is a full pretend computer with its own OS. Strongly separated, but heavy. A <b>hypervisor</b> shares out the real hardware.</p></div>
+<div class="card"><h3>Containers</h3><div class="vm"><div class="row" style="gap:4px;flex-wrap:nowrap"><div class="ce" style="flex:1">App</div><div class="ce" style="flex:1">App</div><div class="ce" style="flex:1">App</div><div class="ce" style="flex:1">App</div><div class="ce" style="flex:1">App</div></div><div class="os">One shared OS + container engine</div><div class="hw">Hardware</div></div><p class="eg" style="margin-top:8px">Each app is packed with just what it needs and shares the OS kernel. Starts in seconds, so many more fit. Docker packs them; Kubernetes runs lots of them.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="scale"><div class="in">
+<h2>Scaling: handling a rush</h2>
+<div class="two">
+<div>
+<p>Imagine your shop goes viral. Traffic jumps 20 times. Two ways to cope:</p>
+<ul>
+<li><b>Scale up (vertical):</b> swap to a bigger server. Simple, but there's a limit, and it usually means a restart.</li>
+<li><b>Scale out (horizontal):</b> add more servers side by side. A <a class="term" href="#words" data-g="lb">load balancer</a> sits in front and shares visitors between them, like a host seating diners across many tables.</li>
+</ul>
+<p>Clouds can do this automatically: <a class="term" href="#words" data-g="auto">autoscaling</a> watches how busy the servers are and adds or removes them. In this demo, each server handles about 100 visitors a second, and autoscaling aims to keep each under 70% busy.</p>
+</div>
+<div class="panel">
+<label for="traffic" class="muted">Visitors per second: <b id="tShow"></b></label>
+<input type="range" id="traffic" min="20" max="2000" step="10" value="150" style="width:100%">
+<label class="chk" style="display:flex;gap:10px;align-items:center;font-weight:600;margin-top:6px"><input type="checkbox" id="autoOn" checked style="width:24px;min-height:24px"> Autoscaling on</label>
+<div class="flow" style="margin-bottom:0"><div class="box d" style="flex:0 1 auto"><b>Load balancer</b></div></div>
+<div class="srvs" id="srvs"></div>
+<div class="big"><div><b id="sCount"></b><span>servers running</span></div><div><b id="sBusy"></b><span>average busy</span></div><div><b id="sCost"></b><span>per hour (sample price $0.10 per server)</span></div></div>
+<p class="msg" id="sMsg"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="serverless"><div class="in">
+<h2>Serverless and managed services</h2>
+<div class="two">
+<div>
+<p><a class="term" href="#words" data-g="serverless">Serverless</a> doesn't mean there are no servers. It means you never see or manage them. You upload a single function (topic 9), and the provider runs it only when something triggers it, like a photo upload, and charges per run, often by the millisecond. With no traffic, you pay close to nothing.</p>
+<p>Clouds also rent out <b>managed services</b> so you don't build everything yourself: databases (topic 15), file storage, login systems, email sending, AI models (topic 21), and more. Many offer hundreds of services.</p>
+</div>
+<div>
+<div class="flow">
+<div class="box"><b>Trigger</b><span>A photo is uploaded</span></div><div class="arrow">→</div>
+<div class="box h"><b>Function runs</b><span>make_thumbnail(photo)</span></div><div class="arrow">→</div>
+<div class="box d"><b>Result saved</b><span>Small preview in storage</span></div>
+</div>
+<p><b>Object storage</b> (like Amazon S3 or Google Cloud Storage) holds files of any size: photos, videos, backups. Each file is reached by a web address, and the provider keeps several copies so it's very unlikely to be lost.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="auto"><div class="in">
+<h2>Work that runs itself: schedules and setup files</h2>
+<div class="two">
+<div>
+<h3>Scheduled jobs</h3>
+<p>Plenty of work should happen without anyone pressing a button: nightly backups, a sales report at 6, or a weekly clean-up. A <a class="term" href="#words" data-g="cron">scheduled job</a> runs a program at set times. The timetable is often written in a short code called <b>cron</b>, with five parts: minute, hour, day of the month, month, day of the week. A star means "every".</p>
+<p>Someone still has to check that it worked. A job that fails silently for a month is a classic problem, so good teams get an alert if it doesn't finish.</p>
+<h3>Infrastructure as code</h3>
+<p>You could build your servers by clicking around a website. But could you do it again, exactly the same, after a disaster? With <a class="term" href="#words" data-g="iac">infrastructure as code</a>, you describe what you want in a text file, and a tool such as Terraform builds it. The file is kept in Git (topic 19), so you can see who changed what, and go back.</p>
+</div>
+<div style="display:grid;gap:16px">
+<div class="panel">
+<p style="font-weight:600;margin:0 0 8px">When should it run?</p>
+<div class="row" id="crB"></div>
+<pre id="crC" style="margin:12px 0"></pre>
+<p class="msg" id="crM" style="margin:0" aria-live="polite"></p>
+</div>
+<div class="panel">
+<p style="font-weight:600;margin:0 0 8px">A simplified setup file</p>
+<div class="row"><button data-d="-1" class="iac">One server fewer</button><button data-d="1" class="iac">One server more</button></div>
+<pre id="iaC" style="margin:12px 0"></pre>
+<p class="msg" id="iaM" aria-live="polite"></p>
+<button class="primary" id="iaGo">Apply the plan</button>
+</div>
+</div>
+</div>
+<p class="src">Source: <a href="https://developer.hashicorp.com/terraform/intro">HashiCorp, what is Terraform</a>.</p>
+</div></section>
+
+<section class="band" id="cdn"><div class="in">
+<h2>CDNs: copies close to you</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="cdn">CDN</a> (content delivery network) keeps copies of pictures, videos and pages on servers all over the world, called <b>edge</b> servers. You're served from the nearest one, so data travels a short distance (topic 12: distance means delay).</p>
+<p>When you stream a film, it very likely comes from a CDN server in or near your city, not from the company's head office. Tap a city to see the difference.</p>
+</div>
+<div class="panel">
+<svg class="world" id="world" viewBox="0 0 600 300" role="img" aria-label="Map showing origin server and nearby CDN edge servers"></svg>
+<div class="row" id="cities"></div>
+<p class="msg" id="cdnMsg"></p>
+<p class="muted">Rough straight-line distances and minimum fibre delays; the map is a sketch, not to scale.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="cost"><div class="in">
+<h2>Good points, costs and risks</h2>
+<div class="two">
+<div>
+<h3>Why companies move to the cloud</h3>
+<ul>
+<li>No big upfront hardware cost; start small.</li>
+<li>Scale up for a busy day, down after.</li>
+<li>Servers worldwide in minutes.</li>
+<li>The provider handles power, cooling, hardware failures and physical security.</li>
+</ul>
+</div>
+<div>
+<h3>What can go wrong</h3>
+<ul>
+<li><b>Surprise bills:</b> forget a big server running and you pay for it every hour.</li>
+<li><b>Outages:</b> when a provider's region has problems, thousands of apps can go down together.</li>
+<li><b>Lock-in:</b> using one provider's special services makes moving away hard.</li>
+<li><b>Misconfiguration:</b> many data leaks come from storage accidentally left public.</li>
+</ul>
+</div>
+</div>
+<div class="note"><b>Shared responsibility.</b> The provider secures the cloud itself: buildings, hardware, the network. You secure what you put in it: your passwords, who has access, your data settings. Leaving a storage bucket open to the world is the customer's mistake, not the provider's.</div>
+</div></section>
+
+<section class="band" id="sort"><div class="in">
+<h2>Sort them: IaaS, PaaS or SaaS?</h2>
+<div id="game"></div>
+</div></section>
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"15-cloud.html",
+gl:[
+ ["cloud","Cloud computing","Renting computing power, storage and software over the internet, paying for what you use.","Getting electricity from the grid instead of owning a generator.","AWS, Microsoft Azure, Google Cloud."],
+ ["dc","Data centre","A building full of servers, with power, cooling and fast network links.","A warehouse of computers.","Where your photo backups physically live."],
+ ["region","Region and availability zone","A region is a geographic area with several data centres. Zones are separate data centres inside it, so one failing doesn't stop the others.","A city with several separate fire stations.","Running your app in two zones for safety."],
+ ["iaas","IaaS","Infrastructure as a Service: rent virtual servers, storage and networks; you manage the rest.","Renting a kitchen.","Amazon EC2, Azure Virtual Machines."],
+ ["paas","PaaS","Platform as a Service: upload your code; the provider runs the servers and system software.","Ordering takeaway.","Google App Engine, Heroku."],
+ ["saas","SaaS","Software as a Service: finished software you use over the internet.","Eating at a restaurant.","Gmail, Microsoft 365, Zoom."],
+ ["vm","Virtual machine","A pretend computer made by software, running on a real one, with its own operating system.","A flat inside an apartment block.","Many VMs share one physical server."],
+ ["container","Container","A lightweight package holding an app and what it needs, sharing the host's operating system.","A shipping container: same box shape, any contents.","Docker containers, run by Kubernetes."],
+ ["scale","Scaling","Changing how much computing power you use to match demand.","Opening more checkouts when the shop gets busy.","Going from 2 servers to 20."],
+ ["lb","Load balancer","A system that spreads incoming requests across several servers.","A host seating diners across tables.","Sends each visitor to the least busy server."],
+ ["auto","Autoscaling","Automatically adding or removing servers as traffic changes.","A shop that calls in staff when queues grow.","Add a server when average CPU goes over 70%."],
+ ["serverless","Serverless","Running code without managing servers, charged per use.","A taxi instead of owning a car.","AWS Lambda, Google Cloud Run functions."],
+ ["cdn","CDN","Content Delivery Network: copies of content on servers near users.","Local shop stocking a popular item so you don't visit the factory.","Video and image delivery for big sites."],
+ ["lockin","Vendor lock-in","Being stuck with one provider because moving away is too hard or costly.","Ink cartridges that only fit one printer.","Code built on one cloud's special services."],
+ ["cron","Scheduled job","A program that the computer starts by itself at set times. Often called a cron job.","A heating timer.","A backup at 2 every night."],
+ ["iac","Infrastructure as code","Describing servers and networks in a text file, so that a tool can build them the same way every time.","A recipe, not a memory of how you cooked it once.","Terraform files kept in Git."]
+],
+quiz:[
+["What is the cloud, really?",["Weather data","Computers in data centres that you rent over the internet","Wi-Fi","Software on your own laptop only"],1,"Other people's computers, rented as a service."],
+["Gmail is an example of...",["IaaS","PaaS","SaaS","On-premises"],2,"Finished software you just use."],
+["You rent a virtual server and install your own OS and database. That's...",["IaaS","PaaS","SaaS","A CDN"],0,"Infrastructure: you manage everything above the hardware."],
+["What does a load balancer do?",["Spreads visitors across several servers","Weighs servers","Stores files","Encrypts passwords"],0,"Like a host seating diners at different tables."],
+["Scaling out means...",["Buying one bigger server","Adding more servers side by side","Turning servers off","Moving to another country"],1,"Scaling up is the bigger-server option."],
+["Why are containers lighter than virtual machines?",["They share the host's operating system instead of each having their own","They have no apps","They run only on phones","They're not lighter"],0,"So they start in seconds and many more fit on one machine."],
+["Serverless means...",["There are no servers anywhere","You don't manage servers; the provider runs your code when triggered","It's free","It only works offline"],1,"The servers exist; they're just not your problem."],
+["Why use a CDN?",["To serve content from somewhere near the user, so it arrives faster","To write code","To replace DNS","To store passwords"],0,"Shorter distance, lower latency."],
+["Why run an app in two availability zones?",["It's cheaper","If one data centre fails, the other keeps it running","It's required by law","To use more Wi-Fi"],1,"Zones have separate power and cooling."],
+["Under shared responsibility, who must protect your cloud storage settings?",["The provider","You, the customer","Nobody","Your internet provider"],1,"The provider secures the cloud; you secure what's in it."],
+["Why describe your servers in a file rather than clicking to create them?",["Files are free","You can rebuild the same setup, and see every change","Clicking is not allowed","It makes the servers faster"],1,"The file can be checked, shared, and used again after a disaster."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,st}=SITE;const P=st.p;
+const LAYERS=["Your app's data","Your app (code)","Runtime and tools","Operating system","Virtual machines","Servers and storage","Networking","Building, power, cooling"];
+const M={"Own servers":[8,"You do everything, from buying servers to paying the electric bill."],"IaaS":[4,"The provider gives you virtual machines. You install and patch the OS and everything above."],"PaaS":[2,"You bring code and data. The provider runs the OS, tools and scaling."],"SaaS":[0,"You just use the software. Even the code is theirs. You still own your data and your password."]};
+function stackHtml(n){return LAYERS.map((l,i)=>`<div class="lay ${i<n||(n==0&&i==0)?"you":"them"}">${l}<span>${i<n||(n==0&&i==0)?"You":"Provider"}</span></div>`).join("")}
+function setM(k,el,btns,txt,key){P[key]=k;document.querySelectorAll(`#${btns} button`).forEach(b=>b.classList.toggle("on",b.dataset.k==k));$(el).innerHTML=stackHtml(M[k][0]);$(txt).textContent=M[k][1]}
+for(const [b,el,t,key] of [["heroBtns","heroStack","heroTxt","hm"],["mBtns","mStack","mTxt","mm"]]){
+ $(b).innerHTML=Object.keys(M).map(k=>`<button data-k="${k}">${k}</button>`).join("");
+ $(b).addEventListener("click",e=>{const x=e.target.closest("button");if(x)setM(x.dataset.k,el,b,t,key)})}
+
+/* scaling */
+function scale(){const v=+$("traffic").value;P.tr=v;P.au=$("autoOn").checked;$("tShow").textContent=v.toLocaleString();
+ const n=P.au?Math.max(2,Math.ceil(v/70)):2;const per=v/n;const busy=Math.min(100,per);
+ $("srvs").innerHTML=Array.from({length:n},(_,i)=>`<div class="srv${busy>=100?" hot":""}">#${i+1}<i style="width:${Math.max(6,busy*0.38)}px"></i></div>`).join("");
+ $("sCount").textContent=n;$("sBusy").textContent=Math.round(busy)+"%";$("sCost").textContent="$"+(n*0.10).toFixed(2);
+ $("sMsg").innerHTML=busy>=100?`<span class="no">Overloaded.</span> ${v} visitors a second but only room for ${n*100}. Pages time out and customers leave.`:P.au?`<span class="ok">Coping.</span> Autoscaling picked ${n} servers so each stays under 70% busy. When traffic falls, it removes them and the bill drops.`:`<span class="ok">Coping for now</span> with a fixed 2 servers.`}
+$("traffic").addEventListener("input",scale);$("autoOn").addEventListener("change",scale);
+
+/* CDN */
+const C={"São Paulo":[200,215,7700,40],"Lagos":[300,165,8400,80],"Mumbai":[420,150,12500,60],"Sydney":[530,240,16000,20]};
+const PH=matchMedia("(max-width:600px)").matches;
+if(PH){$("world").setAttribute("viewBox","0 0 340 300");for(const k in C)C[k][0]=Math.round(C[k][0]*.567)}
+const ORG=[PH?68:120,95];
+function cdn(k){P.cdn=k;const c=C[k];document.querySelectorAll("#cities button").forEach(b=>b.classList.toggle("on",b.dataset.k==k));
+ const edge=[c[0]+(c[0]>(PH?170:300)?-28:28),c[1]-26];
+ $("world").innerHTML=`<rect x="0" y="0" width="600" height="300" rx="14" fill="var(--pale)"/><line class="cdnline" x1="${ORG[0]}" y1="${ORG[1]}" x2="${c[0]}" y2="${c[1]}" stroke-dasharray="8 6"/><line class="cdnline near" x1="${edge[0]}" y1="${edge[1]}" x2="${c[0]}" y2="${c[1]}"/><circle class="dot" cx="${ORG[0]}" cy="${ORG[1]}" r="12" fill="var(--bad)"/><text class="wl" x="${PH?14:ORG[0]}" y="${ORG[1]-20}" text-anchor="${PH?"start":"middle"}">Origin server (eastern US)</text><circle class="dot" cx="${edge[0]}" cy="${edge[1]}" r="10" fill="var(--good)"/><text class="wl" x="${edge[0]}" y="${edge[1]-16}" text-anchor="middle">Edge</text><circle class="dot" cx="${c[0]}" cy="${c[1]}" r="9" fill="var(--hi)"/><text class="wl" x="${PH&&c[0]>250?328:c[0]}" y="${c[1]+24}" text-anchor="${PH&&c[0]>250?"end":"middle"}">You in ${k}</text>`;
+ const far=(2*c[2]/200000*1000).toFixed(0),near=(2*c[3]/200000*1000).toFixed(1);
+ $("cdnMsg").innerHTML=`From the origin, about ${c[2].toLocaleString()} km away: at least <b class="no">${far} ms</b> per round trip. From a local edge server about ${c[3]} km away: about <b class="ok">${near} ms</b>. A web page can need dozens of round trips, so this adds up.`}
+$("cities").innerHTML=Object.keys(C).map(k=>`<button data-k="${k}">${k}</button>`).join("");
+$("cities").addEventListener("click",e=>{const b=e.target.closest("button");if(b)cdn(b.dataset.k)});
+
+/* sort game */
+const G=[["Zoom video calls, used in a browser or app",2],["Renting a virtual Linux server and setting it up yourself",0],["Uploading your website's code and letting the platform run and scale it",1],["Microsoft 365 (Word, Excel, Outlook online)",2],["Renting raw virtual machines and disks by the hour",0],["Heroku or Google App Engine",1]];
+const GO=["IaaS","PaaS","SaaS"];
+function game(){P.ga=P.ga||{};$("game").innerHTML=G.map((g,i)=>{const a=P.ga[i];return `<div class="q"><h3>${g[0]}</h3><div class="row">${GO.map((o,j)=>`<button data-g="${i}" data-o="${j}" class="${a!==undefined&&j==g[1]?"on":""}" ${a!==undefined?"disabled":""}>${o}</button>`).join("")}</div>${a!==undefined?`<p class="why"><b class="${a==g[1]?"ok":"no"}">${a==g[1]?"Right.":"Not quite."}</b> It's ${GO[g[1]]}.</p>`:""}</div>`}).join("")}
+$("game").addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;P.ga[b.dataset.g]=+b.dataset.o;game()});
+
+/* scheduled jobs and setup files */
+const CR=[["Every night at 2","0 2 * * *","Minute 0 of hour 2, every day. Good for backups, because few people are using the system."],["Mondays at 6 in the morning","0 6 * * 1","Minute 0 of hour 6, on day 1 of the week, which is Monday. Good for a weekly report."],["The 1st of each month","30 0 1 * *","Half past midnight on day 1 of every month. Good for sending bills."],["Every 15 minutes","*/15 * * * *","<code>*/15</code> means every 15th minute. Good for collecting new orders."]];
+function cr(i){P.cr=i;document.querySelectorAll("#crB button").forEach((b,k)=>b.classList.toggle("on",k==i));$("crC").textContent=CR[i][1];$("crM").innerHTML=CR[i][2]}
+$("crB").innerHTML=CR.map((c,i)=>`<button data-i="${i}">${c[0]}</button>`).join("");$("crB").addEventListener("click",e=>{const b=e.target.closest("button");if(b)cr(+b.dataset.i)});
+function iac(note){const f=P.iw??3,h=P.ih??2,d=f-h;$("iaC").textContent=`server "shop" {\n  region = "Frankfurt"\n  size   = "small"\n  count  = ${f}\n}`;$("iaM").innerHTML=note||(d?`<b>Plan:</b> you have ${h}, and the file says ${f}. The tool will ${d>0?"add":"remove"} ${Math.abs(d)}. Nothing changes until you apply it.`:`<b>Plan:</b> no changes. What's running matches the file: ${h} server${h==1?"":"s"}.`);$("iaGo").disabled=!d;document.querySelector('.iac[data-d="-1"]').disabled=f<=1;document.querySelector('.iac[data-d="1"]').disabled=f>=9}
+document.querySelectorAll(".iac").forEach(b=>b.addEventListener("click",()=>{P.iw=(P.iw??3)+ +b.dataset.d;iac()}));
+$("iaGo").addEventListener("click",()=>{P.iw=P.ih=P.iw??3;iac(`<span class="ok">Done.</span> ${P.ih} server${P.ih==1?" is":"s are"} running, just as the file says.`)});
+
+SITE.boot(()=>{cr(P.cr||0);iac();setM(P.hm||"IaaS","heroStack","heroBtns","heroTxt","hm");setM(P.mm||"Own servers","mStack","mBtns","mTxt","mm");$("traffic").value=P.tr||150;$("autoOn").checked=P.au??true;scale();cdn(P.cdn||"Mumbai");game()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

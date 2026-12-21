@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON and data formats</title>
+<meta name="claude:search" content="Topic 14 of a beginner computer science course on JSON and data formats, with a plain-language glossary. You fill a form and watch the JSON build itself, check JSON in a live validator that explains errors, click through nested data to see paths, fix broken JSON challenges, and compare the same data as JSON, CSV, XML and YAML, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.jsonv{color-scheme:dark;background:#0b0c10;color:#d7e0ff;font:15px/1.7 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;border-radius:12px;padding:14px;white-space:pre;overflow-x:auto;min-height:120px}
+.jk{color:light-dark(#1240e0,#7fb2ff)}.js{color:light-dark(#0b7a3e,#9be38f)}.jn{color:light-dark(#b23c12,#ff9e7a)}.jb{color:light-dark(#8a5a00,#ffcc66)}.jz{color:light-dark(#8a3cc0,#c792ea)}
+.form{display:grid;gap:10px}
+.form label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.form .chk{display:flex;gap:10px;align-items:center}
+.form .chk input{min-height:24px;width:24px}
+.status{font-weight:700;font-size:18px;margin:8px 0}
+.explore{font:15px/1.8 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:12px;overflow-x:auto}
+.explore button{min-height:32px;padding:2px 8px;font:600 15px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;border-width:1px;margin:1px 0}
+.explore .ind{display:block}
+.path{font:700 17px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--hi);color:#0b0d14;padding:8px 12px;border-radius:8px;display:inline-block;overflow-wrap:anywhere}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:12px}
+.parts div{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}
+.parts code{font-size:16px}
+.parts b{display:block;font-family:Gabarito,Figtree,sans-serif;font-size:18px;margin-bottom:4px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="connected">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag">Computer science from scratch · Topic 14 of 25</div>
+<h1>JSON and data formats</h1>
+<p>Programs constantly pass data to each other: your weather app asks a server for today's forecast, a game saves your progress, a website sends your order to a shop. They need a shared way to <b>write data down as text</b>. That's a <a class="term" href="#words" data-g="format">data format</a>.</p>
+<p>The most popular one today is <a class="term" href="#words" data-g="json">JSON</a> (say "JAY-son"), short for JavaScript Object Notation. It's just text, people can read it, and nearly every programming language can read and write it. Fill in the card and watch the JSON write itself.</p>
+</div>
+<div class="stage">
+<div class="two" style="gap:14px">
+<div class="form">
+<label>Name<input id="fName" value="Sam Lee"></label>
+<label>Age<input id="fAge" type="number" value="29"></label>
+<label>Favourite foods (comma separated)<input id="fFood" value="pizza, mango"></label>
+<label class="chk"><input id="fMember" type="checkbox" checked> Member</label>
+</div>
+<div class="jsonv" id="heroJson" aria-live="polite" style="font-size:14px"></div>
+</div>
+</div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#why">Why formats</a><a href="#parts">The building blocks</a><a href="#rules">Rules</a><a href="#check">Validator</a><a href="#nest">Nesting</a><a href="#fix">Fix it</a><a href="#code">In code</a><a href="#apis">APIs</a><a href="#others">Other formats</a><a href="#work">Formats at work</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="why"><div class="in">
+<h2>Why programs need a shared format</h2>
+<div class="two">
+<div>
+<p>Inside a running program, data lives in memory as variables, lists and dictionaries (topics 9 and 11). But memory is private to that program, and it's wiped when the program closes.</p>
+<p>To save data to a file, or send it over the internet to another computer, the program must turn it into a plain line of text or bytes. This is called <a class="term" href="#words" data-g="serial">serialising</a>. The program on the other end reads the text and rebuilds the data. That's <a class="term" href="#words" data-g="parse">parsing</a>.</p>
+<p>Both sides must agree on the format, just like two people must agree on a language. JSON is the agreement most of the web uses.</p>
+</div>
+<div>
+<div class="flow">
+<div class="box"><b>Program A</b><span>Data in memory: a dictionary</span></div><div class="arrow">→</div>
+<div class="box h"><b>Serialise</b><span>Turn into JSON text</span></div><div class="arrow">→</div>
+<div class="box"><b>Send or save</b><span>Over the internet, or to a file</span></div><div class="arrow">→</div>
+<div class="box h"><b>Parse</b><span>Read the JSON text</span></div><div class="arrow">→</div>
+<div class="box d"><b>Program B</b><span>Same data, rebuilt in its own memory</span></div>
+</div>
+<p class="muted">Program A could be written in Python and program B in JavaScript. JSON doesn't care.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="parts"><div class="in">
+<h2>The building blocks: only six kinds of value</h2>
+<p>All JSON is built from these. The first two hold other values; the last four are single values.</p>
+<div class="parts">
+<div><b>Object</b><code>{ "name": "Sam" }</code><p class="muted">Curly braces. Pairs of key and value, separated by commas. Like a dictionary from topic 11.</p></div>
+<div><b>Array</b><code>[ 1, 2, 3 ]</code><p class="muted">Square brackets. Values in order. Like a list.</p></div>
+<div><b>String</b><code>"hello"</code><p class="muted">Text in <b>double</b> quotes.</p></div>
+<div><b>Number</b><code>42</code> <code>-3.5</code><p class="muted">No quotes. Whole or decimal.</p></div>
+<div><b>Boolean</b><code>true</code> <code>false</code><p class="muted">Lowercase, no quotes.</p></div>
+<div><b>Null</b><code>null</code><p class="muted">Means "nothing" or "no value here".</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="rules"><div class="in">
+<h2>The rules that trip people up</h2>
+<p>JSON is strict. A single wrong character means the whole thing can't be read. These are the rules beginners break most:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Rule</th><th>Wrong</th><th>Right</th></tr></thead><tbody>
+<tr><td>Keys need double quotes</td><td><code>{name: "Sam"}</code></td><td><code>{"name": "Sam"}</code></td></tr>
+<tr><td>Only double quotes, never single</td><td><code>{'name': 'Sam'}</code></td><td><code>{"name": "Sam"}</code></td></tr>
+<tr><td>No comma after the last item</td><td><code>[1, 2, 3,]</code></td><td><code>[1, 2, 3]</code></td></tr>
+<tr><td>Commas between items</td><td><code>{"a": 1 "b": 2}</code></td><td><code>{"a": 1, "b": 2}</code></td></tr>
+<tr><td>Lowercase true, false and null</td><td><code>True</code>, <code>NULL</code></td><td><code>true</code>, <code>null</code></td></tr>
+<tr><td>No comments allowed</td><td><code>// my note</code></td><td>Put notes in a key, like <code>"note": "..."</code></td></tr>
+<tr><td>Every bracket must close</td><td><code>{"a": [1, 2}</code></td><td><code>{"a": [1, 2]}</code></td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:10px">Spaces and line breaks between items don't matter. <code>{"a":1}</code> and a neatly indented version mean the same thing.</p>
+</div></section>
+
+<section class="band" id="check"><div class="in">
+<h2>Live validator: is this valid JSON?</h2>
+<div class="two">
+<div>
+<p>Type or paste JSON. It's checked as you type, using the same JSON reader built into your browser. If it's broken, you'll get a plain-English hint.</p>
+<label for="vIn" class="muted">JSON text</label>
+<textarea id="vIn" spellcheck="false"></textarea>
+<div class="row"><button id="vPretty">Tidy it (indent)</button><button id="vMin">Squash it (minify)</button><button id="vBad">Load a broken example</button></div>
+</div>
+<div>
+<div class="status" id="vStatus" aria-live="polite"></div>
+<p id="vHint"></p>
+<div class="big" id="vStats"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="nest"><div class="in">
+<h2>Nesting: objects inside arrays inside objects</h2>
+<div class="two">
+<div>
+<p>Real data has layers. A shop order has a customer, and a list of items, and each item has its own name and price. JSON handles this by putting objects and arrays inside each other. This is called <a class="term" href="#words" data-g="nest">nesting</a>.</p>
+<p>To reach one value deep inside, a program follows a <a class="term" href="#words" data-g="path">path</a>: a key, then an index, then a key. In JavaScript or Python that looks like <code>order["items"][1]["price"]</code>.</p>
+<p><b>Tap any value</b> on the right to see the path that reaches it.</p>
+</div>
+<div>
+<div class="explore" id="exp"></div>
+<p style="margin-top:10px">Path: <span class="path" id="expPath">order</span></p>
+<p class="msg" id="expVal"></p>
+<p class="muted">Sample order, made up for this lesson.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="fix"><div class="in">
+<h2>Fix it: five broken snippets</h2>
+<p>Each one has exactly one mistake. Edit it until the box turns green.</p>
+<div id="fixes" class="cards"></div>
+</div></section>
+
+<section class="band pale" id="code"><div class="in">
+<h2>Using JSON in code</h2>
+<div class="two">
+<div>
+<h3>JavaScript</h3>
+<pre><span class="k">const</span> text = <span class="s">'{"name":"Sam","age":29}'</span>;
+<span class="k">const</span> person = JSON.parse(text);   <span class="c">// text → object</span>
+console.log(person.age);              <span class="c">// 29</span>
+<span class="k">const</span> back = JSON.stringify(person); <span class="c">// object → text</span></pre>
+</div>
+<div>
+<h3>Python</h3>
+<pre><span class="k">import</span> json
+text = <span class="s">'{"name":"Sam","age":29}'</span>
+person = json.loads(text)    <span class="c"># text → dictionary</span>
+<span class="k">print</span>(person[<span class="s">"age"</span>])          <span class="c"># 29</span>
+back = json.dumps(person)    <span class="c"># dictionary → text</span></pre>
+</div>
+</div>
+<p>Whatever the language, it's the same two moves: <b>parse</b> (text into data) and <b>serialise</b> (data into text). JSON files usually end in <code>.json</code>.</p>
+<div class="note"><b>Safety tip.</b> Never trust JSON from outside just because it parsed. It could hold a negative price or a 10,000-character name. Good programs check the values too. This idea is called <b>validation</b>, which you met in topic 10, and it comes back in topic 17.</div>
+</div></section>
+
+<section class="band" id="apis"><div class="in">
+<h2>Where you meet JSON: APIs</h2>
+<div class="two">
+<div>
+<p>An <a class="term" href="#words" data-g="api">API</a> is a set of rules for how one program can ask another for something. On the web, an app sends a request to a server's address, and the server answers, very often with JSON.</p>
+<p>For example, a weather app might ask a weather service for a city's forecast. The reply comes back as JSON, the app parses it, and draws the sun and cloud icons you see. You never see the JSON, but it's there behind most apps. Topic 18 goes further into APIs, with errors, keys and limits.</p>
+<p>Other common places: app settings files, saved game data, configuration for websites and tools, and the messages sent to and from AI chatbots.</p>
+</div>
+<div>
+<p class="muted">A request and a typical-looking reply (sample data, not a real service):</p>
+<pre>GET https://weather.example.com/today?city=Oslo</pre>
+<div class="jsonv" id="apiJson"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="others"><div class="in">
+<h2>Other formats you'll hear about</h2>
+<p>The same two people, in four formats. Pick one to compare.</p>
+<div class="row" id="fmtBtns"></div>
+<pre id="fmtOut" style="margin-top:12px"></pre>
+<p id="fmtNote" class="msg"></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Format</th><th>Looks like</th><th>Best for</th><th>Weak spot</th></tr></thead><tbody>
+<tr><td>JSON</td><td>Braces and brackets</td><td>Web APIs, app data, settings</td><td>No comments; a bit noisy for people to edit</td></tr>
+<tr><td>CSV</td><td>Rows of values split by commas</td><td>Tables, spreadsheets, data exports</td><td>Flat only: no nesting, everything is text</td></tr>
+<tr><td>XML</td><td>Tags like HTML: <code>&lt;name&gt;</code></td><td>Older business systems, documents, office file formats</td><td>Long and wordy</td></tr>
+<tr><td>YAML</td><td>Indentation, no brackets</td><td>Configuration files people edit by hand</td><td>Spaces matter, so a wrong indent breaks it</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="work"><div class="in">
+<h2>At work: every industry agrees on its own formats</h2>
+<div class="two">
+<div>
+<p>JSON says <i>how</i> to write data down. Companies also have to agree on <i>what</i> to write: which facts, in which order, with which names. So most industries share a standard. Two samples are below.</p>
+<p>Big companies were swapping data by computer long before JSON. <a class="term" href="#words" data-g="edi">EDI</a> is still how many shops send orders to suppliers, and how US clinics send claims to insurers. It's short and strict. Each line is called a <b>segment</b>, the parts are split by <code>*</code>, and <code>~</code> ends the line.</p>
+<p><a class="term" href="#words" data-g="fhir">FHIR</a> (said "fire") is a newer standard for health records. It names each kind of record, such as a patient or a test result, and can write it as ordinary JSON. That's why health apps can use it through an API (topic 18).</p>
+<p>Tap a line to see what it says.</p>
+</div>
+<div class="panel">
+<div class="row" id="wkB"></div>
+<div id="wkL" style="display:grid;gap:4px;margin-top:12px"></div>
+<p class="msg" id="wkM" style="margin-top:12px" aria-live="polite"></p>
+<p class="muted" style="margin:0">Shortened samples with made-up people and products.</p>
+</div>
+</div>
+<div class="scroll"><table class="stack" style="margin-top:16px"><thead><tr><th>Field</th><th>What gets shared</th><th>A standard they use</th></tr></thead><tbody>
+<tr><td>Shops and suppliers</td><td>Orders, invoices, delivery notes</td><td>EDI</td></tr>
+<tr><td>Banks</td><td>Payments and statements</td><td>ISO 20022, often written as XML</td></tr>
+<tr><td>Health care</td><td>Patient records and claims</td><td>FHIR, and EDI for claims in the US</td></tr>
+<tr><td>Calendars</td><td>Meetings and invitations</td><td>iCalendar, the .ics file in an email invitation</td></tr>
+<tr><td>Maps</td><td>Places, routes and areas</td><td>GeoJSON, which is JSON with agreed names</td></tr>
+</tbody></table></div>
+<p class="src">Sources: <a href="https://x12.org/products/transaction-sets">X12, transaction sets</a>; <a href="https://www.hl7.org/fhir/json.html">HL7, FHIR in JSON</a>; <a href="https://www.iso20022.org/about-iso-20022">ISO 20022</a>; <a href="https://datatracker.ietf.org/doc/html/rfc5545">iCalendar, RFC 5545</a>; <a href="https://datatracker.ietf.org/doc/html/rfc7946">GeoJSON, RFC 7946</a>.</p>
+</div></section>
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"11-json.html",
+gl:[
+ ["format","Data format","An agreed way of writing data down as text or bytes, so other programs can read it.","Agreeing to write dates as day/month/year so nobody gets confused.","JSON, CSV, XML, YAML."],
+ ["json","JSON","JavaScript Object Notation. A text format built from objects { } and arrays [ ]. Despite the name, every language uses it.","A neatly labelled packing list.","{\"name\": \"Sam\", \"age\": 29}"],
+ ["object","Object","In JSON, a set of key and value pairs inside curly braces.","A form with labelled boxes filled in.","{\"city\": \"Oslo\"}"],
+ ["array","Array","In JSON, values in order inside square brackets.","A numbered list.","[\"pizza\", \"mango\"]"],
+ ["key","Key","The label in a key and value pair. Always a string in double quotes in JSON.","The label on a form box.","\"name\""],
+ ["string","String","Text inside double quotes.","Words written on a label.","\"Hello\""],
+ ["null","Null","A special value meaning \"nothing here\".","A form box deliberately left blank.","\"middleName\": null"],
+ ["serial","Serialise","Turn data in memory into text or bytes to save or send.","Packing furniture flat into a box to ship it.","JSON.stringify(), json.dumps()"],
+ ["parse","Parse","Read text and rebuild the data it describes.","Unpacking and assembling the flat-pack furniture.","JSON.parse(), json.loads()"],
+ ["nest","Nesting","Putting objects or arrays inside other objects or arrays.","Boxes inside boxes.","An order holding a list of items, each an object."],
+ ["path","Path","The chain of keys and indexes that leads to one value.","Directions: building, floor 2, room 5.","order[\"items\"][1][\"price\"]"],
+ ["valid","Valid","Follows all the rules, so a program can read it.","A form filled in correctly.","{\"a\": 1} is valid. {a: 1} is not."],
+ ["api","API","Application Programming Interface: the rules for how one program asks another for data or actions.","A restaurant menu: what you can order and how.","A weather service you can ask for a forecast."],
+ ["edi","EDI","Electronic data interchange: strict message formats that companies use to swap orders, invoices and claims.","A printed order form where every box has a fixed place.","An 850 purchase order. An 837 health claim."],
+ ["fhir","FHIR","A standard for sharing health records between computer systems.","Every hospital agreeing on the same form.","A Patient record written as JSON."]
+],
+quiz:[
+["What does JSON stand for?",["Java Standard Output Notation","JavaScript Object Notation","Just Simple Online Numbers","Joined String Object Network"],1,"It came from JavaScript, but every major language reads it now."],
+["Which is valid JSON?",["{name: \"Sam\"}","{'name': 'Sam'}","{\"name\": \"Sam\"}","{\"name\": \"Sam\",}"],2,"Keys and strings need double quotes, and no comma after the last item."],
+["What do square brackets [ ] mean in JSON?",["An object","An array (ordered list)","A comment","A string"],1,"Curly braces { } are objects; square brackets [ ] are arrays."],
+["Which is NOT one of JSON's value types?",["Number","Boolean","Date","Null"],2,"JSON has no date type. Dates are usually stored as strings like \"2026-12-21\"."],
+["Can you put comments in JSON?",["Yes, with //","Yes, with #","No","Only at the top"],2,"Standard JSON has no comments, which is one reason people use YAML for hand-edited settings."],
+["What does parsing mean?",["Deleting data","Reading text and rebuilding the data it describes","Encrypting data","Making text bold"],1,"The opposite, data into text, is serialising."],
+["In the sample order, what path gives the price of the second item?",["order[\"items\"][2][\"price\"]","order[\"items\"][1][\"price\"]","order[\"price\"]","order[1]"],1,"Arrays count from 0, so the second item is index 1."],
+["What is an API?",["A type of cable","Rules for how one program can ask another for data or actions","A JSON error","A spreadsheet"],1,"Like a menu: it lists what you can ask for and how."],
+["Which format is best for a simple table you'll open in a spreadsheet?",["CSV","XML","JSON","YAML"],0,"CSV is rows and commas, exactly what spreadsheets expect."],
+["Your JSON parsed fine. Is it safe to use without checking?",["Yes, always","No, the values could still be wrong or harmful","Only if it's short","Only in Python"],1,"Valid shape doesn't mean sensible values. Always validate."],
+["A clinic sends its claims as EDI 837 messages. Why not a normal email?",["Emails can't be long","Email is illegal","The fixed format lets the insurer's computer read every claim without a person","EDI has pictures"],2,"Every part has a fixed place, so programs can check and process it."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,st}=SITE;const P=st.p;
+/* colour JSON text */
+function color(json){return esc(json).replace(/(&quot;(?:[^&]|&(?!quot;))*?&quot;)(\s*:)?|\b(true|false)\b|\bnull\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,(m,s,colon,b)=>{if(s)return colon?`<span class="jk">${s}</span>${colon}`:`<span class="js">${s}</span>`;if(b)return `<span class="jb">${m}</span>`;if(m=="null")return `<span class="jz">${m}</span>`;return `<span class="jn">${m}</span>`})}
+
+/* hero */
+function hero(){const o={name:$("fName").value,age:$("fAge").value===""?null:Number($("fAge").value),foods:$("fFood").value.split(",").map(s=>s.trim()).filter(Boolean),member:$("fMember").checked};$("heroJson").innerHTML=color(JSON.stringify(o,null,2))}
+["fName","fAge","fFood","fMember"].forEach(id=>$(id).addEventListener("input",hero));
+
+/* validator */
+const GOOD='{\n  "song": "Rain",\n  "artist": "Ana B",\n  "seconds": 214,\n  "explicit": false,\n  "tags": ["calm", "piano"],\n  "album": null\n}';
+const BAD="{\n  'song': 'Rain',\n  seconds: 214,\n  \"tags\": [\"calm\", \"piano\",],\n}";
+function hint(src,msg){
+ if(/'/.test(src.replace(/"(?:[^"\\]|\\.)*"/g,"")))return "It looks like single quotes ' are used. JSON only allows double quotes \".";
+ if(/,\s*[\]}]/.test(src))return "There's a comma right before a closing ] or }. Remove the last comma.";
+ if(/[{,]\s*[A-Za-z_]\w*\s*:/.test(src))return "A key is missing its double quotes. Write \"key\": not key:.";
+ if(/\/\/|\/\*|#/.test(src.replace(/"[^"]*"/g,"")))return "There seems to be a comment. JSON doesn't allow comments.";
+ if(/\b(True|False|NULL|None|undefined)\b/.test(src.replace(/"[^"]*"/g,"")))return "Use lowercase true, false and null. Words like True, None or undefined aren't JSON.";
+ const o=(src.match(/[{\[]/g)||[]).length,c=(src.match(/[}\]]/g)||[]).length;
+ if(o!=c)return `Brackets don't match: ${o} opening and ${c} closing. Every { needs a } and every [ needs a ].`;
+ if(/["\d\]}el]\s*\n\s*"/.test(src))return "Two items may be missing a comma between them.";
+ return "Look near the spot the browser points to: "+msg;}
+function count(v,acc){if(Array.isArray(v)){acc.arr++;v.forEach(x=>count(x,acc))}else if(v&&typeof v=="object"){acc.obj++;Object.values(v).forEach(x=>{acc.keys++;count(x,acc)})}else acc.vals++;return acc}
+function validate(){const src=$("vIn").value;P.v=src;
+ if(!src.trim()){$("vStatus").innerHTML='<span class="muted">Empty</span>';$("vHint").textContent="";$("vStats").innerHTML="";return}
+ try{const v=JSON.parse(src);const c=count(v,{obj:0,arr:0,keys:0,vals:0});$("vStatus").innerHTML='<span class="ok">Valid JSON</span>';$("vHint").textContent="A program could read this.";$("vStats").innerHTML=[[c.obj,"objects"],[c.arr,"arrays"],[c.keys,"keys"],[c.vals,"single values"]].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");return v}
+ catch(e){$("vStatus").innerHTML='<span class="no">Not valid JSON</span>';$("vHint").textContent=hint(src,e.message);$("vStats").innerHTML=""}}
+$("vIn").addEventListener("input",validate);
+$("vPretty").addEventListener("click",()=>{const v=validate();if(v!==undefined){$("vIn").value=JSON.stringify(v,null,2);validate()}});
+$("vMin").addEventListener("click",()=>{const v=validate();if(v!==undefined){$("vIn").value=JSON.stringify(v);validate()}});
+$("vBad").addEventListener("click",()=>{$("vIn").value=BAD;validate()});
+
+/* explorer */
+const ORDER={id:1042,customer:{name:"Sam Lee",email:"sam@example.com"},items:[{name:"Notebook",price:4.5,qty:2},{name:"Pen",price:1.2,qty:5}],paid:true,coupon:null};
+function render(v,path,ind){const pad="  ".repeat(ind);
+ const leaf=x=>`<button data-p="${esc(JSON.stringify(path))}">${esc(JSON.stringify(x))}</button>`;
+ if(Array.isArray(v))return `[\n${v.map((x,i)=>pad+"  "+render(x,[...path,i],ind+1)).join(",\n")}\n${pad}]`;
+ if(v&&typeof v=="object")return `{\n${Object.entries(v).map(([k,x])=>`${pad}  <span class="jk">"${esc(k)}"</span>: ${render(x,[...path,k],ind+1)}`).join(",\n")}\n${pad}}`;
+ return leaf(v)}
+$("exp").innerHTML=`<span style="white-space:pre">${render(ORDER,[],0)}</span>`;
+function pick(path){const s="order"+path.map(p=>typeof p=="number"?`[${p}]`:`["${p}"]`).join("");let v=ORDER;path.forEach(p=>v=v[p]);$("expPath").textContent=s;
+ const why=path.map(p=>typeof p=="number"?`item at index ${p} (number ${p+1} in the list)`:`key "${p}"`).join(", then ");$("expVal").textContent=`Value: ${JSON.stringify(v)}. Route: ${why}.`;P.ep=path;
+ document.querySelectorAll("#exp button").forEach(b=>b.classList.toggle("on",b.dataset.p==JSON.stringify(path)))}
+$("exp").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b)pick(JSON.parse(b.dataset.p))});
+
+/* fix it */
+const FX=[['{"name": "Ana", "age": 31,}',"Trailing comma",{name:"Ana",age:31}],["{'city': 'Lima'}","Single quotes",{city:"Lima"}],['{"colors": ["red", "blue"}',"A bracket doesn't match",{colors:["red","blue"]}],['{"done": True}',"Capital letter",{done:true}],['{"a": 1 "b": 2}',"Something missing between items",{a:1,b:2}]];
+function fixes(){P.fx=P.fx||FX.map(f=>f[0]);$("fixes").innerHTML=FX.map((f,i)=>`<div class="card"><h3>Snippet ${i+1}</h3><p class="muted">Hint: ${f[1]}</p><input id="fx${i}" value="${esc(P.fx[i])}" spellcheck="false" style="width:100%;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace" aria-label="Snippet ${i+1}"><p class="msg" id="fxm${i}"></p></div>`).join("");FX.forEach((_,i)=>{$("fx"+i).addEventListener("input",()=>{P.fx[i]=$("fx"+i).value;fixCheck(i)});fixCheck(i)})}
+function fixCheck(i){const el=$("fx"+i);let ok=true,v;try{v=JSON.parse(el.value)}catch(e){ok=false}const same=ok&&JSON.stringify(v)===JSON.stringify(FX[i][2]);el.style.borderColor=same?"var(--good)":"var(--bad)";$("fxm"+i).innerHTML=same?'<span class="ok">Fixed. Valid JSON.</span>':ok?'<span class="no">That is valid JSON, but the data changed. Keep the original names and values.</span>':'<span class="no">Still broken.</span>'}
+
+/* api */
+$("apiJson").innerHTML=color(JSON.stringify({city:"Oslo",date:"2026-12-21",tempC:-3,feelsLikeC:-8,conditions:"light snow",hourly:[{time:"09:00",tempC:-4},{time:"12:00",tempC:-2}],alerts:[]},null,2));
+
+/* formats */
+const F={
+ JSON:['[\n  {"name": "Sam", "age": 29, "city": "Oslo"},\n  {"name": "Ana", "age": 31, "city": "Lima"}\n]',"Objects inside an array. Clear types: 29 is a number, not text."],
+ CSV:["name,age,city\nSam,29,Oslo\nAna,31,Lima","Comma-Separated Values. First line is the headings. Short and spreadsheet-friendly, but it can't hold nested lists."],
+ XML:["<people>\n  <person>\n    <name>Sam</name><age>29</age><city>Oslo</city>\n  </person>\n  <person>\n    <name>Ana</name><age>31</age><city>Lima</city>\n  </person>\n</people>","eXtensible Markup Language. Every value is wrapped in opening and closing tags, so it's longer."],
+ YAML:["- name: Sam\n  age: 29\n  city: Oslo\n- name: Ana\n  age: 31\n  city: Lima","YAML uses indentation and dashes instead of brackets. Easy to read and allows # comments, but a wrong space breaks it."]};
+function fmt(k){P.fmt=k;document.querySelectorAll("#fmtBtns button").forEach(b=>b.classList.toggle("on",b.dataset.k==k));$("fmtOut").textContent=F[k][0];$("fmtNote").textContent=`${F[k][1]} (${F[k][0].length} characters)`}
+$("fmtBtns").innerHTML=Object.keys(F).map(k=>`<button data-k="${k}">${k}</button>`).join("");
+$("fmtBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(b)fmt(b.dataset.k)});
+
+/* EDI and FHIR, line by line */
+const WK=[["EDI order",[["ST*850*0001~","This starts message 0001. The code <b>850</b> says that it's a purchase order."],["BEG*00*SA*PO1234**20270115~","A new order, number <b>PO1234</b>, dated 15 January 2027. The empty space between two stars means \"nothing here\"."],["PO1*1*10*EA*2.50**VP*PEN-BLUE~","Line 1: <b>10</b> of them, each (EA) at <b>2.50</b>, supplier's product code <b>PEN-BLUE</b>."],["CTT*1~","A check: this order has 1 line. If the count doesn't match, something was lost."],["SE*5*0001~","The end of message 0001, which has 5 segments, counting this one."]]],
+["FHIR patient",[["{ \"resourceType\": \"Patient\",","Says which kind of record this is: a patient."],["  \"id\": \"example-7\",","The record's ID, so that other records can point to it, like a primary key (topic 15)."],["  \"name\": [ { \"family\": \"Lopez\", \"given\": [\"Ana\"] } ],","The name. It's a list, because a person can have more than one name."],["  \"birthDate\": \"1990-04-12\" }","Year, month, day. The standard fixes the order, so nobody mixes up 4 December and 12 April."]]]];
+function wk(i,j){P.wk=[i,j];document.querySelectorAll("#wkB button").forEach((b,k)=>b.classList.toggle("on",k==i));$("wkL").innerHTML=WK[i][1].map((l,k)=>`<button data-j="${k}" class="${k==j?"on":""}" style="text-align:left;font:600 14px/1.4 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere">${esc(l[0])}</button>`).join("");$("wkM").innerHTML=WK[i][1][j][1]}
+$("wkB").innerHTML=WK.map((w,i)=>`<button data-i="${i}">${w[0]}</button>`).join("");
+$("wkB").addEventListener("click",e=>{const b=e.target.closest("button");if(b)wk(+b.dataset.i,0)});$("wkL").addEventListener("click",e=>{const b=e.target.closest("button");if(b)wk(P.wk[0],+b.dataset.j)});
+
+SITE.boot(()=>{wk(...(P.wk||[0,2]));hero();$("vIn").value=P.v??GOOD;validate();pick(P.ep||["items",1,"price"]);fixes();fmt(P.fmt||"JSON")});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

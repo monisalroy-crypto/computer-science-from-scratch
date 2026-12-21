@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a web page is built</title>
+<meta name="claude:search" content="Topic 13 of a beginner computer science course on how web pages are built, with a plain-language glossary. You edit HTML and CSS in a live editor and see the page and its DOM tree update, toggle the three layers of a page on and off, click a button wired up with JavaScript, step through what a browser does after it receives a page, see how cookies keep you logged in, and test colour contrast for accessibility, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.layers3{color-scheme:light;background:#fff;color:#0b0d14;border-radius:12px;padding:14px;min-height:220px}
+.editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:820px){.editor{grid-template-columns:minmax(0,1fr)}}
+.editor textarea{min-height:200px}
+.preview{border:1px solid var(--edge);border-radius:12px;background:#fff;color:#000;min-height:200px;padding:0;overflow:auto}
+.tree{font:14px/1.7 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;overflow-x:auto;white-space:pre}
+.tree .tg{color:var(--blue);font-weight:700}
+.box{display:grid;place-items:center;text-align:center;font-weight:600;border-radius:8px}
+.cookie{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;min-height:110px}
+.cookie .who{border:2px solid var(--edge);border-radius:14px;padding:10px 14px;background:var(--card);text-align:center;font-weight:600}
+.cookie .tag2{background:var(--hi);color:#0b0d14;border-radius:8px;padding:6px 10px;font:600 13px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.swatch{border-radius:12px;padding:18px;font-size:18px;font-weight:600;border:1px solid var(--line)}
+input[type=color]{width:60px;height:44px;padding:2px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="connected">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag">Computer science from scratch · Topic 13 of 25</div>
+<h1>How a web page is built</h1>
+<p>Every web page, including this one, is made of three kinds of code, each with one job:</p>
+<ul>
+<li><a class="term" href="#words" data-g="html">HTML</a> says <b>what's on the page</b>: headings, paragraphs, pictures, buttons.</li>
+<li><a class="term" href="#words" data-g="css">CSS</a> says <b>how it looks</b>: colours, fonts, spacing, layout.</li>
+<li><a class="term" href="#words" data-g="js">JavaScript</a> says <b>what it does</b>: reacting to clicks, updating without reloading.</li>
+</ul>
+<p>Switch each layer on and off to see what it adds.</p>
+</div>
+<div class="stage">
+<div class="row"><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="lHtml" checked disabled style="width:22px;min-height:22px"> HTML</label><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="lCss" checked style="width:22px;min-height:22px"> CSS</label><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="lJs" checked style="width:22px;min-height:22px"> JavaScript</label></div>
+<div class="layers3" id="demo" style="margin-top:10px"></div>
+<p id="lMsg" style="color:#dfe6ff;margin-top:8px"></p>
+</div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#journey">What the browser does</a><a href="#html">HTML</a><a href="#css">CSS</a><a href="#editor">Live editor</a><a href="#js">JavaScript</a><a href="#ends">Front and back end</a><a href="#cookies">Cookies</a><a href="#a11y">Accessibility</a><a href="#tools">Tools and next steps</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="journey"><div class="in">
+<h2>What your browser does with a page</h2>
+<p>Topic 12 followed a request to the server and back. Here's what happens after the HTML arrives.</p>
+<div class="flow" id="jFlow"></div>
+<div id="jStep"></div>
+</div></section>
+
+<section class="band" id="html"><div class="in">
+<h2>HTML: labelling the parts of a page</h2>
+<div class="two">
+<div>
+<p>HTML (HyperText Markup Language) wraps content in <a class="term" href="#words" data-g="tag">tags</a>. An opening tag like <code>&lt;h1&gt;</code> and a closing tag <code>&lt;/h1&gt;</code> mark where a heading starts and ends. Together they make an <b>element</b>. Elements sit inside other elements, like boxes in boxes.</p>
+<p>Some elements have <a class="term" href="#words" data-g="attr">attributes</a> with extra details: a link's address (<code>href</code>), or a picture's description for people who can't see it (<code>alt</code>).</p>
+<p>Common tags: <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code> headings, <code>&lt;p&gt;</code> paragraph, <code>&lt;a&gt;</code> link (the "hyper" in hypertext), <code>&lt;img&gt;</code> image, <code>&lt;ul&gt;</code> and <code>&lt;li&gt;</code> lists, <code>&lt;button&gt;</code>, <code>&lt;div&gt;</code> a general-purpose box.</p>
+</div>
+<pre>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;<span class="s">My first page</span>&lt;/title&gt;
+    &lt;link rel=<span class="s">"stylesheet"</span> href=<span class="s">"style.css"</span>&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;<span class="s">Hello!</span>&lt;/h1&gt;
+    &lt;p&gt;<span class="s">I'm learning</span> &lt;a href=<span class="s">"index.html"</span>&gt;<span class="s">computer science</span>&lt;/a&gt;.&lt;/p&gt;
+    &lt;img src=<span class="s">"cat.jpg"</span> alt=<span class="s">"A ginger cat asleep"</span>&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+</div>
+<div class="note">The <b>head</b> holds information about the page (its title in the browser tab, which CSS file to load). The <b>body</b> holds what you actually see. HTML is not a programming language: it has no loops or decisions. It's a <i>markup</i> language that labels content.</div>
+</div></section>
+
+<section class="band pale" id="css"><div class="in">
+<h2>CSS: rules for how things look</h2>
+<div class="two">
+<div>
+<p>CSS (Cascading Style Sheets) is a list of rules. Each rule has a <a class="term" href="#words" data-g="selector">selector</a> (which elements) and properties (what to change):</p>
+<pre>h1 {
+  color: <span class="n">#1240e0</span>;
+  font-size: <span class="n">40px</span>;
+}
+.warning {                 <span class="c">/* anything with class="warning" */</span>
+  background: <span class="s">yellow</span>;
+  padding: <span class="n">12px</span>;
+}</pre>
+<p>Every element is drawn as a rectangle: the <b>box model</b>. Content in the middle, then padding (space inside the border), the border, and margin (space outside). Layout tools like flexbox and grid arrange those boxes in rows and columns.</p>
+<p><a class="term" href="#words" data-g="responsive">Responsive design</a> uses rules that change with screen width, so one page works on a phone and a desktop. This site does it: narrow your window and the two columns become one.</p>
+</div>
+<div class="panel">
+<h3>The box model</h3>
+<div class="box" style="background:#ffe0d6;padding:16px;color:#0b0d14">margin
+<div class="box" style="background:#0b0d14;padding:6px;width:100%;color:#fff">border
+<div class="box" style="background:#c9f0d8;padding:16px;width:100%;color:#0b0d14">padding
+<div class="box" style="background:#1240e0;color:#fff;padding:18px;width:100%">content</div></div></div></div>
+<p class="muted" style="margin-top:10px">"Cascading" means when two rules clash, the more specific one, or the later one, wins.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="editor"><div class="in">
+<h2>Live editor: write your own page</h2>
+<p>Change the HTML or CSS and the preview updates as you type. Below it, the <a class="term" href="#words" data-g="dom">DOM tree</a> shows how the browser understood your HTML. (This editor shows HTML and CSS only; scripts don't run in it.)</p>
+<div class="row" id="exBtns" style="margin-bottom:10px"></div>
+<div class="editor">
+<div><label for="eHtml" class="muted">HTML</label><textarea id="eHtml" spellcheck="false"></textarea><label for="eCss" class="muted">CSS</label><textarea id="eCss" spellcheck="false" style="min-height:140px"></textarea></div>
+<div><p class="muted" style="margin:0 0 4px">Preview</p><div class="preview" id="ePrev"></div><p class="muted" style="margin:12px 0 4px">DOM tree</p><div class="tree" id="eTree"></div></div>
+</div>
+</div></section>
+
+<section class="band pale" id="js"><div class="in">
+<h2>JavaScript: making pages react</h2>
+<div class="two">
+<div>
+<p>JavaScript is a full programming language (you used it in topic 9's playground) built into every browser. Its main jobs on a page:</p>
+<ul>
+<li><b>Listen for events:</b> a click, a key press, scrolling.</li>
+<li><b>Change the DOM:</b> add, remove or edit elements without reloading the page.</li>
+<li><b>Talk to servers:</b> fetch fresh data, often written as JSON, a text format that's the next topic, and show it.</li>
+</ul>
+<pre><span class="k">const</span> btn = document.querySelector(<span class="s">"#likeBtn"</span>);
+<span class="k">let</span> likes = <span class="n">0</span>;
+btn.addEventListener(<span class="s">"click"</span>, () =&gt; {
+  likes = likes + <span class="n">1</span>;
+  btn.textContent = <span class="s">"♥ "</span> + likes;
+});</pre>
+</div>
+<div class="panel">
+<h3>That exact code, running</h3>
+<button id="likeBtn" class="primary">♥ 0</button>
+<p class="msg" id="likeMsg" style="margin-top:10px">Click the button.</p>
+<p class="muted">The page didn't reload. JavaScript changed one element in the DOM, and the browser redrew just that part.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="ends"><div class="in">
+<h2>Front end and back end</h2>
+<div class="two">
+<div>
+<p>The <a class="term" href="#words" data-g="frontend">front end</a> is everything that runs in your browser: HTML, CSS and JavaScript. The <b>back end</b> runs on the server: code (often Python, JavaScript, Java, Go or PHP) that checks logins, reads the database (topic 15) and builds responses.</p>
+<ul>
+<li>A <b>static</b> site sends the same files to everyone, like this one. Simple, fast and cheap to host.</li>
+<li>A <b>dynamic</b> site builds pages per person: your feed, your basket, your inbox.</li>
+</ul>
+<p>Anything in the front end can be seen and changed by the user (try "View source" or developer tools in your browser). So prices, permissions and passwords must always be checked on the back end.</p>
+</div>
+<div class="flow">
+<div class="box d" style="flex:1 1 140px;border:2px solid var(--ink);border-radius:12px;padding:10px;text-align:left"><b style="font-family:Gabarito,Figtree,sans-serif;font-size:17px">Front end (your browser)</b><span style="display:block;font-size:14px;color:#fff">HTML, CSS, JavaScript. What you see and click.</span></div>
+<div class="arrow">⇄</div>
+<div class="box" style="flex:1 1 140px;border:2px solid var(--ink);border-radius:12px;padding:10px;text-align:left;background:var(--card)"><b style="font-family:Gabarito,Figtree,sans-serif;font-size:17px">Back end (server)</b><span style="display:block;font-size:14px;color:var(--soft)">App code, logins, business rules, talks to the database.</span></div>
+<div class="arrow">⇄</div>
+<div class="box" style="flex:1 1 120px;border:2px solid var(--ink);border-radius:12px;padding:10px;text-align:left;background:var(--card)"><b style="font-family:Gabarito,Figtree,sans-serif;font-size:17px">Database</b><span style="display:block;font-size:14px;color:var(--soft)">Users, orders, posts.</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="cookies"><div class="in">
+<h2>Cookies: how a site remembers you</h2>
+<div class="two">
+<div>
+<p>HTTP has no memory: each request arrives on its own, as if from a stranger. So how does a site know you're logged in on the next page?</p>
+<p>When you log in, the server sends a small <a class="term" href="#words" data-g="cookie">cookie</a>: a name and value your browser stores and sends back with every later request to that site. Usually it's a random <b>session ID</b>, like a cloakroom ticket. The server looks it up to know who you are.</p>
+<ul>
+<li><b>First-party cookies</b> come from the site you're visiting: logins, baskets, settings.</li>
+<li><b>Third-party cookies</b> come from other companies whose code is embedded in the page, often advertisers. They can follow you across many sites to build a profile. That's what many cookie banners are about (more in topic 25).</li>
+</ul>
+<p>Pages can also keep data in the browser with <b>local storage</b>. This site uses it to remember which topics you've visited, and it never leaves your device.</p>
+</div>
+<div class="panel">
+<div class="cookie" id="ckPic"></div>
+<div id="ckStep"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="a11y"><div class="in">
+<h2>Accessibility: pages that work for everyone</h2>
+<div class="two">
+<div>
+<p>Millions of people use the web with a <a class="term" href="#words" data-g="reader">screen reader</a> (software that reads the page aloud), keyboard only, zoomed-in text, or with colour blindness. <a class="term" href="#words" data-g="a11y">Accessibility</a> means building pages they can use too. The international guidelines are called WCAG.</p>
+<ul>
+<li>Give every image meaningful <b>alt text</b>.</li>
+<li>Use real headings, lists and buttons, not just bold text, so screen readers can navigate.</li>
+<li>Make everything work with the <b>keyboard</b> (press Tab on this page).</li>
+<li>Don't rely on colour alone to show meaning.</li>
+<li>Keep enough <b>contrast</b> between text and background. WCAG asks for at least <b>4.5 : 1</b> for normal text.</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Contrast checker</h3>
+<div class="row"><label class="muted" for="cFg">Text</label><input type="color" id="cFg" value="#9aa0b0"><label class="muted" for="cBg">Background</label><input type="color" id="cBg" value="#ffffff"></div>
+<div class="swatch" id="cSw" style="margin-top:10px">The quick brown fox jumps over the lazy dog.</div>
+<div class="big"><div><b id="cRatio"></b><span>contrast ratio</span></div><div><b id="cPass"></b><span>WCAG level AA, normal text</span></div></div>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="tools"><div class="in">
+<h2>Tools and next steps</h2>
+<div class="cards">
+<div class="card"><h3>View source</h3><p>Right-click a page and choose "View page source", or open developer tools (F12 on most desktop browsers), to see its HTML, CSS and network requests.</p></div>
+<div class="card"><h3>Frameworks</h3><p>Big sites often use libraries like React, Vue or Angular to build complex front ends from reusable pieces.</p></div>
+<div class="card"><h3>Hosting</h3><p>A static site can be hosted cheaply on services like GitHub Pages or a cloud storage bucket behind a CDN (topic 16).</p></div>
+<div class="card"><h3>Learn by building</h3><p>Make one page about something you like. Add a stylesheet. Add one button with JavaScript. Then publish it.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"13-web.html",
+gl:[
+ ["html","HTML","HyperText Markup Language: labels the content and structure of a page.","The walls and rooms of a house.","&lt;h1&gt;Hello&lt;/h1&gt;"],
+ ["css","CSS","Cascading Style Sheets: rules that control how a page looks.","Paint, wallpaper and furniture layout.","h1 { color: blue; }"],
+ ["js","JavaScript","The programming language built into browsers, used to make pages interactive.","The electrics: switches that make things happen.","Click a button, see a message."],
+ ["tag","Tag and element","A tag like <p> marks the start or end of content. Opening tag + content + closing tag = an element.","Labels on boxes.","<p>Hi</p> is a paragraph element."],
+ ["attr","Attribute","Extra information inside an opening tag.","A note stuck on a box.","href=\"index.html\", alt=\"A cat\""],
+ ["selector","Selector","The part of a CSS rule that picks which elements it applies to.","\"Everyone wearing a red hat...\"","h1, .warning, #menu"],
+ ["dom","DOM","Document Object Model: the browser's tree of all the elements on a page, which JavaScript can read and change.","A family tree of the page's parts.","body → h1, p → a"],
+ ["responsive","Responsive design","Pages that rearrange themselves to fit any screen size.","Furniture that folds for a small room.","Two columns on desktop, one on a phone."],
+ ["frontend","Front end and back end","Front end: code in your browser. Back end: code on the server.","The shop floor versus the stockroom and office.","HTML/CSS/JS versus server code and database."],
+ ["static","Static and dynamic sites","Static: same files for everyone. Dynamic: pages built for each user and moment.","A printed poster versus a personalised letter.","A brochure site versus a social feed."],
+ ["cookie","Cookie","A small piece of data a website asks your browser to store and send back on later visits.","A cloakroom ticket.","session_id=8f3a..."],
+ ["session","Session","A server's record of one user's visit, linked by a session ID cookie.","Your coat on the cloakroom hook.","Staying logged in between pages."],
+ ["a11y","Accessibility","Designing so people with disabilities can use something fully.","Ramps and lifts as well as stairs.","Alt text, keyboard use, good contrast."],
+ ["reader","Screen reader","Software that reads a screen aloud or to a braille display.","A friend reading the page to you.","VoiceOver on iPhone and Mac, TalkBack on Android, NVDA on Windows."]
+],
+quiz:[
+["Which language describes what's on a page (headings, paragraphs, images)?",["CSS","HTML","SQL","JSON"],1,"HTML is structure and content."],
+["Which controls colours, fonts and layout?",["HTML","CSS","Python","DNS"],1,"CSS is the look."],
+["What is JavaScript mainly for on a web page?",["Storing passwords on the server","Making the page interactive","Choosing the domain name","Compressing images"],1,"It reacts to events and changes the DOM."],
+["What does the alt attribute on an image do?",["Makes it load faster","Describes the image for people who can't see it","Changes its colour","Links to another page"],1,"Screen readers read it aloud, and it shows if the image fails."],
+["What is the DOM?",["A type of cookie","The browser's tree of all elements on a page","A web server","A CSS colour"],1,"JavaScript edits the DOM to change the page."],
+["Why must prices be checked on the back end, not only in the browser?",["Browsers can't do maths","Users can see and change anything in the front end","It's faster","Back ends are prettier"],1,"Never trust the client."],
+["What does a login cookie usually hold?",["Your password","A random session ID the server recognises","Your photo","The whole website"],1,"Like a cloakroom ticket."],
+["Third-party cookies are mainly a concern because...",["They're large","They can track you across many sites","They crash browsers","They're illegal everywhere"],1,"That's why many sites show consent banners."],
+["What minimum contrast ratio does WCAG AA ask for normal text?",["1 : 1","2 : 1","4.5 : 1","21 : 1"],2,"Large text may use 3 : 1."],
+["Responsive design means...",["The site replies quickly","The layout adapts to different screen sizes","It uses JavaScript only","It has no CSS"],1,"One page for phone, tablet and desktop."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,st,stepper}=SITE;const P=st.p;
+/* hero layers */
+let hl=0;
+function demo(){const css=$("lCss").checked,js=$("lJs").checked;P.l=[css,js];
+ $("demo").innerHTML=css?`<div style="font-family:Figtree,sans-serif"><div style="background:#1240e0;color:#fff;padding:10px 14px;border-radius:10px;font:700 20px Gabarito,sans-serif">Sunny Café</div><div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap"><div style="flex:1 1 140px;background:#eef2ff;border-radius:10px;padding:10px"><b>Today's special</b><p style="margin:4px 0;color:#4a5068">Lemon cake</p></div><div style="flex:1 1 140px;background:#eef2ff;border-radius:10px;padding:10px"><b>Open</b><p style="margin:4px 0;color:#4a5068">8am to 6pm</p></div></div><button id="hLike" style="margin-top:10px;background:#ffcc00;border:0;border-radius:10px;font-weight:700;color:#0b0d14">♥ Like (${hl})</button></div>`
+ :`<div style="font:16px 'Times New Roman',serif;color:#000"><h1 style="font-size:28px;margin:0 0 8px;font-family:'Times New Roman',serif">Sunny Café</h1><h3 style="font-family:'Times New Roman',serif;margin:0">Today's special</h3><p style="margin:0 0 6px">Lemon cake</p><h3 style="font-family:'Times New Roman',serif;margin:0">Open</h3><p style="margin:0 0 6px">8am to 6pm</p><button id="hLike" style="font:13px Arial;min-height:0;padding:2px 6px;border:1px solid #767676;border-radius:2px;background:#efefef;color:#000">♥ Like (${hl})</button></div>`;
+ $("hLike").addEventListener("click",()=>{if(js){hl++;demo()}else $("lMsg").textContent="Clicked, but nothing happens: with JavaScript off there's no code listening for the click."});
+ $("lMsg").textContent=!css&&!js?"HTML only: all the content is there, in plain default styling, and the button does nothing.":!css?"No CSS: plain browser defaults. JavaScript still makes the button count.":!js?"No JavaScript: looks right, but the Like button is dead.":"All three layers: content, style and behaviour. Try the Like button."}
+["lCss","lJs"].forEach(id=>$(id).addEventListener("change",demo));
+
+/* journey */
+const JF=[["Receive HTML","Text arrives"],["Build DOM","Tree of elements"],["Fetch extras","CSS, JS, images"],["Apply CSS","Work out styles"],["Layout","Sizes and positions"],["Paint","Pixels on screen"],["Run JS","Listen for clicks"]];
+const JS=[
+ {t:"The HTML file arrives over HTTPS (topic 12). It's just text."},
+ {t:"The browser <b>parses</b> it (reads it and works out its structure) into the <b>DOM</b>: a tree of elements, from &lt;html&gt; down to each paragraph."},
+ {t:"It spots links to other files: stylesheets, scripts, images, fonts. It requests each one, often several at once, many from a CDN (topic 16)."},
+ {t:"It matches every CSS rule to the elements it selects, working out each element's final colour, font and size."},
+ {t:"<b>Layout:</b> it calculates where every box goes for this screen width. Resize the window and it does this again."},
+ {t:"<b>Paint:</b> it turns the boxes, text and images into pixels (topic 5), usually with help from the graphics chip."},
+ {t:"JavaScript runs, attaching event listeners. When you click, scripts can change the DOM, and the browser re-does layout and paint for the parts that changed. All of this often takes well under a second."}];
+stepper("jStep",JS,(k,i)=>{$("jFlow").innerHTML=JF.map((f,j)=>`<div class="box${j==i?" h":j<i?" d":""}"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("")},{auto:true});
+
+/* editor */
+const EX={
+ "Profile":['<h1>Sam Lee</h1>\n<p class="tagline">Learning computer science</p>\n<ul>\n  <li>Topic 13: the web</li>\n  <li>Next: databases</li>\n</ul>\n<a href="#">Say hello</a>','h1 { color: #1240e0; font-family: sans-serif; }\n.tagline { color: gray; font-style: italic; }\nli { margin-bottom: 4px; }\na { background: #ffcc00; padding: 6px 10px; border-radius: 6px; }'],
+ "Card":['<div class="card">\n  <h2>Lemon cake</h2>\n  <p>Fresh today. Only <b>£3</b>.</p>\n  <button>Add to basket</button>\n</div>','.card { border: 2px solid #ccc; border-radius: 12px; padding: 16px; max-width: 260px; font-family: sans-serif; }\nh2 { margin-top: 0; }\nbutton { background: #0b7a3e; color: white; border: none; padding: 10px; border-radius: 8px; }'],
+ "Blank":['<h1>Hello!</h1>\n<p>Edit me.</p>','body { font-family: sans-serif; }']};
+const root=$("ePrev").attachShadow({mode:"open"});
+function walk(n,d){let s="";for(const c of n.children){s+="  ".repeat(d)+`<span class="tg">${c.tagName.toLowerCase()}</span>`+(c.children.length?"":(c.textContent.trim()?` "${esc(c.textContent.trim().slice(0,30))}"`:""))+"\n"+walk(c,d+1)}return s}
+function render(){const h=$("eHtml").value.slice(0,4000),c=$("eCss").value.slice(0,4000);P.eh=h;P.ec=c;
+ const doc=new DOMParser().parseFromString(h,"text/html");doc.querySelectorAll("script,iframe,object,embed").forEach(x=>x.remove());doc.querySelectorAll("*").forEach(el=>[...el.attributes].forEach(a=>{if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))el.removeAttribute(a.name)}));
+ root.innerHTML=`<style>.body{padding:12px;font-family:serif;color:#000;background:#fff;min-height:176px}${c.replace(/<\/?style/gi,"").replace(/\bbody\b/g,".body")}</style><div class="body">${doc.body.innerHTML}</div>`;
+ root.querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>e.preventDefault()));
+ $("eTree").innerHTML='<span class="tg">body</span>\n'+walk(doc.body,1)}
+["eHtml","eCss"].forEach(id=>$(id).addEventListener("input",render));
+$("exBtns").innerHTML=Object.keys(EX).map(k=>`<button data-k="${k}">${k}</button>`).join("");
+$("exBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;[$("eHtml").value,$("eCss").value]=EX[b.dataset.k];render()});
+
+/* like button */
+let likes=0;$("likeBtn").addEventListener("click",()=>{likes++;$("likeBtn").textContent="♥ "+likes;$("likeMsg").textContent=`The click event fired ${likes} time${likes>1?"s":""}.`});
+
+/* cookies */
+const CK=[
+ {t:"You visit the shop's login page and type your password.",p:'<div class="who">Your browser</div><span>→ password →</span><div class="who">Server</div>'},
+ {t:"The server checks the password, creates a <b>session</b>, and replies with a cookie: <code>session_id=8f3a…</code>",p:'<div class="who">Your browser<br><span class="tag2">session_id=8f3a…</span></div><span>← cookie ←</span><div class="who">Server<br><small>8f3a… = Sam</small></div>'},
+ {t:"You click to another page. The browser automatically sends the cookie with the request.",p:'<div class="who">Your browser</div><span>→ GET /basket + <span class="tag2">8f3a…</span> →</span><div class="who">Server</div>'},
+ {t:"The server looks up 8f3a…, sees it's Sam, and shows Sam's basket. No password needed again.",p:'<div class="who">Your browser<br>"Hi Sam! 2 items"</div><span>←</span><div class="who">Server<br><small>8f3a… = Sam</small></div>'},
+ {t:"When you log out, the server deletes the session, so the ticket stops working. Anyone who steals a live session cookie could pretend to be you, which is one more reason sites use HTTPS.",p:'<div class="who">Your browser<br><s class="tag2">8f3a…</s></div><div class="who">Server<br><small>session deleted</small></div>'}];
+stepper("ckStep",CK,k=>$("ckPic").innerHTML=k.p);
+
+/* contrast */
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4);return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2]};
+function contrast(){const f=$("cFg").value,b=$("cBg").value;P.cc=[f,b];const L1=lum(f),L2=lum(b);const r=(Math.max(L1,L2)+0.05)/(Math.min(L1,L2)+0.05);$("cSw").style.color=f;$("cSw").style.background=b;$("cRatio").textContent=r.toFixed(2)+" : 1";$("cPass").textContent=r>=4.5?"Pass":"Fail";$("cPass").style.color=r>=4.5?"var(--good)":"var(--bad)"}
+["cFg","cBg"].forEach(id=>$(id).addEventListener("input",contrast));
+
+SITE.boot(()=>{if(P.l){$("lCss").checked=P.l[0];$("lJs").checked=P.l[1]}demo();$("eHtml").value=P.eh??EX.Profile[0];$("eCss").value=P.ec??EX.Profile[1];render();if(P.cc){$("cFg").value=P.cc[0];$("cBg").value=P.cc[1]}contrast()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

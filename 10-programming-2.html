@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming, part 2</title>
+<meta name="claude:search" content="Topic 10 of a beginner computer science course, the second programming lesson, with a plain-language glossary. You build pets from a class and call their methods, slice strings by index, watch local and global variables in a scope stepper, roll thousands of dice in a simulation, break and fix a calculator with error handling, validate a sign-up form, and save and load a pretend file, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.pets{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.pet{color-scheme:light;background:#fff;color:#0b0d14;border-radius:14px;padding:12px;min-width:150px;font-size:14px}
+.pet b{font:700 18px Gabarito,Figtree,sans-serif;display:block}
+.pet .meter{height:8px;border-radius:4px;background:#dfe6ff;overflow:hidden;margin:4px 0 8px}
+.pet .meter i{display:block;height:100%;background:#0b7a3e}
+.pet button{min-height:36px;padding:4px 10px;font-size:13px;margin:2px 2px 0 0}
+.strbox{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0}
+.strbox span{width:38px;text-align:center;border:1px solid var(--edge);border-radius:8px;padding:4px 0;background:var(--card);font:700 18px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.strbox span small{display:block;font:11px Figtree,sans-serif;color:var(--soft)}
+.strbox span.h{background:var(--hi);color:#0b0d14}.strbox span.h small{color:#0b0d14}
+.codeview{background:#0b0c10;border-radius:12px;padding:10px 0;font:15px/1.7 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color:#d7e0ff;overflow-x:auto}
+.codeview div{padding:0 14px;white-space:pre;border-left:4px solid transparent}
+.codeview div.now i{color:#c3c6d4}
+.codeview div.now{background:#2c3052;border-left-color:var(--hi)}
+.scopes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.scope{border:2px solid var(--edge);border-radius:12px;padding:10px;min-height:90px;background:var(--card)}
+.scope.dim{opacity:.35}
+.scope h3{font-size:15px;margin-bottom:6px}
+.vbox{display:inline-block;border:2px solid var(--blue);border-radius:8px;padding:4px 8px;margin:2px;font:600 14px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.hist{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;align-items:end;height:180px;margin-top:10px}
+.hist div{background:var(--blue);border-radius:4px 4px 0 0;position:relative;transition:height .3s}
+.hist div span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:12px;color:var(--soft)}
+.form{display:grid;gap:10px}
+.form label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.form .err{color:var(--bad);font-size:14px;font-weight:600;min-height:1.2em}
+.file{border:2px dashed var(--line);border-radius:12px;padding:10px;font:14px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;min-height:80px;background:var(--card)}
+.out{background:#000;color:#9be38f;font:15px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;border-radius:10px;padding:10px 14px;min-height:3em;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.paradigm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="thinking">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag">Computer science from scratch · Topic 10 of 25</div>
+<h1>Programming, part 2</h1>
+<p>Topic 9 gave you the four basic building blocks: variables, decisions, loops and functions. Real programs need a few more tools: ways to <b>model things</b> (objects), cope when things <b>go wrong</b> (errors), <b>remember</b> things after the program closes (files), and keep code <b>tidy</b> as it grows (scope).</p>
+<p>Start with objects. A <a class="term" href="#words" data-g="class">class</a> is a blueprint; each <a class="term" href="#words" data-g="object">object</a> made from it has its own data. Make some pets and look after them.</p>
+</div>
+<div class="stage">
+<div class="row"><input id="petName" value="Biscuit" aria-label="Pet name" style="width:9em"><select id="petType" aria-label="Kind"><option>Dog</option><option>Cat</option></select><button class="primary" id="petNew">new Pet()</button></div>
+<div class="pets" id="pets"></div>
+<p id="petMsg" style="color:#dfe6ff;margin-top:8px;font:14px 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace" aria-live="polite"></p>
+</div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#oop">Objects and classes</a><a href="#strings">Strings</a><a href="#scope">Scope</a><a href="#random">Randomness</a><a href="#errors">Errors</a><a href="#valid">Validation</a><a href="#files">Files</a><a href="#paradigms">Paradigms</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="oop"><div class="in">
+<h2>Objects and classes: bundling data with actions</h2>
+<div class="two">
+<div>
+<p>In <a class="term" href="#words" data-g="oop">object-oriented programming</a> (OOP), you describe a kind of thing once, as a class, then make as many objects from it as you like.</p>
+<ul>
+<li><a class="term" href="#words" data-g="attr">Attributes</a> are the data each object holds: name, hunger, happiness.</li>
+<li><a class="term" href="#words" data-g="method">Methods</a> are functions that belong to the object: <code>feed()</code>, <code>play()</code>.</li>
+<li><b>Encapsulation:</b> the object looks after its own data. You call <code>feed()</code> rather than changing <code>hunger</code> directly, so the rules (hunger can't go below 0) live in one place.</li>
+<li><a class="term" href="#words" data-g="inherit">Inheritance:</a> <code>Dog</code> and <code>Cat</code> are both kinds of <code>Pet</code>. They get everything a Pet has, and add their own <code>speak()</code>.</li>
+</ul>
+<p>Feed Biscuit and only Biscuit changes. Each object has its own copy of the attributes.</p>
+</div>
+<pre><span class="k">class</span> Pet:
+    <span class="k">def</span> __init__(self, name):     <span class="c"># runs when a pet is made</span>
+        self.name = name
+        self.hunger = <span class="n">5</span>
+        self.happy = <span class="n">5</span>
+
+    <span class="k">def</span> feed(self):
+        self.hunger = max(<span class="n">0</span>, self.hunger - <span class="n">3</span>)
+
+    <span class="k">def</span> play(self):
+        self.happy = min(<span class="n">10</span>, self.happy + <span class="n">2</span>)
+        self.hunger = min(<span class="n">10</span>, self.hunger + <span class="n">1</span>)
+
+<span class="k">class</span> Dog(Pet):                   <span class="c"># a Dog is a Pet</span>
+    <span class="k">def</span> speak(self):
+        <span class="k">return</span> <span class="s">"Woof!"</span>
+
+<span class="k">class</span> Cat(Pet):
+    <span class="k">def</span> speak(self):
+        <span class="k">return</span> <span class="s">"Meow."</span>
+
+biscuit = Dog(<span class="s">"Biscuit"</span>)          <span class="c"># an object</span>
+biscuit.feed()</pre>
+</div>
+<div class="note">Many apps are built this way. In a shopping app, every product, basket and customer is an object; in a game, every player and enemy is one. Python, Java, C#, C++ and JavaScript all support classes.</div>
+</div></section>
+
+<section class="band" id="strings"><div class="in">
+<h2>Strings: text you can slice</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="string">string</a> is a list of characters, so each character has an <b>index</b>, a position number that starts at 0. Lists work the same way, as you'll see in topic 11. You can pick one character, take a <b>slice</b>, change case, search inside it, or count its length.</p>
+<pre>word = <span class="s">"COMPUTER"</span>
+word[<span class="n">0</span>]        <span class="c"># "C"</span>
+word[<span class="n">0</span>:<span class="n">4</span>]      <span class="c"># "COMP"  (from 0 up to, not including, 4)</span>
+len(word)      <span class="c"># 8</span>
+word.lower()   <span class="c"># "computer"</span>
+<span class="s">"PUT"</span> <span class="k">in</span> word  <span class="c"># True</span></pre>
+</div>
+<div class="panel">
+<div class="row"><input id="sIn" value="COMPUTER" maxlength="14" aria-label="Word" style="width:10em"></div>
+<label class="muted" for="s0" style="display:block;margin-top:10px">Slice start: <b id="s0v"></b></label><input type="range" id="s0" min="0" max="8" value="0" style="width:100%;min-height:36px;padding:0;border:0;accent-color:var(--blue)">
+<label class="muted" for="s1">Slice end: <b id="s1v"></b></label><input type="range" id="s1" min="0" max="8" value="4" style="width:100%;min-height:36px;padding:0;border:0;accent-color:var(--blue)">
+<div class="strbox" id="sBox"></div>
+<div class="out" id="sOut"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="scope"><div class="in">
+<h2>Scope: where a variable can be seen</h2>
+<div class="two">
+<div>
+<p>A variable made inside a function is <a class="term" href="#words" data-g="scope">local</a>: it only exists while that function runs, and other code can't see it. A variable made outside every function is <b>global</b>: everything can see it.</p>
+<p>Why not make everything global? Because in a big program, any line anywhere could change it, and bugs become very hard to trace. Good code keeps variables as local as possible and passes values in and out through parameters and return values (topic 9).</p>
+<div id="scStep"></div>
+</div>
+<div class="panel">
+<div class="codeview" id="scCode"></div>
+<div class="scopes"><div class="scope" id="scG"><h3>Global</h3><div></div></div><div class="scope" id="scL"><h3>Inside double_it()</h3><div></div></div></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="random"><div class="in">
+<h2>Randomness and simulations</h2>
+<div class="two">
+<div>
+<p>Games, shuffles and simulations need random numbers. Computers usually make them with a <a class="term" href="#words" data-g="prng">pseudo-random</a> generator: a formula that produces numbers that look random. Start it from the same <b>seed</b> and you get the same sequence, which is handy for testing. For passwords and encryption (topic 17), special secure generators are used instead.</p>
+<pre><span class="k">import</span> random
+roll = random.randint(<span class="n">1</span>, <span class="n">6</span>)   <span class="c"># 1 to 6</span></pre>
+<p>A <a class="term" href="#words" data-g="sim">simulation</a> uses a program to imitate something real, many times over, to see what usually happens. Roll two dice thousands of times: 7 comes up most because more pairs add to 7 (six ways out of 36) than to 2 or 12 (one way each). Scientists use simulations for weather, traffic and disease spread, and the same idea tests risky things safely.</p>
+</div>
+<div class="panel">
+<div class="row"><button class="primary" id="d1">Roll 1 time</button><button id="d100">Roll 100</button><button id="d10k">Roll 10,000</button><button id="dReset">Reset</button></div>
+<div class="hist" id="hist"></div>
+<p class="msg" id="dMsg" style="margin-top:28px"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="errors"><div class="in">
+<h2>Errors: plan for things going wrong</h2>
+<div class="two">
+<div>
+<p>Users type letters where numbers should go. Files go missing. The Wi-Fi drops. If code doesn't plan for this, the program crashes with an <a class="term" href="#words" data-g="exception">exception</a> (a runtime error, from topic 9).</p>
+<p><b>Error handling</b> catches the problem and responds sensibly instead of crashing:</p>
+<pre><span class="k">try</span>:
+    a = float(<span class="k">input</span>(<span class="s">"First number: "</span>))
+    b = float(<span class="k">input</span>(<span class="s">"Second number: "</span>))
+    answer = a / b
+<span class="k">except</span> ZeroDivisionError:
+    <span class="k">print</span>(<span class="s">"You can't divide by zero."</span>)
+<span class="k">except</span> ValueError:
+    <span class="k">print</span>(<span class="s">"Please type numbers only."</span>)</pre>
+<p>JavaScript uses <code>try { } catch (e) { }</code> for the same idea. Turn handling off and see the difference.</p>
+</div>
+<div class="panel">
+<div class="row"><input id="ea" value="10" aria-label="First number" style="width:6em"><span>÷</span><input id="eb" value="0" aria-label="Second number" style="width:6em"><button class="primary" id="eGo">Calculate</button></div>
+<label style="display:flex;gap:10px;align-items:center;font-weight:600;margin-top:10px"><input type="checkbox" id="eOn" checked style="width:24px;min-height:24px"> Error handling on</label>
+<div class="out" id="eOut"></div>
+<p class="muted">Try 10 ÷ 0, 10 ÷ two, or 10 ÷ 4.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="valid"><div class="in">
+<h2>Input validation: check before you trust</h2>
+<div class="two">
+<div>
+<p><a class="term" href="#words" data-g="validate">Validation</a> checks that input makes sense before using it. It's a key part of <b>defensive design</b>: assume users will make mistakes, and that attackers will try odd input on purpose (topic 17). Common checks:</p>
+<ul>
+<li><b>Presence:</b> something was typed.</li>
+<li><b>Length:</b> not too short or long.</li>
+<li><b>Type:</b> a number really is a number.</li>
+<li><b>Range:</b> an age between 0 and 120.</li>
+<li><b>Format:</b> an email has an @ and a dot after it.</li>
+</ul>
+<p>Validation only checks that data is <i>sensible</i>, not that it's <i>true</i>. "mickey@example.com" passes, even if it isn't your email. That's what confirmation emails are for.</p>
+</div>
+<div class="panel">
+<form class="form" id="vForm" novalidate>
+<label>Username<input id="vUser" autocomplete="off"><span class="err" id="vUserE"></span></label>
+<label>Age<input id="vAge" inputmode="numeric" autocomplete="off"><span class="err" id="vAgeE"></span></label>
+<label>Email<input id="vMail" autocomplete="off"><span class="err" id="vMailE"></span></label>
+<button class="primary" type="submit">Sign up</button>
+</form>
+<p class="msg" id="vMsg" aria-live="polite"></p>
+<p class="muted">Practice form: nothing is sent anywhere.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="files"><div class="in">
+<h2>Files: remembering after the program closes</h2>
+<div class="two">
+<div>
+<p>Variables live in memory (RAM), which is wiped when a program ends (topic 6). To keep data, a program writes it to a <a class="term" href="#words" data-g="file">file</a> in storage. Three basic steps: <b>open</b> the file, <b>read or write</b>, <b>close</b> it.</p>
+<pre><span class="c"># add a line to the end ("a" = append)</span>
+<span class="k">with</span> open(<span class="s">"scores.txt"</span>, <span class="s">"a"</span>) <span class="k">as</span> f:
+    f.write(<span class="s">"Ana,120\n"</span>)
+
+<span class="c"># read every line back</span>
+<span class="k">with</span> open(<span class="s">"scores.txt"</span>, <span class="s">"r"</span>) <span class="k">as</span> f:
+    <span class="k">for</span> line <span class="k">in</span> f:
+        <span class="k">print</span>(line)</pre>
+<p>Mode <code>"w"</code> (write) wipes the file first and starts fresh; <code>"a"</code> (append) adds to the end; <code>"r"</code> reads. Structured data is often saved as CSV or JSON (topic 14), and once data grows or many users share it, a database (topic 15) takes over.</p>
+</div>
+<div class="panel">
+<div class="row"><input id="fName" value="Ana" aria-label="Name" style="width:7em"><input id="fScore" value="120" aria-label="Score" style="width:5em"><button class="primary" id="fApp">Append line</button><button id="fWrite">Write (replace all)</button><button id="fRead">Read file</button></div>
+<p class="muted" style="margin-top:10px">scores.txt (on the pretend disk):</p>
+<div class="file" id="fDisk"></div>
+<div class="out" id="fOut"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="paradigms"><div class="in">
+<h2>Paradigms: different styles of programming</h2>
+<p>A <a class="term" href="#words" data-g="paradigm">paradigm</a> is a style or way of organising code. Most modern languages let you mix them. Here's the same job, adding up the even numbers in a list, three ways:</p>
+<div class="paradigm">
+<div class="card"><h3>Procedural</h3><p>Step-by-step instructions that change variables. What you learned in topic 9.</p><pre style="font-size:13px">total = <span class="n">0</span>
+<span class="k">for</span> n <span class="k">in</span> nums:
+    <span class="k">if</span> n % <span class="n">2</span> == <span class="n">0</span>:
+        total += n</pre></div>
+<div class="card"><h3>Object-oriented</h3><p>Data and the actions on it bundled into objects.</p><pre style="font-size:13px">class NumberList:
+    def even_total(self):
+        ...
+nums.even_total()</pre></div>
+<div class="card"><h3>Functional</h3><p>Build results by combining functions, without changing variables along the way.</p><pre style="font-size:13px">total = sum(
+  filter(<span class="k">lambda</span> n: n % <span class="n">2</span> == <span class="n">0</span>,
+         nums))</pre></div>
+</div>
+<p class="muted" style="margin-top:12px"><code>%</code> means remainder after division (often called MOD): <code>7 % 2</code> is 1, so a number is even when <code>n % 2 == 0</code>. Its partner, whole-number division (DIV), is <code>7 // 2</code> = 3 in Python.</p>
+</div></section>
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"10-programming-2.html",
+gl:[
+ ["oop","Object-oriented programming","Organising code around objects that bundle data with the actions on that data.","Describing a car by its parts and what it can do.","Python, Java, C# classes."],
+ ["class","Class","A blueprint that describes what data and actions a kind of object has.","A cookie cutter.","class Pet"],
+ ["object","Object (instance)","One thing made from a class, with its own data.","One cookie from the cutter.","biscuit = Dog(\"Biscuit\")"],
+ ["attr","Attribute","A piece of data an object holds.","A pet's name tag and how hungry it is.","self.hunger"],
+ ["method","Method","A function that belongs to an object.","A button on a remote that works that one TV.","biscuit.feed()"],
+ ["inherit","Inheritance","A class taking on everything from a more general class, then adding its own extras.","A sports car is a car, plus a spoiler.","class Dog(Pet)"],
+ ["string","String","Text: a sequence of characters.","Beads on a thread.","\"COMPUTER\""],
+ ["slice","Slice","Part of a string or list, from one index up to another.","Cutting a few slices from a loaf.","word[0:4] is \"COMP\""],
+ ["scope","Scope (local and global)","Where in a program a variable can be seen and used. Local: inside one function only. Global: everywhere.","Notes on your own desk versus notes on the office noticeboard.","A variable made inside a function is local."],
+ ["prng","Pseudo-random numbers","Numbers from a formula that look random but repeat exactly from the same starting seed.","A shuffled deck you can re-shuffle the same way if you remember how.","random.randint(1, 6)"],
+ ["sim","Simulation","A program that imitates a real process, often many times, to study what happens.","A flight simulator.","Rolling virtual dice 10,000 times."],
+ ["exception","Exception","An error that happens while a program runs.","A fire alarm going off mid-meeting.","ZeroDivisionError, FileNotFoundError"],
+ ["try","Try and except / catch","Code that attempts something and handles the error if it fails.","Having a plan B.","try: ... except ValueError: ..."],
+ ["validate","Validation","Checking that input is sensible before using it.","A bouncer checking IDs.","Age must be a number from 13 to 120."],
+ ["file","File handling","Opening, reading, writing and closing files from a program.","Writing in a notebook so you remember tomorrow.","open(\"scores.txt\", \"a\")"],
+ ["paradigm","Programming paradigm","A style of organising code.","Different cooking styles: by recipe, by station, by ingredient.","Procedural, object-oriented, functional."]
+],
+quiz:[
+["What's the difference between a class and an object?",["None","A class is a blueprint; an object is one thing made from it","An object is a blueprint; a class is one thing made from it","Classes are only in games"],1,"Cookie cutter and cookie."],
+["You call biscuit.feed(). What changes?",["Every pet's hunger","Only Biscuit's hunger","Nothing","The class itself"],1,"Each object has its own attributes."],
+["A Dog class inherits from Pet. What does Dog get?",["Nothing","Everything Pet has, plus anything Dog adds","Only Pet's name","A copy of Cat"],1,"That's inheritance."],
+["word = \"COMPUTER\". What is word[0:4]?",["\"COMPU\"","\"COMP\"","\"OMPU\"","\"C\""],1,"From index 0 up to, but not including, 4."],
+["A variable created inside a function is...",["Global","Local: only usable inside that function","Deleted before it's made","Saved to a file"],1,"It disappears when the function ends."],
+["Rolling two dice 10,000 times, which total comes up most often?",["2","7","12","All the same"],1,"Six of the 36 combinations add to 7."],
+["What does try/except (or try/catch) do?",["Makes code faster","Catches an error and handles it instead of crashing","Deletes bugs","Encrypts data"],1,"Plan B for when something goes wrong."],
+["\"age = 250\" passes a type check but fails which check?",["Presence","Range","Format","None"],1,"It's a number, but not a sensible age."],
+["Opening a file in \"w\" (write) mode...",["Adds to the end","Wipes it and starts fresh","Only reads it","Deletes the computer"],1,"Use \"a\" to append instead."],
+["What is 17 % 5 (MOD)?",["3","2","3.4","85"],1,"17 ÷ 5 is 3 remainder 2."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,st,stepper}=SITE;const P=st.p;
+/* pets */
+function pets(msg){P.pets=P.pets||[{n:"Biscuit",t:"Dog",h:5,j:5}];$("pets").innerHTML=P.pets.map((p,i)=>`<div class="pet"><b>${esc(p.n)}</b><span>${p.t} object</span><div>hunger ${p.h}</div><div class="meter"><i style="width:${p.h*10}%;background:#c2261b"></i></div><div>happy ${p.j}</div><div class="meter"><i style="width:${p.j*10}%"></i></div><button data-i="${i}" data-a="feed">feed()</button><button data-i="${i}" data-a="play">play()</button><button data-i="${i}" data-a="speak">speak()</button></div>`).join("");$("petMsg").textContent=msg||"Each card is a separate object made from the same class."}
+$("petNew").addEventListener("click",()=>{if(P.pets.length>=4)return pets("Four pets is plenty for one page.");const n=$("petName").value.trim().slice(0,12)||"Pet",t=$("petType").value;P.pets.push({n,t,h:5,j:5});pets(`${n.toLowerCase().replace(/\W/g,"")} = ${t}("${n}")  # a new object, with its own hunger and happiness`)});
+$("pets").addEventListener("click",e=>{const b=e.target.closest("button[data-a]");if(!b)return;const p=P.pets[b.dataset.i],a=b.dataset.a;const v=p.n.toLowerCase().replace(/\W/g,"");
+ if(a=="feed"){p.h=Math.max(0,p.h-3);pets(`${v}.feed()  → hunger is now ${p.h}. ${p.h==0?"It can't go below 0: the method enforces that rule.":""}`)}
+ if(a=="play"){p.j=Math.min(10,p.j+2);p.h=Math.min(10,p.h+1);pets(`${v}.play()  → happy ${p.j}, hunger ${p.h}`)}
+ if(a=="speak")pets(`${v}.speak()  → "${p.t=="Dog"?"Woof!":"Meow."}"  (same method name, different class, different answer)`)});
+
+/* strings */
+function str(){const w=$("sIn").value.slice(0,14)||"";P.s=w;["s0","s1"].forEach(id=>$(id).max=w.length);let a=+$("s0").value,b=+$("s1").value;if(a>b){b=a;$("s1").value=b}P.sa=[a,b];$("s0v").textContent=a;$("s1v").textContent=b;
+ $("sBox").innerHTML=[...w].map((c,i)=>`<span class="${i>=a&&i<b?"h":""}"><small>${i}</small>${esc(c)}</span>`).join("");
+ $("sOut").textContent=`word[${a}:${b}]  → "${w.slice(a,b)}"\nlen(word)   → ${w.length}\nword.lower() → "${w.toLowerCase()}"\nword[0]     → "${w[0]||""}"`}
+["sIn","s0","s1"].forEach(id=>$(id).addEventListener("input",str));
+
+/* scope */
+const SC=['bonus = <span class="n">10</span>','','<span class="k">def</span> double_it(x):','    result = x * <span class="n">2</span>','    <span class="k">return</span> result + bonus','','total = double_it(<span class="n">5</span>)','<span class="k">print</span>(result)   <span class="c"># ?</span>'];
+const SS=[
+ {t:"Line 1 makes <b>bonus</b> outside any function, so it's global.",l:0,g:{bonus:10},loc:null},
+ {t:"Lines 3 to 5 define the function. Nothing runs yet; it's just a recipe.",l:2,g:{bonus:10},loc:null},
+ {t:"Line 7 calls double_it(5). A fresh local area appears. Parameter <b>x</b> is 5.",l:6,g:{bonus:10},loc:{x:5}},
+ {t:"Line 4 makes <b>result</b> = 10. It's local: it lives only inside this call.",l:3,g:{bonus:10},loc:{x:5,result:10}},
+ {t:"Line 5 can read the global <b>bonus</b>, so it returns 10 + 10 = 20.",l:4,g:{bonus:10},loc:{x:5,result:10}},
+ {t:"The function ends. Its local area, with x and result, is thrown away. <b>total</b> = 20 is global.",l:6,g:{bonus:10,total:20},loc:null},
+ {t:"Line 8 asks for <b>result</b>, but it no longer exists out here. Python stops with <code>NameError: name 'result' is not defined</code>.",l:7,g:{bonus:10,total:20},loc:null,err:true}];
+const vb=o=>o?Object.entries(o).map(([k,v])=>`<span class="vbox">${k} = ${v}</span>`).join(""):'<span class="muted">(not running)</span>';
+stepper("scStep",SS,k=>{$("scCode").innerHTML=SC.map((l,i)=>`<div class="${i==k.l?"now":""}">${l||" "}</div>`).join("");$("scG").querySelector("div").innerHTML=vb(k.g);$("scL").querySelector("div").innerHTML=vb(k.loc);$("scL").classList.toggle("dim",!k.loc)});
+
+/* dice */
+function hist(){P.d=P.d||Array(11).fill(0);const n=P.d.reduce((a,b)=>a+b,0),mx=Math.max(1,...P.d);
+ $("hist").innerHTML=P.d.map((c,i)=>`<div style="height:${c/mx*100}%" title="${i+2}: ${c}"><span>${i+2}</span></div>`).join("");
+ const top=P.d.indexOf(Math.max(...P.d))+2;$("dMsg").textContent=n?`${n.toLocaleString()} rolls. Most common so far: ${top}. ${n>=1000?`7 came up ${(P.d[5]/n*100).toFixed(1)}% of the time; the maths says 6 ÷ 36 ≈ 16.7%.`:"Roll more and the shape settles into a triangle."}`:"Roll some dice."}
+const roll=k=>{for(let i=0;i<k;i++){const s=1+Math.floor(Math.random()*6)+1+Math.floor(Math.random()*6);P.d[s-2]++}hist()};
+$("d1").addEventListener("click",()=>roll(1));$("d100").addEventListener("click",()=>roll(100));$("d10k").addEventListener("click",()=>roll(10000));$("dReset").addEventListener("click",()=>{P.d=Array(11).fill(0);hist()});
+
+/* errors */
+$("eGo").addEventListener("click",()=>{const a=$("ea").value.trim(),b=$("eb").value.trim(),on=$("eOn").checked;let err=null,res;
+ if(!/^-?\d+(\.\d+)?$/.test(a)||!/^-?\d+(\.\d+)?$/.test(b))err=["ValueError","Please type numbers only."];else if(+b==0)err=["ZeroDivisionError","You can't divide by zero."];else res=+a/+b;
+ $("eOut").textContent=!err?`answer = ${Math.round(res*1e6)/1e6}`:on?`Handled: ${err[1]}\nThe program keeps running and asks again.`:`Traceback (most recent call last):\n  File "calc.py", line 3\n${err[0]}: ${err[0]=="ValueError"?"could not convert string to float":"division by zero"}\n\nThe program crashed and closed.`;
+ $("eOut").style.color=err&&!on?"#ff7b70":"#9be38f"});
+
+/* validation */
+$("vForm").addEventListener("submit",e=>{e.preventDefault();const u=$("vUser").value.trim(),a=$("vAge").value.trim(),m=$("vMail").value.trim();let ok=true;const set=(id,msg)=>{$(id).textContent=msg;if(msg)ok=false};
+ set("vUserE",!u?"Presence check failed: please enter a username.":u.length<3||u.length>15?"Length check failed: 3 to 15 characters.":/[^A-Za-z0-9_]/.test(u)?"Format check failed: letters, numbers and _ only.":"");
+ set("vAgeE",!a?"Presence check failed.":!/^\d+$/.test(a)?"Type check failed: whole numbers only.":+a<13||+a>120?"Range check failed: must be 13 to 120.":"");
+ set("vMailE",!m?"Presence check failed.":!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)?"Format check failed: needs something@something.something":"");
+ $("vMsg").innerHTML=ok?'<span class="ok">All checks passed.</span> In a real app, the server would check again, because anyone can bypass checks in the browser.':'<span class="no">Fix the red messages and try again.</span>'});
+
+/* files */
+function disk(){P.f=P.f??"Ben,95\nCho,140\n";$("fDisk").textContent=P.f||"(empty file)"}
+const line=()=>`${($("fName").value.trim()||"Anon").replace(/[,\n]/g,"").slice(0,10)},${parseInt($("fScore").value)||0}\n`;
+$("fApp").addEventListener("click",()=>{if(P.f.split("\n").length>10){$("fOut").textContent="The demo file is full. Use Write to start fresh.";return}P.f+=line();disk();$("fOut").textContent=`open("scores.txt", "a") → added one line to the end.`});
+$("fWrite").addEventListener("click",()=>{P.f=line();disk();$("fOut").textContent=`open("scores.txt", "w") → the old contents were wiped, then one line written. Easy to lose data by mistake!`});
+$("fRead").addEventListener("click",()=>{const rows=P.f.trim().split("\n").filter(Boolean);if(!rows.length){$("fOut").textContent="The file is empty.";return}const best=rows.map(r=>r.split(",")).sort((a,b)=>b[1]-a[1])[0];$("fOut").textContent=`open("scores.txt", "r") → read ${rows.length} line${rows.length>1?"s":""}.\nHigh score: ${best[0]} with ${best[1]}.`});
+
+SITE.boot(()=>{pets();$("sIn").value=P.s??"COMPUTER";if(P.sa){$("s0").value=P.sa[0];$("s1").value=P.sa[1]}str();hist();disk()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

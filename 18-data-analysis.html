@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data analysis</title>
+<meta name="claude:search" content="Topic 20 of a beginner computer science course on data analysis, with a plain-language glossary. You follow the analysis process, clean a messy table, calculate mean, median and mode, group cafe sales into bar charts, change histogram bins, test correlation on a scatter plot, spot a misleading chart, take random samples, and finish with a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.chart{color-scheme:light;color:var(--ink);width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.chart text{font:12px Figtree,system-ui,sans-serif;fill:var(--soft)}
+.stage .chart{border-color:var(--edge)}
+.flow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.flow div{border:1px solid var(--edge);border-radius:10px;padding:8px 4px;text-align:center;font:600 13px/1.25 Figtree,sans-serif;color:#dfe6ff}
+.flow div.on{background:var(--hi);border-color:var(--hi);color:#0b0d14}
+@media(max-width:600px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tblwrap{overflow-x:auto}
+td.bad{background:#fde0dc;color:#a3200f;font-weight:600}
+td.fixed{background:#d8f5dc;color:#0b6b22}
+tr.gone td{text-decoration:line-through;opacity:.45}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.dots span{background:var(--pale);border-radius:8px;padding:4px 8px;font-weight:600;font-size:14px}
+label.sel{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
+#etFlow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.et{border:1px solid var(--edge);border-radius:12px;padding:10px;background:var(--card);font-size:14px}
+.et b{display:block;font-size:17px}
+.et.h{background:var(--hi);color:#15161c}.et.d{background:var(--fill);color:#fff}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="building">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag">Computer science from scratch · Topic 20 of 25</div>
+<h1>Data analysis</h1>
+<p>Every app, shop and hospital collects data: sales, clicks, temperatures, test results. On its own, a big table of numbers tells you very little. <b>Data analysis</b> is the craft of turning raw data into answers you can trust, and then into decisions.</p>
+<p>All through this page you'll analyse three weeks of sales from a small café. Here's its first question: <b>does the weather change what people buy?</b></p>
+</div>
+<div class="stage">
+<p style="margin:0 0 6px;color:#dfe6ff;font-weight:600">Average sales per day, by weather</p>
+<svg class="chart" id="heroChart" viewBox="0 0 400 220" role="img" aria-label="Bar chart of average iced drinks and hot coffees sold by weather"></svg>
+<div class="row" style="margin-top:10px" id="heroPick"><button data-m="iced" class="on">Iced drinks</button><button data-m="coffee">Hot coffees</button><button data-m="cakes">Cakes</button></div>
+<p id="heroMsg" style="color:#dfe6ff;margin-top:8px"></p>
+</div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#process">The process</a><a href="#data">What data looks like</a><a href="#clean">Cleaning</a><a href="#summary">Summaries</a><a href="#group">Group and compare</a><a href="#dist">Distributions</a><a href="#charts">Choosing a chart</a><a href="#corr">Correlation</a><a href="#lies">Misleading charts</a><a href="#sample">Samples</a><a href="#tools">Tools and jobs</a><a href="#pipe">Pipelines and warehouses</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="process"><div class="in">
+<h2>The data analysis process</h2>
+<div class="two">
+<div>
+<p>Analysts follow roughly the same seven steps, whether the data is 20 rows in a spreadsheet or billions of rows in the cloud (topic 16). The most important step is the first: a clear <b>question</b>. "Look at the data and find something interesting" usually finds nothing useful.</p>
+<p>The steps loop: an answer often raises a new question. Step through how the café owner used it.</p>
+</div>
+<div class="stage">
+<div class="flow" id="prFlow"></div>
+<div id="prStep"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="data"><div class="in">
+<h2>What data looks like</h2>
+<div class="two">
+<div>
+<p>Most data you'll analyse is a <a class="term" data-g="table">table</a>, also called a <a class="term" data-g="dataset">dataset</a>. Each <b>row</b> is one thing you recorded (one day, one customer, one sale). Each <b>column</b> is one fact about it, also called a <a class="term" data-g="variable">variable</a>.</p>
+<p>Columns come in two main kinds:</p>
+<ul>
+<li><b>Numbers</b> (quantitative): temperature, sales, age. You can add them up and average them.</li>
+<li><b>Categories</b> (qualitative): weather, day of the week, city. You count them and group by them.</li>
+</ul>
+<p>Data usually arrives as a spreadsheet, a CSV or JSON file (topic 14), or from a database with SQL (topic 15).</p>
+</div>
+<div>
+<p style="font-weight:600;margin:0 0 6px">The café's data (first 7 of 21 days)</p>
+<div class="tblwrap"><table id="rawTbl"></table></div>
+<p class="muted">The numbers are made up for this lesson, but the patterns are realistic.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="clean"><div class="in">
+<h2>Cleaning: the step that takes the longest</h2>
+<p>Real data is messy. People mistype, forms get submitted twice, and someone types pence into a pounds column. Analysts often say most of their time goes on <a class="term" data-g="cleaning">cleaning</a>. If you skip it, every answer afterwards is wrong: "garbage in, garbage out".</p>
+<div class="two">
+<div>
+<p><b>Try it:</b> here's a survey of café customers. Watch the summary numbers under the table change as you fix each problem. The careless calculation treats blanks and "N/A" as 0, which is a common spreadsheet mistake.</p>
+<div class="row" id="clBtns">
+<button data-f="dup">Remove duplicates</button>
+<button data-f="text">Tidy the text</button>
+<button data-f="bad">Fix impossible values</button>
+<button data-f="miss">Handle missing values</button>
+<button data-f="reset">Start over</button>
+</div>
+<p class="msg" id="clMsg" aria-live="polite"></p>
+</div>
+<div>
+<div class="tblwrap"><table id="clTbl"></table></div>
+<div class="big" id="clSum"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="summary"><div class="in">
+<h2>Summaries: describing data in a few numbers</h2>
+<div class="two">
+<div>
+<p><a class="term" data-g="desc">Descriptive statistics</a> squeeze a column into a few numbers you can talk about:</p>
+<ul>
+<li><a class="term" data-g="mean">Mean</a>: add everything up, divide by how many. The usual "average".</li>
+<li><a class="term" data-g="median">Median</a>: sort the values and take the middle one. Not pulled around by extreme values.</li>
+<li><a class="term" data-g="mode">Mode</a>: the value that appears most often. Works for categories too ("most popular cake").</li>
+<li><b>Range</b>: biggest minus smallest. A quick idea of <a class="term" data-g="spread">spread</a>.</li>
+</ul>
+<p>When mean and median are far apart, there are <a class="term" data-g="outlier">outliers</a> or the data is lopsided. Topic 21 has a demo of a billionaire walking into a café.</p>
+<p><b>Try it:</b> type any numbers separated by commas. Try adding one huge number.</p>
+</div>
+<div class="panel">
+<label class="sel" for="smIn">Your numbers</label>
+<input id="smIn" style="width:100%" value="4, 7, 7, 8, 9, 10, 12" autocomplete="off">
+<div class="big" id="smOut"></div>
+<p class="msg" id="smMsg" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="group"><div class="in">
+<h2>Group and compare</h2>
+<div class="two">
+<div>
+<p>The most common move in all of data analysis: <b>split the rows into groups, then summarise each group</b>. "Total sales by day of the week." "Average spend by city." In a spreadsheet this is a <a class="term" data-g="pivot">pivot table</a>; in SQL it's <code>GROUP BY</code> (topic 15); in Python's pandas library it's <code>groupby</code>.</p>
+<p><b>Try it:</b> choose how to group the café's 21 days and what to measure. The code underneath does the same thing.</p>
+<div class="row">
+<label class="sel">Group by<select id="gBy"><option value="wd">Day of the week</option><option value="weather">Weather</option><option value="week">Week</option></select></label>
+<label class="sel">Measure<select id="gM"><option value="iced">Iced drinks</option><option value="coffee">Hot coffees</option><option value="cakes">Cakes</option></select></label>
+<label class="sel">Summary<select id="gAgg"><option value="avg">Average per day</option><option value="sum">Total</option></select></label>
+</div>
+<pre id="gCode" style="margin-top:12px;white-space:pre-wrap"></pre>
+</div>
+<div>
+<svg class="chart" id="gChart" viewBox="0 0 400 240" role="img" aria-label="Bar chart of the grouped result"></svg>
+<p class="msg" id="gMsg" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="dist"><div class="in">
+<h2>Distributions: the shape of the data</h2>
+<div class="two">
+<div>
+<p>A summary number hides a lot. A <a class="term" data-g="hist">histogram</a> shows the whole <a class="term" data-g="distribution">distribution</a>: it splits the values into ranges ("bins") and draws a bar for how many fall in each.</p>
+<p>Shapes to look for:</p>
+<ul>
+<li><b>Bell-shaped</b> (normal): most values near the middle, fewer at the edges. Heights of adults look like this.</li>
+<li><b>Skewed</b>: a long tail on one side. Incomes have a long tail to the right, which is why the mean is higher than the median.</li>
+<li><b>Two humps</b>: often two different groups mixed together, like weekdays and weekends.</li>
+</ul>
+<p><b>Try it:</b> change the bin width for the café's daily hot coffee sales. Too wide hides the shape; too narrow turns it into noise.</p>
+</div>
+<div class="panel">
+<div class="row" id="hBins"><button data-b="5">Bins of 5</button><button data-b="10" class="on">Bins of 10</button><button data-b="25">Bins of 25</button><button data-b="50">Bins of 50</button></div>
+<svg class="chart" id="hChart" viewBox="0 0 400 230" role="img" aria-label="Histogram of daily hot coffee sales" style="margin-top:10px"></svg>
+<p class="msg" id="hMsg" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="charts"><div class="in">
+<h2>Choosing the right chart</h2>
+<div class="cards">
+<div class="card"><h3>Bar chart</h3><p>Compare amounts across categories.</p><p class="eg">Sales by day of the week.</p></div>
+<div class="card"><h3>Line chart</h3><p>Show change over time. The line suggests one point leads to the next.</p><p class="eg">Daily sales over three weeks.</p></div>
+<div class="card"><h3>Scatter plot</h3><p>Show whether two number columns move together.</p><p class="eg">Temperature against iced drinks.</p></div>
+<div class="card"><h3>Histogram</h3><p>Show how one number column is spread out.</p><p class="eg">How many days sold 100–110 coffees.</p></div>
+<div class="card"><h3>Pie chart</h3><p>Parts of one whole, and only with a few slices. People judge angles badly, so a bar chart is usually clearer.</p><p class="eg">Share of sales: coffee, tea, other.</p></div>
+<div class="card"><h3>Table</h3><p>When people need to look up exact values rather than see a pattern.</p><p class="eg">Prices list.</p></div>
+</div>
+<h3 style="margin-top:24px">Try it: pick the chart</h3>
+<div class="panel">
+<p id="cpQ" style="font-weight:600;margin-top:0"></p>
+<div class="pick" id="cpOpts"></div>
+<p class="msg" id="cpMsg" aria-live="polite"></p>
+<div class="row"><button id="cpNext" class="primary">Next question</button></div>
+</div>
+</div></section>
+
+<section class="band" id="corr"><div class="in">
+<h2>Correlation: do two things move together?</h2>
+<div class="two">
+<div>
+<p>A <a class="term" data-g="scatter">scatter plot</a> puts one column on each axis, with a dot per row. If the dots climb from left to right, the columns have a <b>positive</b> <a class="term" data-g="corr">correlation</a>; if they fall, it's <b>negative</b>; a shapeless cloud means little or none.</p>
+<p>The <b>correlation coefficient</b>, written <i>r</i>, puts a number on it: +1 is a perfect rising line, −1 a perfect falling line, 0 no straight-line link at all.</p>
+<div class="note"><b>Correlation is not causation.</b> Iced drinks and sunburn both rise with temperature. Selling iced drinks doesn't cause sunburn; the hot weather causes both. A hidden cause like this is called a <a class="term" data-g="confound">confounding variable</a>. To prove cause, you usually need an experiment, such as an A/B test, where you change one thing on purpose.</div>
+<p><b>Try it:</b> plot temperature against each product.</p>
+</div>
+<div class="panel">
+<div class="row" id="scPick"><button data-m="iced" class="on">Iced drinks</button><button data-m="coffee">Hot coffees</button><button data-m="cakes">Cakes</button></div>
+<svg class="chart" id="scChart" viewBox="0 0 400 260" role="img" aria-label="Scatter plot of temperature against sales" style="margin-top:10px"></svg>
+<p class="msg" id="scMsg" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="lies"><div class="in">
+<h2>How charts can mislead</h2>
+<div class="two">
+<div>
+<p>Charts are persuasive, which makes them easy to abuse, on purpose or by accident. Watch out for:</p>
+<ul>
+<li><b>A y-axis that doesn't start at zero</b> on a bar chart, making small differences look huge.</li>
+<li><b>Cherry-picked time ranges</b>: showing only the weeks that fit the story.</li>
+<li><b>Missing context</b>: "crime doubled" from 2 cases to 4.</li>
+<li><b>Totals instead of rates</b>: a big city has more of everything. Compare per person.</li>
+<li><b>Tiny samples</b>: "3 out of 4 customers agree" when you asked 4 people.</li>
+</ul>
+<p><b>Try it:</b> two cafés' average ratings out of 100. Toggle the axis.</p>
+</div>
+<div class="panel">
+<label class="chk" style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" id="lzZero" style="width:24px;min-height:24px"> Start the axis at zero (honest)</label>
+<svg class="chart" id="lzChart" viewBox="0 0 400 240" role="img" aria-label="Bar chart comparing two cafés' ratings" style="margin-top:10px"></svg>
+<p class="msg" id="lzMsg" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="sample"><div class="in">
+<h2>Samples: asking some people to learn about everyone</h2>
+<div class="two">
+<div>
+<p>You often can't ask every customer, so you ask a <a class="term" data-g="sample">sample</a> and use it to estimate the whole <b>population</b>. Two things decide whether that works:</p>
+<ul>
+<li><b>Size.</b> Small samples bounce around a lot. Bigger samples give steadier answers, though going from 1,000 to 2,000 people helps much less than going from 10 to 100.</li>
+<li><b>Fairness.</b> The sample must be picked at random. Asking only the morning customers, or only people who reply to an online poll, builds in <a class="term" data-g="sbias">sampling bias</a>, and no amount of size fixes that.</li>
+</ul>
+<p><b>Try it:</b> in this pretend town of 10,000 people, exactly 37% like pineapple on pizza. Take random samples and see how close each estimate gets.</p>
+</div>
+<div class="panel">
+<div class="row" id="saSize"><button data-n="10" class="on">Ask 10</button><button data-n="100">Ask 100</button><button data-n="1000">Ask 1,000</button></div>
+<div class="row" style="margin-top:8px"><button class="primary" id="saGo">Take a sample</button><button id="saClear">Clear</button></div>
+<svg class="chart" id="saChart" viewBox="0 0 400 120" role="img" aria-label="Dot plot of sample estimates against the true 37 percent" style="margin-top:10px"></svg>
+<p class="msg" id="saMsg" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="tools"><div class="in">
+<h2>Tools and jobs</h2>
+<div class="cards">
+<div class="card"><h3>Spreadsheets</h3><p>Excel and Google Sheets: sorting, filtering, formulas like <code>=AVERAGE(B2:B22)</code>, pivot tables and charts. Where most people start, and still used everywhere.</p></div>
+<div class="card"><h3>SQL</h3><p>Asks databases for exactly the rows and summaries you need (topic 15). Probably the most requested skill in analyst job adverts.</p></div>
+<div class="card"><h3>Python</h3><p>The pandas library for tables, and matplotlib or seaborn for charts. Handles data far too big for a spreadsheet, and makes the work repeatable.</p></div>
+<div class="card"><h3>R</h3><p>A language built by statisticians, popular in research and universities.</p></div>
+<div class="card"><h3>Dashboards (BI tools)</h3><p>Power BI, Tableau and Data Studio connect to data and build <a class="term" data-g="dash">dashboards</a> that update themselves.</p></div>
+<div class="card"><h3>Notebooks</h3><p>Jupyter notebooks mix code, charts and notes in one document, so others can follow your reasoning.</p></div>
+</div>
+<pre style="margin-top:18px"><span class="c"># The café analysis in Python with pandas</span>
+import pandas as pd
+cafe = pd.read_csv("cafe.csv")              <span class="c"># load the table</span>
+cafe = cafe.drop_duplicates().dropna()      <span class="c"># basic cleaning</span>
+print(cafe["coffee"].mean(), cafe["coffee"].median())
+print(cafe.groupby("weather")["iced"].mean())   <span class="c"># group and compare</span>
+print(cafe["temp"].corr(cafe["iced"]))           <span class="c"># correlation r</span></pre>
+<div class="cards">
+<div class="card"><h3>Data analyst</h3><p>Answers business questions with SQL, spreadsheets and dashboards, and explains the results to people who aren't technical.</p></div>
+<div class="card"><h3>Data scientist</h3><p>More statistics and programming: experiments, predictions and machine learning models (topic 21).</p></div>
+<div class="card"><h3>Data engineer</h3><p>Builds the pipelines that collect, clean and store data so analysts can use it.</p></div>
+</div>
+<div class="note" style="margin-top:16px"><b>Data is about people.</b> Customer data must be kept secure (topic 17), used only for what people agreed to, and analysed fairly. Topic 25 looks at privacy and bias in depth.</div>
+</div></section>
+
+<section class="band" id="pipe"><div class="in">
+<h2>At work: pipelines and data warehouses</h2>
+<div class="two">
+<div>
+<p>In a real company, the data you need is spread over many systems: the website, the tills, the CRM (topic 19). Asking the live shop database a huge question could slow it down for customers.</p>
+<p>So companies copy the data into a <a class="term" href="#words" data-g="wh">data warehouse</a>: a separate database built for big questions, with years of history. The set of steps that moves it there is a <a class="term" href="#words" data-g="etl">data pipeline</a>, often started by a scheduled job at night (topic 16).</p>
+<div id="etStep"></div>
+</div>
+<div>
+<div id="etFlow"></div>
+<div class="scroll"><table style="margin-top:12px" id="etT"></table></div>
+</div>
+</div>
+<div class="note"><b>When yesterday's number looks wrong, check the pipeline first.</b> Did the job run? Did a source change a column's name? Good pipelines count the rows going in and coming out, and warn someone if they don't match.</div>
+<p class="src">Source: <a href="https://cloud.google.com/learn/what-is-a-data-warehouse">Google Cloud, what is a data warehouse</a>.</p>
+</div></section>
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"18-data-analysis.html",
+gl:[
+ ["dataset","Dataset","A collection of data about one subject, usually a table.","A notebook of observations.","Three weeks of café sales."],
+ ["table","Table","Data arranged in rows (one per thing) and columns (one per fact).","A school register.","One row per day, one column per product."],
+ ["variable","Variable (column)","One measured fact about each row. Not quite the same as a programming variable.","One question on a form.","Temperature, weather, sales."],
+ ["cleaning","Data cleaning","Finding and fixing errors, duplicates, gaps and inconsistent formats before analysing.","Washing vegetables before cooking.","Changing \"londn\" to \"London\"."],
+ ["missing","Missing value","A blank or unknown entry.","A question someone skipped.","An empty age box, \"N/A\"."],
+ ["outlier","Outlier","A value far away from the rest. Could be a mistake, or something real and important.","A giraffe in a class photo.","An age of 230, or one huge order."],
+ ["desc","Descriptive statistics","Numbers that summarise data: averages, spread, counts.","A film's star rating summarising many reviews.","Mean, median, range."],
+ ["mean","Mean","Total divided by how many. The usual average.","Sharing the pizza equally.","Mean of 2, 4, 9 is 5."],
+ ["median","Median","The middle value once sorted.","The middle person in a height line-up.","Median of 2, 4, 9 is 4."],
+ ["mode","Mode","The most common value.","The most popular answer.","Mode of 3, 5, 5, 8 is 5."],
+ ["spread","Spread","How far values are scattered. Measured by range or standard deviation.","How far apart darts land.","Small spread: consistent sales."],
+ ["distribution","Distribution","How values are spread across the possible range.","The shape a pile of sand makes.","Bell-shaped, skewed, two humps."],
+ ["hist","Histogram","A bar chart of how many values fall into each range (bin).","Sorting coins into jars by year.","Days with 90 to 99 coffees: 3."],
+ ["pivot","Pivot table / group by","Splitting rows into groups and summarising each one.","Sorting receipts into piles by day and adding each pile.","Average sales by weather."],
+ ["scatter","Scatter plot","A chart with one dot per row, using two number columns as x and y.","Pins on a map.","Temperature against iced drinks."],
+ ["corr","Correlation","How strongly two things rise or fall together, from −1 to +1.","Two dancers moving in step.","Temperature and iced drinks: strong positive."],
+ ["confound","Confounding variable","A hidden third thing that causes both things you're comparing.","Hot weather behind both ice cream and sunburn.","Age behind both grey hair and reading glasses."],
+ ["sample","Sample","A smaller group chosen to represent a whole population.","Tasting one spoonful of soup.","Surveying 1,000 voters."],
+ ["sbias","Sampling bias","When the sample doesn't fairly represent the population.","Tasting only the top of an unstirred soup.","An online poll only of people who follow you."],
+ ["dash","Dashboard","A screen of charts and key numbers that updates automatically.","A car dashboard.","Today's sales, orders and stock."],
+ ["etl","Data pipeline (ETL)","Steps that copy data out of systems, tidy it, and load it somewhere else. ETL stands for extract, transform, load.","A kitchen: collect the vegetables, wash and chop them, put them in the fridge.","A nightly job that copies sales into the warehouse."],
+ ["wh","Data warehouse","A separate database that collects data from many systems for reports and analysis.","A library with copies from many offices, so nobody disturbs the offices.","Snowflake, BigQuery, Amazon Redshift."]
+],
+quiz:[
+["What's the most important first step in data analysis?",["Making a chart","A clear question","Buying software","Deleting outliers"],1,"Without a clear question, you won't know what to look for."],
+["Why do analysts clean data?",["To make files smaller","Because errors and duplicates make every later answer wrong","It's required by law","To add colour"],1,"Garbage in, garbage out."],
+["Values: 2, 3, 3, 4, 100. Which is the median?",["3","22.4","100","4"],0,"Sorted, the middle value is 3. The mean (22.4) is dragged up by the 100."],
+["Which average is least affected by one huge value?",["Mean","Median","Total","Maximum"],1,"The median only cares about the middle position."],
+["Which chart is best for showing sales over three weeks?",["Pie chart","Line chart","Histogram","Table of colours"],1,"Line charts show change over time."],
+["Which chart shows whether two number columns move together?",["Scatter plot","Pie chart","Bar chart","Histogram"],0,"One dot per row, one column on each axis."],
+["A correlation coefficient of −0.9 means…",["No link","As one goes up, the other strongly goes down","One causes the other","An error"],1,"Close to −1 is a strong falling pattern."],
+["Iced drinks and sunburn rise together. Why?",["Iced drinks cause sunburn","Sunburn makes people thirsty for iced drinks only","A third thing, hot weather, causes both","It's random"],2,"A confounding variable. Correlation is not causation."],
+["What is a pivot table (or GROUP BY) used for?",["Rotating a picture","Summarising data group by group","Encrypting data","Drawing pie charts only"],1,"Split, then summarise each group."],
+["A bar chart's y-axis starts at 95 instead of 0. What's the danger?",["None","Small differences look huge","It uses more ink","Values become negative"],1,"Bar length should be proportional to the value."],
+["An online poll of your followers says 90% love your app. The problem?",["Sample too big","Sampling bias: followers aren't a fair sample of everyone","Polls are illegal","Percentages can't be used"],1,"Random samples are needed to represent a population."],
+["Which tool is used to ask a database for grouped results?",["SQL","CSS","HTML","A firewall"],0,"For example: SELECT weather, AVG(iced) FROM cafe GROUP BY weather."],
+["Why not run a huge report on the shop's live database?",["It could slow the shop down for customers","Live databases have no data","Reports must be on paper","It's against copyright"],0,"A warehouse is a separate copy, so big questions don't disturb the shop."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,st,stepper}=SITE;const P=st.p;
+/* ---- café data ---- */
+const WD=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const TEMP=[12,14,15,13,18,22,24,21,19,16,14,17,23,26,27,25,20,18,15,13,16];
+const N1=[3,-4,2,-1,5,-3,1,-2,4,0,-5,2,-1,3,-4,1,2,-3,0,4,-2];
+const N2=[-6,4,-2,7,0,5,-8,3,-4,6,1,-5,2,-3,8,-1,4,-7,2,-2,5];
+const N3=[2,-3,4,0,-2,5,-4,1,3,-1,-2,4,0,-5,2,3,-3,1,-1,2,0];
+const DAYS=TEMP.map((t,i)=>{const w=i%7,we=w>=5?1:0;return{day:i+1,wd:WD[w],week:"Week "+(Math.floor(i/7)+1),temp:t,weather:t<=14?"Rainy":t<=19?"Cloudy":"Sunny",
+ iced:Math.max(0,Math.round(4*t-30+we*12+N1[i])),coffee:Math.round(150-2.5*t+we*25+N2[i]),cakes:Math.round(38+we*22+N3[i]*2)}});
+const NAMES={iced:"iced drinks",coffee:"hot coffees",cakes:"cakes"};
+const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+/* bar chart helper */
+function bars(svg,labels,vals,opt={}){const W=400,H=opt.h||220,L=44,B=34,T=14,R=10;const raw=Math.max(...vals)*1.15||1,pw=10**Math.floor(Math.log10(raw)),max=opt.max??Math.ceil(raw/pw*2)/2*pw,min=opt.min??0;
+ const bw=(W-L-R)/labels.length;let g=`<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#9aa3b8"/>`;
+ for(let k=0;k<=4;k++){const v=min+(max-min)*k/4,y=H-B-(H-B-T)*k/4;g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#e3e7f2"/><text x="${L-6}" y="${y+4}" text-anchor="end">${Math.round(v*10)/10}</text>`}
+ vals.forEach((v,i)=>{const h=Math.max(0,(H-B-T)*(v-min)/(max-min)),x=L+i*bw+bw*.15;g+=`<rect x="${x}" y="${H-B-h}" width="${bw*.7}" height="${h}" rx="4" fill="${opt.color||"#1240e0"}"/><text x="${x+bw*.35}" y="${H-B-h-4}" text-anchor="middle" style="font-weight:600">${Math.round(v*10)/10}</text><text x="${x+bw*.35}" y="${H-B+16}" text-anchor="middle">${esc(labels[i])}</text>`});
+ $(svg).innerHTML=g}
+function groupBy(key,m,agg){const gs={};DAYS.forEach(d=>(gs[d[key]]=gs[d[key]]||[]).push(d[m]));const order=key=="wd"?WD:key=="weather"?["Rainy","Cloudy","Sunny"]:Object.keys(gs);
+ const labs=order.filter(k=>gs[k]);return[labs,labs.map(k=>agg=="sum"?gs[k].reduce((a,b)=>a+b,0):avg(gs[k]))]}
+/* hero */
+function hero(){const m=P.hm||"iced";document.querySelectorAll("#heroPick button").forEach(b=>b.classList.toggle("on",b.dataset.m==m));const[l,v]=groupBy("weather",m,"avg");bars("heroChart",l,v,{color:"#f2b705"});
+ $("heroMsg").textContent=m=="iced"?"Sunny days sell several times more iced drinks than rainy ones.":m=="coffee"?"Hot coffee goes the other way: more on cold, rainy days.":"Cakes barely change with the weather. They depend on the day of the week instead (try it in Group and compare).";
+ document.querySelectorAll("#heroChart text").forEach(t=>t.style.fill="#3a4256")}
+$("heroPick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;P.hm=b.dataset.m;hero()});
+/* process */
+const PR=["Ask","Collect","Clean","Explore","Analyse","Share","Act"];
+const PRS=[
+ {t:"<b>1. Ask.</b> A clear, answerable question. The owner asks: \"Should I stock more iced drinks on hot days, and how many?\""},
+ {t:"<b>2. Collect.</b> Gather the data that answers it: daily sales from the till, plus the temperature from a weather website for each day."},
+ {t:"<b>3. Clean.</b> Fix problems: two days were entered twice, one temperature was missing, and product names were spelled three different ways."},
+ {t:"<b>4. Explore.</b> Look before calculating: sort, filter, quick charts. A scatter plot shows iced drinks clearly rising with temperature."},
+ {t:"<b>5. Analyse.</b> Measure it: on average, each extra degree sells about 4 more iced drinks. Weekends add about 12."},
+ {t:"<b>6. Share.</b> Explain it simply to the person who decides: one clear chart and one sentence. \"Order 30 more iced drinks when the forecast is over 20°C.\""},
+ {t:"<b>7. Act, then check.</b> The café changes its orders, and keeps collecting data to see if waste goes down. That raises the next question, and the loop starts again."}];
+stepper("prStep",PRS,(k,i)=>{$("prFlow").innerHTML=PR.map((p,j)=>`<div class="${j==i?"on":""}">${j+1}. ${p}</div>`).join("")});
+/* raw table */
+$("rawTbl").innerHTML="<tr><th>Day</th><th>Weekday</th><th>Temp °C</th><th>Weather</th><th>Iced</th><th>Coffee</th><th>Cakes</th></tr>"+DAYS.slice(0,7).map(d=>`<tr><td>${d.day}</td><td>${d.wd}</td><td>${d.temp}</td><td>${d.weather}</td><td>${d.iced}</td><td>${d.coffee}</td><td>${d.cakes}</td></tr>`).join("");
+/* cleaning */
+const CL0=[["Ana","London","34","12.50"],["Ben","london ","28","9.00"],["Chi","Londn","41","15.00"],["Dee","Leeds","","8.50"],["Ben","london ","28","9.00"],["Eli","Leeds","230","11.00"],["Fay","Leeds","25","1150"],["Gus","York","37","N/A"]];
+function clean(){P.cl=P.cl||{};const f=P.cl;const rows=CL0.map((r,i)=>{let[n,c,a,s]=r;const cell=(v,bad,fixed)=>({v,bad,fixed});
+  const dup=i==4;const tc=c.trim()!=c||c=="london "||c=="Londn";const ci=f.text&&tc?cell("London",0,1):cell(c,tc&&!f.text,0);
+  let ai=cell(a,a===""&&!f.miss||a=="230"&&!f.bad,0);if(a=="230"&&f.bad)ai=cell("(blank)",0,1);if(a===""&&f.miss)ai=cell("(skip)",0,1);if(a=="230"&&f.bad&&f.miss)ai=cell("(skip)",0,1);
+  let si=cell(s,s=="1150"&&!f.bad||s=="N/A"&&!f.miss,0);if(s=="1150"&&f.bad)si=cell("11.50",0,1);if(s=="N/A"&&f.miss)si=cell("(skip)",0,1);
+  return{dup,cells:[cell(n,dup&&!f.dup,0),ci,ai,si],gone:dup&&f.dup}});
+ $("clTbl").innerHTML="<tr><th>Name</th><th>City</th><th>Age</th><th>Spend £</th></tr>"+rows.map(r=>`<tr class="${r.gone?"gone":""}">${r.cells.map(c=>`<td class="${c.bad?"bad":c.fixed?"fixed":""}">${esc(c.v)}</td>`).join("")}</tr>`).join("");
+ const live=rows.filter(r=>!r.gone);const num=(v,skipOk)=>{if(v=="(skip)"||v=="(blank)")return null;const x=parseFloat(v);return isNaN(x)?0:x};
+ const ages=live.map(r=>num(r.cells[2].v)).filter(x=>x!==null),sp=live.map(r=>num(r.cells[3].v)).filter(x=>x!==null);
+ const cities=new Set(live.map(r=>r.cells[1].v));
+ $("clSum").innerHTML=`<div><b>${live.length}</b><span>customers</span></div><div><b>${avg(ages).toFixed(1)}</b><span>average age</span></div><div><b>£${avg(sp).toFixed(2)}</b><span>average spend</span></div><div><b>${cities.size}</b><span>different cities</span></div>`;
+ const done=["dup","text","bad","miss"].filter(k=>f[k]).length;
+ if(done==4)$("clMsg").innerHTML='<span class="ok">Clean.</span> 7 real customers, 3 cities, average age 33 and average spend about £11.25. Compare that with the nonsense at the start: an average spend of over £150.'}
+const CLM={dup:"Ben's row appeared twice (a form submitted twice). Counting him twice skews every total.",text:'"london ", "london" with a space and the typo "Londn" all mean London. Without tidying, a computer counts them as different cities.',bad:"An age of 230 is impossible, so it's set to blank rather than guessed. 1150 was typed in pence: it's £11.50. Always ask where an odd value came from before changing it.",miss:"Blanks and \"N/A\" are now skipped instead of being counted as 0. Never invent a value just to fill a gap; if you must fill one, say so."};
+$("clBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.f;if(k=="reset"){P.cl={};$("clMsg").textContent="";clean();return}P.cl[k]=1;$("clMsg").textContent=CLM[k];clean()});
+/* summaries */
+function summ(){const v=$("smIn").value.split(/[,\s]+/).map(Number).filter(x=>x===x&&isFinite(x)&&String(x)!=="");const raw=$("smIn").value.split(/[,\s]+/).filter(Boolean).map(Number).filter(x=>!isNaN(x));
+ if(!raw.length){$("smOut").innerHTML="";$("smMsg").textContent="Type some numbers, like 3, 5, 8.";return}
+ const s=raw.slice().sort((a,b)=>a-b),n=s.length,mean=avg(s),med=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;const c={};s.forEach(x=>c[x]=(c[x]||0)+1);const top=Math.max(...Object.values(c));const modes=Object.keys(c).filter(k=>c[k]==top);
+ const r=x=>Math.round(x*100)/100;
+ $("smOut").innerHTML=`<div><b>${r(mean)}</b><span>mean</span></div><div><b>${r(med)}</b><span>median</span></div><div><b>${top==1?"none":modes.join(", ")}</b><span>mode${top==1?" (all appear once)":""}</span></div><div><b>${r(s[n-1]-s[0])}</b><span>range (${r(s[0])} to ${r(s[n-1])})</span></div>`;
+ const gap=Math.abs(mean-med)/(Math.abs(med)||1);$("smMsg").textContent=gap>.25?"The mean and median are far apart: an outlier or a long tail is pulling the mean. The median describes a typical value better here.":"Mean and median are close, so the data is fairly balanced."}
+$("smIn").addEventListener("input",()=>{P.sm=$("smIn").value;summ()});
+/* group */
+function grp(){const k=$("gBy").value,m=$("gM").value,a=$("gAgg").value;P.g=[k,m,a];const[l,v]=groupBy(k,m,a);bars("gChart",l,v,{h:240});
+ const col={wd:"weekday",weather:"weather",week:"week"}[k];
+ $("gCode").innerHTML=`<span class="c">-- SQL (topic 15)</span>\nSELECT ${col}, ${a=="sum"?"SUM":"AVG"}(${m}) FROM cafe GROUP BY ${col};\n\n<span class="c"># Python with pandas</span>\ncafe.groupby("${col}")["${m}"].${a=="sum"?"sum":"mean"}()`;
+ const i=v.indexOf(Math.max(...v)),j=v.indexOf(Math.min(...v));
+ $("gMsg").textContent=`Highest: ${l[i]} (${Math.round(v[i]*10)/10}). Lowest: ${l[j]} (${Math.round(v[j]*10)/10}).`+(k=="weather"&&a=="sum"?" Careful: totals depend on how many days had each weather. Averages are fairer here.":"")+(k=="wd"&&m=="cakes"?" Cakes are driven by weekends, not weather.":"")}
+["gBy","gM","gAgg"].forEach(id=>$(id).addEventListener("change",grp));
+/* histogram */
+function hist(){const bw=P.hb||10;document.querySelectorAll("#hBins button").forEach(b=>b.classList.toggle("on",+b.dataset.b==bw));const v=DAYS.map(d=>d.coffee);const lo=Math.floor(Math.min(...v)/bw)*bw,hi=Math.ceil((Math.max(...v)+1)/bw)*bw;
+ const labs=[],cnt=[];for(let x=lo;x<hi;x+=bw){labs.push(bw>=10?`${x}–${x+bw-1}`:`${x}`);cnt.push(v.filter(y=>y>=x&&y<x+bw).length)}
+ bars("hChart",labs,cnt,{h:230,max:Math.max(...cnt)+1});if(labs.length>8)document.querySelectorAll("#hChart text").forEach(t=>{if(+t.getAttribute("y")>200)t.style.fontSize="9px"});
+ $("hMsg").textContent=bw==50?"Bins of 50: just two bars. The shape is hidden.":bw==5?"Bins of 5: lots of tiny bars with gaps. It's hard to see any pattern; this is mostly noise.":bw==25?"Bins of 25: a rough shape appears, but detail is lost.":"Bins of 10: you can see most days sell around 100–130, with a cluster of busier cold weekend days above that."}
+$("hBins").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;P.hb=+b.dataset.b;hist()});
+/* chart picker */
+const CP=[["How did website visitors change each month this year?","Line chart"],["Which of 5 cafés sold the most cakes last week?","Bar chart"],["Do taller people have bigger shoe sizes?","Scatter plot"],["How are exam marks spread out across 300 students?","Histogram"],["What share of a £100 budget goes to rent, food and fun?","Pie chart"]];
+const CPO=["Bar chart","Line chart","Scatter plot","Histogram","Pie chart"];
+function cpick(){const i=(P.cp||0)%CP.length;$("cpQ").textContent=`Question ${i+1} of ${CP.length}: ${CP[i][0]}`;$("cpOpts").innerHTML=CPO.map(o=>`<button data-o="${o}">${o}</button>`).join("");$("cpMsg").textContent=""}
+$("cpOpts").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=(P.cp||0)%CP.length,ok=b.dataset.o==CP[i][1];
+ $("cpMsg").innerHTML=ok?`<span class="ok">Right.</span> `+{"Line chart":"Change over time.","Bar chart":"Comparing amounts across categories.","Scatter plot":"Two number columns: do they move together?","Histogram":"The spread of one number column.","Pie chart":"Parts of one whole, with only three slices. (A bar chart would also work.)"}[CP[i][1]]:`<span class="no">Not quite.</span> Think about what the question compares, then try again.`});
+$("cpNext").addEventListener("click",()=>{P.cp=((P.cp||0)+1)%CP.length;cpick()});
+/* scatter */
+function scat(){const m=P.sm2||"iced";document.querySelectorAll("#scPick button").forEach(b=>b.classList.toggle("on",b.dataset.m==m));const xs=DAYS.map(d=>d.temp),ys=DAYS.map(d=>d[m]);
+ const W=400,H=260,L=44,B=36,T=12,R=26;const x0=10,x1=30,y0=0,y1=Math.max(...ys)*1.1;const X=x=>L+(W-L-R)*(x-x0)/(x1-x0),Y=y=>H-B-(H-B-T)*(y-y0)/(y1-y0);
+ let g=`<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#9aa3b8"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#9aa3b8"/>`;
+ for(let t=10;t<=30;t+=5)g+=`<text x="${X(t)}" y="${H-B+16}" text-anchor="middle">${t}°C</text>`;
+ for(let k=0;k<=4;k++){const v=y1*k/4;g+=`<text x="${L-6}" y="${Y(v)+4}" text-anchor="end">${Math.round(v)}</text>`}
+ g+=`<text x="${(W+L)/2}" y="${H-4}" text-anchor="middle">Temperature</text>`;
+ const mx=avg(xs),my=avg(ys);let sxy=0,sxx=0,syy=0;xs.forEach((x,i)=>{sxy+=(x-mx)*(ys[i]-my);sxx+=(x-mx)**2;syy+=(ys[i]-my)**2});const r=sxy/Math.sqrt(sxx*syy),b=sxy/sxx,a=my-b*mx;
+ g+=`<line x1="${X(x0)}" y1="${Y(Math.max(0,a+b*x0))}" x2="${X(x1)}" y2="${Y(a+b*x1)}" stroke="#f2b705" stroke-width="3" stroke-dasharray="6 4"/>`;
+ xs.forEach((x,i)=>g+=`<circle cx="${X(x)}" cy="${Y(ys[i])}" r="5.5" fill="#1240e0" fill-opacity=".75"/>`);$("scChart").innerHTML=g;
+ const rr=Math.round(r*100)/100,s=Math.abs(r)>.7?"strong":Math.abs(r)>.4?"moderate":Math.abs(r)>.2?"weak":"almost no";
+ $("scMsg").innerHTML=`<b>r = ${rr}</b>: ${s} ${Math.abs(r)>.2?(r>0?"positive":"negative"):""} correlation between temperature and ${NAMES[m]}. `+(m=="iced"?"Each extra degree goes with about "+Math.round(b*10)/10+" more iced drinks (the dashed trend line).":m=="coffee"?"Warmer days, fewer hot coffees.":"Cakes don't follow the temperature; there is only a weak link, with no clear pattern.")}
+$("scPick").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;P.sm2=b.dataset.m;scat()});
+/* misleading */
+function lz(){const z=$("lzZero").checked;P.lz=z;bars("lzChart",["Café A","Café B"],[96,98],{h:240,min:z?0:95,max:z?100:98.5,color:z?"#1240e0":"#c0392b"});
+ $("lzMsg").innerHTML=z?'<span class="ok">Honest.</span> 96 against 98: almost the same. Bars start at zero, so their lengths compare fairly.':'<span class="no">Misleading.</span> With the axis starting at 95, Café B\'s bar looks about three times as tall, but the real difference is 2 points out of 100.'}
+$("lzZero").addEventListener("change",lz);
+/* sampling */
+function saDraw(){const n=P.san||10;document.querySelectorAll("#saSize button").forEach(b=>b.classList.toggle("on",+b.dataset.n==n));const h=P.sah||[];const X=p=>20+360*p/100;
+ let g=`<line x1="20" y1="80" x2="380" y2="80" stroke="#9aa3b8"/>`;for(let p=0;p<=100;p+=20)g+=`<text x="${X(p)}" y="100" text-anchor="middle">${p}%</text>`;
+ g+=`<line x1="${X(37)}" y1="10" x2="${X(37)}" y2="84" stroke="#f2b705" stroke-width="3"/><text x="${X(37)+4}" y="18">true 37%</text>`;
+ const col={10:"#c0392b",100:"#1240e0",1000:"#0b6b22"};h.forEach(([nn,p],i)=>g+=`<circle cx="${X(p)}" cy="${30+(i%5)*10}" r="5" fill="${col[nn]}" fill-opacity=".8"/>`);$("saChart").innerHTML=g}
+$("saSize").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;P.san=+b.dataset.n;saDraw()});
+$("saGo").addEventListener("click",()=>{const n=P.san||10;let y=0;for(let i=0;i<n;i++)if(Math.random()<.37)y++;const p=Math.round(y/n*1000)/10;P.sah=[...(P.sah||[]),[n,p]].slice(-25);saDraw();
+ $("saMsg").textContent=`Asked ${n.toLocaleString()}: ${y} said yes, an estimate of ${p}% (off by ${Math.abs(Math.round((p-37)*10)/10)} points). `+(n==10?"Take several: small samples jump all over the place.":n==100?"Closer, but still wobbly by several points.":"Usually within about 3 points of the truth.")});
+$("saClear").addEventListener("click",()=>{P.sah=[];saDraw();$("saMsg").textContent=""});
+/* pipeline: website and till records become one table */
+const ET=[["Sources","Two systems"],["Extract","Copy it out"],["Transform","Make it match"],["Load","Into the warehouse"]];
+const R0=[["Website","2027-01-05","Latte","£3.20"],["Till","5/1/27","LATTE","3.20"],["Till","5/1/27","LATTE","3.20 (sent twice)"],["Till","6/1/27","Tea","2.10"]],R1=[["Website","2027-01-05","Latte","3.20"],["Till","2027-01-05","Latte","3.20"],["Till","2027-01-06","Tea","2.10"]];
+SITE.stepper("etStep",[{t:"<b>The sources.</b> The website and the till both record sales, each in its own way.",r:R0},{t:"<b>Extract.</b> Copy the new rows out of each system. Nothing is changed yet, so all the mess comes too.",r:R0},{t:"<b>Transform.</b> Write dates and names the same way, drop the row that was sent twice, and turn prices into plain numbers.",r:R1},{t:"<b>Load.</b> Add the clean rows to the warehouse. Reports and dashboards read from there: 2 lattes and 1 tea, £8.50.",r:R1}],(k,i)=>{$("etFlow").innerHTML=ET.map((e,j)=>`<div class="et${j==i?" h":j<i?" d":""}"><b>${e[0]}</b><span>${e[1]}</span></div>`).join("");$("etT").innerHTML="<tr><th>From</th><th>Date</th><th>Item</th><th>Price</th></tr>"+k.r.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")});
+
+SITE.boot(()=>{hero();clean();$("smIn").value=P.sm??"4, 7, 7, 8, 9, 10, 12";summ();if(P.g){[$("gBy").value,$("gM").value,$("gAgg").value]=P.g}grp();hist();cpick();scat();$("lzZero").checked=!!P.lz;lz();saDraw()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

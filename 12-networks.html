@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Networks and the internet</title>
+<meta name="claude:search" content="Topic 12 of a beginner computer science course on networks and the internet, with a plain-language glossary. You follow a web page request step by step from phone to router to DNS to server, take apart a web address, split a message into packets that arrive out of order and get rebuilt, look up domain names, meet HTTP status codes, and see why distance adds delay, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+svg.net{width:100%;height:auto;display:block}
+.nd rect{fill:#fff;stroke:#fff;stroke-width:2;transition:fill .3s}
+.nd text{font:700 15px Gabarito,Figtree,sans-serif;fill:#0b0d14;text-anchor:middle}
+.nd text.sm{font:400 12px Figtree,sans-serif}
+.nd.h rect{fill:var(--hi)}
+.ln{stroke:#9fb3ff;stroke-width:3;stroke-dasharray:6 6}
+.ln.h{stroke:var(--hi);stroke-width:5;stroke-dasharray:none}
+.pk{fill:var(--hi);stroke:#0b0d14;stroke-width:2;transition:cx .8s,cy .8s}
+.url{display:flex;flex-wrap:wrap;font:600 clamp(15px,2.6vw,20px) "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;margin:12px 0;gap:2px}
+.url span{padding:8px 6px;border-radius:8px;cursor:pointer;border:2px solid transparent;overflow-wrap:anywhere}
+.url span.h{background:var(--hi);color:#0b0d14}
+.u0{background:#dfe6ff;color:#0b0d14}.u1{background:#c9f0d8;color:#0b0d14}.u2{background:#ffe0d6;color:#0b0d14}.u3{background:#f0e0ff;color:#0b0d14}.u4{background:#fff3c4;color:#0b0d14}
+.pkts{display:flex;flex-wrap:wrap;gap:8px;min-height:70px;margin:10px 0;padding:8px;border:2px dashed var(--line);border-radius:12px}
+.pkt{border:1px solid var(--edge);border-radius:10px;padding:6px 10px;background:var(--card);font-weight:600}
+.pkt small{display:block;font-size:12px;color:var(--soft)}
+.pkt.lost{opacity:.3;text-decoration:line-through}
+.codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.codes button{text-align:left;display:block;width:100%}
+.codes b{font:700 24px Gabarito,Figtree,sans-serif;display:block}
+.layers{display:grid;gap:6px}
+.layers div{border:1px solid var(--edge);border-radius:12px;padding:10px 14px;background:var(--card);display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px}
+.layers div b{font-family:Gabarito,Figtree,sans-serif;color:var(--blue)}
+@media(max-width:600px){.layers div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="connected">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag">Computer science from scratch · Topic 12 of 25</div>
+<h1>Networks and the internet</h1>
+<p>A <a class="term" href="#words" data-g="network">network</a> is two or more computers connected so they can share data. The <b>internet</b> is a network of networks: millions of them, joined together, all following the same rules.</p>
+<p>Press <b>Next step</b> to follow what happens in the second after you type a web address on your phone.</p>
+</div>
+<div class="stage">
+<svg class="net" id="heroNet" viewBox="0 0 600 300" role="img" aria-label="Path from phone to web server"></svg>
+<div id="heroStep"></div>
+</div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#kinds">Kinds of network</a><a href="#ip">IP addresses</a><a href="#packets">Packets</a><a href="#dns">DNS</a><a href="#url">Web addresses</a><a href="#http">HTTP</a><a href="#layers">Layers</a><a href="#speed">Speed</a><a href="#wifi">Wi-Fi and mobile</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="kinds"><div class="in">
+<h2>From your living room to the whole planet</h2>
+<div class="cards">
+<div class="card"><h3>Home network (LAN)</h3><p>A Local Area Network joins the devices in one home, school or office. Your phone, laptop and smart TV talk to one box: the <a class="term" href="#words" data-g="router">router</a>.</p><p class="eg">Connected by Wi-Fi or by cables (Ethernet).</p></div>
+<div class="card"><h3>Your internet provider (ISP)</h3><p>Your router connects to an Internet Service Provider through fibre, cable, phone line or mobile signal. The ISP's network links to other big networks.</p><p class="eg">Comcast, BT, Vodafone, Jio and so on.</p></div>
+<div class="card"><h3>The internet backbone</h3><p>Huge networks of fibre-optic cable, including cables laid along the sea floor between continents, carry most of the world's traffic.</p><p class="eg">Hundreds of undersea cables link the continents.</p></div>
+<div class="card"><h3>Servers</h3><p>A <a class="term" href="#words" data-g="server">server</a> is a computer that waits for requests and answers them. Websites, email and apps live on servers, often in big buildings called data centres.</p><p class="eg">More on this in the Cloud topic.</p></div>
+</div>
+<div class="note"><b>The internet versus the web.</b> They're not the same thing. The internet is the network itself: the cables, routers and rules. The <b>World Wide Web</b> is one service that runs on it: pages and links you open in a browser. Email, video calls and online games also use the internet but aren't "the web".</div>
+</div></section>
+
+<section class="band" id="ip"><div class="in">
+<h2>IP addresses: every device needs an address</h2>
+<div class="two">
+<div>
+<p>To deliver a letter you need an address. To deliver data you need an <a class="term" href="#words" data-g="ip">IP address</a> (IP means Internet Protocol, the rule book for addressing).</p>
+<p>The classic kind, <b>IPv4</b>, is four numbers from 0 to 255 joined by dots, like <code>192.168.1.20</code>. Each number is one <b>byte</b> (8 bits, from topic 2), so there are 2³² ≈ 4.3 billion possible addresses. That's fewer than the number of devices online, so they ran out.</p>
+<p>The newer <b>IPv6</b> uses 128 bits, written in hexadecimal like <code>2001:db8::1</code>. That's about 3.4 × 10³⁸ addresses: enough to never run out.</p>
+<p>Your home devices get <b>private</b> addresses (often starting 192.168.) that only work inside your home. The router shares one <b>public</b> address with the outside world and keeps track of which reply belongs to which device.</p>
+</div>
+<div class="panel">
+<h3>Is this a valid IPv4 address?</h3>
+<div class="row"><input id="ipIn" value="192.168.1.20" aria-label="IP address" style="width:12em"><button class="primary" id="ipGo">Check</button></div>
+<p class="msg" id="ipMsg" aria-live="polite"></p>
+<div id="ipBits" style="font:14px 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="packets"><div class="in">
+<h2>Packets: big messages travel in small pieces</h2>
+<div class="two">
+<div>
+<p>Data isn't sent in one long stream. It's chopped into small <a class="term" href="#words" data-g="packet">packets</a>, usually up to about 1,500 bytes each. Each packet carries a label with where it's from, where it's going, and its number in the sequence.</p>
+<p>Packets can take <b>different routes</b> and arrive in the <b>wrong order</b>. Some can get lost. The receiving computer puts them back in order and asks again for any missing ones. This job is done by <a class="term" href="#words" data-g="tcp">TCP</a>.</p>
+<p>Why bother? If one road is jammed, packets go another way. And if one piece is lost, only that small piece is re-sent, not the whole file.</p>
+</div>
+<div class="panel">
+<label for="pkIn" class="muted">Message to send</label>
+<input id="pkIn" value="See you at the station at 6" style="width:100%">
+<div class="row" style="margin-top:10px"><button class="primary" id="pkSend">Send as packets</button><button id="pkFix">Receiver: put in order and resend lost</button></div>
+<p class="muted" style="margin-top:10px">Arrived, in arrival order:</p>
+<div class="pkts" id="pkArr"></div>
+<p class="msg" id="pkMsg" aria-live="polite"></p>
+</div>
+</div>
+<div class="note"><b>TCP versus UDP.</b> TCP checks every packet arrived and is in order: right for most web pages, email and files. (Many sites now use HTTP/3, which does similar careful checking on top of UDP.) <a class="term" href="#words" data-g="udp">UDP</a> just fires packets off with no checking. It's faster, so video calls and online games use it: a missing frame is better than a frozen screen waiting for it.</div>
+</div></section>
+
+<section class="band" id="dns"><div class="in">
+<h2>DNS: the internet's phone book</h2>
+<div class="two">
+<div>
+<p>People remember names like <code>wikipedia.org</code>. Computers need IP addresses. The <a class="term" href="#words" data-g="dns">Domain Name System</a> (DNS) translates one into the other.</p>
+<p>When you type a name, your device asks a DNS server, "what's the address for this name?". If it doesn't know, it asks other DNS servers in a chain, from the top-level ones (who handles <code>.org</code>?) down to the one in charge of that exact name. The answer is saved for a while (<b>cached</b>) so next time is instant.</p>
+<p class="muted">The addresses below are made-up examples from ranges reserved for documentation, not real lookups.</p>
+</div>
+<div class="panel">
+<div class="row"><select id="dnsSel" aria-label="Name to look up"><option>shop.example.com</option><option>news.example.org</option><option>mail.example.net</option></select><button class="primary" id="dnsGo">Look up</button></div>
+<ol id="dnsSteps" style="margin-top:12px"></ol>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="url"><div class="in">
+<h2>Taking apart a web address</h2>
+<p>A web address is called a <a class="term" href="#words" data-g="url">URL</a>. Each part has a job. Tap a part.</p>
+<div class="url" id="urlParts"></div>
+<p class="msg" id="urlMsg" aria-live="polite"></p>
+</div></section>
+
+<section class="band" id="http"><div class="in">
+<h2>HTTP: how browsers and servers talk</h2>
+<div class="two">
+<div>
+<p>Once your browser has the server's address, it sends a <b>request</b> using <a class="term" href="#words" data-g="http">HTTP</a>, the language of the web. The server sends back a <b>response</b>: a status code, some details, and the content (a web page, a picture, or data written as JSON, which you'll meet in topic 14).</p>
+<pre><span class="c">Request (browser to server)</span>
+<span class="k">GET</span> /shoes/red HTTP/1.1
+Host: shop.example.com
+
+<span class="c">Response (server to browser)</span>
+HTTP/1.1 <span class="n">200</span> OK
+Content-Type: text/html
+
+&lt;html&gt;...the page...&lt;/html&gt;</pre>
+<p>Common request types: <b>GET</b> (fetch something), <b>POST</b> (send something new, like a form), <b>PUT</b> (replace), <b>DELETE</b> (remove).</p>
+<p><b>HTTPS</b> is HTTP with encryption (the S means secure). Your browser marks it with a padlock or a settings icon beside the address, and warns you when it's missing. It means nobody between you and the server can read or change the data. More in the Security topic.</p>
+</div>
+<div>
+<h3>Status codes: tap one</h3>
+<div class="codes" id="codes"></div>
+<p class="msg" id="codeMsg" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="layers"><div class="in">
+<h2>Layers: each part has one job</h2>
+<p>Networking is split into <a class="term" href="#words" data-g="layer">layers</a>, like the postal service: you write the letter, the envelope gets the address, the van carries it, and the roads exist underneath. Each layer only worries about its own job. This simplified model has four:</p>
+<div class="layers">
+<div><b>Application</b><span>What the app wants to say. HTTP for web, SMTP for email, DNS for names.</span></div>
+<div><b>Transport</b><span>Splitting into packets, numbering them, checking they all arrive. TCP or UDP. Also <a class="term" href="#words" data-g="port">ports</a>: which app on the computer the data is for (web servers usually use port 443 for HTTPS).</span></div>
+<div><b>Internet</b><span>Addressing and routing each packet across networks. IP.</span></div>
+<div><b>Link</b><span>Actually moving bits over a wire, fibre or radio to the next device. Ethernet, Wi-Fi.</span></div>
+</div>
+</div></section>
+
+<section class="band" id="speed"><div class="in">
+<h2>Speed: bandwidth versus latency</h2>
+<div class="two">
+<div>
+<p>"Fast internet" means two different things:</p>
+<ul>
+<li><a class="term" href="#words" data-g="bandwidth">Bandwidth</a> is how much data can flow per second, measured in megabits per second (Mbps). Like the width of a motorway: more lanes, more cars at once.</li>
+<li><a class="term" href="#words" data-g="latency">Latency</a> is how long one piece takes to get there and back, in milliseconds (ms). Like the length of the drive.</li>
+</ul>
+<p>Big downloads need bandwidth. Games and video calls need low latency. Even light has a speed limit: in fibre-optic glass, light travels at roughly 200,000 km per second, about two thirds of its speed in a vacuum. So distance always adds delay.</p>
+</div>
+<div class="panel">
+<h3>Minimum round trip from distance</h3>
+<label for="dist" class="muted">Distance to the server: <b id="distShow"></b></label>
+<input type="range" id="dist" min="10" max="20000" step="10" value="5600">
+<div class="big"><div><b id="rtt"></b><span>minimum there-and-back time through fibre</span></div><div><b id="dl"></b><span>to download a 100 MB file at 100 Mbps (ignoring latency)</span></div></div>
+<p class="muted">Real cables don't run in straight lines and every router adds a little, so real numbers are higher. About 5,600 km is roughly London to New York.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="wifi"><div class="in">
+<h2>Wi-Fi and mobile data</h2>
+<div class="cards">
+<div class="card"><h3>Wi-Fi</h3><p>Your router sends and receives data as radio waves, usually on 2.4 GHz (reaches further, through walls) or 5 GHz (faster, shorter range). Newer routers also use 6 GHz.</p><p class="eg">Walls, distance and neighbours' networks all weaken it.</p></div>
+<div class="card"><h3>Mobile (4G, 5G)</h3><p>Your phone talks by radio to the nearest cell tower, which connects to the mobile company's network and on to the internet.</p><p class="eg">As you move, your phone is handed from tower to tower.</p></div>
+<div class="card"><h3>Cables and fibre</h3><p>Copper cables carry electrical signals. Fibre-optic cables carry pulses of light down thin glass strands, over far greater distances with less loss.</p><p class="eg">Topics 2 to 4: it's still 1s and 0s, as voltage or light.</p></div>
+<div class="card"><h3>MAC addresses</h3><p>Every network chip also has a hardware address, like <code>3C:22:FB:1A:09:7E</code>, used to deliver data within one local network. IP addresses get data across the internet; MAC addresses handle the last hop. When you join Wi-Fi, a service called DHCP hands your device an IP address automatically.</p><p class="eg">Phones often use a random MAC per network for privacy.</p></div>
+<div class="card"><h3>Checksums</h3><p>Bits can get flipped by interference on the way. Each packet carries a <b>checksum</b>: a small number calculated from its contents. The receiver recalculates it; if they don't match, the packet was damaged and is thrown away or re-sent.</p><p class="eg">The simplest version is a parity bit: an extra bit that makes the count of 1s even.</p></div>
+<div class="card"><h3>Firewalls</h3><p>A firewall checks traffic coming in and out and blocks what isn't allowed. Your router and your operating system both have one.</p><p class="eg">More in the Security topic.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"12-networks.html",
+gl:[
+ ["network","Network","Computers connected so they can share data.","A road system linking houses.","Your home Wi-Fi; the internet."],
+ ["internet","Internet","The worldwide network of networks, all using the same rules (protocols).","All the world's roads joined up.","What your phone joins when you go online."],
+ ["router","Router","A device that passes packets between networks and picks which way to send them.","A post sorting office.","The box from your internet provider."],
+ ["server","Server","A computer that waits for requests and answers them.","A shop counter waiting for customers.","The computer that sends you a web page."],
+ ["client","Client","The device or app that makes the request.","The customer at the counter.","Your browser."],
+ ["ip","IP address","A number that identifies a device on a network so data can reach it.","A home address.","192.168.1.20 (IPv4), 2001:db8::1 (IPv6)."],
+ ["packet","Packet","A small chunk of data with a label saying where it's from, where it's going and its sequence number.","One page of a long letter, posted in its own envelope.","A web page may arrive as hundreds of packets."],
+ ["protocol","Protocol","An agreed set of rules for how computers communicate.","The rules of a phone call: say hello, take turns, say goodbye.","IP, TCP, HTTP, DNS."],
+ ["tcp","TCP","Transmission Control Protocol. Makes sure every packet arrives, in order, re-sending lost ones.","Recorded delivery with a signature.","Web pages, email, file downloads."],
+ ["udp","UDP","User Datagram Protocol. Sends packets with no checking. Faster but may lose some.","Shouting across a room.","Video calls, live games."],
+ ["dns","DNS","Domain Name System. Turns names like example.com into IP addresses.","A phone book.","example.com → an IP address"],
+ ["url","URL","Uniform Resource Locator. The full address of something on the web.","A full postal address down to the flat number.","https://shop.example.com/shoes?size=9"],
+ ["http","HTTP / HTTPS","The rules browsers and servers use to request and send web pages. HTTPS adds encryption.","Ordering at a counter, versus in a private booth.","GET /index.html → 200 OK"],
+ ["port","Port","A number that says which program on a computer the data is for.","A flat number in an apartment building.","443 for HTTPS, 25 for sending email."],
+ ["layer","Layer","One level of networking that handles one job and relies on the level below.","Letter, envelope, van, road.","Application, transport, internet, link."],
+ ["bandwidth","Bandwidth","How much data can be sent per second.","How many lanes a motorway has.","100 Mbps broadband."],
+ ["latency","Latency","How long data takes to travel there and back. Also called ping.","How long the drive takes.","20 ms to a nearby server."]
+],
+quiz:[
+["What is the internet?",["One giant computer","A network of networks","A web browser","A type of cable"],1,"Millions of networks, joined by shared rules."],
+["Are the internet and the web the same thing?",["Yes","No: the web is one service that runs on the internet","No: the internet runs on the web","Only on phones"],1,"Email and games use the internet but aren't the web."],
+["Which is a valid IPv4 address?",["256.1.1.1","10.0.0.5","192.168.1","hello.com"],1,"Four numbers, each 0 to 255. 256 is too big and 192.168.1 has only three parts."],
+["Why is data split into packets?",["To make it look tidy","So pieces can take different routes and only lost pieces need re-sending","Because cables are short","It isn't"],1,"Flexible and efficient."],
+["What does DNS do?",["Encrypts data","Turns names like example.com into IP addresses","Speeds up Wi-Fi","Stores web pages"],1,"The internet's phone book."],
+["Which protocol re-sends lost packets and puts them in order?",["UDP","TCP","DNS","HTML"],1,"TCP is careful; UDP is quick."],
+["What does a 404 status code mean?",["Success","Not found","Server crashed","Moved permanently"],1,"The server is fine, but there's nothing at that address."],
+["What does the S in HTTPS add?",["Speed","Encryption, so others can't read or change the data","Sound","Search"],1,"S for secure. Browsers warn you when a site doesn't use it."],
+["Online games care most about...",["Low latency","High bandwidth","Big hard drives","Bright screens"],0,"A fast reaction matters more than lots of data at once."],
+["In https://shop.example.com/shoes?size=9, which part is the full host name?",["https","shop.example.com","/shoes","size=9"],1,"example.com is the part you register; DNS looks up the full name, shop.example.com."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,st,stepper}=SITE;const P=st.p;
+/* hero journey */
+const PH=matchMedia("(max-width:600px)").matches;if(PH)$("heroNet").setAttribute("viewBox","0 0 340 345");
+const N=PH?{phone:[75,310,"Your phone","192.168.1.20"],router:[75,225,"Home router","Wi-Fi"],isp:[75,140,"Internet provider",""],dns:[75,55,"DNS server","phone book"],net:[262,140,"The internet","many routers"],srv:[262,250,"Web server","shop.example.com"]}:{phone:[60,230,"Your phone","192.168.1.20"],router:[200,230,"Home router","Wi-Fi"],isp:[330,140,"Internet provider",""],dns:[160,60,"DNS server","phone book"],net:[470,60,"The internet","many routers"],srv:[520,230,"Web server","shop.example.com"]};
+const E=[["phone","router"],["router","isp"],["isp","dns"],["isp","net"],["net","srv"]];
+function net(on,edges,pk){let s=E.map(([a,b])=>`<line class="ln${edges.includes(a+b)?" h":""}" x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}"/>`).join("");
+ s+=Object.entries(N).map(([k,[x,y,t,u]])=>`<g class="nd${on.includes(k)?" h":""}"><rect x="${x-62}" y="${y-28}" width="124" height="56" rx="12"/><text x="${x}" y="${y-2}">${t}</text><text class="sm" x="${x}" y="${y+16}">${u}</text></g>`).join("");
+ if(pk)s+=`<circle class="pk" r="10" cx="${N[pk][0]}" cy="${N[pk][1]-40}"/>`;$("heroNet").innerHTML=s}
+const HS=[
+ {t:"You type <b>shop.example.com</b> and press Go. Your phone needs the server's IP address first.",on:["phone"],e:[],pk:"phone"},
+ {t:"Your phone sends a question by Wi-Fi to your home <b>router</b>.",on:["phone","router"],e:["phonerouter"],pk:"router"},
+ {t:"The router passes it to your <b>internet provider</b>.",on:["router","isp"],e:["phonerouter","routerisp"],pk:"isp"},
+ {t:"A <b>DNS server</b> answers: shop.example.com is at a certain IP address.",on:["isp","dns"],e:["routerisp","ispdns"],pk:"dns"},
+ {t:"Now your phone sends an HTTP <b>request</b>, split into packets, out across the <b>internet</b>. Routers pass each packet along, hop by hop.",on:["isp","net"],e:["phonerouter","routerisp","ispnet"],pk:"net"},
+ {t:"The <b>web server</b> receives the request and builds a response: the page, as HTML, pictures and often JSON.",on:["srv"],e:["ispnet","netsrv"],pk:"srv"},
+ {t:"The response comes back the same way, in packets. Your browser puts them in order and draws the page. All this usually takes well under a second.",on:["phone","srv"],e:["phonerouter","routerisp","ispnet","netsrv"],pk:"phone"}];
+stepper("heroStep",HS,k=>net(k.on,k.e,k.pk),{auto:true});
+
+/* IP check */
+function ip(){const v=$("ipIn").value.trim();P.ip=v;const p=v.split(".");
+ let err=p.length!=4?`It has ${p.length} part${p.length==1?"":"s"}. IPv4 needs exactly 4, separated by dots.`:p.find(x=>!/^\d{1,3}$/.test(x))!==undefined?"Each part must be a plain number.":p.find(x=>+x>255)?`${p.find(x=>+x>255)} is too big. Each part is one byte, so 0 to 255.`:"";
+ if(err){$("ipMsg").innerHTML=`<span class="no">Not valid.</span> ${esc(err)}`;$("ipBits").textContent="";return}
+ const priv=p[0]=="10"||(p[0]=="192"&&p[1]=="168")||(p[0]=="172"&&+p[1]>=16&&+p[1]<=31);
+ $("ipMsg").innerHTML=`<span class="ok">Valid.</span> ${priv?"This is a <b>private</b> address, the kind used inside homes and offices.":p[0]=="127"?"127.x.x.x means \"this same computer\" (loopback).":"This looks like a <b>public</b> address."}`;
+ $("ipBits").textContent="In binary: "+p.map(x=>(+x).toString(2).padStart(8,"0")).join(".")+"  (32 bits)"}
+$("ipGo").addEventListener("click",ip);
+
+/* packets */
+function chunks(m){const w=m.split(/(?<=\s)/);const out=[];let c="";for(const x of w){if((c+x).length>8&&c){out.push(c);c=x}else c+=x}if(c)out.push(c);return out.slice(0,10)}
+function showPk(list,lostSet){$("pkArr").innerHTML=list.map(p=>`<span class="pkt${lostSet&&lostSet.has(p.n)?" lost":""}"><small>#${p.n+1} of ${p.of}</small>${esc(p.d)}</span>`).join("")||'<span class="muted">Nothing yet</span>'}
+$("pkSend").addEventListener("click",()=>{const m=$("pkIn").value.slice(0,80)||"Hello";const c=chunks(m);const pk=c.map((d,n)=>({n,d,of:c.length}));
+ const order=pk.slice().sort(()=>Math.random()-.5);const lost=c.length>2?new Set([order[Math.floor(Math.random()*order.length)].n]):new Set();
+ P.pk={order,lost:[...lost],fixed:false};showPk(order,lost);
+ $("pkMsg").innerHTML=`Sent ${c.length} packets. They arrived out of order${lost.size?`, and packet #${[...lost][0]+1} got lost on the way`:""}. Reading them as they are: "<i>${esc(order.filter(p=>!lost.has(p.n)).map(p=>p.d).join(""))}</i>"`});
+$("pkFix").addEventListener("click",()=>{if(!P.pk){$("pkMsg").textContent="Send a message first.";return}const s=P.pk.order.slice().sort((a,b)=>a.n-b.n);P.pk.fixed=true;showPk(s);
+ $("pkMsg").innerHTML=`${P.pk.lost.length?`TCP noticed #${P.pk.lost[0]+1} was missing and asked for it again. `:""}Sorted by number: "<b>${esc(s.map(p=>p.d).join(""))}</b>"`});
+
+/* DNS */
+const DN={"shop.example.com":"203.0.113.10","news.example.org":"198.51.100.24","mail.example.net":"192.0.2.55"};
+$("dnsGo").addEventListener("click",()=>{const n=$("dnsSel").value;const tld=n.split(".").pop(),dom=n.split(".").slice(-2).join(".");P.dns=n;
+ const steps=[`Your device checks its own memory (cache). Not there.`,`Asks your provider's DNS resolver: "Where is ${n}?"`,`The resolver asks a <b>root server</b>: "Who handles .${tld}?" It's told which servers handle .${tld}.`,`It asks the <b>.${tld} server</b>: "Who handles ${dom}?" It's told ${dom}'s own name server.`,`It asks <b>${dom}'s name server</b>, which replies: ${n} is at <b>${DN[n]}</b>.`,`The answer is passed back to you and cached, so the next lookup is instant.`];
+ const ol=$("dnsSteps");ol.innerHTML="";steps.forEach((s,i)=>setTimeout(()=>{const li=document.createElement("li");li.innerHTML=s;ol.appendChild(li)},RM?0:i*450))});
+
+/* URL */
+const U=[["https://","u0","The scheme (protocol). Here, secure HTTP."],["shop.","u1","A subdomain: one section of the site, chosen by its owner."],["example.com","u2","The domain name: the part you register. DNS looks up the full name, shop.example.com. .com is the top-level domain."],["/shoes/red","u3","The path: which page or file on that server."],["?size=9","u4","The query: extra details sent to the server, here a filter for size 9."]];
+function url(i){P.url=i;$("urlParts").innerHTML=U.map((u,j)=>`<span class="${u[1]}${i===j?" h":""}" data-i="${j}" tabindex="0" role="button">${u[0]}</span>`).join("");$("urlMsg").textContent=i==null?"Tap a coloured part.":U[i][2]}
+$("urlParts").addEventListener("click",e=>{const s=e.target.closest("[data-i]");if(s)url(+s.dataset.i)});
+$("urlParts").addEventListener("keydown",e=>{const s=e.target.closest("[data-i]");if(s&&(e.key=="Enter"||e.key==" ")){e.preventDefault();url(+s.dataset.i)}});
+
+/* codes */
+const C=[["200","OK","Everything worked. Here's what you asked for."],["301","Moved permanently","The page has a new address. The browser follows it automatically."],["403","Forbidden","The server understood but you're not allowed to see this."],["404","Not found","The server is fine, but there's nothing at that address. Often a typo or a deleted page."],["429","Too many requests","You're asking too often. Slow down."],["500","Server error","Something broke on the server's side, not yours."],["503","Service unavailable","The server is overloaded or down for maintenance."]];
+$("codes").innerHTML=C.map((c,i)=>`<button data-i="${i}"><b>${c[0]}</b>${c[1]}</button>`).join("");
+function code(i){P.code=i;document.querySelectorAll("#codes button").forEach(b=>b.classList.toggle("on",+b.dataset.i==i));$("codeMsg").innerHTML=`<b>${C[i][0]} ${C[i][1]}.</b> ${C[i][2]} Codes starting with 2 mean success, 3 redirect, 4 a problem with the request, 5 a problem on the server.`}
+$("codes").addEventListener("click",e=>{const b=e.target.closest("button");if(b)code(+b.dataset.i)});
+
+/* speed */
+function speed(){const d=+$("dist").value;P.dist=d;$("distShow").textContent=d.toLocaleString()+" km";$("rtt").textContent=(2*d/200000*1000).toFixed(1)+" ms";$("dl").textContent="8 seconds"}
+$("dist").addEventListener("input",speed);
+
+SITE.boot(()=>{$("ipIn").value=P.ip||"192.168.1.20";ip();if(P.pk){P.pk.fixed?(showPk(P.pk.order.slice().sort((a,b)=>a.n-b.n))):showPk(P.pk.order,new Set(P.pk.lost))}else showPk([]);url(P.url);code(P.code??3);$("dist").value=P.dist||5600;speed()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

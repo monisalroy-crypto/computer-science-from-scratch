@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technology at work</title>
+<meta name="claude:search" content="Topic 23 of a beginner computer science course: the technology that almost every organisation runs on, explained in general terms. You visit a shop, hospital, bank, factory, delivery firm and school to see the same eight parts, work out what 99.9% uptime means, choose ways to automate a job, compare databases, warehouses and lakes, tune a sensor alarm, decide who may see what, and replace an old system safely, then take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.rowl{display:grid;gap:8px;margin-top:14px}
+.rowl div{border-radius:12px;padding:11px 14px;background:var(--card);font-size:15px}
+.rowl b{display:block;font-size:16px}
+.parts8{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
+.parts8 button{text-align:left;min-height:64px}
+.temps{display:flex;align-items:flex-end;gap:3px;height:150px;margin:14px 0 6px;position:relative;border-bottom:1px solid var(--edge)}
+.temps i{flex:1;background:var(--fill);border-radius:4px 4px 0 0;position:relative}
+.temps i.hot{background:var(--hi)}.temps i.bell{background:var(--bad)}
+.temps hr{position:absolute;left:0;right:0;margin:0;border:0;border-top:2px dashed var(--ink)}
+.perm{display:grid;gap:6px;margin-top:12px}
+.perm div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="building">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag">Computer science from scratch · Topic 23 of 25</div>
+<h1>Technology at work</h1>
+<p>A hospital and a shoe shop look nothing alike. Behind the scenes, though, they run on <b>the same few kinds of technology</b>: something for the people they serve, something that runs the business, somewhere to keep data, and ways to join it all up.</p>
+<p>This page is a general map of that technology. It joins up the topics you've done, and fills in the ideas that you'll hear in almost any job. Pick a workplace to start.</p>
+</div>
+<div class="stage">
+<div class="row" id="hBtns"></div>
+<div class="rowl" id="hL" aria-live="polite"></div>
+</div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#map">The eight parts</a><a href="#run">Keeping it running</a><a href="#automate">Automation</a><a href="#data">Data</a><a href="#things">Sensors and devices</a><a href="#access">Who can see what</a><a href="#old">Replacing old systems</a><a href="#match">Match them up</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="map"><div class="in">
+<h2>The same eight parts, almost everywhere</h2>
+<p>Tap a part to see what it does, some examples, and where to learn more.</p>
+<div class="two">
+<div class="parts8" id="mpB"></div>
+<div class="panel" id="mpP" aria-live="polite"></div>
+</div>
+</div></section>
+
+<section class="band" id="run"><div class="in">
+<h2>Keeping it running, day and night</h2>
+<div class="two">
+<div>
+<p>Teams don't change the live system directly. They use separate copies, called <a class="term" href="#words" data-g="envs">environments</a>: one to build in, one to test in, and one that customers use, called <b>production</b>.</p>
+<ul>
+<li><b><a class="term" href="#words" data-g="mon">Monitoring</a></b> watches the live system and warns a person when something is wrong. The person whose turn it is to answer is <b>on call</b>.</li>
+<li><b>A <a class="term" href="#words" data-g="sla">service level agreement</a></b> is a promise about how often the system will work, such as 99.9% of the time.</li>
+<li><b><a class="term" href="#words" data-g="failover">Failover</a></b> switches to a spare system when the main one breaks. A backup saves the data. Failover saves the service.</li>
+</ul>
+<p>After a serious fault, good teams write down what happened and what they'll change. They look for the weak spot in the system, not for someone to blame.</p>
+</div>
+<div class="panel">
+<p style="font-weight:600;margin:0 0 8px">What does the promise really mean?</p>
+<div class="row" id="upB"></div>
+<div class="big"><div><b id="upY"></b><span>may be down in a year</span></div><div><b id="upW"></b><span>on average in a week</span></div></div>
+<p class="msg" id="upM" style="margin-top:14px" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="automate"><div class="in">
+<h2>Letting the computer do the routine work</h2>
+<p>Much office work follows the same steps every time. There are several ways to hand it over to a computer. The best choice depends on what the systems involved can do.</p>
+<div class="cards">
+<div class="card"><h3>Scheduled job</h3><p>A program that starts at a set time (topic 16).</p><p class="eg">Send the sales report at 6 every morning.</p></div>
+<div class="card"><h3><a class="term" href="#words" data-g="flow">Workflow</a></h3><p>A chain of steps that starts when something happens, often with a person's approval in the middle.</p><p class="eg">A holiday request goes to the manager, then to payroll.</p></div>
+<div class="card"><h3><a class="term" href="#words" data-g="lowcode">Low-code tool</a></h3><p>Build a small app or workflow from ready-made blocks, with little or no code.</p><p class="eg">A form that fills in a table and sends an email.</p></div>
+<div class="card"><h3><a class="term" href="#words" data-g="rpa">RPA</a></h3><p>Robotic process automation: a software robot that clicks and types in other programs, as a person would.</p><p class="eg">Copying from an old system that has no API. It breaks if the screen changes.</p></div>
+</div>
+<div class="panel" style="margin-top:16px"><p style="font-weight:600;margin:0 0 8px">Which would you choose?</p><div id="auG"></div></div>
+<div class="note"><b>Tidy the process first.</b> If the steps are confused, automation just makes the confusion faster. Someone also has to own it, so that it's fixed when it breaks.</div>
+</div></section>
+
+<section class="band" id="data"><div class="in">
+<h2>Where a company's data lives</h2>
+<p>One piece of data, such as a single sale, can end up in several places. Each place is good at a different job. Step through and follow it.</p>
+<div class="panel"><div class="flow" id="daF" style="margin-top:0"></div><div id="daStep"></div></div>
+<div class="scroll"><table class="stack" style="margin-top:16px"><thead><tr><th>Place</th><th>Good at</th><th>Not so good at</th></tr></thead><tbody>
+<tr><td><b>Working database</b> (topic 15)</td><td>Many small, quick reads and changes</td><td>Huge questions over years of data</td></tr>
+<tr><td><b>Data warehouse</b> (topic 20)</td><td>Reports on clean, organised data from many systems</td><td>Raw files, pictures and sound</td></tr>
+<tr><td><b><a class="term" href="#words" data-g="lake">Data lake</a></b></td><td>Keeping huge amounts of raw data of any kind, cheaply</td><td>Quick answers. Without good labels, nobody can find anything</td></tr>
+<tr><td><b>Event stream</b> (topic 18)</td><td>Acting on news within seconds</td><td>Being the only long-term record, unless it's set up for that</td></tr>
+<tr><td><b>Spreadsheet</b></td><td>Quick sums and small lists</td><td>Being the only copy of something important that many people edit</td></tr>
+</tbody></table></div>
+<div class="note"><b>Who looks after the data?</b> Companies need rules for what each number means, who may use it, and how long to keep it. This is called <b>data governance</b>. Without it, two teams can both report "sales" and get different answers.</div>
+</div></section>
+
+<section class="band pale" id="things"><div class="in">
+<h2>Computers in things: sensors, codes and trackers</h2>
+<div class="two">
+<div>
+<p>Not every computer has a screen. The <a class="term" href="#words" data-g="iot">Internet of Things</a> (IoT) means ordinary objects with sensors and a network connection: fridges, lorries, meters, pumps and doors.</p>
+<ul>
+<li><b>Barcodes and QR codes</b> hold a number or some text that a camera or scanner can read.</li>
+<li><b>RFID tags</b> answer by radio, so a reader can count many boxes at once without seeing each one.</li>
+<li><b>GPS</b> works out a position from satellite signals. The tracker still needs a mobile network to send it to you.</li>
+<li><b><a class="term" href="#words" data-g="edge">Edge computing</a></b> handles the data near the sensor, so a machine can react even if the internet is slow.</li>
+</ul>
+<p>Try setting an alarm for a cold store. If it's too jumpy, people learn to ignore it. If it's too slow, the food spoils.</p>
+</div>
+<div class="panel">
+<label for="thT">Warn above <b id="thTv"></b></label><input type="range" id="thT" min="4" max="9" step="0.5" value="5" style="width:100%">
+<label for="thN">after <b id="thNv"></b></label><input type="range" id="thN" min="1" max="6" value="1" style="width:100%">
+<div class="temps" id="thG" role="img"></div>
+<p class="muted" style="margin:0">One reading every 5 minutes. The door is opened for a moment twice. Then the cooler fails.</p>
+<p class="msg" id="thM" style="margin-top:12px" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="access"><div class="in">
+<h2>Who's allowed to see what</h2>
+<div class="two">
+<div>
+<p>In a company, people shouldn't all see everything. Three ideas do most of the work:</p>
+<ul>
+<li><b><a class="term" href="#words" data-g="sso">Single sign-on</a> (SSO):</b> sign in once, and open all your work apps. If that one account is stolen, the thief gets a lot, so it needs a second step (topic 17).</li>
+<li><b><a class="term" href="#words" data-g="role">Roles</a>:</b> give permissions to a job, not to a person. New staff get the role. When they leave, take it away.</li>
+<li><b><a class="term" href="#words" data-g="least">Least privilege</a>:</b> give each person only what their work needs.</li>
+</ul>
+<p>An <b>audit log</b> keeps a record of who looked at or changed what. In health and banking, laws often require one.</p>
+</div>
+<div class="panel"><p style="font-weight:600;margin:0 0 8px">Choose a role at a sample clinic</p><div class="row" id="acB"></div><div class="perm" id="acL"></div><p class="msg" id="acM" style="margin-top:12px" aria-live="polite"></p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="old"><div class="in">
+<h2>Replacing an old system without stopping the business</h2>
+<div class="two">
+<div>
+<p>Many important systems are decades old. They're called <a class="term" href="#words" data-g="legacy">legacy systems</a>. They may be slow to change, but they work, and the business depends on them. Moving to a new one is called a <a class="term" href="#words" data-g="mig">migration</a>.</p>
+<div id="olStep"></div>
+</div>
+<div>
+<div class="flow" id="olF" style="margin-top:0"></div>
+<div class="note"><b>Two ways to switch.</b> Change everything in one weekend, and it's over quickly, but any mistake hits everyone at once. Move one part or one office at a time, and mistakes stay small, but you run two systems for a while.</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="match"><div class="in">
+<h2>What would you use?</h2>
+<div id="game"></div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://sre.google/sre-book/availability-table/">Google, availability table</a>; <a href="https://www.ibm.com/think/topics/data-lake">IBM, data lakes</a>; <a href="https://www.ibm.com/think/topics/rpa">IBM, robotic process automation</a>; <a href="https://www.ibm.com/think/topics/internet-of-things">IBM, Internet of Things</a>; <a href="https://www.ibm.com/think/topics/single-sign-on">IBM, single sign-on</a>; <a href="https://csrc.nist.gov/glossary/term/least_privilege">NIST, least privilege</a>. The workplaces, readings and roles are made-up samples. Real organisations differ.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"tech-at-work.html",
+gl:[
+ ["envs","Environment","A separate copy of a system for one purpose: building, testing or real use.","A rehearsal room and a stage.","Development, test, production."],
+ ["mon","Monitoring","Programs that watch other programs and warn someone when something looks wrong.","A smoke alarm.","A message to the engineer when pages load too slowly."],
+ ["sla","Service level agreement (SLA)","A written promise about how well a service will work.","\"Pizza in 30 minutes, or it's free.\"","99.9% uptime, or money back."],
+ ["failover","Failover","Switching to a spare system when the main one breaks.","A hospital's generator starting in a power cut.","A second database in another building takes over."],
+ ["flow","Workflow","A set of steps that passes work along in a fixed order.","A relay race.","An invoice: check, approve, pay."],
+ ["lowcode","Low-code tool","Software for building simple apps from ready-made blocks.","Flat-pack furniture.","Microsoft Power Apps, Airtable."],
+ ["rpa","RPA","Robotic process automation: software that uses other programs' screens as a person would.","A helper who follows a written checklist exactly.","Copying totals from one system into another."],
+ ["lake","Data lake","A cheap store for huge amounts of raw data of any kind, tidied only when it's used.","A garage where you keep everything in case it's useful.","Years of sensor readings, photos and logs."],
+ ["iot","Internet of Things (IoT)","Everyday objects with sensors and a network connection.","Giving a fridge a phone.","Smart meters, vehicle trackers, heart monitors."],
+ ["edge","Edge computing","Handling data near where it's made, not in a distant data centre.","Deciding on the spot, not ringing head office.","A camera on a factory line that rejects a bad part by itself."],
+ ["sso","Single sign-on (SSO)","One sign-in that opens many work apps.","One wristband for every ride.","Signing in to your work account in the morning."],
+ ["role","Role","A named set of permissions for a kind of job.","A set of keys for the caretaker.","Receptionist, nurse, manager."],
+ ["least","Least privilege","Giving each person or program only the access it needs.","A hotel key that opens only your room.","A receptionist can book visits but can't read test results."],
+ ["legacy","Legacy system","An old system that's still in use.","An old boiler that still heats the building.","A bank program written decades ago."],
+ ["mig","Migration","Moving data and work from one system to another.","Moving house.","From an old stock program to a new ERP."]
+],
+quiz:[
+["A service promises 99.9% uptime. About how long may it be down in a year?",["About 9 seconds","Nearly 9 hours","Nearly 9 days","Never"],1,"0.1% of a year is 8.76 hours."],
+["Why do teams keep a test environment?",["To find mistakes before customers do","To store old computers","To make the live system slower","The law always requires it"],0,"It's a copy that you can break safely."],
+["The main data centre loses power, and a second one takes over in seconds. What is that?",["A backup","A migration","Failover","A data lake"],2,"A backup keeps the data. Failover keeps the service running."],
+["You must copy numbers daily from an old program that has no API. What fits?",["A CDN","RPA","A bigger screen","A QR code"],1,"A software robot can use the old program's screens, but it breaks if they change."],
+["Where would you keep ten years of raw photos and sensor files that you might study one day?",["A spreadsheet","The shop's working database","A data lake","An email folder"],2,"A lake takes raw data of any kind, cheaply."],
+["An alarm goes off 40 times a day for nothing. What's the real danger?",["People start to ignore it","It uses too much paper","The sensor gets tired","None"],0,"Then they miss the one that matters."],
+["A nurse moves to a job in accounts. What should happen to their access?",["Keep the old access and add the new","Nothing changes","Give them access to everything","Take away the nurse role and give them the accounts role"],3,"This is least privilege. Leftover access is a common weakness."],
+["What's a strength of RFID over a barcode?",["It's always free","It needs no reader","Many items can be read at once without seeing each one","It holds videos"],2,"RFID tags answer by radio."],
+["A company wants to replace a 30-year-old system. Which plan has the smallest risk at each step?",["Switch every office on one night, with no test","Move one office at a time, with a way back","Switch off the old system first","Do nothing for ever"],1,"Small steps keep mistakes small."],
+["Two teams report different numbers for \"sales last month\". What's most likely missing?",["A shared rule for what \"sales\" means","A faster computer","More charts","A longer password"],0,"One team may count returns and the other may not. Data governance settles it."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,st,stepper}=SITE;const P=st.p;
+const pick=(id,sel)=>document.querySelectorAll(`#${id} button`).forEach(b=>{const on=b.dataset.k==sel;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button data-k="${i}">${n}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.k)})};
+const flow=(id,l,i)=>{$(id).innerHTML=l.map((f,j)=>`<div class="box${j==i?" h":j<i?" d":""}" style="flex-basis:40%"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("")};
+
+/* workplaces */
+const W=[["Shop",["Website and tills","Stock, orders and suppliers","Which products sell, and when","Card payments and delivery firms"]],["Hospital",["Appointments and patient messages","Patient records, beds and medicines","Waiting times and results of care","Labs, pharmacies and insurers"]],["Bank",["Phone app and cash machines","Accounts, loans and payments","Fraud patterns and risk","Other banks and card networks"]],["Factory",["Orders from business customers","Machines, parts and staff shifts","Faults, waste and output","Suppliers and transport firms"]],["Delivery firm",["Tracking page and driver app","Parcels, vans and routes","Late parcels and best routes","Shops, maps and customs"]],["School",["Parent and pupil pages","Timetables, marks and attendance","Who needs extra help","Exam boards and local government"]]];
+const WL=["People use","The core system looks after","Reports show","It connects to"];
+function hero(i){P.h=i;pick("hBtns",i);$("hL").innerHTML=WL.map((l,j)=>`<div><b>${l}</b>${W[i][1][j]}</div>`).join("")}
+btns("hBtns",W.map(w=>w[0]),hero);
+
+/* eight parts */
+const M=[["Apps for people","What customers and staff see and touch: websites, phone apps, tills, and screens in a warehouse.","A booking page. A cash machine. A nurse's tablet.","Topics 13 and 19"],
+["Core business systems","The systems that run the organisation. An ERP looks after money, stock and staff. A CRM looks after customers. Many fields have their own kind too.","A patient record system. A bank's accounts system. A school timetable.","Topic 19"],
+["Working databases","Where today's facts are kept, and changed safely by many people at once.","Orders, accounts, appointments.","Topic 15"],
+["Connections","How systems pass messages: APIs, webhooks, queues, event streams, and files sent on a schedule.","A shop tells a delivery firm that a parcel is ready.","Topics 14 and 18"],
+["Reports and AI","Pipelines copy data into a warehouse. People then use dashboards, and models look for patterns.","Sales by week. A warning about a strange payment.","Topics 20 and 21"],
+["Automation","Work that runs without a person: scheduled jobs, workflows and software robots.","Bills go out on the 1st. Backups run at 2 in the morning.","Topic 16, and below on this page"],
+["Computers and networks","What everything runs on: laptops, servers, the cloud, Wi-Fi, and the links between offices.","Rented cloud servers. A handheld scanner on Wi-Fi.","Topics 6, 7, 12 and 16"],
+["Security and support","Keeping the wrong people out, letting the right people in, and helping when something breaks.","Sign-in, updates, backups, the help desk.","Topics 7 and 17"]];
+function mp(i){P.m=i;pick("mpB",i);const m=M[i];$("mpP").innerHTML=`<h3>${m[0]}</h3><p>${m[1]}</p><p><b>For example:</b> ${m[2]}</p><p class="muted" style="margin:0">Learn more: ${m[3]}</p>`}
+btns("mpB",M.map((m,i)=>`${i+1}. ${m[0]}`),mp);
+
+/* uptime */
+const U=[["99%","3.65 days","1 hour 41 min","Fine for a club's website. Not fine for a hospital."],["99.9%","8.76 hours","10 min","A common promise for business services."],["99.99%","52.6 min","1 min","This needs spare systems that take over by themselves, because a person can't react fast enough."],["99.999%","5.26 min","6 sec","Very costly to reach. Each extra 9 allows ten times less downtime, so ask whether you really need it."]];
+function up(i){P.u=i;pick("upB",i);$("upY").textContent=U[i][1];$("upW").textContent=U[i][2];$("upM").textContent=U[i][3]}
+btns("upB",U.map(u=>u[0]),up);
+
+/* choose-one games */
+function quizGame(id,key,G,T){const draw=()=>{const s=P[key]=P[key]||{};$(id).innerHTML=G.map((g,i)=>{const a=s[i];return `<div class="q"><h3>${g[0]}</h3><div class="row">${(g[3]||T).map((o,j)=>`<button data-g="${i}" data-o="${j}" class="${a!==undefined&&j==g[1]?"on":""}" ${a!==undefined?"disabled":""}>${o}</button>`).join("")}</div>${a!==undefined?`<p class="why"><b class="${a==g[1]?"ok":"no"}">${a==g[1]?"Right.":"Not quite."}</b> ${(g[3]||T)[g[1]]}. ${g[2]}</p>`:""}</div>`}).join("")};
+ $(id).addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;P[key][b.dataset.g]=+b.dataset.o;draw()});return draw}
+const auto=quizGame("auG","au",[["Clean up old files every Sunday night.",0,"It depends only on the clock."],["A purchase over £500 needs a manager's yes before it's ordered.",1,"It starts when someone asks, and waits for a person."],["Type 300 lines a day into a 20-year-old program with no API.",3,"The robot uses the screen, because there's no other way in."],["A small team wants a simple form to log broken equipment by Friday.",2,"It's quick to build, and easy for the team to change."]],["Scheduled job","Workflow","Low-code tool","RPA"]);
+const game=quizGame("game","ga",[["Know at once when the website stops answering.",0,"It checks all the time and warns the person on call.",["Monitoring","A data lake","A barcode","A CRM"]],["Count a pallet of 200 boxes without opening it.",2,"Each tag answers by radio.",["GPS","A spreadsheet","RFID tags","A webhook"]],["Let staff open ten work apps after signing in once.",1,"Protect it with a second step.",["RPA","Single sign-on","Failover","A test environment"]],["Compare this year's sales with the last five years, using data from three systems.",3,"It brings clean data together for big questions.",["A queue","A till","An audit log","A data warehouse"]],["Find out who opened a private record last Tuesday.",0,"It records who did what, and when.",["An audit log","A CDN","A low-code tool","An SLA"]],["Stop a machine within a fraction of a second when a sensor sees danger.",2,"There's no time to ask a distant server.",["A weekly report","A data lake","Edge computing","A migration"]]]);
+
+/* follow one sale */
+const DF=[["Working database","The sale is saved"],["Event stream","Others are told"],["Data lake","A raw copy is kept"],["Data warehouse","Clean and organised"],["Dashboard","A person decides"]];
+stepper("daStep",[{t:"A shop sells one umbrella. The <b>working database</b> saves the sale and lowers the stock by one."},{t:"An <b>event</b> says \"umbrella sold\". The stock team's screen changes within seconds."},{t:"The raw record is copied into the <b>data lake</b>, with weather data and website clicks, in case it's useful later."},{t:"Overnight, a pipeline tidies the day's sales and loads them into the <b>data warehouse</b>, beside the last five years."},{t:"In the morning, a <b>dashboard</b> shows that umbrellas sell three times faster on rainy Mondays. The manager orders more."}],(k,i)=>flow("daF",DF,i));
+
+/* cold store: 3 to 4 is normal, two door openings, then failure from reading 17 */
+const TT=[3.2,3.4,3.1,3.3,7.2,3.8,3.3,3.2,3.5,3.3,6.4,6.1,3.6,3.2,3.4,3.3,4.2,5.1,5.9,6.7,7.4,8.1,8.8,9.4],FAIL=16;
+function th(){const t=+$("thT").value,n=+$("thN").value;P.t=t;P.n=n;$("thTv").textContent=t+" °C";$("thNv").textContent=n==1?"1 reading":n+" readings in a row";
+ let run=0,al=[];TT.forEach((x,i)=>{run=x>t?run+1:0;if(run==n)al.push(i)});const f=al.filter(i=>i<FAIL).length,real=al.find(i=>i>=FAIL);
+ $("thG").innerHTML=TT.map((x,i)=>`<i class="${al.includes(i)?"bell":x>t?"hot":""}" style="height:${x*10}%"></i>`).join("")+`<hr style="bottom:${t*10}%">`;
+ const d=real===undefined?null:(real-FAIL)*5;$("thG").setAttribute("aria-label",`24 temperature readings with a warning line at ${t} degrees. ${al.length} warnings.`);
+ $("thM").innerHTML=(f?`<span class="no">${f} false alarm${f>1?"s":""}</span> from the door. `:`<span class="ok">No false alarms.</span> `)+(d===null?`<span class="no">The real failure was missed.</span>`:`The real failure was noticed after <b>${d} minutes</b>.`)+(d===null?" Lower the line, or wait for fewer readings.":!f&&d<=20?" That's a good balance.":f?" Try waiting for more readings in a row.":" Can you notice it sooner, still with no false alarms?")+` <span class="muted">Red bars are when the alarm rings.</span>`}
+$("thT").addEventListener("input",th);$("thN").addEventListener("input",th);
+
+/* roles */
+const AL=["Book an appointment","Read medical notes","Change medical notes","See bills","Give people access"],RO=[["Receptionist",[1,0,0,1,0],"Can book and take payment. Medical notes are private, so they're not shown."],["Nurse",[1,1,1,0,0],"Needs the notes to give care, but doesn't need the bills."],["Accountant",[0,0,0,1,0],"Works only with bills."],["IT administrator",[0,0,0,0,1],"Can give access, but shouldn't be reading patients' notes. If they ever have to, the audit log shows it."],["Someone who left last week",[0,0,0,0,0],"Nothing. Access should end on the last day. Forgotten accounts are an easy way in for attackers."]];
+function ac(i){P.a=i;pick("acB",i);$("acL").innerHTML=AL.map((a,j)=>`<div><span>${a}</span><b class="${RO[i][1][j]?"ok":"no"}">${RO[i][1][j]?"Allowed":"Not allowed"}</b></div>`).join("");$("acM").textContent=RO[i][2]}
+btns("acB",RO.map(r=>r[0]),ac);
+
+/* migration */
+const OF=[["Understand","What does it do?"],["Clean and copy","Move the data"],["Run both","Compare results"],["Switch","Small group first"],["Turn off","Keep a copy"]];
+stepper("olStep",[{t:"<b>Understand the old system.</b> Ask the people who use it. Some of its odd rules are there for a good reason."},{t:"<b>Clean and copy the data.</b> Remove duplicates, match up the columns, then count the rows on both sides."},{t:"<b>Run both side by side.</b> Give them the same work, and compare the answers. Every difference teaches you something."},{t:"<b>Switch a small group first.</b> Train them, listen to them, and keep a way back."},{t:"<b>Turn the old one off</b> when nobody needs it. Keep a safe copy of its data for as long as the rules require."}],(k,i)=>flow("olF",OF,i));
+
+SITE.boot(()=>{hero(P.h||0);mp(P.m||0);up(P.u??1);auto();$("thT").value=P.t||5;$("thN").value=P.n||1;th();ac(P.a||0);game()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

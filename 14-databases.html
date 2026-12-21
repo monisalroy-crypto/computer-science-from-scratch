@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Databases</title>
+<meta name="claude:search" content="Topic 15 of a beginner computer science course on databases, with a plain-language glossary. You build SQL queries with dropdowns and see the matching rows light up, join two tables, compare searching with and without an index, try a bank transfer that crashes halfway with and without a transaction, and compare SQL tables with NoSQL documents, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.tbl td,.tbl th{transition:background .3s}
+.tbl tr.h td{background:var(--hi);color:#0b0d14}
+.tbl tr.x td{opacity:.6}
+.tbl th.pk::after{content:" (key)";font-weight:400;color:var(--soft);font-size:12px}
+.stage table{background:#fff;color:#0b0d14}.stage th{background:#dfe6ff}.stage td,.stage th{border-color:#9fb3ff}
+.sql{font:600 16px/1.7 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:#0b0c10;color:#d7e0ff;border-radius:12px;padding:12px 14px;overflow-x:auto;white-space:pre-wrap;margin:10px 0}
+.sql .k{color:#ffcc66}
+.builder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.builder label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
+.acct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.acct div{border:2px solid var(--edge);border-radius:14px;padding:14px;background:var(--card)}
+.acct b{display:block;font:700 30px Gabarito,Figtree,sans-serif;color:var(--blue)}
+.acct .bad b{color:var(--bad)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:600}
+.chk input{width:24px;min-height:24px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="connected">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag">Computer science from scratch · Topic 15 of 25</div>
+<h1>Databases</h1>
+<p>A <a class="term" href="#words" data-g="db">database</a> is an organised store of data that many people and programs can search and change at once, safely, without losing anything.</p>
+<p>Every app you use sits on one. Your bank balance, your online orders, your messages, your followers: all rows in a database somewhere. Apps ask questions using a language called <a class="term" href="#words" data-g="sql">SQL</a>. Try one: pick a question and watch the matching rows light up.</p>
+</div>
+<div class="stage">
+<div class="row" id="heroQ"></div>
+<div class="sql" id="heroSql"></div>
+<div class="scroll"><table class="tbl" id="heroTbl"></table></div>
+</div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#why">Why not a spreadsheet</a><a href="#tables">Tables and keys</a><a href="#sql">SQL builder</a><a href="#groupby">Totals</a><a href="#change">Changing data</a><a href="#join">Joins</a><a href="#index">Indexes</a><a href="#tx">Transactions</a><a href="#nosql">NoSQL</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="why"><div class="in">
+<h2>Why not just use a spreadsheet?</h2>
+<div class="two">
+<div>
+<p>A spreadsheet is great for one person and a few thousand rows. Now imagine an online shop: millions of products, thousands of customers buying at the same second, and money involved. A database is built for that:</p>
+<ul>
+<li><b>Size:</b> billions of rows, still answering in milliseconds.</li>
+<li><b>Many users at once:</b> two people can't both buy the last ticket.</li>
+<li><b>Safety:</b> if the power cuts out mid-save, nothing is half-written.</li>
+<li><b>Rules:</b> an email column can be required, a price can't be text.</li>
+<li><b>Permissions:</b> staff see orders; customers see only their own.</li>
+</ul>
+</div>
+<div>
+<div class="flow">
+<div class="box"><b>App</b><span>Phone or website</span></div><div class="arrow">→</div>
+<div class="box"><b>Server</b><span>The app's code, in the cloud</span></div><div class="arrow">→</div>
+<div class="box h"><b>DBMS</b><span>Database software, like PostgreSQL or MySQL</span></div><div class="arrow">→</div>
+<div class="box d"><b>Data on disk</b><span>Tables saved in files</span></div>
+</div>
+<p>The program that runs the database is a <a class="term" href="#words" data-g="dbms">DBMS</a> (database management system). Well-known ones: PostgreSQL, MySQL, SQLite (built into every iPhone and Android phone), Microsoft SQL Server, Oracle, and MongoDB.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="tables"><div class="in">
+<h2>Tables, rows, columns and keys</h2>
+<div class="two">
+<div>
+<p>Most databases are <a class="term" href="#words" data-g="rel">relational</a>: data lives in <a class="term" href="#words" data-g="table">tables</a>. Each <b>row</b> is one thing (one customer). Each <b>column</b> is one fact about it (their city). Each column has a type: number, text, date.</p>
+<p>Every row needs a <a class="term" href="#words" data-g="pk">primary key</a>: a value that's never repeated, so you can point to exactly one row. Names don't work (two people can be called Sam), so databases usually use an ID number.</p>
+<p>Tables link together through a <a class="term" href="#words" data-g="fk">foreign key</a>: a column that holds another table's primary key. The <b>orders</b> table doesn't copy the customer's name and city. It just stores <code>customer_id = 2</code>. If Ben moves city, you change one row, and every order is still right.</p>
+</div>
+<div>
+<h3>customers</h3>
+<div class="scroll"><table class="tbl" id="tCust"></table></div>
+<h3 style="margin-top:14px">orders</h3>
+<div class="scroll"><table class="tbl" id="tOrd"></table></div>
+<p class="muted">Sample data, made up for this lesson.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="sql"><div class="in">
+<h2>Build your own SQL question</h2>
+<p><b>SQL</b> (Structured Query Language, said "S-Q-L" or "sequel") reads almost like English. The basic shape is: <code>SELECT</code> which columns <code>FROM</code> which table <code>WHERE</code> some condition <code>ORDER BY</code> some column.</p>
+<div class="builder">
+<label>SELECT<select id="bCols"><option value="*">* (all columns)</option><option value="name">name</option><option value="name, city">name, city</option></select></label>
+<label>FROM<select id="bFrom" disabled><option>customers</option></select></label>
+<label>WHERE column<select id="bWc"><option value="">(no filter)</option><option>city</option><option>age</option></select></label>
+<label>is<select id="bOp"><option value="=">= equal to</option><option value="&gt;">&gt; more than</option><option value="&lt;">&lt; less than</option></select></label>
+<label>value<select id="bVal"></select></label>
+<label>ORDER BY<select id="bOrd"><option value="">(no order)</option><option>name</option><option>age</option><option value="age DESC">age DESC (biggest first)</option></select></label>
+</div>
+<div class="sql" id="bSql"></div>
+<div class="scroll"><table class="tbl" id="bOut"></table></div>
+<p class="msg" id="bMsg"></p>
+</div></section>
+
+<section class="band" id="groupby"><div class="in">
+<h2>Totals and averages: GROUP BY</h2>
+<div class="two">
+<div>
+<p>Often you don't want the rows themselves. You want a summary: how many customers in each city? <code>GROUP BY</code> puts rows with the same value into one pile, then works out one answer for each pile.</p>
+<p>The answer comes from a small function: <code>COUNT(*)</code> counts the rows, <code>AVG(age)</code> takes the average, and <code>SUM</code> and <code>MAX</code> do what they say. You'll use this a lot in topic 20, Data analysis.</p>
+<div class="row" id="gbB"></div>
+</div>
+<div><div class="sql" id="gbS"></div><div class="scroll"><table class="tbl" id="gbT"></table></div></div>
+</div>
+</div></section>
+
+<section class="band pale" id="change"><div class="in">
+<h2>Changing data: INSERT, UPDATE, DELETE</h2>
+<p>These four commands, often called <a class="term" href="#words" data-g="crud">CRUD</a> (create, read, update, delete), cover almost everything apps do with data:</p>
+<div class="cards">
+<div class="card"><h3>Create: INSERT</h3><pre style="font-size:13px"><span class="k">INSERT INTO</span> customers (name, city, age)
+<span class="k">VALUES</span> (<span class="s">'Fay'</span>, <span class="s">'Lima'</span>, <span class="n">27</span>);</pre><p>Adds a new row. The database gives it the next ID.</p></div>
+<div class="card"><h3>Read: SELECT</h3><pre style="font-size:13px"><span class="k">SELECT</span> name <span class="k">FROM</span> customers
+<span class="k">WHERE</span> city = <span class="s">'Oslo'</span>;</pre><p>Asks a question. Changes nothing.</p></div>
+<div class="card"><h3>Update: UPDATE</h3><pre style="font-size:13px"><span class="k">UPDATE</span> customers <span class="k">SET</span> city = <span class="s">'Rome'</span>
+<span class="k">WHERE</span> id = <span class="n">2</span>;</pre><p>Changes rows that match.</p></div>
+<div class="card"><h3>Delete: DELETE</h3><pre style="font-size:13px"><span class="k">DELETE FROM</span> orders
+<span class="k">WHERE</span> id = <span class="n">104</span>;</pre><p>Removes rows that match.</p></div>
+</div>
+<div class="note"><b>The most famous mistake.</b> Forget the <code>WHERE</code> on an UPDATE or DELETE, and it applies to <b>every row</b>. <code>DELETE FROM orders;</code> empties the whole table. This is why companies keep backups and test changes first.</div>
+</div></section>
+
+<section class="band" id="join"><div class="in">
+<h2>Joins: combining tables</h2>
+<div class="two">
+<div>
+<p>Orders only store <code>customer_id</code>. To show "who bought what" you <a class="term" href="#words" data-g="join">join</a> the two tables, matching each order's <code>customer_id</code> to a customer's <code>id</code>.</p>
+<pre><span class="k">SELECT</span> customers.name, orders.item
+<span class="k">FROM</span> orders
+<span class="k">JOIN</span> customers
+  <span class="k">ON</span> orders.customer_id = customers.id;</pre>
+<p>Step through to see each order find its customer.</p>
+<div id="jStep"></div>
+</div>
+<div>
+<div class="scroll"><table class="tbl" id="jOut"></table></div>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="index"><div class="in">
+<h2>Indexes: why big databases are still fast</h2>
+<div class="two">
+<div>
+<p>Without help, finding <code>WHERE email = '...'</code> means checking every row, one by one. That's linear search from topic 8.</p>
+<p>An <a class="term" href="#words" data-g="index">index</a> is an extra sorted structure (usually a kind of tree, from topic 11) that lets the database jump straight to the right rows. It's the index at the back of a book: you don't read every page to find "volcanoes".</p>
+<p>The cost: indexes take extra space, and every insert must update them too. So you add them on columns you search often, not on everything.</p>
+</div>
+<div class="panel">
+<label for="rows" class="muted">Rows in the table: <b id="rowsShow"></b></label>
+<input type="range" id="rows" min="0" max="5" step="1" value="3" style="width:100%">
+<div class="bars" id="ixBars"></div>
+<p class="muted">Rows checked in the worst case. With an index, about log₂ of the row count, as in binary search. Real indexes (B-trees) need even fewer disk reads.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="tx"><div class="in">
+<h2>Transactions: all or nothing</h2>
+<div class="two">
+<div>
+<p>Moving £100 from Ana to Ben takes two steps: take 100 from Ana, add 100 to Ben. What if the server crashes between them? Ana loses £100 and Ben never gets it.</p>
+<p>A <a class="term" href="#words" data-g="tx">transaction</a> groups steps so they <b>all</b> happen, or <b>none</b> do. If anything fails, the database rolls back to how it was. Banks, shops and booking systems depend on this.</p>
+<p>Databases promise four things, known as <b>ACID</b>: <b>A</b>tomic (all or nothing), <b>C</b>onsistent (rules always hold), <b>I</b>solated (two transactions at once don't mix each other up), <b>D</b>urable (once saved, it survives a power cut).</p>
+<p><b>Isolation</b> stops race conditions (topic 6): if two people try to buy the last concert ticket at the same instant, the database locks that row so one purchase finishes before the other starts. Only one of them gets the ticket.</p>
+</div>
+<div class="panel">
+<label class="chk"><input type="checkbox" id="txOn" checked> Use a transaction</label>
+<label class="chk"><input type="checkbox" id="txCrash" checked> Server crashes between the two steps</label>
+<div class="row" style="margin-top:10px"><button class="primary" id="txGo">Transfer £100</button><button id="txReset">Reset balances</button></div>
+<div class="acct" id="accts"></div>
+<p class="msg" id="txMsg" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="nosql"><div class="in">
+<h2>SQL versus NoSQL</h2>
+<div class="two">
+<div>
+<p><a class="term" href="#words" data-g="nosql">NoSQL</a> databases store data in other shapes. The most common kind, a <b>document database</b> like MongoDB, stores each record as a JSON-like document (topic 14). Everything about one customer, including their orders, can sit in one document.</p>
+<ul>
+<li><b>SQL (relational):</b> strict tables, strong rules, powerful joins. Great for money, stock levels and anything that must always add up.</li>
+<li><b>NoSQL:</b> flexible shapes, easy to spread across many servers. Popular for huge, fast-changing data like feeds, sensor readings and caches.</li>
+</ul>
+<p>Other NoSQL kinds: <b>key-value stores</b> like Redis (a giant dictionary, very fast), and <b>graph databases</b> like Neo4j (built for the friend networks from topic 11).</p>
+</div>
+<div>
+<p class="muted">The same customer, as a document:</p>
+<pre>{
+  <span class="s">"_id"</span>: <span class="n">2</span>,
+  <span class="s">"name"</span>: <span class="s">"Ben"</span>,
+  <span class="s">"city"</span>: <span class="s">"Lima"</span>,
+  <span class="s">"orders"</span>: [
+    { <span class="s">"item"</span>: <span class="s">"Headphones"</span>, <span class="s">"price"</span>: <span class="n">59</span> },
+    { <span class="s">"item"</span>: <span class="s">"Cable"</span>, <span class="s">"price"</span>: <span class="n">8</span> }
+  ]
+}</pre>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"14-databases.html",
+gl:[
+ ["db","Database","An organised store of data that programs can search and change safely, even with many users at once.","A library with a catalogue and librarians.","Your bank's accounts; a shop's orders."],
+ ["dbms","DBMS","Database Management System: the software that runs a database.","The librarians who fetch and file books.","PostgreSQL, MySQL, SQLite, MongoDB."],
+ ["rel","Relational database","A database that stores data in tables that link to each other.","Separate binders for customers and orders, cross-referenced by number.","PostgreSQL, MySQL."],
+ ["table","Table","Data in rows and columns. Each row is one thing; each column one fact about it.","A spreadsheet tab.","customers, orders"],
+ ["row","Row (record)","One entry in a table.","One line in a register.","Ben, Lima, 41"],
+ ["col","Column (field)","One kind of fact stored for every row, with a set type.","A heading in a register.","name, city, age"],
+ ["pk","Primary key","A column whose value is unique for each row, used to identify it.","A passport number.","id = 2"],
+ ["fk","Foreign key","A column that holds another table's primary key, linking the two.","Writing a customer's account number on an order slip.","orders.customer_id"],
+ ["sql","SQL","Structured Query Language: the standard language for asking relational databases questions and changing data.","Filling in a very precise request form.","SELECT name FROM customers"],
+ ["query","Query","A question or command sent to a database.","Asking the librarian for something.","SELECT * FROM orders WHERE price > 50"],
+ ["crud","CRUD","Create, Read, Update, Delete: the four basic things you do with data.","Add a contact, view it, edit it, remove it.","INSERT, SELECT, UPDATE, DELETE"],
+ ["join","Join","Combining rows from two tables where a column matches.","Matching order slips to customer cards by account number.","orders JOIN customers"],
+ ["index","Index","An extra sorted structure that lets the database find rows without checking them all.","The index at the back of a book.","An index on the email column."],
+ ["tx","Transaction","A group of steps that either all succeed or all get undone.","A handshake deal: both hand over, or neither does.","A bank transfer."],
+ ["nosql","NoSQL","Databases that don't use relational tables, such as document, key-value or graph stores.","Keeping each customer's whole file in one folder.","MongoDB, Redis, Neo4j."]
+],
+quiz:[
+["What is a primary key?",["The password to the database","A value that uniquely identifies each row","The first column, whatever it holds","A type of SQL"],1,"Like a passport number: never repeated."],
+["Why do orders store customer_id instead of the customer's name and city?",["To save typing","So each fact is stored once; change it in one place and everything stays right","Names aren't allowed","It's faster to type numbers"],1,"This linking column is a foreign key."],
+["Which SQL keyword filters rows?",["SELECT","FROM","WHERE","ORDER BY"],2,"WHERE city = 'Oslo' keeps only matching rows."],
+["What does SELECT * mean?",["Delete everything","All columns","Multiply","The first row"],1,"The star means every column."],
+["What happens with DELETE FROM orders; (no WHERE)?",["Nothing","Only the first row is deleted","Every row in orders is deleted","It asks for confirmation"],2,"The classic disaster. Always double-check the WHERE."],
+["What does a JOIN do?",["Combines rows from two tables where a column matches","Joins two databases into one forever","Adds a new column","Sorts a table"],0,"Each order is matched to its customer by ID."],
+["Why add an index?",["To make searches on that column much faster","To make the table prettier","To delete duplicates","To encrypt data"],0,"Like a book's index. It costs some space and slows writes a little."],
+["A transfer crashes halfway inside a transaction. What happens?",["Half the money moves","Everything is rolled back, as if it never started","The database is deleted","Both accounts get £100"],1,"All or nothing: the A in ACID."],
+["A document database like MongoDB stores records as...",["Spreadsheets","JSON-like documents","Pictures","Only numbers"],1,"Which ties straight back to topic 14."],
+["Which kind of database fits a bank's account balances best?",["A relational (SQL) database with transactions","A plain text file","A photo album","Any spreadsheet"],0,"Money must always add up, so strong rules and transactions matter."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,st,stepper}=SITE;const P=st.p;
+const CU=[{id:1,name:"Ana",city:"Oslo",age:34},{id:2,name:"Ben",city:"Lima",age:41},{id:3,name:"Cho",city:"Oslo",age:22},{id:4,name:"Dee",city:"Pune",age:29},{id:5,name:"Eli",city:"Lima",age:56}];
+const OR=[{id:101,customer_id:2,item:"Headphones",price:59},{id:102,customer_id:1,item:"Book",price:12},{id:103,customer_id:2,item:"Cable",price:8},{id:104,customer_id:4,item:"Lamp",price:35},{id:105,customer_id:3,item:"Backpack",price:48}];
+function table(el,rows,cols,hl,pk){$(el).innerHTML=`<thead><tr>${cols.map(c=>`<th class="${c==pk?"pk":""}">${c}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr class="${hl?hl(r,i):""}">${cols.map(c=>`<td>${esc(r[c])}</td>`).join("")}</tr>`).join("")}</tbody>`}
+
+/* hero */
+const HQ=[["Who lives in Oslo?","SELECT * FROM customers\nWHERE city = 'Oslo';",r=>r.city=="Oslo"],["Who is over 40?","SELECT * FROM customers\nWHERE age > 40;",r=>r.age>40],["Customer number 4?","SELECT * FROM customers\nWHERE id = 4;",r=>r.id==4]];
+function hero(i){P.hq=i;document.querySelectorAll("#heroQ button").forEach((b,j)=>b.classList.toggle("on",j==i));$("heroSql").innerHTML=HQ[i][1].replace(/\b(SELECT|FROM|WHERE)\b/g,'<span class="k">$1</span>');table("heroTbl",CU,["id","name","city","age"],r=>HQ[i][2](r)?"h":"x")}
+$("heroQ").innerHTML=HQ.map((q,i)=>`<button data-i="${i}">${q[0]}</button>`).join("");
+$("heroQ").addEventListener("click",e=>{const b=e.target.closest("button");if(b)hero(+b.dataset.i)});
+
+table("tCust",CU,["id","name","city","age"],null,"id");
+table("tOrd",OR,["id","customer_id","item","price"],null,"id");
+
+/* builder */
+function vals(){const c=$("bWc").value;const v=c=="city"?["Oslo","Lima","Pune"]:c=="age"?[25,30,40,50]:[];$("bVal").innerHTML=v.map(x=>`<option>${x}</option>`).join("");$("bVal").disabled=$("bOp").disabled=!c;if(c=="city")$("bOp").value="="}
+function build(){const cols=$("bCols").value,wc=$("bWc").value,op=$("bOp").value,val=$("bVal").value,ord=$("bOrd").value;
+ P.b=[cols,wc,op,val,ord];
+ if(wc=="city"&&op!="="){$("bOp").value="=";return build()}
+ let sql=`SELECT ${cols}\nFROM customers`;let rows=CU.slice();
+ if(wc){const q=wc=="city"?`'${val}'`:val;sql+=`\nWHERE ${wc} ${op} ${q}`;rows=rows.filter(r=>op=="="?String(r[wc])==val:op==">"?r[wc]>+val:r[wc]<+val)}
+ if(ord){sql+=`\nORDER BY ${ord}`;const [k,d]=ord.split(" ");rows.sort((a,b)=>(a[k]>b[k]?1:a[k]<b[k]?-1:0)*(d?-1:1))}
+ sql+=";";$("bSql").innerHTML=esc(sql).replace(/\b(SELECT|FROM|WHERE|ORDER BY|DESC)\b/g,'<span class="k">$1</span>');
+ const cl=cols=="*"?["id","name","city","age"]:cols.split(", ");table("bOut",rows,cl);$("bMsg").textContent=`${rows.length} row${rows.length==1?"":"s"} returned.${wc=="city"?" Text values go in single quotes in SQL.":""}`}
+["bCols","bWc","bOp","bVal","bOrd"].forEach(id=>$(id).addEventListener("change",()=>{if(id=="bWc")vals();build()}));
+
+/* join stepper */
+const JS=OR.map((o,i)=>{const c=CU.find(c=>c.id==o.customer_id);return {t:`Order ${o.id} has customer_id <b>${o.customer_id}</b>. Look in customers for id ${o.customer_id}: that's <b>${c.name}</b>. Add the row "${c.name}, ${o.item}".`,n:i+1}});
+JS.unshift({t:"Start with an empty result. We'll go through orders one at a time.",n:0});
+stepper("jStep",JS,k=>{const rows=OR.slice(0,k.n).map(o=>({"customers.name":CU.find(c=>c.id==o.customer_id).name,"orders.item":o.item}));table("jOut",rows.length?rows:[{"customers.name":"…","orders.item":"…"}],["customers.name","orders.item"],(r,i)=>i==k.n-1?"h":"")});
+
+/* index */
+const RS=[100,1000,10000,1e6,1e8,1e9];
+function ix(){const n=RS[+$("rows").value];P.rows=+$("rows").value;$("rowsShow").textContent=n.toLocaleString();const lg=Math.ceil(Math.log2(n));
+ $("ixBars").innerHTML=[["No index",n,100],["With index",lg,Math.max(1.5,lg/n*100)]].map(b=>`<div class="bar"><b>${b[0]}</b><div class="track"><div class="fill" style="width:${b[2]}%"></div><em>${b[1].toLocaleString()} rows</em></div></div>`).join("")}
+$("rows").addEventListener("input",ix);
+
+/* transaction */
+function accts(){P.acc=P.acc||{Ana:500,Ben:200};const total=P.acc.Ana+P.acc.Ben;$("accts").innerHTML=Object.entries(P.acc).map(([k,v])=>`<div><span>${k}</span><b>£${v}</b></div>`).join("")+`<div class="${total!=700?"bad":""}" style="grid-column:1/-1"><span>Total money in the bank (should always be £700)</span><b>£${total}</b></div>`}
+$("txGo").addEventListener("click",()=>{const on=$("txOn").checked,crash=$("txCrash").checked;if(P.acc.Ana<100){$("txMsg").textContent="Ana doesn't have £100 left. Reset balances.";return}
+ if(!crash){P.acc.Ana-=100;P.acc.Ben+=100;$("txMsg").innerHTML='<span class="ok">Both steps finished.</span> Ana −£100, Ben +£100. Total still £700.'}
+ else if(on){$("txMsg").innerHTML='<span class="ok">Crash, but safe.</span> Step 1 ran, then the server crashed. Because it was inside a transaction, the database rolled step 1 back on restart. No money moved, nothing lost. You can try again.'}
+ else{P.acc.Ana-=100;$("txMsg").innerHTML='<span class="no">Money vanished.</span> £100 left Ana, then the crash stopped step 2. Ben got nothing. The total no longer adds up.'}
+ accts()});
+$("txReset").addEventListener("click",()=>{P.acc={Ana:500,Ben:200};$("txMsg").textContent="";accts()});
+
+/* GROUP BY */
+const GB=[["Customers in each city","city, COUNT(*)",r=>({"city":r[0].city,"COUNT(*)":r.length})],["Average age in each city","city, AVG(age)",r=>({"city":r[0].city,"AVG(age)":+(r.reduce((a,c)=>a+c.age,0)/r.length).toFixed(1)})],["Oldest in each city","city, MAX(age)",r=>({"city":r[0].city,"MAX(age)":Math.max(...r.map(c=>c.age))})]];
+function gb(i){P.gb=i;document.querySelectorAll("#gbB button").forEach((b,k)=>b.classList.toggle("on",k==i));$("gbS").innerHTML=`SELECT ${GB[i][1]} FROM customers GROUP BY city;`;const m=[...new Set(CU.map(c=>c.city))].map(c=>GB[i][2](CU.filter(x=>x.city==c)));table("gbT",m,Object.keys(m[0]))}
+$("gbB").innerHTML=GB.map((g,i)=>`<button data-i="${i}">${g[0]}</button>`).join("");$("gbB").addEventListener("click",e=>{const b=e.target.closest("button");if(b)gb(+b.dataset.i)});
+
+SITE.boot(()=>{gb(P.gb||0);hero(P.hq||0);if(P.b){[$("bCols").value,$("bWc").value]=[P.b[0],P.b[1]];vals();[$("bOp").value,$("bVal").value,$("bOrd").value]=[P.b[2],P.b[3],P.b[4]]}else vals();build();$("rows").value=P.rows??3;ix();accts()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Looking after your computer</title>
+<meta name="claude:search" content="Topic 7 of a beginner computer science course on looking after a phone or computer. You read a laptop spec sheet line by line, match ports and cables, solve mystery faults in a Fix it game, find out what is making a device slow or full, test a backup plan against a dead drive, theft and ransomware, and wipe an old device safely, then take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.g3{display:grid;gap:14px;margin-top:14px}
+.gz b{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.gz .tr{height:16px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:4px}
+.gz .tr i{display:block;height:100%;background:var(--good);transition:width .3s}
+.gz.full .tr i{background:var(--bad)}
+.spec{display:grid;gap:6px}
+.spec button{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;text-align:left;font-weight:500}
+.spec button b{font-weight:700}
+.port svg{width:100%;max-width:150px;height:60px;display:block;margin-bottom:8px}
+.port svg *{fill:none;stroke:var(--ink);stroke-width:2.5}
+.port svg .f{fill:var(--ink);stroke:none}
+.clues{list-style:none;padding:0;margin:14px 0}
+.clues li{background:color-mix(in srgb,var(--fill) 9%,var(--bg));border-radius:12px;padding:10px 14px;max-width:none}
+.copies{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:14px 0}
+.copy{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.copy.lost{border-color:var(--bad)}.copy.safe{border-color:var(--good)}
+.copy label{display:flex;gap:10px;align-items:center;font-weight:700}
+.copy input{width:24px;min-height:24px;flex:none}
+.copy p{font-size:15px;margin:6px 0 0}
+.fname{font:700 clamp(19px,5vw,30px) var(--mono);overflow-wrap:anywhere}
+.fname i{font-style:normal;background:var(--hi);color:#15161c;border-radius:6px;padding:0 6px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="foundations">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag">Computer science from scratch · Topic 7 of 25</div>
+<h1>Looking after your computer</h1>
+<p>Most computer trouble is one of a few ordinary things: something is <b>full</b>, something is <b>unplugged</b>, one <b>setting</b> is wrong, or an app has got stuck. You can find out which with a calm routine, and no special skill.</p>
+<p>This page uses what you learned in topics 1 to 6. Start with three common complaints. Each one is a different part running out.</p>
+</div>
+<div class="stage">
+<div class="row" id="hBtns"></div>
+<div class="g3" id="hBars"></div>
+<p class="msg" id="hMsg" style="margin-top:14px" aria-live="polite"></p>
+</div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#spec">Spec sheets</a><a href="#ports">Ports</a><a href="#routine">Fixing routine</a><a href="#fix">Fix it game</a><a href="#slow">Slow, stuck, full</a><a href="#files">File names</a><a href="#backup">Backups</a><a href="#old">Old devices</a><a href="#net">No internet</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="spec"><div class="in">
+<h2>How to read a spec sheet</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="spec">spec sheet</a> is the list of parts printed beside a laptop or phone in a shop. It looks like code, but each line answers one plain question. Tap a line to see it.</p>
+<p>Two lines are mixed up more than any others. <a class="term" href="#words" data-g="ram">Memory</a> is the desk you work on, and it's cleared when the power goes off. <a class="term" href="#words" data-g="storage">Storage</a> is the cupboard where your files stay. A shop may call both of them "memory", so check which one is meant.</p>
+<div class="note"><b>What do you need?</b> Microsoft's minimum for Windows 11 is 4 GB of memory and 64 GB of storage. A minimum only means that it will run. As a rough guide, 8 GB of memory suits web, email and homework, and 16 GB gives you room for many tabs, photo editing and several years of use. Games and video editing can need more, so check what the game or program asks for.</div>
+</div>
+<div class="panel">
+<p style="font-weight:600;margin:0 0 10px">A sample laptop label</p>
+<div class="spec" id="spL"></div>
+<p class="msg" id="specMsg" style="margin-top:14px" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="ports"><div class="in">
+<h2>What plugs in where</h2>
+<p>A <a class="term" href="#words" data-g="port">port</a> is a socket for a cable. The shape tells you what fits. It doesn't always tell you what the port can do.</p>
+<div class="cards">
+<div class="card port"><svg viewBox="0 0 150 60" aria-hidden="true"><rect x="30" y="18" width="90" height="24" rx="12"/><rect class="f" x="48" y="28" width="54" height="4" rx="2"/></svg><h3>USB-C</h3><p>Small, rounded, and fits either way up. It can carry power, files and a screen picture.</p><p class="eg">Not every USB-C port or cable does all three. Look for the small symbols or the manual.</p></div>
+<div class="card port"><svg viewBox="0 0 150 60" aria-hidden="true"><rect x="30" y="14" width="90" height="32" rx="2"/><rect class="f" x="38" y="20" width="74" height="9"/></svg><h3>USB-A</h3><p>The older flat rectangle, for mice, keyboards and memory sticks.</p><p class="eg">Only goes in one way up. If it won't fit, turn it over and don't push.</p></div>
+<div class="card port"><svg viewBox="0 0 150 60" aria-hidden="true"><path d="M28 16h94v14l-12 14H40L28 30z"/><rect class="f" x="42" y="25" width="66" height="4"/></svg><h3>HDMI</h3><p>Sends picture and sound to a TV, monitor or projector.</p><p class="eg">No picture? Check that the TV is set to the right HDMI input.</p></div>
+<div class="card port"><svg viewBox="0 0 150 60" aria-hidden="true"><path d="M48 10h54v40H48z"/><path d="M60 50v-8h30v8M56 10v10M64 10v10M72 10v10M80 10v10M88 10v10M95 10v10"/></svg><h3>Ethernet</h3><p>A network cable, straight to the router. It's usually steadier than Wi-Fi.</p><p class="eg">Useful for testing: if the cable works and Wi-Fi doesn't, the Wi-Fi is the problem.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="routine"><div class="in">
+<h2>A calm routine for fixing anything</h2>
+<div class="two">
+<div>
+<p>People who fix computers for a living don't know every answer. They have a method for narrowing it down. It's the same idea as binary search in topic 8: each check should rule out as much as possible.</p>
+<div id="rtStep"></div>
+</div>
+<div><div class="flow" id="rtFlow" style="margin-top:0"></div>
+<div class="note"><b>Why does restarting work so often?</b> Programs collect mistakes in memory while they run. A restart clears memory and starts every program fresh. Your saved files are in storage, so they stay. On many Windows PCs, choose Restart, not Shut down: shutting down can keep part of the system saved for a faster start.</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="fix"><div class="in">
+<h2>Fix it: find the faulty part</h2>
+<p>Pick a problem. Run checks one at a time, read each clue, then say what's wrong. Try to do it in as few checks as you can.</p>
+<div class="row" id="fxCases"></div>
+<div class="panel" style="margin-top:14px">
+<h3 id="fxT"></h3><p id="fxD"></p>
+<p style="font-weight:600;margin-bottom:8px">Run a check</p>
+<div class="row" id="fxChecks"></div>
+<ol class="clues" id="fxClues" aria-live="polite"></ol>
+<p style="font-weight:600;margin-bottom:8px">What's the faulty part?</p>
+<div class="row" id="fxAns"></div>
+<p class="msg" id="fxMsg" style="margin-top:14px" aria-live="polite"></p>
+</div>
+</div></section>
+
+<section class="band pale" id="slow"><div class="in">
+<h2>Slow, stuck or full: where to look</h2>
+<p>Your device already has the tools to show you. The names can move a little between versions, so if you can't find one, type its name in the Settings search box.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Problem</th><th>Windows</th><th>Mac</th><th>iPhone or Android</th></tr></thead><tbody>
+<tr><td><b>One app is stuck</b></td><td>Ctrl + Shift + Esc opens Task Manager. Choose the app, then End task.</td><td>Option + Command + Esc, choose the app, then Force Quit.</td><td>Open the list of recent apps and swipe the stuck one away.</td></tr>
+<tr><td><b>Everything is slow</b></td><td>Task Manager shows which app uses the most processor (CPU) and memory.</td><td>Activity Monitor shows the same.</td><td>Restart, then check storage and updates.</td></tr>
+<tr><td><b>Storage is full</b></td><td>Settings, System, Storage</td><td>System Settings, General, Storage</td><td>iPhone: Settings, General, iPhone Storage. Android: Settings, Storage.</td></tr>
+<tr><td><b>Battery runs down fast</b></td><td>Settings, System, Power &amp; battery</td><td>System Settings, Battery</td><td>Settings, Battery. Look for the app at the top of the list.</td></tr>
+</tbody></table></div>
+<div class="cards">
+<div class="card"><h3>Full storage slows things down</h3><p>The system needs free space for updates and temporary files. Videos and unused apps are usually the biggest things to remove.</p></div>
+<div class="card"><h3>Ending an app loses unsaved work</h3><p>Wait a minute first. If it's still stuck, end it and open it again.</p></div>
+<div class="card"><h3>Ignore pop-ups that say you have a virus</h3><p>A web page can't scan your computer. Never ring the number on it. Close the tab. Topic 17 shows how these scams work.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="files"><div class="in">
+<h2>File names and types</h2>
+<div class="two">
+<div>
+<p>The letters after the last dot are the <a class="term" href="#words" data-g="ext">file extension</a>. They tell the computer which program should open the file. Tap an example.</p>
+<div class="row" id="exBtns"></div>
+<p><b style="display:block;margin-top:16px">Two things that catch people out</b></p>
+<ul>
+<li><b>Renaming isn't converting.</b> Changing <code>photo.png</code> to <code>photo.jpg</code> changes only the label. The data inside is still PNG. To convert it, open it and use Export or Save as.</li>
+<li><b>Windows usually hides the extension.</b> A file sent as <code>invoice.pdf.exe</code> can show up as <code>invoice.pdf</code>. It's really a program. In File Explorer you can choose View, Show, File name extensions.</li>
+</ul>
+</div>
+<div class="panel"><div class="fname" id="exName"></div><p class="msg" id="exMsg" style="margin-top:12px" aria-live="polite"></p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="backup"><div class="in">
+<h2>Backups: test your plan before you need it</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="backup">backup</a> is a separate copy that stays put when the original changes. The well-known <a class="term" href="#words" data-g="r321">3-2-1 rule</a> says: <b>3</b> copies, on <b>2</b> kinds of storage, with <b>1</b> kept somewhere else.</p>
+</div>
+<div>
+<p><a class="term" href="#words" data-g="sync">Sync</a> is different. It keeps the same files on all your devices, so it copies your mistakes too. With iCloud Photos, a photo you delete on one device is deleted on the others. It waits in Recently Deleted for 30 days, then it's gone.</p>
+</div>
+</div>
+<div class="panel">
+<p style="font-weight:600;margin:0">1. Tick the copies you have</p>
+<div class="copies" id="bkC"></div>
+<p style="font-weight:600;margin:0 0 8px">2. Choose a disaster</p>
+<div class="row" id="bkD"></div>
+<p class="msg" id="bkMsg" style="margin-top:14px" aria-live="polite"></p>
+<p class="muted" id="bk321"></p>
+</div>
+<div class="note"><b>Test it once.</b> Get one file back from your backup today. A backup that you've never opened might not work.</div>
+</div></section>
+
+<section class="band" id="old"><div class="in">
+<h2>Before you sell or give away a device</h2>
+<div class="two">
+<div>
+<ol>
+<li><b>Back it up,</b> and check that you can open the copy.</li>
+<li><b>Move your sign-in codes.</b> If this phone gets your login codes or has an authenticator app, set that up on the new phone first, or you could lock yourself out.</li>
+<li><b>Sign out of your accounts,</b> so that the next owner isn't blocked by your Apple or Google account.</li>
+<li><b>Take out the SIM and memory card.</b></li>
+<li><b>Erase it with a factory reset.</b> Look for "Erase all content and settings", "Factory reset" or "Reset this PC, remove everything".</li>
+</ol>
+</div>
+<div class="note" style="margin-top:0"><b>Why isn't deleting enough?</b> Deleting usually removes only the entry in the list of files (topic 6). The data can stay on the drive until something writes over it, and recovery tools can sometimes find it. The device's own full erase is made for this. If a drive is broken and held private things, ask a recycler that destroys drives.</div>
+</div>
+</div></section>
+
+<section class="band pale" id="net"><div class="in">
+<h2>"The internet isn't working"</h2>
+<p>Three questions find most faults. Each one cuts the problem in half. Answer them for a real or imagined problem.</p>
+<div class="panel"><div id="nt"></div></div>
+<p style="margin-top:14px">Topic 12 explains each part of that journey: Wi-Fi, router, DNS and server.</p>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://support.microsoft.com/en-us/windows/experience/compatibility/windows-11-system-requirements">Microsoft, Windows 11 system requirements</a>; <a href="https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data">CISA, 3-2-1 backup rule</a>; <a href="https://support.apple.com/en-us/104967">Apple, deleting photos</a>; <a href="https://consumer.ftc.gov/articles/how-remove-your-personal-information-you-get-rid-your-phone">US Federal Trade Commission, before you get rid of your phone</a>. The memory sizes beyond Microsoft's minimum are a rough guide.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"looking-after.html",
+gl:[
+ ["spec","Spec sheet","The list of a device's parts and sizes. Spec is short for specification.","The label on a food packet.","16 GB RAM, 512 GB SSD, 14-inch screen."],
+ ["ram","Memory (RAM)","Where open apps and files are held while you use them. It empties when the power goes off.","Your desk: a bigger desk holds more open work.","8 GB or 16 GB in many laptops."],
+ ["storage","Storage","Where files, photos and apps are kept, even with the power off.","A cupboard beside the desk.","256 GB or 512 GB on an SSD."],
+ ["ssd","SSD","Solid-state drive: fast storage with no moving parts.","Picking a book off a shelf, not waiting for a turntable to spin round to it.","The storage in most new laptops."],
+ ["port","Port","A socket on a device that a cable plugs into.","A power socket on the wall.","USB-C, HDMI, headphone."],
+ ["symptom","Symptom and cause","The symptom is what you notice. The cause is what's really wrong.","A cough is a symptom. A cold is the cause.","Symptom: no sound. Cause: the wrong speaker is chosen."],
+ ["ext","File extension","The letters after the last dot in a file name. They say what type of file it is.","The label on a tin.",".pdf, .jpg, .docx, .exe"],
+ ["backup","Backup","A separate copy of your files, kept in case the original is lost.","A spare key kept at a friend's house.","An external drive, or an online backup service."],
+ ["sync","Sync","Keeping the same files matching on several devices. Every change is copied, including deletions.","A mirror: whatever you do, it does.","iCloud Photos, OneDrive, Google Drive, Dropbox."],
+ ["r321","3-2-1 rule","Three copies of a file, on two kinds of storage, with one kept in another place.","Not keeping all your eggs in one basket.","Laptop, external drive, online backup."],
+ ["reset","Factory reset","Erasing a device and putting it back to how it was when new.","Emptying a flat before the next tenant moves in.","Done before selling a phone."]
+],
+quiz:[
+["A laptop label says \"16 GB / 512 GB SSD\". What is the 16 GB?",["Storage for your files","Memory for apps that are open","Screen size","Battery life"],1,"Memory (RAM) is the smaller number. The 512 GB is storage."],
+["Your phone won't save a new photo. What do you check first?",["Whether storage is full","Whether the camera lens is broken","The Wi-Fi password","The memory (RAM)"],0,"Photos are kept in storage, and full storage is a very common cause."],
+["No website opens on your laptop, but your phone on the same Wi-Fi is fine. Where is the problem?",["The internet line to your home","The router","The laptop","Every website is down"],2,"The phone uses the same router and line, so those work. That one check rules out most of the possibilities."],
+["You change two settings at once and the problem goes away. What's wrong with that?",["Nothing at all","You don't know which change fixed it","Settings can't be changed back","It slows the computer down"],1,"Change one thing at a time, so that you learn the real cause."],
+["Why does a restart fix so many problems?",["It makes the processor faster","It deletes old files","It clears memory and starts programs fresh","It installs a new system"],2,"Small mistakes build up in memory while programs run. Saved files aren't touched."],
+["You delete a photo by mistake and notice three months later. Which copy still has it?",["The same photo app on your tablet","A synced cloud folder","An external drive backup made last winter","None of them could"],2,"Sync copied the deletion everywhere. The separate backup stayed as it was."],
+["What does the \"1\" in 3-2-1 stand for?",["One copy kept in another place","One big drive","One backup a year","One password"],0,"So a fire, flood or theft at home can't take every copy."],
+["You get a file called holiday.jpg.exe. What is it?",["A photo","A photo of high quality","A compressed photo","A program pretending to be a photo"],3,"Only the last extension counts. Don't open it."],
+["You rename song.wav to song.mp3. What happens to the sound data?",["Nothing. Only the label changed","It gets smaller","It's converted to MP3","It's deleted"],0,"To convert it, you need a program that reads one format and writes the other."],
+["What should you do before a factory reset on your old phone?",["Remove the screen","Back it up and move your sign-in codes to the new phone","Delete each photo by hand","Turn off the Wi-Fi at home"],1,"After the reset, everything on the phone is gone, including any authenticator app."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,st,stepper}=SITE;const P=st.p;
+const pick=(id,sel)=>document.querySelectorAll(`#${id} button`).forEach(b=>{const on=b.dataset.k==sel;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button data-k="${i}">${n}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.k)})};
+
+/* hero */
+const H=[["40 tabs open and it crawls",[35,97,48],"<b>Memory is full.</b> The computer keeps moving things between memory and the much slower storage. Close tabs and apps you aren't using."],
+["It won't save my photos",[12,41,99],"<b>Storage is full.</b> There's nowhere to put a new file. Move videos to another drive, or remove apps you don't use."],
+["The fan roars and a video stutters",[98,55,60],"<b>The processor is busy.</b> One program is taking all its time. Find it in the list of running apps, and close it if you don't need it."]];
+function hero(i){P.h=i;pick("hBtns",i);$("hBars").innerHTML=["Processor (CPU)","Memory (RAM)","Storage"].map((n,j)=>{const v=H[i][1][j];return `<div class="gz${v>90?" full":""}"><b><span>${n}</span><span>${v}%${v>90?", full":""}</span></b><div class="tr"><i style="width:${v}%"></i></div></div>`}).join("");$("hMsg").innerHTML=H[i][2]}
+btns("hBtns",H.map(h=>h[0]),hero);
+
+/* spec sheet */
+const S=[["Processor","8-core, up to 4.6 GHz","How fast can it work? A <b>core</b> is a worker inside the CPU, and GHz is how many billion ticks it makes a second. Compare within one brand and year. A newer chip can beat an older one with a bigger number."],
+["Memory","16 GB RAM","How much can be open at once? This is the desk. On many thin laptops you can't add more later, so choose with care."],
+["Storage","512 GB SSD","How much can it keep? This is the cupboard. The system takes some of it, so you never get the full number for your own files."],
+["Screen","14-inch, 1920 × 1200","How big and how sharp? The two numbers are pixels across and down (topic 5)."],
+["Battery","55 Wh, up to 12 hours","How long away from a socket? \"Up to\" was measured doing light work. Expect less with video calls or a bright screen."],
+["Ports","2 × USB-C, 1 × USB-A, HDMI","What can I plug in? Check this against the things you already own."],
+["Wireless","Wi-Fi 6E, Bluetooth 5.3","How does it connect without cables? A higher Wi-Fi number is newer. You only get the extra speed if your router supports it too."]];
+$("spL").innerHTML=S.map((s,i)=>`<button data-k="${i}"><b>${s[0]}</b><span>${s[1]}</span></button>`).join("");
+function spec(i){P.sp=i;pick("spL",i);$("specMsg").innerHTML=S[i][2]}
+$("spL").addEventListener("click",e=>{const b=e.target.closest("button");if(b)spec(+b.dataset.k)});
+
+/* routine */
+const R=["Look closely","What changed?","Try the simple things","Split the problem","Change one thing","Write it down"];
+stepper("rtStep",[
+{t:"<b>Look closely.</b> What exactly happens? Read the whole error message, and take a photo of it. \"It says the disk is full\" is far more useful than \"it's broken\"."},
+{t:"<b>Ask what changed.</b> Did it work yesterday? A new update, app, cable or password is the first suspect."},
+{t:"<b>Try the simple things.</b> Is it plugged in, switched on, connected, and not on mute? Then restart. These are quick and safe, so do them first."},
+{t:"<b>Split the problem in half.</b> Try the same thing on another device, or another thing on the same device. If the phone prints and the laptop doesn't, the printer is fine."},
+{t:"<b>Change one thing, then test.</b> If it didn't help, put it back. Changing five things at once can hide the cause and add new faults."},
+{t:"<b>Write down what worked.</b> Next time will take one minute. If you ask for help, say what you saw and what you've already tried."}],
+(k,i)=>{$("rtFlow").innerHTML=R.map((r,j)=>`<div class="box${j==i?" h":j<i?" d":""}" style="flex-basis:40%"><b>${j+1}. ${r}</b></div>`).join("")});
+
+/* fix it game */
+const F=[
+{n:"No one can hear me",d:"You're in a video call. You can hear everyone, but they can't hear you.",
+ c:[["Check the mute button","You aren't muted. The microphone icon is on."],["Record yourself in another app","The recording is clear. So the microphone itself works."],["Open the call app's sound settings","Microphone is set to \"Headset\". Your headset is in a drawer."],["Test your internet speed","It's fast. You could already hear the others, so this told you nothing new."]],
+ a:["The microphone","The app's setting","The internet","The other people"],r:1,best:[1,2],w:"The app was listening to a headset that isn't plugged in. Choose the laptop's own microphone. Recording in another app was the clever check: it proved that the hardware works."},
+{n:"No website opens",d:"Your laptop shows \"can't reach this page\" for every site.",
+ c:[["Try your phone on the same Wi-Fi","The phone opens every site. So the router and the line to your home are fine."],["Try a different website","That one fails too. So it isn't one broken site."],["Try another browser","It fails there too. So it isn't the browser."],["Look at the laptop's Wi-Fi menu","It's connected to \"Cafe Guest\" from next door, which wants you to sign in."]],
+ a:["The website","The router","The laptop's Wi-Fi choice","The browser"],r:2,best:[0,3],w:"The laptop had joined the wrong network. Trying the phone first ruled out the router, the line and every website in one go."},
+{n:"Nothing prints",d:"You press Print. The laptop says \"sent to printer\", but no paper comes out.",
+ c:[["Look at the printer","It's on, with paper and no warning lights."],["Print from your phone","It prints at once. So the printer, ink and Wi-Fi are fine."],["Print a different document","That doesn't come out either. So it isn't the document."],["See which printer the laptop is using","It's sending to \"Office printer (offline)\", the one at work."]],
+ a:["The printer","The document","The ink","The laptop's printer choice"],r:3,best:[1,3],w:"Your pages were waiting for the printer at work. Choose the one at home. Printing from the phone cleared the printer in a single check."},
+{n:"Camera won't save",d:"Your phone's camera opens, but shows an error when you take a picture.",
+ c:[["Restart the phone","The same error comes back. So it isn't a stuck app."],["Wipe the lens","The picture on screen looks lovely. It still won't save."],["Check storage in Settings","63.9 GB of 64 GB used. Videos take 41 GB."],["Take a photo in a chat app","The view works, but it can't save either. So it isn't only the camera app."]],
+ a:["The lens","Full storage","The camera app","The battery"],r:1,best:[2],w:"There was no room for a new file. Move the videos to a computer or an online backup, check the copy opens, then delete them from the phone."},
+{n:"Laptop won't start",d:"You press the power button and nothing happens. No light and no sound.",
+ c:[["Plug a lamp into the same socket","The lamp lights up. So the socket works."],["Look at the charger's small light","It's off, even in a working socket."],["Borrow a matching charger","The laptop shows a battery sign, and starts five minutes later."],["Press the power button harder","Nothing. Pressing harder isn't a check."]],
+ a:["The wall socket","The laptop's screen","The charger","The operating system"],r:2,best:[0,2],w:"The charger had died and the battery was empty. Swapping one part for a known good one is one of the strongest checks there is. Use a charger that is made for your laptop."}];
+function fx(i){const k=F[i];P.fx=i;P.fs=P.fs||{};const s=P.fs[i]=P.fs[i]||{c:[],a:null};
+ pick("fxCases",i);$("fxT").textContent=k.n;$("fxD").textContent=k.d;const done=s.a===k.r;
+ $("fxChecks").innerHTML=k.c.map((c,j)=>`<button data-c="${j}" ${s.c.includes(j)||done?"disabled":""}>${c[0]}</button>`).join("");
+ $("fxClues").innerHTML=s.c.map(j=>`<li><b>${k.c[j][0]}:</b> ${k.c[j][1]}</li>`).join("")||`<li>No clues yet. Which check would rule out the most?</li>`;
+ $("fxAns").innerHTML=k.a.map((a,j)=>`<button data-a="${j}" class="${s.a===j?"on":""}" ${done?"disabled":""}>${a}</button>`).join("");
+ $("fxMsg").innerHTML=s.a===null?"":done?`<span class="ok">That's it.</span> ${k.w} You used ${s.c.length} check${s.c.length==1?"":"s"}. ${s.c.length==0?"That was a guess, though. Run the checks next time.":s.c.length<=k.best.length?"That's as few as it takes.":`It can be done in ${k.best.length}: ${k.best.map(b=>k.c[b][0].toLowerCase()).join(", then ")}.`} <button data-again="1" style="margin-top:10px;display:block">Try this one again</button>`:`<span class="no">Not quite.</span> ${s.c.length<k.c.length?"Run another check and read the clue.":"Read the clues again. Which part has nothing to clear it?"}`}
+btns("fxCases",F.map(f=>f.n),fx);
+$("fxChecks").addEventListener("click",e=>{const b=e.target.closest("button");if(b){P.fs[P.fx].c.push(+b.dataset.c);fx(P.fx)}});
+$("fxAns").addEventListener("click",e=>{const b=e.target.closest("button");if(b){P.fs[P.fx].a=+b.dataset.a;fx(P.fx)}});
+$("fxMsg").addEventListener("click",e=>{if(e.target.closest("[data-again]")){P.fs[P.fx]={c:[],a:null};fx(P.fx)}});
+
+/* file types */
+const X=[["report.docx","docx","A <b>Word document</b>. Text you can edit. Word, Google Docs and Pages can open it."],["ticket.pdf","pdf","A <b>PDF</b>. It looks the same on every device, so it's good for tickets, forms and printing."],["beach.jpg","jpg","A <b>photo</b>, squeezed small by throwing away detail you hardly notice (topic 5)."],["logo.png","png","A <b>picture</b> with nothing thrown away. Good for screenshots and drawings."],["budget.xlsx","xlsx","A <b>spreadsheet</b> from Excel. Google Sheets and Numbers can open it too."],["photos.zip","zip","A <b>zipped folder</b>: many files squeezed into one. Open it, then use Extract to take the files out."],["setup.exe","exe","A <b>Windows program</b>. Opening it runs it. Only open one if you went looking for it on the maker's own site."],["invoice.pdf.exe","exe","<b class=\"no\">A trap.</b> Only the last part counts, so this is a program made to look like a PDF. Delete it."]];
+function ex(i){P.ex=i;pick("exBtns",i);const [n,e,t]=X[i];$("exName").innerHTML=esc(n.slice(0,-e.length))+`<i>${e}</i>`;$("exMsg").innerHTML=t}
+btns("exBtns",X.map(x=>x[0]),ex);
+
+/* backups: each copy = name, note, kind of storage, elsewhere?, then result for each disaster */
+const CP=[["On your laptop","The original.","laptop",0,[0,0,0,0]],["Synced cloud folder","Matches the laptop within seconds.","cloud",1,[1,0,0,1]],["External drive in a drawer","You plug it in once a month, then unplug it.","drive",0,[1,1,1,0]],["Online backup service","Keeps old versions for a year.","cloud",1,[1,1,1,1]]];
+const DS=[["The laptop's drive dies","The laptop's copy is gone."],["You deleted a folder 3 months ago","The laptop's copy is gone, and sync copied the deletion. Its bin had already emptied."],["Ransomware locks your files","Ransomware scrambles files and demands money. Sync can copy the scrambled files over the good ones. Some services let you go back to older versions, but don't rely on it."],["A fire or theft at home","Everything in the house is gone."]];
+function bk(){const h=P.bk=P.bk||[1,1,0,0],d=P.bd??0;pick("bkD",d);
+ $("bkC").innerHTML=CP.map((c,i)=>{const ok=c[4][d];return `<div class="copy ${h[i]?ok?"safe":"lost":""}"><label><input type="checkbox" data-i="${i}" ${h[i]?"checked":""} ${i==0?"disabled":""}> ${c[0]}</label><p>${c[1]}</p><p>${h[i]?ok?'<span class="ok">Survives</span>':'<span class="no">Lost</span>':"You don't have this copy"}</p></div>`}).join("");
+ const left=CP.filter((c,i)=>h[i]&&c[4][d]).map(c=>c[0].toLowerCase());
+ $("bkMsg").innerHTML=(left.length?`<span class="ok">You get your files back</span> from: ${left.join(" and ")}. `:`<span class="no">Your files are gone.</span> Tick another copy and try again. `)+DS[d][1];
+ const own=CP.filter((c,i)=>h[i]),n=own.length,k=new Set(own.map(c=>c[2])).size,o=own.some(c=>c[3]);
+ const all=[0,1,2,3].every(x=>CP.some((c,i)=>h[i]&&c[4][x]));
+ $("bk321").textContent=`3-2-1 check: ${n} cop${n==1?"y":"ies"} (need 3), ${k} kind${k==1?"":"s"} of storage (need 2), ${o?"one kept elsewhere":"none kept elsewhere"}. ${n>=3&&k>=2&&o?"Your plan passes":"Your plan doesn't pass yet"}. ${all?"It survives all four disasters.":"At least one of these disasters would still lose everything."}`}
+btns("bkD",DS.map(d=>d[0]),i=>{P.bd=i;bk()});
+$("bkC").addEventListener("change",e=>{const i=e.target.dataset.i;P.bk[i]=e.target.checked?1:0;bk();$("bkC").querySelector(`[data-i="${i}"]`)?.focus()});
+
+/* no internet: three questions */
+function nt(){const a=P.nt=P.nt||[];let q=null,r="";
+ if(a.length==0)q=["Question 1. Does another device work on the same Wi-Fi?"];
+ else if(a[0]==1)a.length==1?q=["Question 2. Are the router's lights on, and do they look the way they usually do?"]:r=a[1]==1?"<b>The router or its power.</b> Unplug the router, wait half a minute, plug it back in, and give it a few minutes to start.":"<b>Probably the line to your home.</b> Restart the router once. If that doesn't help, look at your internet company's status page using mobile data, or ring them.";
+ else a.length==1?q=["Question 2. On the device with the problem, do other websites and apps work?"]:a[1]==0?r="<b>That one website or app.</b> It may be down for everyone. Wait and try later. There's nothing to fix at home.":a.length==2?q=["Question 3. Is that device connected to your own Wi-Fi, with aeroplane mode off?"]:r=a[2]==0?"<b>Something stuck on that device.</b> Restart it. If that fails, tell it to forget the Wi-Fi network, then join again with the password.":"<b>The Wi-Fi connection on that device.</b> Turn aeroplane mode off and join your own network again.";
+ $("nt").innerHTML=q?`<h3>${q[0]}</h3><div class="row"><button data-v="0">Yes</button><button data-v="1">No</button>${a.length?'<button data-v="r">Start over</button>':""}</div>`:`<h3>Most likely place</h3><p>${r}</p><button data-v="r">Start over</button>`}
+$("nt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.v=="r")P.nt=[];else P.nt.push(+b.dataset.v);nt()});
+
+SITE.boot(()=>{hero(P.h||0);spec(P.sp??1);fx(P.fx||0);ex(P.ex||0);bk();nt()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming basics</title>
+<meta name="claude:search" content="Topic 9 of a beginner computer science course on programming basics, with a plain-language glossary. You step through a short program line by line and watch variable boxes fill, slide a thermometer to see if/else decisions, run loops, call functions, find a bug, and try code in a small JavaScript playground, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.codeview{background:#0b0c10;border-radius:12px;padding:10px 0;font:15px/1.7 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color:#d7e0ff;overflow-x:auto}
+.codeview div{padding:0 14px;white-space:pre;border-left:4px solid transparent}
+.codeview div.now i{color:#c3c6d4}
+.codeview div.now{background:#2c3052;border-left-color:var(--hi)}
+.codeview i{font-style:normal;color:#8a8d9b;display:inline-block;width:2em}
+.vars{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.var{border:3px solid #fff;border-radius:12px;padding:8px 12px;min-width:110px;background:#2a2c35;color:#fff}
+.panel .var{border-color:#2a2c35}.panel .var.new{border-color:var(--hi)}
+.var b{display:block;font-size:13px;color:#c4d1ff;font-weight:600}
+.var span{font:700 22px Gabarito,Figtree,sans-serif}
+.var.new{border-color:var(--hi)}
+.out{background:#000;color:#9be38f;font:15px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;border-radius:10px;padding:10px 14px;min-height:3em;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.stage .vars .var{background:#2a2c35}
+.therm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:700px){.therm{grid-template-columns:minmax(0,1fr)}}
+input[type=range]{width:100%;min-height:44px;padding:0;border:0;accent-color:var(--blue)}
+.temp{font:700 48px Gabarito,Figtree,sans-serif;color:var(--blue)}
+.wear{font:700 26px Gabarito,Figtree,sans-serif}
+.loopbox{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.loopbox span{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;font:700 18px Gabarito,Figtree,sans-serif;border:1px solid var(--edge);background:var(--card)}
+.loopbox span.h{background:var(--hi);color:#0b0d14}
+.machine{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font:700 20px Gabarito,Figtree,sans-serif}
+.machine .fbox{background:var(--fill);color:#fff;padding:14px 18px;border-radius:14px}
+.machine input{width:6em}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="thinking">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag">Computer science from scratch · Topic 9 of 25</div>
+<h1>Programming basics</h1>
+<p><b>Programming</b> means writing instructions for a computer in a language it can follow. Those instructions are called <a class="term" href="#words" data-g="code">code</a>.</p>
+<p>Almost every program in the world, from a calculator to a video game, is built from the same four ideas: <b>remember things</b> (<a class="term" href="#words" data-g="var">variables</a>), <b>make choices</b> (if/else), <b>repeat</b> (<a class="term" href="#words" data-g="loop">loops</a>), and <b>package steps with a name</b> (<a class="term" href="#words" data-g="func">functions</a>). Learn these and you can read most beginner code.</p>
+</div>
+<div class="stage" aria-label="A tiny program running line by line">
+<div class="codeview" id="heroCode"></div>
+<div class="vars" id="heroVars"></div>
+<div class="out" id="heroOut" aria-live="polite"></div>
+</div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What code is</a><a href="#langs">Languages</a><a href="#vars">Variables</a><a href="#types">Types</a><a href="#ifs">Decisions</a><a href="#loops">Loops</a><a href="#funcs">Functions</a><a href="#bugs">Bugs</a><a href="#play">Playground</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first, with an everyday comparison. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="what"><div class="in">
+<h2>Code is a recipe written very, very precisely</h2>
+<div class="two">
+<div>
+<p>In topic 8 you met <b>algorithms</b>: step-by-step recipes. A <a class="term" href="#words" data-g="program">program</a> is an algorithm written in a <a class="term" href="#words" data-g="lang">programming language</a>, so a computer can carry it out.</p>
+<p>Computers are fast but completely literal. A person reading "add a pinch of salt" fills in the gaps. A computer can't. If you misspell one word or forget one bracket, it stops and shows an error. That's why code looks strict: every symbol has one exact meaning.</p>
+<p>Remember from topics 2 to 4 that the CPU only understands <b>machine code</b>: patterns of 1s and 0s. Nobody wants to write that. So we write in languages that look closer to English, and a translator program does the rest. A <b>compiler</b> translates everything ahead of time. Python first turns your code into simpler steps called <b>bytecode</b>, and an <b>interpreter</b> carries those out.</p>
+</div>
+<div>
+<h3>How your code reaches the CPU</h3>
+<div class="flow">
+<div class="box"><b>You write</b><span>Code in a language like Python: <code>print("Hi")</code></span></div>
+<div class="arrow">→</div>
+<div class="box"><b>Translator</b><span>A <a class="term" href="#words" data-g="compiler">compiler or interpreter</a> reads it</span></div>
+<div class="arrow">→</div>
+<div class="box"><b>Machine code</b><span>1s and 0s the CPU can run</span></div>
+<div class="arrow">→</div>
+<div class="box d"><b>Result</b><span>"Hi" appears on screen</span></div>
+</div>
+<table class="stack"><thead><tr><th>Translator</th><th>How it works</th><th>Used by</th></tr></thead><tbody>
+<tr><td>Compiler</td><td>Translates the whole program first, into a file you can run later. Like translating a whole book before anyone reads it.</td><td>C, C++, Rust, Go</td></tr>
+<tr><td>Interpreter</td><td>Reads and runs the code a bit at a time, as it goes. Like a live interpreter at a meeting.</td><td>Python, JavaScript (browsers also compile it on the fly for speed)</td></tr>
+</tbody></table>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="langs"><div class="in">
+<h2>There are many languages, but they share the same ideas</h2>
+<p>Here is the same tiny program, "say hello three times", in four popular languages. The words differ, but you can see a loop and a print in each one.</p>
+<div class="row" id="langBtns"></div>
+<pre id="langCode"></pre>
+<p id="langNote" class="msg"></p>
+</div></section>
+
+<section class="band pale" id="vars"><div class="in">
+<h2>Variables: labelled boxes that hold a value</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="var">variable</a> is a name for a piece of memory that holds a <a class="term" href="#words" data-g="value">value</a>. Think of a box with a label on it. You can look inside, or swap what's inside.</p>
+<p>In most languages, <code>=</code> does <b>not</b> mean "equals" like in maths. It means <b>"put the value on the right into the box on the left"</b>. So <code>score = score + 10</code> makes sense: take what's in <code>score</code>, add 10, put the answer back in.</p>
+<p>Step through the program on the right and watch the boxes change.</p>
+</div>
+<div class="panel">
+<div class="codeview" id="vCode"></div>
+<div class="vars" id="vVars" style="--x:0"></div>
+<div id="vStep"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="types"><div class="in">
+<h2>Types: what kind of thing is in the box</h2>
+<p>Every value has a <a class="term" href="#words" data-g="type">type</a>. The type decides what you can do with it. You can multiply numbers, but you can't divide a name.</p>
+<div class="types">
+<div class="card"><h3>Number</h3><p>Whole numbers (integers) like <code>42</code>, or decimals (floats) like <code>3.14</code>.</p><p class="eg">Age, price, score.</p></div>
+<div class="card"><h3>String (text)</h3><p>Letters and symbols inside quotes: <code>"Hello"</code>. Called a string because it's a string of characters.</p><p class="eg">Names, messages, addresses.</p></div>
+<div class="card"><h3>Boolean</h3><p>Only two possible values: <code>true</code> or <code>false</code>. Named after mathematician George Boole.</p><p class="eg">Is the user logged in? Is the light on?</p></div>
+<div class="card"><h3>List (array)</h3><p>Many values in order: <code>[3, 8, 1]</code>. More on these in topic 11.</p><p class="eg">A shopping list, a playlist.</p></div>
+</div>
+<h3 style="margin-top:22px">Try it: same symbol, different type</h3>
+<p>The <code>+</code> sign adds numbers, but <b>joins</b> strings. This trips up beginners all the time.</p>
+<div class="row"><button id="tNum" class="on">5 + 3 (numbers)</button><button id="tStr">"5" + "3" (strings)</button><button id="tMix">"5" + 3 (mixed, in JavaScript)</button></div>
+<div class="out" id="tOut"></div>
+<p class="muted" id="tWhy"></p>
+</div></section>
+
+<section class="band pale" id="ifs"><div class="in">
+<h2>Decisions: if this, do that, else do something else</h2>
+<div class="therm">
+<div>
+<p>An <a class="term" href="#words" data-g="if">if statement</a> lets a program choose. It checks a <a class="term" href="#words" data-g="cond">condition</a>, which is a question with a true or false answer. Drag the slider and watch which line of code runs.</p>
+<label for="tempIn" class="muted">Temperature outside</label>
+<input type="range" id="tempIn" min="-10" max="40" value="18">
+<div class="temp" id="tempShow"></div>
+<div class="wear" id="wear"></div>
+<p class="muted">Comparison signs: <code>&lt;</code> less than, <code>&gt;</code> greater than, <code>&lt;=</code> less than or equal, <code>==</code> is equal to (two signs, because one <code>=</code> already means "put into the box"), <code>!=</code> is not equal.</p>
+</div>
+<div class="codeview" id="ifCode"></div>
+</div>
+<div class="note"><b>Combining conditions.</b> <code>and</code> means both must be true. <code>or</code> means at least one must be true. <code>not</code> flips true to false. Example: <code>if raining and temp &lt; 10:</code> means "cold <i>and</i> wet".</div>
+</div></section>
+
+<section class="band" id="loops"><div class="in">
+<h2>Loops: do it again without writing it again</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="loop">loop</a> repeats some code. There are two main kinds:</p>
+<ul>
+<li><b>For loop:</b> repeat a set number of times, or once for each item in a list. "For each name on the guest list, print a badge."</li>
+<li><b>While loop:</b> repeat as long as a condition is true. "While the kettle is not boiling, wait."</li>
+</ul>
+<p>Each trip around the loop is called an <a class="term" href="#words" data-g="iter">iteration</a>. Watch the counter <code>i</code> change on each one.</p>
+<p class="note"><b>Infinite loops.</b> If a while loop's condition never becomes false, it runs forever and the program freezes. A classic bug.</p>
+</div>
+<div class="panel">
+<div class="row"><label for="loopN">Repeat how many times?</label><input id="loopN" type="number" min="1" max="12" value="5" style="width:6em"></div>
+<pre id="loopCode"></pre>
+<div class="row"><button class="primary" id="loopRun">Run the loop</button></div>
+<div class="loopbox" id="loopBox"></div>
+<div class="out" id="loopOut"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="funcs"><div class="in">
+<h2>Functions: a named machine you can reuse</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="func">function</a> is a set of steps with a name. You write it once, then <a class="term" href="#words" data-g="call">call</a> it whenever you need it. It's like a blender: put things in, press go, get something out.</p>
+<ul>
+<li>What you put in are <a class="term" href="#words" data-g="param">parameters</a>: the names inside the brackets, like <code>price</code>. The actual values you pass in, like <code>50</code>, are called <b>arguments</b>.</li>
+<li>What comes out is the <b>return value</b>.</li>
+</ul>
+<pre><span class="k">def</span> add_tax(price):
+    <span class="k">return</span> price * <span class="n">1.2</span>
+
+total = add_tax(<span class="n">50</span>)   <span class="c"># total is now 60.0</span></pre>
+<p>Functions keep code short and tidy. If the tax rate changes, you fix it in one place instead of fifty.</p>
+<p>You've already used functions without knowing: <code>print()</code> is a function someone else wrote. Big collections of ready-made functions are called <a class="term" href="#words" data-g="lib">libraries</a>.</p>
+</div>
+<div class="panel">
+<h3>Try the add_tax machine</h3>
+<div class="machine"><input id="fIn" type="number" value="50" aria-label="Price to put in"><span>→</span><span class="fbox">add_tax( )</span><span>→</span><span id="fOut"></span></div>
+<p class="muted">Inside the machine: price × 1.2 (adds 20% tax).</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="bugs"><div class="in">
+<h2>Bugs: every programmer writes them</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="bug">bug</a> is a mistake in code. Finding and fixing bugs is called <b>debugging</b>, and professionals spend a lot of their time on it. There are three kinds:</p>
+<ul>
+<li><b>Syntax error:</b> the code breaks the language's grammar, like a missing bracket. The program won't start.</li>
+<li><b>Runtime error:</b> the code starts, then crashes, for example dividing by zero.</li>
+<li><b>Logic error:</b> the code runs fine but gives the wrong answer. The hardest kind to spot.</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Spot the bug</h3>
+<p>This should work out the average of three test scores, 80, 90 and 100. The answer should be 90. Which line is wrong?</p>
+<div class="codeview" id="bugCode"></div>
+<div class="row" id="bugBtns" style="margin-top:10px"></div>
+<p class="msg" id="bugMsg" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="play"><div class="in">
+<h2>Playground: run real JavaScript</h2>
+<p>This box runs <b>JavaScript</b>, the language built into every web browser. Pick an example, change something, and press Run. <code>print(...)</code> shows text below. Nothing you type can harm your computer; it only runs inside this page.</p>
+<div class="row" id="exBtns"></div>
+<label for="pg" class="muted">Your code</label>
+<textarea id="pg" spellcheck="false"></textarea>
+<div class="row"><button class="primary" id="pgRun">Run</button></div>
+<div class="out" id="pgOut" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"08-programming.html",
+gl:[
+ ["code","Code","Instructions written in a programming language.","The text of a recipe.","print(\"Hello\")"],
+ ["program","Program","A complete set of code that does a job. Apps are programs.","A whole cookbook recipe, start to finish.","A calculator app, a web browser."],
+ ["lang","Programming language","A strict, made-up language for writing instructions a computer can follow, after translation.","English or French, but with rules so exact there's no guesswork.","Python, JavaScript, Java, C."],
+ ["compiler","Compiler / interpreter","Two ways to get your code running. A compiler translates it all beforehand; an interpreter carries it out step by step while the program runs.","A book translator versus a live interpreter.","The C compiler; the Python interpreter."],
+ ["var","Variable","A named box in memory that holds a value. The value can change.","A labelled jar in the kitchen.","score = 0, name = \"Sam\""],
+ ["value","Value","A piece of data: a number, some text, true or false.","What's inside the jar.","42, \"Hello\", true"],
+ ["type","Data type","What kind of value something is. It decides what you can do with it.","You can pour milk but not a brick.","Number, string (text), boolean (true/false)."],
+ ["if","If statement","Code that runs only when a condition is true, with an optional \"else\" for when it isn't.","\"If it rains, take an umbrella, otherwise wear sunglasses.\"","if temp < 10: wear coat"],
+ ["cond","Condition","A question whose answer is true or false.","\"Is the light red?\"","age >= 18"],
+ ["loop","Loop","Code that repeats.","Stirring until the sauce thickens.","for i in range(5): print(i)"],
+ ["iter","Iteration","One trip around a loop.","One lap of a running track.","A loop that runs 5 times has 5 iterations."],
+ ["func","Function","A named, reusable block of steps that can take inputs and give back a result.","A blender: ingredients in, smoothie out.","add_tax(price), print(text)"],
+ ["call","Call","To run a function by using its name.","Pressing the blender's button.","add_tax(50)"],
+ ["param","Parameter","An input a function expects. When you call it, the actual value you pass is the argument.","The slot where you put the fruit.","price in add_tax(price)"],
+ ["lib","Library","A collection of ready-made code that others wrote, which you can use.","A shelf of cookbooks you can borrow from.","Python's math library has sqrt() for square roots."],
+ ["bug","Bug and debugging","A bug is a mistake in code. Debugging is finding and fixing it.","A typo in a recipe that ruins the cake.","Forgetting a bracket; dividing by the wrong number."],
+ ["syntax","Syntax","The grammar rules of a programming language.","Spelling and punctuation rules.","In Python a colon must end an if line."],
+ ["comment","Comment","A note in code for humans. The computer ignores it.","A sticky note on a recipe.","# this line adds tax (Python) or // in JavaScript"]
+],
+quiz:[
+["What is a variable?",["A type of loop","A named box in memory that holds a value","An error in the code","A kind of computer"],1,"Like a labelled jar. You can change what's inside."],
+["In most languages, what does score = score + 1 do?",["Nothing, it's impossible","Checks if score equals score plus one","Takes the current score, adds 1, and stores the result back in score","Deletes score"],2,"A single = means \"store into\", not \"is equal to\"."],
+["Which symbol checks if two values are equal in Python and JavaScript?",["=","==","=>","+"],1,"Two equals signs ask a question. One stores a value. (JavaScript also has === for an even stricter check.)"],
+["What type is the value \"42\" (with quotes)?",["Number","Boolean","String (text)","Function"],2,"Quotes make it text. \"42\" + \"1\" gives \"421\", not 43."],
+["What does a boolean hold?",["Any number","Only true or false","A list","A name"],1,"Named after George Boole. Topics 2 to 4 showed that logic gates work with true and false too."],
+["Which is best for \"keep asking for a password until it's right\"?",["A for loop that runs 3 times","A while loop","A variable","A comment"],1,"A while loop repeats as long as a condition (password is wrong) stays true."],
+["What is a function?",["A named block of steps you can reuse","A number","A type of bug","A screen"],0,"Write once, call many times."],
+["The code runs without crashing but gives the wrong total. What kind of bug is this?",["Syntax error","Runtime error","Logic error","Not a bug"],2,"Logic errors are the sneaky ones: the computer did exactly what you said, not what you meant."],
+["What does a compiler do?",["Runs the internet","Translates a whole program into machine code before it runs","Fixes all bugs automatically","Draws the screen"],1,"An interpreter carries the code out step by step instead."],
+["Why do programs use libraries?",["To slow down","To reuse code others already wrote and tested","Libraries are required for loops","To store books"],1,"No need to rewrite square roots or date maths from scratch."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,st,stepper}=SITE;
+const line=(arr,now)=>arr.map((l,i)=>`<div class="${i===now?"now":""}"><i>${i+1}</i>${l}</div>`).join("");
+const box=(vars,fresh)=>Object.entries(vars).map(([k,v])=>`<div class="var${k===fresh?" new":""}"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")||'<span class="muted" style="color:#c4d1ff">No boxes yet</span>';
+
+/* hero: auto-running program */
+const HC=['name = <span class="s">"Sam"</span>','apples = <span class="n">3</span>','apples = apples + <span class="n">2</span>','<span class="k">print</span>(name, <span class="s">"has"</span>, apples)'];
+const HS=[[{name:'"Sam"'},"name",""],[{name:'"Sam"',apples:3},"apples",""],[{name:'"Sam"',apples:5},"apples",""],[{name:'"Sam"',apples:5},"","Sam has 5"]];
+let hk=0;
+function hero(){const s=HS[hk];$("heroCode").innerHTML=line(HC,hk);$("heroVars").innerHTML=box(s[0],s[1]);$("heroOut").textContent=s[2]?"> "+s[2]:"> ";hk=(hk+1)%HS.length}
+hero();
+{const b=document.createElement("button");b.type="button";b.style.marginTop="12px";let t=null;
+const go=on=>{clearInterval(t);t=on?setInterval(hero,1600):null;b.textContent=on?"Pause":"Play"};
+b.addEventListener("click",()=>go(!t));document.querySelector("header .stage").append(b);go(!RM)}
+
+/* languages */
+const L={
+ Python:['<span class="k">for</span> i <span class="k">in</span> range(<span class="n">3</span>):\n    <span class="k">print</span>(<span class="s">"Hello"</span>)',"Python uses indentation (spaces) to show what's inside the loop. Popular for beginners, data science and AI."],
+ JavaScript:['<span class="k">for</span> (<span class="k">let</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) {\n  console.log(<span class="s">"Hello"</span>);\n}',"JavaScript runs in every web browser. Curly braces { } show what's inside the loop."],
+ Java:['<span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) {\n  System.out.println(<span class="s">"Hello"</span>);\n}',"Java is used for Android apps and big business systems. You must say each variable's type, like int for whole numbers. (Shown without the class wrapper a full Java program needs.)"],
+ C:['<span class="k">for</span> (<span class="k">int</span> i = <span class="n">0</span>; i &lt; <span class="n">3</span>; i++) {\n  printf(<span class="s">"Hello\\n"</span>);\n}',"C is older (1970s) and very fast. Operating systems like Linux are mostly written in C."]};
+function lang(k){st.p.lang=k;document.querySelectorAll("#langBtns button").forEach(b=>b.classList.toggle("on",b.dataset.k==k));$("langCode").innerHTML=L[k][0];$("langNote").textContent=L[k][1]}
+$("langBtns").innerHTML=Object.keys(L).map(k=>`<button data-k="${k}">${k}</button>`).join("");
+$("langBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(b)lang(b.dataset.k)});
+
+/* variables stepper */
+const VC=['score = <span class="n">0</span>','lives = <span class="n">3</span>','score = score + <span class="n">10</span>','lives = lives - <span class="n">1</span>','score = score * <span class="n">2</span>','player = <span class="s">"Ana"</span>'];
+const VS=[
+ {t:"Line 1 makes a box called <b>score</b> and puts 0 in it.",v:{score:0},f:"score"},
+ {t:"Line 2 makes a second box, <b>lives</b>, holding 3.",v:{score:0,lives:3},f:"lives"},
+ {t:"Line 3 reads score (0), adds 10, and stores 10 back in score. The old 0 is gone.",v:{score:10,lives:3},f:"score"},
+ {t:"Line 4 takes one life away: 3 − 1 = 2.",v:{score:10,lives:2},f:"lives"},
+ {t:"Line 5 doubles the score: 10 × 2 = 20. In code, <code>*</code> means multiply.",v:{score:20,lives:2},f:"score"},
+ {t:"Line 6 makes a box holding text. Text goes in quotes.",v:{score:20,lives:2,player:'"Ana"'},f:"player"}];
+stepper("vStep",VS,(k,i)=>{$("vCode").innerHTML=line(VC,i);$("vVars").innerHTML=box(k.v,k.f)});
+
+/* types */
+const T={tNum:["8","Both are numbers, so + adds them."],tStr:['"53"',"Both are strings, so + glues the text together."],tMix:['"53"',"JavaScript quietly turns the 3 into text and glues them. Python would stop with an error instead. Different languages, different rules."]};
+function ty(id){st.p.ty=id;["tNum","tStr","tMix"].forEach(x=>$(x).classList.toggle("on",x==id));$("tOut").textContent="> "+T[id][0];$("tWhy").textContent=T[id][1]}
+["tNum","tStr","tMix"].forEach(x=>$(x).addEventListener("click",()=>ty(x)));
+
+/* if/else */
+const IC=['<span class="k">if</span> temp &lt; <span class="n">5</span>:','    wear = <span class="s">"Big coat"</span>','<span class="k">elif</span> temp &lt; <span class="n">15</span>:','    wear = <span class="s">"Jacket"</span>','<span class="k">elif</span> temp &lt; <span class="n">25</span>:','    wear = <span class="s">"T-shirt"</span>','<span class="k">else</span>:','    wear = <span class="s">"Shorts and sun cream"</span>'];
+function temp(){const t=+$("tempIn").value;st.p.temp=t;$("tempShow").textContent=t+"°C";const r=t<5?1:t<15?3:t<25?5:7;$("ifCode").innerHTML=IC.map((l,i)=>`<div class="${i==r||i==r-1?"now":""}"><i>${i+1}</i>${l}</div>`).join("");$("wear").textContent="wear = "+["","Big coat","","Jacket","","T-shirt","","Shorts and sun cream"][r];}
+$("tempIn").addEventListener("input",temp);
+
+/* loops */
+function loopCode(){const n=Math.max(1,Math.min(12,+$("loopN").value||1));$("loopCode").innerHTML=`<span class="k">for</span> i <span class="k">in</span> range(<span class="n">${n}</span>):\n    <span class="k">print</span>(<span class="s">"Lap"</span>, i)`;return n}
+let lt=null;
+$("loopN").addEventListener("input",loopCode);
+$("loopRun").addEventListener("click",()=>{const n=loopCode();clearInterval(lt);let i=0;$("loopOut").textContent="";$("loopBox").innerHTML=Array.from({length:n},(_,k)=>`<span>${k}</span>`).join("");
+ const tick=()=>{const b=$("loopBox").children;[...b].forEach((x,k)=>x.classList.toggle("h",k==i));$("loopOut").textContent+=`Lap ${i}\n`;i++;if(i>=n){clearInterval(lt);$("loopOut").textContent+=`Done: ${n} iterations. Note that counting starts at 0.`}};
+ if(RM){for(;i<n;)tick()}else{tick();if(i<n)lt=setInterval(tick,500)}});
+
+/* function */
+function fx(){const v=parseFloat($("fIn").value);$("fOut").textContent=isNaN(v)?"needs a number":(Math.round(v*1.2*100)/100).toString()}
+$("fIn").addEventListener("input",fx);
+
+/* bug hunt */
+const BC=['a = <span class="n">80</span>','b = <span class="n">90</span>','c = <span class="n">100</span>','average = a + b + c / <span class="n">3</span>','<span class="k">print</span>(average)'];
+$("bugCode").innerHTML=line(BC,-1);
+$("bugBtns").innerHTML=BC.map((_,i)=>`<button data-l="${i}">Line ${i+1}</button>`).join("");
+$("bugBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const l=+b.dataset.l;st.p.bug=l;bug(l)});
+function bug(l){if(l==null)return;$("bugCode").innerHTML=line(BC,l);$("bugMsg").innerHTML=l==3?'<span class="ok">Yes, line 4.</span> Like in maths, division happens before addition, so this works out 80 + 90 + (100 ÷ 3) ≈ 203.3. The fix is brackets: <code>(a + b + c) / 3</code>. This is a logic error: it runs, but the answer is wrong.':'<span class="no">Not that one.</span> That line does what it says. Look at the order of the maths.'}
+
+/* playground */
+const EX={
+ "Hello":'print("Hello, world!");\nlet name = "Sam";\nprint("Hi " + name);',
+ "If/else":'let age = 15;\nif (age >= 18) {\n  print("You can vote");\n} else {\n  print("Wait " + (18 - age) + " more years");\n}',
+ "Loop":'for (let i = 1; i <= 5; i++) {\n  print(i + " x 7 = " + i * 7);\n}',
+ "Function":'function addTax(price) {\n  return price * 1.2;\n}\nprint(addTax(50));\nprint(addTax(9.99));',
+ "List":'let fruits = ["apple", "banana", "cherry"];\nfruits.push("date");\nfor (let f of fruits) {\n  print("I like " + f);\n}\nprint("Count: " + fruits.length);'};
+$("exBtns").innerHTML=Object.keys(EX).map(k=>`<button data-k="${k}">${k}</button>`).join("");
+$("exBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("pg").value=EX[b.dataset.k];st.p.pg=$("pg").value;$("pgOut").textContent=""});
+$("pg").addEventListener("input",()=>st.p.pg=$("pg").value);
+/* add a counter to every loop condition so an endless loop stops instead of freezing the page */
+function guard(src){let out="",i=0;const n=src.length;
+ const skip=j=>{const c=src[j];if(c=='"'||c=="'"||c=="`"){let k=j+1;while(k<n&&src[k]!=c){if(src[k]=="\\")k++;k++}return k+1}if(c=="/"&&src[j+1]=="/"){const k=src.indexOf("\n",j);return k<0?n:k}if(c=="/"&&src[j+1]=="*"){const k=src.indexOf("*/",j+2);return k<0?n:k+2}return j};
+ while(i<n){const s=skip(i);if(s!=i){out+=src.slice(i,s);i=s;continue}
+  const m=/^(while|for)\s*\(/.exec(src.slice(i,i+40));
+  if(m&&!/[\w$.]/.test(src[i-1]||" ")){out+=m[0];i+=m[0].length;
+   if(m[1]=="while"){out+="__tick(),";continue}
+   let j=i,d=0;while(j<n){const q=skip(j);if(q!=j){j=q;continue}const c=src[j];if("([{".includes(c))d++;else if(")]}".includes(c)){if(!d)break;d--}else if(c==";"&&!d)break;j++}
+   if(src[j]==";"){out+=src.slice(i,j+1)+(/^\s*;/.test(src.slice(j+1))?"__tick()":"__tick()&&");i=j+1}continue}
+  out+=src[i++]}
+ return out}
+$("pgRun").addEventListener("click",()=>{const out=[];const print=(...a)=>out.push(a.map(String).join(" "));let n=0;
+ try{const src=$("pg").value;const t0=Date.now();const tick=()=>{if(++n>2e5||Date.now()-t0>1500)throw new Error("This loop ran too long, so it was stopped. Check that its condition can become false.");return true};new Function("print","console","__tick",guard(src))(print,{log:print},tick);$("pgOut").textContent=out.join("\n")||"(Ran with no output. Use print(...) to show something.)"}
+ catch(err){$("pgOut").textContent=(out.length?out.join("\n")+"\n":"")+"Error: "+err.message+"\nThat's a bug message. Read it, fix the line, and run again."}});
+
+SITE.boot(p=>{lang(p.lang||"Python");ty(p.ty||"tNum");$("tempIn").value=p.temp??18;temp();loopCode();fx();bug(p.bug);$("pg").value=p.pg||EX.Hello});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

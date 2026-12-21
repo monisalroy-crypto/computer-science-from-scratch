@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big ideas and history</title>
+<meta name="claude:search" content="Topic 24 of a beginner computer science course on the history and big ideas of computing, with a plain-language glossary. You explore a timeline from Babbage and Lovelace to the web and AI, run a Turing machine that adds one to a binary number, follow the halting problem paradox step by step, and race brute force against a quick rule of thumb on a travelling-salesperson map, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.tl{display:grid;gap:8px}
+.ev{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.ev b{font:700 20px Gabarito,Figtree,sans-serif;color:var(--blue)}
+.ev h3{font-size:17px;margin:0 0 2px}
+.ev p{margin:0;font-size:15px;color:var(--soft)}
+.tape{display:flex;gap:3px;justify-content:center;margin:14px 0 4px;overflow-x:auto}
+.tape span{flex:none;width:40px;height:46px;display:grid;place-items:center;background:#fff;color:#0b0d14;border-radius:6px;font:700 22px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.tape span.h{background:var(--hi);outline:3px solid #fff}
+.head{text-align:center;font-weight:700;color:var(--hi)}
+.rules{font:14px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:#2a2c35;border-radius:10px;padding:8px 12px;color:#dfe6ff}
+.rules div.now{background:var(--hi);color:#0b0d14;border-radius:4px}
+svg.map{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--edge);border-radius:12px}
+.city{fill:var(--blue);stroke:var(--ink);stroke-width:2}
+.route{fill:none;stroke-width:4;stroke-linejoin:round}
+.grow{display:grid;gap:6px;margin-top:10px}
+.paradox{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;min-height:110px;font-weight:600}
+.paradox .m{border:2px solid var(--edge);border-radius:14px;padding:12px 14px;background:var(--card);text-align:center;max-width:220px}
+.paradox .m.h{background:var(--hi);color:#0b0d14}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="building">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag">Computer science from scratch · Topic 24 of 25</div>
+<h1>Big ideas and history</h1>
+<p>Computing wasn't invented in one go. It grew from looms, census machines, wartime code-breaking and some very deep questions about what can be worked out by rules at all. This topic meets the people behind it, and one of the strangest results in all of science: <b>some problems can never be solved by any computer, however powerful.</b></p>
+<p>Start with a <b>Turing machine</b>: Alan Turing's 1936 imaginary computer. A head reads one square of a tape, follows a rule, writes, and moves. This one adds 1 to a binary number. Press Play.</p>
+</div>
+<div class="stage">
+<div class="row"><select id="tmIn" aria-label="Starting number"><option value="1011">1011 (11)</option><option value="111">111 (7)</option><option value="1001">1001 (9)</option></select><button class="primary" id="tmStep">Step</button><button id="tmPlay">Play</button><button id="tmReset">Reset</button></div>
+<div class="tape" id="tape"></div>
+<div class="head" id="headArrow"></div>
+<div class="rules" id="rules"></div>
+<p id="tmMsg" style="color:#dfe6ff;margin-top:8px" aria-live="polite"></p>
+</div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#timeline">Timeline</a><a href="#turing">Turing's big idea</a><a href="#halting">The halting problem</a><a href="#hard">Too slow to solve</a><a href="#heuristics">Rules of thumb</a><a href="#ai-q">Can machines think?</a><a href="#path">The whole path</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="timeline"><div class="in">
+<h2>A short history of computing</h2>
+<div class="row" id="tlBtns" style="margin-bottom:12px"></div>
+<div class="tl" id="tl"></div>
+</div></section>
+
+<section class="band" id="turing"><div class="in">
+<h2>Turing's big idea: one machine can do anything computable</h2>
+<div class="two">
+<div>
+<p>In 1936, before any electronic computer existed, Alan Turing asked: what does it mean to compute something by following rules? His answer was the <a class="term" href="#words" data-g="tm">Turing machine</a> at the top of this page: a tape, a head, and a short table of rules. It sounds too simple to matter.</p>
+<p>But Turing showed two astonishing things:</p>
+<ol>
+<li>This tiny machine can carry out <b>any</b> step-by-step method that any computer can, given enough tape and time. Today's phone is far faster, but not able to compute anything a Turing machine can't, in principle. A language or machine with this power is called <a class="term" href="#words" data-g="complete">Turing complete</a>.</li>
+<li>A <b>universal</b> Turing machine can read another machine's rules from its tape and imitate it. That's the idea of a computer that runs any program you load, which is exactly what your computer does with apps (topics 2 to 4 and 6).</li>
+</ol>
+<p>The idea that "anything that can be computed step by step can be computed by a Turing machine" is called the <b>Church–Turing thesis</b>, after Turing and Alonzo Church, who reached the same conclusion another way.</p>
+</div>
+<div class="note" style="margin-top:0"><b>Alan Turing (1912–1954)</b> also led code-breaking work at Bletchley Park in the Second World War, helping read German Enigma messages, and later asked whether machines could think. In 1952 he was prosecuted for homosexuality, which was then a crime in Britain, and he died in 1954. The UK government apologised in 2009, and he received a royal pardon in 2013. He appears on the Bank of England £50 note.</div>
+</div>
+</div></section>
+
+<section class="band pale" id="halting"><div class="in">
+<h2>The halting problem: a question no computer can answer</h2>
+<div class="two">
+<div>
+<p>Wouldn't it be useful to have a program that reads any other program and says whether it will eventually <b>finish</b>, or get stuck in an infinite loop forever (topic 9)? Turing proved in 1936 that such a program <b>cannot exist</b>. This is the <a class="term" href="#words" data-g="halting">halting problem</a>, and it was one of the first problems shown to be <a class="term" href="#words" data-g="undecidable">undecidable</a>.</p>
+<p>The proof is a clever trap, like the old puzzle "this sentence is false". Step through it.</p>
+<p>This isn't about computers being too slow. No future technology can fix it. It's why no tool can find every bug in every program, and why antivirus software can never be perfect.</p>
+</div>
+<div class="panel">
+<div class="paradox" id="hPic"></div>
+<div id="hStep"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="hard"><div class="in">
+<h2>Possible, but far too slow: the travelling salesperson</h2>
+<div class="two">
+<div>
+<p>Some problems can be solved, but only in <b>unreasonable time</b>. A delivery driver must visit every town once and return home by the shortest route. Checking every possible route works, but the number of routes explodes as towns are added. For n towns there are (n − 1)! ÷ 2 different round trips.</p>
+<p>In topic 8, sorting took about n log n steps: <b>reasonable</b> time, which grows politely. Trying every route grows <b>factorially</b>, which is far worse than even 2ⁿ. With 20 towns there are about 60 million billion routes. Checking a billion a second would still take about two years. With 30 towns it would take far longer than the age of the universe.</p>
+<p>Nobody knows a fast method that always finds the best route. This links to the most famous open question in computer science, <a class="term" href="#words" data-g="pnp">P versus NP</a>: if a solution can be <i>checked</i> quickly, can it always be <i>found</i> quickly? Most experts suspect not, but nobody has proved it either way. The Clay Mathematics Institute offers a $1 million prize for a proof.</p>
+</div>
+<div class="panel">
+<label class="muted" for="nTowns">Towns: <b id="nShow"></b></label>
+<input type="range" id="nTowns" min="3" max="30" value="10" style="width:100%;min-height:44px;padding:0;border:0;accent-color:var(--blue)">
+<div class="big"><div><b id="nRoutes"></b><span>possible round trips</span></div><div><b id="nTime"></b><span>to check them all at 1 billion a second</span></div></div>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="heuristics"><div class="in">
+<h2>Rules of thumb: good enough, fast</h2>
+<div class="two">
+<div>
+<p>When the perfect answer takes too long, computer scientists use a <a class="term" href="#words" data-g="heuristic">heuristic</a>: a rule of thumb that gives a good answer quickly, without promising the best one.</p>
+<p>A simple heuristic for the driver: <b>always go to the nearest town you haven't visited yet</b>. It's quick, but it can miss the best route. Real map and delivery apps use much smarter heuristics, and get very close to the best answer for thousands of stops.</p>
+<p>Try it on 7 random towns, small enough to check every route for the true best.</p>
+</div>
+<div class="panel">
+<div class="row"><button class="primary" id="mNew">New towns</button><button id="mNear">Nearest-town rule</button><button id="mBest">Check every route</button></div>
+<svg class="map" id="map" viewBox="0 0 400 260" role="img" aria-label="Map of towns and routes" style="margin-top:10px"></svg>
+<p class="msg" id="mMsg" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="ai-q"><div class="in">
+<h2>Can machines think?</h2>
+<div class="two">
+<div>
+<p>In 1950 Turing proposed the "imitation game", now called the <a class="term" href="#words" data-g="ttest">Turing test</a>: if a person chatting by text can't reliably tell a machine from a human, should we say the machine thinks? He predicted the question would become practical. Today's chatbots (topic 21) can hold convincing conversations, which has reopened the debate. Many researchers argue that sounding human isn't the same as understanding, and the question is still argued about.</p>
+</div>
+<div class="cards" style="margin-top:0">
+<div class="card"><h3>Moore's law</h3><p>Gordon Moore noticed in 1965 that the number of transistors on a chip doubled regularly (he later said about every two years). It held for decades and is now slowing (topics 2 to 4).</p></div>
+<div class="card"><h3>Abstraction</h3><p>The biggest idea of all: hide the details of one layer so you can build the next. Transistors → gates → CPU → OS → apps → the web → AI.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="path"><div class="in">
+<h2>One topic to go</h2>
+<p>You've gone from switches and binary all the way to cloud, security, the web, data and AI. The last topic looks at what computing does to society. After that, some ideas for what to do next:</p>
+<div class="cards">
+<div class="card"><h3>Build something</h3><p>A small web page (topic 13) or a Python script (topics 9 and 10). Building is where it sticks.</p></div>
+<div class="card"><h3>Take a free course</h3><p>Harvard's CS50x, Khan Academy computing, or freeCodeCamp go deeper with real projects.</p></div>
+<div class="card"><h3>Retake the quizzes</h3><p>Go back to the <a href="index.html">main page</a> and revisit any topic you found hard.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"20-big-ideas.html",
+gl:[
+ ["tm","Turing machine","An imaginary machine with a tape, a read/write head and a table of rules. It can carry out any computation any computer can.","The simplest possible computer, on paper.","Turing, 1936."],
+ ["universal","Universal machine","A machine that can read another machine's rules and imitate it.","A games console that can play any cartridge.","Every modern computer running apps."],
+ ["complete","Turing complete","Able to compute anything a Turing machine can, given enough time and memory.","A full set of Lego that can build anything.","Python, JavaScript, even Excel formulas and Minecraft redstone."],
+ ["algo","Computable","Something that a step-by-step method can always work out.","A puzzle with a guaranteed solving method.","Sorting a list, adding numbers."],
+ ["halting","Halting problem","The question of whether a program will finish or run forever. Turing proved no program can answer it for every program.","Predicting whether every possible story has an ending, by reading it.","Why no tool can find every bug."],
+ ["undecidable","Undecidable","A yes/no problem that no algorithm can always answer correctly.","A question with no possible rulebook.","The halting problem."],
+ ["reasonable","Reasonable vs unreasonable time","Reasonable: work grows politely (like n or n²). Unreasonable: it explodes (like 2ⁿ or n!).","Climbing stairs versus doubling a pile of rice on every chessboard square.","Sorting vs checking every route."],
+ ["pnp","P versus NP","The open question of whether every problem whose answer can be checked quickly can also be solved quickly.","Is finding a sudoku solution as easy as checking one?","A $1 million Millennium Prize problem."],
+ ["heuristic","Heuristic","A rule of thumb that finds a good answer fast, but not always the best one.","\"Head towards the tallest building\" when lost in a city.","Nearest-town rule; A* in map apps."],
+ ["ttest","Turing test","Turing's 1950 test: can a machine chat well enough that a person can't tell it from a human?","A blindfolded taste test for conversation.","Debated again since modern chatbots."],
+ ["moore","Moore's law","The observation that transistors per chip doubled roughly every two years, for decades.","Shrinking the same city onto a smaller map every two years.","From thousands of transistors (1971) to tens of billions today."]
+],
+quiz:[
+["Who wrote what is often called the first published computer program, for Babbage's Analytical Engine?",["Alan Turing","Ada Lovelace","Grace Hopper","Tim Berners-Lee"],1,"Her 1843 notes included a method for computing Bernoulli numbers."],
+["What did Turing describe in 1936?",["The internet","An imaginary machine that can perform any computation","The transistor","The iPhone"],1,"The Turing machine: tape, head and rules."],
+["What does \"Turing complete\" mean?",["It passed the Turing test","It can compute anything a Turing machine can","It was built by Turing","It has no bugs"],1,"Most programming languages are Turing complete."],
+["What is the halting problem about?",["Stopping a computer safely","Whether a program will finish or run forever","Network speeds","Battery life"],1,"Turing proved no program can decide it for every program."],
+["Could a much faster future computer solve the halting problem?",["Yes","No, it's impossible in principle, not just slow","Only quantum computers","Only with AI"],1,"Undecidable means no algorithm exists at all."],
+["Why is checking every route for 30 towns impractical?",["Maps are too small","The number of routes grows factorially and becomes astronomically large","Computers can't add","It isn't"],1,"(n − 1)! ÷ 2 routes."],
+["What is a heuristic?",["A guaranteed best answer","A rule of thumb that gives a good answer quickly","A type of virus","A sorting method"],1,"Good enough, fast."],
+["Who invented the World Wide Web?",["Bill Gates","Tim Berners-Lee","Steve Jobs","Charles Babbage"],1,"At CERN, proposed in 1989."],
+["Grace Hopper is known for...",["The first compilers and pushing for English-like languages such as COBOL","The first website","The transistor","Bletchley Park"],0,"Her A-0 system (1952) is often called the first compiler."],
+["What is the P versus NP question?",["Whether computers can think","Whether every problem that's quick to check is also quick to solve","Which programming language is best","How the internet works"],1,"Still unsolved, with a $1 million prize."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,st,stepper}=SITE;const P=st.p;
+/* timeline */
+const TL=[
+ ["1804","Jacquard's loom","Punched cards control the pattern a weaving loom makes: instructions stored outside the machine.","Early ideas"],
+ ["1822","Babbage's Difference Engine","Charles Babbage designs a mechanical calculator for maths tables. Later (1837) he designs the Analytical Engine, a general-purpose machine with memory and a processing unit, never fully built.","Early ideas"],
+ ["1843","Ada Lovelace's notes","Lovelace publishes notes on the Analytical Engine, including a method for computing Bernoulli numbers, often called the first published computer program. She foresaw machines working with music and symbols, not just numbers.","Early ideas"],
+ ["1847","George Boole's logic","Boole turns logic into algebra with true and false, the basis of logic gates (topics 2 to 4).","Early ideas"],
+ ["1890","Hollerith's census machine","Herman Hollerith's punched-card tabulators process the US census far faster. His company later becomes part of IBM.","Early ideas"],
+ ["1936","Turing machines","Alan Turing defines computation and proves some problems can't be solved by any machine.","War and electronics"],
+ ["1944","Colossus","Tommy Flowers's Colossus at Bletchley Park, an early programmable electronic computer, helps break German Lorenz codes. It stays secret for decades.","War and electronics"],
+ ["1945","ENIAC","ENIAC, one of the first general-purpose electronic computers, is completed in the US. It used about 18,000 vacuum tubes. Its first programmers were six women.","War and electronics"],
+ ["1947","The transistor","Bardeen, Brattain and Shockley at Bell Labs build the transistor, the switch every chip is made of.","War and electronics"],
+ ["1952","Grace Hopper's compiler","Grace Hopper's A-0 system is often called the first compiler. She later helps create COBOL (1959), a language written in English-like words.","Software and chips"],
+ ["1958","The integrated circuit","Jack Kilby (1958) and Robert Noyce (1959) put several parts on one piece of material, the start of the microchip.","Software and chips"],
+ ["1969","ARPANET and the Moon","ARPANET, the internet's ancestor, sends its first message. The same year, Apollo 11's guidance computer helps land humans on the Moon; Margaret Hamilton led its flight software team.","Software and chips"],
+ ["1971","The microprocessor","The Intel 4004 puts a whole CPU on one chip, with about 2,300 transistors.","Software and chips"],
+ ["1970s–80s","Personal computers","The Apple II (1977), IBM PC (1981) and others bring computers into homes and offices. Unix (1969 onward) and C shape operating systems.","Personal and connected"],
+ ["1983","TCP/IP","ARPANET switches to TCP/IP (topic 12), the protocols the internet still runs on.","Personal and connected"],
+ ["1989","The World Wide Web","Tim Berners-Lee proposes the web at CERN; the first website goes online in 1991 (topic 13).","Personal and connected"],
+ ["1991","Linux","Linus Torvalds releases Linux, which grows into the open-source OS behind most servers and Android (topic 6).","Personal and connected"],
+ ["1998","Google","Google launches with PageRank, ranking pages by the links pointing to them (a graph, topic 11).","Personal and connected"],
+ ["2006","Cloud computing","Amazon Web Services launches rentable storage and servers (topic 16).","Phones, cloud and AI"],
+ ["2007","Smartphones","The iPhone launches; Android phones follow in 2008. Computers move into pockets.","Phones, cloud and AI"],
+ ["2012","Deep learning takes off","A neural network called AlexNet wins an image-recognition contest by a wide margin, kicking off the deep learning boom (topic 21).","Phones, cloud and AI"],
+ ["2017","Transformers","Google researchers publish the transformer design that most large language models now use.","Phones, cloud and AI"],
+ ["2022","Chatbots for everyone","ChatGPT is released in November and reaches a huge audience within months. Claude and other assistants follow.","Phones, cloud and AI"]];
+const ERAS=["All",...new Set(TL.map(t=>t[3]))];
+function tl(era){P.era=era;document.querySelectorAll("#tlBtns button").forEach(b=>b.classList.toggle("on",b.dataset.e==era));$("tl").innerHTML=TL.filter(t=>era=="All"||t[3]==era).map(t=>`<div class="ev"><b>${t[0]}</b><div><h3>${t[1]}</h3><p>${t[2]}</p></div></div>`).join("")}
+$("tlBtns").innerHTML=ERAS.map(e=>`<button data-e="${e}">${e}</button>`).join("");
+$("tlBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(b)tl(b.dataset.e)});
+
+/* Turing machine: binary increment */
+const RULES=[["right","0/1","keep it, move right"],["right","blank","move left, switch to carry"],["carry","1","write 0, move left"],["carry","0","write 1, halt"],["carry","blank","write 1, halt"]];
+let tm=null,timer=null;
+function tmInit(){const v=$("tmIn").value;P.tm=v;tm={tape:["_",...v.split(""),"_"],pos:1,state:"right",halt:false,steps:0,rule:-1};tmDraw("Start in state \"right\": walk to the end of the number.")}
+function tmDraw(msg){$("tape").innerHTML=tm.tape.map((c,i)=>`<span class="${i==tm.pos?"h":""}">${c=="_"?"":c}</span>`).join("");$("headArrow").textContent=`▲ head at square ${tm.pos} · state: ${tm.halt?"HALT":tm.state} · steps: ${tm.steps}`;
+ $("rules").innerHTML=RULES.map((r,i)=>`<div class="${i==tm.rule?"now":""}">state ${r[0]}, read ${r[1]} → ${r[2]}</div>`).join("");$("tmMsg").textContent=msg}
+function tmStep(){if(tm.halt)return;const c=tm.tape[tm.pos];tm.steps++;
+ if(tm.state=="right"){if(c!="_"){tm.rule=0;tm.pos++;return tmDraw("Read a digit: move right.")}tm.rule=1;tm.state="carry";tm.pos--;return tmDraw("Hit the blank after the number. Go back left to add 1.")}
+ if(c=="1"){tm.rule=2;tm.tape[tm.pos]="0";tm.pos--;return tmDraw("1 + 1 = 10 in binary: write 0, carry 1 to the left.")}
+ tm.rule=c=="0"?3:4;tm.tape[tm.pos]="1";tm.halt=true;if(tm.pos==0){tm.tape.unshift("_");tm.pos=1}
+ const res=tm.tape.join("").replace(/_/g,"");tmDraw(`Wrote 1 and halted. Answer: ${res} = ${parseInt(res,2)}. Every program your computer runs breaks down into steps this simple.`)}
+$("tmStep").addEventListener("click",()=>{clearInterval(timer);$("tmPlay").textContent="Play";tmStep()});
+$("tmPlay").addEventListener("click",()=>{if(timer){clearInterval(timer);timer=null;$("tmPlay").textContent="Play";return}if(tm.halt)tmInit();$("tmPlay").textContent="Pause";timer=setInterval(()=>{tmStep();if(tm.halt){clearInterval(timer);timer=null;$("tmPlay").textContent="Play"}},RM?50:700)});
+$("tmReset").addEventListener("click",()=>{clearInterval(timer);timer=null;$("tmPlay").textContent="Play";tmInit()});
+$("tmIn").addEventListener("change",()=>{clearInterval(timer);timer=null;$("tmPlay").textContent="Play";tmInit()});
+
+/* halting paradox */
+const HS=[
+ {t:"Suppose someone builds <b>Halts</b>: give it any program and its input, and it always correctly answers \"finishes\" or \"runs forever\".",p:'<div class="m h">Halts(program, input)<br>→ "finishes" or "runs forever"</div>'},
+ {t:"Now we build a troublemaker called <b>Contrary</b>. It takes a program, asks Halts what that program does when fed <i>itself</i>, then does the opposite.",p:'<div class="m">Contrary(p)</div><span>asks</span><div class="m h">Halts(p, p)</div>'},
+ {t:"If Halts says \"finishes\", Contrary loops forever on purpose. If Halts says \"runs forever\", Contrary stops at once.",p:'<div class="m">"finishes" → loop forever</div><div class="m">"runs forever" → stop</div>'},
+ {t:"Now the trap: feed Contrary <b>to itself</b>. What does Halts(Contrary, Contrary) answer?",p:'<div class="m h">Contrary(Contrary) ?</div>'},
+ {t:"If Halts says it <b>finishes</b>, Contrary loops forever, so Halts was wrong. If Halts says it <b>runs forever</b>, Contrary stops, so Halts was wrong again.",p:'<div class="m">says finishes → it loops ✗</div><div class="m">says loops → it finishes ✗</div>'},
+ {t:"Either answer is wrong, so our starting idea must be impossible: <b>no program Halts can exist</b> that is always right. That's Turing's proof (1936).",p:'<div class="m h">Halts cannot exist</div>'}];
+stepper("hStep",HS,k=>$("hPic").innerHTML=k.p);
+
+/* TSP growth */
+function fact(n){let r=1n;for(let i=2n;i<=BigInt(n);i++)r*=i;return r}
+function big(b){const s=b.toString();if(s.length<=15)return Number(s).toLocaleString();return s[0]+"."+s.slice(1,3)+" × 10"+[...String(s.length-1)].map(d=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join("")}
+function grow(){const n=+$("nTowns").value;P.n=n;$("nShow").textContent=n;const r=fact(n-1)/2n;$("nRoutes").textContent=big(r<1n?1n:r);
+ const secs=Number(r)/1e9;const Y=31557600;const t=secs<1?"under a second":secs<60?secs.toFixed(1)+" seconds":secs<3600?(secs/60).toFixed(0)+" minutes":secs<86400?(secs/3600).toFixed(1)+" hours":secs<Y?(secs/86400).toFixed(0)+" days":secs<1.38e10*Y?big(BigInt(Math.round(secs/Y)))+" years":"far longer than the age of the universe";$("nTime").textContent=t}
+$("nTowns").addEventListener("input",grow);
+
+/* heuristic map */
+const D=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const len=(pts,o)=>o.reduce((s,c,i)=>s+D(pts[c],pts[o[(i+1)%o.length]]),0);
+function newMap(){const pts=[];while(pts.length<7){const p=[30+Math.random()*340,30+Math.random()*200];if(pts.every(q=>D(p,q)>45))pts.push(p)}P.m={pts,near:null,best:null};drawMap("7 towns. Town 1 (darker) is home.")}
+function drawMap(msg){const {pts,near,best}=P.m;const path=(o,c,dash)=>o?`<path class="route" stroke="${c}" ${dash?'stroke-dasharray="8 6"':""} d="${o.map((i,k)=>(k?"L":"M")+pts[i][0].toFixed(0)+" "+pts[i][1].toFixed(0)).join("")}Z"/>`:"";
+ $("map").innerHTML=path(best,"#0b7a3e")+path(near,"#ff8800",true)+pts.map((p,i)=>`<circle class="city" cx="${p[0]}" cy="${p[1]}" r="${i?11:14}" ${i?"":'style="fill:#0b0d14"'}/><text x="${p[0]}" y="${p[1]+4}" text-anchor="middle" style="font:700 12px Figtree,sans-serif;fill:#fff">${i+1}</text>`).join("");if(msg)$("mMsg").innerHTML=msg}
+$("mNew").addEventListener("click",newMap);
+$("mNear").addEventListener("click",()=>{const {pts}=P.m;const o=[0],left=new Set(pts.keys());left.delete(0);while(left.size){const c=o[o.length-1];let b=null;for(const j of left)if(b===null||D(pts[c],pts[j])<D(pts[c],pts[b]))b=j;o.push(b);left.delete(b)}P.m.near=o;drawMap(`<span style="color:#ff8800;font-weight:700">Nearest-town rule</span> (dashed): length ${len(pts,o).toFixed(0)}. Only about ${pts.length*pts.length} distance checks.${P.m.best?compare():""}`)});
+function perms(a){if(a.length<=1)return [a];return a.flatMap((x,i)=>perms([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]))}
+function compare(){const {pts,near,best}=P.m;if(!near||!best)return "";const a=len(pts,near),b=len(pts,best);return a-b<0.5?" This time the rule of thumb found the best route.":` The rule of thumb was ${((a/b-1)*100).toFixed(0)}% longer than the best.`}
+$("mBest").addEventListener("click",()=>{const {pts}=P.m;let best=null,bl=Infinity,n=0;for(const p of perms([1,2,3,4,5,6])){n++;const o=[0,...p],l=len(pts,o);if(l<bl){bl=l;best=o}}P.m.best=best;drawMap(`<span class="ok">Every route checked</span> (green): ${n.toLocaleString()} orderings, best length ${bl.toFixed(0)}. Fine for 7 towns; hopeless for 30.${compare()}`)});
+
+SITE.boot(()=>{tl(P.era||"All");$("tmIn").value=P.tm||"1011";tmInit();$("nTowns").value=P.n||10;grow();if(P.m&&P.m.pts)drawMap("Your towns from last time.");else newMap()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

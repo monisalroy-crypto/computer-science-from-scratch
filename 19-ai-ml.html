@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI and machine learning</title>
+<meta name="claude:search" content="Topic 21 of a beginner computer science course on artificial intelligence and machine learning, with a plain-language glossary. You place example fruits on a chart and train a simple model to draw the line between them, adjust the weights of one artificial neuron, watch a tiny language model predict the next word, see text split into tokens, explore overfitting, and learn the limits and risks of AI, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--edge);border-radius:12px;touch-action:manipulation;cursor:crosshair}
+.stage svg.plot{border-color:#fff}
+.ax{stroke:var(--soft);stroke-width:1}
+.axl{font:600 13px Figtree,sans-serif;fill:var(--soft)}
+.ptA{fill:#ff7b70;stroke:#0b0d14;stroke-width:2}.ptB{fill:#ffcc00;stroke:#0b0d14;stroke-width:2}
+.ptX{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:4 3}
+.dline{stroke:var(--blue);stroke-width:4}
+.nest{display:grid;place-items:center;gap:0;margin:10px 0}
+.nest div{border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:700;color:#fff;padding:10px}
+.neuron{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+@media(max-width:640px){.neuron{grid-template-columns:minmax(0,1fr)}}
+.neuron label{display:grid;gap:2px;font-size:14px;font-weight:600}
+.neuron input[type=range]{width:100%;min-height:36px;padding:0;border:0;accent-color:var(--blue)}
+.ball{width:120px;height:120px;border-radius:50%;background:var(--fill);color:#fff;display:grid;place-items:center;text-align:center;font:700 16px Gabarito,Figtree,sans-serif;margin:auto}
+.verdict{font:700 26px Gabarito,Figtree,sans-serif}
+.next{display:grid;gap:6px;margin-top:10px}
+.next button{display:grid;grid-template-columns:7em minmax(0,1fr) 3.5em;gap:8px;align-items:center;text-align:left;font-weight:600}
+.next .tr{height:14px;border-radius:7px;background:var(--pale);overflow:hidden}
+.next .tr i{display:block;height:100%;background:var(--blue)}
+.gen{font:600 clamp(18px,3vw,24px) Gabarito,Figtree,sans-serif;min-height:2em;overflow-wrap:anywhere}
+.toks{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px;font:15px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.toks span{padding:4px 6px;border-radius:6px;white-space:pre}
+.t0{background:#dfe6ff;color:#0b0d14}.t1{background:#c9f0d8;color:#0b0d14}.t2{background:#ffe0d6;color:#0b0d14}.t3{background:#fff3c4;color:#0b0d14}
+.fit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.fit{grid-template-columns:minmax(0,1fr)}}
+.fit svg{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="building">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag">Computer science from scratch · Topic 21 of 25</div>
+<h1>AI and machine learning</h1>
+<p><b>Artificial intelligence</b> (AI) means computers doing tasks that normally need human intelligence: understanding speech, recognising faces, translating, writing. Most modern AI is built with <a class="term" href="#words" data-g="ml">machine learning</a>: instead of a programmer writing every rule, the computer <b>finds the patterns itself from examples</b>.</p>
+<p>Try it. Tap the chart to add apples (red circles) and lemons (yellow diamonds) by size and colour, then press <b>Train</b>. The model learns a line that separates them, then guesses for new fruit.</p>
+</div>
+<div class="stage">
+<div class="row"><button id="hA" class="on">Add apples</button><button id="hB">Add lemons</button><button id="hAdd">Add one for me</button><button class="primary" id="hTrain">Train</button><button id="hTest">Test a new fruit</button><button id="hClear">Start again</button></div>
+<svg class="plot" id="hPlot" viewBox="0 0 400 260" role="img" aria-label="Fruit chart: tap to add examples" style="margin-top:10px"></svg>
+<p id="hMsg" style="color:#dfe6ff;margin-top:8px" aria-live="polite"></p>
+</div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">AI, ML, deep learning</a><a href="#rules">Rules versus learning</a><a href="#how">How learning works</a><a href="#kinds">Three kinds</a><a href="#neuron">A neuron</a><a href="#nets">Neural networks</a><a href="#overfit">Overfitting</a><a href="#llm">Chatbots</a><a href="#tokens">Tokens</a><a href="#apps">Uses</a><a href="#stats">Data thinking</a><a href="#limits">Limits and risks</a><a href="#use">Using AI well</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="what"><div class="in">
+<h2>AI, machine learning and deep learning</h2>
+<div class="two">
+<div>
+<p>These three terms fit inside each other like nesting dolls:</p>
+<ul>
+<li><b>AI</b> is the big goal: machines that act intelligently. It includes old methods like hand-written rules and game search (topic 8's map search is a classic AI method).</li>
+<li><b>Machine learning</b> is one way to get there: learn from data instead of hand-written rules.</li>
+<li><a class="term" href="#words" data-g="deep">Deep learning</a> is a kind of machine learning that uses large <b>neural networks</b> with many layers. It powers today's speech recognition, image recognition and chatbots.</li>
+</ul>
+<p>Where you meet it: spam filters, photo search ("show me dogs"), voice assistants, translation, recommendations ("you might like"), fraud alerts from your bank, and chatbots like Claude.</p>
+</div>
+<div class="nest">
+<div style="width:min(100%,340px);aspect-ratio:1;background:#1240e0;align-content:start;padding-top:22px">Artificial intelligence
+<div style="width:72%;aspect-ratio:1;background:#3d5cf0;margin:10px auto 0;align-content:start;padding-top:18px">Machine learning
+<div style="width:66%;aspect-ratio:1;background:#ffcc00;color:#0b0d14;margin:10px auto 0">Deep learning</div></div></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="rules"><div class="in">
+<h2>Rules versus learning</h2>
+<div class="two">
+<div>
+<h3>The old way: write the rules</h3>
+<pre><span class="k">if</span> <span class="s">"free money"</span> <span class="k">in</span> email:
+    spam = <span class="k">True</span>
+<span class="k">elif</span> <span class="s">"winner"</span> <span class="k">in</span> email:
+    spam = <span class="k">True</span>
+<span class="c"># ...thousands more rules, and spammers</span>
+<span class="c"># just write "fr3e m0ney" instead</span></pre>
+<p>Fine for simple jobs. Hopeless for "is this a photo of a cat?". Try writing rules for that: pointy ears? So do foxes.</p>
+</div>
+<div>
+<h3>The machine learning way: show examples</h3>
+<div class="flow">
+<div class="box"><b>Examples</b><span>Millions of emails, each labelled spam or not spam</span></div><div class="arrow">→</div>
+<div class="box h"><b>Training</b><span>The computer adjusts its numbers to fit the examples</span></div><div class="arrow">→</div>
+<div class="box d"><b>Model</b><span>Can now judge emails it has never seen</span></div>
+</div>
+<p>The programmer writes the <b>learning method</b>, not the rules. The rules end up stored inside the model as millions or billions of numbers.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="how"><div class="in">
+<h2>How learning works, step by step</h2>
+<div class="two">
+<div>
+<ol>
+<li><b>Collect data.</b> Lots of examples. Each has <a class="term" href="#words" data-g="feature">features</a> (facts the model can see, like size and colour) and, often, a <a class="term" href="#words" data-g="label">label</a> (the right answer, like "apple").</li>
+<li><b>Split it.</b> Keep some examples aside for testing. Never test on the questions you studied.</li>
+<li><b>Train.</b> The <a class="term" href="#words" data-g="model">model</a> starts with random numbers (<a class="term" href="#words" data-g="weight">weights</a>), guesses, measures how wrong it was (the <b>error</b> or <b>loss</b>), and nudges each weight a little to be less wrong. Repeat thousands or millions of times.</li>
+<li><b>Test.</b> Check its accuracy on the held-back examples.</li>
+<li><b>Use it.</b> Give it new data and get predictions. This is called <a class="term" href="#words" data-g="infer">inference</a>.</li>
+</ol>
+</div>
+<div class="panel">
+<h3>Watch training in the fruit demo</h3>
+<p>Back at the top, each press of <b>Train</b> runs the "perceptron" learning rule, one of the oldest (1958): look at each example, and if the line puts it on the wrong side, tilt the line a little toward fixing it. Repeat until no mistakes or it gives up.</p>
+<p>That's machine learning in miniature: <b>guess, measure the error, adjust, repeat</b>. Huge AI models do the same, with billions of weights instead of three.</p>
+<p class="muted">The perceptron can only draw a straight line. If apples and lemons are mixed together so no straight line separates them, it can't get every one right.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="kinds"><div class="in">
+<h2>Three kinds of machine learning</h2>
+<div class="cards">
+<div class="card"><h3>Supervised learning</h3><p>Learn from examples with the right answers attached.</p><p class="eg">Photos labelled "cat" or "dog". House details with their sale prices. Spam filters.</p></div>
+<div class="card"><h3>Unsupervised learning</h3><p>No answers given. The model finds groups and patterns by itself.</p><p class="eg">Grouping shoppers with similar habits. Spotting unusual bank transactions.</p></div>
+<div class="card"><h3>Reinforcement learning</h3><p>Learn by trial and error, earning rewards for good actions and penalties for bad ones.</p><p class="eg">Game-playing AI like DeepMind's AlphaGo. Robots learning to walk.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="neuron"><div class="in">
+<h2>One artificial neuron</h2>
+<p>A neural network is built from simple pieces loosely inspired by brain cells. Each <a class="term" href="#words" data-g="neuron">neuron</a> takes some numbers in, multiplies each by a <b>weight</b> (how important it is), adds them up with a <b>bias</b>, and decides how strongly to "fire". Here's one deciding whether to go to the beach. Move the sliders.</p>
+<div class="neuron panel">
+<div>
+<label>Sunny (0 = no, 1 = yes): <span id="x1s"></span><input type="range" id="x1" min="0" max="1" step="1" value="1"></label>
+<label>Warm (0 to 1): <span id="x2s"></span><input type="range" id="x2" min="0" max="1" step="0.1" value="0.6"></label>
+<label>Friends coming (0 to 1): <span id="x3s"></span><input type="range" id="x3" min="0" max="1" step="0.1" value="0.2"></label>
+<hr style="border:0;border-top:1px solid var(--line);width:100%">
+<label>Weight: how much you care about sun <span id="w1s"></span><input type="range" id="w1" min="-3" max="3" step="0.5" value="2"></label>
+<label>Weight: warmth <span id="w2s"></span><input type="range" id="w2" min="-3" max="3" step="0.5" value="1.5"></label>
+<label>Weight: friends <span id="w3s"></span><input type="range" id="w3" min="-3" max="3" step="0.5" value="1"></label>
+<label>Bias (how keen you are anyway) <span id="bs"></span><input type="range" id="b" min="-4" max="2" step="0.5" value="-2"></label>
+</div>
+<div class="ball" id="ball">Σ</div>
+<div><p id="nSum" style="font:15px 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere"></p><div class="verdict" id="nOut"></div><p class="muted">The squashing step here is the sigmoid function, which turns any total into a number between 0 and 1.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="nets"><div class="in">
+<h2>Neural networks: many neurons in layers</h2>
+<div class="two">
+<div>
+<p>Connect thousands or billions of neurons in <b>layers</b>, and the network can learn very complex patterns. The first layer takes the raw input (the pixels of a photo). Middle "hidden" layers find simple features, then combine them into complex ones. The last layer gives the answer.</p>
+<p>For a photo, early layers tend to react to edges and colours, middle layers to shapes like eyes or wheels, and later layers to whole objects. Nobody programs those features; they emerge from training.</p>
+<p>Training uses a method called <b>backpropagation</b>: after each guess, work out how much each weight contributed to the error, and nudge every weight a little in the direction that reduces it (this nudging is called <b>gradient descent</b>). It needs huge amounts of arithmetic, which is why AI is trained on chips built for parallel maths, like GPUs.</p>
+</div>
+<svg viewBox="0 0 420 260" style="width:100%;height:auto" role="img" aria-label="A neural network with an input layer, two hidden layers and an output layer" id="netSvg"></svg>
+</div>
+</div></section>
+
+<section class="band pale" id="overfit"><div class="in">
+<h2>Overfitting: memorising instead of learning</h2>
+<div class="two">
+<div>
+<p>A model that fits its training examples <b>too</b> perfectly often does worse on new data. It has learned the noise and quirks of the examples, not the real pattern. That's <a class="term" href="#words" data-g="overfit">overfitting</a>, like a student who memorised past exam answers but can't handle a new question.</p>
+<p>The opposite, <b>underfitting</b>, is a model too simple to capture the pattern at all. Good models sit in between, and the held-back test set is how you check.</p>
+<p>More and more varied data is one of the best cures.</p>
+</div>
+<div>
+<div class="fit" id="fit"></div>
+<p class="muted">Same 8 dots in each. The real pattern is a gentle upward curve with some noise.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="llm"><div class="in">
+<h2>How chatbots work: predicting the next word</h2>
+<div class="two">
+<div>
+<p>Chatbots like Claude are built on <a class="term" href="#words" data-g="llm">large language models</a> (LLMs). At heart, an LLM is trained on a huge amount of text to do one thing: <b>predict what comes next</b>. Given "The cat sat on the", it gives each possible next word a probability: "mat" high, "banana" low.</p>
+<p>It picks a word, adds it to the text, and predicts again, one piece at a time. Because predicting well across so much text requires picking up grammar, facts and patterns of reasoning, this simple goal leads to surprisingly capable behaviour.</p>
+<p>After this first training, models are further trained with examples and human feedback to follow instructions, be helpful and refuse harmful requests. Most modern LLMs use a neural network design called the <b>transformer</b> (2017), which is good at working out which earlier words matter most for the next one.</p>
+<p>The toy on the right is tiny by comparison: it only counts which word followed which in a few sentences. Real models use billions of weights and much more context, but the "predict, pick, repeat" loop is the same idea.</p>
+</div>
+<div class="panel">
+<p class="muted">Training text for this toy:</p>
+<p id="corpus" style="font-size:14px;font-style:italic"></p>
+<p class="muted">Generated so far (tap a word to choose it):</p>
+<div class="gen" id="gen"></div>
+<div class="next" id="next"></div>
+<div class="row" style="margin-top:10px"><button class="primary" id="gAuto">Let it pick (weighted random)</button><button id="gReset">Start again</button></div>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="tokens"><div class="in">
+<h2>Tokens: how models see text</h2>
+<div class="two">
+<div>
+<p>Models don't read text the way we do. Text is split into <a class="term" href="#words" data-g="token">tokens</a>: common words are often one token, while rare or long words are split into pieces. Each token becomes a number, and the network works with numbers (topics 2 to 4: it's all numbers underneath).</p>
+<p>Models have a limit on how many tokens they can consider at once, called the <b>context window</b>. Usage of AI services is often priced per token.</p>
+<p class="muted">This demo splits text with a simple rule for illustration. Real tokenizers learn their pieces from data and split text differently.</p>
+</div>
+<div class="panel">
+<label for="tokIn" class="muted">Type something</label>
+<input id="tokIn" value="Unbelievably, the tokenizer split this sentence!" style="width:100%">
+<div class="toks" id="toks"></div>
+<p class="msg" id="tokMsg"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="apps"><div class="in">
+<h2>What AI is used for</h2>
+<div class="cards">
+<div class="card"><h3>Computer vision</h3><p>Understanding images and video: unlocking your phone with your face, reading number plates, spotting tumours in scans, helping cars see lanes and people.</p></div>
+<div class="card"><h3>Natural language processing</h3><p>Working with human language: translation, spam filters, voice assistants turning speech into text, summarising documents, chatbots.</p></div>
+<div class="card"><h3>Recommendations</h3><p>"Because you watched…": learning patterns from what millions of people chose, to guess what you'll like.</p></div>
+<div class="card"><h3>Prediction</h3><p>Forecasting weather, demand in shops, traffic, or which bank payments look like fraud.</p></div>
+<div class="card"><h3>Generation</h3><p>Creating new text, images, music, code and video from a description (a prompt).</p></div>
+<div class="card"><h3>Robotics and games</h3><p>Reinforcement learning teaches robots to grip and walk, and game AIs to play.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="stats"><div class="in">
+<h2>Data thinking: averages and correlation</h2>
+<div class="two">
+<div>
+<p>Machine learning is built on statistics. Two ideas help you read any data claim:</p>
+<ul>
+<li><b>Mean vs median.</b> The mean is the usual average: add up, divide by how many. The median is the middle value when sorted. One billionaire walking into a café sends the mean income sky-high; the median barely moves. That's why "typical" incomes and house prices are usually medians.</li>
+<li><b>Correlation is not causation.</b> Two things rising together doesn't mean one causes the other. Ice-cream sales and sunburn both rise in summer; ice cream doesn't cause sunburn. Hot weather drives both. AI models find correlations, which is why they can learn misleading shortcuts.</li>
+</ul>
+<p>Before trusting a dataset, check its <b>metadata</b> (who collected it, when, how), and whether it's clean: no duplicates, missing values or typos.</p>
+</div>
+<div class="panel">
+<h3>Mean vs median</h3>
+<p class="muted">Yearly incomes of 7 people in a café (in thousands):</p>
+<div id="stVals" style="font:600 18px 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere"></div>
+<div class="row" style="margin-top:10px"><button class="primary" id="stAdd">A billionaire walks in</button><button id="stReset">Reset</button></div>
+<div class="big"><div><b id="stMean"></b><span>mean (thousands)</span></div><div><b id="stMed"></b><span>median (thousands)</span></div></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="limits"><div class="in">
+<h2>Limits and risks</h2>
+<div class="cards">
+<div class="card"><h3>Hallucinations</h3><p>Language models can state false things confidently, including made-up facts, quotes or sources. They predict likely-sounding text, which isn't always true text. Check anything important.</p></div>
+<div class="card"><h3>Bias</h3><p>Models learn from human-made data, including its unfairness. A hiring model trained on past decisions can copy past discrimination.</p></div>
+<div class="card"><h3>Privacy</h3><p>Training data and the things you type can include personal information. Read a service's data policy before sharing anything sensitive.</p></div>
+<div class="card"><h3>Deepfakes and scams</h3><p>AI can fake voices, faces and convincing messages. Topic 17's advice matters more than ever: verify through another channel.</p></div>
+<div class="card"><h3>Energy and cost</h3><p>Training and running big models uses a great deal of computing power, electricity and water for cooling in data centres.</p></div>
+<div class="card"><h3>Bigger questions</h3><p>Bias, privacy, deepfakes, copyright and the environment are covered in depth in <a href="21-society.html">topic 25, Computers and society</a>.</p></div>
+<div class="card"><h3>No real understanding?</h3><p>Researchers still debate how much these systems "understand". Either way, they can fail in ways a person wouldn't, so keep a human in charge of decisions that matter.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="use"><div class="in">
+<h2>Using AI well</h2>
+<div class="two">
+<div>
+<ul>
+<li><b>Be specific.</b> Say who it's for, what format, and give an example. "Explain DNS to a 12-year-old in 5 sentences" beats "what is DNS".</li>
+<li><b>Give it the material.</b> Paste the document or data you want it to work with, rather than relying on what it remembers.</li>
+<li><b>Ask it to show its working,</b> then check the steps.</li>
+<li><b>Verify facts,</b> numbers and sources it gives you, especially for health, money and law.</li>
+<li><b>Use it to learn, not to skip learning.</b> Ask it to quiz you, explain a mistake, or give a hint instead of the answer.</li>
+<li><b>Give it a role and an example.</b> "You're a patient maths tutor. Here's the kind of answer I like: …" steers tone and format.</li>
+<li><b>Break big jobs into steps</b> (decomposition, topic 8): outline first, then each part.</li>
+<li><b>Iterate.</b> Treat the first answer as a draft and say what to change.</li>
+<li><b>Protect secrets.</b> Don't paste passwords, ID numbers or private data unless you know how it's handled.</li>
+</ul>
+</div>
+<div class="note" style="margin-top:0"><b>Where AI fits in the whole path.</b> An AI model is a program (topic 9) built from huge arrays of numbers (topic 11), trained on data often stored as JSON and in databases (topics 14 and 15), run on GPUs in cloud data centres (topic 16), reached over the internet with HTTPS (topics 12 and 17), and built by software teams (topic 19). Underneath, it's billions of multiply-and-add operations done by logic gates (topics 2 to 4). Everything you've learned connects here.</div>
+</div>
+</div></section>
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"19-ai-ml.html",
+gl:[
+ ["ai","Artificial intelligence (AI)","Computers doing tasks that normally need human intelligence.","A very capable assistant.","Voice assistants, translation, chatbots."],
+ ["ml","Machine learning (ML)","A way of building AI where the computer learns patterns from examples instead of following hand-written rules.","Learning to recognise birds by seeing thousands of bird photos.","Spam filters, recommendations."],
+ ["deep","Deep learning","Machine learning with neural networks that have many layers.","Many stages of a factory, each refining the product.","Image recognition, speech recognition, LLMs."],
+ ["data","Training data","The examples a model learns from.","Past exam papers used for practice.","Millions of labelled photos."],
+ ["feature","Feature","A measurable fact about an example that the model uses.","The clues a detective looks at.","A fruit's size and colour."],
+ ["label","Label","The correct answer attached to a training example.","The answer key.","\"apple\", \"spam\", \"£250,000\""],
+ ["model","Model","What training produces: a program plus learned numbers that make predictions.","A student's trained instinct after practice.","A spam detector; a language model."],
+ ["weight","Weight","A number inside a model saying how much one input matters. Training adjusts weights.","How much you trust each friend's advice.","Large models have billions of weights."],
+ ["train","Training","Repeatedly adjusting a model's weights to reduce its errors on examples.","Practising and correcting mistakes.","Guess, measure error, adjust, repeat."],
+ ["infer","Inference","Using a trained model to make predictions on new data.","Taking the real exam after practice.","Your phone recognising your face."],
+ ["neuron","Artificial neuron","A tiny unit that multiplies inputs by weights, adds them up, and outputs how strongly it fires.","A voter weighing several opinions.","The beach-decision neuron on this page."],
+ ["nn","Neural network","Many artificial neurons connected in layers.","A team where each layer passes its findings on.","Image classifiers, LLMs."],
+ ["overfit","Overfitting","When a model memorises its training examples, including noise, and does badly on new data.","Memorising answers instead of understanding.","100% on practice, 60% on the real test."],
+ ["llm","Large language model (LLM)","A very large neural network trained on huge amounts of text to predict the next token.","An autocomplete that has read a vast library.","Claude, GPT, Gemini, Llama."],
+ ["token","Token","A chunk of text, a word or piece of a word, that a language model reads and writes.","Syllables, roughly.","\"un\" + \"believ\" + \"ably\""],
+ ["halluc","Hallucination","When an AI states something false or made up as if it were true.","A confident guess presented as fact.","A citation to a book that doesn't exist."],
+ ["bias","Bias","Systematic unfairness a model picks up, often from its training data.","Learning prejudice from old newspapers.","A face recogniser that works worse on some groups."]
+],
+quiz:[
+["What's the key idea of machine learning?",["Programmers write every rule","The computer learns patterns from examples","It only works on phones","It needs no data"],1,"Examples in, patterns out."],
+["Which fits inside which?",["AI is inside deep learning","Deep learning is inside machine learning, which is inside AI","They're unrelated","Machine learning is bigger than AI"],1,"Like nesting dolls."],
+["Photos labelled \"cat\" or \"dog\" are used for...",["Supervised learning","Unsupervised learning","Reinforcement learning","No learning"],0,"The labels are the supervision."],
+["A game AI learns by getting points for winning. That's...",["Supervised","Unsupervised","Reinforcement learning","Hashing"],2,"Trial, error and reward."],
+["What does training change inside a model?",["The screen","Its weights","The internet","Its name"],1,"Nudge weights to reduce error, again and again."],
+["Why keep some data aside for testing?",["To save space","To check the model works on examples it never trained on","Testing data is faster","It isn't needed"],1,"Otherwise you can't spot overfitting."],
+["A model scores 100% on training data but badly on new data. This is...",["Underfitting","Overfitting","Encryption","Perfect"],1,"It memorised instead of learning the pattern."],
+["At heart, what is a large language model trained to do?",["Search the web","Predict the next token in text","Store passwords","Draw pictures only"],1,"Then further trained to follow instructions helpfully."],
+["What is a hallucination in AI?",["A visual glitch","A confident but false or made-up answer","A type of neuron","Slow internet"],1,"Always check important facts."],
+["What's a token?",["A coin","A chunk of text a model reads, often a word or part of a word","A password","A GPU"],1,"Text becomes tokens, tokens become numbers."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,st}=SITE;const P=st.p;
+/* ---- perceptron fruit demo ---- */
+const W=400,H=260,PAD=34;
+const D0=[[0.25,0.2,0],[0.35,0.3,0],[0.3,0.15,0],[0.2,0.35,0],[0.65,0.75,1],[0.75,0.8,1],[0.7,0.65,1],[0.6,0.9,1]];
+let add=0;
+const toX=v=>PAD+v*(W-PAD-10),toY=v=>H-PAD-v*(H-PAD-10);
+function plot(){P.pts=P.pts||D0.map(p=>p.slice());P.w=P.w||null;const w=P.w;
+ let s=`<line class="ax" x1="${PAD}" y1="${H-PAD}" x2="${W-6}" y2="${H-PAD}"/><line class="ax" x1="${PAD}" y1="6" x2="${PAD}" y2="${H-PAD}"/><text class="axl" x="${W/2}" y="${H-10}" text-anchor="middle">Size →</text><text class="axl" x="14" y="${H/2}" transform="rotate(-90 14 ${H/2})" text-anchor="middle">Yellowness →</text>`;
+ if(w&&(w[1]||w[2])){const pts=[];const f=x=>-(w[0]+w[1]*x)/w[2];if(Math.abs(w[2])>1e-6){pts.push([0,f(0)],[1,f(1)])}else{const x=-w[0]/w[1];pts.push([x,0],[x,1])}
+  s+=`<line class="dline" x1="${toX(pts[0][0])}" y1="${toY(pts[0][1])}" x2="${toX(pts[1][0])}" y2="${toY(pts[1][1])}"/>`;
+  s=`<clipPath id="cp"><rect x="${PAD}" y="6" width="${W-PAD-6}" height="${H-PAD-6}"/></clipPath>`+s.replace('<line class="dline"','<line clip-path="url(#cp)" class="dline"')}
+ const dot=(l,x,y,r,o)=>l?`<path class="ptB" d="M${x} ${y-r*1.25}L${x+r*1.25} ${y}L${x} ${y+r*1.25}L${x-r*1.25} ${y}Z" ${o}/>`:`<circle class="ptA" cx="${x}" cy="${y}" r="${r}" ${o}/>`;
+ for(const p of P.pts)s+=dot(p[2],toX(p[0]),toY(p[1]),9,"");
+ if(P.tp){const g=pred(P.tp);s+=dot(g,toX(P.tp[0]),toY(P.tp[1]),12,'opacity=".55"')+`<circle class="ptX" cx="${toX(P.tp[0])}" cy="${toY(P.tp[1])}" r="16"/>`}
+ $("hPlot").innerHTML=s}
+const pred=p=>P.w?(P.w[0]+P.w[1]*p[0]+P.w[2]*p[1]>0?1:0):null;
+function train(){let w=P.w||[0,0,0];let ep=0,err=1;const lr=0.2;
+ for(;ep<200&&err>0;ep++){err=0;for(const [x,y,l] of P.pts){const g=w[0]+w[1]*x+w[2]*y>0?1:0;const d=l-g;if(d){err++;w=[w[0]+lr*d,w[1]+lr*d*x,w[2]+lr*d*y]}}}
+ P.w=w;const wrong=P.pts.filter(p=>pred(p)!==p[2]).length;plot();
+ $("hMsg").innerHTML=wrong?`Trained for ${ep} rounds but ${wrong} example${wrong>1?"s are":" is"} still on the wrong side. No straight line can separate this data, so a simple model has hit its limit.`:`Learned in ${ep} round${ep>1?"s":""}: the blue line now separates apples from lemons. Press <b>Test a new fruit</b>.`}
+$("hPlot").addEventListener("click",e=>{const r=$("hPlot").getBoundingClientRect();const x=((e.clientX-r.left)/r.width*W-PAD)/(W-PAD-10),y=(H-PAD-(e.clientY-r.top)/r.height*H)/(H-PAD-10);if(x<0||x>1||y<0||y>1)return;if(P.pts.length>=40){$("hMsg").textContent="That's plenty of fruit. Press Train.";return}P.pts.push([x,y,add]);P.tp=null;plot();$("hMsg").textContent=`Added ${add?"a lemon":"an apple"}. ${P.pts.length} examples. Press Train when ready.`});
+$("hA").addEventListener("click",()=>{add=0;$("hA").classList.add("on");$("hB").classList.remove("on")});
+$("hB").addEventListener("click",()=>{add=1;$("hB").classList.add("on");$("hA").classList.remove("on")});
+$("hAdd").addEventListener("click",()=>{if(P.pts.length>=40){$("hMsg").textContent="That's plenty of fruit. Press Train.";return}const c=add?[.7,.77]:[.3,.25],j=()=>(Math.random()-.5)*.3;P.pts.push([c[0]+j(),c[1]+j(),add]);P.tp=null;plot();$("hMsg").textContent=`Added ${add?"a lemon":"an apple"}. ${P.pts.length} examples. Press Train when ready.`});
+$("hTrain").addEventListener("click",train);
+$("hTest").addEventListener("click",()=>{if(!P.w){$("hMsg").textContent="Train the model first.";return}P.tp=[Math.random()*0.9+0.05,Math.random()*0.9+0.05];plot();$("hMsg").innerHTML=`New fruit (dashed circle): the model says <b>${pred(P.tp)?"lemon":"apple"}</b>, because of which side of the line it falls on. It never saw this fruit before.`});
+$("hClear").addEventListener("click",()=>{P.pts=[];P.w=null;P.tp=null;plot();$("hMsg").textContent="Empty. Tap the chart to add apples, switch to lemons, and add some of those too."});
+
+/* ---- neuron ---- */
+const NI=["x1","x2","x3","w1","w2","w3","b"];
+function neuron(){const v={};NI.forEach(k=>{v[k]=+$(k).value;$(k+"s").textContent=v[k]});P.n=v;
+ const z=v.x1*v.w1+v.x2*v.w2+v.x3*v.w3+v.b;const o=1/(1+Math.exp(-z));
+ $("nSum").textContent=`(${v.x1}×${v.w1}) + (${v.x2}×${v.w2}) + (${v.x3}×${v.w3}) + (${v.b}) = ${z.toFixed(2)}  →  sigmoid → ${o.toFixed(2)}`;
+ $("ball").style.background=`color-mix(in srgb, #ffcc00 ${Math.round(o*100)}%, #1240e0)`;$("ball").style.color=o>.5?"#0b0d14":"#fff";$("ball").textContent=`fires ${Math.round(o*100)}%`;
+ $("nOut").textContent=o>0.5?"Go to the beach":"Stay home"}
+NI.forEach(k=>$(k).addEventListener("input",neuron));
+
+/* ---- network drawing ---- */
+{const L=[3,5,5,2];const xs=[50,160,270,380];let s="";const pos=L.map((n,i)=>Array.from({length:n},(_,j)=>[xs[i],(260/(n+1))*(j+1)]));
+ for(let i=0;i<L.length-1;i++)for(const a of pos[i])for(const b of pos[i+1])s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--line)" stroke-width="1.5"/>`;
+ const col=["#1240e0","#5b7fff","#5b7fff","#ffcc00"];pos.forEach((l,i)=>l.forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="14" fill="${col[i]}" stroke="var(--ink)" stroke-width="2"/>`));
+ ["Input","Hidden","Hidden","Output"].forEach((t,i)=>s+=`<text x="${xs[i]}" y="252" text-anchor="middle" style="font:600 13px Figtree,sans-serif;fill:var(--soft)">${t}</text>`);
+ $("netSvg").innerHTML=s}
+
+/* ---- overfitting ---- */
+{const pts=[[0.05,0.15],[0.18,0.12],[0.3,0.33],[0.42,0.3],[0.55,0.5],[0.66,0.48],[0.8,0.72],[0.93,0.78]];
+ const sx=x=>10+x*180,sy=y=>130-y*115;
+ const dots=pts.map(p=>`<circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="5" fill="#1240e0"/>`).join("");
+ const curve=f=>{let d="";for(let i=0;i<=60;i++){const x=i/60;d+=(i?"L":"M")+sx(x).toFixed(1)+" "+sy(Math.max(-.1,Math.min(1.1,f(x)))).toFixed(1)}return `<path d="${d}" fill="none" stroke="#ffcc00" stroke-width="4"/><path d="${d}" fill="none" stroke="#0b0d14" stroke-width="1"/>`};
+ const lag=x=>pts.reduce((s,[xi,yi],i)=>s+yi*pts.reduce((p,[xj],j)=>j==i?p:p*(x-xj)/(xi-xj),1),0);
+ const C=[["Underfit","A flat line ignores the trend.",()=>0.45],["Good fit","Follows the trend, ignores the noise.",x=>0.12+0.72*x*x*0.4+0.4*x],["Overfit","Hits every dot exactly, but wild in between. New dots would be predicted badly.",lag]];
+ $("fit").innerHTML=C.map(c=>`<div><svg viewBox="0 0 200 140">${curve(c[2])}${dots}</svg><b>${c[0]}</b><p class="muted">${c[1]}</p></div>`).join("")}
+
+/* ---- next-word toy ---- */
+const CORPUS="the cat sat on the mat . the cat ate the fish . the dog sat on the rug . the dog ate the bone . a cat sat on a dog .";
+$("corpus").textContent=CORPUS.replace(/ \./g,".");
+const words=CORPUS.split(" ");const big={};for(let i=0;i<words.length-1;i++){const a=words[i],b=words[i+1];(big[a]=big[a]||{})[b]=(big[a][b]||0)+1}
+function gen(){P.gen=P.gen||["the"];const last=P.gen[P.gen.length-1];const nx=big[last]||{};const tot=Object.values(nx).reduce((a,b)=>a+b,0);
+ $("gen").textContent=P.gen.join(" ").replace(/ \./g,".");
+ const opts=Object.entries(nx).sort((a,b)=>b[1]-a[1]);
+ $("next").innerHTML=opts.length&&P.gen.length<14?opts.map(([w,c])=>`<button data-w="${esc(w)}"><span>${w=="."?"(full stop)":esc(w)}</span><span class="tr"><i style="width:${c/tot*100}%"></i></span><span>${Math.round(c/tot*100)}%</span></button>`).join(""):'<p class="muted">Done. Press Start again.</p>';
+ $("gAuto").disabled=!opts.length||P.gen.length>=14}
+$("next").addEventListener("click",e=>{const b=e.target.closest("button[data-w]");if(!b)return;P.gen.push(b.dataset.w);gen()});
+$("gAuto").addEventListener("click",()=>{const nx=big[P.gen[P.gen.length-1]];if(!nx)return;const tot=Object.values(nx).reduce((a,b)=>a+b,0);let r=Math.random()*tot;for(const [w,c] of Object.entries(nx)){r-=c;if(r<=0){P.gen.push(w);break}}gen()});
+$("gReset").addEventListener("click",()=>{P.gen=["the"];gen()});
+
+/* ---- tokens (illustration) ---- */
+const PIECES=["un","re","able","ably","ing","tion","ness","ment","ize","izer","er","ed","ly","believ","token","sent","ence","comput","learn"];
+function tokens(){const t=$("tokIn").value.slice(0,200);P.tok=t;const out=[];
+ for(const part of t.match(/\s*[A-Za-z]+|\s*\d|\s*[^\sA-Za-z\d]|\s+/g)||[]){
+  const m=part.match(/^(\s*)([A-Za-z]+)$/);if(!m||m[2].length<=6){out.push(part);continue}
+  let w=m[2],lead=m[1],first=true;const segs=[];
+  while(w.length){const p=PIECES.filter(x=>w.toLowerCase().startsWith(x)).sort((a,b)=>b.length-a.length)[0];const n=p?p.length:Math.min(4,w.length);segs.push(w.slice(0,n));w=w.slice(n)}
+  segs.forEach((s,i)=>out.push((i==0?lead:"")+s))}
+ $("toks").innerHTML=out.map((s,i)=>`<span class="t${i%4}">${esc(s).replace(/ /g,"·")}</span>`).join("");
+ $("tokMsg").textContent=`${t.length} characters → ${out.length} tokens in this illustration. (A dot · marks a space that's part of a token.)`}
+$("tokIn").addEventListener("input",tokens);
+
+/* mean vs median */
+const S0=[22,28,31,35,38,41,55];
+function stats(){P.sv=P.sv||S0.slice();const v=P.sv.slice().sort((a,b)=>a-b);const mean=v.reduce((a,b)=>a+b,0)/v.length;const m=v.length%2?v[(v.length-1)/2]:(v[v.length/2-1]+v[v.length/2])/2;
+ $("stVals").textContent=v.map(x=>x.toLocaleString()).join(", ");$("stMean").textContent=Math.round(mean).toLocaleString();$("stMed").textContent=m.toLocaleString();$("stAdd").disabled=P.sv.length>7}
+$("stAdd").addEventListener("click",()=>{P.sv.push(1000000);stats()});$("stReset").addEventListener("click",()=>{P.sv=S0.slice();stats()});
+SITE.boot(()=>{plot();stats();$("hMsg").textContent=P.w?"Model trained. Test a new fruit, or add more examples.":"8 example fruits loaded. Press Train, or tap to add more.";if(P.n)NI.forEach(k=>{if(P.n[k]!=null)$(k).value=P.n[k]});neuron();gen();$("tokIn").value=P.tok??"Unbelievably, the tokenizer split this sentence!";tokens()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

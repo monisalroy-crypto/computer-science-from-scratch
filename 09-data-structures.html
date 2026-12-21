@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data structures</title>
+<meta name="claude:search" content="Topic 11 of a beginner computer science course on data structures, with a plain-language glossary. You pick items from a numbered list, push and pop plates on a stack, serve a queue, look up a phone book dictionary, grow a binary search tree, explore a graph of friends, and play a pick-the-right-structure game before a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.cells{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.cellx{width:clamp(54px,12vw,74px);border:2px solid var(--edge);border-radius:10px;text-align:center;padding:6px 2px;background:var(--card);transition:background .3s,transform .3s;cursor:pointer}
+.cellx small{display:block;font-size:12px;color:var(--soft)}
+.cellx b{font:700 17px Gabarito,Figtree,sans-serif;overflow-wrap:anywhere}
+.cellx.h{background:var(--hi);color:#0b0d14;transform:translateY(-6px)}.cellx.h small{color:#0b0d14}
+.stage .cellx{background:#fff;color:#0b0d14;border-color:#fff}.stage .cellx small{color:#4a5068}
+.pile{display:flex;flex-direction:column-reverse;gap:4px;min-height:230px;justify-content:flex-start;align-items:center;border:2px solid var(--edge);border-top:0;border-radius:0 0 14px 14px;padding:8px;width:min(100%,240px)}
+.plate{width:100%;padding:8px;border-radius:10px;background:var(--fill);color:#fff;text-align:center;font-weight:600;transition:transform .3s}
+.plate.top{background:var(--hi);color:#0b0d14}
+.line{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-height:70px;border:3px dashed var(--line);border-radius:14px;padding:8px}
+.person{padding:10px 12px;border-radius:12px;background:var(--fill);color:#fff;font-weight:600}
+.person.first{background:var(--hi);color:#0b0d14}
+.dict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;margin-top:10px}
+.dict div{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);transition:background .3s}
+.dict div b{display:block;color:var(--blue)}
+.dict div.h{background:var(--hi);color:#0b0d14}.dict div.h b{color:#0b0d14}
+svg.tree,svg.graph{width:100%;height:auto;display:block;max-width:640px}
+.tn{fill:var(--card);stroke:var(--ink);stroke-width:3;transition:fill .3s}
+.tn.h{fill:var(--hi)}.tn.v{fill:#9fb3ff}
+.tl{font:700 17px Gabarito,Figtree,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--ink);pointer-events:none}
+.tn.h+.tl,.tn.v+.tl{fill:#0b0d14}
+.te{stroke:var(--soft);stroke-width:3}
+.te.h{stroke:var(--blue);stroke-width:6}
+.game{display:grid;gap:10px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="thinking">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag">Computer science from scratch · Topic 11 of 25</div>
+<h1>Data structures</h1>
+<p>A <a class="term" href="#words" data-g="ds">data structure</a> is a way of organising data in memory so a program can use it well. Same data, different shape, very different speed.</p>
+<p>You already use them every day without the names. Your browser's <b>Back</b> button is a <b>stack</b>. A printer's waiting jobs are a <b>queue</b>. Your contacts app is a <b>dictionary</b>. Your folders are a <b>tree</b>. A map app's roads are a <b>graph</b>.</p>
+</div>
+<div class="stage" aria-label="The same five items shown in different structures">
+<div class="row" id="heroBtns"></div>
+<div id="heroPic" style="margin-top:12px"></div>
+<p id="heroTxt" style="margin-top:10px;color:#dfe6ff"></p>
+</div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#why">Why it matters</a><a href="#list">Lists</a><a href="#stack">Stacks</a><a href="#queue">Queues</a><a href="#dict">Dictionaries</a><a href="#tree">Trees</a><a href="#graph">Graphs</a><a href="#compare">Compare</a><a href="#game">Pick one</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="why"><div class="in">
+<h2>Why the shape of data matters</h2>
+<div class="two">
+<div>
+<p>In topic 8 you saw that a <b>sorted</b> list can be searched in about 20 checks for a million items, while a jumbled one may need a million. The data didn't change, only how it was arranged. That's the whole point of data structures.</p>
+<p>Each structure is good at some jobs and bad at others. Choosing one is a trade-off, like choosing between a backpack, a filing cabinet and a bookshelf. All hold things, but you'd use each differently.</p>
+<p>Remember from topics 2 to 4 that memory (RAM) is one long row of numbered slots, each with an <a class="term" href="#words" data-g="addr">address</a>. Every structure here is a clever way of laying things out in that row, or of linking slots together.</p>
+</div>
+<div class="cards" style="margin-top:0">
+<div class="card"><h3>Add</h3><p>How fast can I put something new in?</p></div>
+<div class="card"><h3>Find</h3><p>How fast can I find one item?</p></div>
+<div class="card"><h3>Remove</h3><p>How fast can I take one out?</p></div>
+<div class="card"><h3>Order</h3><p>Does it keep things in order?</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="list"><div class="in">
+<h2>Lists (arrays): a numbered row of lockers</h2>
+<div class="two">
+<div>
+<p>An <a class="term" href="#words" data-g="array">array</a>, often called a list, keeps items side by side in memory. Each has a position number called its <a class="term" href="#words" data-g="index">index</a>.</p>
+<p><b>Counting starts at 0.</b> The first item is at index 0, the second at index 1. This feels odd, but it's because the index means "how many steps from the start".</p>
+<ul>
+<li><b>Great at:</b> jumping straight to item number 1,000. The computer works out its address with one sum.</li>
+<li><b>Bad at:</b> inserting at the front. Everything else must shuffle along one place, like a whole cinema row standing up to let someone in.</li>
+</ul>
+<pre>songs = [<span class="s">"Intro"</span>, <span class="s">"Rain"</span>, <span class="s">"Gold"</span>, <span class="s">"Home"</span>]
+<span class="k">print</span>(songs[<span class="n">2</span>])     <span class="c"># Gold</span></pre>
+</div>
+<div class="panel">
+<h3>Tap a locker, or insert at the front</h3>
+<div class="cells" id="arr"></div>
+<p class="msg" id="arrMsg" aria-live="polite">Tap any item.</p>
+<div class="row"><input id="arrIn" value="New" aria-label="Item to insert" style="width:8em"><button id="arrFront">Insert at front</button><button id="arrEnd">Add at end</button><button id="arrReset">Reset</button></div>
+</div>
+</div>
+<div class="note"><b>Linked lists</b> are the other way to make a list. Each item holds its value plus an arrow (a <a class="term" href="#words" data-g="pointer">pointer</a>) to the next item, like a treasure hunt where each clue says where the next one is. Inserting is quick (just change two arrows), but reaching item 1,000 means following 1,000 arrows.</div>
+</div></section>
+
+<section class="band pale" id="stack"><div class="in">
+<h2>Stacks: last in, first out</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="stack">stack</a> is like a pile of plates. You can only add to the top (<b>push</b>) or take from the top (<b>pop</b>). The last one you put on is the first one you take off. This rule is called <b>LIFO</b>: last in, first out.</p>
+<p>Where stacks are used:</p>
+<ul>
+<li><b>Undo</b> in a document: each change is pushed; Undo pops the newest.</li>
+<li>Your browser's <b>Back button</b>: each page you visit is pushed.</li>
+<li>The computer itself keeps a "call stack" of which functions are running, so it knows where to return to when one finishes.</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Type, then undo</h3>
+<p class="muted">Each word you add is pushed. Undo pops the top.</p>
+<div class="row"><input id="stIn" value="hello" aria-label="Word to add" style="width:9em"><button class="primary" id="stPush">Push word</button><button id="stPop">Undo (pop)</button></div>
+<p style="margin-top:10px">Document: <b id="stDoc"></b></p>
+<div class="pile" id="pile"></div>
+<p class="msg" id="stMsg"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="queue"><div class="in">
+<h2>Queues: first in, first out</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="queue">queue</a> works like a line at a shop. People join at the back (<b>enqueue</b>) and are served from the front (<b>dequeue</b>). First come, first served: <b>FIFO</b>.</p>
+<ul>
+<li>Documents waiting for a <b>printer</b>.</li>
+<li>Messages waiting to be sent, or videos waiting to upload.</li>
+<li>In topic 6, the OS kept a queue of programs waiting for their turn on the CPU.</li>
+<li>In topic 8, the map search spread out "like ripples" by using a queue.</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Run the coffee shop</h3>
+<div class="row"><button class="primary" id="qJoin">Customer joins</button><button id="qServe">Serve next</button></div>
+<p class="muted" style="margin-top:10px">Front of the line is on the left.</p>
+<div class="line" id="qLine"></div>
+<p class="msg" id="qMsg"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="dict"><div class="in">
+<h2>Dictionaries: look things up by name</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="dict">dictionary</a> (also called a map, hash map or object) stores pairs: a <a class="term" href="#words" data-g="key">key</a> and its <b>value</b>. You look up the key and get the value, just like a word and its meaning.</p>
+<p>Inside, it's usually the <b>hash table</b> from topic 8: a rule turns the key into a drawer number, so finding "Mum" doesn't mean checking every contact. It takes about the same time whether you have 10 contacts or 10 million.</p>
+<p>Keys must be unique. You can't have two different entries both called "Mum".</p>
+<pre>phone = {<span class="s">"Mum"</span>: <span class="s">"555-0101"</span>, <span class="s">"Ali"</span>: <span class="s">"555-0199"</span>}
+<span class="k">print</span>(phone[<span class="s">"Ali"</span>])   <span class="c"># 555-0199</span></pre>
+<p>In topic 14 you'll see that <b>JSON</b>, the most common way apps send data, is built from dictionaries and lists.</p>
+</div>
+<div class="panel">
+<h3>Look up a contact</h3>
+<div class="row"><input id="dIn" value="Ali" aria-label="Name to look up" style="width:9em"><button class="primary" id="dGo">Look up</button></div>
+<p class="msg" id="dMsg" aria-live="polite"></p>
+<div class="dict" id="dGrid"></div>
+<p class="muted">Sample contacts with made-up 555 numbers.</p>
+</div>
+</div>
+<div class="note"><b>Sets</b> are a close cousin: a collection of unique items with no values attached, like a guest list. Asking "is Sam on the list?" is very fast, and adding Sam twice does nothing.</div>
+</div></section>
+
+<section class="band" id="tree"><div class="in">
+<h2>Trees: branches that split</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="tree">tree</a> starts with one <b>root</b> at the top and branches downward into <a class="term" href="#words" data-g="node">nodes</a>. Each node can have children. Nodes with no children are <b>leaves</b>. (Computer scientists draw trees upside down.)</p>
+<ul>
+<li>Folders on your computer: a folder holds folders that hold files.</li>
+<li>A web page: the page holds sections that hold paragraphs.</li>
+<li>A family tree, or a company org chart.</li>
+</ul>
+<p>A <b>binary search tree</b> is a special tree where every node has up to two children: smaller numbers go <b>left</b>, bigger go <b>right</b>. Finding a number means one decision per level, which is binary search again. Add numbers and watch where they go.</p>
+</div>
+<div class="panel">
+<div class="row"><input id="tIn" type="number" value="35" aria-label="Number to add" style="width:6em"><button class="primary" id="tAdd">Add number</button><button id="tFind">Find it</button><button id="tReset">Reset</button></div>
+<svg class="tree" id="treeSvg" viewBox="0 0 640 330" role="img" aria-label="Binary search tree"></svg>
+<p class="msg" id="tMsg" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="graph"><div class="in">
+<h2>Graphs: anything connected to anything</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="graph">graph</a> is dots (nodes) joined by lines (<b>edges</b>). Unlike a tree, there's no top, and you can go round in loops.</p>
+<ul>
+<li>A social network: people are nodes, friendships are edges.</li>
+<li>A map: places are nodes, roads are edges. Edges can carry a number, like distance.</li>
+<li>The web: pages are nodes, links are edges.</li>
+</ul>
+<p>"People you may know" suggestions work by looking at friends of your friends: nodes two edges away. Tap a person to see their friends (blue) and friends of friends (yellow).</p>
+</div>
+<div class="panel">
+<svg class="graph" id="gSvg" viewBox="0 0 640 340" role="img" aria-label="A friendship graph"></svg>
+<p class="msg" id="gMsg" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="compare"><div class="in">
+<h2>How they compare</h2>
+<p>"Fast" here means it takes about the same time no matter how much data there is. "Slow" means it gets slower as the data grows.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Structure</th><th>Find by position</th><th>Find by value</th><th>Add or remove</th><th>Everyday example</th></tr></thead><tbody>
+<tr><td>Array / list</td><td class="ok">Fast</td><td class="no">Slow (unless sorted)</td><td>Fast at the end, slow at the front</td><td>Playlist</td></tr>
+<tr><td>Linked list</td><td class="no">Slow</td><td class="no">Slow</td><td class="ok">Fast, once you're at the spot</td><td>Treasure hunt clues</td></tr>
+<tr><td>Stack</td><td>Top only</td><td>Not its job</td><td class="ok">Fast, at the top</td><td>Undo, back button</td></tr>
+<tr><td>Queue</td><td>Front only</td><td>Not its job</td><td class="ok">Fast, back in and front out</td><td>Printer jobs</td></tr>
+<tr><td>Dictionary</td><td>No positions</td><td class="ok">Fast, by key</td><td class="ok">Fast</td><td>Contacts</td></tr>
+<tr><td>Binary search tree</td><td>No positions</td><td class="ok">Fast if balanced</td><td class="ok">Fast if balanced</td><td>Sorted data that changes often</td></tr>
+<tr><td>Graph</td><td>No positions</td><td>Needs a search</td><td class="ok">Fast</td><td>Maps, social networks</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band pale" id="game"><div class="in">
+<h2>Pick the right structure</h2>
+<p>For each job, which structure fits best?</p>
+<div class="game" id="game"></div>
+</div></section>
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"09-data-structures.html",
+gl:[
+ ["ds","Data structure","A way of arranging data in memory so a program can add, find and remove it efficiently.","Choosing between a shelf, a pile or a filing cabinet.","List, stack, queue, dictionary, tree, graph."],
+ ["addr","Memory address","The number of a slot in memory (RAM).","A house number on a long street.","Slot 1000, slot 1001."],
+ ["array","Array / list","Items stored side by side in order, each with a position number.","A row of numbered lockers.","[\"Intro\", \"Rain\", \"Gold\"]"],
+ ["index","Index","An item's position in a list. Usually starts at 0.","Seat number in a row, counting from 0.","songs[0] is the first song."],
+ ["pointer","Pointer / link","A stored address that points to where something else is in memory.","A clue saying \"the next clue is under the mat\".","Each item in a linked list points to the next."],
+ ["stack","Stack","A pile where you only add or take from the top. Last in, first out (LIFO).","A stack of plates.","Undo history, the browser back button."],
+ ["push","Push and pop","Push puts an item on top of a stack. Pop removes the top item.","Putting a plate on, taking one off.","Typing a word pushes it; Undo pops it."],
+ ["queue","Queue","A line where items join at the back and leave from the front. First in, first out (FIFO).","A line at the bus stop.","Printer jobs, messages waiting to send."],
+ ["dict","Dictionary / map","A collection of key and value pairs. You look up a value by its key.","A real dictionary: word, then meaning.","{\"Mum\": \"555-0101\"}"],
+ ["key","Key","The unique label you use to look something up in a dictionary.","The word you look up.","\"Mum\" is the key; the number is the value."],
+ ["set","Set","A collection with no duplicates and no particular order.","A guest list: each name once.","{\"red\", \"green\", \"blue\"}"],
+ ["tree","Tree","Nodes arranged in levels, starting from one root, where each node can have children.","A family tree, drawn upside down.","Folders on your computer."],
+ ["node","Node","One item in a tree or graph.","One person in a family tree.","A folder; a person in a social network."],
+ ["graph","Graph","Nodes joined by edges, in any pattern, possibly with loops.","Cities joined by roads.","Social networks, maps, the web."],
+ ["edge","Edge","A connection between two nodes. It can have a direction or a weight (like distance).","A road between two towns.","A friendship; a link from one web page to another."]
+],
+quiz:[
+["What's the index of the first item in most programming languages' lists?",["1","0","-1","A"],1,"The index means \"steps from the start\", so the first item is 0 steps away."],
+["Which structure does Undo use?",["Queue","Stack","Graph","Set"],1,"The newest change is undone first: last in, first out."],
+["People waiting to buy tickets are best modelled as a...",["Stack","Queue","Tree","Dictionary"],1,"First come, first served: FIFO."],
+["Why is inserting at the front of an array slow?",["Arrays can't hold text","Every other item must shift along one place","The computer must restart","It isn't slow"],1,"Like a whole cinema row shuffling over."],
+["A dictionary stores...",["Only numbers","Pairs of keys and values","Items in a strict line","Pictures"],1,"Look up the key, get the value."],
+["Can a dictionary have two entries with the same key?",["Yes, as many as you like","No, keys must be unique","Only on Tuesdays","Only for numbers"],1,"Adding the same key again replaces the old value."],
+["In a binary search tree, where does a number smaller than the root go?",["Right","Left","Anywhere","It's thrown away"],1,"Smaller left, bigger right, at every level."],
+["Your computer's folders are an example of a...",["Queue","Tree","Stack","Set"],1,"One top folder, branching into subfolders and files."],
+["Which structure best models roads between cities?",["Graph","Stack","Queue","Array"],0,"Places are nodes, roads are edges, and roads can loop around."],
+["What does a linked list store with each item?",["Nothing extra","A pointer to the next item","A copy of the whole list","A password"],1,"Like a treasure-hunt clue that says where the next clue is."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,st}=SITE;
+const P=st.p;
+/* hero */
+const items=["Ana","Ben","Cho","Dee","Eli"];
+const HV={
+ List:[()=>`<div class="cells">${items.map((v,i)=>`<div class="cellx"><small>index ${i}</small><b>${v}</b></div>`).join("")}</div>`,"A list: in a row, each with a number."],
+ Stack:[()=>`<div style="display:flex;flex-direction:column-reverse;gap:4px;max-width:220px">${items.map((v,i)=>`<div class="plate${i==4?" top":""}">${v}${i==4?" (top)":""}</div>`).join("")}</div>`,"A stack: only the top one is reachable. Eli went on last, so Eli comes off first."],
+ Queue:[()=>`<div class="row">${items.map((v,i)=>`<span class="person${i==0?" first":""}">${v}</span>`).join("→")}</div>`,"A queue: Ana arrived first, so Ana is served first."],
+ Tree:[()=>`<svg viewBox="0 0 400 190">${[[200,30,100,100],[200,30,300,100],[100,100,50,165],[100,100,150,165]].map(e=>`<line x1="${e[0]}" y1="${e[1]}" x2="${e[2]}" y2="${e[3]}" stroke="#fff" stroke-width="3"/>`).join("")}${[[200,30,"Ana"],[100,100,"Ben"],[300,100,"Cho"],[50,165,"Dee"],[150,165,"Eli"]].map(n=>`<circle cx="${n[0]}" cy="${n[1]}" r="24" fill="#fff"/><text x="${n[0]}" y="${n[1]}" text-anchor="middle" dominant-baseline="central" font-weight="700" fill="#0b0d14">${n[2]}</text>`).join("")}</svg>`,"A tree: Ana is the root. Ben has two children."]};
+let hk=Object.keys(HV);
+function hero(k){P.hero=k;document.querySelectorAll("#heroBtns button").forEach(b=>b.classList.toggle("on",b.dataset.k==k));$("heroPic").innerHTML=HV[k][0]();$("heroTxt").textContent=HV[k][1]}
+$("heroBtns").innerHTML=hk.map(k=>`<button data-k="${k}">${k}</button>`).join("");
+$("heroBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(b)hero(b.dataset.k)});
+
+/* array */
+const A0=["Intro","Rain","Gold","Home"];
+function arr(hl,msg){P.arr=P.arr||A0.slice();$("arr").innerHTML=P.arr.map((v,i)=>`<button class="cellx${i===hl?" h":""}" data-i="${i}"><small>index ${i}</small><b>${esc(v)}</b></button>`).join("");if(msg)$("arrMsg").innerHTML=msg}
+$("arr").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;const i=+b.dataset.i;arr(i,`<code>songs[${i}]</code> is <b>${esc(P.arr[i])}</b>. The computer found it in one step: start address + ${i}.`)});
+$("arrFront").addEventListener("click",()=>{if(P.arr.length>=9){$("arrMsg").textContent="That's enough for this demo. Press Reset.";return}const n=P.arr.length;P.arr.unshift($("arrIn").value.slice(0,8)||"New");arr(0,`Inserted at the front. All <b>${n}</b> other items had to move one place right, and every index changed.`)});
+$("arrEnd").addEventListener("click",()=>{if(P.arr.length>=9){$("arrMsg").textContent="That's enough for this demo. Press Reset.";return}P.arr.push($("arrIn").value.slice(0,8)||"New");arr(P.arr.length-1,"Added at the end. Nothing else had to move. Quick.")});
+$("arrReset").addEventListener("click",()=>{P.arr=A0.slice();arr(null,"Tap any item.")});
+
+/* stack */
+function stack(msg){P.stk=P.stk||[];$("pile").innerHTML=P.stk.map((v,i)=>`<div class="plate${i==P.stk.length-1?" top":""}">${esc(v)}</div>`).join("")||'<span class="muted">Empty stack</span>';$("stDoc").textContent=P.stk.join(" ")||"(empty)";$("stMsg").textContent=msg||""}
+$("stPush").addEventListener("click",()=>{if(P.stk.length>=8)return stack("The pile is full for this demo. Pop some first.");const w=$("stIn").value.trim().slice(0,14)||"word";P.stk.push(w);stack(`Pushed "${w}" on top.`)});
+$("stPop").addEventListener("click",()=>{if(!P.stk.length)return stack("Nothing to undo. Popping an empty stack is an error in real code.");const w=P.stk.pop();stack(`Popped "${w}", the newest word.`)});
+
+/* queue */
+const names=["Ana","Ben","Cho","Dee","Eli","Fay","Gus","Hal","Ivy","Jo"];
+function queue(msg){P.q=P.q||["Ana","Ben","Cho"];P.qn=P.qn??3;$("qLine").innerHTML=P.q.map((v,i)=>`<span class="person${i==0?" first":""}">${esc(v)}</span>`).join("")||'<span class="muted">Nobody waiting</span>';$("qMsg").textContent=msg||""}
+$("qJoin").addEventListener("click",()=>{if(P.q.length>=7)return queue("The shop is full.");const n=names[P.qn%names.length];P.qn++;P.q.push(n);queue(`${n} joins at the back.`)});
+$("qServe").addEventListener("click",()=>{if(!P.q.length)return queue("Nobody to serve.");const n=P.q.shift();queue(`${n} was first in line, so ${n} is served first.`)});
+
+/* dictionary */
+const D={Mum:"555-0101",Dad:"555-0102",Ali:"555-0199",Bea:"555-0142",Sam:"555-0177",Zoe:"555-0123"};
+function dict(k){$("dGrid").innerHTML=Object.entries(D).map(([n,v])=>`<div class="${n===k?"h":""}"><b>${n}</b>${v}</div>`).join("")}
+$("dGo").addEventListener("click",()=>{const raw=$("dIn").value.trim();const k=Object.keys(D).find(x=>x.toLowerCase()==raw.toLowerCase());P.dk=k||"";dict(k);$("dMsg").innerHTML=k?`<span class="ok">Found.</span> <code>phone["${k}"]</code> → ${D[k]}. The key went straight to its drawer, with no checking one by one.`:`<span class="no">No key "${esc(raw)}".</span> Real code would raise a "key not found" error. Try Mum, Dad, Ali, Bea, Sam or Zoe.`});
+
+/* on phones, squeeze the drawings sideways so their labels stay readable */
+const PH=matchMedia("(max-width:600px)").matches;const SX=PH?.625:1;if(PH){$("treeSvg").setAttribute("viewBox","0 0 400 330");$("gSvg").setAttribute("viewBox","0 0 400 340")}
+/* BST */
+const T0=[50,30,70,20,40,60,80];
+function layout(vals){const root={};const nodes=[];let r=null;
+ for(const v of vals){const n={v,l:null,r:null,d:0,x:320*SX,p:null};if(!r){r=n}else{let c=r,d=0,lo=0,hi=640;while(true){d++;const mid=(lo+hi)/2;if(v<c.v){hi=mid;if(!c.l){c.l=n;break}c=c.l}else{lo=mid;if(!c.r){c.r=n;break}c=c.r}}n.d=d;n.x=(lo+hi)/2*SX;n.p=c}nodes.push(n)}
+ return {r,nodes}}
+function tree(path,msg){P.tv=P.tv||T0.slice();const {nodes}=layout(P.tv);const y=d=>36+d*64;const on=new Set(path||[]);
+ let s="";for(const n of nodes)if(n.p)s+=`<line class="te${on.has(n.v)&&on.has(n.p.v)?" h":""}" x1="${n.p.x}" y1="${y(n.p.d)}" x2="${n.x}" y2="${y(n.d)}"/>`;
+ for(const n of nodes)s+=`<circle class="tn${path&&n.v==path[path.length-1]?" h":on.has(n.v)?" v":""}" cx="${n.x}" cy="${y(n.d)}" r="${PH?18:22}"/><text class="tl" x="${n.x}" y="${y(n.d)}">${n.v}</text>`;
+ $("treeSvg").innerHTML=s;$("tMsg").innerHTML=msg||"Smaller goes left, bigger goes right."}
+function pathTo(v){const {r}=layout(P.tv);const p=[];let c=r;while(c){p.push(c.v);if(v==c.v)return [p,true];c=v<c.v?c.l:c.r}return [p,false]}
+$("tAdd").addEventListener("click",()=>{const v=Math.round(+$("tIn").value);if(isNaN(v)||v<0||v>999)return tree(null,"Pick a whole number from 0 to 999.");if(P.tv.includes(v))return tree(pathTo(v)[0],`${v} is already in the tree.`);const [p]=pathTo(v);const depth=Math.max(...layout([...P.tv,v]).nodes.map(n=>n.d));if(depth>4)return tree(null,"That would go too deep to draw here. Press Reset.");P.tv.push(v);const steps=p.map(x=>v<x?`${v} < ${x}, go left`:`${v} > ${x}, go right`).join(" · ");tree([...p,v],`${steps} · Placed.`)});
+$("tFind").addEventListener("click",()=>{const v=Math.round(+$("tIn").value);const [p,ok]=pathTo(v);tree(p,ok?`Found ${v} in ${p.length} check${p.length>1?"s":""}: one per level.`:`${v} isn't here. We knew after ${p.length} checks, without looking at every node.`)});
+$("tReset").addEventListener("click",()=>{P.tv=T0.slice();tree()});
+
+/* graph */
+const GN={Ana:[90,70],Ben:[260,50],Cho:[430,80],Dee:[580,170],Eli:[150,220],Fay:[330,190],Gus:[470,290],Hal:[60,310]};
+const GE=[["Ana","Ben"],["Ben","Cho"],["Ana","Eli"],["Ben","Fay"],["Eli","Fay"],["Cho","Dee"],["Fay","Gus"],["Dee","Gus"],["Eli","Hal"]];
+for(const k in GN)GN[k][0]*=SX;
+function nb(n){return GE.filter(e=>e.includes(n)).map(e=>e[0]==n?e[1]:e[0])}
+function graph(sel){P.gs=sel;const f=sel?nb(sel):[];const ff=sel?[...new Set(f.flatMap(nb))].filter(x=>x!=sel&&!f.includes(x)):[];
+ let s=GE.map(([a,b])=>`<line class="te${sel&&(a==sel||b==sel)?" h":""}" x1="${GN[a][0]}" y1="${GN[a][1]}" x2="${GN[b][0]}" y2="${GN[b][1]}"/>`).join("");
+ s+=Object.entries(GN).map(([n,[x,y]])=>`<g data-n="${n}" style="cursor:pointer" tabindex="0" role="button" aria-label="${n}"><circle class="tn${n==sel?" h":f.includes(n)?" v":ff.includes(n)?" h":""}" cx="${x}" cy="${y}" r="${PH?25:28}" ${ff.includes(n)?'style="fill:#ffe680"':n==sel?'style="fill:#1240e0"':""}/><text class="tl" x="${x}" y="${y}" ${n==sel?'style="fill:#fff"':""}>${n}</text></g>`).join("");
+ $("gSvg").innerHTML=s;$("gMsg").innerHTML=sel?`<b>${sel}</b>'s friends: ${f.join(", ")}. People ${sel} may know: <b>${ff.join(", ")||"nobody new"}</b>.`:"Tap a person."}
+$("gSvg").addEventListener("click",e=>{const g=e.target.closest("[data-n]");if(g)graph(g.dataset.n)});
+$("gSvg").addEventListener("keydown",e=>{const g=e.target.closest("[data-n]");if(g&&(e.key=="Enter"||e.key==" ")){e.preventDefault();graph(g.dataset.n)}});
+
+/* game */
+const G=[["Remember every move in a chess game so a player can take moves back, newest first.",1,"A stack: the newest move comes off first."],["Show a playlist where people jump to song number 12.",0,"A list: jump straight to any position."],["Match a username to that person's profile, among millions of users.",3,"A dictionary: look up by key, fast at any size."],["Hold customer support chats in the order they arrived.",2,"A queue: first come, first served."],["Work out the shortest drive between two towns.",4,"A graph: towns are nodes, roads are edges with distances."]];
+const GO=["List","Stack","Queue","Dictionary","Graph"];
+function game(){P.ga=P.ga||{};$("game").innerHTML=G.map((g,i)=>{const a=P.ga[i];return `<div class="q"><h3>${g[0]}</h3><div class="row">${GO.map((o,j)=>`<button data-g="${i}" data-o="${j}" class="${a!==undefined?(j==g[1]?"on":j==a?"":""):""}" ${a!==undefined?"disabled":""}>${o}</button>`).join("")}</div>${a!==undefined?`<p class="why"><b class="${a==g[1]?"ok":"no"}">${a==g[1]?"Right.":"Not the best fit."}</b> ${g[2]}</p>`:""}</div>`}).join("")}
+$("game").addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;P.ga[b.dataset.g]=+b.dataset.o;game()});
+
+SITE.boot(()=>{hero(P.hero||"List");arr();stack();queue();dict(P.dk);tree();graph(P.gs);game()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

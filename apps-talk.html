@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How apps talk to each other</title>
+<meta name="claude:search" content="Topic 18 of a beginner computer science course on how apps talk to each other: APIs, webhooks, message queues, event streaming with Kafka, microservices, safe retries and Sign in with Google. You send sample API requests and read the replies, place online orders while switching services off, move readers along an event log, retry a payment without paying twice, and pick the right tool for real jobs, then take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.wire{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:14px}
+@media(max-width:700px){.wire{grid-template-columns:minmax(0,1fr)}}
+.wire pre{margin:0;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(max-width:700px){.svc{grid-template-columns:minmax(0,1fr)}}
+.sv{border:1px solid var(--edge);border-radius:14px;padding:14px;background:var(--card)}
+.sv.off{border-style:dashed;border-color:var(--bad)}
+.sv h3{margin:0 0 4px}
+.sv p{font-size:15px;margin:0 0 6px}
+.slots{display:flex;flex-wrap:wrap;gap:4px;min-height:34px;margin-bottom:10px}
+.slots i{font:700 13px var(--mono);background:var(--hi);color:#15161c;border-radius:6px;padding:6px 8px;font-style:normal}
+.slots i.ok2{background:var(--good);color:var(--bg)}
+.log{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px}
+.ev{flex:0 0 104px;border:1px solid var(--edge);border-radius:10px;padding:8px;background:var(--card);font-size:13px;line-height:1.35}
+.ev b{display:block;font:700 15px var(--mono)}
+.rd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+@media(max-width:600px){.rd{grid-template-columns:minmax(0,1fr)}}
+.rd span{font-size:15px;color:var(--soft);display:block}
+.blk{display:grid;gap:6px;text-align:center;font-weight:600}
+.blk div{border-radius:10px;padding:12px 8px;background:var(--fill);color:#fff}
+.blk .r{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:none;padding:0}
+.blk .x{background:var(--bad);color:var(--bg)}
+.blk .r div.ghost{background:var(--pale);color:var(--ink);border:1px dashed var(--edge)}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="connected">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag">Computer science from scratch · Topic 18 of 25</div>
+<h1>How apps talk to each other</h1>
+<p>You press one button to order a pair of shoes. Behind that button, <b>several separate programs</b> have to pass messages: the shop, the bank, the warehouse and the email sender. They're often run by different companies.</p>
+<p>This page shows the main ways they do it, and what happens when one of them stops working. Step through one order first.</p>
+</div>
+<div class="stage">
+<div class="flow" id="hFlow" style="margin-top:0"></div>
+<div id="hStep"></div>
+</div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#api">APIs</a><a href="#hook">Webhooks</a><a href="#queue">Queues</a><a href="#kafka">Kafka</a><a href="#micro">Microservices</a><a href="#retry">Safe retries</a><a href="#signin">Sign in with Google</a><a href="#real">At real companies</a><a href="#pick">Pick the tool</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="api"><div class="in">
+<h2>APIs: asking another program for something</h2>
+<div class="two">
+<div>
+<p>You met the <a class="term" href="#words" data-g="api">API</a> in topic 14: a menu of things that one program lets another ask for. Now look at what a real conversation contains.</p>
+<ul>
+<li><b>The <a class="term" href="#words" data-g="req">request</a></b> says what you want. It has a <b>method</b> (<code>GET</code> means "show me", <code>POST</code> means "here's something new") and an <b>address</b>, called an endpoint.</li>
+<li><b>The <a class="term" href="#words" data-g="key">API key</a></b> says who's asking. It's a secret, so it belongs on the server and never inside a web page that anyone can read.</li>
+<li><b>The reply</b> has a <a class="term" href="#words" data-g="code">status code</a> and usually some JSON.</li>
+</ul>
+<p>The first digit tells you most of it. <b>2</b> means it worked. <b>4</b> means the asker made a mistake. <b>5</b> means the server had a problem.</p>
+</div>
+<div class="panel">
+<p style="font-weight:600;margin:0 0 10px">Send a request to a sample shop</p>
+<div class="row" id="apBtns"></div>
+<div class="wire"><div><p class="muted" style="margin:0 0 6px">Your request</p><pre id="apQ"></pre></div><div><p class="muted" style="margin:0 0 6px">The reply</p><pre id="apR"></pre></div></div>
+<p class="msg" id="apMsg" style="margin-top:14px" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="hook"><div class="in">
+<h2>Webhooks: "Don't keep asking, I'll call you"</h2>
+<div class="two">
+<div>
+<p>Some answers aren't ready yet. A bank payment can take a while to be confirmed. Your shop has two choices:</p>
+<ul>
+<li><b><a class="term" href="#words" data-g="poll">Polling</a>:</b> ask again and again. "Is it done? Is it done?"</li>
+<li><b><a class="term" href="#words" data-g="hook">Webhook</a>:</b> give the bank's system an address on your server. It sends a message there once, when there's news.</li>
+</ul>
+<p>In this sample, the news arrives after 47 minutes. Move the slider to change how often the shop asks.</p>
+<p><b>In real life:</b> Stripe, a payments company, sends webhooks for things like a bank confirming a payment. It keeps retrying for up to three days if the shop's server doesn't answer, and it signs each message so that the shop can check it's genuine.</p>
+</div>
+<div class="panel">
+<label for="po">Ask every <b id="poV"></b></label>
+<input type="range" id="po" min="1" max="30" value="5" style="width:100%">
+<div class="big"><div><b id="poN"></b><span>times asked by polling</span></div><div><b id="poD"></b><span>late by polling</span></div><div><b>1</b><span>message by webhook, almost at once</span></div></div>
+<p class="msg" id="poMsg" style="margin-top:14px" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="queue"><div class="in">
+<h2>Message queues: a waiting line that loses nothing</h2>
+<p>A <a class="term" href="#words" data-g="queue">message queue</a> sits between two programs. One puts jobs in. The other takes them out when it's ready, and tells the queue when each job is finished. It's the queue from topic 11, kept safe on its own server.</p>
+<p><b>Try this:</b> place two orders. Then switch Email off and place two more. Do it both ways and compare what happens to the customer.</p>
+<div class="panel">
+<div class="row" id="quMode"></div>
+<div class="svc" id="quS"></div>
+<div class="row"><button class="primary" id="quGo">Place an order</button><button id="quR">Start over</button></div>
+<p class="msg" id="quMsg" style="margin-top:14px" aria-live="polite"></p>
+<div class="big"><div><b id="quOk"></b><span>orders accepted</span></div><div><b id="quNo"></b><span>customers who saw an error</span></div><div><b id="quW"></b><span>jobs waiting</span></div></div>
+</div>
+<div class="note"><b>What a queue can't do.</b> It doesn't make the work vanish. If jobs arrive faster than they're finished for a long time, the line keeps growing, and you need more workers. Also, "accepted" doesn't mean "finished", so the shop should say "We've got your order", not "It's on its way".</div>
+</div></section>
+
+<section class="band" id="kafka"><div class="in">
+<h2>Event streaming and Kafka: a shared record</h2>
+<div class="two">
+<div>
+<p>An <a class="term" href="#words" data-g="event">event</a> is a short note that something happened: "order 7 placed", "payment 7 taken". <b><a class="term" href="#words" data-g="kafka">Kafka</a></b> is free software that keeps these notes in order, in a long numbered list called a <a class="term" href="#words" data-g="topic">topic</a>, for as long as you tell it to.</p>
+<p>The difference from a queue is simple. In a basic queue, a job is taken out and it's gone. In Kafka, reading doesn't remove anything. <b>Many programs read the same list, each at its own pace</b>, and each remembers its own place.</p>
+</div>
+<div>
+<p>That gives you two useful powers:</p>
+<ul>
+<li>You can add a new program next month, and it can still read the older events that are kept.</li>
+<li>If a program had a mistake, you can fix it, move its place back, and let it read again.</li>
+</ul>
+<p>The programs that write events are called <b>producers</b>. The programs that read them are called <b>consumers</b>.</p>
+</div>
+</div>
+<div class="panel">
+<div class="row"><button class="primary" id="kfAdd">Something happens in the shop</button><button id="kfNew">Add a new reader: Reports</button><button id="kfR">Start over</button></div>
+<div class="log" id="kfLog" tabindex="0" role="group" aria-label="The event list"></div>
+<div id="kfRd"></div>
+<p class="msg" id="kfMsg" style="margin-top:14px" aria-live="polite"></p>
+</div>
+</div></section>
+
+<section class="band pale" id="micro"><div class="in">
+<h2>One big program, or many small ones?</h2>
+<div class="two">
+<div>
+<p>A small shop can be one program that does everything. That's called a <b>monolith</b>, and it's a good way to start. As a company grows, it may split the program into <a class="term" href="#words" data-g="micro">microservices</a>: small programs that each do one job and talk through the tools on this page.</p>
+<p>Splitting isn't free. A call inside one program is instant and safe. A call over a network can be slow, or never arrive. Many companies start with one program and split off a part only when it causes trouble.</p>
+</div>
+<div class="panel"><div class="row" id="miBtns"></div><div class="blk" id="miP" style="margin-top:14px"></div><p class="msg" id="miMsg" style="margin-top:14px" aria-live="polite"></p></div>
+</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Question</th><th>One big program</th><th>Many small programs</th></tr></thead><tbody>
+<tr><td><b>Getting started</b></td><td>Simple. One thing to run.</td><td>Slow. Many things to set up.</td></tr>
+<tr><td><b>A crash</b></td><td>Can take down everything.</td><td>Can be kept to one part, if the others are built to cope.</td></tr>
+<tr><td><b>A busy day</b></td><td>Copy the whole program.</td><td>Copy only the busy part.</td></tr>
+<tr><td><b>Finding a fault</b></td><td>Look in one place.</td><td>Follow a request through many places.</td></tr>
+<tr><td><b>Many teams</b></td><td>They get in each other's way.</td><td>Each team looks after its own part.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="retry"><div class="in">
+<h2>Trying again without paying twice</h2>
+<div class="two">
+<div>
+<p>You press Pay and the screen freezes. Did the payment go through? The shop can't tell either, because a lost reply looks the same as a lost request. If it just tries again, you might pay twice.</p>
+<p>The fix is an <a class="term" href="#words" data-g="idem">idempotency key</a>: a long random label for this one payment. Every retry carries the same label. The payment company sees a label it already knows, and sends back the first result without charging you again.</p>
+<p><b>In real life:</b> Stripe's API works like this. Queues need the same care, because most of them may deliver a message twice after a fault.</p>
+</div>
+<div class="panel">
+<label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" id="idK" style="width:24px;min-height:24px;flex:none"> Send the same label with every try</label>
+<div class="row" style="margin-top:12px"><button class="primary" id="idGo">Pay £20</button><button id="idR">Start over</button></div>
+<ol id="idLog" style="margin-top:14px" aria-live="polite"></ol>
+<div class="big"><div><b id="idT"></b><span>taken from your card</span></div></div>
+<p class="msg" id="idMsg" style="margin-top:14px"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="signin"><div class="in">
+<h2>"Sign in with Google": trust without your password</h2>
+<div class="two">
+<div>
+<p>When a shop offers "Sign in with Google", the shop never sees your Google password. You prove who you are to Google, on Google's own page. Google then gives the shop a signed note, called a <a class="term" href="#words" data-g="token">token</a>, that says who you are.</p>
+<div id="siStep"></div>
+</div>
+<div>
+<div class="flow" id="siFlow" style="margin-top:0"></div>
+<div class="note"><b>Good and bad.</b> You have one less password to make up and lose. But if you lose your Google account, you may lose the way in to every site that uses it, so protect it well (topic 17). Read the permission screen too: "see your name and email" is normal, and "read all your files" needs a very good reason.</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="real"><div class="in">
+<h2>Where this is used at real companies</h2>
+<div class="cards">
+<div class="card"><h3>Uber: Kafka</h3><p>Events from the rider and driver apps flow through Kafka. In 2021, Uber said that it handled trillions of messages a day, and that more than 300 of its microservices used Kafka as a queue.</p></div>
+<div class="card"><h3>Netflix: microservices</h3><p>Netflix describes hundreds of microservices. What members do in the app goes through Kafka, so that other systems can read it live.</p></div>
+<div class="card"><h3>Stripe: webhooks</h3><p>Shops are told about payments by webhook. Stripe advises them to put those messages in a queue, so that a rush doesn't swamp their servers.</p></div>
+<div class="card"><h3>US health plans: APIs</h3><p>Many government-backed health plans must offer four data-sharing APIs, mostly from January 2027. They use FHIR, a health data format from topic 14.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="pick"><div class="in">
+<h2>Which one fits the job?</h2>
+<div id="game"></div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://kafka.apache.org/intro/">Apache Kafka, introduction</a>; <a href="https://www.rabbitmq.com/docs/confirms">RabbitMQ, message acknowledgements</a>; <a href="https://uber.com/blog/kafka-async-queuing-with-consumer-proxy">Uber, Kafka at Uber (2021)</a>; <a href="https://netflixtechblog.com/how-and-why-netflix-built-a-real-time-distributed-graph-part-1-ingesting-and-processing-data-80113e124acc">Netflix tech blog (2025)</a>; <a href="https://docs.stripe.com/webhooks">Stripe, webhooks</a>; <a href="https://docs.stripe.com/api/idempotent_requests">Stripe, idempotent requests</a>; <a href="https://developers.google.com/identity/gsi/web/guides/overview">Google, Sign in with Google</a>; <a href="https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f">CMS, health plan API rule</a>. The shop, its orders and its replies are made up.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"apps-talk.html",
+gl:[
+ ["api","API","Application programming interface: the set of requests one program accepts from another.","A restaurant menu: what you can ask for, and how.","A weather app asks a weather company's API for today's forecast."],
+ ["req","Request and reply","One program asks, and another answers. Also called request and response.","Asking a question at a help desk.","GET /orders/7, answered with the details of order 7."],
+ ["key","API key","A secret code that tells the server which customer is asking.","A membership card.","A long string such as sample_key_123."],
+ ["code","Status code","A three-digit number that says how a web request went.","A thumbs up, or a note saying what went wrong.","200 fine, 404 not found, 500 server problem."],
+ ["limit","Rate limit","The most requests that you may send in a set time.","\"Two per customer.\"","100 requests a minute. After that you get code 429."],
+ ["poll","Polling","Asking again and again whether something has changed.","A child in the car asking \"Are we there yet?\"","Checking for a new message every minute."],
+ ["hook","Webhook","A message that one system sends to another's web address when something happens.","Leaving your number so that the garage rings when your car is ready.","A payment company tells a shop that a payment went through."],
+ ["queue","Message queue","A safe waiting line of jobs between two programs.","Order slips on a rail in a kitchen.","RabbitMQ, Amazon SQS."],
+ ["event","Event","A short record that something happened, with the time.","A line in a diary.","\"Order 7 placed at 14:02.\""],
+ ["kafka","Kafka","Free software that stores events in order, so that many programs can read them.","A ship's log that every officer can read, and nobody rubs out.","Used for payments, deliveries, sensors and website activity."],
+ ["topic","Topic (in Kafka)","A named list of events of one kind. Nothing to do with the topics of this course.","One labelled notebook on a shelf.","A topic called orders."],
+ ["micro","Microservice","A small program that does one job and talks to others over a network.","One stall in a food market, not a whole restaurant.","A service that only sends emails."],
+ ["idem","Idempotency key","A label sent with a request, so that repeats of it are recognised and done only once.","A numbered cloakroom ticket: showing it twice doesn't get you two coats.","A random code attached to one payment."],
+ ["token","Token","A signed note that proves who you are or what you may do, without your password.","A festival wristband.","What a site receives after you sign in with Google."]
+],
+quiz:[
+["A reply comes back with code 404. What does it mean?",["The thing you asked for wasn't found","It worked","The server crashed","You asked too often"],0,"Codes starting with 4 mean that something about the request was wrong. Here, the address or item doesn't exist."],
+["Why should an API key never be inside a web page?",["It makes the page slow","Keys only work at night","Anyone can read the page's code and use your key","Web pages can't hold text"],2,"Everything in a page is sent to the visitor's browser, so nothing in it is secret."],
+["What's the main gain from a webhook over polling?",["It works without a network","It's free","It hides the message","You're told once, soon after it happens, with no repeated asking"],3,"Polling wastes requests, and still hears the news late."],
+["The email service is down for ten minutes. The shop uses a queue. What happens to the emails?",["They're lost","They wait in the queue and go out when the service is back","Every order fails","They're sent to the wrong people"],1,"The queue holds the jobs until the email service takes them."],
+["Three programs all need to read every \"order placed\" event. What fits best?",["One basic queue, where each job is taken once","A bigger screen","An event stream such as Kafka","A spreadsheet"],2,"Reading from the stream doesn't remove the event, so all three can read it."],
+["In Kafka, what happens to an event after a program reads it?",["It stays until the set time runs out","It's deleted at once","It moves to the end","It's emailed to you"],0,"Each reader just remembers its own place in the list."],
+["A payment request gets no reply. Why is it risky to simply send it again?",["The first one may have worked, so you could pay twice","It's against the law","The internet would break","The key would change by itself"],0,"A lost reply looks exactly like a lost request."],
+["What does an idempotency key do?",["Hides your card number","Makes the payment faster","Signs you in","Lets the server spot a repeat and not do it twice"],3,"The same label means the same payment, however often it's sent."],
+["You use \"Sign in with Google\" on a shop's site. What does the shop get?",["Your Google password","All your emails","A signed note saying who you are","Nothing at all"],2,"You type the password only on Google's own page."],
+["Which is a fair reason to stay with one big program?",["It can never crash","A small team can build and run it more simply","It needs no computer","It's always faster for millions of users"],1,"Many small programs bring extra work: networks, more places to look, more things to run."],
+["Code 429 means you've sent too many requests. What should your program do?",["Send them faster","Change its name","Give up for ever","Wait, then try again more slowly"],3,"That's a rate limit. Good programs wait a little longer after each refusal."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,st,stepper}=SITE;const P=st.p;
+const pick=(id,sel)=>document.querySelectorAll(`#${id} button`).forEach(b=>{const on=b.dataset.k==sel;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button data-k="${i}">${n}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.k)})};
+const flow=(id,list,on)=>{$(id).innerHTML=list.map((f,j)=>`<div class="box${on.includes(j)?" h":""}"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("")};
+
+/* hero */
+const HF=[["Your phone","You"],["Shop","Takes orders"],["Payment","Charges the card"],["Warehouse","Packs the box"],["Email","Tells you"]];
+stepper("hStep",[
+{t:"You press <b>Buy</b>. Your phone sends a request to the shop's server.",on:[0,1]},
+{t:"The shop asks the payment company to take £40. That's an <b>API call</b>: ask, then wait for the answer.",on:[1,2]},
+{t:"The payment company says yes. If your bank takes longer, it sends the news later, by <b>webhook</b>.",on:[2,1]},
+{t:"The shop writes down \"order paid\". Both the warehouse and the email service need to know. That's an <b>event</b>.",on:[1,3,4]},
+{t:"The email service is busy, so your message waits in a <b>queue</b>. The shop doesn't wait. It already told you \"Thank you\".",on:[4]},
+{t:"Your phone shows the thank-you page. Five programs worked on one tap.",on:[0,1,2,3,4]}],k=>flow("hFlow",HF,k.on),{auto:true});
+
+/* API */
+const AK="X-Api-Key: sample_key_123";
+const A=[["Ask for order 7",`GET /orders/7\n${AK}`,`200 OK\n\n{ "order": 7,\n  "item": "Red shoes",\n  "status": "packed" }`,"<b>It worked.</b> The shop sent back the order as JSON (topic 14)."],
+["Make a new order",`POST /orders\n${AK}\n\n{ "item": "Blue hat",\n  "quantity": 1 }`,`201 Created\n\n{ "order": 8,\n  "status": "new" }`,"<b>It worked, and something new was made.</b> The reply tells you its number."],
+["Ask for order 999",`GET /orders/999\n${AK}`,`404 Not Found\n\n{ "error": "No order 999" }`,"<b>Not found.</b> The shop understood you, but there's no such order."],
+["Forget the key",`GET /orders/7`,`401 Unauthorized\n\n{ "error": "Who are you?\n   Send an API key." }`,"<b>No key, no answer.</b> The shop doesn't know who's asking."],
+["Send nonsense",`POST /orders\n${AK}\n\n{ "item": "Blue hat",\n  "quantity": "lots" }`,`400 Bad Request\n\n{ "error": "quantity must\n   be a number" }`,"<b>The request itself was wrong.</b> Sending it again unchanged will never work."],
+["Ask 500 times in a minute",`GET /orders/7\n${AK}\n\n(request number 101\n in this minute)`,`429 Too Many Requests\nRetry-After: 30`,"<b>You hit the rate limit.</b> This shop allows 100 a minute. The reply says to wait 30 seconds."],
+["The shop has a fault",`GET /orders/7\n${AK}`,`500 Internal Server Error`,"<b>Not your mistake.</b> Something broke on the server. Wait a little and try again."]];
+function api(i){P.ap=i;pick("apBtns",i);$("apQ").textContent=A[i][1];$("apR").textContent=A[i][2];$("apMsg").innerHTML=A[i][3]}
+btns("apBtns",A.map(a=>a[0]),api);
+
+/* polling */
+function poll(){const m=+$("po").value;P.po=m;const n=Math.ceil(47/m),d=n*m-47;$("poV").textContent=m==1?"minute":m+" minutes";$("poN").textContent=n;$("poD").textContent=d+" min";
+ $("poMsg").innerHTML=m<=3?`Fresh news, but ${n-1} of the ${n} questions got the answer "not yet". Now imagine a million shops asking.`:m>=15?`Few questions, but the news can be up to ${m} minutes old.`:`${n-1} wasted questions, and the news can still be up to ${m} minutes late.`}
+$("po").addEventListener("input",poll);
+
+/* queue: orders go to three services */
+const SV=["Payment","Stock","Email"],DO=["charges the card","reserves the item","sends a receipt"];
+const fresh=()=>({m:P.qu?.m||0,n:0,ok:0,no:0,up:[1,1,1],w:[[],[],[]],d:[[],[],[]],msg:"All three services are running. Place an order."});
+function qu(){const q=P.qu;pick("quMode",q.m);
+ $("quS").innerHTML=SV.map((s,i)=>`<div class="sv${q.up[i]?"":" off"}"><h3>${s}</h3><p>${q.up[i]?`<span class="ok">Running.</span> It ${DO[i]}.`:`<span class="no">Switched off.</span>`}</p><p class="muted">${q.m?"Waiting in its queue":"No queue"}</p><div class="slots">${q.w[i].map(x=>`<i>#${x}</i>`).join("")||(q.m?'<span class="muted">Empty</span>':"")}</div><p class="muted">Finished</p><div class="slots">${q.d[i].slice(-6).map(x=>`<i class="ok2">#${x}</i>`).join("")||'<span class="muted">None yet</span>'}</div><button data-i="${i}">Switch ${s} ${q.up[i]?"off":"on"}</button></div>`).join("");
+ $("quMsg").innerHTML=q.msg;$("quOk").textContent=q.ok;$("quNo").textContent=q.no;$("quW").textContent=q.w.flat().length}
+btns("quMode",["Ask each one directly","Put a queue in front of each"],i=>{P.qu=fresh();P.qu.m=i;qu()});
+$("quGo").addEventListener("click",()=>{const q=P.qu,n=++q.n,down=SV.filter((s,i)=>!q.up[i]);
+ if(q.m){SV.forEach((s,i)=>(q.up[i]?q.d:q.w)[i].push(n));q.ok++;q.msg=down.length?`<span class="ok">Order ${n} accepted.</span> The customer sees "We've got your order". The job for ${down.join(" and ")} waits safely.`:`<span class="ok">Order ${n} accepted</span> and finished by all three.`}
+ else{const stop=q.up.indexOf(0);if(stop<0){SV.forEach((s,i)=>q.d[i].push(n));q.ok++;q.msg=`<span class="ok">Order ${n} done.</span> The shop waited for all three answers.`}
+  else{for(let i=0;i<stop;i++)q.d[i].push(n);q.no++;q.msg=`<span class="no">Order ${n} failed.</span> The shop asked ${SV[stop]}, got no answer, and showed the customer an error.${stop?` Worse, ${SV.slice(0,stop).join(" and ")} had already finished ${stop>1?"their parts":"its part"}, so someone has to undo ${stop>1?"them":"it"}.`:""}`}}
+ qu()});
+$("quS").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const q=P.qu,i=+b.dataset.i;q.up[i]=q.up[i]?0:1;
+ if(q.up[i]){const n=q.w[i].length;q.d[i].push(...q.w[i]);q.w[i]=[];q.msg=n?`<span class="ok">${SV[i]} is back</span> and has caught up with ${n} waiting job${n>1?"s":""}. Nothing was lost.`:`${SV[i]} is running again.${q.m||!q.no?"":" The failed orders don't come back by themselves."}`}
+ else q.msg=`${SV[i]} is off. Now place an order.`;qu()});
+$("quR").addEventListener("click",()=>{P.qu=fresh();qu()});
+
+/* kafka */
+const EV=["Order placed","Payment taken","Order placed","Parcel sent","Payment refused","Order placed","Payment taken","Parcel sent"];
+const kf0=()=>({n:4,r:[["Warehouse",4],["Email",2]],msg:"Warehouse has read everything. Email is two events behind, and that's fine."});
+function kf(){const k=P.kf,at=i=>k.r.filter(r=>r[1]==i+1).map(r=>r[0]);
+ $("kfLog").innerHTML=Array.from({length:k.n},(_,i)=>`<div class="ev"><b>${i+1}</b>${EV[i%EV.length]}<br><span class="muted" style="font-size:13px">${at(i).length?"Read up to here: "+at(i).join(", "):""}</span></div>`).join("");
+ $("kfRd").innerHTML=k.r.map((r,i)=>`<div class="rd"><div><b>${r[0]}</b><span>${r[1]?`Has read up to event ${r[1]}`:"Hasn't read anything yet"}. ${k.n-r[1]?`${k.n-r[1]} behind`:"Up to date"}.</span></div><div class="row"><button data-n="${i}" ${r[1]>=k.n?"disabled":""}>${r[0]} reads one</button><button data-b="${i}" ${r[1]?"":"disabled"}>Back to the start</button></div></div>`).join("");
+ $("kfNew").disabled=k.r.length>2;$("kfAdd").disabled=k.n>=16;$("kfMsg").innerHTML=k.msg}
+$("kfAdd").addEventListener("click",()=>{const k=P.kf;k.n++;k.msg=`Event ${k.n} was added to the end. The shop didn't wait for anyone to read it.`;kf();$("kfLog").scrollLeft=1e4});
+$("kfNew").addEventListener("click",()=>{const k=P.kf;k.r.push(["Reports",0]);k.msg=`Reports is brand new, but it can read from event 1, because reading never removed anything. The shop's code didn't change.`;kf()});
+$("kfR").addEventListener("click",()=>{P.kf=kf0();kf()});
+$("kfRd").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=P.kf;if(b.dataset.n!=null){const r=k.r[b.dataset.n];r[1]++;k.msg=`${r[0]} read event ${r[1]}: "${EV[(r[1]-1)%EV.length]}". The event is still in the list, and the other readers didn't move.`}else{const r=k.r[b.dataset.b];r[1]=0;k.msg=`${r[0]} went back to the start and can read it all again. For Email, take care: reading again could send the same emails twice.`}kf()});
+
+/* microservices */
+const MI=[["One big program",()=>`<div>Shop, payment, stock and email in one program</div>`,"Everything is together. It's easy to build and test."],
+["One big program, email crashes",()=>`<div class="x">The whole program has stopped</div>`,"A bad enough fault in one part can stop the lot. Nobody can buy anything."],
+["Small programs, email crashes",()=>`<div class="r"><div>Shop</div><div>Payment</div><div>Stock</div><div class="x">Email: stopped</div></div>`,"People can still buy. Emails wait in a queue until that part is fixed."],
+["Small programs, sale day",()=>`<div class="r"><div>Shop 1</div><div>Shop 2</div><div>Shop 3</div><div>Payment</div><div>Stock</div><div>Email</div></div>`,"Only the shop part is busy, so only that part gets more copies (topic 16)."]];
+function mi(i){P.mi=i;pick("miBtns",i);$("miP").innerHTML=MI[i][1]();$("miMsg").textContent=MI[i][2]}
+btns("miBtns",MI.map(m=>m[0]),mi);
+
+/* retry */
+const id0=()=>({t:0,c:0,l:[]});
+function idm(){const s=P.id,k=$("idK").checked;$("idT").textContent="£"+s.c;$("idLog").innerHTML=s.l.map(x=>`<li>${x}</li>`).join("")||"<li>Nothing sent yet.</li>";$("idGo").textContent=s.t==0?"Pay £20":"Try again";$("idGo").disabled=s.t>=3;
+ $("idMsg").innerHTML=s.t==0?"":s.t==1?"The screen says \"Something went wrong\". Your money has gone, but the shop doesn't know. Try again.":k?`<span class="ok">Paid once.</span> The label matched, so the repeat was harmless.`:`<span class="no">Paid ${s.c/20} times for one order.</span> Tick the box and see the difference.`}
+$("idGo").addEventListener("click",()=>{const s=P.id,k=$("idK").checked,L=k?" with label <code>7f3a</code>":"";s.t++;
+ if(s.t==1){s.c=20;s.l.push(`The shop sends "pay £20"${L}. The card is charged, but <b>the reply gets lost</b>.`)}
+ else if(k)s.l.push(`The shop sends "pay £20"${L}. "I've seen 7f3a. Here's the first result: <b>paid</b>."`);
+ else{s.c+=20;s.l.push(`The shop sends "pay £20". It looks like a new payment, so <b>the card is charged again</b>.`)}idm()});
+$("idR").addEventListener("click",()=>{P.id=id0();idm()});$("idK").addEventListener("change",()=>{P.idk=$("idK").checked;P.id=id0();idm()});
+
+/* sign in */
+const SI=[["You","Your browser"],["Shop","shop.example"],["Google","Google's own page"]];
+stepper("siStep",[
+{t:"On the shop's page you press <b>Sign in with Google</b>.",on:[0,1]},
+{t:"A page from <b>Google</b> opens. Look at the address: it should end in google.com. A fake one is a common trick.",on:[0,2]},
+{t:"You sign in there, or you're signed in already. Google tells you what the shop wants to know, such as your name and email.",on:[0,2]},
+{t:"You agree. Google sends the shop a <b>signed token</b>: \"This is Sam, sam@example.com\".",on:[2,1]},
+{t:"The shop checks Google's signature (topic 17 explains signatures), and knows the note is genuine and unchanged.",on:[1]},
+{t:"You're in. The shop never saw your Google password.",on:[0,1]}],k=>flow("siFlow",SI,k.on));
+
+/* which tool */
+const T=["API call","Webhook","Message queue","Event stream"];
+const G=[["A travel site needs the price of one flight, right now, to show on the screen.",0,"It needs an answer straight away, so it asks and waits."],
+["A parcel company wants to tell a shop the moment a box is delivered.",1,"The news starts on the parcel company's side, and the shop only needs to hear it once."],
+["Users upload thousands of videos. Each must be shrunk once, by whichever computer is free.",2,"Each job is done once and can wait in line."],
+["Every ride event must reach the map, the billing, the safety and the reports programs.",3,"Many readers need the same events, each at its own pace."],
+["A new team wants to study the last 30 days of clicks that other teams already used.",3,"The stream still has them, if it was set to keep 30 days."],
+["Send 50,000 newsletter emails without swamping the email server.",2,"The queue holds them while the server works at a steady speed."]];
+function game(){P.ga=P.ga||{};$("game").innerHTML=G.map((g,i)=>{const a=P.ga[i];return `<div class="q"><h3>${g[0]}</h3><div class="row">${T.map((o,j)=>`<button data-g="${i}" data-o="${j}" class="${a!==undefined&&j==g[1]?"on":""}" ${a!==undefined?"disabled":""}>${o}</button>`).join("")}</div>${a!==undefined?`<p class="why"><b class="${a==g[1]?"ok":"no"}">${a==g[1]?"Right.":"Not quite."}</b> ${T[g[1]]}. ${g[2]}</p>`:""}</div>`}).join("")}
+$("game").addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(!b)return;P.ga[b.dataset.g]=+b.dataset.o;game()});
+
+SITE.boot(()=>{api(P.ap||0);$("po").value=P.po||5;poll();P.qu=P.qu||fresh();qu();P.kf=P.kf||kf0();kf();mi(P.mi||0);P.id=P.id||id0();$("idK").checked=!!P.idk;idm();game()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

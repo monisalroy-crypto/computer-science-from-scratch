@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a computer works, from math up</title>
+<meta name="claude:search" content="A beginner computer science lesson that connects every layer of a computer, from binary numbers and true/false logic, through electricity and transistors, to logic gates, adders, the ALU, memory, the CPU and software. You flip light bulbs to count in binary, close switches to make AND and OR, add noise to a signal, toggle transistors and gates, step a carry through an adder, run a tiny CPU tick by tick, follow a key press to the screen, and take a quiz. Bold flat colour style with a 14-rung ladder map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#9fd8ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:20px}
+p{margin:0 0 .9em;max-width:68ch}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header.band{background:#1240e0;color:#fff;padding-block:clamp(24px,4vw,48px)}
+header p{color:#dfe6ff}
+header .tag{font-size:14px;color:#c4d1ff;margin-bottom:6px}
+header a.term{color:#fff}
+.pale{background:var(--pale)}
+button{font:600 16px/1.2 Figtree,system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:10px;border:2px solid var(--blue);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:var(--pale)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.on,button.primary{background:var(--fill);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+input{font:16px Figtree,system-ui,sans-serif;min-height:44px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input[type=number]{width:5.5em}
+input[type=range]{width:100%;padding:0;accent-color:var(--blue)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.muted{color:var(--soft);font-size:14px}
+.panel{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{color:var(--blue);font-size:19px}
+.card p{font-size:15px;margin:0 0 .4em}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--pale);font-weight:600}
+pre,.scroll{overflow-x:auto}
+pre{background:#0b0c10;color:#d7e0ff;font:15px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;border-radius:12px;padding:14px;margin:0}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+code{font-size:15px;background:var(--pale);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.src{font-size:13px;color:var(--soft);margin-top:12px}
+.note{font-size:14px;color:var(--soft);border-left:4px solid var(--hi);padding:4px 10px;margin:10px 0}
+/* hero + ladder */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.ladder{display:grid;gap:5px}
+.ladder a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:8px;align-items:center;text-decoration:none;border-radius:10px;padding:7px 12px;background:#2a2c35;color:#fff;border:2px solid transparent;font-size:15px;min-height:40px}
+.ladder a b{font:700 18px Gabarito,Figtree,sans-serif}
+.ladder a span{font-size:13px;color:#c4d1ff;text-align:right}
+.ladder a:hover{border-color:#fff}
+.ladder a.math{background:var(--hi);color:#0b0d14;border-color:#0b0d14}.ladder a.math span{color:#3b3000}
+.ladder a.phys{background:var(--sky);color:#0b0d14;border-color:#0b0d14}.ladder a.phys span{color:#0d3a55}
+.ladder a.meet{outline:3px dashed #fff;outline-offset:2px}
+.ladder a.now{border-color:#fff;box-shadow:0 0 0 3px #fff inset}
+.legs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px}
+.legs>div{display:grid;gap:5px}
+.legs h4{margin:4px 0 0;font:600 13px Figtree,sans-serif;color:#dfe6ff;text-align:center}
+.legs a{grid-template-columns:2.2em minmax(0,1fr)}.legs a span{grid-column:2;text-align:left}
+@media(max-width:480px){.ladder a span{display:none}}
+/* you-are-here pill */
+#here{position:fixed;left:12px;bottom:12px;z-index:9;background:#1240e0;color:#fff;border:2px solid #fff;border-radius:999px;padding:8px 14px;font:600 14px Figtree,sans-serif;box-shadow:0 4px 18px #0005;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .3s;max-width:calc(100% - 24px)}
+#here.show{opacity:1;pointer-events:auto}
+/* ladder check */
+.check{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:0;border:2px solid var(--blue);border-radius:14px;overflow:hidden;margin:6px 0 18px;background:var(--card)}
+.check>div{padding:10px 14px;font-size:15px}
+.check .no{background:var(--fill);color:#fff;font:700 28px Gabarito,Figtree,sans-serif;display:grid;place-items:center;align-content:center;min-width:2.4em}
+.check .no small{display:block;font:600 11px Figtree,sans-serif;text-align:center}
+.check b{display:block;font-size:13px;color:var(--soft)}
+.check>div+div+div{border-left:2px solid var(--line)}
+@media(max-width:640px){.check{grid-template-columns:auto minmax(0,1fr)}.check .no{grid-row:span 2}.check>div+div+div{border-left:0;border-top:2px solid var(--line)}}
+/* glossary */
+.terms{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.terms button{font-weight:600;font-size:15px}
+.gcard{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.gcard{grid-template-columns:minmax(0,1fr)}}
+.gcard h3{grid-column:1/-1;font-size:28px;color:var(--blue);margin:0}
+.gcard div b{display:block;font-size:14px;color:var(--soft);font-weight:600;margin-bottom:2px}
+a.term{color:inherit;text-decoration:underline dotted 2px;text-underline-offset:3px;cursor:help}
+nav.jump{background:var(--pale);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+nav.jump .scroll{display:flex;gap:6px;max-width:1240px;margin:0 auto;padding-bottom:2px}
+nav.jump a{flex:none;font-size:14px;font-weight:600;color:var(--blue);text-decoration:none;padding:8px 10px;border-radius:8px;white-space:nowrap}
+nav.jump a:hover{background:var(--card)}
+@media(min-width:900px){nav.jump{position:sticky;top:0;z-index:8}html{scroll-padding-top:64px}}
+/* bits */
+.bulbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:10px 0}
+.bulb{display:grid;justify-items:center;gap:2px;padding:8px 2px;border-radius:12px;min-height:84px}
+.bulb i{width:clamp(26px,6vw,40px);height:clamp(26px,6vw,40px);border-radius:50%;border:2px solid var(--edge);background:var(--card);transition:background .2s,box-shadow .2s}
+.bulb.lit i{background:var(--hi);box-shadow:0 0 18px var(--hi)}
+.bulb small{font-size:12px;color:var(--soft);font-weight:600}
+.bulb b{font:700 18px Gabarito,Figtree,sans-serif}
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-top:12px}
+.reads div{background:var(--pale);border-radius:12px;padding:10px 12px}
+.reads b{display:block;font:700 26px Gabarito,Figtree,sans-serif;color:var(--blue);overflow-wrap:anywhere}
+.reads span{font-size:13px;color:var(--soft)}
+.swatch{display:inline-block;width:1.2em;height:1.2em;border-radius:4px;border:1px solid var(--edge);vertical-align:-3px}
+/* toggles */
+.tog{min-width:92px}
+.tog.on{background:var(--hi);color:#0b0d14;border-color:#0b0d14}
+.lamp{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;border:2px solid var(--edge);font:700 26px Gabarito,Figtree,sans-serif;background:var(--card);transition:background .2s,box-shadow .2s}
+.lamp.on{background:var(--hi);color:#0b0d14;box-shadow:0 0 24px var(--hi)}
+.lamp.q{background:var(--bad);color:var(--bg)}
+.tt td,.tt th{text-align:center}
+.tt tr.cur td{background:var(--hi);color:#0b0d14;font-weight:700}
+.tt tr.seen td:last-child{font-weight:700}
+svg.circ{width:100%;max-width:460px;height:auto;display:block;color:var(--ink)}
+.wire{stroke:currentColor;stroke-width:4;fill:none}
+.wire.live{stroke:var(--blue)}
+/* noise */
+.volts{display:grid;grid-template-columns:3em minmax(0,1fr);gap:6px;margin-top:12px}
+.vaxis{position:relative;height:220px;font-size:12px;color:var(--soft)}
+.vaxis span{position:absolute;right:4px;transform:translateY(50%)}
+.vplot{position:relative;height:220px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;padding:0 6px;align-items:end}
+.zone{position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,#c2261b33 0 8px,transparent 8px 16px);border-block:2px dashed var(--bad);pointer-events:none}
+.vbar{position:relative;background:var(--blue);border-radius:6px 6px 0 0;transition:height .25s}
+.vbar.bad{background:var(--bad)}
+.vlab{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;padding:4px 6px 0;margin-left:calc(3em + 6px);text-align:center;font-size:13px}
+.vlab b{display:block;font:700 18px Gabarito,Figtree,sans-serif}
+.vlab .bad{color:var(--bad)}
+/* transistor */
+.tx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:12px}
+@media(max-width:520px){.tx{grid-template-columns:minmax(0,1fr)}}
+.tx .card h3{display:flex;justify-content:space-between;gap:8px}
+.state{font:700 16px Figtree,sans-serif;padding:2px 10px;border-radius:8px}
+.state.on{background:var(--good);color:var(--bg)}.state.off{background:var(--pale);color:var(--soft)}
+svg.mos{width:100%;height:auto;display:block}
+/* gates */
+.gpick{display:flex;flex-wrap:wrap;gap:6px}
+svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.facts span{background:var(--pale);border-radius:8px;padding:6px 10px;font-size:14px}
+.facts b{font-family:Gabarito,Figtree,sans-serif}
+.fade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:760px){.fade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fade div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.fade svg{width:100%;height:70px;display:block;color:var(--ink)}
+.fade b{display:block;font-size:14px;margin-top:6px}
+/* adder */
+.fa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;direction:ltr}
+.fabox{border:1px solid var(--edge);border-radius:12px;padding:8px;text-align:center;background:var(--card);transition:background .25s}
+.fabox.done{background:var(--pale)}
+.fabox.now{background:var(--hi);color:#0b0d14}
+.fabox small{display:block;font-size:12px;color:inherit;opacity:.75}
+.fabox .bits{font:700 18px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.fabox .sum{font:700 28px Gabarito,Figtree,sans-serif}
+@media(max-width:560px){.fa{gap:4px}.fabox{padding:6px 2px}.fabox .bits{font-size:14px}.fabox .sum{font-size:22px}.fabox small{font-size:11px}}
+.cflow{font-size:13px;color:var(--soft);text-align:center;margin-top:4px}
+.result{font:700 clamp(22px,4vw,30px) Gabarito,Figtree,sans-serif;color:var(--blue);margin-top:12px}
+/* alu */
+.alu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:520px){.alu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.alu div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;background:var(--card);opacity:.75;transition:opacity .2s}
+.alu div.pick{opacity:1;border-color:var(--blue);background:var(--pale)}
+.alu b{display:block;font:700 20px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.flags{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.flag{display:grid;justify-items:center;gap:4px;font-size:13px;text-align:center;width:84px}
+.flag .lamp{width:48px;height:48px;font-size:18px}
+.flag button{min-height:36px;padding:4px 8px;font-size:13px}
+.verdict{min-height:1.6em;font-weight:600}
+/* memory */
+.wave{display:grid;grid-template-columns:4.5em repeat(10,minmax(0,1fr));gap:3px;font-size:13px;align-items:center;margin-top:12px}
+.wave .c{height:26px;border-radius:4px;background:var(--pale);display:grid;place-items:center;font-weight:700}
+.wave .c.h{background:var(--fill);color:#fff}
+.wave .c.k{background:var(--hi);color:#0b0d14}
+.grid4{display:grid;grid-template-columns:4em repeat(4,minmax(0,1fr));gap:6px;margin-top:12px;max-width:420px}
+.grid4 span{font-size:13px;color:var(--soft);text-align:center;align-self:center}
+.grid4 i{height:38px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.grid4 i.r{border-color:var(--blue);background:var(--pale)}
+.grid4 i.x{background:var(--hi);border-color:#0b0d14}
+.grid4 span.on{color:var(--blue);font-weight:700}
+/* cpu */
+.cpu{display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);gap:8px;margin-top:12px}
+.cpu .col{display:grid;gap:8px}
+.blk{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);transition:background .2s,border-color .2s}
+.blk small{display:block;font-size:12px;color:var(--soft);font-weight:600}
+.blk b{font:700 16px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.blk em{font-style:normal;font-size:13px;color:var(--soft);margin-left:6px}
+.blk.out{background:var(--hi);border-color:#0b0d14;color:#0b0d14}.blk.out small,.blk.out em{color:#0b0d14}
+.blk.in{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue) inset}
+.bus{border-radius:12px;background:var(--pale);border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:8px;transition:background .2s}
+.bus.live{background:var(--hi);color:#0b0d14;border-color:#0b0d14}
+.bus b{font:700 15px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;writing-mode:vertical-rl}
+.sigs{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.sigs span{font:600 13px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;padding:4px 7px;border-radius:6px;background:var(--pale);color:var(--soft)}
+.sigs span.on{background:var(--fill);color:#fff}
+.ram td{font-size:14px;padding:5px 8px}.ram td.mono{white-space:nowrap}
+.ram tr.mar td{background:var(--hi);color:#0b0d14}
+.ram tr.pc td:first-child{box-shadow:inset 5px 0 0 var(--blue)}
+.say{font-size:17px;min-height:3.2em;margin-top:10px}
+@media(max-width:560px){.cpu{grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr)}.blk b{font-size:14px}.blk em{display:none}}
+/* pipeline + pyramid */
+.pipe{display:grid;gap:3px;margin-top:10px}
+.pipe div{display:grid;gap:3px}
+.pipe i{font-style:normal;height:30px;border-radius:5px;display:grid;place-items:center;font:700 13px Figtree,sans-serif;background:var(--pale);color:var(--soft)}
+.pipe i.s{background:var(--fill);color:#fff}
+.lat{display:grid;gap:8px;margin-top:12px}
+.lat button{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center;text-align:left;font-weight:600;border-color:var(--line);padding:6px 10px}
+.lat button.on{background:var(--pale);color:var(--ink);border-color:var(--blue)}
+.lat .track{background:var(--pale);border-radius:6px;height:26px;position:relative;overflow:hidden}
+.lat button.on .track{background:var(--card)}
+.lat .fill{height:100%;background:var(--blue);border-radius:6px;transition:width .4s}
+.lat em{position:absolute;left:8px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;background:var(--card);padding:1px 6px;border-radius:5px}
+.wait{font:700 clamp(20px,3.4vw,28px) Gabarito,Figtree,sans-serif;color:var(--blue);min-height:2.4em;margin-top:12px}
+@media(max-width:560px){.lat button{grid-template-columns:minmax(0,1fr)}}
+/* code panels */
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:460px){.panels{grid-template-columns:minmax(0,1fr)}}
+.panels div{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);opacity:.7;transition:opacity .3s,border-color .3s}
+.panels div.show{opacity:1}
+.panels div.now{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue) inset}
+.panels small{display:block;font-size:12px;color:var(--soft);font-weight:600}
+.panels b{display:block;font:700 18px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;margin:6px 0;overflow-wrap:anywhere}
+.panels p{font-size:14px;margin:0}
+/* traces */
+.trace{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;margin-top:12px}
+@media(max-width:640px){.trace{grid-template-columns:minmax(0,1fr)}}
+.mini{display:grid;gap:3px}
+.mini span{font-size:12px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--pale);color:var(--soft);transition:background .2s}
+.mini span.on{background:var(--hi);color:#0b0d14}
+@media(max-width:640px){.mini{grid-template-columns:repeat(7,minmax(0,1fr))}.mini span{text-align:center;padding:4px 0}.mini span em{display:none}}
+.mini span em{font-style:normal;font-weight:400}
+.tstep{font-size:14px;color:var(--soft)}
+.ttitle{font:700 22px Gabarito,Figtree,sans-serif;margin:4px 0 6px}
+.tlook{font:600 16px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--pale);border-radius:10px;padding:10px 12px;margin:10px 0;overflow-wrap:anywhere}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--blue)}
+/* quiz */
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.q h3{font-size:18px;font-family:Figtree,sans-serif;font-weight:600}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;font-weight:400}
+.opts button.right{background:var(--good);border-color:var(--good);color:var(--bg);opacity:1}
+.opts button.wrong{background:var(--bad);border-color:var(--bad);color:var(--bg);opacity:1}
+.why{margin-top:10px;font-size:15px}
+#score{font-family:Gabarito,Figtree,sans-serif;font-size:clamp(28px,5vw,44px);color:var(--blue)}
+footer.band{background:#1240e0;color:#fff}footer p{color:#dfe6ff}footer a{color:#fff}
+footer details{margin-top:16px}footer summary{cursor:pointer;font-weight:600}
+footer li{font-size:14px;color:#dfe6ff;overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+.sitebar{background:#0b0d14;color:#fff;padding:8px max(5vw,16px)}
+.sitebar .in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto}
+.sitebar a{color:#fff;font:600 15px Figtree,system-ui,sans-serif;text-decoration:none;padding:8px 10px;border-radius:8px;display:inline-block}
+.sitebar a:hover{background:#1f2440}.sitebar .home{background:#1240e0}
+.sitebar .pn{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:600px){.sitebar .lg{display:none}.sitebar .in{flex-wrap:nowrap}}
+nav.jump .scroll{overflow-x:auto}
+.sitenext{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}.sitenext a{color:#fff;font-weight:600}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="foundations">
+<nav class="sitebar" aria-label="Site"><div class="in"><a class="home" href="index.html">All topics<span class="lg"> (home)</span></a><span class="pn"><a href="01-what-is-a-computer.html">Back<span class="lg">: What a computer is</span></a><a href="05-media.html">Next<span class="lg">: Pixels, sound and compression</span></a></span></div></nav>
+
+<header class="band" id="top"><div class="in hero">
+<div>
+<div class="tag">Computer science from scratch · Topics 2 to 4 of 25, the big picture</div>
+<h1>How a computer works, from math up</h1>
+<p>A computer is a huge pile of tiny on/off switches, organized in layers. Each layer is built only from the layer directly below it. This page climbs all fourteen layers, which we call <b>rungs</b> of a ladder.</p>
+<p>Two ideas from math (counting with 0 and 1, and true/false logic) meet two pieces of physics (electricity and the <a class="term" href="#words" data-g="transistor">transistor</a>) at one place: the <a class="term" href="#words" data-g="gate">logic gate</a>. Everything above that is gates arranged in bigger and bigger patterns.</p>
+<p>Tap any rung to jump to it. Each section starts with a box saying what that rung is <b>built from</b> and what <b>uses</b> it, so you always know where you are.</p>
+</div>
+<nav class="ladder" id="ladder" aria-label="The ladder of fourteen rungs"></nav>
+</div></header>
+
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#r1">1 Binary</a><a href="#r2">2 Logic</a><a href="#r3">3 Electricity</a><a href="#r4">4 Transistors</a><a href="#r5">5 Gates</a><a href="#r6">6 Adders</a><a href="#r7">7 ALU</a><a href="#r8">8 Memory</a><a href="#r9">9 CPU</a><a href="#r10">10 Whole machine</a><a href="#sw">11–14 Software</a><a href="#t1">Trace: a + b</a><a href="#t2">Trace: a key press</a><a href="#tools">Tools</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<a id="here" href="#top">You are here</a>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Every word this page uses is explained here first, in plain language, with an everyday comparison and an example. Tap a word to see it. Later on, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<!-- RUNG 1 -->
+<section class="band pale" id="r1" data-rung="1"><div class="in">
+<div class="check"><div class="no"><small>Rung</small>1</div><div><b>Built from ▼</b>Nothing. This is the foundation: a way of writing numbers.</div><div><b>Used by ▲</b>Rung 2 (logic reads 1 as true, 0 as false) and Rung 3 (electricity makes 0 and 1 physical as low and high voltage).</div></div>
+<h2>Two digits are enough to write any number, letter, colour or sound</h2>
+<div class="two">
+<div>
+<p>Computers only use 0 (off) and 1 (on). The reason is physical: telling "low" from "high" is easy even when electrical noise jiggles the signal. Telling "lights on" from "lights off" in a dim room is easy. Judging one of ten brightness levels is not.</p>
+<p>In normal numbers, each column is worth 10 times the one to its right (ones, tens, hundreds). In <a class="term" href="#words" data-g="binary">binary</a>, each column is worth <b>2 times</b>: 1, 2, 4, 8, 16, 32, 64, 128. Eight of these switches make a <a class="term" href="#words" data-g="byte">byte</a>, which can hold 0 to 255.</p>
+<p><b>Try it:</b> tap the bulbs. Add up the numbers under the lit ones.</p>
+<p>A short way to write binary is <a class="term" href="#words" data-g="hex">hexadecimal</a>: one hex digit (0–9, then A–F) stands for exactly 4 bits. Web colours use it: <code>#FF0000</code> is pure red.</p>
+<p><b>Everything becomes numbers by agreement.</b> Text uses a code where 'A' = 65. A picture is a grid of pixels, each three numbers for red, green and blue. Sound is measured 44,100 times a second on a CD, each measurement stored as a number. <b>Meaning comes from the agreed format, not from the bits.</b> The same byte can be a number, a letter or a colour.</p>
+</div>
+<div class="panel">
+<h3>Eight bulbs, one byte</h3>
+<div class="bulbs" id="bulbs"></div>
+<div class="reads" id="reads"></div>
+<div class="row" style="margin-top:14px"><button id="chal">Give me a number to make</button><button id="clr">Turn all off</button></div>
+<p class="verdict" id="chalMsg" aria-live="polite" style="margin-top:10px"></p>
+</div>
+</div>
+<div class="cards">
+<div class="card"><h3>Kilobyte: 1000 or 1024?</h3><p>Officially "kilo" means 1000. The 1024-based units have their own names: KiB, MiB, GiB. That's why a "1 GB" drive shows as about 0.931 GiB. Nothing is missing; two rulers are in use.</p></div>
+<div class="card"><h3>Negative numbers</h3><p>They use a trick called two's complement, which lets the same adder circuit subtract. You'll try it in Rung 6.</p></div>
+<div class="card"><h3>Why 0.1 + 0.2 isn't 0.3</h3><p>Just as 1/3 never ends in decimal (0.333…), 0.1 never ends in binary, so it gets rounded. Python and JavaScript print 0.1 + 0.2 as 0.30000000000000004.</p></div>
+</div>
+</div></section>
+
+<!-- RUNG 2 -->
+<section class="band" id="r2" data-rung="2"><div class="in">
+<div class="check"><div class="no"><small>Rung</small>2</div><div><b>Built from ▼</b>Rung 1, by reading 1 as "true" and 0 as "false".</div><div><b>Used by ▲</b>Rung 5, where each logic rule becomes a physical gate, and every circuit above it.</div></div>
+<h2>Boole made logic into algebra, and Shannon made that algebra into wiring</h2>
+<div class="two">
+<div>
+<p><a class="term" href="#words" data-g="bool">Boolean logic</a> has three basic moves. <b>AND</b> gives 1 only if both inputs are 1. <b>OR</b> gives 1 if at least one is 1. <b>NOT</b> flips a bit. A <a class="term" href="#words" data-g="truth">truth table</a> lists every possible input and its output.</p>
+<p>George Boole (1815–1864) turned logic into algebra in books from 1847 and 1854. (Historians note his own system differs from the modern "Boolean algebra", which others shaped later.)</p>
+<p>In <b>1937</b>, Claude Shannon's MIT master's thesis showed that this algebra describes circuits of switches. Two switches <b>in a row</b> (series) light a lamp only if both are closed: that's <b>AND</b>. Two switches <b>side by side</b> (parallel) light it if either is closed: that's <b>OR</b>. Math could now become wiring.</p>
+<p><b>Try it:</b> pick a wiring, then predict the lamp before you flip each switch. The truth table fills in as you go.</p>
+</div>
+<div class="panel">
+<div class="row"><button id="wSer" class="on" aria-pressed="true">Series (in a row)</button><button id="wPar" aria-pressed="false">Parallel (side by side)</button></div>
+<svg class="circ" id="circ" viewBox="0 0 360 170" role="img" aria-label="Battery, two switches and a lamp"></svg>
+<div class="row"><button class="tog" id="sA">Switch A: open</button><button class="tog" id="sB">Switch B: open</button></div>
+<div class="scroll" style="margin-top:12px"><table class="tt" id="tt2"></table></div>
+</div>
+</div>
+<div class="scroll" style="margin-top:18px"><table class="stack">
+<thead><tr><th>Rule</th><th>Gives 1 when…</th><th>Everyday version</th></tr></thead>
+<tbody>
+<tr><td>AND</td><td>both inputs are 1</td><td>Dessert if you finish dinner AND do your homework</td></tr>
+<tr><td>OR</td><td>at least one input is 1</td><td>A doorbell rings from the front OR the back button</td></tr>
+<tr><td>NOT</td><td>the input is 0</td><td>A fridge light that's on when the door is NOT closed</td></tr>
+<tr><td>XOR</td><td>exactly one input is 1</td><td>A hallway light with a switch at each end</td></tr>
+<tr><td>NAND</td><td>not both are 1</td><td>A seatbelt light that stays on unless both belts are fastened</td></tr>
+</tbody></table></div>
+<p class="note">One more rule matters later. <b>De Morgan's law</b>: NOT(A AND B) = (NOT A) OR (NOT B). "Not (raining and cold)" means "not raining, or not cold". Rung 5 uses it to build every gate from one kind of gate.</p>
+</div></section>
+
+<!-- RUNG 3 -->
+<section class="band pale" id="r3" data-rung="3"><div class="in">
+<div class="check"><div class="no"><small>Rung</small>3</div><div><b>Built from ▼</b>Basic physics, the second leg of the ladder. It gives Rung 1's 0s and 1s a physical form.</div><div><b>Used by ▲</b>Rung 4, because a transistor is a switch controlled by voltage, and every rung above, because every bit is a voltage on a wire.</div></div>
+<h2>Computers use voltage <em>ranges</em>, not exact voltages, for 0 and 1</h2>
+<div class="two">
+<div>
+<p><a class="term" href="#words" data-g="voltage">Voltage</a> is electrical "pressure", like water pressure in a pipe. <a class="term" href="#words" data-g="current">Current</a> is the flow, like how much water moves. <a class="term" href="#words" data-g="resist">Resistance</a> is a narrow bit of pipe. <a class="term" href="#words" data-g="ground">Ground</a> is 0 volts, the reference everything is measured from. A <a class="term" href="#words" data-g="circuit">circuit</a> is a complete loop: an open switch is a gap (0), a closed one lets current flow (1).</p>
+<p>Real signals wobble. So in classic 5-volt logic (called TTL), a <b>sender</b> must put out at least 2.7 V for a 1 and at most 0.4 V for a 0. A <b>receiver</b> reads 2.0 V or more as 1 and 0.8 V or less as 0. Anything in between is a <b>forbidden zone</b>.</p>
+<p>The gaps between what senders promise and receivers need are <b>noise margins</b>: 0.7 V on the high side and 0.4 V on the low side. And every gate sends out a fresh, clean signal, so noise gets cleaned up at every step instead of piling up. That is the main reason computers are digital.</p>
+<p class="muted">Today's chips run on much lower voltages than 5 V, but the idea of bands with a forbidden zone is the same.</p>
+</div>
+<div class="panel">
+<h3>Add noise to the signal</h3>
+<p class="muted">The sender sends the bits 1 0 1 1 0 0 1 0 (as 3.4 V and 0.2 V, example values inside the allowed bands). The striped band is the receiver's forbidden zone.</p>
+<label for="noise"><b>Noise:</b> up to ±<span id="nv">0.0</span> V</label>
+<input type="range" id="noise" min="0" max="2" step="0.05" value="0">
+<div class="volts"><div class="vaxis" id="vaxis"></div><div class="vplot" id="vplot"></div></div>
+<div class="vlab" id="vlab"></div>
+<p class="verdict" id="nmsg" aria-live="polite" style="margin-top:10px"></p>
+</div>
+</div>
+</div></section>
+
+<!-- RUNG 4 -->
+<section class="band" id="r4" data-rung="4"><div class="in">
+<div class="check"><div class="no"><small>Rung</small>4</div><div><b>Built from ▼</b>Rung 3. A transistor is silicon treated so that a voltage on one terminal controls the current through the other two.</div><div><b>Used by ▲</b>Rung 5, where transistors are wired in small groups to make logic gates.</div></div>
+<h2>The switch shrank from a clicking relay to billions of specks of silicon</h2>
+<div class="two">
+<div>
+<p>Computers have always been built from switches that electricity can flip. Only the material changed, and each step made the switch smaller, faster and cooler.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Year</th><th>Switch</th><th>What happened</th></tr></thead>
+<tbody>
+<tr><td>1937</td><td>Relay</td><td>An electromagnet pulls a metal contact. Shannon shows relay circuits can do logic.</td></tr>
+<tr><td>1946</td><td>Vacuum tube</td><td>ENIAC uses more than 17,000 glass tubes and weighs about 30 tons.</td></tr>
+<tr><td>Dec 1947</td><td>Transistor</td><td>The first one works at Bell Labs, on a slab of germanium.</td></tr>
+<tr><td>1958–59</td><td>Integrated circuit</td><td>Kilby, then Noyce, put several parts on one piece; Noyce's silicon approach can be mass-produced.</td></tr>
+<tr><td>1959–60</td><td>MOS transistor</td><td>Atalla and Kahng build the type used today.</td></tr>
+<tr><td>1963</td><td>CMOS</td><td>Pairs of opposite transistors that use almost no power when idle.</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">The key idea: <b>a switch flipped by electricity can be flipped by another switch's output.</b> Switches can control switches. That's what makes logic gates possible.</p>
+<p><a class="term" href="#words" data-g="semi">Silicon</a> conducts poorly on its own. <b>Doping</b> mixes in a little of another element. Phosphorus adds spare electrons (n-type); boron leaves gaps called holes (p-type). Sandwiching one type between two regions of the other makes a transistor.</p>
+</div>
+<div class="panel">
+<h3>Two kinds of transistor</h3>
+<p>Today's transistor (a MOSFET) has a <b>source</b>, a <b>drain</b>, and a <b>gate</b> sitting on a thin insulator between them. A voltage on the gate opens or closes a channel between source and drain, like a drawbridge. <b>NMOS</b> turns on with a 1. <b>PMOS</b> is its mirror twin and turns on with a 0.</p>
+<div class="row"><button class="tog" id="gv">Gate voltage: 0 (low)</button></div>
+<div class="tx" id="tx"></div>
+<p class="muted" style="margin-top:10px">Simplified pictures. On diagrams, PMOS gets a small circle (a "bubble") on its gate, and a bubble always means "inverted".</p>
+</div>
+</div>
+<div class="cards">
+<div class="card"><h3>How many switches on one chip?</h3><p><b>Apple M4 (2024):</b> 28 billion.<br><b>NVIDIA Blackwell (2024):</b> 208 billion.<br><b>NVIDIA Rubin (announced Jan 2026):</b> about 336 billion.<br><b>Apple M5 (Oct 2025):</b> Apple hasn't published a count.</p></div>
+<div class="card"><h3>"3 nm" isn't a size</h3><p>Chips are printed onto silicon wafers with light, layer by layer. Factory names like "3 nm" stopped matching any real measurement in the mid-1990s. Treat them as labels for "newer generation".</p></div>
+<div class="card"><h3>Why chips get hot</h3><p>Every switch flip moves a little charge and makes heat. Since about 2005–2007, heat has kept clock speeds around 4–6 GHz, so chips added more cores instead. Moore's law (doubling about every two years) is slowing, not cleanly dead.</p></div>
+</div>
+</div></section>
+
+<!-- RUNG 5 -->
+<section class="band pale" id="r5" data-rung="5"><div class="in">
+<div class="check"><div class="no"><small>Rung</small>5</div><div><b>Built from ▼</b>Rung 4 (transistors) wired to follow Rung 2 (logic). <b>The two legs of the ladder meet here.</b></div><div><b>Used by ▲</b>Rung 6 (adders) and Rung 8 (memory), which are both just gates arranged in patterns.</div></div>
+<h2>Four transistors make a NAND gate, and NAND gates can make everything</h2>
+<p>Here is the same idea, AND, shown four ways, from the most concrete to the most abstract. This is the jump from math to hardware.</p>
+<div class="fade" id="fade"></div>
+<div class="two" style="margin-top:22px">
+<div class="panel">
+<h3>Gate playground</h3>
+<div class="gpick" id="gpick"></div>
+<svg class="gate" id="gsvg" viewBox="0 0 130 80" role="img" aria-label="Gate symbol"></svg>
+<div class="row"><button class="tog" id="gA">A = 0</button><button class="tog" id="gB">B = 0</button><span>Output</span><span class="lamp" id="gOut">0</span></div>
+<div class="facts" id="gfacts"></div>
+<div class="scroll"><table class="tt" id="gtt"></table></div>
+</div>
+<div class="panel">
+<h3>Inside a CMOS NAND gate</h3>
+<p class="muted">Uses the same A and B as the playground. Lit transistors are switched on.</p>
+<svg class="circ" id="nand" viewBox="0 0 320 300" role="img" aria-label="Four transistors making a NAND gate"></svg>
+<p id="nandMsg" aria-live="polite"></p>
+</div>
+</div>
+<div class="two" style="margin-top:18px">
+<div>
+<p>Modern chips build gates with <b>CMOS</b>. A team of PMOS transistors connects the output to the supply (making it 1). A mirror team of NMOS connects it to ground (making it 0). For any input, <b>exactly one team conducts</b>, like a tug-of-war where only one side may pull.</p>
+<p>In a NAND, the two NMOS are <b>stacked</b> (in series), so both must be on to pull the output to 0. That's Shannon's "series = AND" hiding inside, with a flip at the end.</p>
+</div>
+<div>
+<p><b>NAND is universal</b>: any logic circuit can be built from NAND gates alone, like one LEGO brick that builds anything. NOT A = A NAND A. AND = NAND, then NOT. OR = (A NAND A) NAND (B NAND B), which is De Morgan's law at work.</p>
+<p class="muted">Honest caution: real chips are not made of NAND gates alone. Designers use a mix of optimized cells. Counting in NANDs is a teaching measure.</p>
+</div>
+</div>
+</div></section>
+
+<!-- RUNG 6 -->
+<section class="band" id="r6" data-rung="6"><div class="in">
+<div class="check"><div class="no"><small>Rung</small>6</div><div><b>Built from ▼</b>Rung 5 (gates), following Rung 1's arithmetic.</div><div><b>Used by ▲</b>Rung 7 (the ALU) and Rung 8 (counters that add 1 every tick).</div></div>
+<h2>Gates add numbers the same way you do on paper</h2>
+<div class="two">
+<div>
+<p>In binary, 1 + 1 = 10: "write 0, carry 1". Compare with the truth tables: the "write" digit is exactly <b>XOR</b> and the "carry" digit is exactly <b>AND</b>. So one XOR plus one AND is a <b>half adder</b>. <b>This is the turning point of the whole ladder: gates built for true/false reasoning turn out to do arithmetic.</b></p>
+<p>A <b>full adder</b> also takes the carry from the column to its right (two half adders and an OR). Line up one full adder per bit and the <a class="term" href="#words" data-g="carry">carry</a> ripples from right to left like dominoes. That's a <b>ripple-carry adder</b>.</p>
+<p><b>Subtraction for free.</b> Computers store negative numbers in <b>two's complement</b>: flip every bit, then add 1. Since A − B = A + (−B), the same adder subtracts if you flip B's bits and feed in an extra 1. In 4 bits this covers −8 to +7.</p>
+<p><b>Multiplication</b> is shifting and adding: shifting left doubles a binary number, just as adding a 0 multiplies by 10 in decimal.</p>
+</div>
+<div class="panel">
+<h3>A 4-bit adder, one column at a time</h3>
+<div class="row"><label>A <input type="number" id="adA" min="0" max="15" value="6"></label><label>B <input type="number" id="adB" min="0" max="15" value="7"></label></div>
+<div class="row" style="margin-top:8px"><button id="adMode" class="tog">Mode: add</button><button id="adStep" class="primary">Next column</button><button id="adReset">Start over</button></div>
+<p class="mono" id="adBits" style="margin:12px 0 0"></p>
+<div class="fa" id="fa"></div>
+<p class="cflow">◄ the carry travels this way (right to left)</p>
+<div class="result" id="adRes" aria-live="polite"></div>
+<p id="adNote" class="muted"></p>
+</div>
+</div>
+</div></section>
+
+<!-- RUNG 7 -->
+<section class="band pale" id="r7" data-rung="7"><div class="in">
+<div class="check"><div class="no"><small>Rung</small>7</div><div><b>Built from ▼</b>Rung 6 (adders, selectors) plus rows of plain gates.</div><div><b>Used by ▲</b>Rung 9, where the CPU's control unit feeds the ALU numbers and stores what comes out.</div></div>
+<h2>The ALU runs every operation at once and a selector picks one</h2>
+<div class="two">
+<div>
+<p>An <a class="term" href="#words" data-g="alu">ALU</a> (Arithmetic Logic Unit) is a bundle of circuits (an adder/subtractor, a row of AND gates, a row of OR gates) all fed the same two numbers and <b>all working at the same time</b>. A <b>multiplexer</b>, a selector made of gates, lets only one result out. It's like a food processor: same ingredients in, the dial picks chop, blend or whisk.</p>
+<p>The ALU also reports <a class="term" href="#words" data-g="flag">flags</a>, single bits like dashboard warning lights:</p>
+<p><b>Z</b> zero: the result is 0. <b>N</b> negative: the leftmost bit is 1. <b>C</b> carry: a bit fell off the top (overflow for plain, unsigned numbers). <b>V</b> overflow: a signed answer didn't fit, like 7 + 1 giving −8 in 4 bits.</p>
+<p class="muted">The control-bit layout here is an illustrative design. Real teaching CPUs differ: the Nand2Tetris ALU uses six control bits and reports only zero and negative.</p>
+</div>
+<div class="panel">
+<h3>Predict the flags, then compute</h3>
+<div class="row"><label>A <input type="number" id="alA" min="0" max="15" value="7"></label><label>B <input type="number" id="alB" min="0" max="15" value="1"></label></div>
+<div class="row" style="margin-top:8px"><span>Control bits:</span><button class="tog" id="c1">0</button><button class="tog" id="c0">0</button><span class="muted" id="opName"></span></div>
+<div class="alu" id="alu"></div>
+<p style="margin:14px 0 4px"><b>Your guess:</b> tap the flags you think will light.</p>
+<div class="flags" id="flags"></div>
+<div class="row" style="margin-top:12px"><button class="primary" id="alGo">Compute</button></div>
+<p class="verdict" id="alMsg" aria-live="polite" style="margin-top:10px"></p>
+</div>
+</div>
+</div></section>
+
+<!-- RUNG 8 -->
+<section class="band" id="r8" data-rung="8"><div class="in">
+<div class="check"><div class="no"><small>Rung</small>8</div><div><b>Built from ▼</b>Rung 5 (gates) wired in a loop, plus transistors and tiny capacitors for main memory.</div><div><b>Used by ▲</b>Rung 9: registers hold the CPU's numbers, the program counter tracks the next instruction, RAM holds the program.</div></div>
+<h2>Wire a gate's output back into its input and the circuit remembers</h2>
+<p>Everything so far forgets: the output depends only on the inputs right now. The trick for memory is <b>feedback</b>, feeding a gate's output back into its own input.</p>
+<div class="cards">
+<div class="panel">
+<h3>SR latch: a bit that stays put</h3>
+<p style="font-size:15px">Two NOR gates feed each other. S (set) makes Q = 1, R (reset) makes Q = 0, and with both at 0 it <b>remembers</b>. Like a light with separate ON and OFF buttons.</p>
+<div class="row"><button class="tog" id="lS">S = 0</button><button class="tog" id="lR">R = 0</button><span>Q</span><span class="lamp" id="lQ">0</span></div>
+<p class="verdict" id="lMsg" aria-live="polite" style="margin-top:10px"></p>
+</div>
+<div class="panel">
+<h3>D flip-flop and the clock</h3>
+<p style="font-size:15px">A flip-flop copies D to Q <b>only when the clock ticks</b>, and holds it the rest of the time. The <a class="term" href="#words" data-g="clock">clock</a> makes every part capture its input at the same instant, like a rowing coach calling "stroke!".</p>
+<div class="row"><button class="tog" id="fD">D = 0</button><button class="primary" id="fTick">Clock tick ↑</button><span>Q</span><span class="lamp" id="fQ">0</span></div>
+<div class="wave" id="wave"></div>
+<p class="muted" id="fMsg" aria-live="polite"></p>
+</div>
+<div class="panel">
+<h3>Finding one cell by its address</h3>
+<p style="font-size:15px">Memory cells sit in a grid. Part of the <a class="term" href="#words" data-g="address">address</a> picks the row (a <b>decoder</b> lights exactly one row), the rest picks the column. Like "Row C, Seat 7" in a theatre.</p>
+<div class="row" id="addrBits"></div>
+<div class="grid4" id="grid4"></div>
+</div>
+</div>
+<p style="margin-top:18px">A <a class="term" href="#words" data-g="register">register</a> is a row of flip-flops sharing one clock. A <b>counter</b> is a register plus an adder that adds 1 each tick. The <a class="term" href="#words" data-g="pc">program counter</a> is a special register that holds the address of the next instruction: it normally adds 1 for each instruction, jumps somewhere new, or resets.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Memory cell</th><th>How it holds a bit</th><th>Parts per bit</th><th>Keeps data with power off?</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td>SRAM</td><td>Two inverters in a loop, leaning on each other</td><td>6 transistors</td><td>No</td><td>Caches (fast, expensive)</td></tr>
+<tr><td>DRAM</td><td>Charge in a tiny leaky bucket (capacitor), refreshed every 64 ms or less</td><td>1 transistor + 1 capacitor</td><td>No</td><td>Main memory, RAM</td></tr>
+<tr><td>Flash</td><td>Electrons trapped in an insulated layer</td><td>1 transistor with an extra layer</td><td>Yes</td><td>SSDs, phones, USB sticks</td></tr>
+</tbody></table></div>
+</div></section>
+
+<!-- RUNG 9 -->
+<section class="band pale" id="r9" data-rung="9"><div class="in">
+<div class="check"><div class="no"><small>Rung</small>9</div><div><b>Built from ▼</b>Rung 7 (the ALU) and Rung 8 (registers, program counter, RAM, clock), joined by a shared bus and run by a control unit.</div><div><b>Used by ▲</b>Rung 10, which adds fast memory, graphics and devices, and Rung 11, which defines the instructions it understands.</div></div>
+<h2>A CPU repeats one loop: fetch, decode, execute, one clock tick at a time</h2>
+<p>A <a class="term" href="#words" data-g="cpu">CPU</a> is blocks you already know, plus one new part: the <b>control unit</b>, the boss. Each tick it switches on a few <b>control signals</b> so that exactly one block puts a number on the shared <a class="term" href="#words" data-g="bus">bus</a> (yellow) and one or more blocks copy it in (blue outline).</p>
+<p>This is modelled on the Ben Eater 8-bit breadboard computer: an 8-wire bus, registers A and B, an ALU that adds or subtracts, and only 16 bytes of RAM. Each instruction is 8 bits: the top 4 say which operation, the bottom 4 give an address. <b>The program and its data sit side by side in the same RAM</b>; a byte only "means" an instruction because the program counter pointed at it.</p>
+<div class="row"><button class="primary" id="cNext">Next tick</button><button id="cBack">Back</button><button id="cReset">Start over</button><span class="muted" id="cCount"></span></div>
+<p class="say" id="cSay" aria-live="polite"></p>
+<div class="two">
+<div>
+<div class="cpu" id="cpu"></div>
+<div class="sigs" id="sigs"></div>
+</div>
+<div class="scroll"><table class="ram" id="ram"></table></div>
+</div>
+<p class="note">The tick-by-tick signal lists are an illustrative reconstruction of Ben Eater's well-known control steps; we couldn't check them against his own table. The binary arithmetic is exact: 0001 1100 (28) + 0000 1110 (14) = 0010 1010 (42).</p>
+<p>Code and data in one memory is called the <b>von Neumann</b> design. The <b>Harvard</b> design gives them separate memories so both can be fetched at once. Most modern processors mix the two: one main memory, but separate caches for instructions and data.</p>
+</div></section>
+
+<!-- RUNG 10 -->
+<section class="band" id="r10" data-rung="10"><div class="in">
+<div class="check"><div class="no"><small>Rung</small>10</div><div><b>Built from ▼</b>Rung 9 (CPU cores) plus Rung 8's memory types and many more copies of the same gates in graphics chips and devices.</div><div><b>Used by ▲</b>Rung 11 (the machine code it runs) and Rung 13 (the operating system that manages memory and devices).</div></div>
+<h2>Speed comes from fast memory near the CPU, many workers and good guesses</h2>
+<div class="two">
+<div>
+<p>A real computer is the Rung 9 CPU made far faster. Chips speed up five ways: they <b>tick faster</b>, they <b>add workers</b> (cores; a 2024 AMD Ryzen 9 9950X has 16, the Apple M5 up to 10), they use an <b>assembly line</b> (pipelining), they <b>keep data close</b> in caches, and they <b>guess</b> which way each "if" will go.</p>
+<h3>Assembly line</h3>
+<p class="muted">Each instruction goes through five stages: Fetch, Decode, Execute, Memory, Write-back. Compare three instructions done one at a time with an assembly line.</p>
+<div class="row"><button id="pSeq" class="on" aria-pressed="true">One at a time</button><button id="pPipe" aria-pressed="false">Assembly line</button></div>
+<div class="pipe" id="pipe"></div>
+<p id="pMsg" style="margin-top:8px"></p>
+</div>
+<div class="panel">
+<h3>How long would you wait?</h3>
+<p class="muted">Fast memory is small and pricey; big memory is slow and cheap, so computers stack layers. Tap a level. The times are classic circa-2012 figures, stretched so 1 nanosecond becomes 1 second. (A 2024 test still found RAM at just over 70 ns.)</p>
+<div class="lat" id="lat"></div>
+<div class="wait" id="wait" aria-live="polite"></div>
+</div>
+</div>
+<div class="cards">
+<div class="card"><h3>GPU: a stadium of line cooks</h3><p>A <a class="term" href="#words" data-g="gpu">GPU</a> is built from the same gates, organized differently. NVIDIA says GPUs spend more transistors on doing math and CPUs more on caches and control. A CPU handles a few tens of tasks at once; a GPU runs thousands. A video frame is 10,000 burgers to flip.</p></div>
+<div class="card"><h3>Motherboard or SoC</h3><p>A desktop joins its parts across a motherboard, like separate buildings joined by roads. Phones and Macs use a <a class="term" href="#words" data-g="soc">system on a chip</a>: Apple's M5 puts CPU, GPU and an AI engine on one chip sharing one pool of memory, like one skyscraper with fast lifts.</p></div>
+</div>
+</div></section>
+
+<!-- RUNGS 11-14 -->
+<section class="band pale" id="sw" data-rung="11"><div class="in">
+<div class="check"><div class="no"><small>Rungs</small>11–14</div><div><b>Built from ▼</b>Rung 10, the hardware, and specifically Rung 9's ability to fetch and decode instruction bytes.</div><div><b>Used by ▲</b>You. Apps are the top rung, the only one most people ever see.</div></div>
+<h2>Software is just numbers that flip the same switches</h2>
+<div class="two">
+<div>
+<p><b>Rung 11, machine code.</b> An <a class="term" href="#words" data-g="isa">instruction set (ISA)</a> is the list of instructions a CPU understands and their bit patterns. It's a contract: software uses only these, hardware promises to run them. Intel and AMD both "speak" x86-64; phones and Macs speak Arm; RISC-V is an open design used mostly in small chips so far. A program built for one can't run on another without a translator.</p>
+<p><b>Rung 12, languages.</b> People write in languages like C or Python. A <a class="term" href="#words" data-g="compiler">compiler</a> translates a whole program ahead of time; an interpreter runs it step by step. Standard Python first turns code into "bytecode" and a program written in C runs that.</p>
+<p><b>A surprise:</b> write <code>x = 2 + 3</code> and the translator does the math itself, storing 5. No addition ever reaches the CPU. You need variables, like <code>a + b</code>, to see a real add.</p>
+</div>
+<div class="panel">
+<h3>One addition, four views</h3>
+<p class="muted">Real output from GCC 13.3 on x86-64, without optimization.</p>
+<div class="row"><button class="primary" id="pnNext">Next view</button><button id="pnReset">Start over</button></div>
+<div class="panels" id="panels"></div>
+<p class="muted" style="margin-top:10px">In Python, <code>x = a + b</code> inside a function becomes bytecode including <code>BINARY_OP +</code>. Running that takes many machine instructions, one of which is a hardware add. That's why interpreted code is usually slower.</p>
+</div>
+</div>
+<div class="cards">
+<div class="card"><h3>Rung 13: the operating system</h3><p>The <a class="term" href="#words" data-g="os">OS</a> is ordinary machine code with special privileges. It loads a program's bytes into RAM and points the program counter at them, answers <a class="term" href="#words" data-g="interrupt">interrupts</a>, shares cores between programs, and runs <a class="term" href="#words" data-g="driver">drivers</a>. <a href="06-operating-systems.html">Topic 6: Operating systems</a> covers this rung.</p></div>
+<div class="card"><h3>Rung 14: apps and algorithms</h3><p>Every "step" in an algorithm becomes machine instructions. A "compare" is an ALU subtraction plus the Z and N flags from Rung 7. Binary search can jump to the middle because RAM's decoder reaches any address equally fast. <a href="07-algorithms.html">Topic 8: Algorithms</a> covers this rung.</p></div>
+</div>
+</div></section>
+
+<!-- TRACE 1 -->
+<section class="band" id="t1"><div class="in">
+<h2>Trace 1: follow <code>x = a + b</code> down every rung and back up</h2>
+<p>Here a = 28 and b = 14. The instruction bytes are real compiler output. The CPU steps describe a simple CPU; a modern one does the same with much more machinery around it.</p>
+<div class="trace"><div class="mini" id="m1"></div><div id="tr1"></div></div>
+</div></section>
+
+<!-- TRACE 2 -->
+<section class="band pale" id="t2"><div class="in">
+<h2>Trace 2: press "A" and watch it become a letter on screen</h2>
+<p class="note">Illustrative. We found no single source for the whole journey. The keyboard's 8-byte report in step 2 is sourced; the other steps are standard background put together for teaching.</p>
+<div class="trace"><div class="mini" id="m2"></div><div id="tr2"></div></div>
+</div></section>
+
+<!-- TOOLS -->
+<section class="band" id="tools"><div class="in">
+<h2>Free tools to try next</h2>
+<p>Roughly in the order a beginner might try them. Research on teaching says doing beats watching: predicting, toggling and building teach more than viewing.</p>
+<div class="cards" id="toolList"></div>
+</div></section>
+
+<!-- QUIZ -->
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Tap an answer to check it. <span id="score">0 of 12</span></p>
+<p class="muted" id="scoreMsg"></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+</div></section>
+
+<footer class="band"><div class="in">
+<h2>The whole ladder in one sentence</h2>
+<p>There are only two physical tricks: <b>a switch that can be flipped by another switch</b> (which gives gates, and so all of arithmetic and logic) and <b>a loop of gates that holds its own output</b> (which gives memory). Add a clock to keep everything in step, and the rest is organization.</p>
+<p>Next in the series: <a href="05-media.html">Pixels, sound and compression</a> shows how text, pictures and sound become binary. Then <a href="06-operating-systems.html">Operating systems</a> and <a href="07-algorithms.html">Algorithms</a> sit on top of everything here.</p>
+<details><summary>Main sources</summary><ul>
+<li>Shannon's thesis: en.wikipedia.org/wiki/A_Symbolic_Analysis_of_Relay_and_Switching_Circuits</li>
+<li>CS50x lecture 0 notes (binary, text, images): cs50.harvard.edu/x/2025/notes/0/</li>
+<li>NIST binary prefixes: physics.nist.gov/cgi-bin/cuu/Info/Units/binary.html</li>
+<li>Logic levels: learn.sparkfun.com/tutorials/logic-levels; MIT OCW 6.004</li>
+<li>Electricity basics: makeabilitylab.github.io/physcomp</li>
+<li>Transistor history: computerhistory.org (silicon engine and semiconductor timeline)</li>
+<li>CMOS gates and transistor counts: eepower.com/technical-articles/basic-cmos-logic-gates/</li>
+<li>Chips: apple.com newsroom (M4, M5); nvidia.com (Blackwell); siliconangle.com (Rubin, Jan 2026)</li>
+<li>Node names: spectrum.ieee.org; Moore's law: imec-int.com</li>
+<li>Adders, flip-flops, memory cells: Wikipedia (Adder, Flip-flop, SRAM, DRAM, Charge trap flash); Nand2Tetris</li>
+<li>8-bit computer: build notes at skirienkopanea.github.io and instruction set at github.com/blurpy/8-bit-computer</li>
+<li>Latency numbers (circa 2012): gist.github.com/jboner/2841832; Zen 5 tests: chipsandcheese.com</li>
+<li>GPU vs CPU: docs.nvidia.com CUDA programming guide; ISAs: trendforce.com, servethehome.com</li>
+<li>Python bytecode: docs.python.org/3.13/library/dis.html; USB keyboards: wiki.osdev.org</li>
+<li>Teaching research: Hundhausen et al. 2002; McNeil &amp; Fyfe 2012; Raspberry Pi Foundation 2023</li>
+</ul></details>
+<div class="sitenext"><a href="05-media.html">Go to the next topic: Pixels, sound and compression</a><a href="index.html">Back to all topics</a></div>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const bin=(v,n)=>v.toString(2).padStart(n,"0");
+const b8=v=>{const s=bin(v,8);return s.slice(0,4)+" "+s.slice(4)};
+let st={g:"bit",bits:0,target:null,wire:"ser",A:0,B:0,noise:0,gv:0,gate:"AND",gA:0,gB:0,adA:6,adB:7,sub:0,col:0,alA:7,alB:1,c1:0,c0:0,guess:[0,0,0,0],shown:0,S:0,R:0,Q:0,D:0,FQ:0,wave:[],addr:9,cpu:0,pipe:"seq",lat:-1,pn:0,t1:0,t2:0,quiz:{}};
+
+/* ---------- glossary ---------- */
+const GL=[
+["bit","Bit","One 0-or-1 value. The smallest piece of information.","One light switch: off or on.","A single 1."],
+["byte","Byte","8 bits in a row. Holds a number from 0 to 255.","A row of 8 light switches.","01000001 is one byte."],
+["binary","Binary","Writing numbers with only the digits 0 and 1.","An odometer with only 0s and 1s on its wheels.","156 = 10011100."],
+["hex","Hexadecimal (hex)","A shorthand for binary. One hex digit (0–9, A–F) stands for 4 bits.","Writing a long phone number in short groups.","10011100 = 0x9C. #FF0000 is red."],
+["bool","Boolean logic","Math about true/false (1/0) using AND, OR and NOT.","\"Dessert if you finish dinner AND do homework.\"","1 AND 0 = 0. 1 OR 0 = 1."],
+["truth","Truth table","A table listing every possible input and the output for each.","A complete answer key.","AND has 4 rows for two inputs."],
+["voltage","Voltage","Electrical \"pressure\" pushing charge along a wire, in volts (V).","Water pressure in a pipe.","A phone battery is about 3.7 V."],
+["current","Current","The flow of electric charge, in amps (A).","How much water flows through the pipe.","A switch closed: current flows."],
+["resist","Resistance","How much something resists current, in ohms (Ω).","A narrow section of pipe.","Ohm's law: R = V / I."],
+["ground","Ground","The 0-volt reference point every voltage is measured from.","Sea level, which heights are measured from.","A battery's negative end."],
+["circuit","Circuit","A closed loop that current can flow around.","A racetrack with no gap.","Battery, switch, bulb, back to battery."],
+["semi","Semiconductor","A material, usually silicon, that can be tuned to conduct or not.","A tap that can be opened or closed.","Silicon with a little boron or phosphorus mixed in."],
+["transistor","Transistor","A tiny switch turned on and off by a voltage, not a finger.","A light switch flipped by electricity.","NMOS: on when its gate is 1."],
+["gate","Logic gate","A tiny circuit with 1–2 bits in and 1 bit out, following one fixed rule.","A tiny decision-maker that always follows its rule.","AND, OR, NOT, NAND, XOR."],
+["adder","Adder","A circuit made of gates that adds binary numbers.","Column addition on paper.","6 + 7 = 13 as 0110 + 0111 = 1101."],
+["carry","Carry","The extra 1 passed to the next column when a column overflows.","\"Write 0, carry 1\" in school addition.","1 + 1 = 10 in binary."],
+["alu","ALU","Arithmetic Logic Unit: the CPU part that adds, subtracts and compares.","A calculator inside the chip.","A + B, A − B, A AND B."],
+["flag","Flag","A single bit that reports a fact about a result.","A warning light on a car dashboard.","Zero flag: the answer was 0."],
+["latch","Latch / flip-flop","A tiny circuit that remembers one bit.","A light switch that stays where you left it.","An SR latch made of two NOR gates."],
+["clock","Clock","A signal that ticks on and off steadily to keep every part in step.","A metronome, or a conductor's baton.","4 GHz = 4 billion ticks a second."],
+["register","Register","A small group of flip-flops holding one number inside the CPU.","A labelled slot on a whiteboard.","Register A holds 28."],
+["ram","Memory (RAM)","The main working storage where programs and data sit while in use.","The countertop where you cook.","16 GB of RAM in a laptop."],
+["address","Address","The number that says which memory slot you mean.","A house number on a street.","RAM[14] holds 28."],
+["cache","Cache","Small, very fast memory near the CPU holding copies of recent data.","The small chopping board right beside the chef.","L1, L2 and L3 caches."],
+["cpu","CPU","Central Processing Unit: the part that runs instructions.","The chef in a kitchen.","Intel, AMD, Apple M-series chips."],
+["bus","Bus","A shared set of wires that carries numbers between parts.","A single hallway everyone walks through.","The 8-wire bus in Rung 9."],
+["instr","Instruction","One small command the CPU understands, stored as a number.","One line of a recipe.","LDA 14 = 0001 1110."],
+["pc","Program counter (PC)","A register holding the address of the next instruction.","A bookmark in a recipe book.","PC = 2 means \"run the instruction at address 2 next\"."],
+["isa","Machine code / ISA","The CPU's own list of instructions and their bit patterns.","The language a particular chef understands.","x86-64, Arm, RISC-V."],
+["compiler","Compiler / interpreter","Programs that translate human code into machine code, or run it step by step.","Translating a whole book / interpreting live.","GCC for C; CPython for Python."],
+["os","Operating system (OS)","The software that manages the hardware and lets apps share it.","The building manager of an apartment block.","Windows, macOS, Linux, Android."],
+["driver","Driver","OS code that knows how to talk to one particular device.","A translator for one specific visitor.","A keyboard driver."],
+["interrupt","Interrupt","A signal telling the CPU \"stop and deal with me\".","A doorbell.","A key press raises one."],
+["gpu","GPU","Graphics Processing Unit: thousands of simple workers for parallel jobs.","A stadium full of line cooks.","Drawing every pixel of a game frame."],
+["soc","SoC","System on a Chip: CPU, GPU and more on one piece of silicon.","A skyscraper with every department on its own floor.","Phone chips, Apple M5."],
+["abstr","Abstraction / layer","Hiding the messy details of one level so the next can just use it.","Driving a car without knowing how the engine works.","A programmer writes a + b without thinking about transistors."]
+];
+function showG(id){
+ const g=GL.find(x=>x[0]==id)||GL[0];st.g=g[0];
+ document.querySelectorAll("#terms button").forEach(b=>{const on=b.dataset.g==g[0];b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ $("gcard").innerHTML=`<h3>${g[1]}</h3><div><b>What it means</b>${g[2]}</div><div><b>Everyday comparison</b>${g[3]}</div><div><b>Example</b>${g[4]}</div>`;
+}
+$("terms").innerHTML=GL.map(g=>`<button data-g="${g[0]}">${g[1]}</button>`).join("");
+document.querySelectorAll("#terms button").forEach(b=>b.addEventListener("click",()=>showG(b.dataset.g)));
+document.addEventListener("click",e=>{const a=e.target.closest("a.term");if(!a)return;e.preventDefault();showG(a.dataset.g);$("words").scrollIntoView({behavior:RM?"auto":"smooth"})});
+
+/* ---------- ladder + you are here ---------- */
+const LAD=[[14,"Apps","a text editor","sw"],[13,"Operating system","Windows, macOS","sw"],[12,"Programming languages","x = a + b","sw"],[11,"Machine code","01 d0 = add","sw"],[10,"The whole machine","keyboard to screen","r10"],[9,"CPU","fetch, decode, execute","r9"],[8,"Memory and clock","registers, RAM","r8"],[7,"ALU","add, compare","r7"],[6,"Adders","half and full adders","r6"],[5,"Logic gates","NAND = 4 transistors","r5"],[4,"Transistors","switch flipped by voltage","r4"],[3,"Electricity","0–0.8 V reads as 0","r3"],[2,"Boolean logic","AND, OR, NOT","r2"],[1,"Binary numbers","156 = 10011100","r1"]];
+const rl=(r,c="")=>`<a href="#${r[3]}" data-r="${r[0]}" class="${c}"><b>${r[0]}</b>${r[1]}<span>${r[2]}</span></a>`;
+const L=n=>LAD.find(r=>r[0]==n);
+$("ladder").innerHTML=LAD.filter(r=>r[0]>=5).map(r=>rl(r,r[0]==5?"meet":"")).join("")+
+ `<div class="legs"><div>${rl(L(2),"math")}${rl(L(1),"math")}<h4>Math leg (ideas)</h4></div><div>${rl(L(4),"phys")}${rl(L(3),"phys")}<h4>Physics leg (stuff)</h4></div></div>`;
+const here=$("here");
+const secs=[...document.querySelectorAll("section[data-rung]")];
+const io=new IntersectionObserver(es=>{
+ es.forEach(e=>{if(e.isIntersecting){const n=+e.target.dataset.rung;const r=L(n);here.textContent=n==11?"You are on rungs 11–14: Software · see ladder":`You are on rung ${n}: ${r[1]} · see ladder`;here.classList.add("show");
+  document.querySelectorAll("#ladder a").forEach(a=>a.classList.toggle("now",n==11?+a.dataset.r>=11:+a.dataset.r==n))}});
+},{rootMargin:"-45% 0px -50% 0px"});
+secs.forEach(s=>io.observe(s));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)here.classList.remove("show")}),{rootMargin:"-45% 0px -50% 0px"});
+["top","words","t1","t2","tools","quiz-sec"].forEach(i=>io2.observe($(i)));
+
+/* ---------- rung 1: bulbs ---------- */
+const VAL=[128,64,32,16,8,4,2,1];
+function paintBits(){
+ $("bulbs").innerHTML=VAL.map((v,i)=>{const on=(st.bits&v)>0;return `<button class="bulb${on?" lit":""}" data-v="${v}" aria-pressed="${on}" aria-label="Bulb worth ${v}, ${on?"on":"off"}"><i></i><b>${on?1:0}</b><small>${v}</small></button>`}).join("");
+ document.querySelectorAll(".bulb").forEach(b=>b.addEventListener("click",()=>{st.bits^=+b.dataset.v;paintBits();checkChal()}));
+ const v=st.bits,ch=v>=32&&v<=126?`'${String.fromCharCode(v)}'`:"(no printable letter)";
+ const sum=VAL.filter(x=>v&x).join(" + ")||"0";
+ $("reads").innerHTML=`<div><span>As binary</span><b class="mono">${b8(v)}</b></div><div><span>As a number</span><b>${v}</b><span>${sum}</span></div><div><span>As hex</span><b>0x${v.toString(16).toUpperCase().padStart(2,"0")}</b></div><div><span>As a letter (text code)</span><b>${ch}</b></div><div><span>As a red level</span><b><i class="swatch" style="background:rgb(${v},0,0)"></i> ${v} of 255</b></div>`;
+}
+function checkChal(){
+ if(st.target==null)return;
+ if(st.bits==st.target){$("chalMsg").textContent=`Yes! ${st.target} = ${b8(st.target)}.`;st.target=null}
+ else $("chalMsg").textContent=`Make ${st.target}. You have ${st.bits} so far.`;
+}
+$("chal").addEventListener("click",()=>{const T=[5,13,42,65,100,156,200,255];st.target=T[Math.floor(Math.random()*T.length)];st.bits=0;paintBits();checkChal()});
+$("clr").addEventListener("click",()=>{st.bits=0;paintBits();checkChal()});
+
+/* ---------- rung 2: switches ---------- */
+function sw(x1,x2,y,closed,live){const c=live?"wire live":"wire";return `<circle cx="${x1}" cy="${y}" r="5" fill="currentColor"/><circle cx="${x2}" cy="${y}" r="5" fill="currentColor"/><line class="${c}" x1="${x1}" y1="${y}" x2="${closed?x2:x2-12}" y2="${closed?y:y-26}"/>`}
+function paintCirc(){
+ const A=st.A,B=st.B,ser=st.wire=="ser",on=ser?(A&&B):(A||B),w=on?"wire live":"wire";
+ let s=`<line class="${w}" x1="30" y1="60" x2="30" y2="150"/><line x1="18" y1="66" x2="42" y2="66" stroke="currentColor" stroke-width="4"/><line x1="24" y1="76" x2="36" y2="76" stroke="currentColor" stroke-width="4"/><text x="48" y="80" font-size="12" fill="currentColor">battery</text>`;
+ s+=`<polyline class="${w}" points="30,150 320,150 320,108"/>`;
+ if(ser){
+  s+=`<polyline class="${w}" points="30,60 30,40 80,40"/>`+sw(80,140,40,A,on)+`<line class="${w}" x1="140" y1="40" x2="180" y2="40"/>`+sw(180,240,40,B,on)+`<polyline class="${w}" points="240,40 320,40 320,72"/>`;
+  s+=`<text x="105" y="64" font-size="14" font-weight="700" fill="currentColor">A</text><text x="205" y="64" font-size="14" font-weight="700" fill="currentColor">B</text>`;
+ }else{
+  s+=`<polyline class="${w}" points="30,60 30,40 90,40"/><polyline class="${A&&on?"wire live":"wire"}" points="90,40 90,22 120,22"/><polyline class="${B&&on?"wire live":"wire"}" points="90,40 90,72 120,72"/>`+sw(120,180,22,A,A&&on)+sw(120,180,72,B,B&&on)+`<polyline class="${A&&on?"wire live":"wire"}" points="180,22 220,22 220,40"/><polyline class="${B&&on?"wire live":"wire"}" points="180,72 220,72 220,40"/><polyline class="${w}" points="220,40 320,40 320,72"/>`;
+  s+=`<text x="134" y="12" font-size="14" font-weight="700" fill="currentColor">A</text><text x="134" y="100" font-size="14" font-weight="700" fill="currentColor">B</text>`;
+ }
+ s+=`<circle cx="320" cy="90" r="18" fill="${on?"#ffcc00":"none"}" stroke="currentColor" stroke-width="4"/><text x="290" y="94" text-anchor="end" font-size="12" fill="currentColor">lamp ${on?"ON":"off"}</text>`;
+ $("circ").innerHTML=s;
+ $("sA").textContent="Switch A: "+(A?"closed (1)":"open (0)");$("sB").textContent="Switch B: "+(B?"closed (1)":"open (0)");
+ $("sA").classList.toggle("on",!!A);$("sB").classList.toggle("on",!!B);
+ const seen=st["seen"+st.wire]||(st["seen"+st.wire]=[]);const k=A*2+B;if(!seen.includes(k))seen.push(k);
+ const name=ser?"A AND B":"A OR B";
+ $("tt2").innerHTML=`<tr><th>A</th><th>B</th><th>Lamp (${name})</th></tr>`+[0,1,2,3].map(i=>{const a=i>>1,b=i&1,o=ser?a&b:a|b;return `<tr class="${i==k?"cur":""}"><td>${a}</td><td>${b}</td><td>${seen.includes(i)?o:"?"}</td></tr>`}).join("");
+ $("wSer").classList.toggle("on",ser);$("wPar").classList.toggle("on",!ser);$("wSer").setAttribute("aria-pressed",ser);$("wPar").setAttribute("aria-pressed",!ser);
+}
+$("sA").addEventListener("click",()=>{st.A^=1;paintCirc()});$("sB").addEventListener("click",()=>{st.B^=1;paintCirc()});
+$("wSer").addEventListener("click",()=>{st.wire="ser";paintCirc()});$("wPar").addEventListener("click",()=>{st.wire="par";paintCirc()});
+
+/* ---------- rung 3: noise ---------- */
+const NB=[1,0,1,1,0,0,1,0],OFF=[-0.9,0.8,-0.5,-1,0.35,1,-0.7,0.6],VMAX=5;
+$("vaxis").innerHTML=[0,0.8,2,2.7,5].map(v=>`<span style="bottom:${v/VMAX*100}%">${v} V</span>`).join("");
+function paintNoise(){
+ const a=st.noise;$("nv").textContent=a.toFixed(2);$("noise").value=a;
+ let bad=0,und=0;
+ const r=NB.map((b,i)=>{let v=(b?3.4:0.2)+OFF[i]*a;v=Math.max(0,Math.min(VMAX,v));const rd=v>=2?1:v<=0.8?0:null;if(rd===null)und++;else if(rd!==b)bad++;return [v,rd,b]});
+ $("vplot").innerHTML=`<div class="zone" style="bottom:${0.8/VMAX*100}%;height:${1.2/VMAX*100}%"></div>`+r.map(([v,rd,b])=>`<div class="vbar${rd!==b?" bad":""}" style="height:${Math.max(1,v/VMAX*100)}%" title="${v.toFixed(2)} V"></div>`).join("");
+ $("vlab").innerHTML=r.map(([v,rd,b])=>`<div class="${rd!==b?"bad":""}"><b>${rd===null?"?":rd}</b>${v.toFixed(1)} V</div>`).join("");
+ $("nmsg").textContent=und||bad?`${und+bad} of 8 bits can't be read correctly. The noise is bigger than the safety cushion.`:a==0?"No noise: every bit reads correctly. Drag the slider.":"Still all correct. The wobble is smaller than the safety cushion, so the receiver reads every bit right.";
+ $("nmsg").style.color=und||bad?"var(--bad)":"var(--good)";
+}
+$("noise").addEventListener("input",e=>{st.noise=+e.target.value;paintNoise()});
+
+/* ---------- rung 4: transistors ---------- */
+function mos(on,p){
+ return `<svg class="mos" viewBox="0 0 220 120" role="img" aria-label="${p?"PMOS":"NMOS"} ${on?"on":"off"}"><rect x="10" y="50" width="200" height="60" rx="8" fill="${p?"#cfe8ff":"#ffe9a6"}" stroke="currentColor" stroke-width="2"/><text x="110" y="100" text-anchor="middle" font-size="12" fill="#0b0d14">${p?"n-type body":"p-type body"}</text><rect x="20" y="50" width="50" height="26" fill="${p?"#ffe9a6":"#cfe8ff"}" stroke="#0b0d14"/><rect x="150" y="50" width="50" height="26" fill="${p?"#ffe9a6":"#cfe8ff"}" stroke="#0b0d14"/><text x="45" y="67" text-anchor="middle" font-size="11" fill="#0b0d14">source</text><text x="175" y="67" text-anchor="middle" font-size="11" fill="#0b0d14">drain</text><rect x="72" y="40" width="76" height="8" fill="#9aa3bf"/><rect x="72" y="18" width="76" height="22" rx="4" fill="${on?"#1240e0":"#5a6283"}"/><text x="110" y="33" text-anchor="middle" font-size="12" fill="#fff">gate${p?" ○":""}</text>${on?`<rect x="70" y="52" width="80" height="8" fill="#1240e0"/>`:""}</svg>`;
+}
+function paintTx(){
+ const g=st.gv;$("gv").textContent="Gate voltage: "+(g?"1 (high)":"0 (low)");$("gv").classList.toggle("on",!!g);
+ const n=!!g,p=!g;
+ $("tx").innerHTML=`<div class="card"><h3>NMOS <span class="state ${n?"on":"off"}">${n?"ON":"OFF"}</span></h3>${mos(n,0)}<p class="muted">${n?"A channel forms: current flows from source to drain.":"No channel: no path."}</p></div><div class="card"><h3>PMOS <span class="state ${p?"on":"off"}">${p?"ON":"OFF"}</span></h3>${mos(p,1)}<p class="muted">${p?"On with a 0: current flows.":"Off with a 1: no path."}</p></div>`;
+}
+$("gv").addEventListener("click",()=>{st.gv^=1;paintTx()});
+
+/* ---------- rung 5: gates ---------- */
+const GT={NOT:{f:(a)=>1-a,t:2,n:1,one:1,d:"Flips the input."},AND:{f:(a,b)=>a&b,t:6,n:2,d:"1 only if both are 1."},OR:{f:(a,b)=>a|b,t:6,n:3,d:"1 if at least one is 1."},NAND:{f:(a,b)=>1-(a&b),t:4,n:1,d:"0 only if both are 1."},NOR:{f:(a,b)=>1-(a|b),t:4,n:4,d:"1 only if neither is 1."},XOR:{f:(a,b)=>a^b,t:"10 in one common design (8 or 12 in others)",n:4,d:"1 if exactly one is 1."},XNOR:{f:(a,b)=>1-(a^b),t:"varies by design",n:5,d:"1 if the inputs match."}};
+function gsym(g){
+ const one=g=="NOT",bub=["NOT","NAND","NOR","XNOR"].includes(g),orish=["OR","NOR","XOR","XNOR"].includes(g);
+ let s=one?`<line class="wire" x1="4" y1="40" x2="34" y2="40"/>`:`<line class="wire" x1="4" y1="25" x2="${orish?40:34}" y2="25"/><line class="wire" x1="4" y1="55" x2="${orish?40:34}" y2="55"/>`;
+ let end;
+ if(one){s+=`<path d="M34 18 L76 40 L34 62 Z" fill="none" stroke="currentColor" stroke-width="4"/>`;end=76}
+ else if(orish){s+=`<path d="M30 12 Q66 12 88 40 Q66 68 30 68 Q46 40 30 12 Z" fill="none" stroke="currentColor" stroke-width="4"/>`;end=88;if(g.startsWith("X"))s+=`<path d="M20 12 Q36 40 20 68" fill="none" stroke="currentColor" stroke-width="4"/>`}
+ else{s+=`<path d="M34 12 H58 A28 28 0 0 1 58 68 H34 Z" fill="none" stroke="currentColor" stroke-width="4"/>`;end=86}
+ if(bub){s+=`<circle cx="${end+6}" cy="40" r="6" fill="none" stroke="currentColor" stroke-width="3"/>`;end+=12}
+ s+=`<line class="wire" x1="${end}" y1="40" x2="126" y2="40"/>`;
+ s+=one?`<text x="6" y="34" font-size="12" fill="currentColor">A</text>`:`<text x="6" y="19" font-size="12" fill="currentColor">A</text><text x="6" y="72" font-size="12" fill="currentColor">B</text>`;
+ return s;
+}
+function paintGate(){
+ const g=GT[st.gate],one=st.gate=="NOT",A=st.gA,B=st.gB,o=one?g.f(A):g.f(A,B);
+ $("gpick").innerHTML=Object.keys(GT).map(k=>`<button data-k="${k}" class="${k==st.gate?"on":""}" aria-pressed="${k==st.gate}">${k}</button>`).join("");
+ document.querySelectorAll("#gpick button").forEach(b=>b.addEventListener("click",()=>{st.gate=b.dataset.k;paintGate()}));
+ $("gsvg").innerHTML=gsym(st.gate);
+ $("gA").textContent="A = "+A;$("gB").textContent="B = "+B;$("gA").classList.toggle("on",!!A);$("gB").classList.toggle("on",!!B);$("gB").disabled=one;
+ $("gOut").textContent=o;$("gOut").classList.toggle("on",!!o);
+ $("gfacts").innerHTML=`<span>${g.d}</span><span>CMOS transistors: <b>${g.t}</b></span><span>Built from NANDs: <b>${g.n}</b></span>`;
+ const rows=one?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]];
+ $("gtt").innerHTML=(one?`<tr><th>A</th><th>${st.gate}</th></tr>`:`<tr><th>A</th><th>B</th><th>${st.gate}</th></tr>`)+rows.map(r=>{const cur=one?r[0]==A:(r[0]==A&&r[1]==B);return `<tr class="${cur?"cur":""}">${r.map(x=>`<td>${x}</td>`).join("")}<td>${g.f(...r)}</td></tr>`}).join("");
+ paintNand();
+}
+function paintNand(){
+ const A=st.gA,B=st.gB,pa=!A,pb=!B,na=!!A,nb=!!B,out=(A&&B)?0:1;
+ const T=(x,y,on,lab,p)=>`<rect x="${x}" y="${y}" width="70" height="40" rx="8" fill="${on?"#1240e0":"none"}" stroke="currentColor" stroke-width="3"/><text x="${x+35}" y="${y+18}" text-anchor="middle" font-size="12" font-weight="700" fill="${on?"#fff":"currentColor"}">${p?"PMOS":"NMOS"}</text><text x="${x+35}" y="${y+33}" text-anchor="middle" font-size="11" fill="${on?"#fff":"currentColor"}">${lab} · ${on?"ON":"off"}</text>`;
+ const up=out==1,dn=out==0;
+ let s=`<text x="160" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">+V supply ("1")</text><line class="wire${up?" live":""}" x1="60" y1="24" x2="260" y2="24"/>`;
+ s+=`<line class="wire${pa&&up?" live":""}" x1="80" y1="24" x2="80" y2="50"/><line class="wire${pb&&up?" live":""}" x1="240" y1="24" x2="240" y2="50"/>`+T(45,50,pa,"A","p")+T(205,50,pb,"B","p");
+ s+=`<polyline class="wire${up?" live":""}" points="80,90 80,120 240,120 240,90"/><line class="wire" x1="160" y1="120" x2="160" y2="150"/><line class="wire" x1="160" y1="134" x2="300" y2="134"/><circle cx="300" cy="134" r="12" fill="${out?"#ffcc00":"none"}" stroke="currentColor" stroke-width="3"/><text x="300" y="164" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">OUT ${out}</text>`;
+ s+=T(125,150,na,"A",0)+`<line class="wire${dn?" live":""}" x1="160" y1="190" x2="160" y2="210"/>`+T(125,210,nb,"B",0)+`<line class="wire${dn?" live":""}" x1="160" y1="250" x2="160" y2="272"/><line class="wire${dn?" live":""}" x1="110" y1="272" x2="210" y2="272"/><text x="160" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">ground ("0")</text>`;
+ s+=`<text x="160" y="74" text-anchor="middle" font-size="11" fill="currentColor">side by side</text><text x="20" y="215" font-size="11" fill="currentColor">stacked</text>`;
+ $("nand").innerHTML=s;
+ $("nandMsg").textContent=out?`A = ${A}, B = ${B}: at least one top PMOS is on, connecting OUT to the supply. The stacked NMOS pair isn't fully on, so OUT = 1.`:"A = 1, B = 1: both stacked NMOS are on, pulling OUT down to ground. Both PMOS are off. OUT = 0. This is the only way to get 0.";
+}
+$("gA").addEventListener("click",()=>{st.gA^=1;paintGate()});$("gB").addEventListener("click",()=>{st.gB^=1;paintGate()});
+$("fade").innerHTML=[
+ [`<line class="wire" x1="5" y1="35" x2="25" y2="35"/><circle cx="30" cy="35" r="4" fill="currentColor"/><line class="wire" x1="30" y1="35" x2="55" y2="22"/><circle cx="60" cy="35" r="4" fill="currentColor"/><line class="wire" x1="60" y1="35" x2="80" y2="35"/><circle cx="85" cy="35" r="4" fill="currentColor"/><line class="wire" x1="85" y1="35" x2="110" y2="22"/><circle cx="115" cy="35" r="4" fill="currentColor"/><line class="wire" x1="115" y1="35" x2="135" y2="35"/><circle cx="148" cy="35" r="11" fill="none" stroke="currentColor" stroke-width="3"/>`,"Two switches in a row light a lamp"],
+ [`<rect x="55" y="4" width="50" height="26" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><text x="80" y="22" text-anchor="middle" font-size="11" fill="currentColor">A</text><line class="wire" x1="80" y1="30" x2="80" y2="40"/><rect x="55" y="40" width="50" height="26" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><text x="80" y="58" text-anchor="middle" font-size="11" fill="currentColor">B</text>`,"Two transistors stacked"],
+ [gsym("AND").replace(/126/,"126"),"The AND gate symbol"],
+ [`<text x="80" y="46" text-anchor="middle" font-size="30" font-weight="700" fill="currentColor">A · B</text>`,"Pure math: A AND B"]
+].map(([s,l],i)=>`<div><svg viewBox="${i==2?"0 0 130 80":"0 0 160 70"}">${s}</svg><b>${l}</b></div>`).join("");
+
+/* ---------- rung 6: adder ---------- */
+function adderCols(){
+ const a=st.adA&15,b0=st.adB&15,b=st.sub?(~b0&15):b0;let c=st.sub?1:0;const cols=[];
+ for(let i=0;i<4;i++){const x=a>>i&1,y=b>>i&1,s=x^y^c,co=(x&y)|(c&(x^y));cols.push({x,y,ci:c,s,co});c=co}
+ return {a,b0,b,cols,cout:c,r:cols.reduce((v,k,i)=>v|k.s<<i,0)};
+}
+function paintAdder(){
+ const R=adderCols();$("adA").value=R.a;$("adB").value=R.b0;
+ $("adMode").textContent="Mode: "+(st.sub?"subtract":"add");$("adMode").classList.toggle("on",!!st.sub);
+ $("adBits").innerHTML=st.sub?`A = ${bin(R.a,4)}. B = ${bin(R.b0,4)}, flipped to ${bin(R.b,4)}, and a 1 goes into the first carry (that's "flip and add 1").`:`A = ${bin(R.a,4)} (${R.a}). B = ${bin(R.b0,4)} (${R.b0}).`;
+ $("fa").innerHTML=[3,2,1,0].map(i=>{const k=R.cols[i],done=st.col>i,now=st.col-1==i;return `<div class="fabox${now?" now":done?" done":""}"><small>bit ${i} · worth ${1<<i}</small><div class="bits">${k.x} + ${k.y}${done?` + ${k.ci}`:""}</div><small>carry in: ${done?k.ci:"?"}</small><div class="sum">${done?k.s:"?"}</div><small>carry out: ${done?k.co:"?"}</small></div>`}).join("");
+ $("adStep").disabled=st.col>=4;
+ if(st.col<4){$("adRes").textContent=st.col?`So far: ${R.cols.slice(0,st.col).map(k=>k.s).reverse().join("")}`:"Press Next column to start on the right.";$("adNote").textContent=""}
+ else{
+  const sgn=R.r>7?R.r-16:R.r;
+  if(!st.sub){$("adRes").textContent=`${bin(R.r,4)} = ${R.r}${R.cout?", with a carry out of 1":""}`;$("adNote").textContent=R.cout?`The true answer, ${R.a+R.b0}, doesn't fit in 4 bits. That leftover carry is how the computer knows it overflowed.`:`Check: ${R.a} + ${R.b0} = ${R.a+R.b0}.`}
+  else{$("adRes").textContent=`${bin(R.r,4)} = ${sgn} (read as a signed number)`;const t=R.a-R.b0;$("adNote").textContent=t<-8||t>7?`The true answer, ${t}, doesn't fit in 4-bit signed numbers (−8 to +7), so this is overflow.`:`Check: ${R.a} − ${R.b0} = ${t}. The final carry out (${R.cout}) is simply dropped.`}
+ }
+}
+const clamp=v=>Math.max(0,Math.min(15,Math.round(+v||0)));
+$("adA").addEventListener("input",e=>{st.adA=clamp(e.target.value);st.col=0;paintAdder()});
+$("adB").addEventListener("input",e=>{st.adB=clamp(e.target.value);st.col=0;paintAdder()});
+$("adMode").addEventListener("click",()=>{st.sub^=1;st.col=0;paintAdder()});
+$("adStep").addEventListener("click",()=>{if(st.col<4)st.col++;paintAdder()});
+$("adReset").addEventListener("click",()=>{st.col=0;paintAdder()});
+
+/* ---------- rung 7: ALU ---------- */
+const OPS=["ADD","SUB","AND","OR"];
+function alu(a,b){
+ const sg=x=>x>>3&1,add=a+b,sub=a+(~b&15)+1;
+ const r=[add&15,sub&15,a&b,a|b];
+ const C=[add>15?1:0,sub>15?1:0,0,0];
+ const V=[(sg(a)==sg(b)&&sg(r[0])!=sg(a))?1:0,(sg(a)!=sg(b)&&sg(r[1])!=sg(a))?1:0,0,0];
+ return {r,C,V};
+}
+function paintAlu(){
+ const a=st.alA,b=st.alB,op=st.c1*2+st.c0,R=alu(a,b);$("alA").value=a;$("alB").value=b;
+ $("c1").textContent=st.c1;$("c0").textContent=st.c0;$("c1").classList.toggle("on",!!st.c1);$("c0").classList.toggle("on",!!st.c0);
+ $("opName").textContent=`${st.c1}${st.c0} = ${OPS[op]}`;
+ $("alu").innerHTML=OPS.map((o,i)=>`<div class="${i==op?"pick":""}"><small>${o}</small><b>${bin(R.r[i],4)}</b><small>${i==op?"← let out":"computed too"}</small></div>`).join("");
+ const res=R.r[op],act=[res==0?1:0,res>>3&1,R.C[op],R.V[op]];
+ $("flags").innerHTML=[["Z","zero"],["N","negative"],["C","carry"],["V","overflow"]].map(([f,n],i)=>{const show=st.shown;const lit=show?act[i]:st.guess[i];return `<div class="flag"><span class="lamp${lit?" on":""}">${f}</span><button data-i="${i}" aria-pressed="${!!st.guess[i]}">${st.guess[i]?"guess: on":"guess: off"}</button><span>${n}</span></div>`}).join("");
+ document.querySelectorAll("#flags button").forEach(bt=>bt.addEventListener("click",()=>{const i=+bt.dataset.i;st.guess[i]^=1;st.shown=0;paintAlu()}));
+ if(st.shown){const ok=act.every((v,i)=>v==st.guess[i]);const sg=res>7?res-16:res;$("alMsg").textContent=`${OPS[op]} gives ${bin(res,4)} (${res} unsigned, ${sg} signed). Lit: ${["Z","N","C","V"].filter((f,i)=>act[i]).join(", ")||"none"}. ${ok?"Your guess was right!":"Not quite. Compare the lamps with your guess."}`;$("alMsg").style.color=ok?"var(--good)":"var(--bad)"}
+ else{$("alMsg").textContent="Lamps show your guess. Press Compute to see the real flags.";$("alMsg").style.color=""}
+}
+$("alA").addEventListener("input",e=>{st.alA=clamp(e.target.value);st.shown=0;paintAlu()});
+$("alB").addEventListener("input",e=>{st.alB=clamp(e.target.value);st.shown=0;paintAlu()});
+$("c1").addEventListener("click",()=>{st.c1^=1;st.shown=0;paintAlu()});$("c0").addEventListener("click",()=>{st.c0^=1;st.shown=0;paintAlu()});
+$("alGo").addEventListener("click",()=>{st.shown=1;paintAlu()});
+
+/* ---------- rung 8: latch, flip-flop, grid ---------- */
+function paintLatch(){
+ const S=st.S,R=st.R;let m;
+ if(S&&R){m="Both on is forbidden: the latch could settle either way when you let go.";}
+ else if(S){st.Q=1;m="Set: Q becomes 1.";}else if(R){st.Q=0;m="Reset: Q becomes 0.";}
+ else m=`Both off: the latch remembers Q = ${st.Q}.`;
+ $("lS").textContent="S = "+S;$("lR").textContent="R = "+R;$("lS").classList.toggle("on",!!S);$("lR").classList.toggle("on",!!R);
+ $("lQ").textContent=S&&R?"?":st.Q;$("lQ").className="lamp"+(S&&R?" q":st.Q?" on":"");$("lMsg").textContent=m;
+}
+$("lS").addEventListener("click",()=>{st.S^=1;paintLatch()});$("lR").addEventListener("click",()=>{st.R^=1;paintLatch()});
+function paintFF(msg){
+ $("fD").textContent="D = "+st.D;$("fD").classList.toggle("on",!!st.D);$("fQ").textContent=st.FQ;$("fQ").classList.toggle("on",!!st.FQ);
+ const w=st.wave.slice(-10);while(w.length<10)w.unshift(null);
+ const row=(lab,f)=>`<span>${lab}</span>`+w.map(x=>x?f(x):`<i class="c"></i>`).join("");
+ $("wave").innerHTML=row("tick",x=>`<i class="c k">↑</i>`)+row("D",x=>`<i class="c${x.d?" h":""}">${x.d}</i>`)+row("Q after",x=>`<i class="c${x.q?" h":""}">${x.q}</i>`);
+ $("fMsg").textContent=msg||"Change D, then tick the clock. Q only changes on a tick.";
+}
+$("fD").addEventListener("click",()=>{st.D^=1;paintFF(`D is now ${st.D}, but Q stays ${st.FQ} until the next tick.`)});
+$("fTick").addEventListener("click",()=>{st.FQ=st.D;st.wave.push({d:st.D,q:st.FQ});if(st.wave.length>10)st.wave.shift();paintFF(`Tick! Q copied D and now holds ${st.FQ}.`)});
+function paintGrid(){
+ const a=st.addr,r=a>>2,c=a&3;
+ $("addrBits").innerHTML=[3,2,1,0].map(i=>`<button class="tog${a>>i&1?" on":""}" data-i="${i}" style="min-width:56px">${a>>i&1}</button>`).join("")+`<span>address ${bin(a,4)} = ${a}: row ${bin(r,2)}, column ${bin(c,2)}</span>`;
+ document.querySelectorAll("#addrBits button").forEach(b=>b.addEventListener("click",()=>{st.addr^=1<<+b.dataset.i;paintGrid()}));
+ let s=`<span></span>`+[0,1,2,3].map(j=>`<span class="${j==c?"on":""}">${bin(j,2)}</span>`).join("");
+ for(let i=0;i<4;i++)s+=`<span class="${i==r?"on":""}">row ${bin(i,2)}</span>`+[0,1,2,3].map(j=>`<i class="${i==r&&j==c?"x":i==r?"r":""}"></i>`).join("");
+ $("grid4").innerHTML=s;
+}
+
+/* ---------- rung 9: CPU ---------- */
+const RAM0=[0x1E,0x2F,0x4D,0xE0,0xF0,0,0,0,0,0,0,0,0,0,28,14];
+const MEAN=["LDA 14: load RAM[14] into A","ADD 15: B = RAM[15], A = A + B","STA 13: store A into RAM[13]","OUT: show A on the display","HLT: stop"];
+const PROG=[["LDA 14",[["IO","MI"],["RO","AI"]]],["ADD 15",[["IO","MI"],["RO","BI"],["EO","AI"]]],["STA 13",[["IO","MI"],["AO","RI"]]],["OUT",[["AO","OI"]]],["HLT",[["HLT"]]]];
+const STEPS=[];PROG.forEach(([n,ex],k)=>{STEPS.push({n,ph:"Fetch",t:"T0",s:["CO","MI"]});STEPS.push({n,ph:"Fetch + decode",t:"T1",s:["RO","II","CE"]});ex.forEach((s,j)=>STEPS.push({n,ph:"Execute "+n,t:"T"+(j+2),s}))});
+const SIG=["CO","MI","RO","RI","II","IO","AI","AO","BI","EO","SU","CE","J","OI","HLT"];
+const NAMES={CO:"the program counter",RO:"RAM",IO:"the instruction register (its low 4 bits)",AO:"register A",EO:"the ALU",MI:"the memory address register",II:"the instruction register",AI:"register A",BI:"register B",RI:"RAM",OI:"the display"};
+function runCPU(k){
+ const m={ram:RAM0.slice(),pc:0,mar:0,ir:0,a:0,b:0,out:null,bus:null,halt:0};
+ let last=null;
+ for(let i=0;i<k;i++){
+  const s=STEPS[i].s;let bus=null;
+  if(s.includes("CO"))bus=m.pc;if(s.includes("RO"))bus=m.ram[m.mar];if(s.includes("IO"))bus=m.ir&15;if(s.includes("AO"))bus=m.a;if(s.includes("EO"))bus=(m.a+m.b)&255;
+  if(s.includes("MI"))m.mar=bus&15;if(s.includes("II"))m.ir=bus;if(s.includes("AI"))m.a=bus;if(s.includes("BI"))m.b=bus;if(s.includes("RI"))m.ram[m.mar]=bus;if(s.includes("OI"))m.out=bus;
+  if(s.includes("CE"))m.pc=(m.pc+1)&15;if(s.includes("HLT"))m.halt=1;
+  m.bus=bus;last=STEPS[i];
+ }
+ return {m,last};
+}
+function cpuSay(k,m,step){
+ if(!step)return "The program is in RAM. The program counter is 0. Press Next tick.";
+ const s=step.s;
+ if(s.includes("HLT"))return `${step.ph}, ${step.t}: HLT stops the clock. The display shows ${m.out}. Done: 28 + 14 = 42.`;
+ const src=s.find(x=>["CO","RO","IO","AO","EO"].includes(x)),dst=s.filter(x=>["MI","II","AI","BI","RI","OI"].includes(x));
+ let t=`${step.ph}, ${step.t} (${s.join(" + ")}): ${NAMES[src]} puts ${m.bus} (${b8(m.bus)}) on the bus, and ${dst.map(x=>NAMES[x]).join(" and ")} copies it.`;
+ if(s.includes("CE"))t+=` The program counter adds 1 (now ${m.pc}). Decode: the top 4 bits ${bin(m.ir>>4,4)} tell the control unit this is ${step.n}.`;
+ if(s.includes("EO"))t+=" Inside the ALU, eight full adders ripple their carries, and register A's flip-flops capture 42 on the clock edge. Rungs 3 to 9 are all busy in this one tick.";
+ return t;
+}
+function paintCPU(){
+ const k=st.cpu,{m,last}=runCPU(k),s=last?last.s:[];
+ const has=x=>s.includes(x);
+ const blk=(lab,val,outS,inS,extra="")=>`<div class="blk${outS.some(has)?" out":inS.some(has)?" in":""}"><small>${lab}</small><b>${val}</b>${extra}</div>`;
+ const left=blk("Program counter",bin(m.pc,4),["CO"],["CE","J"],`<em>${m.pc}</em>`)+blk("Memory address reg.",bin(m.mar,4),[],["MI"],`<em>${m.mar}</em>`)+blk("RAM at that address",b8(m.ram[m.mar]),["RO"],["RI"])+blk("Instruction register",b8(m.ir),["IO"],["II"]);
+ const right=blk("Register A",b8(m.a),["AO"],["AI"],`<em>${m.a}</em>`)+blk("ALU (A + B)",b8((m.a+m.b)&255),["EO"],[],`<em>${(m.a+m.b)&255}</em>`)+blk("Register B",b8(m.b),[],["BI"],`<em>${m.b}</em>`)+blk("Display",m.out==null?"–":m.out,[],["OI"]);
+ $("cpu").innerHTML=`<div class="col">${left}</div><div class="bus${m.bus!=null&&!has("HLT")?" live":""}"><b>${m.bus!=null&&!has("HLT")?"BUS "+b8(m.bus):"BUS"}</b></div><div class="col">${right}</div>`;
+ $("sigs").innerHTML=SIG.map(x=>`<span class="${has(x)?"on":""}">${x}</span>`).join("");
+ $("ram").innerHTML=`<tr><th>Addr</th><th>Bits</th><th>Meaning</th></tr>`+m.ram.map((v,i)=>{const mean=i<5?MEAN[i]:i==13?(v?`the answer: ${v}`:"answer goes here"):i==14?"the number 28":i==15?"the number 14":"empty";return `<tr class="${i==m.mar&&(has("RO")||has("RI"))?"mar":""}${i==m.pc?" pc":""}"><td>${bin(i,4)}</td><td class="mono">${b8(v)}</td><td>${mean}</td></tr>`}).join("");
+ $("cSay").textContent=cpuSay(k,m,last);
+ $("cCount").textContent=`Tick ${k} of ${STEPS.length}`;
+ $("cNext").disabled=k>=STEPS.length;$("cBack").disabled=k==0;
+}
+$("cNext").addEventListener("click",()=>{if(st.cpu<STEPS.length)st.cpu++;paintCPU()});
+$("cBack").addEventListener("click",()=>{if(st.cpu>0)st.cpu--;paintCPU()});
+$("cReset").addEventListener("click",()=>{st.cpu=0;paintCPU()});
+
+/* ---------- rung 10: pipeline + latency ---------- */
+function paintPipe(){
+ const seq=st.pipe=="seq",n=seq?15:7,ST="FDEMW";
+ $("pipe").innerHTML=[0,1,2].map(i=>`<div style="grid-template-columns:repeat(${n},minmax(0,1fr))">`+Array.from({length:n},(_,c)=>{const s=seq?c-5*i:c-i;return `<i class="${s>=0&&s<5?"s":""}">${s>=0&&s<5?ST[s]:""}</i>`}).join("")+`</div>`).join("");
+ $("pMsg").innerHTML=seq?"<b>15 clock cycles</b> for 3 instructions: each waits for the last to finish.":"<b>7 clock cycles</b>: a new instruction starts every tick while earlier ones finish. Flip-flop registers between stages hold each stage's work.";
+ $("pSeq").classList.toggle("on",seq);$("pPipe").classList.toggle("on",!seq);$("pSeq").setAttribute("aria-pressed",seq);$("pPipe").setAttribute("aria-pressed",!seq);
+}
+$("pSeq").addEventListener("click",()=>{st.pipe="seq";paintPipe()});$("pPipe").addEventListener("click",()=>{st.pipe="pipe";paintPipe()});
+const LAT=[["L1 cache","0.5 ns",0.5,"half a second: like glancing at your hand"],["Branch mispredict","5 ns",5,"5 seconds: the cost of a wrong guess"],["L2 cache","7 ns",7,"7 seconds"],["Main memory (RAM)","100 ns",100,"1 minute 40 seconds: like walking across the kitchen"],["SSD, random 4 KB","150 µs",150000,"about 1.7 days"],["Hard-disk seek","10 ms",1e7,"about 4 months"]];
+function paintLat(){
+ const mx=Math.log10(1e7*2);
+ $("lat").innerHTML=LAT.map((l,i)=>`<button data-i="${i}" class="${i==st.lat?"on":""}" aria-pressed="${i==st.lat}"><span>${l[0]}</span><span class="track"><span class="fill" style="display:block;width:${Math.max(4,(Math.log10(l[2])+1)/(mx+1)*100)}%"></span><em>${l[1]}</em></span></button>`).join("");
+ document.querySelectorAll("#lat button").forEach(b=>b.addEventListener("click",()=>{st.lat=+b.dataset.i;paintLat()}));
+ $("wait").textContent=st.lat<0?"Tap a level.":`${LAT[st.lat][0]}: you'd wait ${LAT[st.lat][3]}.`;
+}
+
+/* ---------- rungs 11-12: panels ---------- */
+const PN=[["Rung 12 · C source","return a + b;","What the programmer writes."],["Rung 11 · assembly","add %edx,%eax","The compiler picks an instruction: add two registers."],["Rung 11 · bytes (hex)","01 d0","The assembler encodes it as two bytes in the program file."],["Rungs 1 and 9 · bits","00000001 11010000","What sits in memory and what the CPU's decoder reads, as high and low voltages."]];
+function paintPanels(){
+ $("panels").innerHTML=PN.map((p,i)=>`<div class="${i<=st.pn?"show":""}${i==st.pn?" now":""}"><small>${p[0]}</small><b>${p[1]}</b><p>${p[2]}</p></div>`).join("");
+ $("pnNext").disabled=st.pn>=3;
+}
+$("pnNext").addEventListener("click",()=>{if(st.pn<3)st.pn++;paintPanels()});$("pnReset").addEventListener("click",()=>{st.pn=0;paintPanels()});
+
+/* ---------- traces ---------- */
+const T1=[[14,"App","A program needs the sum of two numbers.","x = a + b"],[12,"Language","The compiler reads the line and picks an instruction.","add %edx,%eax"],[11,"Machine code","The assembler encodes it as bytes in the program file.","01 d0 = 00000001 11010000"],[13,"Operating system","The OS loader copies the program's bytes into RAM and points the program counter at them.","bytes now in DRAM cells"],[10,"Whole machine","The bytes travel up the memory pyramid, from RAM through the caches, toward the core.","about 100 ns from RAM, 0.5 ns once in L1"],[9,"CPU: fetch","The program counter's address selects the instruction; it goes into the instruction register; the counter adds 1.","PC moves on"],[9,"CPU: decode","The decoder turns the bit pattern into control signals: send these two registers to the ALU, choose ADD.","a few control wires go high"],[8,"Memory","The two registers holding 28 and 14 put their stored bits onto wires.","00011100 and 00001110"],[7,"ALU","The control bits set the selector to let the adder's result out.","ADD chosen"],[6,"Adder","Eight full adders ripple the carries from right to left.","00011100 + 00001110 = 00101010"],[5,"Gates","Inside each full adder, XOR, AND and OR gates settle.","1 XOR 1 = 0, 1 AND 1 = 1"],[4,"Transistors","Inside each gate, PMOS and NMOS pairs switch on or off.","4 transistors per NAND"],[3,"Electricity","Each 1 is a high voltage and each 0 a low one, cleaned up at every gate.","voltages in the safe bands"],[1,"Math","It all obeys binary arithmetic and Boolean logic.","28 + 14 = 42"],[8,"Memory, back up","On the next clock edge, the destination register's flip-flops capture the result.","register holds 00101010"],[14,"App, back up","The program carries on with x = 42.","x = 42"]];
+const T2=[[3,"Key switch closes","Pressing A closes a contact in the keyboard's grid of switches, changing the voltage on one row and column wire.","row and column wires"],[9,"Keyboard's own tiny computer","The keyboard's small chip scans the grid, finds the key, and builds an 8-byte report. A is key code 0x04.","00 00 04 00 00 00 00 00"],[10,"Over the USB cable","The report travels as voltage pulses. The computer's USB controller asks for news at a fixed interval (for example every 8 ms) and copies the report into RAM.","report now in RAM"],[9,"Interrupt","The controller raises an interrupt. The CPU finishes its current instruction, saves its place and jumps to OS code. A doorbell, not checking the door every minute.","CPU jumps to OS code"],[13,"Driver","The keyboard driver turns code 0x04 into the letter a (or A if Shift's bit is set), using your keyboard layout, and passes it to your app.","0x04 → 'a'"],[14,"App stores a number","The text editor adds the letter to its text in RAM, as a number: 'A' is 65.","65 = 01000001 = 0x41"],[10,"Drawing it","A font program turns the letter's outline into pixels. The GPU's many cores work out pixel colours in parallel and write them into a framebuffer, the memory holding the screen's picture.","pixels in the framebuffer"],[3,"Light on the screen","The display hardware reads the framebuffer row by row, many times a second. Transistors in the screen set each pixel's red, green and blue.","the letter appears"]];
+function paintTrace(key,data,mid,box){
+ const k=st[key],d=data[k];
+ $(mid).innerHTML=LAD.map(r=>`<span class="${r[0]==d[0]?"on":""}">${r[0]}<em> ${r[1]}</em></span>`).join("");
+ $(box).innerHTML=`<div class="tstep">Step ${k+1} of ${data.length} · Rung ${d[0]}</div><div class="ttitle">${d[1]}</div><p>${d[2]}</p><div class="tlook">${d[3]}</div><div class="dots">${data.map((_,i)=>`<i class="${i<=k?"on":""}"></i>`).join("")}</div><div class="row"><button data-d="-1" ${k==0?"disabled":""}>Back</button><button class="primary" data-d="1" ${k==data.length-1?"disabled":""}>Next step</button><button data-d="0">Start over</button></div>`;
+ $(box).querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const v=+b.dataset.d;st[key]=v?Math.max(0,Math.min(data.length-1,st[key]+v)):0;paintTrace(key,data,mid,box)}));
+}
+
+/* ---------- tools ---------- */
+const TOOLS=[["CS Unplugged","https://classic.csunplugged.org/activities/binary-numbers/","No-computer card activities that teach binary.","Free","1"],["Crash Course Computer Science","https://www.wgbh.org/tv-shows/crash-course-computer-science","40 videos from logic gates to CPUs, operating systems and AI.","Video series","1–14"],["Nand Game","https://nandgame.com/","Browser puzzle: build a computer starting from one NAND gate.","Free, no install","5–9"],["CircuitVerse","https://circuitverse.org/","Browser circuit simulator with truth tables and timing diagrams.","Free, open source","2, 5–8"],["Logisim Evolution","https://github.com/logisim-evolution/logisim-evolution","Desktop simulator for building bigger circuits.","Free, open source","5–9"],["Digital","https://github.com/hneemann/Digital","Another desktop circuit simulator.","Free","5–9"],["Nand2Tetris","https://www.nand2tetris.org/","Full course from NAND to an operating system in 12 projects, with a web IDE.","Free; Coursera certificate paid","5–14"],["Code Hidden Language","https://codehiddenlanguage.com/Chapter00","Interactive circuits for Petzold's book Code (2nd edition, 2022).","Site free; book paid","1–9"],["Ben Eater's 8-bit computer","https://eater.net/8bit/","Videos building the Rung 9 CPU on breadboards.","Videos online; kits sold","3–11"],["Compiler Explorer","https://godbolt.org/","Shows code and its assembly side by side.","Free web tool","11–12"],["Turing Complete","https://store.steampowered.com/app/1444480/Turing_Complete","Game from NAND gates to a CPU and assembly; still in Early Access.","Paid ($19.99)","5–12"]];
+$("toolList").innerHTML=TOOLS.map(t=>`<div class="card"><h3><a href="${t[1]}">${t[0]}</a></h3><p>${t[2]}</p><p class="muted">${t[3]} · Rungs ${t[4]}</p></div>`).join("");
+
+/* ---------- quiz ---------- */
+const QZ=[
+["What is 156 in binary?",["10011100","11001001","10101010","01011100"],0,"128 + 16 + 8 + 4 = 156, so the bulbs for 128, 16, 8 and 4 are lit: 10011100 (0x9C in hex)."],
+["Why do computers use only two digits?",["Two voltage ranges are easy to tell apart, even with noise","Binary is quicker to type","Ten digits won't fit on a chip","Boole's rules require it"],0,"Low vs high is easy to read reliably, with a forbidden zone and safety cushions in between."],
+["In a half adder, which gates make the sum and the carry?",["XOR makes the sum, AND makes the carry","AND makes the sum, OR makes the carry","OR makes the sum, NOT makes the carry","NAND makes both"],0,"1 + 1 = 10: write 0 (XOR), carry 1 (AND)."],
+["In classic 5 V TTL logic, a receiver sees 1.4 V. What does it read?",["Nothing reliable: it's in the forbidden zone","A 1","A 0","The number 1.4"],0,"0.8 V to 2.0 V is undefined."],
+["An NMOS transistor's gate is at 0. What are NMOS and PMOS doing?",["NMOS off, PMOS on","Both on","NMOS on, PMOS off","Both off"],0,"NMOS needs a 1; PMOS turns on with a 0."],
+["How many transistors does a CMOS NAND gate need?",["4","2","6","10"],0,"Two PMOS side by side on top, two NMOS stacked below."],
+["What is −5 in 8-bit two's complement?",["11111011","10000101","11111010","00000101"],0,"5 = 00000101. Flip: 11111010. Add 1: 11111011."],
+["What lets a circuit remember a bit?",["Feedback: an output wired back into its own input","A bigger battery","More XOR gates","A faster clock"],0,"Latches and flip-flops loop their outputs back."],
+["In the fetch step, what does the program counter do?",["Gives the address of the next instruction, then adds 1","Adds the two numbers","Stores the answer","Shows the result"],0,"It's the bookmark in the recipe book."],
+["Why does x = 2 + 3 produce no add instruction?",["The compiler or interpreter works out 5 in advance","CPUs can't add small numbers","Python sends it to the GPU","The OS does the adding"],0,"It's called constant folding. You need variables, like a + b, to see a real add."],
+["When you press a key, what tells the CPU to stop and deal with it?",["An interrupt","The clock","The GPU","The compiler"],0,"Raised by the USB controller after it collects the keyboard's report."],
+["Is a \"3 nm\" chip's transistor really 3 nanometres?",["No, it's a label for a generation; real features are bigger","Yes, exactly","It's the width of the whole chip","It's the length of the wires"],0,"Node names stopped matching real sizes in the mid-1990s."]
+];
+const paintQuiz=mountQuiz(QZ,()=>st,"02-04-math-to-machine.html");
+
+/* ---------- boot ---------- */
+function start(d){
+ if(d&&typeof d=="object")Object.assign(st,d);
+ showG(st.g);paintBits();checkChal();paintCirc();paintNoise();paintTx();paintGate();paintAdder();paintAlu();paintLatch();paintFF();paintGrid();paintCPU();paintPipe();paintLat();paintPanels();
+ paintTrace("t1",T1,"m1","tr1");paintTrace("t2",T2,"m2","tr2");paintQuiz();
+}
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script>try{const v=JSON.parse(localStorage.getItem("cs-visited")||"{}");v["02-04-math-to-machine.html"]=1;localStorage.setItem("cs-visited",JSON.stringify(v))}catch(e){}</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

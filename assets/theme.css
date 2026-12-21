@@ -1,0 +1,110 @@
+/* The look of every page: tokens first, then shared parts. Loaded last, after site.css and each page's own styles.
+   The rules behind it are in DESIGN.md. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101114);--pale:light-dark(#f3f3f0,#17181d);--card:light-dark(#ffffff,#1e2026);
+--ink:light-dark(#15161c,#f2f2ee);--soft:light-dark(#55575f,#afb1bb);
+--line:light-dark(#dcdcd6,#34363f);--edge:light-dark(#85867f,#747784);
+--blue:light-dark(#1240e0,#93a9ff);--fill:light-dark(#1240e0,#3d5cf0);
+--good:light-dark(#0b7a3e,#4fd38a);--bad:light-dark(#c2261b,#ff8a80);--hi:#ffcc00;
+--night:#15161c;--g:light-dark(#ffd54a,#574100);
+--display:Gabarito,Figtree,system-ui,sans-serif;--body:Figtree,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* one ground colour for each part of the course */
+[data-group=foundations]{--g:light-dark(#ffd54a,#574100)}
+[data-group=thinking]{--g:light-dark(#ffb39e,#54251a)}
+[data-group=connected]{--g:light-dark(#a5d8ff,#0f3a5a)}
+[data-group=building]{--g:light-dark(#d5c5ff,#382a63)}
+
+body{font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,64px);line-height:1;letter-spacing:-.025em}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:21px;line-height:1.2}
+p{text-wrap:pretty}
+.band{padding-block:clamp(40px,6vw,88px)}
+.muted,.src,.stepno{color:var(--soft)}
+
+/* top of page: one flat field of the group's colour */
+.sitebar{background:var(--g);color:var(--ink);padding-block:12px}
+.sitebar a{color:var(--ink);font:600 15px var(--body);border-radius:10px;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;white-space:pre}
+.sitebar a:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.sitebar .home{background:var(--ink);color:var(--bg)}
+.sitebar .home:hover{background:color-mix(in srgb,var(--ink) 82%,var(--bg))}
+@media(max-width:900px){.sitebar .pn .lg{display:none}}
+header.band{background:var(--g);color:var(--ink);padding-block:clamp(24px,4vw,56px) clamp(36px,5vw,72px)}
+header p,header .tag,header a,header a.term{color:inherit}
+header p{max-width:60ch}
+header .tag{font-size:15px;font-weight:600;margin-bottom:12px}
+nav.jump{background:var(--bg);border-bottom:1px solid var(--line);padding-block:6px}
+nav.jump .scroll{gap:2px;padding-left:0;scrollbar-width:none}
+nav.jump a{color:var(--soft);font-size:15px;padding:11px 12px;border-radius:10px}
+nav.jump a:first-child{margin-left:-12px}
+nav.jump a:hover{background:var(--pale);color:var(--ink)}
+
+/* demos in a header sit on a dark stage; tokens inside switch to their dark values */
+.stage,.recipe,header .ladder{color-scheme:dark;background:var(--night);color:var(--ink);border:0;border-radius:20px;padding:clamp(14px,2vw,24px)}
+.stage p,.recipe li{color:#dcdde4}
+.stage .stepno{color:var(--soft)}
+
+/* controls: quiet by default, ink when selected, blue for the next step */
+button{font:600 16px/1.2 var(--body);border:1px solid transparent;border-radius:10px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);transition:background .15s,color .15s,transform .15s}
+button:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 15%,transparent)}
+button:active:not(:disabled){transform:scale(.98)}
+button.on,button.on:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+button.primary,button.primary:hover:not(:disabled){background:var(--fill);color:#fff}
+button.primary:hover:not(:disabled){background:color-mix(in srgb,var(--fill) 86%,#000)}
+.stage button.on,.stage button.on:hover:not(:disabled){background:var(--hi);color:#15161c;border-color:transparent}
+:is(button,a,input,select,textarea,summary):focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+:is(header,footer,.sitebar) :is(a,button):focus-visible{outline-color:currentColor}
+input,select,textarea{border:1px solid var(--edge);border-radius:10px;font-family:var(--body)}
+textarea{font:15px/1.6 var(--mono)}
+input[type=range],input[type=checkbox]{accent-color:var(--fill)}
+
+/* surfaces */
+.panel,.card,.xcard,.job,.part,.mode,.q,.big div,.meter div{border:1px solid var(--line);border-radius:16px}
+.panel,.card,.xcard,.job,.part,.mode,.q{padding:clamp(16px,2vw,24px)}
+:is(.card,.xcard,.job,.part,.gcard) h3{color:var(--ink)}
+.cards,.xcards,.jobs,.parts{gap:16px}
+.note,.xnote,.oses .os,.dev{border:0;border-radius:14px;padding:16px 18px;background:color-mix(in srgb,var(--fill) 9%,var(--bg))}
+.issues li{border:0;border-radius:12px;background:color-mix(in srgb,var(--bad) 11%,var(--bg))}
+.issues.ok li{background:color-mix(in srgb,var(--good) 12%,var(--bg))}
+.gcard{background:var(--g);border:0;border-radius:20px;padding:clamp(18px,3vw,32px);gap:20px 28px}
+.gcard h3{font-size:clamp(28px,4vw,38px)}
+.gcard div b{color:inherit;font-size:15px}
+.terms button{font-size:15px}
+.stage .gcard{background:var(--card)}
+table{font-variant-numeric:tabular-nums}
+.check{margin-bottom:28px;border:1px solid var(--edge)}
+th,td{border:0;border-bottom:1px solid var(--line);padding:10px 12px}
+.xtbl th,.xtbl td{border:0;border-bottom:1px solid var(--line);padding:10px 12px}
+pre{color-scheme:dark;border-radius:14px;padding:18px}
+pre,code{font-family:var(--mono)}code{font-size:.9em}
+a.term{text-decoration-thickness:1.5px}
+
+/* quiz */
+.q h3{font:600 18px/1.35 var(--body);letter-spacing:0}
+.opts button{padding:13px 16px;font-weight:500}
+.opts button.right,.opts button.wrong{color:var(--bg);opacity:1}
+.opts button.right{background:var(--good);border-color:var(--good)}
+.opts button.wrong{background:var(--bad);border-color:var(--bad)}
+#score{font:700 clamp(36px,6vw,60px)/1.05 var(--display);color:var(--ink)}
+
+/* answered options stay focusable, so keyboard users keep their place */
+.opts button[aria-disabled=true]{cursor:default}
+.opts button[aria-disabled=true]:active{transform:none}
+.opts button[aria-disabled=true]:not(.right,.wrong){color:var(--soft)}
+.opts button.right:hover:not(:disabled){background:var(--good)}.opts button.wrong:hover:not(:disabled){background:var(--bad)}
+.opts button.right::after{content:" (right answer)";font-weight:700}.opts button.wrong::after{content:" (your answer)";font-weight:700}
+.why:empty{display:none}
+
+/* floating home and top buttons, drawn by home.js */
+body #homeFab a,body #homeFab button{border:0;border-radius:12px;font-family:var(--body);background:var(--ink);color:var(--bg);box-shadow:0 0 0 2px var(--bg)}
+body #homeFab button{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--edge)}
+
+footer.band{color-scheme:dark;background:light-dark(#15161c,#1e2026);color:#f2f2ee}
+footer p,footer li{color:#cfd0d8}
+footer .row a,.sitenext a{background:#f2f2ee;color:#15161c;font-weight:600;text-decoration:none;border-radius:10px;padding:13px 18px}
+footer .row a+a,.sitenext a+a{background:#34363f;color:#f2f2ee}
+@media(max-width:600px){body{font-size:16px}.stack td{border:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+body{overflow-wrap:break-word}.msg,.pkt,.panel p,.panel b,.stage p{overflow-wrap:anywhere}

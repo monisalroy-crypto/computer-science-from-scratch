@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computers and society</title>
+<meta name="claude:search" content="Topic 25 of a beginner computer science course on computing and society, with a plain-language glossary. You follow the data trail of one ordinary day, choose cookie settings and see which trackers load, train a biased hiring model on skewed data, pick a Creative Commons licence, judge whether scenarios break the law, and compare the digital divide, e-waste and data-centre energy figures, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.trail{display:grid;gap:6px;margin-top:10px}
+.trail div{background:#2a2c35;color:#dcdde4;border-radius:10px;padding:8px 12px;font-size:14px;display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:8px;transition:background .3s,color .3s}
+.trail div.on{background:#fff;color:#15161c}
+.trail div b{font-family:Gabarito,Figtree,sans-serif}
+.trail div i{font-style:normal;display:block;font-size:13px}
+.consent{display:grid;gap:8px}
+.consent label{display:flex;gap:10px;align-items:flex-start;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card)}
+.consent label span{font-weight:400;color:var(--soft);font-size:14px;display:block}
+.consent input{width:22px;min-height:22px;flex:none;margin-top:2px}
+.trk{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.trk span{padding:6px 10px;border-radius:8px;font-size:14px;font-weight:600}
+.trk .y{background:var(--bad);color:var(--bg)}.trk .n{background:var(--pale);color:var(--soft);text-decoration:line-through}
+.people{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+.people span{width:22px;height:30px;border-radius:11px 11px 4px 4px}
+.pa{background:#1240e0}.pb{background:#ff8800}
+input[type=range]{width:100%;min-height:44px;padding:0;border:0;accent-color:var(--blue)}
+.cc{font:700 28px Gabarito,Figtree,sans-serif;color:var(--blue)}
+.lawq{display:grid;gap:10px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="building">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag">Computer science from scratch · Topic 25 of 25</div>
+<h1>Computers and society</h1>
+<p>The earlier topics asked "how does it work?". This one asks <b>"what does it do to people?"</b>. Computing has connected billions, made knowledge free, and saved lives. It has also created new ways to track, exclude, mislead and pollute. Every computer scientist makes choices that land on real people.</p>
+<p>Start with privacy. Press <b>Next step</b> to walk through an ordinary day and see the data trail it leaves.</p>
+</div>
+<div class="stage">
+<div class="trail" id="trail"></div>
+<div id="trailStep"></div>
+</div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#privacy">Privacy</a><a href="#cookies">Cookie choices</a><a href="#bias">Bias</a><a href="#ip">Copyright</a><a href="#law">The law</a><a href="#divide">Digital divide</a><a href="#planet">The planet</a><a href="#truth">Truth and trust</a><a href="#work">Work and wellbeing</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="privacy"><div class="in">
+<h2>Privacy: your data is valuable</h2>
+<div class="two">
+<div>
+<p><a class="term" href="#words" data-g="pii">Personal data</a> is anything that can identify you: your name, face, phone number, location, and also patterns like your shopping, searches and step count. Many free apps and websites are paid for by advertising, and adverts pay more when they're targeted, so there's a strong business reason to collect it.</p>
+<p>The surprising part is <b>combining</b>. Your postcode, birth date and gender each seem harmless. Together they can pinpoint one person in a crowd. A famous US study (Latanya Sweeney, 2000) estimated that ZIP code, birth date and sex alone uniquely identify about 87% of Americans. So "anonymous" data often isn't.</p>
+<p>Collected data can be breached (topic 17), sold to data brokers, used to set prices, or requested by governments. That's why privacy laws exist (below), and why it's worth thinking before you share.</p>
+</div>
+<div class="cards" style="margin-top:0">
+<div class="card"><h3>Check app permissions</h3><p>Does a torch app need your location and contacts? In your phone's settings, turn off what an app doesn't need.</p></div>
+<div class="card"><h3>Location and photos</h3><p>Photos can store where they were taken in their <b>metadata</b> (topic 5). Many apps strip it when posting, but not all.</p></div>
+<div class="card"><h3>Ask what's free</h3><p>"If you're not paying for the product, you may be the product." Not always true, but worth asking.</p></div>
+<div class="card"><h3>Use your rights</h3><p>In many places you can ask a company for a copy of your data, or to delete it.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="cookies"><div class="in">
+<h2>Cookie choices: what that banner really means</h2>
+<div class="two">
+<div>
+<p>Topic 13 showed how cookies keep you logged in. EU rules generally require sites to ask before setting cookies that aren't strictly necessary, which is why banners pop up everywhere. The UK now also allows some low-risk cookies without asking, such as simple visitor statistics, as long as the site explains them and lets you object (<a href="https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-exceptions/" target="_blank" rel="noopener">UK regulator's guidance</a>).</p>
+<ul>
+<li><b>Strictly necessary:</b> logins and baskets. These don't need consent.</li>
+<li><b>Preferences:</b> remembering your language or dark mode.</li>
+<li><b>Analytics:</b> counting visitors and which pages they use.</li>
+<li><b>Advertising:</b> often <a class="term" href="#words" data-g="tracker">third-party trackers</a> that recognise you across many sites to build an interest profile.</li>
+</ul>
+<p>Choose on the right and see which made-up trackers this pretend site would load. "Reject all" should be as easy as "Accept all"; regulators have fined sites that hid it.</p>
+</div>
+<div class="panel">
+<div class="consent" id="consent"></div>
+<div class="row" style="margin-top:10px"><button id="cAll">Accept all</button><button id="cNone">Reject all</button></div>
+<div class="trk" id="trk"></div>
+<p class="msg" id="cMsg"></p>
+<p class="muted">Tracker names are invented for this demo.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="bias"><div class="in">
+<h2>Bias: unfair patterns in, unfair decisions out</h2>
+<div class="two">
+<div>
+<p>Topic 21 showed that machine learning copies patterns from its training data. If past decisions were unfair, the model learns the unfairness and repeats it at scale, while looking neutral and scientific. This is <a class="term" href="#words" data-g="bias">algorithmic bias</a>.</p>
+<p>Real cases: Amazon dropped an experimental CV-screening tool by early 2017, as reported in 2018, after finding it marked down CVs that mentioned women's activities, because it learned from ten years of mostly male hires. A 2018 MIT study (Gender Shades) found commercial face-analysis systems made far more errors on darker-skinned women than lighter-skinned men.</p>
+<p>The demo is a simplified imitation. A company's past hires come from two equally skilled groups. Change how many past hires came from group A and see what a model that copies the past would recommend.</p>
+</div>
+<div class="panel">
+<label class="muted" for="bSlide">Past hires from group A: <b id="bShow"></b></label>
+<input type="range" id="bSlide" min="50" max="95" step="5" value="85">
+<p class="muted" style="margin-top:6px">Past hires (blue = A, orange = B):</p>
+<div class="people" id="bPast"></div>
+<p class="muted">Model's top 20 picks from a new pool that is 50/50 and equally skilled:</p>
+<div class="people" id="bNew"></div>
+<p class="msg" id="bMsg"></p>
+</div>
+</div>
+<div class="note"><b>What helps:</b> balanced and checked training data, testing results separately for each group, explaining how decisions are made, letting people appeal to a human, and diverse teams who spot problems early.</div>
+</div></section>
+
+<section class="band" id="ip"><div class="in">
+<h2>Copyright, licences and Creative Commons</h2>
+<div class="two">
+<div>
+<p><a class="term" href="#words" data-g="copyright">Copyright</a> protects creative work: writing, music, photos, films and code. In most countries it applies automatically the moment the work is made; no form or © symbol is needed. Finding something online doesn't make it free to reuse.</p>
+<p>A <a class="term" href="#words" data-g="licence">licence</a> is the creator's permission, with conditions. Software comes with licences too: the open-source ones in topic 19, like MIT (do almost anything, keep the credit) or GPL (share your changes under the same terms).</p>
+<p><b>Creative Commons</b> licences let creators share work easily. Answer the two questions to build one. Every CC licence requires credit (BY).</p>
+<div class="note"><b>Piracy</b> (copying paid films, music, games or software without permission) breaks copyright law, and pirated software is a common way to spread malware (topic 17).</div>
+</div>
+<div class="panel">
+<h3>Choose a Creative Commons licence</h3>
+<p style="margin:0 0 4px;font-weight:600">Allow others to change it (remix, adapt)?</p>
+<div class="row" id="ccMod"><button data-v="y">Yes</button><button data-v="sa">Yes, if they share alike</button><button data-v="n">No</button></div>
+<p style="margin:12px 0 4px;font-weight:600">Allow commercial use?</p>
+<div class="row" id="ccCom"><button data-v="y">Yes</button><button data-v="n">No</button></div>
+<div class="cc" id="ccOut" style="margin-top:14px"></div>
+<p class="msg" id="ccMsg"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="law"><div class="in">
+<h2>The law: legal or not?</h2>
+<p>Laws differ by country, but the main ideas are similar almost everywhere. Examples:</p>
+<div class="cards">
+<div class="card"><h3>Data protection</h3><p>The EU's <b>GDPR</b> (2018) and the UK GDPR with the Data Protection Act 2018 say personal data must be collected for a clear purpose, kept secure, not kept longer than needed, and that people can see, correct and often delete it. The US has no single national privacy law; states such as California (CCPA) have their own.</p></div>
+<div class="card"><h3>Computer misuse</h3><p>The UK's <b>Computer Misuse Act 1990</b> and the US <b>Computer Fraud and Abuse Act</b> (1986) make it a crime to access computers or data without permission, or to change or damage them. Guessing a friend's password "for a laugh" counts.</p></div>
+<div class="card"><h3>Copyright</h3><p>In the UK, the Copyright, Designs and Patents Act 1988; in the US, the Copyright Act and the DMCA. Copying protected work without permission is infringement.</p></div>
+<div class="card"><h3>AI rules</h3><p>The EU AI Act (2024) is a broad AI law arriving in stages. Some uses are already banned. The strict rules for high-risk uses, such as hiring, were delayed to December 2027 (<a href="https://ai-act-service-desk.ec.europa.eu/en/ai-act/eu-ai-act-implementation-timeline" target="_blank" rel="noopener">EU timeline</a>). Other countries are writing their own.</p></div>
+</div>
+<h3 style="margin-top:22px">Legal or not?</h3>
+<div class="lawq" id="lawq"></div>
+<p class="muted">General information, not legal advice. Details vary by country.</p>
+</div></section>
+
+<section class="band" id="divide"><div class="in">
+<h2>The digital divide</h2>
+<div class="two">
+<div>
+<p>The <a class="term" href="#words" data-g="divide">digital divide</a> is the gap between people who have good internet access, devices and skills, and those who don't. It matters more each year as jobs, banking, school and healthcare move online.</p>
+<p>The gaps run between rich and poor countries, cities and countryside, young and old, and often between men and women. Cost, coverage, disability and digital skills all play a part. Accessible design (topic 13), cheaper devices, public Wi-Fi and free training help close it.</p>
+</div>
+<div>
+<div class="bars">
+<div class="bar"><b>Online</b><div class="track"><div class="fill" style="width:76%"></div><em>about 6.3 billion people</em></div></div>
+<div class="bar"><b>Offline</b><div class="track"><div class="fill" style="width:24%;background:var(--bad)"></div><em>about 2 billion people</em></div></div>
+</div>
+<p class="src">Source: <a href="https://www.itu.int/en/mediacentre/Pages/PR-2026-11-03-Facts-and-Figures.aspx">ITU Facts and Figures 2026</a>, estimates for 2026.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="planet"><div class="in">
+<h2>The planet: energy and e-waste</h2>
+<div class="two">
+<div>
+<p>Computing feels weightless, but it runs on physical things. Data centres (topic 16) need electricity and often water for cooling, and AI is making demand grow fast. Devices need mined metals and usually last only a few years.</p>
+<p><a class="term" href="#words" data-g="ewaste">E-waste</a> (thrown-away electronics) contains valuable metals and also toxic ones like lead and mercury. Much of it ends up dumped or burned, sometimes shipped to poorer countries.</p>
+<p><b>What helps:</b> keep devices longer, repair them, buy refurbished, recycle through proper schemes, and wipe your data before passing devices on.</p>
+</div>
+<div class="big">
+<div><b>62 million t</b><span>e-waste produced worldwide in 2022</span></div>
+<div><b>22.3%</b><span>of it documented as properly collected and recycled</span></div>
+<div><b>485 TWh</b><span>used by data centres in 2025</span></div>
+<div><b>~950 TWh</b><span>IEA projection for data centres by 2030</span></div>
+</div>
+</div>
+<p class="src">Sources: <a href="https://unitar.org/about/news-stories/press/global-e-waste-monitor-2024-electronic-waste-rising-five-times-faster-documented-e-waste-recycling">Global E-waste Monitor 2024 (UNITAR/ITU)</a>; <a href="https://www.iea.org/reports/energy-and-ai/executive-summary">IEA, Energy and AI (2025)</a>.</p>
+</div></section>
+
+<section class="band" id="truth"><div class="in">
+<h2>Truth and trust online</h2>
+<div class="cards">
+<div class="card"><h3>Misinformation</h3><p>False information spreads fast, partly because surprising and angry posts get more shares, and recommendation algorithms reward engagement.</p></div>
+<div class="card"><h3>Filter bubbles</h3><p>Feeds tuned to what you already like can mean you mostly see views you agree with.</p></div>
+<div class="card"><h3>Deepfakes</h3><p>AI can fake realistic voices, photos and videos (topic 21). Check the source, look for other reports, and be wary of urgent requests, even in a familiar voice.</p></div>
+<div class="card"><h3>Check before sharing</h3><p>Who made it? Who else reports it? When was it made? What's the evidence? A quick search often reveals a hoax.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="work"><div class="in">
+<h2>Work, wellbeing and responsibility</h2>
+<div class="two">
+<div>
+<ul>
+<li><b>Automation</b> replaces some tasks and creates new jobs. Who benefits, and who needs retraining, are social choices, not just technical ones.</li>
+<li><b>Attention:</b> many apps are designed to keep you scrolling (endless feeds, streaks, notifications). Tools like screen-time limits and turning off notifications give you back control.</li>
+<li><b>Crowdsourcing</b> lets huge groups build things together, like Wikipedia, open-source software (topic 19) and citizen science.</li>
+<li><b>Accessibility</b> (topic 13) is an ethical choice too: technology can include or exclude disabled people.</li>
+</ul>
+</div>
+<div class="note" style="margin-top:0"><b>Professional ethics.</b> Computing bodies such as the ACM and the BCS publish codes of conduct. Their core ideas: avoid harm, be honest about what a system can and can't do, respect privacy, give credit, and speak up when something is unsafe. A useful habit for any project: before building, ask "who could this hurt, and how?"</div>
+</div>
+</div></section>
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"21-society.html",
+gl:[
+ ["pii","Personal data","Any information that could identify a living person, alone or combined with other data.","Clues that point to who you are.","Name, face, location, ID numbers, browsing patterns."],
+ ["privacy","Privacy","Your right to control who knows what about you.","Curtains on your windows.","Choosing what an app can access."],
+ ["tracker","Third-party tracker","Code from another company, embedded in many sites, that recognises you across them.","Someone following you from shop to shop with a notebook.","Advertising cookies and pixels."],
+ ["consent","Consent","Freely given permission, after being told clearly what you're agreeing to.","Saying yes after reading the menu.","Choosing \"Accept analytics\" in a cookie banner."],
+ ["bias","Algorithmic bias","When a computer system produces unfair results for some groups, often learned from skewed data.","A judge who only ever studied one kind of case.","A hiring tool that marks down some applicants."],
+ ["copyright","Copyright","The legal right of a creator to control copying of their work. Usually automatic.","A \"do not copy\" label that comes with every creation.","Songs, photos, books, code."],
+ ["licence","Licence","Permission from the owner to use something, with conditions.","A library card's rules.","MIT, GPL, Creative Commons BY."],
+ ["cc","Creative Commons","Ready-made licences that let creators share work with chosen conditions.","A sign saying \"free to use, just credit me\".","CC BY, CC BY-NC-SA."],
+ ["gdpr","GDPR","The EU's General Data Protection Regulation (2018) on how personal data must be handled. The UK has its own version.","A rulebook for anyone holding your data.","Right to see and delete your data."],
+ ["divide","Digital divide","The gap between people with good access to technology and skills, and people without.","Some homes on the bus route, some miles from a stop.","About 2 billion people offline in 2026."],
+ ["ewaste","E-waste","Discarded electrical and electronic equipment.","A drawer of old phones, worldwide.","62 million tonnes in 2022."],
+ ["misinfo","Misinformation","False or misleading information, shared whether or not people know it's false. Deliberate lies are disinformation.","A rumour that spreads round the playground.","Fake health cures, doctored photos."],
+ ["deepfake","Deepfake","Realistic fake video, audio or images made with AI.","A perfect impersonator.","A fake voice call from a \"relative\"."]
+],
+quiz:[
+["Why can \"anonymous\" data still identify people?",["It can't","Combining a few harmless details can single out one person","Computers guess names","Anonymous data is illegal"],1,"Postcode, birth date and sex can be enough together. One US study estimated they single out most Americans."],
+["Which cookies don't need your consent under EU rules?",["Advertising","Analytics","Strictly necessary ones, like keeping you logged in","All of them"],2,"The rest need you to opt in."],
+["A model is trained on past hiring that favoured one group. What's likely?",["It becomes fair automatically","It copies the unfair pattern","It refuses to work","It hires randomly"],1,"Biased data in, biased decisions out."],
+["You find a photo online with no © symbol. Can you freely reuse it?",["Yes, no symbol means free","Not necessarily: copyright is usually automatic","Only on weekends","Only if it's small"],1,"Look for a licence, or ask permission."],
+["What does every Creative Commons licence require?",["Payment","Giving credit to the creator (BY)","No changes","Non-commercial use only"],1,"Attribution is in all of them."],
+["Logging into a friend's account without permission is...",["Fine if you don't change anything","Likely a crime under computer misuse laws","Only rude","Legal in the UK"],1,"Unauthorised access itself is the offence."],
+["About how many people were offline worldwide in 2026 (ITU estimate)?",["20 million","2 billion","6.3 billion","Nobody"],1,"Roughly a quarter of the world."],
+["What share of 2022's e-waste was documented as properly recycled?",["About 22%","About 75%","100%","0%"],0,"62 million tonnes produced; 22.3% documented as recycled."],
+["What is a deepfake?",["A fake password","Realistic fake media made with AI","A deep-sea cable","A type of cookie"],1,"Verify through another channel."],
+["Which law gives people in the EU the right to see the personal data a company holds about them?",["GDPR","Computer Misuse Act","Copyright Act","DMCA"],0,"Known as a subject access request."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,st,stepper}=SITE;const P=st.p;
+/* data trail */
+const DT=[["7:00","Alarm and phone unlock","Your phone logs when you wake and pick it up."],["7:30","Fitness app","Heart rate, sleep, steps, sometimes location."],["8:15","Bus card tap","Where and when you travelled."],["9:00","Search: \"headache won't go away\"","Search history can hint at health."],["12:30","Card payment for lunch","Where you ate, what you spent."],["13:00","Social media scroll","What you paused on, liked and shared, and for how long."],["18:00","Online shopping","What you browsed but didn't buy. Adverts may follow you."],["22:00","Streaming a film","What you watch, when, and whether you finished it."]];
+const TS=DT.map((d,i)=>({t:`<b>${d[0]}</b>: ${d[2]}${i==DT.length-1?" Each piece seems small. Joined up, they describe your health, money, habits and movements.":""}`}));
+stepper("trailStep",TS,(k,i)=>{$("trail").innerHTML=DT.map((d,j)=>`<div class="${j<=i?"on":""}"><b>${d[0]}</b><span>${d[1]}<i>${d[2]}</i></span></div>`).join("")},{auto:true});
+
+/* consent */
+const CAT=[["nec","Strictly necessary","Login, basket, security. Always on.",["SessionKeeper"]],["pref","Preferences","Language, dark mode.",["ThemeSaver"]],["ana","Analytics","Visitor counts and page use.",["CountlyStats"]],["ads","Advertising","Interest profiles across sites.",["AdTrail","ProfileMax","RetargetPro","BidBridge"]]];
+function consent(){P.c=P.c||{nec:1};$("consent").innerHTML=CAT.map(c=>`<label><input type="checkbox" data-c="${c[0]}" ${P.c[c[0]]?"checked":""} ${c[0]=="nec"?"disabled":""}><div>${c[1]}<span>${c[2]}</span></div></label>`).join("");
+ $("trk").innerHTML=CAT.flatMap(c=>c[3].map(t=>`<span class="${P.c[c[0]]?"y":"n"}">${t}</span>`)).join("");
+ const n=CAT.filter(c=>P.c[c[0]]).reduce((a,c)=>a+c[3].length,0);$("cMsg").textContent=`${n} tracker${n>1?"s":""} loaded.${P.c.ads?" Advertising trackers can share what you do here with other sites.":" No cross-site advertising trackers."}`}
+$("consent").addEventListener("change",e=>{const c=e.target.dataset.c;if(c){P.c[c]=e.target.checked?1:0;consent()}});
+$("cAll").addEventListener("click",()=>{P.c={nec:1,pref:1,ana:1,ads:1};consent()});
+$("cNone").addEventListener("click",()=>{P.c={nec:1};consent()});
+
+/* bias */
+function bias(){const a=+$("bSlide").value;P.b=a;$("bShow").textContent=a+"%";
+ const past=Array.from({length:40},(_,i)=>i<Math.round(a/100*40)?"pa":"pb");$("bPast").innerHTML=past.map(c=>`<span class="${c}"></span>`).join("");
+ const picksA=Math.round(20*a/100);$("bNew").innerHTML=Array.from({length:20},(_,i)=>`<span class="${i<picksA?"pa":"pb"}"></span>`).join("");
+ $("bMsg").innerHTML=a==50?'<span class="ok">Balanced history, balanced picks.</span> Equal skill, equal chances.':`<span class="no">${picksA} of 20 picks are from group A</span>, though both groups are equally skilled. The model learned "people like past hires", not "people who'd do the job well".`}
+$("bSlide").addEventListener("input",bias);
+
+/* CC chooser */
+function cc(){P.cc=P.cc||{m:"y",c:"y"};const {m,c}=P.cc;["ccMod","ccCom"].forEach((id,k)=>document.querySelectorAll(`#${id} button`).forEach(b=>b.classList.toggle("on",b.dataset.v==(k?c:m))));
+ const code="CC BY"+(c=="n"?"-NC":"")+(m=="sa"?"-SA":m=="n"?"-ND":"");
+ const parts=["BY: give credit to the creator."];if(c=="n")parts.push("NC: no commercial use.");if(m=="sa")parts.push("SA: share changes under the same licence.");if(m=="n")parts.push("ND: no changed versions may be shared.");
+ $("ccOut").textContent=code;$("ccMsg").textContent=parts.join(" ")+(code=="CC BY"?" The most open option; Wikipedia's images often use CC BY or CC BY-SA.":"")}
+$("ccMod").addEventListener("click",e=>{const b=e.target.closest("button");if(b){P.cc.m=b.dataset.v;cc()}});
+$("ccCom").addEventListener("click",e=>{const b=e.target.closest("button");if(b){P.cc.c=b.dataset.v;cc()}});
+
+/* law game */
+const LQ=[["Sam guesses a classmate's password and reads their messages, but changes nothing.",0,"Not legal. Accessing a computer or account without permission is an offence in itself under laws like the UK Computer Misuse Act."],["A company keeps customers' data in a secure system and deletes it when it's no longer needed.",1,"Legal, and good practice. Security and not keeping data too long are core GDPR principles."],["Someone uploads a whole new film to a video site without permission.",0,"Not legal. Copyright infringement."],["A blogger uses a CC BY photo and credits the photographer.",1,"Legal. The licence allows it, as long as credit is given."],["A shop emails all customers' addresses to a marketing firm without telling them.",0,"Very likely unlawful under data protection law: no clear purpose or permission, and personal data shared without a lawful basis."],["A security researcher tests a company's systems with the company's written permission.",1,"Legal. Permission makes it authorised testing (\"penetration testing\")."]];
+function law(){P.law=P.law||{};$("lawq").innerHTML=LQ.map((q,i)=>{const a=P.law[i];return `<div class="q"><h3>${q[0]}</h3><div class="row"><button data-l="${i}" data-o="1" ${a!==undefined?"disabled":""} class="${a!==undefined&&q[1]==1?"on":""}">Legal</button><button data-l="${i}" data-o="0" ${a!==undefined?"disabled":""} class="${a!==undefined&&q[1]==0?"on":""}">Not legal</button></div>${a!==undefined?`<p class="why"><b class="${a==q[1]?"ok":"no"}">${a==q[1]?"Right.":"Not quite."}</b> ${q[2]}</p>`:""}</div>`}).join("")}
+$("lawq").addEventListener("click",e=>{const b=e.target.closest("button[data-l]");if(!b)return;P.law[b.dataset.l]=+b.dataset.o;law()});
+
+SITE.boot(()=>{consent();$("bSlide").value=P.b||85;bias();cc();law()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

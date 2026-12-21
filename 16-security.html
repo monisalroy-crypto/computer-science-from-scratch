@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security</title>
+<meta name="claude:search" content="Topic 17 of a beginner computer science course on computer security, with a plain-language glossary. You test how long a password would take to guess, scramble messages with a Caesar cipher, watch a tiny change transform a SHA-256 hash, follow how public and private keys lock messages, hunt for red flags in a sample phishing email, and see how two-step login stops a stolen password, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.meter{height:18px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0}
+.meter div{height:100%;transition:width .3s,background .3s}
+.crack{font:700 clamp(26px,5vw,40px) Gabarito,Figtree,sans-serif}
+.stage .crack{color:#fff}
+.hash{font:14px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;background:#0b0c10;color:#9be38f;border-radius:10px;padding:10px;min-height:3.4em}
+.hash b{color:#ff9e7a;font-weight:400}
+.mail{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:16px;font-size:15px}
+.mail .flag{cursor:pointer;border-bottom:2px dashed var(--soft);padding:1px 2px;border-radius:4px}
+.mail .flag.found{background:var(--hi);color:#0b0d14;border-bottom-color:transparent}
+.mail .hd{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px;display:grid;gap:2px}
+.mailbtn{display:inline-block;background:#1240e0;color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;margin:6px 0}
+.caesar{font:700 clamp(18px,3.5vw,26px) "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.wheel{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;font:600 13px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;text-align:center;margin:10px 0}
+.wheel span{padding:3px 0;border-radius:4px;background:var(--pale)}
+.wheel span i{display:block;font-style:normal;color:var(--blue)}
+.keys{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;font-weight:600;min-height:120px}
+.keys .who{border:2px solid var(--edge);border-radius:14px;padding:12px 16px;text-align:center;background:var(--card);min-width:120px}
+.keys .box{padding:10px 14px;border-radius:10px;background:var(--hi);color:#0b0d14}
+.keys .box.locked{background:var(--bad);color:var(--bg)}
+.keys .k{padding:6px 10px;border-radius:8px;font-size:14px}
+.kpub{background:#9be38f;color:#0b0d14}.kpriv{background:#ff9e7a;color:#0b0d14}
+.chain{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.chain div{border:1px solid var(--line);border-radius:10px;padding:8px 4px;text-align:center;font:600 13px/1.25 Figtree,sans-serif;background:var(--card)}
+.chain div.on{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+.chain div.done{background:var(--pale)}
+@media(max-width:600px){.chain{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:15px;border-bottom:1px solid var(--line);padding:6px 0}
+.pk .v{font-weight:700;padding:3px 8px;border-radius:6px;font-size:13px}
+.pk .v.in{background:#d8f5dc;color:#0b6b22}.pk .v.out{background:#fde0dc;color:#a3200f}
+.chk{display:flex;gap:10px;align-items:center;font-weight:600;margin:4px 0}
+.chk input{width:24px;min-height:24px;flex:none}
+.logs{font:13px/1.5 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:#0b0c10;color:#d6dbe8;border-radius:10px;padding:8px;overflow-x:auto}
+.logs button{all:unset;display:block;cursor:pointer;padding:4px 6px;border-radius:6px;white-space:pre;min-height:0}
+.logs button:focus-visible{outline:2px solid #9bb3ff}
+.logs button.sel{background:#3a2a00;color:#ffd166}
+.logs button.hit{background:#5c1a12;color:#ffb4a6}
+.logs button.miss{outline:2px dashed #ff9e7a}
+.layers{display:grid;gap:6px}
+.atk{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0;font-size:15px}
+.xsspv{border:2px dashed var(--line);border-radius:10px;padding:10px;min-height:3em;overflow-wrap:anywhere;background:var(--card)}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="connected">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag">Computer science from scratch · Topic 17 of 25</div>
+<h1>Security</h1>
+<p><b>Computer security</b> means keeping data and systems safe from people who shouldn't read, change or break them. It's built on three goals, often called the <b>CIA triad</b>: <b>C</b>onfidentiality (only the right people can see it), <b>I</b>ntegrity (nobody can secretly change it), and <b>A</b>vailability (it works when you need it).</p>
+<p>Most real attacks don't start with genius hacking. They start with a weak password or a convincing fake email. Type a password to see how long a computer would take to guess it.</p>
+</div>
+<div class="stage">
+<label for="pw" style="color:#dfe6ff;font-weight:600">Try a password (it never leaves this page)</label>
+<input id="pw" type="text" value="sunshine1" autocomplete="off" spellcheck="false" style="width:100%;margin-top:6px">
+<div class="meter"><div id="pwBar"></div></div>
+<div class="crack" id="pwTime"></div>
+<p id="pwWhy" style="color:#dfe6ff;margin-top:6px"></p>
+<p class="muted" style="color:#c4d1ff">A rough estimate, assuming an attacker with a stolen password file who can try 10 billion guesses a second. Don't type a password you really use.</p>
+</div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#threats">Threats</a><a href="#malware-types">Malware</a><a href="#chain">Attack chain</a><a href="#passwords">Passwords</a><a href="#mfa">Two-step login</a><a href="#hashing">Hashing</a><a href="#crypto">Encryption</a><a href="#keys">Public keys</a><a href="#network-sec">Network</a><a href="#phish">Spot the scam</a><a href="#coders">For coders</a><a href="#web-attacks">Web attacks</a><a href="#defence">Defence in depth</a><a href="#soc">Defenders</a><a href="#cases">Real attacks</a><a href="#careers">Careers</a><a href="#habits">Safe habits</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="threats"><div class="in">
+<h2>The most common threats</h2>
+<div class="cards">
+<div class="card"><h3>Phishing</h3><p>Fake emails, texts or calls pretending to be your bank, a delivery firm or your boss, to trick you into typing a password or paying money.</p><p class="eg">One of the most common ways attacks begin.</p></div>
+<div class="card"><h3>Malware</h3><p>"Malicious software": any program built to do harm. Viruses, spyware that watches you, and trojans that pretend to be something useful.</p><p class="eg">Often hidden in pirated apps or email attachments.</p></div>
+<div class="card"><h3>Ransomware</h3><p>Malware that encrypts your files, then demands payment for the key. Hospitals, councils and companies have been shut down by it.</p><p class="eg">Offline backups let you recover your files. They don't stop thieves publishing what they stole.</p></div>
+<div class="card"><h3>Password attacks</h3><p>Trying common passwords, or reusing passwords leaked from another site. If you use one password everywhere, one leak opens everything.</p><p class="eg">Called credential stuffing.</p></div>
+<div class="card"><h3>Unpatched software</h3><p>Known bugs (vulnerabilities) that attackers use before people install the fix. Updates close these holes.</p><p class="eg">Why your phone keeps asking to update.</p></div>
+<div class="card"><h3>Social engineering</h3><p>Manipulating people rather than computers: urgency, fear, flattery or pretending to be IT support.</p><p class="eg">"Your account will be closed in 1 hour!"</p></div>
+</div>
+</div></section>
+
+<section class="band" id="malware-types"><div class="in">
+<h2>The malware family</h2>
+<p><a class="term" data-g="malware">Malware</a> comes in a few main kinds. Knowing the names helps you understand the news.</p>
+<div class="cards">
+<div class="card"><h3>Virus</h3><p>Attaches itself to a normal file or program and spreads when that file is opened or shared.</p><p class="eg">Needs a person to run it.</p></div>
+<div class="card"><h3>Worm</h3><p>Spreads by itself from computer to computer across a network, using a vulnerability. No clicking needed.</p><p class="eg">WannaCry (below) was a worm.</p></div>
+<div class="card"><h3>Trojan</h3><p>Pretends to be something useful, like a free game or a "cracked" app, but hides harmful code inside.</p><p class="eg">Named after the wooden horse.</p></div>
+<div class="card"><h3>Ransomware</h3><p>Encrypts your files and demands payment. Many gangs now also steal the data first and threaten to publish it.</p><p class="eg">"Double extortion".</p></div>
+<div class="card"><h3>Spyware and keyloggers</h3><p>Secretly watch what you do. A keylogger records every key you press, including passwords.</p><p class="eg">Two-step login limits the damage.</p></div>
+<div class="card"><h3>Botnet</h3><p>Thousands of infected devices (often cheap cameras and routers) controlled together by one attacker.</p><p class="eg">Used for DDoS floods and spam.</p></div>
+<div class="card"><h3>Rootkit</h3><p>Hides deep inside the operating system (topic 6) so normal tools can't see it.</p><p class="eg">Often needs a full wipe to remove.</p></div>
+<div class="card"><h3>Zero-day</h3><p>Not a kind of malware but a kind of hole: a vulnerability the maker doesn't know about yet, so no patch exists. They're rare and valuable.</p><p class="eg">"Zero days" to fix it before it's used.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="chain"><div class="in">
+<h2>How an attack unfolds, step by step</h2>
+<div class="two">
+<div>
+<p>Big attacks are rarely one clever trick. They're a chain of small steps. Security teams use models like the <b>Cyber Kill Chain</b> (from Lockheed Martin) and <b>MITRE ATT&amp;CK</b> (a huge public catalogue of real attacker techniques) to describe them.</p>
+<p>The good news: defenders only need to break <b>one link</b> to stop the attack. Step through a typical ransomware attack on a company, and see where it could have been stopped.</p>
+</div>
+<div class="panel">
+<div class="chain" id="acPic"></div>
+<div id="acStep"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="passwords"><div class="in">
+<h2>Passwords: length beats cleverness</h2>
+<div class="two">
+<div>
+<p>Each extra character multiplies the number of possible passwords. With 26 lowercase letters, 8 characters gives 26⁸ ≈ 209 billion combinations; 16 characters gives about 4 × 10²² — roughly 200 billion times more.</p>
+<p>But attackers don't guess randomly first. They try leaked password lists, dictionary words, names, and common tricks like swapping <code>a</code> for <code>@</code> or adding <code>1!</code> at the end. So <code>P@ssw0rd1!</code> looks complex but falls fast.</p>
+<p>Good advice from security agencies such as the UK's NCSC and the US NIST:</p>
+<ul>
+<li>Use <b>long</b> passwords. Several random words are easy to remember and strong: the UK's NCSC suggests at least three, and more is stronger, for example <code>lamp-ocean-velvet-crumb-harbor</code>.</li>
+<li>Use a <b>different</b> password for every account.</li>
+<li>Use a <a class="term" href="#words" data-g="pm">password manager</a> to remember them all.</li>
+<li>Turn on <b>two-step login</b> wherever you can.</li>
+</ul>
+</div>
+<div class="panel">
+<h3>Compare</h3>
+<div class="bars" id="pwBars"></div>
+<p class="muted">Same estimate as the top of the page: an offline attacker with very fast hardware. Real sites that use slow password hashing (see below) make every time much longer, and sites that limit login attempts make online guessing far slower still. Random passwords like the last one are best kept in a password manager.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="mfa"><div class="in">
+<h2>Two-step login stops stolen passwords</h2>
+<div class="two">
+<div>
+<p><a class="term" href="#words" data-g="mfa">Multi-factor authentication</a> (MFA, or two-step verification) asks for two different kinds of proof:</p>
+<ul>
+<li>Something you <b>know</b>: a password or PIN.</li>
+<li>Something you <b>have</b>: your phone (a code or a tap to approve) or a security key.</li>
+<li>Something you <b>are</b>: a fingerprint or face.</li>
+</ul>
+<p>Even if a scammer steals your password, they don't have your phone. Codes from an authenticator app or a security key are safer than codes by text message, which can be intercepted by tricking a phone company into moving your number.</p>
+<p><b>Passkeys</b> are safer still. Choose one wherever a site offers it, and use a password manager plus two-step login everywhere else. With a passkey, your device holds a secret key and proves who you are with your fingerprint, face or PIN, with no password to steal or type into a fake site. The UK's National Cyber Security Centre <a href="https://www.ncsc.gov.uk/news/ncsc-leave-passwords-in-the-past-passkeys-are-the-future?pubDate=20260423" target="_blank" rel="noopener">recommends passkeys first</a> (April 2026).</p>
+</div>
+<div class="panel">
+<h3>A scammer has your password</h3>
+<label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" id="mfaOn" style="width:24px;min-height:24px"> Two-step login turned on</label>
+<div class="row" style="margin-top:10px"><button class="primary" id="mfaTry">Scammer tries to log in</button></div>
+<ol id="mfaLog" style="margin-top:12px"></ol>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="hashing"><div class="in">
+<h2>Hashing: how sites store your password without knowing it</h2>
+<div class="two">
+<div>
+<p>A well-built website never stores your actual password. It stores a <a class="term" href="#words" data-g="hash">hash</a>: the output of a one-way maths function. The same input always gives the same hash, but you can't run it backwards.</p>
+<p>When you log in, the site hashes what you typed and compares the two hashes. If the database is stolen, attackers get hashes, not passwords. Sites also add a random <b>salt</b> to each password before hashing, and use deliberately slow hash functions (like bcrypt or Argon2) so guessing takes far longer.</p>
+<p>Try it with SHA-256, a real hash function. Change just one letter and the whole hash changes.</p>
+</div>
+<div class="panel">
+<label for="hIn" class="muted">Text to hash</label>
+<input id="hIn" value="hello" style="width:100%" spellcheck="false">
+<p class="muted" style="margin-top:10px">SHA-256 hash (64 hexadecimal characters = 256 bits). Characters that changed since your last edit are in orange.</p>
+<div class="hash" id="hOut" aria-live="polite"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="crypto"><div class="in">
+<h2>Encryption: scrambling so only the right person can read</h2>
+<div class="two">
+<div>
+<p><a class="term" href="#words" data-g="enc">Encryption</a> turns readable text (plaintext) into scrambled text (ciphertext) using a <a class="term" href="#words" data-g="key">key</a>. With the key you can turn it back. Unlike hashing, it's two-way.</p>
+<p>One of the oldest examples is the <b>Caesar cipher</b>, named after Julius Caesar: shift every letter along the alphabet by a fixed number. The key is that number. It's hopeless today: there are only 25 keys to try. Modern encryption like AES uses keys of 128 or 256 bits, so there are about 3 × 10³⁸ or more possible keys. Trying them all is far beyond any computer.</p>
+<p>This is <b>symmetric</b> encryption: the same key locks and unlocks. Fast, but how do you share the key safely with someone far away? That's the next section.</p>
+</div>
+<div class="panel">
+<label for="cIn" class="muted">Message</label>
+<input id="cIn" value="MEET AT NOON" style="width:100%">
+<label for="cKey" class="muted" style="display:block;margin-top:10px">Shift (the key): <b id="cKeyShow"></b></label>
+<input id="cKey" type="range" min="1" max="25" value="3" style="width:100%;min-height:44px;padding:0;border:0;accent-color:var(--blue)">
+<div class="wheel" id="wheel"></div>
+<p class="muted">Encrypted:</p>
+<div class="caesar" id="cOut"></div>
+<div class="row" style="margin-top:10px"><button id="cBreak">Break it by trying every key</button></div>
+<div id="cBrute" style="font:14px/1.6 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;margin-top:8px;max-height:260px;overflow:auto"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="keys"><div class="in">
+<h2>Public and private keys: the padlock trick</h2>
+<div class="two">
+<div>
+<p><b>Asymmetric</b> (public-key) encryption uses a pair of keys that work together:</p>
+<ul>
+<li>A <b>public key</b> you can give to anyone. It's like an open padlock: anyone can snap it shut.</li>
+<li>A <b>private key</b> you never share. It's the only key that opens that padlock.</li>
+</ul>
+<p>This solves the sharing problem. Every time you visit an HTTPS site (topic 12), your browser uses public-key maths to agree a fresh secret key with the server, then both switch to fast symmetric encryption for the rest of the visit. A <b>certificate</b> proves the public key really belongs to that website.</p>
+<p>Private keys can also make <b>digital signatures</b>: proof a message or app update truly came from its author and wasn't changed.</p>
+</div>
+<div class="panel">
+<div class="keys" id="kPic"></div>
+<div id="kStep"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="network-sec"><div class="in">
+<h2>Guarding the network</h2>
+<div class="two">
+<div>
+<p>Every service on a computer listens on a numbered <b>port</b>, like flats in a building: websites on 443 (HTTPS) and 80 (HTTP), remote login (SSH) on 22, Windows Remote Desktop on 3389, databases on ports like 5432.</p>
+<p>A <a class="term" data-g="firewall">firewall</a> decides which ports the outside world can reach. The safe default is <b>deny everything, then allow only what's needed</b>. Each open port is part of the <a class="term" data-g="surface">attack surface</a>.</p>
+<p><b>Try it:</b> you run a public website. Choose which ports to open to the internet, then let the traffic in.</p>
+</div>
+<div class="panel">
+<div id="fwRules"></div>
+<div class="row" style="margin-top:8px"><button class="primary" id="fwGo">Let traffic in</button></div>
+<div id="fwOut" style="margin-top:8px"></div>
+<p class="msg" id="fwMsg" aria-live="polite"></p>
+</div>
+</div>
+<div class="cards">
+<div class="card"><h3>The HTTPS padlock</h3><p>Some browsers show a padlock; Chrome now shows a <a href="https://9to5google.com/2023/05/02/chrome-https-lock-icon/" target="_blank" rel="noopener">settings icon</a> instead. Either way, HTTPS means the connection is encrypted and the site has a valid <a class="term" data-g="cert">certificate</a> for that address. It does <b>not</b> mean the site is honest: scam sites get certificates too. Check the address itself.</p></div>
+<div class="card"><h3>VPN</h3><p>A <a class="term" data-g="vpn">VPN</a> wraps your traffic in an encrypted tunnel to another server. Companies use VPNs so staff can reach internal systems from home. A VPN hides your traffic from the local Wi-Fi, but the VPN company can see where you go.</p></div>
+<div class="card"><h3>Public Wi-Fi</h3><p>On a café network, others may be able to see unencrypted traffic, or run a fake hotspot with the same name. HTTPS protects most of what you do. Avoid typing passwords on any site without it.</p></div>
+<div class="card"><h3>Segmentation</h3><p>Splitting a network into separate zones, so the guest Wi-Fi, office laptops and payment machines can't freely reach each other. An intruder in one zone is boxed in.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="phish"><div class="in">
+<h2>Spot the scam: find the 6 red flags</h2>
+<p>This is a made-up phishing email. Tap anything suspicious. Found: <b id="phCount">0</b> of 6.</p>
+<div class="two">
+<div class="mail" id="mail">
+<div class="hd">
+<div><b>From:</b> <span class="flag" data-f="0">Your Bank Security &lt;alerts@yourbank-secure-login.co&gt;</span></div>
+<div><b>Subject:</b> <span class="flag" data-f="1">URGENT: Account suspended within 24 hours!!</span></div>
+</div>
+<p><span class="flag" data-f="2">Dear Customer,</span></p>
+<p>We detected unusual activity on your account. <span class="flag" data-f="3">If you do not verify your details immediately, your account will be permanently closed.</span></p>
+<p>Please confirm your identity <span class="flag" data-f="4">including your full card number and PIN</span> using the secure link below:</p>
+<p><span class="flag mailbtn" data-f="5">Verify my account</span></p>
+<p class="muted">(Link goes to: http://yourbank.account-verify.example.ru/login)</p>
+<p>Thank you,<br>Customer Safety Team</p>
+</div>
+<div><p class="msg" id="phMsg" aria-live="polite">Tap the parts that look wrong.</p>
+<div class="note"><b>The golden rule.</b> If a message pushes you to act fast, don't click its link. Go to the company's app or type its web address yourself, or call the number on the back of your card. Real banks never ask for your full PIN or password.</div></div>
+</div>
+</div></section>
+
+<section class="band pale" id="coders"><div class="in">
+<h2>Security for people who build software</h2>
+<div class="cards">
+<div class="card"><h3>Never trust input</h3><p>Anything typed by a user or sent by another program could be an attack. Check it (topic 10: validation).</p></div>
+<div class="card"><h3>SQL injection</h3><p>If an app glues user text straight into a SQL query (topic 15), a typed <code>' OR '1'='1</code> can change the query's meaning. The fix is <b>parameterised queries</b>, which keep data and commands separate.</p></div>
+<div class="card"><h3>Least privilege</h3><p>Give each person and program only the access it needs, nothing more. A leaked low-level account then does little harm.</p></div>
+<div class="card"><h3>Keep secrets out of code</h3><p>Passwords and API keys pasted into code end up shared by accident. Store them in a secrets manager.</p></div>
+<div class="card"><h3>Patch quickly</h3><p>Libraries you use (topic 9) get security fixes. Update them, or you inherit their holes.</p></div>
+<div class="card"><h3>Backups</h3><p>Keep copies, including one offline, and test that you can restore them. This is how you recover from ransomware, though it can't stop thieves publishing what they copied.</p></div>
+<div class="card"><h3>Buffer overflow</h3><p>In languages like C, a program sets aside a fixed-size space in memory. If it copies in more data than fits without checking, the extra spills into neighbouring memory and can overwrite other data or even instructions. Attackers craft input to take control this way. Checking lengths, and memory-safe languages like Rust, Java and Python, prevent it.</p></div>
+<div class="card"><h3>Denial of service (DoS)</h3><p>Flooding a website with so much traffic that real users can't get through. Done from thousands of hijacked devices at once, it's a <b>DDoS</b>. CDNs and filtering services (topic 16) absorb and block the flood.</p></div>
+</div>
+<h3 style="margin-top:24px">Try it: SQL injection</h3>
+<div class="two">
+<div>
+<p>A careless login check builds its SQL (topic 15) by gluing in whatever the user typed:</p>
+<pre>query = <span class="s">"SELECT * FROM users WHERE name = '"</span> + name + <span class="s">"' AND password = '"</span> + pw + <span class="s">"'"</span></pre>
+<p>Type an ordinary name and password, then try the password <code>' OR '1'='1</code> and see what query the database actually receives. Then switch to the safe version.</p>
+<p>The safe version uses a <b>parameterised query</b>: the SQL and the user's text are sent separately, so the text can never become part of the command.</p>
+</div>
+<div class="panel">
+<div class="row"><input id="sqName" value="ana" aria-label="Username" style="width:8em" autocomplete="off"><input id="sqPw" value="' OR '1'='1" aria-label="Password field (demo)" style="width:11em" autocomplete="off"></div>
+<label style="display:flex;gap:10px;align-items:center;font-weight:600;margin-top:10px"><input type="checkbox" id="sqSafe" style="width:24px;min-height:24px"> Use a parameterised query (safe)</label>
+<div class="row" style="margin-top:10px"><button class="primary" id="sqGo">Log in</button></div>
+<pre id="sqQuery" style="margin-top:10px;white-space:pre-wrap"></pre>
+<p class="msg" id="sqMsg" aria-live="polite"></p>
+<p class="muted">Demo only: no real database. The stored password for ana is "rainbow7".</p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="web-attacks"><div class="in">
+<h2>More attacks on websites</h2>
+<div class="cards">
+<div class="card"><h3>Cross-site scripting (XSS)</h3><p>A site shows text from one user to others (comments, names) without making it safe. An attacker types JavaScript (topic 13) instead of text, and it runs in every visitor's browser, where it can steal their login cookie.</p><p class="eg">Fix: escape the text so the browser shows it, never runs it.</p></div>
+<div class="card"><h3>Brute force and credential stuffing</h3><p>Trying thousands of passwords, or logins leaked from another site, against a login page.</p><p class="eg">Fix: rate limits, lockouts, two-step login.</p></div>
+<div class="card"><h3>Broken access control</h3><p>The app checks you're logged in but not <i>which</i> records you may see. Change <code>/invoice/1001</code> to <code>/invoice/1002</code> in the address bar and see someone else's bill.</p><p class="eg">Number 1 on the <a href="https://top10.owasp.org/2025/0x00_2025-Introduction/" target="_blank" rel="noopener">OWASP Top 10 list</a> (2025).</p></div>
+<div class="card"><h3>Supply-chain attacks</h3><p>Instead of attacking you, attackers poison something you trust: a library, an update, or a tool your company uses. SolarWinds (below) is the famous example.</p><p class="eg">Fix: check what you install, sign updates.</p></div>
+</div>
+<h3 style="margin-top:24px">Try it: cross-site scripting</h3>
+<div class="two">
+<div>
+<p>A comment box puts whatever you type straight into the page's HTML. Try a normal comment, then this:</p>
+<pre>&lt;script&gt;steal(document.cookie)&lt;/script&gt;</pre>
+<p>Then switch on escaping. Escaping turns <code>&lt;</code> into <code>&amp;lt;</code>, so the browser draws the symbol instead of treating it as a tag.</p>
+</div>
+<div class="panel">
+<input id="xsIn" aria-label="Comment" style="width:100%" autocomplete="off" value="<script>steal(document.cookie)</script>">
+<label class="chk"><input type="checkbox" id="xsSafe"> Escape the comment (safe)</label>
+<div class="row"><button class="primary" id="xsGo">Post comment</button></div>
+<p style="margin:10px 0 4px;font-weight:600">The HTML the page builds:</p>
+<pre id="xsHtml" style="white-space:pre-wrap"></pre>
+<p class="msg" id="xsMsg" aria-live="polite"></p>
+<p class="muted">Demo only: nothing you type here is ever run.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="defence"><div class="in">
+<h2>Defence in depth: layers, not walls</h2>
+<div class="two">
+<div>
+<p>No single protection is perfect. <a class="term" data-g="did">Defence in depth</a> stacks several, so an attack that slips past one layer is caught by the next, like a castle with a moat, walls, guards and a locked keep.</p>
+<p>Two big ideas guide modern defence:</p>
+<ul>
+<li><b><a class="term" data-g="least">Least privilege</a>:</b> every person and program gets only the access it needs.</li>
+<li><b><a class="term" data-g="zt">Zero trust</a>:</b> "never trust, always verify". Being inside the office network no longer counts as proof. Every request is checked: who, which device, is it allowed?</li>
+</ul>
+<p><b>Try it:</b> switch layers on and off, and watch which of five real-world attacks get through.</p>
+</div>
+<div class="panel">
+<div class="layers" id="ddLayers"></div>
+<div id="ddAtk" style="margin-top:10px"></div>
+<p class="msg" id="ddMsg" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="soc"><div class="in">
+<h2>The defenders: catching attacks in the logs</h2>
+<div class="two">
+<div>
+<p>Big organisations run a <a class="term" data-g="soc">Security Operations Centre (SOC)</a>: a team that watches alerts around the clock. Their raw material is <a class="term" data-g="log">logs</a>, the diary every server keeps of logins, errors and file transfers. Tools called <b>SIEMs</b> collect millions of log lines and flag odd patterns.</p>
+<p><b>Try it:</b> you're the analyst on the night shift. Tap the log lines you think are suspicious, then check your answers. (Hint: look for 4. Also notice the antivirus found nothing: attackers often use normal admin tools that antivirus ignores.)</p>
+</div>
+<div class="panel">
+<div class="logs" id="lgList"></div>
+<div class="row" style="margin-top:10px"><button class="primary" id="lgCheck">Check my answers</button><button id="lgReset">Start over</button></div>
+<p class="msg" id="lgMsg" aria-live="polite"></p>
+</div>
+</div>
+<h3 style="margin-top:24px">When an attack is found: incident response</h3>
+<p>Teams follow a plan, so nobody panics. The US standard guide (NIST SP 800-61) describes four phases:</p>
+<div class="cards">
+<div class="card"><h3>1. Prepare</h3><p>Plans, contacts, backups, logging and practice drills, all before anything happens.</p></div>
+<div class="card"><h3>2. Detect and analyse</h3><p>Spot the alert, work out what happened, how far it spread and what was touched.</p></div>
+<div class="card"><h3>3. Contain, remove, recover</h3><p>Cut off infected machines, remove the attacker, reset passwords, restore from clean backups.</p></div>
+<div class="card"><h3>4. Learn</h3><p>A "lessons learned" review: what broke, and what changes so it can't happen the same way again.</p></div>
+</div>
+<p class="muted">NIST updated this guide in 2025 (revision 3) to line up with its Cybersecurity Framework functions: Govern, Identify, Protect, Detect, Respond and Recover. The four steps above are still the easiest way to understand it.</p>
+</div></section>
+
+<section class="band pale" id="cases"><div class="in">
+<h2>Real attacks, and the simple thing that would have stopped them</h2>
+<div class="cards">
+<div class="card"><h3>WannaCry, 2017</h3><p>A ransomware <b>worm</b> spread worldwide in May 2017 through a Windows flaw. Microsoft had released the fix two months earlier. In England, at least 81 NHS trusts were disrupted and thousands of appointments cancelled.</p><p class="eg">Lesson: patch. <a href="https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/" target="_blank" rel="noopener">UK National Audit Office report</a></p></div>
+<div class="card"><h3>Equifax, 2017</h3><p>Attackers used a known hole in web software (Apache Struts) that hadn't been patched, and stole personal data on about 147 million people.</p><p class="eg">Lesson: patch, and know what software you run. <a href="https://www.hsgac.senate.gov/imo/media/doc/FINAL%20Equifax%20Report.pdf" target="_blank" rel="noopener">US Senate report (PDF)</a></p></div>
+<div class="card"><h3>SolarWinds, 2020</h3><p>Attackers slipped hidden code into updates for a network-management product. About 18,000 customers installed the poisoned update, including US government agencies.</p><p class="eg">Lesson: supply chains are targets too. <a href="https://www.cisecurity.org/solarwinds" target="_blank" rel="noopener">Center for Internet Security</a></p></div>
+<div class="card"><h3>Colonial Pipeline, 2021</h3><p>A ransomware gang got in through one old VPN account that had a leaked password and no two-step login. The largest fuel pipeline on the US East Coast shut down for days, and the company paid about $4.4 million.</p><p class="eg">Lesson: MFA everywhere, and remove unused accounts. <a href="https://www.cybersecuritydive.com/news/colonial-Joseph-Blount-ransomware-legacy-vpn/601523/" target="_blank" rel="noopener">CEO's testimony, reported</a></p></div>
+</div>
+<p>Notice the pattern: none of these needed genius-level defences. Patching, two-step login and good backups stop a huge share of real attacks.</p>
+</div></section>
+
+<section class="band" id="careers"><div class="in">
+<h2>Cyber security as a career, and practising legally</h2>
+<div class="cards">
+<div class="card"><h3>SOC analyst</h3><p>Watches alerts and investigates them. A common first job in the field.</p></div>
+<div class="card"><h3>Penetration tester</h3><p>An "ethical hacker" paid to break into systems, with written permission, and report the holes. Also called the <b>red team</b>.</p></div>
+<div class="card"><h3>Security engineer</h3><p>Builds the defences: firewalls, logging, identity systems, secure cloud setups. Part of the <b>blue team</b>.</p></div>
+<div class="card"><h3>Governance, risk and compliance</h3><p>Writes policies, assesses risks and checks the organisation meets laws and standards like ISO 27001.</p></div>
+</div>
+<div class="note" style="margin-top:16px"><b>The golden rule: only test systems you own or have written permission to test.</b> Breaking into other people's computers is a crime, even "just to look", under laws like the UK Computer Misuse Act 1990 and the US Computer Fraud and Abuse Act.</div>
+<p style="margin-top:14px">Safe, legal places to practise:</p>
+<ul>
+<li><b><a class="term" data-g="ctf">Capture the Flag (CTF)</a> games</b> such as picoCTF (free, from Carnegie Mellon University, aimed at beginners) and OverTheWire's Bandit levels, which also teach the command line.</li>
+<li><b>Practice platforms</b> such as TryHackMe and Hack The Box, which give you deliberately vulnerable machines to attack.</li>
+<li><b>Beginner certificates</b> such as CompTIA Security+ are a common first step employers recognise.</li>
+</ul>
+</div></section>
+
+<section class="band pale" id="habits"><div class="in">
+<h2>Your safe-habits checklist</h2>
+<p>Tick what you already do. Your ticks stay on this device only.</p>
+<div id="habitList" class="cards"></div>
+<p class="msg" id="habitMsg"></p>
+</div></section>
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"16-security.html",
+gl:[
+ ["cia","CIA triad","The three goals of security: Confidentiality, Integrity, Availability.","A safe: only you can open it, nobody swaps the contents, and it opens when you need it.","Encryption helps C; hashes help I; backups help A."],
+ ["phishing","Phishing","Fake messages that trick people into giving away passwords, money or access.","A con artist in a fake uniform.","\"Your parcel is held, pay £1.99 here.\""],
+ ["malware","Malware","Any software designed to cause harm.","A burglar hiding in a delivery box.","Viruses, spyware, ransomware."],
+ ["ransom","Ransomware","Malware that encrypts your files and demands payment to unlock them.","Someone padlocks your house and sells you the key.","Attacks on hospitals and councils."],
+ ["vuln","Vulnerability","A weakness or bug that an attacker can use.","A broken window latch.","An unpatched bug in a web browser."],
+ ["patch","Patch / update","A fix for a bug, often a security hole.","Repairing the latch.","Your phone's security updates."],
+ ["passkey","Passkey","A secret kept on your device that logs you in with your fingerprint, face or PIN. There is no password to type, so there is none to steal.","A key that only fits your own front door and won't turn in a copy of it.","Logging in to an account with Face ID instead of a password."],
+ ["mfa","Multi-factor authentication","Logging in with two or more kinds of proof, such as a password plus a code from your phone.","A door with a key lock and a fingerprint scanner.","Password + authenticator app code."],
+ ["pm","Password manager","An app that creates, stores and fills in strong, different passwords for every site, locked by one main password.","A secure key cabinet.","Built into browsers and phones, or separate apps."],
+ ["hash","Hash","A fixed-length fingerprint made by a one-way function. Same input, same hash; can't be reversed.","A fingerprint: identifies you, but can't rebuild you.","SHA-256, bcrypt."],
+ ["enc","Encryption","Scrambling data with a key so only someone with the right key can read it.","Writing in a secret code.","HTTPS, encrypted messaging apps."],
+ ["key","Key","The secret value used to encrypt or decrypt.","The combination to a lock.","A 256-bit AES key."],
+ ["pub","Public and private keys","A matched pair: what the public key locks, only the private key unlocks.","An open padlock anyone can close, and the only key that opens it.","HTTPS certificates, digital signatures."],
+ ["firewall","Firewall","A filter that blocks network traffic that isn't allowed.","A security guard at the door.","Built into your router and operating system."],
+ ["social","Social engineering","Manipulating people into breaking security.","A caller pretending to be from IT.","\"Hi, it's the help desk, read me your code.\""],
+ ["surface","Attack surface","All the places an attacker could try to get in: open ports, logins, apps, people.","Every door and window of a house.","Fewer open ports and unused accounts = smaller surface."],
+ ["zeroday","Zero-day","A vulnerability the maker doesn't know about yet, so no fix exists.","A secret broken lock nobody has noticed.","Sold for large sums; used in targeted attacks."],
+ ["botnet","Botnet","A network of infected devices controlled together by an attacker.","A zombie army.","Hacked cameras and routers flooding a website."],
+ ["xss","Cross-site scripting (XSS)","Sneaking script into a web page so it runs in other visitors' browsers.","Graffiti that hypnotises everyone who reads it.","A comment box that doesn't escape &lt; and &gt;."],
+ ["did","Defence in depth","Using several layers of protection, so one failure isn't fatal.","A castle: moat, walls, guards, locked keep.","Patching + MFA + firewall + backups."],
+ ["least","Least privilege","Giving each person or program only the access it needs.","A hotel key card that opens only your room.","An intern can't open payroll."],
+ ["zt","Zero trust","Never trusting a request just because it comes from inside the network; checking every one.","Showing your badge at every door, not just the front.","Checking user, device and permission on each login."],
+ ["vpn","VPN","An encrypted tunnel from your device to another network or server.","A private tube through a crowded street.","Staff reaching office systems from home."],
+ ["cert","Certificate","A signed file proving a public key belongs to a website.","A passport for a website.","What the browser checks before showing the padlock."],
+ ["log","Log","A timestamped record of what a system did.","A building's visitor book.","Logins, errors, file transfers."],
+ ["soc","Security Operations Centre (SOC)","A team that watches for and responds to attacks, often 24/7.","A control room of security guards watching cameras.","Analysts triaging alerts at night."],
+ ["pentest","Penetration test","An authorised, simulated attack to find holes before criminals do.","Hiring a locksmith to try to break in.","A red team report."],
+ ["ctf","Capture the Flag (CTF)","A legal hacking game where you solve security puzzles to find hidden \"flags\".","An escape room for hackers.","picoCTF, OverTheWire."]
+],
+quiz:[
+["What does the C in the CIA triad stand for?",["Computer","Confidentiality","Cloud","Code"],1,"Only the right people can see the data."],
+["Which password is strongest?",["P@ssw0rd1!","Summer2024","lamp-ocean-velvet-crumb-harbor","qwerty123"],2,"Long, random words beat short passwords with symbol swaps that attackers already try."],
+["Why use a different password for every site?",["It's the law","If one site leaks, attackers can't use it on your other accounts","Sites require it","It's faster"],1,"Reuse lets one leak unlock everything."],
+["Your password is stolen but you use an authenticator app for two-step login. What happens?",["The scammer gets straight in","The scammer still needs the code from your phone","Your phone explodes","Nothing changes"],1,"Two factors: something you know and something you have."],
+["What is a hash?",["Encryption you can undo","A one-way fingerprint of data","A type of malware","A firewall rule"],1,"Sites store password hashes, not passwords."],
+["How is encryption different from hashing?",["Encryption can be reversed with the key; hashing can't be reversed","They're the same","Hashing is two-way","Encryption is only for pictures"],0,"Encrypt to hide and later read; hash to check."],
+["How many keys does a Caesar cipher have?",["1","25","About 3 × 10³⁸","Millions"],1,"Only 25 useful shifts, so trying them all takes seconds."],
+["In public-key encryption, which key do you keep secret?",["The public key","The private key","Both","Neither"],1,"The public key can be shared with anyone."],
+["An email says your account closes in 1 hour unless you click a link. Best move?",["Click quickly","Reply with your password","Ignore the link and go to the official app or website yourself","Forward it to friends"],2,"Urgency is a classic red flag."],
+["What best helps you recover your files after ransomware?",["A bright screen","Up-to-date offline backups","A longer email address","Turning off Wi-Fi forever"],1,"If files are encrypted, you restore them from backup."],
+["Which type of malware spreads across a network by itself, with no clicking needed?",["Trojan","Worm","Keylogger","Adware"],1,"WannaCry was a worm."],
+["Defenders studying an attack chain need to break how many links to stop it?",["All of them","Just one","At least half","None, chains can't be broken"],1,"Stop any one step and the rest can't happen."],
+["You run a public website. Which ports should be open to the whole internet?",["All of them","22 and 3389","443 (and usually 80)","5432"],2,"Deny by default. Admin access goes through a VPN."],
+["What does the HTTPS padlock prove?",["The site is honest","The connection is encrypted to that address","The site has no viruses","The site is government-approved"],1,"Scam sites can have padlocks too. Check the address."],
+["What stops cross-site scripting (XSS)?",["Longer passwords","Escaping user text before putting it in a page","Turning off Wi-Fi","A bigger server"],1,"Escaped text is shown, never run."],
+["Colonial Pipeline's attackers got in through an old VPN account. What would most likely have stopped them?",["A faster pipeline","Two-step login, and removing unused accounts","A brighter screen","More RAM"],1,"The account had a leaked password and no MFA."],
+["Which is legal practice for learning hacking?",["Testing your school's website without asking","A CTF game like picoCTF","Guessing a friend's password","Scanning a random company"],1,"Only test what you own or have written permission to test."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,st,stepper}=SITE;const P=st.p;
+/* password estimate */
+const COMMON=["password","123456","qwerty","sunshine","monkey","letmein","dragon","football","iloveyou","admin","welcome","abc123","princess","summer","winter","hello","shadow","master","baseball","passw0rd","p@ssw0rd","p@ssword"];
+function est(pw){if(!pw)return {s:0,why:"Type something."};
+ let pool=0;if(/[a-z]/.test(pw))pool+=26;if(/[A-Z]/.test(pw))pool+=26;if(/\d/.test(pw))pool+=10;if(/[^a-zA-Z0-9]/.test(pw))pool+=33;
+ let guesses=Math.pow(pool,pw.length);let why=`${pw.length} characters from a set of ${pool} kinds.`;
+ const low=pw.toLowerCase().replace(/[@]/g,"a").replace(/0/g,"o").replace(/[1!]/g,"i").replace(/3/g,"e").replace(/\$/g,"s");
+ const base=pw.toLowerCase().replace(/[\d!@#$%^&*.\-_]+$/,"");
+ if(COMMON.some(c=>{const k=c.replace(/0/g,"o").replace(/@/g,"a");return(low.includes(k)&&k.length>=low.length*.6)||base==c})){guesses=Math.min(guesses,1e6);why="It's built on a very common password, which is on every attacker's list."}
+ else if(/^(.)\1+$/.test(pw)){guesses=Math.min(guesses,1e3);why="Repeating one character is guessed almost instantly."}
+ else if(/^[a-z]+\d{1,4}[!?.]?$/i.test(pw)&&pw.length<12){guesses=Math.min(guesses,1e10);why="A word followed by a few digits is one of the first patterns attackers try."}
+ const words=pw.split(/[-_ .]+/).filter(Boolean);
+ if(words.length>=3&&words.every(w=>/^[a-z]{3,}$/i.test(w))){const g=Math.pow(7776,words.length);if(g<guesses){guesses=g;why=`${words.length} words. Scored as if each was picked at random from a 7,776-word list, which is how attackers model passphrases. Every extra word multiplies the work by 7,776.`}}
+ const secs=guesses/2/1e10;return {secs,why,bits:Math.log2(guesses)}}
+function human(s){if(s<1)return "Instantly";if(s>31557600e15)return "more than a thousand trillion years";const u=[[31557600e12,"trillion years"],[31557600e9,"billion years"],[31557600e6,"million years"],[31557600e3,"thousand years"],[31557600,"years"],[86400,"days"],[3600,"hours"],[60,"minutes"],[1,"seconds"]];for(const [v,n] of u)if(s>=v){const x=s/v;return (x>=100?Math.round(x).toLocaleString():x.toFixed(x<10?1:0))+" "+n}return "Instantly"}
+function pw(){const v=$("pw").value;const e=est(v);P.pw=v;$("pwTime").textContent=v?"Guessed in about: "+human(e.secs):"";const pct=Math.min(100,(e.bits||0)/100*100);$("pwBar").style.width=pct+"%";$("pwBar").style.background=pct<40?"#ff7b70":pct<65?"#ffcc00":"#4fd38a";$("pwWhy").textContent=e.why}
+$("pw").addEventListener("input",pw);
+const CMP=["Password123!","kX9#vQ2m","lamp-ocean-velvet","lamp-ocean-velvet-crumb-harbor","kX9#vQ2m!pL7&wR4"];
+$("pwBars").innerHTML=CMP.map(p=>{const e=est(p);const w=Math.max(3,Math.min(100,e.bits));return `<div class="bar"><b style="font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:14px;overflow-wrap:anywhere">${esc(p)}</b><div class="track"><div class="fill" style="width:${w}%"></div><em>${human(e.secs)}</em></div></div>`}).join("");
+
+/* MFA */
+$("mfaTry").addEventListener("click",()=>{const on=$("mfaOn").checked;P.mfa=on;const L=["Scammer types your email and the stolen password.",on?"The site says: \"Enter the code from your authenticator app\" and your phone shows a login request you didn't make.":"Password is correct. The site lets them in.",on?'<span class="ok">This attempt is blocked.</span> The scammer doesn\'t have your phone. Change the password now. Fake login pages can still trick people into handing over a code; passkeys resist that.':'<span class="no">Account taken over.</span> They can read your mail, reset other passwords and lock you out.'];
+ $("mfaLog").innerHTML="";L.forEach((l,i)=>setTimeout(()=>{const li=document.createElement("li");li.innerHTML=l;$("mfaLog").appendChild(li)},RM?0:i*600))});
+
+/* hashing */
+let lastHash="";
+async function sha(t){if(!crypto?.subtle)return null;const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+async function hash(){const v=$("hIn").value;P.h=v;const h=await sha(v);if(!h){$("hOut").textContent="This browser doesn't allow the hashing tool here.";return}
+ $("hOut").innerHTML=[...h].map((c,i)=>lastHash&&lastHash[i]!==c?`<b>${c}</b>`:c).join("");lastHash=h}
+$("hIn").addEventListener("input",hash);
+
+/* caesar */
+const AB="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const shift=(t,k)=>t.toUpperCase().replace(/[A-Z]/g,c=>AB[(AB.indexOf(c)+k+26)%26]);
+function caesar(){const k=+$("cKey").value;P.ck=k;P.cm=$("cIn").value;$("cKeyShow").textContent=k;$("wheel").innerHTML=[...AB].map(c=>`<span>${c}<i>${shift(c,k)}</i></span>`).join("");$("cOut").textContent=shift($("cIn").value,k);$("cBrute").innerHTML=""}
+$("cIn").addEventListener("input",caesar);$("cKey").addEventListener("input",caesar);
+$("cBreak").addEventListener("click",()=>{const ct=$("cOut").textContent;const k=+$("cKey").value;$("cBrute").innerHTML=Array.from({length:25},(_,i)=>i+1).map(t=>`<div style="${t==k?"background:var(--hi);color:#0b0d14;font-weight:700":""}">Try ${t}: ${esc(shift(ct,-t))}</div>`).join("")+`<p class="msg">Only 25 tries, and one reads as English. Found the key: ${k}.</p>`});
+
+/* public keys stepper */
+const KS=[
+ {t:"Bea makes a key pair. She keeps the <b>private key</b> and posts her <b>public key</b> (an open padlock) for anyone.",pic:'<div class="who">Ali</div><div class="k kpub">Bea\'s open padlock (public)</div><div class="who">Bea<br><span class="k kpriv">private key</span></div>'},
+ {t:"Ali writes a secret message to Bea.",pic:'<div class="who">Ali<br><span class="box">"Meet at 6"</span></div><div class="k kpub">Bea\'s open padlock</div><div class="who">Bea<br><span class="k kpriv">private key</span></div>'},
+ {t:"Ali snaps Bea's padlock shut on it. Now even Ali can't open it.",pic:'<div class="who">Ali<br><span class="box locked">locked box</span></div><div class="who">Bea<br><span class="k kpriv">private key</span></div>'},
+ {t:"The locked box travels over the internet. Anyone who grabs it on the way sees only scrambled data.",pic:'<div class="who">Ali</div><span class="box locked">locked box → → →</span><div class="who">Bea<br><span class="k kpriv">private key</span></div>'},
+ {t:"Only Bea's private key opens it. She reads \"Meet at 6\". No secret ever had to be shared in advance.",pic:'<div class="who">Ali</div><div class="who">Bea<br><span class="box">"Meet at 6"</span> <span class="k kpriv">private key</span></div>'}];
+stepper("kStep",KS,k=>$("kPic").innerHTML=k.pic);
+
+/* phishing */
+const PF=["The sender's address isn't the bank's real domain. It's a look-alike made to seem official.","Shouting capitals, exclamation marks and a deadline: pressure so you don't stop to think.","A generic greeting. Your real bank knows your name.","A threat of losing your account. Fear is a classic trick.","Asking for your full card number and PIN. No real bank ever asks for this by email.","The link goes to a strange address that isn't the bank's site, and it's plain http, not https."];
+function phish(){P.ph=P.ph||[];document.querySelectorAll("#mail .flag").forEach(f=>f.classList.toggle("found",P.ph.includes(+f.dataset.f)));$("phCount").textContent=P.ph.length}
+$("mail").addEventListener("click",e=>{const f=e.target.closest(".flag");if(!f)return;const i=+f.dataset.f;if(!P.ph.includes(i))P.ph.push(i);phish();$("phMsg").innerHTML=`<b>Red flag ${P.ph.length} of 6.</b> ${PF[i]}${P.ph.length==6?' <span class="ok">You found them all.</span>':""}`});
+document.querySelectorAll("#mail .flag").forEach(f=>{f.tabIndex=0;f.setAttribute("role","button");f.addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();f.click()}})});
+
+/* habits (kept on this device) */
+const HB=["I use a different password for every important account","I use a password manager","Two-step login is on for my email and bank","My phone and computer install updates automatically","I back up my photos and files","I check links before clicking and never share codes","My phone has a screen lock","I don't install apps from unknown sources"];
+let saved={};try{saved=JSON.parse(localStorage.getItem("cs-security-habits")||"{}")}catch(e){}
+function habits(){$("habitList").innerHTML=HB.map((h,i)=>`<label class="card" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" id="hb${i}" ${saved[i]?"checked":""} style="width:24px;min-height:24px;flex:none"> <span>${h}</span></label>`).join("");const n=Object.values(saved).filter(Boolean).length;$("habitMsg").textContent=`${n} of ${HB.length} done.${n<HB.length?" Pick one more to do this week. Two-step login on your email is the biggest single win, because email can reset everything else.":" Excellent."}`}
+$("habitList").addEventListener("change",e=>{const m=e.target.id.match(/^hb(\d+)$/);if(!m)return;saved[m[1]]=e.target.checked;try{localStorage.setItem("cs-security-habits",JSON.stringify(saved))}catch(x){}habits()});
+
+/* SQL injection demo */
+$("sqGo").addEventListener("click",()=>{const n=$("sqName").value,p=$("sqPw").value,safe=$("sqSafe").checked;
+ if(safe){$("sqQuery").textContent=`SELECT * FROM users WHERE name = ? AND password = ?\nparameters: [${JSON.stringify(n)}, ${JSON.stringify(p)}]`;const ok=n=="ana"&&p=="rainbow7";$("sqMsg").innerHTML=ok?'<span class="ok">Logged in</span> with the correct password.':'<span class="ok">Blocked.</span> The whole input is treated as plain text, a password that simply doesn\'t match.';return}
+ const q=`SELECT * FROM users WHERE name = '${n}' AND password = '${p}'`;$("sqQuery").textContent=q;
+ const inj=/'\s*or\s*'?1'?\s*=\s*'?1/i.test(p)||/'\s*or\s*'?1'?\s*=\s*'?1/i.test(n)||/'\s*--/.test(n);const ok=n=="ana"&&p=="rainbow7";
+ $("sqMsg").innerHTML=inj?'<span class="no">Logged in without the password!</span> The quote mark ended the text early, and <code>OR \'1\'=\'1\'</code> is always true, so the database returned every user.':ok?'<span class="ok">Logged in</span> with the correct password.':'Wrong password. Now try the attack text.'});
+/* attack chain */
+const AC=["Scout","Get in","Settle in","Get more power","Spread","Strike"];
+const ACS=[
+ {t:"<b>1. Scout (reconnaissance).</b> The gang reads the company website and LinkedIn to find staff names and email formats, and scans the internet for its open ports.<br><span class='ok'>Break it:</span> share less publicly; close ports you don't need."},
+ {t:"<b>2. Get in (initial access).</b> A phishing email tricks one employee into typing their password on a fake login page.<br><span class='ok'>Break it:</span> phishing training, email filters and two-step login, so a stolen password alone isn't enough."},
+ {t:"<b>3. Settle in (persistence).</b> The attacker installs a hidden remote-control program so they can come back even if the password is changed.<br><span class='ok'>Break it:</span> antivirus/EDR software that spots unknown programs; block staff from installing software."},
+ {t:"<b>4. Get more power (privilege escalation).</b> Using an unpatched bug, they turn the ordinary account into an administrator.<br><span class='ok'>Break it:</span> patch quickly; least privilege, so normal accounts can't do admin tasks."},
+ {t:"<b>5. Spread (lateral movement).</b> With admin rights they hop from machine to machine and find the backups.<br><span class='ok'>Break it:</span> network segmentation, and watching logs for unusual logins."},
+ {t:"<b>6. Strike (impact).</b> They copy out sensitive data, then encrypt every machine and demand a ransom.<br><span class='ok'>Break it:</span> offline backups you've tested, so you can restore without paying. One broken link at any earlier step would have stopped all of this."}];
+stepper("acStep",ACS,(k,i)=>{$("acPic").innerHTML=AC.map((a,j)=>`<div class="${j==i?"on":j<i?"done":""}">${j+1}. ${a}</div>`).join("")});
+
+/* firewall */
+const FWP=[["443","HTTPS (your website)",true],["80","HTTP (redirects to HTTPS)",true],["22","SSH remote login",false],["3389","Remote Desktop",false],["5432","Database",false]];
+const FWT=[["Visitor from Brazil","443"],["Visitor from Kenya","80"],["Unknown scanner","3389"],["Bot guessing passwords","22"],["Unknown address","5432"],["Visitor from Japan","443"]];
+function fwRules(){P.fw=P.fw||{};$("fwRules").innerHTML='<p style="margin:0 0 4px;font-weight:600">Open to the whole internet:</p>'+FWP.map(([p,n])=>`<label class="chk"><input type="checkbox" data-p="${p}" ${P.fw[p]?"checked":""}> Port ${p}: ${n}</label>`).join("")}
+$("fwRules").addEventListener("change",e=>{const p=e.target.dataset.p;if(!p)return;P.fw[p]=e.target.checked;$("fwOut").innerHTML="";$("fwMsg").textContent=""});
+$("fwGo").addEventListener("click",()=>{const open=p=>!!P.fw[p];
+ $("fwOut").innerHTML=FWT.map(([w,p])=>`<div class="pk"><span>${w} → port ${p}</span><span class="v ${open(p)?"in":"out"}">${open(p)?"Let in":"Blocked"}</span></div>`).join("");
+ const lostVisitors=!open("443")||!open("80"),risky=FWP.filter(x=>!x[2]&&open(x[0])).map(x=>x[1]);
+ $("fwMsg").innerHTML=lostVisitors?'<span class="no">Real visitors are being turned away.</span> A public website needs 443 (and usually 80, which just redirects to HTTPS).':risky.length?`<span class="no">Website works, but you've exposed: ${risky.join(", ")}.</span> Attackers scan the whole internet for these within minutes. Admins should reach them through a VPN instead.`:'<span class="ok">Perfect.</span> Visitors get the website; everything else is blocked. That is "deny by default".'});
+
+/* XSS */
+function xss(){const v=$("xsIn").value,safe=$("xsSafe").checked;const body=safe?esc(v):v;
+ $("xsHtml").textContent=`<div class="comment">${body}</div>`;
+ const bad=/<\s*script|\son\w+\s*=|javascript:/i.test(v);
+ $("xsMsg").innerHTML=!bad?"That's plain text, so it's harmless either way. Now try the script.":safe?'<span class="ok">Safe.</span> The browser shows the characters &lt;script&gt; as text on the page. Nothing runs.':'<span class="no">Attack works.</span> In a real unsafe site this &lt;script&gt; tag would run in every visitor\'s browser and could send their login cookie to the attacker.'}
+$("xsGo").addEventListener("click",()=>{P.xs=[$("xsIn").value,$("xsSafe").checked];xss()});
+$("xsSafe").addEventListener("change",()=>{P.xs=[$("xsIn").value,$("xsSafe").checked];xss()});
+
+/* defence in depth */
+const DL=[["patch","Patching (updates installed fast)"],["mfa","Two-step login (MFA)"],["fw","Firewall (deny by default)"],["least","Least privilege"],["backup","Offline backups"]];
+const DA=[["Phished password used to log in",["mfa"]],["Old bug in the web server exploited",["patch"]],["Internet scan finds open Remote Desktop",["fw"]],["Intern's hacked account used to open payroll",["least"]],["Ransomware encrypts every file",["backup"]]];
+function dd(){P.dd=P.dd||{};$("ddLayers").innerHTML=DL.map(([k,n])=>`<label class="chk"><input type="checkbox" data-k="${k}" ${P.dd[k]?"checked":""}> ${n}</label>`).join("");
+ let got=0;$("ddAtk").innerHTML=DA.map(([a,ks])=>{const s=ks.some(k=>P.dd[k]);if(!s)got++;return `<div class="atk"><span>${a}</span><span class="${s?"ok":"no"}">${s?"Stopped":"Gets through"}</span></div>`}).join("");
+ const n=Object.values(P.dd).filter(Boolean).length;
+ $("ddMsg").innerHTML=got==0?'<span class="ok">All five stopped.</span> Each layer covered a different gap. Real defences overlap even more, so one mistake isn\'t fatal.':`${got} of 5 attacks get through. ${n?"Each layer only stops certain attacks.":"Switch on some layers."}`}
+$("ddLayers").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;P.dd[k]=e.target.checked;dd()});
+
+/* log hunt */
+const LG=[["01:00 backup ok     size=380 GB",0],["02:57 login FAILED  user=admin   from=185.220.x.x  (x40 in 2 min)",1,"40 failed admin logins in two minutes from an unknown address at night: someone guessing passwords."],["02:59 login ok      user=admin   from=185.220.x.x",1,"Straight after the failures, a success from the same address. The guess worked: the account is now in an attacker's hands."],["03:05 user created  user=support2 role=admin by=admin",1,"A brand-new admin account at 3am is a classic way to keep access (persistence)."],["03:20 antivirus scan finished, 0 threats",0],["03:40 upload 4.2 GB to unknown-host.example by=support2",1,"A huge upload to an unknown server in the middle of the night: data being stolen (exfiltration)."],["08:02 login ok      user=maria   from=office",0],["08:15 file read     user=maria   file=sales.xlsx",0],["09:30 print job     user=tom     pages=4",0],["10:11 password changed user=tom (by tom)",0]];
+function lg(show){P.lg=P.lg||[];$("lgList").innerHTML=LG.map(([l,b],i)=>{const s=P.lg.includes(i);let c=s?"sel":"";if(show){c=s&&b?"hit":s&&!b?"sel":!s&&b?"miss":""}return `<button data-i="${i}" class="${c}" aria-pressed="${s}">${esc(l)}</button>`}).join("")}
+$("lgList").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;P.lg=P.lg.includes(i)?P.lg.filter(x=>x!=i):[...P.lg,i];lg(false);$("lgMsg").textContent=""});
+$("lgCheck").addEventListener("click",()=>{lg(true);const bad=LG.map((x,i)=>x[1]?i:-1).filter(i=>i>=0);const hit=bad.filter(i=>P.lg.includes(i)).length,wrong=P.lg.filter(i=>!LG[i][1]).length;
+ $("lgMsg").innerHTML=`You found <b>${hit} of ${bad.length}</b>${wrong?`, plus ${wrong} normal line${wrong>1?"s":""} (fine: analysts check lots of false alarms)`:""}.<br>`+bad.map(i=>`<b>${LG[i][0].slice(0,5)}:</b> ${LG[i][2]}`).join("<br>")});
+$("lgReset").addEventListener("click",()=>{P.lg=[];lg(false);$("lgMsg").textContent=""});
+
+SITE.boot(()=>{fwRules();xss();dd();lg(false);if(P.xs){$("xsIn").value=P.xs[0];$("xsSafe").checked=P.xs[1];xss()}$("pw").value=P.pw??"sunshine1";pw();$("mfaOn").checked=!!P.mfa;$("hIn").value=P.h??"hello";hash();$("cIn").value=P.cm??"MEET AT NOON";$("cKey").value=P.ck||3;caesar();phish();habits()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

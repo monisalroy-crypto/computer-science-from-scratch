@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building software</title>
+<meta name="claude:search" content="Topic 19 of a beginner computer science course on how software is built, with a plain-language glossary. You move tasks across a sprint board, make commits and branches in a Git simulator and merge them, run unit tests that catch a bug, watch a CI/CD pipeline go from code to release, and compare waterfall with agile, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.board{grid-template-columns:minmax(0,1fr)}}
+.colm{background:rgba(255,255,255,.1);border-radius:12px;padding:10px;min-height:150px}
+.panel .colm,.band .colm{background:var(--pale)}
+.stage .colm{background:#2a2c35}
+.colm h3{font-size:16px;margin-bottom:8px}
+.tk{color-scheme:light;background:#fff;color:#0b0d14;border-radius:10px;padding:8px 10px;margin-bottom:6px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.tk button{min-height:36px;padding:4px 10px;font-size:13px}
+svg.git{width:100%;height:auto;display:block}
+.cm{stroke:var(--ink);stroke-width:3}
+.br{stroke-width:5;fill:none}
+.gl{font:600 13px Figtree,sans-serif;fill:var(--ink)}
+.tests{display:grid;gap:6px;margin-top:10px}
+.tests div{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:14px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.tests div.pass{border-color:var(--good)}.tests div.fail{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.pipe{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.pipe div{flex:1 1 110px;border:1px solid var(--edge);border-radius:12px;padding:10px;text-align:center;font-weight:600;background:var(--card);transition:background .3s}
+.pipe div.run{background:var(--hi);color:#0b0d14}.pipe div.ok{background:var(--good);color:var(--bg);border-color:var(--good)}.pipe div.bad{background:var(--bad);color:var(--bg);border-color:var(--bad)}
+.wf{display:grid;gap:6px}
+.wf div{border-radius:10px;padding:8px 12px;font-weight:600;color:#fff;background:var(--fill)}
+.loopc{display:flex;flex-wrap:wrap;gap:6px}
+.loopc div{flex:1 1 80px;border-radius:10px;padding:8px;font-weight:600;text-align:center;background:var(--hi);color:#0b0d14}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="building">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag">Computer science from scratch · Topic 19 of 25</div>
+<h1>Building software</h1>
+<p>Writing code (topic 9) is only part of making software. Real apps are built by <b>teams</b> who must agree what to build, split up the work, keep track of every change, test that nothing broke, and release updates safely to millions of people.</p>
+<p>This is <b>software engineering</b>. Most teams work in short cycles of a week or two, tracking tasks on a board like this one. Move the cards along.</p>
+</div>
+<div class="stage">
+<div class="board" id="heroBoard"></div>
+<p id="heroMsg" style="color:#dfe6ff;margin-top:10px"></p>
+</div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#cycle">The life cycle</a><a href="#methods">Waterfall and agile</a><a href="#roles">Who does what</a><a href="#git">Git</a><a href="#tests">Testing</a><a href="#review">Code review</a><a href="#cicd">CI/CD</a><a href="#after">After release</a><a href="#biz">CRM and ERP</a><a href="#open">Open source</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="cycle"><div class="in">
+<h2>The software life cycle</h2>
+<p>Whatever method a team uses, the same activities happen. This is often called the <a class="term" href="#words" data-g="sdlc">software development life cycle</a> (SDLC). Step through it with a made-up example: a pizza-ordering app.</p>
+<div class="flow" id="cycFlow"></div>
+<div id="cycStep"></div>
+</div></section>
+
+<section class="band" id="methods"><div class="in">
+<h2>Waterfall versus agile</h2>
+<div class="two">
+<div>
+<h3>Waterfall: one big pass</h3>
+<div class="wf"><div style="">Requirements</div><div style="margin-left:6%">Design</div><div style="margin-left:12%">Build</div><div style="margin-left:18%">Test</div><div style="margin-left:24%">Release</div></div>
+<p style="margin-top:10px">Each stage is finished before the next starts, like water falling down steps. Clear and well documented, and still used where change is costly, like aircraft or medical systems. The risk: users don't see anything until the end, and if needs changed, it's late and expensive to fix.</p>
+</div>
+<div>
+<h3>Agile: many small loops</h3>
+<div class="loopc"><div>Plan</div><div>Build</div><div>Test</div><div>Show users</div><div>Learn</div></div>
+<p style="margin-top:10px"><a class="term" href="#words" data-g="agile">Agile</a> builds a small working piece, shows it, gets feedback, and repeats. The 2001 Agile Manifesto valued working software and responding to change over following a fixed plan.</p>
+<p><b>Scrum</b> is a popular agile method: work happens in fixed <a class="term" href="#words" data-g="sprint">sprints</a> (often two weeks), with a short daily stand-up meeting, a demo at the end, and a review of how to work better. <b>Kanban</b> is another: a board of cards flowing through columns, like the one at the top.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="roles"><div class="in">
+<h2>Who does what in a team</h2>
+<div class="cards">
+<div class="card"><h3>Product manager</h3><p>Decides what to build and why, talks to users, sets priorities.</p></div>
+<div class="card"><h3>Designer</h3><p>Plans how it looks and how easy it is to use (UX and UI).</p></div>
+<div class="card"><h3>Software engineer</h3><p>Writes and reviews code. Often split into front end (what you see), back end (servers and databases) or full stack (both).</p></div>
+<div class="card"><h3>QA / tester</h3><p>Checks quality: hunts bugs, writes automated tests.</p></div>
+<div class="card"><h3>DevOps / platform engineer</h3><p>Builds the pipelines and cloud setup (topic 16) that test and release code.</p></div>
+<div class="card"><h3>Security engineer</h3><p>Finds and fixes weaknesses (topic 17) before attackers do.</p></div>
+<div class="card"><h3>Data analyst / scientist</h3><p>Turns data (topics 15, 20 and 21) into answers and predictions.</p></div>
+<div class="card"><h3>Cloud / IT support</h3><p>Keeps systems, networks and devices running (topics 6, 12 and 16).</p></div>
+</div>
+<p class="muted" style="margin-top:10px">Other computing careers include machine learning engineer, game developer, embedded systems engineer (code inside cars, appliances and medical devices), technical writer and UX researcher. Most roles value problem-solving and clear communication as much as any one language.</p>
+</div></section>
+
+<section class="band" id="git"><div class="in">
+<h2>Git: a time machine for code</h2>
+<div class="two">
+<div>
+<p>When ten people edit the same project, chaos is easy. <a class="term" href="#words" data-g="vcs">Version control</a> records every change, who made it, and why. The most widely used tool is <b>Git</b>, and GitHub and GitLab are websites that host Git projects online.</p>
+<ul>
+<li>A <a class="term" href="#words" data-g="repo">repository</a> (repo) is the project folder plus its full history.</li>
+<li>A <a class="term" href="#words" data-g="commit">commit</a> is a saved snapshot with a message, like "Fix price rounding".</li>
+<li>A <a class="term" href="#words" data-g="branch">branch</a> is a separate line of work. You build a feature on a branch without disturbing the main code.</li>
+<li><b>Merging</b> brings a branch's commits back into main, usually through a <a class="term" href="#words" data-g="pr">pull request</a> that teammates review first.</li>
+</ul>
+<p>If something breaks, you can see exactly which commit caused it and undo it.</p>
+</div>
+<div class="panel">
+<div class="row"><button class="primary" id="gCommit">Commit</button><button id="gBranch">New branch "feature"</button><button id="gSwitch">Switch branch</button><button id="gMerge">Merge feature into main</button><button id="gReset">Reset</button></div>
+<p class="muted" style="margin-top:8px">You're on: <b id="gOn"></b></p>
+<svg class="git" id="gSvg" viewBox="0 0 600 170" role="img" aria-label="Git history"></svg>
+<pre id="gLog" style="font-size:13px;max-height:180px;overflow:auto"></pre>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="tests"><div class="in">
+<h2>Testing: let the computer check the computer</h2>
+<div class="two">
+<div>
+<p>Instead of clicking around by hand after each change, developers write <a class="term" href="#words" data-g="test">automated tests</a>: small programs that run the real code and check the answer.</p>
+<ul>
+<li><b>Unit tests</b> check one small function on its own.</li>
+<li><b>Integration tests</b> check that parts work together, like the app and its database.</li>
+<li><b>End-to-end tests</b> act like a user: open the app, click, type, check the screen.</li>
+</ul>
+<p>Thousands of tests can run in minutes after every change. If one fails, you know right away, before customers do. Some teams write the test <b>first</b>, then the code to pass it (test-driven development).</p>
+<p>Try it: the function below is supposed to give a 10% discount on orders of £50 or more. Choose a version of the code and run the tests.</p>
+</div>
+<div class="panel">
+<div class="row" id="vBtns"></div>
+<pre id="vCode" style="margin-top:10px"></pre>
+<div class="row"><button class="primary" id="runTests">Run tests</button></div>
+<div class="tests" id="tOut"></div>
+<p class="msg" id="tMsg" aria-live="polite"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="review"><div class="in">
+<h2>Code review: a second pair of eyes</h2>
+<div class="two">
+<div>
+<p>Before code is merged, at least one teammate usually reads it in the pull request and leaves comments. Reviews catch bugs, security holes and confusing code, and spread knowledge so no one person is the only one who understands a part.</p>
+<p>Good reviews are kind and specific: "This loop runs once too many when the list is empty. Could we check for that?" beats "This is wrong."</p>
+</div>
+<div class="card">
+<p class="muted">Example review comment</p>
+<pre style="font-size:13px"><span class="c">  discount.py, line 3</span>
+<span class="n">- if</span> total &gt; <span class="n">50</span>:
+<span class="s">+ if</span> total &gt;= <span class="n">50</span>:</pre>
+<p><b>Reviewer:</b> The spec says "£50 or more", so an order of exactly £50 should get the discount. Could we use <code>&gt;=</code> and add a test for exactly 50?</p>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="cicd"><div class="in">
+<h2>CI/CD: an assembly line for code</h2>
+<p><a class="term" href="#words" data-g="ci">Continuous integration</a> means every change is automatically built and tested as soon as it's pushed. <b>Continuous delivery or deployment</b> means changes that pass are automatically packaged and released, often many times a day. Big releases become many small, low-risk ones.</p>
+<label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" id="ciBug" style="width:24px;min-height:24px"> This change contains a bug a test will catch</label>
+<div class="pipe" id="pipe"></div>
+<div class="row"><button class="primary" id="ciRun">Push a change</button></div>
+<p class="msg" id="ciMsg" aria-live="polite"></p>
+</div></section>
+
+<section class="band" id="after"><div class="in">
+<h2>After release: the work continues</h2>
+<div class="cards">
+<div class="card"><h3>Monitoring</h3><p>Dashboards and alerts watch errors, speed and server load, and wake someone up if the app breaks at 3 a.m.</p></div>
+<div class="card"><h3>Gradual rollout</h3><p>New versions go to 1% of users first, then more if nothing goes wrong. A bad change can be rolled back fast.</p></div>
+<div class="card"><h3>Bug reports</h3><p>Users and monitoring report problems. Each becomes a ticket on the board.</p></div>
+<div class="card"><h3>Maintenance</h3><p>Most of a successful app's lifetime cost goes on maintenance: fixes, updates, security patches and new features, long after first release.</p></div>
+<div class="card"><h3>Technical debt</h3><p>Quick shortcuts that make later changes harder, like borrowing money. Teams set aside time to "pay it back" by cleaning up code.</p></div>
+<div class="card"><h3>Documentation</h3><p>Notes and guides so new teammates, and future you, can understand the system.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="biz"><div class="in">
+<h2>Buy it or build it: the software that companies run on</h2>
+<p>Most companies don't write all their own software. They buy large ready-made systems, then pay people to set them up, connect them and add what's missing. A lot of real software work is this kind of work.</p>
+<div class="cards">
+<div class="card"><h3><a class="term" href="#words" data-g="crm">CRM</a></h3><p>Customer relationship management. One place for everything about customers: who they are, what they asked, what they bought, and who should ring them next.</p><p class="eg">Used by sales, marketing and support. Examples: Salesforce, HubSpot.</p></div>
+<div class="card"><h3><a class="term" href="#words" data-g="erp">ERP</a></h3><p>Enterprise resource planning. One system for running the company itself: money, stock, buying, production and staff.</p><p class="eg">Used by finance, warehouses and HR. Examples: SAP, Oracle, Microsoft Dynamics 365.</p></div>
+<div class="card"><h3>The joins between them</h3><p>A sale in the CRM should become an order in the ERP without anyone typing it again. That link is made with APIs, queues or files (topic 18). Topic 23 shows the whole map.</p><p class="eg">When a join breaks, orders go missing. Finding out why is an everyday job.</p></div>
+</div>
+<div class="panel" style="margin-top:16px"><p style="font-weight:600;margin:0 0 8px">Buy or build? Choose a need</p><div class="row" id="bbB"></div><p class="msg" id="bbM" style="margin:12px 0 0" aria-live="polite"></p></div>
+<p class="src">Source: <a href="https://www.ibm.com/think/topics/erp-vs-crm">IBM, ERP and CRM compared</a>.</p>
+</div></section>
+
+<section class="band" id="open"><div class="in">
+<h2>Open source: software anyone can read</h2>
+<div class="two">
+<div>
+<p><a class="term" href="#words" data-g="oss">Open source</a> software publishes its code for anyone to read, use, change and share, under a licence that sets the rules. Volunteers and companies around the world fix bugs and add features through pull requests.</p>
+<p>Much of the world runs on it: Linux (topic 6), the Python language, the Firefox browser, most web servers, and many of the libraries inside nearly every app. The Android operating system is built on Linux.</p>
+</div>
+<div>
+<p><b>How to start building things yourself</b></p>
+<ol>
+<li>Pick one language. Python and JavaScript are friendly first choices.</li>
+<li>Build tiny projects you care about: a to-do list, a quiz, a budget tracker.</li>
+<li>Put them on GitHub with Git, so you practise commits and branches.</li>
+<li>Read other people's code, and write tests for your own.</li>
+</ol>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"17-software-dev.html",
+gl:[
+ ["sdlc","Software development life cycle","The stages of making software: plan, design, build, test, release, maintain.","The stages of building a house.","Requirements → design → code → test → deploy → maintain."],
+ ["req","Requirements","A clear description of what the software must do.","A client's wish list for a new kitchen.","\"Users can pay by card.\""],
+ ["story","User story","A requirement written from a user's view: \"As a ___, I want ___ so that ___.\"","A customer's sentence of what they need.","\"As a diner, I want to track my pizza so I know when it arrives.\""],
+ ["agile","Agile","Building software in small steps, with frequent feedback and room to change plans.","Cooking a meal course by course and asking how it tastes.","Scrum, Kanban."],
+ ["sprint","Sprint","A fixed short period, often two weeks, in which a team finishes a set of tasks.","A short training block with one goal.","Sprint 7: checkout page."],
+ ["vcs","Version control","A system that records every change to files, who made it and when, so you can compare or undo.","Unlimited undo with notes, shared by a whole team.","Git."],
+ ["repo","Repository","A project's files plus their full change history.","A project binder holding every draft.","A GitHub repo."],
+ ["commit","Commit","A saved snapshot of changes, with a message describing them.","Saving a game at a checkpoint, with a label.","\"Add login page\""],
+ ["branch","Branch","A separate line of development, so work can happen without disturbing the main code.","Trying a new recipe on the side before adding it to the menu.","main, feature/login"],
+ ["pr","Pull request","A request to merge a branch's changes, where teammates review and discuss them.","Handing in a draft for a colleague to check.","\"PR #42: Fix checkout rounding\""],
+ ["test","Automated test","Code that runs other code and checks the result is right.","A checklist a robot ticks off.","assert discount(60) == 54"],
+ ["ci","CI/CD","Continuous Integration / Continuous Delivery: automatically building, testing and releasing every change.","A factory line with quality checks at each step.","Push code → tests run → app updates."],
+ ["deploy","Deploy / release","Putting a new version where users can use it.","Opening the doors of a renovated shop.","Releasing version 2.3 of an app."],
+ ["debt","Technical debt","Shortcuts in code that make future changes slower until they're cleaned up.","Stuffing things in a cupboard to tidy fast.","Copy-pasted code in five places."],
+ ["oss","Open source","Software whose code is published for anyone to read, use and improve under a licence.","A recipe shared freely for anyone to cook and tweak.","Linux, Python, Firefox."],
+ ["crm","CRM","Customer relationship management: a system that keeps everything about customers in one place.","A shopkeeper's notebook about every regular, shared with all the staff.","Salesforce, HubSpot."],
+ ["erp","ERP","Enterprise resource planning: one system for a company's money, stock, buying and staff.","The control room of a factory.","SAP, Oracle, Microsoft Dynamics 365."]
+],
+quiz:[
+["What does version control like Git record?",["Only the final version","Every change, who made it and when","Only passwords","The screen brightness"],1,"So you can compare, undo, and work together."],
+["What is a commit?",["A saved snapshot of changes with a message","A meeting","A type of bug","A server"],0,"Like a labelled save point."],
+["Why work on a branch?",["To slow things down","To build a change without disturbing the main code until it's ready","Branches delete code","It's required for tests"],1,"Then merge it in, usually via a reviewed pull request."],
+["Which method delivers work in short cycles with frequent feedback?",["Waterfall","Agile","Random","None"],1,"Scrum and Kanban are agile methods."],
+["What does a unit test check?",["A whole building","One small piece of code, such as a single function","The internet speed","A user's password"],1,"Integration and end-to-end tests check bigger pieces."],
+["The discount should apply to £50 or more, but the code uses total > 50. Which test catches it?",["A test with £20","A test with exactly £50","A test with £100","No test can"],1,"Edge cases, right on the boundary, are where bugs hide."],
+["What is CI (continuous integration)?",["Automatically building and testing every change as soon as it's pushed","Hiring more developers","Writing code on paper","Deleting old code"],0,"Problems are found within minutes."],
+["What is a pull request?",["A way to download the internet","A request to merge changes, where teammates review them","An error message","A type of server"],1,"Reviews catch bugs and share knowledge."],
+["Technical debt is...",["Money owed for software","Shortcuts that make future changes harder","A bank app","A type of test"],1,"Like borrowing: quick now, costly later."],
+["Open source software means...",["It's always free of bugs","Its code is published for anyone to read, use and improve under a licence","Nobody owns it","It only runs on Linux"],1,"Linux and Python are famous examples."],
+["A company wants one system for its stock, buying and accounts. What is that called?",["A CDN","A CRM","A compiler","An ERP"],3,"A CRM is about customers. An ERP runs the company's own resources."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,st,stepper}=SITE;const P=st.p;
+/* hero board */
+const COLS=["To do","Doing","Done"];
+const T0=[["Design menu page",0],["Add card payments",0],["Fix price rounding",1],["Write tests for basket",0],["Set up login",2]];
+function board(){P.bd=P.bd||T0.map(t=>t.slice());$("heroBoard").innerHTML=COLS.map((c,ci)=>`<div class="colm"><h3>${c}</h3>${P.bd.map((t,i)=>t[1]==ci?`<div class="tk"><span>${esc(t[0])}</span>${ci<2?`<button data-t="${i}" aria-label="Move ${esc(t[0])} on">→</button>`:""}</div>`:"").join("")}</div>`).join("");
+ const d=P.bd.filter(t=>t[1]==2).length;$("heroMsg").textContent=d==P.bd.length?"Sprint complete. Time for the demo and a review of what went well.":`${d} of ${P.bd.length} tasks done this sprint. Tap → to move a card.`}
+$("heroBoard").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;P.bd[b.dataset.t][1]++;board()});
+
+/* life cycle */
+const CY=[["Plan","Gather requirements"],["Design","Screens and structure"],["Build","Write the code"],["Test","Check it works"],["Release","Ship to users"],["Maintain","Fix, improve, repeat"]];
+const CS=[
+ {t:"<b>Plan.</b> Talk to restaurants and diners. Write requirements as <a class='term' href='#words' data-g='story'>user stories</a>: \"As a diner, I want to see my order's status, so I know when to expect it.\""},
+ {t:"<b>Design.</b> Sketch screens. Decide the parts: phone app, server, database of orders (topic 15), and the JSON messages between them (topic 14)."},
+ {t:"<b>Build.</b> Developers write the code in small pieces, each on its own Git branch, using the ideas from topics 9 and 11."},
+ {t:"<b>Test.</b> Automated tests run on every change. Testers try odd cases: an empty basket, a 200-pizza order, no internet."},
+ {t:"<b>Release.</b> The new version goes to the app stores and cloud servers (topic 16), often to a small group first."},
+ {t:"<b>Maintain.</b> Watch for crashes, fix bugs, patch security holes (topic 17), and plan the next features. Then the cycle starts again."}];
+stepper("cycStep",CS,(k,i)=>{$("cycFlow").innerHTML=CY.map((c,j)=>`<div class="box${j==i?" h":j<i?" d":""}"><b>${c[0]}</b><span>${c[1]}</span></div>`).join("")});
+
+/* git sim */
+function g0(){return {on:"main",c:[{id:1,b:"main",m:"Start project",p:[]}],hasF:false,merged:0}}
+const PH=matchMedia("(max-width:600px)").matches;if(PH)$("gSvg").setAttribute("viewBox","0 0 330 170");
+function git(msg){P.g=P.g||g0();const G=P.g;
+ const x=i=>(PH?26:40)+i*((PH?278:520)/Math.max(PH?4:6,G.c.length-1));const y=b=>b=="main"?120:50;
+ let s="";const pos={};G.c.forEach((c,i)=>pos[c.id]=[x(i),y(c.b)]);
+ G.c.forEach(c=>c.p.forEach(pid=>{const a=pos[pid],b=pos[c.id];s+=`<path class="br" stroke="${c.b=="main"&&a[1]==120?"#1240e0":"#ff9e7a"}" d="M${a[0]} ${a[1]} C ${(a[0]+b[0])/2} ${a[1]}, ${(a[0]+b[0])/2} ${b[1]}, ${b[0]} ${b[1]}"/>`}));
+ G.c.forEach(c=>{const [cx,cy]=pos[c.id];s+=`<circle class="cm" cx="${cx}" cy="${cy}" r="${PH?10:12}" fill="${c.b=="main"?"#1240e0":"#ff9e7a"}"/>`});
+ s+=`<text class="gl" x="4" y="98">main</text>`+(G.hasF?`<text class="gl" x="4" y="30">feature</text>`:"");
+ const head=[...G.c].reverse().find(c=>c.b==G.on);if(head){const [hx,hy]=pos[head.id];s+=`<text class="gl" x="${Math.max(48,Math.min(hx,PH?282:552))}" y="${hy+(G.on=="main"?32:-20)}" text-anchor="middle">you are here</text>`}
+ $("gSvg").innerHTML=s;$("gOn").textContent=G.on;
+ $("gLog").textContent=[...G.c].reverse().map(c=>`${String(c.id).padStart(3,"0")} (${c.b}) ${c.m}`).join("\n")+(msg?`\n\n${msg}`:"")}
+const MSGS={main:["Fix typo on home page","Update prices","Improve loading speed","Tidy styles"],feature:["Add order tracking screen","Show delivery map","Add tracking tests","Polish tracking text"]};
+$("gCommit").addEventListener("click",()=>{const G=P.g;if(G.c.length>=12)return git("That's plenty for this demo. Press Reset.");const prev=[...G.c].reverse().find(c=>c.b==G.on)||{id:G.bp};const list=MSGS[G.on];const m=list[G.c.filter(c=>c.b==G.on).length%list.length];G.c.push({id:G.c.length+1,b:G.on,m,p:[prev.id]});git()});
+$("gBranch").addEventListener("click",()=>{const G=P.g;if(G.hasF)return git("The feature branch already exists. Use Switch branch.");G.hasF=true;G.bp=[...G.c].reverse().find(c=>c.b=="main").id;G.on="feature";git("Created branch \"feature\" from main and switched to it. Commits here won't touch main.")});
+$("gSwitch").addEventListener("click",()=>{const G=P.g;if(!G.hasF)return git("There's only main so far. Make a new branch first.");G.on=G.on=="main"?"feature":"main";git(`Switched to ${G.on}.`)});
+$("gMerge").addEventListener("click",()=>{const G=P.g;const f=[...G.c].reverse().find(c=>c.b=="feature");if(!f)return git("Make some commits on a feature branch first.");if(G.merged===f.id)return git("Already merged. Make more feature commits first.");if(G.c.length>=12)return git("That's plenty for this demo. Press Reset.");const m=[...G.c].reverse().find(c=>c.b=="main");G.c.push({id:G.c.length+1,b:"main",m:"Merge feature into main (after review)",p:[m.id,f.id]});G.merged=f.id;G.on="main";git("Merged. Main now has the feature's work too.")});
+$("gReset").addEventListener("click",()=>{P.g=g0();git()});
+
+/* tests */
+const V={
+ "Version A":["def discount(total):\n    if total > 50:\n        return total * 0.9\n    return total",t=>t>50?t*0.9:t],
+ "Version B":["def discount(total):\n    if total >= 50:\n        return total * 0.1\n    return total",t=>t>=50?t*0.1:t],
+ "Version C":["def discount(total):\n    if total >= 50:\n        return total * 0.9\n    return total",t=>t>=50?t*0.9:t]};
+const TESTS=[[20,20,"small order, no discount"],[50,45,"exactly £50 gets 10% off"],[100,90,"big order gets 10% off"],[0,0,"empty basket"]];
+function ver(k){P.ver=k;document.querySelectorAll("#vBtns button").forEach(b=>b.classList.toggle("on",b.dataset.k==k));$("vCode").textContent=V[k][0];$("tOut").innerHTML="";$("tMsg").textContent="Press Run tests."}
+$("vBtns").innerHTML=Object.keys(V).map(k=>`<button data-k="${k}">${k}</button>`).join("");
+$("vBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(b)ver(b.dataset.k)});
+$("runTests").addEventListener("click",()=>{const f=V[P.ver][1];let fails=0;$("tOut").innerHTML=TESTS.map(([i,exp,d])=>{const got=Math.round(f(i)*100)/100;const ok=got===exp;if(!ok)fails++;return `<div class="${ok?"pass":"fail"}">${ok?"PASS":"FAIL"}: discount(${i}) should be ${exp} (${d})${ok?"":`, got ${got}`}</div>`}).join("");
+ $("tMsg").innerHTML=fails?`<span class="no">${fails} test${fails>1?"s":""} failed.</span> ${P.ver=="Version A"?"The £50 edge case: > means \"more than\", so exactly 50 is left out.":"It charges 10% of the price instead of taking 10% off."} The tests caught it before any customer did.`:'<span class="ok">All tests pass.</span> This version is safe to merge.'});
+
+/* CI/CD */
+const ST=["Push code","Build","Run tests","Security scan","Deploy to 1% of users","Deploy to everyone"];
+function pipe(state){$("pipe").innerHTML=ST.map((s,i)=>`<div class="${state?state[i]||"":""}">${s}</div>`).join("")}
+let ct=null;
+$("ciRun").addEventListener("click",()=>{clearInterval(ct);const bug=$("ciBug").checked;const s=[];let i=0;$("ciMsg").textContent="";
+ const tick=()=>{if(i>0)s[i-1]="ok";if(bug&&i==2){s[2]="bad";pipe(s);clearInterval(ct);$("ciMsg").innerHTML='<span class="no">Stopped at the tests.</span> The pipeline refuses to release. The developer gets a message, fixes the bug and pushes again. Users never saw it.';return true}
+  if(i>=ST.length){pipe(s);clearInterval(ct);$("ciMsg").innerHTML='<span class="ok">Released.</span> From push to every user, automatically, with checks at each step.';return true}
+  s[i]="run";pipe(s);i++;return false};
+ if(RM){while(!tick());}else{tick();ct=setInterval(tick,700)}});
+
+/* buy or build */
+const BB=[["Paying 200 staff every month","<b>Usually buy.</b> Every company needs it, and tax rules change often. A specialist keeps it up to date."],["Matching riders to drivers in a taxi app","<b>Build.</b> This is what makes your company special, so you want full control of it."],["Keeping track of customers' calls","<b>Usually buy.</b> A CRM already does this well. Spend your own time on what's different about you."],["Moving orders from the web shop into the ERP","<b>Often a bit of both.</b> Buy a connector if one exists, and write a small program for the parts that don't fit."]];
+function bb(i){P.bb=i;document.querySelectorAll("#bbB button").forEach((b,k)=>b.classList.toggle("on",k==i));$("bbM").innerHTML=BB[i][1]}
+$("bbB").innerHTML=BB.map((c,i)=>`<button data-i="${i}">${c[0]}</button>`).join("");$("bbB").addEventListener("click",e=>{const b=e.target.closest("button");if(b)bb(+b.dataset.i)});
+
+SITE.boot(()=>{bb(P.bb||0);board();git();ver(P.ver||"Version A");pipe()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>
