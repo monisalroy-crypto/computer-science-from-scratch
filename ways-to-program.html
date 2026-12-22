@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ways to program</title>
+<meta name="claude:search" content="Part of a beginner computer science course: the same job written step by step, with objects and with functions, what types are for, and how to choose a language. You run all three styles, catch a bug early, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.pipe{display:grid;gap:10px}.pipe div{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:44px}.pipe b{flex:0 0 92px;font-size:14px}.pipe i{font:700 16px var(--mono);font-style:normal;padding:7px 11px;border-radius:8px;border:1.5px solid var(--edge);background:var(--card)}.pipe .hit{background:var(--hi);color:#15161c}
+.scr{background:#15161c;color:#fff;border-radius:12px;padding:14px;font:15px/1.6 var(--mono);font-variant-ligatures:none;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.scr mark{background:var(--hi);color:#15161c}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="thinking">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Ways to program</h1>
+<p>Ask three cooks for tomato soup and you'll get three good soups, made in three different ways. Programs are the same. The computer doesn't care about style. The people who have to read and change the program care very much.</p>
+<p>You already know the building blocks: loops, functions and objects. This lesson is about the <b>ways of thinking</b> behind them, and about the hundreds of languages that grew from them.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#three">Three styles</a><a href="#fit">Which one fits?</a><a href="#say">What, not how</a><a href="#pure">Side effects</a><a href="#pipe">A pipeline</a><a href="#same">One order, many answers</a><a href="#types">When you notice</a><a href="#strong">Strict or helpful</a><a href="#inherit">Family or toolbox?</a><a href="#speed">Quick to write or run</a><a href="#choose">Your first language</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="three"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>One order, three styles</h2>
+<p>A café wants the total of an order. Cheap items under £10 are half price today. All three programs give the same answer. Read them, run them, and add an item to each.</p>
+<div class="row" id="stB"></div>
+<div class="two" style="margin-top:14px">
+<div><p class="msg" id="stM" aria-live="polite" style="margin-top:0"></p></div>
+<div id="stE"></div>
+</div>
+</div></section>
+
+<section class="band" id="fit"><div class="in">
+<h2>Which one fits?</h2>
+<div class="two">
+<div><p class="stepno" id="fiN"></p><p id="fiQ" style="font-weight:700"></p><div class="opts2" id="fiO"></div><p class="msg" id="fiM" aria-live="polite" style="margin-top:14px"></p><div class="row"><button type="button" class="primary" id="fiX" hidden>Next one</button></div></div>
+<div class="panel"><p style="margin-top:0"><b>Nobody has to choose just one</b></p><p style="margin-bottom:0">Python, JavaScript, C#, Java, Kotlin, Swift and C++ let you mix the styles. Most real programs do: objects for the large parts, functions for the calculations, and a few plain steps to hold it all together.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="say"><div class="in">
+<h2>Say what you want, not how</h2>
+<div class="two">
+<div>
+<p>So far, you've told the computer <b>how</b> to do it. That's called <a class="term" href="#words" data-g="imp">imperative</a>. In a <a class="term" href="#words" data-g="decl">declarative</a> language, you only say <b>what</b> you want. The computer finds its own way.</p>
+<div class="row" id="saB"></div>
+<p class="msg" id="saM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>How</b></p><pre class="scr" id="saH"></pre><p><b>What</b></p><pre class="scr" id="saW"></pre></div>
+</div>
+</div></section>
+
+<section class="band" id="pure"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Functions with side effects</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="pure">pure function</a> is like a pocket calculator: the same input always gives the same answer, and nothing else in the world changes. A function with <a class="term" href="#words" data-g="side">side effects</a> changes something outside itself. Press each button several times.</p>
+<div class="row"><button type="button" class="primary" id="puA">price_with_tax(100)</button><button type="button" class="primary" id="puB">add_to_bill(100)</button><button type="button" id="puR">Start again</button></div>
+<p class="msg" id="puM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><pre class="scr" id="puX"></pre></div>
+</div>
+<p style="margin-top:16px">Side effects aren't bad. Without them, a program couldn't save or show anything. But pure functions are much easier to test, and two threads can use them at the same time without trouble. So keep the calculations pure, and put the side effects at the edge.</p>
+</div></section>
+
+<section class="band pale" id="pipe"><div class="in">
+<h2>Functions as a production line</h2>
+<div class="two">
+<div>
+<p>In the functional style, data flows through small stations: <b>filter</b> keeps some items, <b>map</b> changes each one, and <b>sum</b> (or <b>reduce</b>) makes one out of many. Switch the stations.</p>
+<p><b>Filter:</b></p><div class="row" id="piF"></div>
+<p><b>Map:</b></p><div class="row" id="piG"></div>
+<p class="msg" id="piM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><div class="pipe" id="piD"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="same"><div class="in">
+<h2>One order, many answers</h2>
+<div class="two">
+<div>
+<p>The strongest trick of objects: you say "area!", and each shape answers in its own way. The loop doesn't need to know what's in front of it. This is called <a class="term" href="#words" data-g="poly">polymorphism</a>.</p>
+<p><b>Your task:</b> add a class <code>Rectangle</code> with <code>w</code> and <code>h</code>, and put a <code>Rectangle(2, 5)</code> into the list. Notice that you don't have to change the loop.</p>
+<p class="msg" id="shM" aria-live="polite"></p>
+</div>
+<div id="shE"></div>
+</div>
+</div></section>
+
+<section class="band pale" id="types"><div class="in">
+<h2>When do you notice the mistake?</h2>
+<div class="two">
+<div>
+<p>Somebody passes the text "3" instead of the number 3. With <a class="term" href="#words" data-g="static">static types</a>, a check finds this <b>before</b> the program runs. With <a class="term" href="#words" data-g="dynamic">dynamic types</a>, you notice only when the line is reached, perhaps at a customer's.</p>
+<div class="row" id="tyB"></div>
+<p class="msg" id="tyM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><pre class="scr" id="tyC"></pre><svg id="tyD" viewBox="0 0 340 100" role="img" style="margin-top:14px"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="strong"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>What's 3 plus "4"?</h2>
+<div class="two">
+<div>
+<p>Another question is how strict a language is when types don't fit together. That's independent of <b>when</b> it checks.</p>
+<div class="row" id="srB"></div>
+<p class="msg" id="srM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><pre class="scr" id="srC"></pre></div>
+</div>
+</div></section>
+
+<section class="band pale" id="inherit"><div class="in">
+<h2>A family tree or a toolbox?</h2>
+<div class="two">
+<div>
+<p>With inheritance, a class gets everything from its parent. That's handy, until the family gets complicated. Go through what happens in a small game.</p>
+<div id="ihS"></div>
+</div>
+<div class="panel"><svg id="ihD" viewBox="0 0 340 240" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">The rule of thumb: use inheritance if something really <b>is</b> a kind of the other. If it only <b>has</b> or <b>can do</b> something, put it in as a part. This is known as "composition over inheritance".</p>
+</div></section>
+
+<section class="band" id="speed"><div class="in">
+<h2>Quick to write, or quick to run?</h2>
+<p>The lesson How programming languages work shows how compilers and interpreters do their job. Here's what that means for your choice.</p>
+<table class="stack"><thead><tr><th>Language</th><th>Types are checked</th><th>Usually</th><th>Often used for</th></tr></thead><tbody>
+<tr><td data-label="Language"><b>Python</b></td><td data-label="Types are checked">while running (hints possible)</td><td data-label="Usually">interpreted</td><td data-label="Often used for">data, AI, automation, learning</td></tr>
+<tr><td data-label="Language"><b>JavaScript</b></td><td data-label="Types are checked">while running</td><td data-label="Usually">compiled on the fly in the browser</td><td data-label="Often used for">websites</td></tr>
+<tr><td data-label="Language"><b>TypeScript</b></td><td data-label="Types are checked">before</td><td data-label="Usually">turned into JavaScript</td><td data-label="Often used for">larger websites</td></tr>
+<tr><td data-label="Language"><b>Java, C#</b></td><td data-label="Types are checked">before</td><td data-label="Usually">bytecode, then compiled on the fly</td><td data-label="Often used for">company systems, Android, games</td></tr>
+<tr><td data-label="Language"><b>C, C++</b></td><td data-label="Types are checked">before</td><td data-label="Usually">compiled to machine code</td><td data-label="Often used for">operating systems, devices, game engines</td></tr>
+<tr><td data-label="Language"><b>Rust, Go</b></td><td data-label="Types are checked">before</td><td data-label="Usually">compiled to machine code</td><td data-label="Often used for">servers and tools</td></tr>
+<tr><td data-label="Language"><b>Haskell</b></td><td data-label="Types are checked">before, very strictly</td><td data-label="Usually">compiled to machine code</td><td data-label="Often used for">research, banks, learning to think functionally</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band pale" id="choose"><div class="in">
+<h2>What do you want to do?</h2>
+<div class="two">
+<div>
+<p>"Which language is the best?" has no answer. "Which one is good for this?" does.</p>
+<div class="opts2" id="chB"></div>
+</div>
+<div class="panel"><p style="margin:0" class="msg" id="chM" aria-live="polite"></p></div>
+</div>
+<p style="margin-top:16px">Don't worry about picking the wrong one. The ideas stay the same, and the second language is far easier than the first.</p>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">The Python examples run right here on the page. The code in other languages is only shown. The uses in the table are typical, not complete.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"ways-to-program.html",
+gl:[
+["para","Paradigm","A basic way of thinking about programs.","A style of cooking.","Procedural, object-oriented, functional"],
+["proc","Procedural","Step by step, grouped into functions.","A recipe.","C, and most first programs"],
+["oop","Object-oriented","Data and the actions that belong to it are kept together.","A coffee machine: the water is inside, the buttons are outside.","Java, C#, Python"],
+["func","Functional","Build results from functions, without changing data.","A production line.","Haskell, and parts of most languages"],
+["imp","Imperative","You say how, step by step.","\"Left, straight on, second right.\"","A for loop"],
+["decl","Declarative","You say what you want.","\"To the station, please.\"","SQL, HTML, CSS"],
+["pure","Pure function","Same input, same answer, and nothing else changes.","A pocket calculator.","sqrt(9)"],
+["side","Side effect","A change outside the function.","Asking for the time and getting the clock moved.","Saving, printing, changing a list"],
+["poly","Polymorphism","The same order, carried out differently by different objects.","\"Speak!\" The dog barks, the cat meows.","shape.area()"],
+["static","Static types","The kinds of data are checked before the program runs.","Tickets checked before boarding.","Java, C, Rust, TypeScript"],
+["dynamic","Dynamic types","The kinds of data are checked while it runs.","Tickets checked during the journey.","Python, JavaScript"]
+],
+quiz:[
+["What's the main idea of the object-oriented style?",["Everything in one long list","Data and its actions belong together","No functions","Only numbers"],1,"The object looks after its own data."],
+["Which function is pure?",["save(file)","print(\"hi\")","double(4), which returns 8","add_to_list(x)"],2,"It only answers, and changes nothing."],
+["What does \"filter\" do?",["It changes every item","It keeps only the items that pass a test","It adds everything up","It sorts"],1,"Map changes, filter chooses."],
+["SQL is declarative. What does that mean?",["You describe each step","You say what you want, and the database decides how","It has no rules","It's only for tables of numbers"],1,"The database plans the way itself."],
+["What's an advantage of static types?",["The program is always free of bugs","Some mistakes are found before the program runs","You need to type less","It works without a computer"],1,"But only mistakes with types. Wrong formulas still slip through."],
+["Python says that 3 + \"4\" is an error. What does JavaScript say?",["7","\"34\"","An error as well","Nothing"],1,"It turns the 3 into text and joins them."],
+["A car has an engine. Should Car inherit from Engine?",["Yes, always","No. A car isn't a kind of engine, so the engine should be a part","Only if it's fast","Only in Java"],1,"\"Has a\" means a part. \"Is a\" can mean inheritance."],
+["Why are pure functions easy to test?",["They're short","You only have to compare input and output","They're written in Python","They never have bugs"],1,"There's no hidden state that you'd have to prepare."],
+["Which language must you learn first?",["C, always","The hardest one","None in particular: choose one that fits your goal","Haskell"],2,"The ideas carry over to the next one."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const ST=[["Step by step",'def total(prices):\n    result = 0\n    for p in prices:\n        if p < 10:\n            result = result + p / 2\n        else:\n            result = result + p\n    return result\n\norder = [4, 12, 6]\nprint(total(order))',"<b>Procedural.</b> Like a recipe: start at 0, take each price, decide, add. Easy to follow for a beginner. The variable <code>result</code> changes on the way."],["With objects",'class Order:\n    def __init__(self):\n        self.items = []\n\n    def add(self, name, price):\n        if price < 0:\n            raise ValueError("negative price")\n        self.items.append((name, price))\n\n    def total(self):\n        t = 0\n        for name, price in self.items:\n            t = t + (price / 2 if price < 10 else price)\n        return t\n\no = Order()\no.add("tea", 4)\no.add("lunch", 12)\no.add("cake", 6)\nprint(o.total())',"<b>Object-oriented.</b> The order looks after itself. Nobody can sneak in a negative price through <code>add</code>, because the rule lives inside the object. For three prices, that's a lot of writing. For a shop with 200 kinds of thing, it pays off. Try: <code>o.add(\"x\", -5)</code>."],["With functions",'def today(p):\n    return p / 2 if p < 10 else p\n\norder = [4, 12, 6]\nprint(sum(map(today, order)))',"<b>Functional.</b> One small function describes the price of <b>one</b> item. \"map\" applies it to all, and \"sum\" adds them up. No variable changes. It's short, but you have to know what map does."]];let ste;function st(i){on("stB",i);$("stM").innerHTML=ST[i][2];ste.set(ST[i][1]);ste.run()}
+cases("fi",[["You have a small script that renames 200 photos once.",["Step by step","A family of classes","It must be purely functional"],0,"Ten lines, used once. Keep it simple."],["You're building a game with players, enemies, doors and treasure, and each has its own state.",["One long list of steps","Objects","A single formula"],1,"Things with a state and behaviour of their own: that's exactly what objects are for."],["You turn a million rows of data into a report: clean, choose, convert, add up.",["Functions in a row","A class for each row","It doesn't matter at all"],0,"Data flows through stations. And because nothing is changed, the work can be shared among many computers."],["You want to know which customers haven't ordered since May. The data is in a database.",["Load everything and go through it in a loop","Say it in SQL","Write a class Customer first"],1,"Declarative wins here. The database knows the quickest way.",{0:"That works, but you'd carry the whole database over the network for it."}]],"Case","A matter of habit and judgement. Good programmers know several styles and choose the plainest that fits.");
+const SA=[["Search","result = []\nfor c in customers:\n    if c.city == \"Leeds\":\n        result.append(c.name)","SELECT name FROM customers\nWHERE city = 'Leeds'","SQL. The database decides whether it uses an index or reads everything."],["Web page","create a box\nput it in the middle\nmake the text large\nput \"Hello\" in it","<h1 style=\"text-align:center\">\n  Hello\n</h1>","HTML and CSS. The browser works out where each letter goes, on every screen size."],["Spreadsheet","add B2\nadd B3\nadd B4\nif one changes: start again","=SUM(B2:B4)","Spreadsheets are the most widely known declarative tool. Change a number, and everything updates itself."],["Servers","start server 1\nstart server 2\nis one broken?\nthen start another","replicas: 2","\"There should be two.\" The system keeps checking, and repairs it if necessary."]];function sa(i){on("saB",i);$("saH").textContent=SA[i][1];$("saW").textContent=SA[i][2];$("saM").textContent=SA[i][3]}btns("saB",SA.map(s=>s[0]),sa);
+let bill,pl;function pu(m){$("puX").innerHTML="bill = <mark>"+bill+"</mark>\n\n"+(pl.length?pl.slice(-6).map(esc).join("\n"):"(nothing called yet)");$("puM").innerHTML=m}$("puA").addEventListener("click",()=>{pl.push("price_with_tax(100)  gives 120");pu("<b>Always 120.</b> You can call it as often as you like. The bill stays the same.")});$("puB").addEventListener("click",()=>{bill+=100;pl.push("add_to_bill(100)     gives "+bill);pu(`<b>This time, ${bill}.</b> The same call gives a different answer, because the bill outside has changed.${pl.filter(x=>x[0]=="a").length>1?" Imagine that a button is pressed twice by accident.":""}`)});const pur=()=>{bill=0;pl=[];pu("Press a button.")};$("puR").addEventListener("click",pur);
+const PD=[3,8,12,5,20,7],PF=[["keep all",x=>true],["under 10",x=>x<10],["even",x=>x%2==0]],PG2=[["leave as it is",x=>x],["double",x=>x*2],["square",x=>x*x]];let pf=1,pg=1;function pi(){on("piF",pf);on("piG",pg);const f=PD.filter(PF[pf][1]),m=f.map(PG2[pg][1]),s=m.reduce((a,b)=>a+b,0),r=(n,a,h)=>`<div><b>${n}</b>${a.map(x=>`<i class="${h&&h(x)?"hit":""}">${x}</i>`).join("")}</div>`;$("piD").innerHTML=r("data",PD,PF[pf][1])+r("filter",f)+r("map",m)+r("sum",[s],()=>1);$("piM").innerHTML=`In Python: <code>sum(${["x","x * 2","x * x"][pg]} for x in data${["",[" if x < 10"]," if x % 2 == 0"][pf]})</code>. The original list stays untouched.`}btns("piF",PF.map(p=>p[0]),i=>{pf=i;pi()});btns("piG",PG2.map(p=>p[0]),i=>{pg=i;pi()});
+PY.mount($("shE"),{rows:17,code:'class Square:\n    def __init__(self, a):\n        self.a = a\n    def area(self):\n        return self.a * self.a\n\nclass Circle:\n    def __init__(self, r):\n        self.r = r\n    def area(self):\n        return round(3.14159 * self.r * self.r, 1)\n\nshapes = [Square(3), Circle(2)]\n\nfor s in shapes:\n    print(type(s).__name__, s.area())\n',onRun:r=>{$("shM").innerHTML=r.err?"":/^Rectangle 10$/m.test(r.out)?'<span class="ok">Solved.</span> The old code stayed as it was, and it can handle the new shape.':"Square and circle work. Now add the rectangle."}});
+const TY=[["Python",'def total(price, n):\n    return price * n\n\ntotal("3", 4)',"Python doesn't complain at all. It gives \"3333\", because it repeats the text four times. The mistake shows up somewhere later, and is hard to find.",2],["Python with hints",'def total(price: float, n: int) -> float:\n    return price * n\n\ntotal("3", 4)\n<mark># the checker says: wrong type</mark>',"Python itself ignores the hints. But a tool such as mypy, or your editor, reads them and underlines the mistake while you're typing.",0],["Java",'double total(double price, int n) {\n    return price * n;\n}\n\ntotal("3", 4);\n<mark>// won\'t compile</mark>',"The program can't even be built. You're forced to put it right first.",0],["JavaScript",'function total(price, n) {\n  return price * n;\n}\n\ntotal("3", 4);',"JavaScript helpfully turns \"3\" into 3, and gives 12. This time it's right by luck. With + instead of *, it would be \"34\".",2]];function ty(i){on("tyB",i);const t=TY[i];$("tyC").innerHTML=t[1];$("tyM").textContent=t[2];$("tyD").innerHTML=`<path d="M20 40H320" stroke="currentColor" stroke-width="3"/>`+["writing","testing","at a customer's"].map((n,k)=>{const x=[45,170,280][k];return`<circle cx="${x}" cy="40" r="${k==t[3]?15:8}" fill="${k==t[3]?(k?"var(--bad)":"var(--good)"):"var(--card)"}" stroke="currentColor" stroke-width="3"/><text x="${x}" y="82" font-size="14" text-anchor="middle">${n}</text>`}).join("");$("tyD").setAttribute("aria-label","Noticed "+["while writing","while testing","at a customer's, at worst"][t[3]])}btns("tyB",TY.map(t=>t[0]),ty);
+const SR=[["Python",'>>> 3 + "4"\nTypeError: unsupported operand type(s)\nfor +: \'int\' and \'str\'',"Dynamic, but <b>strict</b>. It checks only while running, but then it doesn't guess."],["JavaScript",'> 3 + "4"\n"34"\n> 3 * "4"\n12\n> 3 - "4"\n-1',"Dynamic and <b>easy-going</b>. It converts silently. That's convenient until it surprises you."],["C",'int x = 3 + \'4\';\n// x is 55',"Static, yet <b>easy-going</b>. For C, the character '4' is just the number 52, its place in the character table. 3 + 52 = 55."],["Rust",'let x = 3 + "4";\nerror: cannot add `&str` to `{integer}`',"Static and <b>strict</b>. It refuses, before the program exists."]];function sr(i){on("srB",i);$("srC").textContent=SR[i][1];$("srM").innerHTML=SR[i][2]}btns("srB",SR.map(s=>s[0]),sr);
+const HI=["var(--hi)","#15161c"],box=(x,y,w,h,t,f,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f||"var(--card)"}" stroke="currentColor" stroke-width="2"/>${String(t).split("|").map((s,i,a)=>`<text x="${x+w/2}" y="${y+h/2+5+(i-(a.length-1)/2)*17}" font-size="14" text-anchor="middle"${c?` style="fill:${c}"`:""}>${s}</text>`).join("")}`,ar=(x1,y1,x2,y2,c,w,d)=>{const l=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/l,v=(y2-y1)/l;return`<path d="M${x1} ${y1}L${x2} ${y2}M${x2-u*10-v*6} ${y2-v*10+u*6}L${x2} ${y2}L${x2-u*10+v*6} ${y2-v*10-u*6}" fill="none" stroke="${c||"currentColor"}" stroke-width="${w||2.5}"${d?` stroke-dasharray="${d}"`:""}/>`};
+stepper("ihS",["A small game. Bird has a method fly(). Eagle and Sparrow inherit it. Wonderful, written only once.","Now a penguin joins. It's a bird, so it inherits fly(). Penguins fly through the picture, and the players laugh.","A quick repair: FlyingBird and SwimmingBird. But the duck can do both. Which branch does it belong to?","The other way: a bird simply gets parts. The duck has wings and flippers. The penguin has only flippers. Any mix is possible, without a family tree."].map(t=>({t})),(s,i)=>{let h="";if(i<2){h=box(110,20,120,46,"Bird|fly()",...HI)+box(10,140,96,44,"Eagle")+box(122,140,96,44,"Sparrow")+ar(170,66,58,138)+ar(170,66,170,138);if(i)h+=box(234,140,96,44,"Penguin","var(--bad)","#fff")+ar(170,66,282,138,"var(--bad)",3)}else if(i==2)h=box(120,14,100,40,"Bird")+box(20,96,130,44,"FlyingBird")+box(190,96,140,44,"SwimmingBird")+ar(170,54,85,94)+ar(170,54,260,94)+box(120,184,100,44,"Duck ?","var(--bad)","#fff")+ar(85,140,150,182,"var(--bad)",3)+ar(260,140,190,182,"var(--bad)",3);else h=[["Eagle",1,0],["Penguin",0,1],["Duck",1,1]].map((r,k)=>box(10,16+k*74,100,50,r[0])+(r[1]?box(126,16+k*74,90,50,"Wings",...HI):"")+(r[2]?box(232,16+k*74,98,50,"Flippers",...HI):"")).join("");$("ihD").innerHTML=h;$("ihD").setAttribute("aria-label",s.t)});
+const CH=[["Work with data or AI","<b>Python.</b> Nearly all the tools exist for it. Add SQL soon."],["Build websites","<b>JavaScript</b>, together with HTML and CSS. HTML and CSS describe the page, JavaScript makes it do things. It runs in every browser. Later, TypeScript."],["Make a phone app","<b>Kotlin</b> for Android, <b>Swift</b> for the iPhone. Or one language for both, such as Dart with Flutter."],["Make games","<b>C#</b> with Unity, <b>C++</b> with Unreal, or <b>GDScript</b> with Godot, which resembles Python."],["Program small devices","<b>C or C++</b> on an Arduino, or <b>MicroPython</b> on slightly larger boards."],["Get a job in a large company","Often <b>Java</b> or <b>C#</b>, and always <b>SQL</b>. Look at job adverts near you."],["I don't know yet","<b>Python.</b> It's easy to read, and it's useful almost everywhere. You've already begun."]];function ch(i){on("chB",i);$("chM").innerHTML=CH[i][1]}btns("chB",CH.map(c=>c[0]),ch);
+SITE.boot(()=>{ste=PY.mount($("stE"),{rows:13,code:ST[0][1]});btns("stB",ST.map(s=>s[0]),st);st(0);sa(0);pur();pi();ty(0);sr(0);ch(6)});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

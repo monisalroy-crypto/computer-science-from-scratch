@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game development</title>
+<meta name="claude:search" content="Part of a beginner computer science course: what makes a game move. You play and change small games on the page: the game loop, jumping, collisions, clever guards and playing over a slow network. Then take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale);touch-action:manipulation}
+.pad{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pad button{flex:1 1 90px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="advanced">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Game development</h1>
+<p>Someone jumps over a pit, a door creaks, a guard turns round. It looks alive. But behind it, there's a very simple program that asks the same three questions, 60 times a second: <b>What did the player press? What happens now? What does it look like?</b></p>
+<p>Games are a wonderful way to learn programming, because you can see each mistake. Nothing on this page moves until you press a button.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#loop">The game loop</a><a href="#play">Play</a><a href="#delta">Fast and slow computers</a><a href="#jump">Jumping</a><a href="#hit">Collisions</a><a href="#brain">Clever guards</a><a href="#bullet">Too fast</a><a href="#many">Many things</a><a href="#net">Playing together</a><a href="#engine">Engines</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="loop"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Three questions, 60 times a second</h2>
+<div class="two">
+<div>
+<p>Every game is a <a class="term" href="#words" data-g="loop">loop</a>. Normally, it runs too fast to see. Go through it here one step at a time, and catch the coin.</p>
+<div class="pad"><button type="button" id="loL">Left</button><button type="button" id="loR">Right</button><button type="button" class="primary" id="loN">Next step</button></div>
+<p class="msg" id="loM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="loD" viewBox="0 0 340 250" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="play"><div class="in">
+<h2>Now for real</h2>
+<div class="two">
+<div>
+<p>The same game, at full speed. Collect as many coins as you can in 20 seconds. Use the arrow keys or the buttons. Then change the rules, and notice how quickly a game gets too easy or unfair.</p>
+<div class="ctl"><label>Speed of the coins: <span id="plAV"></span><input type="range" id="plA" min="1" max="10"></label><label>Width of the basket: <span id="plBV"></span><input type="range" id="plB" min="20" max="140" step="10"></label></div>
+<p class="msg" id="plM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><canvas id="plC" width="560" height="400" role="img" aria-label="A basket catches falling coins"></canvas><div class="pad"><button type="button" id="plL">Left</button><button type="button" class="primary" id="plG">Start</button><button type="button" id="plR">Right</button></div></div>
+</div>
+</div></section>
+
+<section class="band pale" id="delta"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>The same game on a slow computer</h2>
+<div class="two">
+<div>
+<p>If the figure moves 5 dots per picture, it runs twice as fast on a computer that draws twice as many pictures. Some old games are unplayable today because of that. The cure is <a class="term" href="#words" data-g="dt">delta time</a>: ask how much time has passed, and move accordingly.</p>
+<div class="ctl"><label>Pictures a second on the slow computer: <span id="deV"></span><input type="range" id="deR" min="10" max="60" step="5"></label></div>
+<div class="row"><button type="button" class="primary" id="deG">Start the race</button></div>
+<p class="msg" id="deM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><canvas id="deC" width="560" height="300" role="img" aria-label="Four figures race"></canvas></div>
+</div>
+</div></section>
+
+<section class="band" id="jump"><div class="in">
+<h2>How to jump beautifully</h2>
+<div class="two">
+<div>
+<p>A jump needs only two lines, repeated again and again. Gravity changes the <b>speed</b>, and the speed changes the <b>place</b>:</p>
+<p><code>speed = speed + gravity × time</code><br><code>height = height − speed × time</code></p>
+<div class="ctl"><label>Push at the start: <span id="juAV"></span><input type="range" id="juA" min="200" max="700" step="20"></label><label>Gravity: <span id="juBV"></span><input type="range" id="juB" min="300" max="2500" step="100"></label></div>
+<div class="row"><button type="button" class="primary" id="juG">Jump</button></div>
+<p class="msg" id="juM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><canvas id="juC" width="560" height="400" role="img" aria-label="A figure jumps onto a platform"></canvas></div>
+</div>
+<p style="margin-top:16px">Real gravity feels wrong in most games. So designers cheat: they pull the figure down faster than up, and still let you jump a moment <b>after</b> you've run over the edge. Nobody notices. It simply feels fair.</p>
+</div></section>
+
+<section class="band pale" id="hit"><div class="in">
+<h2>Did they touch?</h2>
+<div class="two">
+<div>
+<p>The computer doesn't see. It compares numbers. For two boxes, four questions are enough. If all four are "yes", they touch. This is <a class="term" href="#words" data-g="coll">collision detection</a>.</p>
+<div class="ctl"><label>Left and right<input type="range" id="hiX" min="0" max="260"></label><label>Up and down<input type="range" id="hiY" min="0" max="150"></label></div>
+<div id="hiM" style="margin-top:14px"></div>
+</div>
+<div class="panel"><svg id="hiD" viewBox="0 0 340 210" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="brain"><div class="in">
+<h2>A guard with four moods</h2>
+<div class="two">
+<div>
+<p>Most enemies in games aren't "artificial intelligence" in today's sense. They're <a class="term" href="#words" data-g="fsm">state machines</a>: a few moods, and clear rules for when one turns into another. The lesson Machines and languages explains the theory. Here's the guard:</p>
+<div class="row" id="fsB"></div>
+<p class="msg" id="fsM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="fsD" viewBox="0 0 340 250" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="bullet"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>The bullet that flew through the wall</h2>
+<div class="two">
+<div>
+<p>Between two pictures, a fast bullet jumps a long way. If it's in front of the wall now and behind it a moment later, it never touched it. This is called <a class="term" href="#words" data-g="tunnel">tunnelling</a>.</p>
+<div class="ctl"><label>Speed: <span id="buV"></span><input type="range" id="buR" min="10" max="120" step="5"></label></div>
+<div class="row" id="buB"></div>
+<p class="msg" id="buM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="buD" viewBox="0 0 340 130" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="many"><div class="in">
+<h2>A thousand things, half a million pairs</h2>
+<div class="two">
+<div>
+<p>Checking everything against everything gets expensive quickly. So a grid is laid over the world, and each thing is compared only with its neighbours.</p>
+<div class="ctl"><label>Things in the world: <span id="maV"></span><input type="range" id="maR" min="0" max="5"></label></div>
+<div class="row" id="maB"></div>
+<p class="msg" id="maM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><canvas id="maC" width="560" height="400" role="img" aria-label="Many dots, with or without a grid"></canvas></div>
+</div>
+</div></section>
+
+<section class="band pale" id="net"><div class="in">
+<h2>Playing together over a slow line</h2>
+<div class="two">
+<div>
+<p>The server decides what really happens, or else people could cheat. But your key press takes time to get there, and the answer takes time to come back. Without a trick, your own figure would react too late.</p>
+<div class="ctl"><label>There and back: <span id="neV"></span><input type="range" id="neR" min="20" max="400" step="20"></label></div>
+<div class="row" id="neB"></div>
+<p class="msg" id="neM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="neD" viewBox="0 0 340 230" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="engine"><div class="in">
+<h2>You don't have to build everything yourself</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="engine">game engine</a> brings along what every game needs: the loop, pictures, sound, physics, and an editor for the levels. You add what's special.</p>
+<table class="stack"><thead><tr><th>Engine</th><th>Language</th><th>Good for</th></tr></thead><tbody>
+<tr><td data-label="Engine"><b>Scratch</b></td><td data-label="Language">blocks</td><td data-label="Good for">the very first game, in one afternoon</td></tr>
+<tr><td data-label="Engine"><b>Godot</b></td><td data-label="Language">GDScript, similar to Python</td><td data-label="Good for">small and medium games, free and open source</td></tr>
+<tr><td data-label="Engine"><b>Unity</b></td><td data-label="Language">C#</td><td data-label="Good for">phones, and many kinds of game</td></tr>
+<tr><td data-label="Engine"><b>Unreal</b></td><td data-label="Language">C++ and visual blocks</td><td data-label="Good for">large 3D games with impressive pictures</td></tr>
+<tr><td data-label="Engine"><b>Pygame</b></td><td data-label="Language">Python</td><td data-label="Good for">learning how it works underneath</td></tr>
+</tbody></table>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Your first game</b></p><ol style="margin-bottom:0"><li>Choose something tiny. Pong, not a world.</li><li>Draw boxes instead of figures. Pictures come last.</li><li>Get it playable on the first evening, however ugly.</li><li>Let a friend play, and say nothing. Watch where they get stuck.</li><li>Finish it. A small finished game teaches you more than a large half-finished one.</li></ol></div>
+</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">All the games on this page are simplified and run in your browser. For how an engine separates pictures from physics, see <a href="https://docs.unity.com/en-us/engine/current/manual/scripting/managing-time-and-frame-rate/fixed-updates">Unity's explanation of fixed updates</a>.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"games.html",
+gl:[
+["loop","Game loop","Read the keys, work out the world, draw it. Again and again.","A flip book that you can influence.","Often 60 times a second"],
+["frame","Frame","One single picture.","One page of a flip book.","60 frames a second"],
+["dt","Delta time","The time since the last frame.","\"How long have you been walking?\"","0.016 seconds"],
+["coll","Collision detection","Working out whether two things touch.","Two squares on squared paper.","Ball and wall"],
+["fsm","State machine","A few states, and rules for changing between them.","A traffic light.","Patrol, search, chase, return"],
+["tunnel","Tunnelling","Something fast jumps through something thin, because nobody looked in between.","You blink, and the ball is behind you.","Bullets"],
+["engine","Game engine","A program with everything that many games need.","A kitchen with all the equipment.","Godot, Unity, Unreal"],
+["pred","Prediction","Your computer moves your figure at once, before the server has answered.","You start walking before the light turns green, and stop if it doesn't.","Online games"]
+],
+quiz:[
+["What are the three parts of a game loop?",["Buy, install, start","Input, update, draw","Left, right, jump","Start, pause, end"],1,"Again and again, often 60 times a second."],
+["A game runs twice as fast on a new computer. What was forgotten?",["The sound","Delta time","A better picture","A password"],1,"Movement has to depend on time, not on the number of pictures."],
+["What does gravity change directly in the program?",["The colour","The speed","The keyboard","The number of coins"],1,"And the speed then changes the height."],
+["Two boxes: they overlap from left to right, but not from top to bottom. Do they touch?",["Yes","No","Only if they're red","By chance"],1,"All the conditions must be met."],
+["Why did the fast bullet fly through the thin wall?",["The wall was painted","At no single picture was it inside the wall","The bullet was invisible","The computer was off"],1,"Check the whole path, not only the end."],
+["Why does a grid help with many things?",["It looks tidy","Each thing is compared only with its neighbours","It makes them smaller","It deletes some"],1,"Whatever is far away can't touch you."],
+["Why does the server have the last word in an online game?",["It's faster","So that nobody can cheat by claiming things","It's cheaper","It has a better screen"],1,"Your own computer may be changed by you."],
+["How does a guard in a game usually \"think\"?",["With a huge AI model","With a few states and clear rules","A person controls it","Not at all"],1,"It's simple, quick, and the designer knows what will happen."],
+["What's a good first game?",["An open world for 100 players","Something tiny that you finish","A copy of the most expensive game","None"],1,"Finishing is a skill of its own."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+const HI=["var(--hi)","#15161c"],box=(x,y,w,h,t,f,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f||"var(--card)"}" stroke="currentColor" stroke-width="2"/>${String(t).split("|").map((s,i,a)=>`<text x="${x+w/2}" y="${y+h/2+5+(i-(a.length-1)/2)*17}" font-size="14" text-anchor="middle"${c?` style="fill:${c}"`:""}>${s}</text>`).join("")}`,ar=(x1,y1,x2,y2,c,w,d)=>{const l=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/l,v=(y2-y1)/l;return`<path d="M${x1} ${y1}L${x2} ${y2}M${x2-u*10-v*6} ${y2-v*10+u*6}L${x2} ${y2}L${x2-u*10+v*6} ${y2-v*10-u*6}" fill="none" stroke="${c||"currentColor"}" stroke-width="${w||2.5}"${d?` stroke-dasharray="${d}"`:""}/>`};
+/* step by step */
+let lx,ly,lcx,lst,lk,lsc;const LS=["input","update","draw"];function lor(){lx=3;ly=0;lcx=5;lst=0;lk=0;lsc=0;lod("Press Left or Right, then \"Next step\".")}
+let shown;function lod(m){if(lst==0)shown=[lx,lcx,ly];const[x,c,y]=shown;$("loD").innerHTML=LS.map((n,i)=>box(6+i*112,6,104,36,`${i+1}. ${n}`,...(i==lst?HI:[]))).join("")+`<rect x="10" y="54" width="320" height="186" rx="8" fill="var(--pale)" stroke="currentColor" stroke-width="2"/><circle cx="${30+c*40}" cy="${74+y*30}" r="12" fill="var(--hi)" stroke="currentColor" stroke-width="3"/><rect x="${12+x*40}" y="216" width="36" height="16" rx="3" fill="var(--blue)"/><text x="322" y="74" font-size="14" text-anchor="end">coins: ${lsc}</text>`;$("loD").setAttribute("aria-label",`Next: ${LS[lst]}. Basket in column ${x+1}, coin in column ${c+1}`);$("loM").innerHTML=m}
+const lkey=d=>{lk=d;lod(lst==0?`You're holding "${d<0?"Left":"Right"}". Press "Next step".`:"Noted, but the game only looks at the keys again at step 1.")};$("loL").addEventListener("click",()=>lkey(-1));$("loR").addEventListener("click",()=>lkey(1));let ln=0;
+$("loN").addEventListener("click",()=>{if(lst==0){ln=lk;lk=0;lst=1;lod(`<b>Input:</b> ${ln?`"${ln<0?"Left":"Right"}" was pressed.`:"nothing was pressed."}`)}else if(lst==1){lx=Math.max(0,Math.min(7,lx+ln));ly++;let t="The coin falls.";if(ly>=5){const h=lx==lcx;if(h)lsc++;t=h?"Caught! One coin more.":"Missed.";ly=0;lcx=(lcx*3+2)%8}lst=2;lod(`<b>Update:</b> the numbers change${ln?", the basket moves":""}. ${t} You can't see any of it yet.`)}else{lst=0;lod("<b>Draw:</b> now the new picture appears. And from the top again.")}});
+
+const probe=document.createElement("i");probe.hidden=true;document.body.append(probe);const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+const anim=(f)=>{let id=0,last=0;const tick=t=>{const dt=Math.min(.05,last?(t-last)/1000:0);last=t;if(f(dt)!==false)id=requestAnimationFrame(tick);else id=0};return{go(){cancelAnimationFrame(id);last=0;id=requestAnimationFrame(tick)},stop(){cancelAnimationFrame(id);id=0},on:()=>!!id}};
+/* catch the coins */
+const pc=$("plC").getContext("2d");let P={x:280,c:[],s:0,m:0,t:20},hold=0;function pdraw(){const w=+$("plB").value;pc.clearRect(0,0,560,400);pc.fillStyle=css("--hi");pc.strokeStyle=css("--ink");pc.lineWidth=3;P.c.forEach(c=>{pc.beginPath();pc.arc(c.x,c.y,13,0,7);pc.fill();pc.stroke()});pc.fillStyle=css("--blue");pc.fillRect(P.x-w/2,372,w,18);pc.fillStyle=css("--ink");pc.font="700 24px Inter,sans-serif";pc.fillText("Coins: "+P.s,14,32);pc.fillText(Math.ceil(P.t)+" s",490,32)}
+function pstep(dt){const w=+$("plB").value,v=60+ +$("plA").value*55;P.t-=dt;P.x=Math.max(w/2,Math.min(560-w/2,P.x+hold*420*dt));P.n-=dt;if(P.n<=0){P.n=.75;P.c.push({x:20+Math.random()*520,y:-10})}P.c.forEach(c=>c.y+=v*dt);P.c=P.c.filter(c=>{if(c.y>362&&c.y<400&&Math.abs(c.x-P.x)<w/2+10){P.s++;return false}if(c.y>=410){P.m++;return false}return true})}
+function pend(){const a=P.s+P.m,q=a?P.s/a:0;$("plG").textContent="Start";$("plM").innerHTML=`<b>${P.s} caught, ${P.m} missed.</b> `+(q>.9?"That was easy. Players get bored quickly when they never fail. Make it harder.":q<.4?"That was frustrating. Players give up when they don't stand a chance. Make it easier.":"Just right: hard enough to be exciting, easy enough to go on.")}
+const pa=anim(dt=>{pstep(dt);pdraw();if(P.t<=0){pend();return false}});$("plG").addEventListener("click",()=>{if(pa.on()){pa.stop();P.t=0;pend();return}P={x:280,c:[],s:0,m:0,t:20,n:0};$("plG").textContent="Stop";$("plM").textContent="Go!";pa.go()});function plv(){const a=+$("plA").value;$("plAV").textContent=a;$("plBV").textContent=$("plB").value;pdraw()}["plA","plB"].forEach(i=>$(i).addEventListener("input",plv));[["plL",-1],["plR",1]].forEach(([i,d])=>{const b=$(i);b.addEventListener("pointerdown",e=>{hold=d;b.setPointerCapture&&b.setPointerCapture(e.pointerId)});["pointerup","pointercancel","blur"].forEach(n=>b.addEventListener(n,()=>{hold=0}));b.addEventListener("keydown",e=>{if(e.key==" "||e.key=="Enter")hold=d});b.addEventListener("keyup",()=>{hold=0})});addEventListener("keydown",e=>{if(!pa.on()||!["ArrowLeft","ArrowRight"].includes(e.key))return;e.preventDefault();hold=e.key=="ArrowLeft"?-1:1});addEventListener("keyup",e=>{if(["ArrowLeft","ArrowRight"].includes(e.key))hold=0});
+
+/* delta time race: worked out exactly, then shown */
+const dc=$("deC").getContext("2d");let dT=0;const DD=2;function dpos(t){const f=+$("deR").value,n60=Math.floor(t*60),nf=Math.floor(t*f);return[[n60*4,"fast computer, per picture"],[nf*4,"slow computer, per picture"],[n60*4,"fast computer, with time"],[nf*(240/f),"slow computer, with time"]]}function ddraw(){dc.clearRect(0,0,560,300);dc.font="600 20px Inter,sans-serif";dpos(dT).forEach(([x,n],i)=>{dc.fillStyle=css("--ink");dc.fillText(n,10,24+i*74);dc.fillRect(10,58+i*74,540,2);dc.fillStyle=css(i<2?"--bad":"--good");dc.fillRect(10+x,34+i*74,24,24)})}
+const da=anim(dt=>{dT=Math.min(DD,dT+dt);ddraw();if(dT>=DD){dfin();return false}});function dfin(){const f=+$("deR").value,p=dpos(DD);$("deM").innerHTML=f==60?"Both computers are equally fast, so you see no difference. Turn the slow one down.":`<b>Without time, the slow computer gets only ${Math.round(p[1][0]/p[0][0]*100)}% of the way.</b> With delta time, both arrive together. On the slow one it's jerkier, but it's fair.`}$("deG").addEventListener("click",()=>{dT=0;$("deM").textContent="Off they go.";da.go()});$("deR").addEventListener("input",()=>{$("deV").textContent=$("deR").value;da.stop();dT=0;ddraw();$("deM").textContent="Changed. Start the race."});
+
+/* jump */
+const jc=$("juC").getContext("2d");let J={t:0,x:90,h:0,v:0,tr:[]};const PLAT=[210,150,170];function jdraw(){jc.clearRect(0,0,560,400);jc.fillStyle=css("--ink");jc.fillRect(0,370,560,30);jc.fillRect(PLAT[0],370-PLAT[1],PLAT[2],14);jc.fillStyle=css("--blue");J.tr.forEach(p=>jc.fillRect(p[0]+12,370-p[1]-18,5,5));jc.fillStyle=css("--hi");jc.strokeStyle=css("--ink");jc.lineWidth=3;jc.fillRect(J.x,370-J.h-32,30,32);jc.strokeRect(J.x,370-J.h-32,30,32)}
+function jsim(p,g){let x=90,h=0,v=p,t=0,mx=0;const o=[[x,h]];while(t<6){const d=.005,ph=h;v-=g*d;h+=v*d;x+=130*d;t+=d;mx=Math.max(mx,h);if(v<0&&ph>=PLAT[1]&&h<PLAT[1]&&x+30>PLAT[0]&&x<PLAT[0]+PLAT[2])return{r:"on",t,mx,o,x,h:PLAT[1]};if(h<=0)return{r:"down",t,mx,o,x,h:0};if(x>530)return{r:"out",t,mx,o,x,h};o.push([x,h])}return{r:"out",t,mx,o,x,h}}let js;const ja=anim(dt=>{J.t+=dt;const k=Math.min(js.o.length-1,Math.floor(J.t/.005));[J.x,J.h]=js.o[k];J.tr=js.o.filter((_,i)=>i<=k&&i%12==0);if(J.t>=js.t){J.x=js.x;J.h=js.h;jdraw();jres();return false}jdraw()});function jres(){$("juM").innerHTML=(js.r=="on"?'<span class="ok">Landed on the platform!</span> ':js.r=="out"?"<b>Out of the picture.</b> That's the moon. ":"<b>Back on the ground.</b> The platform is 150 dots high. ")+`Highest point: ${Math.round(js.mx)}, time in the air: ${js.t.toFixed(1)} s.`}$("juG").addEventListener("click",()=>{js=jsim(+$("juA").value,+$("juB").value);J={t:0,x:90,h:0,tr:[]};$("juM").textContent="Up you go.";ja.go()});function juv(){$("juAV").textContent=$("juA").value;$("juBV").textContent=$("juB").value;ja.stop();J={t:0,x:90,h:0,tr:[]};jdraw();$("juM").textContent="Get the figure onto the platform."}["juA","juB"].forEach(i=>$(i).addEventListener("input",juv));
+
+function hit(){const x=+$("hiX").value,y=+$("hiY").value,a=[130,70,90,60],b=[x,y,70,50],q=[["The blue one starts before the yellow one ends (left to right)",b[0]<a[0]+a[2]],["The yellow one starts before the blue one ends (left to right)",a[0]<b[0]+b[2]],["The blue one starts before the yellow one ends (top to bottom)",b[1]<a[1]+a[3]],["The yellow one starts before the blue one ends (top to bottom)",a[1]<b[1]+b[3]]],h=q.every(z=>z[1]);$("hiD").innerHTML=`<rect x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}" fill="var(--hi)" stroke="currentColor" stroke-width="3"/><rect x="${x}" y="${y}" width="70" height="50" fill="var(--blue)" fill-opacity=".8" stroke="${h?"var(--bad)":"currentColor"}" stroke-width="${h?6:3}"/>`;$("hiD").setAttribute("aria-label",h?"They touch":"They don't touch");$("hiM").innerHTML=q.map(z=>`<p style="margin:0 0 6px"><b class="${z[1]?"ok":"no"}">${z[1]?"yes":"no"}</b> ${z[0]}</p>`).join("")+`<p class="msg" style="margin:10px 0 0" aria-live="polite"><b>${h?"Four times yes: they touch!":"At least one no: they don't touch."}</b></p>`}["hiX","hiY"].forEach(i=>$(i).addEventListener("input",hit));
+
+const FS=[["patrol",20,30],["search",210,30],["chase",210,170],["go back",20,170]],FE=["hears a noise","sees you","loses sight of you","finds nothing","reaches the post"],FT={"0,0":1,"0,1":2,"1,1":2,"1,3":3,"2,2":1,"3,4":0,"3,0":1,"3,1":2},FM=["Walks its round, back and forth.","Goes to where the noise came from, and looks around.","Runs after you, and calls the others.","Goes back to its place."];let fs=0;function fsd(m){$("fsD").innerHTML=ar(130,45,206,45)+ar(290,76,290,166)+ar(250,168,250,78)+ar(206,70,122,166)+ar(122,76,206,170)+ar(75,166,75,80)+FS.map((f,i)=>box(f[1],f[2],110,44,f[0],...(i==fs?HI:[]))).join("");$("fsD").setAttribute("aria-label","The guard's state: "+FS[fs][0]);$("fsM").innerHTML=m}$("fsB").innerHTML=FE.map(e=>`<button type="button">${e}</button>`).join("");[...$("fsB").children].forEach((b,i)=>b.addEventListener("click",()=>{const n=FT[fs+","+i];if(n==null)return fsd(`<b>"${FE[i]}" changes nothing</b> in the state "${FS[fs][0]}". There's no rule for it.`);fs=n;fsd(`<b>${FS[n][0][0].toUpperCase()+FS[n][0].slice(1)}.</b> ${FM[n]}`)}));
+
+let bu=0;function bul(){on("buB",bu);const v=+$("buR").value,p=[];for(let x=14;x<330;x+=v)p.push(x);const W=[196,206],inn=p.findIndex(x=>x>=W[0]&&x<=W[1]),beh=p.findIndex(x=>x>W[1]),hitAt=bu?beh>=0||inn>=0:inn>=0,last=hitAt?(inn>=0?inn:beh):p.length-1;$("buV").textContent=v+" dots per picture";const sh=p.slice(0,last+1);$("buD").innerHTML=`<rect x="${W[0]}" y="14" width="${W[1]-W[0]}" height="80" fill="${hitAt?"var(--bad)":"currentColor"}"/>`+(bu?`<path d="M14 54H${hitAt?W[0]:sh[sh.length-1]}" stroke="var(--blue)" stroke-width="4"/>`:"")+sh.map((x,i)=>{const X=bu&&hitAt&&i==sh.length-1&&inn<0?W[0]:x;return`<circle cx="${X}" cy="54" r="6" fill="var(--hi)" stroke="currentColor" stroke-width="2"/>`}).join("")+`<text x="170" y="120" font-size="14" text-anchor="middle">each circle: one picture</text>`;$("buD").setAttribute("aria-label",hitAt?"The wall is hit":"The bullet passes through");$("buM").innerHTML=hitAt?`<span class="ok">Hit.</span> ${bu?"The whole line between two pictures is checked. No wall is too thin.":"By luck, one of the circles lies exactly in the wall. Try another speed."}`:'<span class="no">Straight through!</span> No circle lies in the wall. So for the program, they never touched.'}btns("buB",["Check only the circles","Check the whole path"],i=>{bu=i;bul()});$("buR").addEventListener("input",bul);
+
+const mc=$("maC").getContext("2d"),MN=[10,50,100,250,500,1000];let mg=0;const MP=(()=>{let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;return[[290,205],...[...Array(999)].map(()=>[r()*560,r()*400])]})();function ma(){on("maB",mg);const n=MN[+$("maR").value],a=MP.slice(0,n),all=n*(n-1)/2,C=40;let c=0;const g={};a.forEach((p,i)=>{const k=Math.floor(p[0]/C)+","+Math.floor(p[1]/C);(g[k]=g[k]||[]).push(i)});a.forEach((p,i)=>{const x=Math.floor(p[0]/C),y=Math.floor(p[1]/C);for(let dx=-1;dx<2;dx++)for(let dy=-1;dy<2;dy++)(g[(x+dx)+","+(y+dy)]||[]).forEach(j=>{if(j>i)c++})});$("maV").textContent=n.toLocaleString("en-GB");mc.clearRect(0,0,560,400);if(mg){mc.strokeStyle=css("--edge");mc.lineWidth=1;mc.beginPath();for(let x=C;x<560;x+=C){mc.moveTo(x,0);mc.lineTo(x,400)}for(let y=C;y<400;y+=C){mc.moveTo(0,y);mc.lineTo(560,y)}mc.stroke();const p=a[0],x=Math.floor(p[0]/C),y=Math.floor(p[1]/C);mc.fillStyle=css("--g");mc.fillRect((x-1)*C,(y-1)*C,3*C,3*C)}mc.fillStyle=css("--blue");a.forEach((p,i)=>{if(i)mc.fillRect(p[0]-3,p[1]-3,6,6)});mc.fillStyle=css("--bad");mc.beginPath();mc.arc(a[0][0],a[0][1],8,0,7);mc.fill();$("maM").innerHTML=mg?`<b>${c.toLocaleString("en-GB")} comparisons</b> instead of ${all.toLocaleString("en-GB")}. The red dot looks only into the coloured squares.`:`<b>${all.toLocaleString("en-GB")} comparisons</b>, for every single picture. At 60 pictures a second, that's ${(all*60).toLocaleString("en-GB")} a second.`}btns("maB",["Everything with everything","With a grid"],i=>{mg=i;ma()});$("maR").addEventListener("input",ma);
+
+let np=0;function net(){on("neB",np);const r=+$("neR").value,X=ms=>34+ms*.68;$("neV").textContent=r+" thousandths of a second";const y=[40,120,200];$("neD").innerHTML=["you","server","your screen"].map((n,i)=>`<text x="6" y="${y[i]-16}" font-size="14">${n}</text><path d="M30 ${y[i]}H332" stroke="currentColor" stroke-width="2"/>`).join("")+ar(X(0),y[0],X(r/2),y[1]-2,"var(--blue)",3)+ar(X(r/2),y[1],X(r),y[2]-2,"var(--blue)",3)+`<circle cx="${X(0)}" cy="${y[0]}" r="7" fill="var(--hi)" stroke="currentColor" stroke-width="2"/><circle cx="${X(np?0:r)}" cy="${y[2]}" r="9" fill="var(--${np||r<=60?"good":"bad"})" stroke="currentColor" stroke-width="2"/><text x="${Math.min(300,Math.max(70,X(np?0:r)))}" y="${y[2]+24}" font-size="14" text-anchor="middle">figure moves</text>`;$("neD").setAttribute("aria-label",np?"The figure moves at once":"The figure moves after "+r+" thousandths of a second");$("neM").innerHTML=np?`<b>Your figure moves at once.</b> Your computer guesses that the server will agree. ${r>200?"With a line this slow, the guess is often wrong. Then your figure suddenly jumps back. Players call it rubber-banding.":"It's nearly always right. If not, the server corrects it."}`:r<=60?"<b>Hardly noticeable.</b> The server is close by.":r<=140?"<b>It feels sluggish.</b>":"<b>As if you were wading through honey.</b> You press, and nothing happens for a while."}btns("neB",["Wait for the server","Guess straight away"],i=>{np=i;net()});$("neR").addEventListener("input",net);
+SITE.boot(()=>{lor();$("plA").value=4;$("plB").value=80;plv();$("plM").textContent="Press Start.";$("deR").value=20;$("deV").textContent=20;ddraw();$("deM").textContent="Red: a fixed step per picture. Green: with delta time.";$("juA").value=420;$("juB").value=900;juv();$("hiX").value=20;$("hiY").value=40;hit();fsd("Something happens. What?");$("buR").value=70;bul();$("maR").value=2;ma();$("neR").value=140;net()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

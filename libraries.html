@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libraries, frameworks and packages</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how programmers use other people's code safely. You read version numbers, untangle packages that disagree, judge licences, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.scr{background:#15161c;color:#fff;border-radius:12px;padding:14px;font:15px/1.6 var(--mono);font-variant-ligatures:none;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.scr mark{background:var(--hi);color:#15161c}
+.ver{display:flex;gap:8px;justify-content:center;font:700 44px/1 var(--mono);margin:6px 0 14px}.ver span{background:var(--pale);border:2px solid var(--edge);border-radius:10px;padding:12px 16px}.ver .hit{background:var(--hi);color:#15161c}
+.vs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.vs span{font:700 17px var(--mono);text-align:center;padding:12px 4px;border-radius:8px;border:1.5px solid var(--edge)}.vs .y{background:var(--good);color:#fff}.vs .b{outline:4px solid var(--hi)}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="thinking">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Libraries, frameworks and packages</h1>
+<p>Nobody who builds a house makes their own bricks. And hardly anybody who writes software writes everything. For dates, maps, passwords or pictures, there's ready-made code that others have written and shared, mostly for free.</p>
+<p>That's one of the great strengths of our time. It's also a risk: you're letting strangers' code into your house. This lesson shows how to do that <b>wisely</b>.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What is it?</a><a href="#build">Build or borrow?</a><a href="#manager">The shop</a><a href="#version">Reading versions</a><a href="#range">How much freedom?</a><a href="#tree">The iceberg</a><a href="#conflict">A quarrel</a><a href="#lock">The exact list</a><a href="#trust">Whom do you let in?</a><a href="#licence">Free, but</a><a href="#pad">Eleven lines</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="what"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Bricks, and a half-finished house</h2>
+<div class="two">
+<div>
+<p>Code from others comes in <a class="term" href="#words" data-g="pkg">packages</a>. There are two kinds, and the difference is <b>who's in charge</b>.</p>
+<div class="row" id="lfB"></div>
+<p class="msg" id="lfM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="lfD" viewBox="0 0 340 210" role="img"></svg><pre class="scr" id="lfC" style="margin-top:14px"></pre></div>
+</div>
+</div></section>
+
+<section class="band" id="build"><div class="in">
+<h2>Write it yourself, or borrow it?</h2>
+<div class="two">
+<div><p class="stepno" id="buN"></p><p id="buQ" style="font-weight:700"></p><div class="opts2" id="buO"></div><p class="msg" id="buM" aria-live="polite" style="margin-top:14px"></p><div class="row"><button type="button" class="primary" id="buX" hidden>Next one</button></div></div>
+<div class="panel"><p style="margin-top:0"><b>Look in the box first</b></p><p>Every language comes with a <a class="term" href="#words" data-g="std">standard library</a>. In Python, it can already handle dates, files, JSON, random numbers and much more, without any download.</p><pre class="scr">import datetime
+import random
+import json</pre></div>
+</div>
+</div></section>
+
+<section class="band pale" id="manager"><div class="in">
+<h2>The shop with free goods</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="pm">package manager</a> fetches packages from a large public store, together with everything they need themselves. Each language has its own.</p>
+<div class="row" id="pmB"></div>
+</div>
+<div class="panel"><pre class="scr" id="pmC"></pre><p class="msg" id="pmM" aria-live="polite" style="margin-bottom:0"></p></div>
+</div>
+<p style="margin-top:16px">The lesson Setting up to code shows how to do this on your own computer, and why each project gets its own drawer (a virtual environment).</p>
+</div></section>
+
+<section class="band" id="version"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>What 2.4.1 is telling you</h2>
+<div class="two">
+<div>
+<p>Many packages use <a class="term" href="#words" data-g="semver">semantic versioning</a>. The three numbers are a promise: major, minor, patch. You're the maintainer now. Which number goes up?</p>
+<p class="stepno" id="veN"></p><p id="veQ" style="font-weight:700"></p><div class="opts2" id="veO"></div><p class="msg" id="veM" aria-live="polite" style="margin-top:14px"></p><div class="row"><button type="button" class="primary" id="veX" hidden>Next one</button></div>
+</div>
+<div class="panel"><div class="ver"><span>2</span><span>4</span><span>1</span></div><ul style="margin-bottom:0"><li><b>Major:</b> something old no longer works. Careful!</li><li><b>Minor:</b> something new, and the old still works.</li><li><b>Patch:</b> only repairs.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band pale" id="range"><div class="in">
+<h2>How much freedom do you allow?</h2>
+<div class="two">
+<div>
+<p>In your list of ingredients, you say which versions you'd accept. Too strict, and you'll miss security repairs. Too loose, and one morning everything is broken.</p>
+<div class="row" id="raB"></div>
+<p class="msg" id="raM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Which versions fit?</b> (green: allowed, yellow frame: chosen)</p><div class="vs" id="raV"></div></div>
+</div>
+<p style="margin-top:16px">The signs shown here are those of npm, for JavaScript. In Python, you'd write <code>&gt;=2.4.1,&lt;3</code>.</p>
+</div></section>
+
+<section class="band" id="tree"><div class="in">
+<h2>You ordered three, and got eleven</h2>
+<div class="two">
+<div>
+<p>Packages need packages, which need packages. This is the <a class="term" href="#words" data-g="dep">dependency</a> tree. Tap one to see who brought it along.</p>
+<p class="msg" id="trM" aria-live="polite"></p>
+<div class="row"><button type="button" class="primary" id="trB">Find a weak spot in "zip-it"</button></div>
+</div>
+<div class="panel"><svg id="trD" viewBox="0 0 340 330" role="group" aria-label="Tree of packages"></svg></div>
+</div>
+<p style="margin-top:16px">A yearly study by the company Black Duck found well over a thousand open source components per program, on average. Many of them came in through others, without anybody choosing them.</p>
+</div></section>
+
+<section class="band pale" id="conflict"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>When two packages disagree</h2>
+<div class="two">
+<div>
+<p>Your app uses "chart" and "report". Both need "numbers", but not the same version. Only one version can be installed. Look for a combination that suits everyone.</p>
+<div class="ctl"><label>chart: <span id="cfAV"></span><input type="range" id="cfA" min="0" max="2"></label><label>report: <span id="cfBV"></span><input type="range" id="cfB" min="0" max="2"></label></div>
+<p class="msg" id="cfM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="cfD" viewBox="0 0 340 210" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">Package managers do this search for you. In general, it's one of the <b>hard problems</b> of computer science, so it can sometimes take surprisingly long. Some managers, such as npm, avoid the quarrel by installing both versions side by side.</p>
+</div></section>
+
+<section class="band" id="lock"><div class="in">
+<h2>"But it works on my computer!"</h2>
+<div class="two">
+<div>
+<div class="row" id="loB"></div>
+<div id="loS0" style="margin-top:14px"></div><div id="loS1" style="margin-top:14px" hidden></div>
+</div>
+<div class="panel"><svg id="loD" viewBox="0 0 340 200" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">A <a class="term" href="#words" data-g="lock">lock file</a> records the exact version of every package, and often a fingerprint of its contents. Put it into Git together with your code.</p>
+</div></section>
+
+<section class="band pale" id="trust"><div class="in">
+<h2>Would you let this one in?</h2>
+<div class="two">
+<div>
+<p>Two packages do the same thing. Look at the facts, then decide.</p>
+<table class="stack"><thead><tr><th>Question</th><th>quick-dates</th><th>dates-kit</th></tr></thead><tbody>
+<tr><td data-label="Question">Last change</td><td data-label="quick-dates">4 years ago</td><td data-label="dates-kit">3 weeks ago</td></tr>
+<tr><td data-label="Question">People looking after it</td><td data-label="quick-dates">1</td><td data-label="dates-kit">6</td></tr>
+<tr><td data-label="Question">Open problem reports</td><td data-label="quick-dates">212, no answers</td><td data-label="dates-kit">40, most answered</td></tr>
+<tr><td data-label="Question">Needs other packages</td><td data-label="quick-dates">14</td><td data-label="dates-kit">0</td></tr>
+<tr><td data-label="Question">Downloads a week</td><td data-label="quick-dates">900,000</td><td data-label="dates-kit">300,000</td></tr>
+<tr><td data-label="Question">Licence</td><td data-label="quick-dates">none stated</td><td data-label="dates-kit">MIT</td></tr>
+</tbody></table>
+<div class="row" id="tuB"></div>
+<p class="msg" id="tuM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Traps</b></p><ul style="margin-bottom:0"><li><b>Mistyped names:</b> criminals register names such as "reqeusts" and wait for typing mistakes.</li><li><b>Invented names:</b> an AI helper may suggest a package that doesn't exist. Somebody else may have created it since, with bad intentions.</li><li><b>Install scripts:</b> some packages run code as soon as they're installed.</li><li><b>A new owner:</b> a trusted package can be handed over to the wrong person.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="licence"><div class="in">
+<h2>Free doesn't mean "without rules"</h2>
+<div class="two">
+<div>
+<p>Without a <a class="term" href="#words" data-g="lic">licence</a>, you may not simply use code, even if anybody can read it. These are the usual ones. Choose one.</p>
+<div class="row" id="liB"></div>
+<p class="msg" id="liM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Your case</b></p><p class="stepno" id="lcN"></p><p id="lcQ" style="font-weight:700"></p><div class="opts2" id="lcO"></div><p class="msg" id="lcM" aria-live="polite" style="margin-top:14px"></p><div class="row"><button type="button" class="primary" id="lcX" hidden>Next one</button></div></div>
+</div>
+<p style="margin-top:16px">This is an overview, not legal advice. In a company, ask before you bring in something new. There's usually a list of licences that are allowed.</p>
+</div></section>
+
+<section class="band pale" id="pad"><div class="in">
+<h2>The eleven lines that broke the web</h2>
+<p>In March 2016, a developer was angry about a dispute over a name, and removed all 273 of their packages from npm. One of them was called <b>left-pad</b>. It had 11 lines, and only filled up a text with spaces on the left. But thousands of projects depended on it, most of them without knowing it. For about two and a half hours, they couldn't be built.</p>
+<p>npm put the package back, and changed the rules: today, a package that others depend on can't simply be removed. What remains is the question that everybody should ask before installing something: <b>do I need this, or would eleven lines do?</b></p>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">left-pad: <a href="https://blog.npmjs.org/post/141577284765/kik-left-pad-and-npm">npm's own report</a> and the current <a href="https://docs.npmjs.com/policies/unpublish/">rules for removing packages</a>. Components per program: <a href="https://helpnetsecurity.com/2026/02/26/open-source-vulnerability-surge-risk-analysis">Help Net Security on the Black Duck study</a> (2026). The packages in the exercises are invented.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"libraries.html",
+gl:[
+["pkg","Package","A bundle of code with a name and a version, ready to install.","A box of ready-made parts.","requests, flask, react"],
+["libr","Library","Code that you call when you need it.","A toolbox.","A library for dates"],
+["frame","Framework","A half-finished program that calls your code.","A half-finished house: you add the rooms.","Django, Flask, Angular"],
+["std","Standard library","The code that comes with the language.","The tools that come with the car.","Python's datetime and json"],
+["pm","Package manager","Fetches, updates and removes packages.","A shop with home delivery.","pip, npm, cargo, Maven"],
+["dep","Dependency","Something your program needs to work.","The flour in a cake.","Direct, or through others"],
+["semver","Semantic versioning","Version numbers that say how big a change is.","\"New edition\" or \"typing mistake corrected\".","2.4.1 to 3.0.0: careful"],
+["lock","Lock file","The exact versions that were installed.","A photo of the finished table.","package-lock.json, uv.lock"],
+["lic","Licence","The rules under which you may use the code.","The conditions on the back of a ticket.","MIT, Apache 2.0, GPL"]
+],
+quiz:[
+["What's the difference between a library and a framework?",["The price","You call a library, but a framework calls your code","A framework is always smaller","There isn't one"],1,"It's about who's in charge."],
+["Version 3.9.2 becomes 4.0.0. What does that tell you?",["Only repairs","Something old may no longer work","Nothing","It's a fake"],1,"A new major version: read the notes first."],
+["What does ^2.4.1 allow?",["Only 2.4.1","Newer versions, but not 3.0.0","Everything","Only older ones"],1,"New things and repairs, but nothing that breaks the old."],
+["What's a lock file for?",["It keeps the code secret","So that everybody gets exactly the same versions","It locks the computer","It speeds up the program"],1,"It ends many \"but it works on my computer\" quarrels."],
+["You didn't install \"zip-it\", but it's on your computer. Why?",["A virus, for certain","Another package needs it","The internet did it","By chance"],1,"Most packages arrive through others."],
+["Code on the internet has no licence. May you use it in your app?",["Yes, it's public","Not simply. Without a licence, all rights stay with the author","Only on Sundays","Yes, if it's short"],1,"Ask the author, or look for something else."],
+["Which sign speaks for a package?",["Many open questions without an answer","Several people look after it, and it was updated recently","A funny name","It needs 40 other packages"],1,"Someone's there if a security hole turns up."],
+["An AI helper suggests a package you've never heard of. What do you do first?",["Install it","Check that it exists, who's behind it, and whether it's the right name","Ask the AI to promise","Turn off the firewall"],1,"Invented names are a real trap."],
+["What did the left-pad story show?",["11 lines are always too many","Even tiny packages can hold up thousands of projects","npm is dangerous","You should never use packages"],1,"Know what you depend on."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+const HI=["var(--hi)","#15161c"],box=(x,y,w,h,t,f,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f||"var(--card)"}" stroke="currentColor" stroke-width="2"/>${String(t).split("|").map((s,i,a)=>`<text x="${x+w/2}" y="${y+h/2+5+(i-(a.length-1)/2)*17}" font-size="14" text-anchor="middle"${c?` style="fill:${c}"`:""}>${s}</text>`).join("")}`,ar=(x1,y1,x2,y2,c,w,d)=>{const l=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/l,v=(y2-y1)/l;return`<path d="M${x1} ${y1}L${x2} ${y2}M${x2-u*10-v*6} ${y2-v*10+u*6}L${x2} ${y2}L${x2-u*10+v*6} ${y2-v*10-u*6}" fill="none" stroke="${c||"currentColor"}" stroke-width="${w||2.5}"${d?` stroke-dasharray="${d}"`:""}/>`};
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const LF=[["Library","A {library}: <b>you</b> are in charge. You call it when you need it. Like a toolbox.","import math\n\nr = math.sqrt(16)   # you call"],["Framework","A framework: <b>it</b> is in charge. The program is already there, and it calls your pieces at the right moment. \"Don't call us, we'll call you.\"","@app.get(\"/hello\")\ndef hello():        # it calls you\n    return \"Hi\""]];function lf(i){on("lfB",i);$("lfM").innerHTML=LF[i][1].replace("{library}","library");$("lfC").textContent=LF[i][2];const y=(x,y,w,h,t)=>box(x,y,w,h,t,...HI);$("lfD").innerHTML=i?`<rect x="10" y="10" width="320" height="190" rx="12" fill="var(--pale)" stroke="currentColor" stroke-width="2"/><text x="170" y="42" font-size="17" text-anchor="middle">the framework</text>`+[["page 1",25],["page 2",125],["page 3",225]].map(p=>y(p[1],125,90,50,p[0])+ar(170,56,p[1]+45,122)).join(""):y(100,14,140,54,"your program")+["dates","maps","pictures"].map((n,k)=>box(10+k*112,140,96,50,n)+ar(170,68,58+k*112,138)).join("");$("lfD").setAttribute("aria-label",i?"The framework calls your pages":"Your program calls libraries")}btns("lfB",LF.map(l=>l[0]),lf);
+cases("bu",[["You need the average of a list of numbers.",["Install a package","Write one line yourself"],1,"sum(x) / len(x). And Python's standard library even has a function for it.",{0:"For one line, a stranger in the house isn't worth it."}],["You want to store passwords safely.",["Use a well-known, tested package","Invent your own method"],0,"Never invent your own when it comes to security. The mistakes are invisible until it's too late."],["You need to read Excel files.",["Write it yourself","Use a package"],1,"The format is described in thousands of pages. Others have already done this work."],["Your shop has a very special rule for discounts that only you have.",["Look for a package","Write it yourself"],1,"What makes you special is your own job. Borrow the rest."],["You have to calculate with dates, time zones and leap years.",["Do it yourself, it's only a few sums","Standard library or a package"],1,"Time zones change by law, several times a year. Let others keep track of that.",{0:"It looks easy, and that's the trap."}]],"Case","Borrow what everybody needs and what's hard. Write what's tiny, or what only you have.");
+const PMM=[["Python","pip install requests","The store is called PyPI. Newer tools such as uv and Poetry also look after versions and drawers."],["JavaScript","npm install react","The store is called npm as well. It's the largest of all."],["Rust","cargo add serde","The store is called crates.io. Cargo also builds and tests your program."],["Java","<dependency>\n  <groupId>org.junit.jupiter</groupId>\n  <artifactId>junit-jupiter</artifactId>\n  <version>5.10.0</version>\n</dependency>","You write it into a file. Maven or Gradle fetch it from Maven Central."],["Linux","sudo apt install git","The same idea for whole programs, not only for code."]];function pm(i){on("pmB",i);$("pmC").textContent=PMM[i][1];$("pmM").textContent=PMM[i][2]}btns("pmB",PMM.map(p=>p[0]),pm);
+const VO=["Major: 3.0.0","Minor: 2.5.0","Patch: 2.4.2"];cases("ve",[["You corrected a mistake in the rounding.",VO,2,"Only a repair. Everybody should get it soon."],["You added a new function. Everything old works as before.",VO,1,"Something new, without breaking the old. The last number goes back to 0."],["You renamed a function. The old name no longer exists.",VO,0,"Everybody who used the old name has to change their code.",{1:"But programs that use the old name will stop working."}],["You closed a security hole. Nothing else changed.",VO,2,"A patch. It's the reason why you should allow patches automatically."],["You removed support for a very old version of the language.",VO,0,"Most people treat this as a break, because it no longer runs for some users."]],"Change","It's only a promise by people. Even a \"patch\" can break something by accident, so test after every update.");
+const RV=[[2,3,9],[2,4,1],[2,4,2],[2,4,7],[2,5,0],[2,9,3],[3,0,0],[3,1,0]],ge=v=>v[0]==2&&(v[1]>4||v[1]==4&&v[2]>=1),RA=[["2.4.1",v=>v.join()=="2,4,1","<b>Exactly this one.</b> No surprises, but no security repairs either. You'd have to look after everything yourself."],["~2.4.1",v=>v[0]==2&&v[1]==4&&v[2]>=1,"<b>Only repairs.</b> The last number may go up."],["^2.4.1",ge,"<b>Repairs and new things</b>, but no 3.0.0. The most common choice. (If a version starts with 0, the rule is stricter, because everything may still change there.)"],["*",v=>true,"<b>Anything.</b> Version 3.1.0 arrives tomorrow, a function is missing, and nobody has changed a line of your code. Don't do it."]];function ra(i){on("raB",i);const f=RV.map(RA[i][1]),b=f.lastIndexOf(true);$("raV").innerHTML=RV.map((v,k)=>`<span class="${f[k]?"y":""} ${k==b?"b":""}">${v.join(".")}</span>`).join("");$("raM").innerHTML=RA[i][2]+" You'd get <b>"+RV[b].join(".")+"</b>."}btns("raB",RA.map(r=>r[0]),ra);
+const TR=[["your app",170,24,-1],["web",60,100,0],["chart",170,100,0],["mail",280,100,0],["routes",34,180,1],["http",102,180,1],["colours",170,180,2],["maths",240,180,2],["text",308,180,3],["zip-it",60,262,5],["log",136,262,5],["bytes",60,312,9]];let trs=0,trb=0;const up=i=>{const p=[];while(i>=0){p.unshift(i);i=TR[i][3]}return p};function tr(){const p=up(trs);$("trD").innerHTML=TR.map((t,i)=>t[3]<0?"":(q=>`<path d="M${q[1]} ${q[2]+15}L${t[1]} ${t[2]-15}" stroke="currentColor" stroke-width="${p.includes(i)?5:1.5}"/>`)(TR[t[3]])).join("")+TR.map((t,i)=>`<g role="button" tabindex="0" data-i="${i}" aria-label="${t[0]}" style="cursor:pointer"><rect x="${t[1]-(i?31:44)}" y="${t[2]-16}" width="${i?62:88}" height="32" rx="7" fill="${trb&&i==9?"var(--bad)":p.includes(i)?HI[0]:"var(--card)"}" stroke="currentColor" stroke-width="2"/><text x="${t[1]}" y="${t[2]+5}" font-size="13" text-anchor="middle" style="fill:${trb&&i==9?"#fff":p.includes(i)?"#15161c":"currentColor"}">${t[0]}</text></g>`).join("");const d=p.length-1;$("trM").innerHTML=trb?"<b>A security hole in \"zip-it\"!</b> You've never heard of it, but it's in your app: web brought http, and http brought zip-it. Usually, you update \"web\" and hope that it uses a repaired version. That's why there are tools that watch your whole tree.":d==0?"You wrote only three names into your list: web, chart and mail. Eleven were installed.":d==1?`You chose "${TR[trs][0]}" yourself.`:`"${TR[trs][0]}" came along like this: ${p.slice(1).map(i=>TR[i][0]).join(", then ")}. You didn't choose it.`}function trc(e){const g=e.target.closest("g");if(!g)return;trs=+g.dataset.i;trb=0;tr();$("trD").querySelector(`[data-i="${trs}"]`).focus()}$("trD").addEventListener("click",trc);$("trD").addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();trc(e)}});$("trB").addEventListener("click",()=>{trs=9;trb=1;tr()});
+const CA=[["1.0",[1,1]],["2.0",[1,2]],["3.0",[3,3]]],CB=[["5.0",[1,1]],["6.0",[2,2]],["7.0",[2,3]]],rg=r=>r[0]==r[1]?"version "+r[0]:`version ${r[0]} or ${r[1]}`;function cf(){const a=CA[+$("cfA").value],b=CB[+$("cfB").value],lo=Math.max(a[1][0],b[1][0]),hi=Math.min(a[1][1],b[1][1]),ok=lo<=hi;$("cfAV").textContent=a[0];$("cfBV").textContent=b[0];$("cfD").innerHTML=box(10,14,140,50,"chart "+a[0],"var(--pale)")+box(190,14,140,50,"report "+b[0],"var(--pale)")+`<text x="80" y="92" font-size="14" text-anchor="middle">needs ${rg(a[1])}</text><text x="260" y="92" font-size="14" text-anchor="middle">needs ${rg(b[1])}</text>`+ar(80,102,ok?140:90,140,ok?"var(--good)":"var(--bad)",4)+ar(260,102,ok?200:250,140,ok?"var(--good)":"var(--bad)",4)+box(90,146,160,50,ok?"numbers "+hi:"numbers ?",ok?"var(--good)":"var(--bad)","#fff");$("cfD").setAttribute("aria-label",ok?"Version "+hi+" suits both":"No version suits both");$("cfM").innerHTML=ok?`<span class="ok">Version ${hi} suits both.</span> ${a[0]=="3.0"&&b[0]=="7.0"?"And everything is as new as possible. That's what a package manager looks for.":"It works, but there's a newer combination. Can you find it?"}`:'<span class="no">No version suits both.</span> Try another combination.'}["cfA","cfB"].forEach(i=>$(i).addEventListener("input",cf));
+const lp=[0,0];const LO=[["You write the app on Monday and install \"web\". Version 2.4.1 arrives.","On Wednesday, version 2.5.0 of \"web\" comes out. It has a small mistake.","On Friday, a colleague installs your app. Your list says ^2.4.1, so they get 2.5.0.","\"It crashes!\" \"But it works on my computer!\" You're both right. You have different versions."],["You write the app on Monday and install \"web\". Version 2.4.1 arrives, and the lock file writes this down.","On Wednesday, version 2.5.0 of \"web\" comes out. It has a small mistake.","On Friday, a colleague installs your app. The lock file says: exactly 2.4.1.","It runs, for everybody. If you want to update, you do it on purpose, and test it first."]];function lod(lk,k){const c=k>1?(lk?"2.4.1":"2.5.0"):"",bad=k==3&&!lk;$("loD").innerHTML=box(10,20,140,60,"you|web 2.4.1",k==3?"var(--good)":HI[0],k==3?"#fff":"#15161c")+(k>1?box(190,20,140,60,"colleague|web "+c,bad?"var(--bad)":k==3?"var(--good)":HI[0],k==3?"#fff":"#15161c"):box(190,20,140,60,"colleague|"))+box(90,130,160,56,"store|newest: "+(k?"2.5.0":"2.4.1"),"var(--pale)")+(k==0?ar(150,128,90,84):k==2?ar(200,128,250,84):"");$("loD").setAttribute("aria-label",LO[lk][k])}let lon=0;function lo(i){lon=i;on("loB",i);[0,1].forEach(k=>$("loS"+k).hidden=k!=i);lod(i,lp[i])}[0,1].forEach(i=>stepper("loS"+i,LO[i].map(t=>({t})),(s,k)=>{lp[i]=k;if(lon==i)lod(i,k)}));btns("loB",["Without a lock file","With a lock file"],lo);
+btns("tuB",["quick-dates","dates-kit","Neither"],i=>{on("tuB",i);$("tuM").innerHTML=["<b>Look again.</b> It has more downloads, but those may come from old projects. Nobody has answered for years. If a security hole is found, nobody will close it. And without a licence, you may not simply use it.","<b>A good choice.</b> Several people, recent changes, and it doesn't bring along strangers. Downloads aren't everything.","<b>A fair question!</b> If the standard library can do it, that's best. Otherwise, dates-kit makes a good impression."][i]});
+const LI=[["MIT","<b>Very free.</b> Do what you like, even in products you sell. You only have to include the author's name and the licence text."],["Apache 2.0","<b>Free, similar to MIT.</b> It also settles the question of patents, which is why companies like it."],["GPL","<b>Free, with a condition.</b> If you pass on a program that contains GPL code, you have to offer its source code under the GPL as well. Linux uses it."],["AGPL","<b>Like the GPL, but stricter.</b> It applies even if people only use your program over a network."],["No licence","<b>All rights stay with the author.</b> You can read it, but you can't simply use it. Ask."]];function li(i){on("liB",i);$("liM").innerHTML=LI[i][1]}btns("liB",LI.map(l=>l[0]),li);
+cases("lc",[["You sell an app, and its code is secret. It contains an MIT package.",["That's fine, if you include the licence text","That's forbidden"],0,"Many apps have a page \"Licences\" for exactly this. Look in the settings of your phone."],["You sell an app, and its code is secret. You want to build in a GPL package.",["That's fine","That doesn't go together"],1,"If you pass the app on, you'd have to offer its source code too."],["Your company uses a GPL program only internally, and passes nothing on.",["That's fine","You must make everything public"],0,"The condition of the GPL applies when you pass the program on."]],"Case","If you're in doubt, ask someone who knows about it before you build it in, not after.");
+SITE.boot(()=>{lf(0);pm(0);ra(2);tr();$("cfA").value=0;$("cfB").value=1;cf();lo(0);li(0)});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

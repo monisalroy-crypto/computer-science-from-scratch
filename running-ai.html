@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running AI</title>
+<meta name="claude:search" content="Part of a beginner computer science course: what happens after an AI model has been trained. You check whether a model fits on a computer, work out how fast it writes, seat many users at one table, watch a model grow old, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.scr{background:#15161c;color:#fff;border-radius:12px;padding:14px;font:15px/1.6 var(--mono);font-variant-ligatures:none;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.scr mark{background:var(--hi);color:#15161c}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="smart">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Running AI</h1>
+<p>Training a model is like writing a cookbook. After that, the restaurant has to open: every day, for thousands of guests, quickly, at a sensible price, and without anybody getting ill.</p>
+<p>This lesson is about the restaurant. What hardware does a model need? Why does it write word by word? And who notices when it gets worse?</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#two">Train or use</a><a href="#fit">Will it fit?</a><a href="#speed">How fast?</a><a href="#batch">Many guests</a><a href="#where">Whose computer?</a><a href="#ops">The daily round</a><a href="#repro">Which one was that?</a><a href="#drift">It grows old</a><a href="#release">Carefully</a><a href="#power">Electricity</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="two"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Learn once, answer a billion times</h2>
+<div class="two">
+<div>
+<p><a class="term" href="#words" data-g="train">Training</a> finds the numbers in a model. <a class="term" href="#words" data-g="infer">Inference</a> uses them to give an answer. These are two quite different jobs.</p>
+<div class="row" id="twB"></div>
+</div>
+<div class="panel"><p class="msg" id="twM" aria-live="polite" style="margin:0"></p></div>
+</div>
+</div></section>
+
+<section class="band" id="fit"><div class="in">
+<h2>Will it fit on my computer?</h2>
+<div class="two">
+<div>
+<p>A model is a huge pile of numbers. To answer quickly, <b>all</b> of them must fit into fast memory. The sum is simple: how many numbers, times bytes for each.</p>
+<div class="ctl"><label>Size of the model: <span id="fiAV"></span><input type="range" id="fiA" min="0" max="6"></label></div>
+<p style="margin:14px 0 6px"><b>Bits for each number</b></p><div class="row" id="fiB"></div>
+<p class="msg" id="fiM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="fiD" viewBox="0 0 340 250" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="speed"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Why it writes word by word</h2>
+<div class="two">
+<div>
+<p>For every single <a class="term" href="#words" data-g="token">token</a> (a piece of a word), a simple model has to read <b>all</b> its numbers once. So it's usually not the calculating that sets the speed, but how quickly the numbers get out of memory.</p>
+<p style="margin:14px 0 6px"><b>The memory of</b></p><div class="row" id="spB"></div>
+<div class="ctl"><label>Model in memory: <span id="spV"></span><input type="range" id="spR" min="1" max="60"></label></div>
+<p class="msg" id="spM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>One second of writing</b></p><p id="spX" style="min-height:170px;margin-bottom:0"></p></div>
+</div>
+<p style="margin-top:16px">Many large models use a trick: they consist of departments, and only a few of them work on each token. This is called a "mixture of experts". Such a model needs a lot of memory, but reads only a part of it each time.</p>
+</div></section>
+
+<section class="band" id="batch"><div class="in">
+<h2>Many guests at one table</h2>
+<div class="two">
+<div>
+<p>Reading the numbers out of memory takes the most time. If they're there anyway, they can be used for several users at once. This is called <a class="term" href="#words" data-g="batch">batching</a>. How many do you put together?</p>
+<div class="ctl"><label>Users at the same time: <span id="baV"></span><input type="range" id="baR" min="0" max="7"></label></div>
+<p class="msg" id="baM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="baD" viewBox="0 0 340 210" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="where"><div class="in">
+<h2>Your own, or somebody else's?</h2>
+<div class="two">
+<div><p class="stepno" id="weN"></p><p id="weQ" style="font-weight:700"></p><div class="opts2" id="weO"></div><p class="msg" id="weM" aria-live="polite" style="margin-top:14px"></p><div class="row"><button type="button" class="primary" id="weX" hidden>Next one</button></div></div>
+<div class="panel"><ul style="margin:0"><li><b>A provider:</b> pay for what you use, nothing to look after, the largest models. But your data leaves the house.</li><li><b>A rented computer in the cloud:</b> your choice of open model. You pay by the hour, even if nobody asks anything.</li><li><b>On the device:</b> works without the internet, and the data stays there. But only small models fit.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="ops"><div class="in">
+<h2>The daily round</h2>
+<div class="two">
+<div>
+<p>A program stays as it is until somebody changes it. A model gets worse <b>by itself</b>, because the world changes. So the work never ends. Looking after models is called <a class="term" href="#words" data-g="mlops">MLOps</a>.</p>
+<div id="opS"></div>
+</div>
+<div class="panel"><svg id="opD" viewBox="0 0 340 300" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="repro"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>"Which version was that?"</h2>
+<div class="two">
+<div>
+<p>A customer complains about a decision from March. With normal software, you look at the old code. With a model, that isn't enough. Tick what you kept, and see whether you can explain it.</p>
+<div id="reB"></div>
+</div>
+<div class="panel"><p class="msg" id="reM" aria-live="polite" style="margin:0"></p></div>
+</div>
+</div></section>
+
+<section class="band" id="drift"><div class="in">
+<h2>Watching a model grow old</h2>
+<div class="two">
+<div>
+<p>This model predicts how many umbrellas a shop will sell. In month 8, a competitor opens next door. The model doesn't know that. This is <a class="term" href="#words" data-g="drift">drift</a>. When do you want the alarm to go off?</p>
+<div class="ctl"><label>Alarm at an error of: <span id="drV"></span><input type="range" id="drR" min="10" max="50" step="5"></label></div>
+<p class="msg" id="drM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="drD" viewBox="0 0 340 220" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">The hard part: often, you only learn the truth much later. Whether a loan was a good idea, you'll know in years. Until then, you can at least check whether the <b>questions</b> still look like those in the training.</p>
+</div></section>
+
+<section class="band pale" id="release"><div class="in">
+<h2>How to swap a model without a shock</h2>
+<div class="two">
+<div>
+<p>The new model was better in the test. But will it be better for real people? Choose a way.</p>
+<div class="row" id="rlB"></div>
+<p class="msg" id="rlM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="rlD" viewBox="0 0 340 210" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="power"><div class="in">
+<h2>What does an answer cost in electricity?</h2>
+<div class="two">
+<div>
+<p>Google measured this for its own assistant in 2025: the typical short text question needed about <b>0.24 watt-hours</b>. This is one company's own figure, for its own model.</p>
+<div class="ctl"><label>Questions a day: <span id="poV"></span><input type="range" id="poR" min="0" max="5"></label></div>
+<p class="msg" id="poM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Read such numbers carefully</b></p><ul style="margin-bottom:0"><li>"Typical" means the one in the middle. Long tasks need far more.</li><li>Pictures and videos aren't included.</li><li>Nor is the training.</li><li>For one person, it's little. For billions of questions, it adds up to power stations.</li></ul></div>
+</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Energy per question: <a href="https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference">Google Cloud</a> (August 2025). The memory speeds are rounded values for typical devices. Real speeds are lower, and special tricks can raise them. The shop and its figures are invented.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"running-ai.html",
+gl:[
+["train","Training","Finding the numbers in a model with the help of many examples.","Years at school.","Weeks on thousands of chips"],
+["infer","Inference","Using a finished model to get an answer.","Answering a question in the exam.","Every chat message"],
+["param","Parameters","The numbers a model has learned.","The connections in a brain, very roughly.","7 billion in a small chatbot"],
+["token","Token","A piece of text that a model reads or writes in one step.","A syllable, roughly.","\"straw\" + \"berry\""],
+["vram","Video memory (VRAM)","The fast memory of a graphics card.","The worktop next to the cooker.","8 to 32 GB in home computers"],
+["batch","Batching","Working on several requests at the same time.","One bus instead of 40 cars.","32 users at once"],
+["lat","Latency","How long one person waits.","The time until your meal comes.","0.5 seconds to the first word"],
+["mlops","MLOps","Everything that keeps a model working well in everyday life.","The kitchen's daily round: shopping, tasting, cleaning.","Test, release, watch, retrain"],
+["drift","Drift","The world changes, and the model doesn't.","An old city map.","New slang, new prices"]
+],
+quiz:[
+["What's inference?",["Collecting data","Using a finished model to get answers","Switching off a model","A kind of chip"],1,"Training happens rarely, inference all the time."],
+["A model has 8 billion numbers, with 4 bits each. How much memory do they need?",["About 4 GB","About 32 GB","About 8 KB","About 400 GB"],0,"4 bits are half a byte. 8 billion × 0.5 = 4 GB."],
+["What usually limits how fast a chatbot writes on your computer?",["The screen","How fast the numbers get out of memory","The keyboard","The loudspeaker"],1,"For every token, they're all read again."],
+["Why do providers work on several requests at once?",["It looks better","The numbers are read once and used for many users","Otherwise it's forbidden","It saves paper"],1,"It gets much cheaper for each user."],
+["A model hasn't been changed, but it's getting worse. Why?",["It's tired","The world has changed since the training","The chip is rusty","That can't happen"],1,"This is drift."],
+["What does \"shadow\" mean when you try out a new model?",["It works only at night","It answers in secret, and only the old model's answers count","It's switched off","It's a copy of the logo"],1,"You compare, and nobody is affected."],
+["What must you keep to explain a decision later?",["Only the program","The program, the data, the model and the input","A photo of the team","Nothing"],1,"If one is missing, you can't repeat it."],
+["When does a model on the device itself make sense?",["Always","If it has to work without the internet, or the data must not leave","Never","Only in winter"],1,"But only smaller models fit."],
+["What's NOT included in Google's 0.24 watt-hours?",["The chips","The training of the model","The cooling","Computers waiting for work"],1,"It covers only the answering of a typical text question."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+const HI=["var(--hi)","#15161c"],box=(x,y,w,h,t,f,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f||"var(--card)"}" stroke="currentColor" stroke-width="2"/>${String(t).split("|").map((s,i,a)=>`<text x="${x+w/2}" y="${y+h/2+5+(i-(a.length-1)/2)*17}" font-size="14" text-anchor="middle"${c?` style="fill:${c}"`:""}>${s}</text>`).join("")}`,ar=(x1,y1,x2,y2,c,w,d)=>{const l=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/l,v=(y2-y1)/l;return`<path d="M${x1} ${y1}L${x2} ${y2}M${x2-u*10-v*6} ${y2-v*10+u*6}L${x2} ${y2}L${x2-u*10+v*6} ${y2-v*10-u*6}" fill="none" stroke="${c||"currentColor"}" stroke-width="${w||2.5}"${d?` stroke-dasharray="${d}"`:""}/>`};
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const TW=["<b>Training:</b> rarely, but enormous. Thousands of chips work together for weeks. If it takes a day longer, nobody minds. It has to be exact, and it needs very fast connections between the chips.","<b>Inference:</b> small, but all the time. Every question is short, but there may be billions a day, and each person is waiting. It can be less exact, and it often runs on one chip or a few.","<b>Fine-tuning:</b> in between. A finished model learns a bit more from a few thousand examples. That takes hours, not months."];btns("twB",["Training","Inference","Fine-tuning"],i=>tw(i));function tw(i){on("twB",i);$("twM").innerHTML=TW[i]}
+const FA=[1,3,8,14,32,70,400],FB=[32,16,8,4],FV=[["phone",8,"about 8 GB, shared with everything else"],["laptop",16,"16 GB"],["gaming card",24,"24 GB"],["large workstation",128,"128 GB"],["one server chip",192,"about 192 GB"]];let fb=1;function fi(){on("fiB",fb);const p=FA[+$("fiA").value],g=p*FB[fb]/8,need=g*1.2;$("fiAV").textContent=p+" billion numbers";$("fiD").innerHTML=FV.map((d,i)=>{const o=need<=d[1]*(i<2?.7:1);return`<text x="10" y="${20+i*48}" font-size="14">${d[0]}, ${d[1]} GB</text><text x="330" y="${20+i*48}" font-size="14" text-anchor="end" style="fill:var(--${o?"good":"bad"})">${o?"fits":"too large"}</text><rect x="10" y="${26+i*48}" width="320" height="16" rx="3" fill="var(--pale)" stroke="currentColor"/><rect x="10" y="${26+i*48}" width="${Math.min(320,320*need/d[1])}" height="16" rx="3" fill="var(--${o?"good":"bad"})"/>`}).join("");const n=FV.filter((d,i)=>need<=d[1]*(i<2?.7:1)).map(d=>d[0]);$("fiD").setAttribute("aria-label",n.length?"Fits on: "+n.join(", "):"Fits on none of these");$("fiM").innerHTML=`${p} billion × ${FB[fb]/8} byte${FB[fb]==8?"":"s"} = <b>${+g.toPrecision(3)} GB</b>, plus roughly a fifth for the conversation. `+(!n.length?"It fits on none of these. It has to be divided among several chips.":fb==3?"4 bits are popular at home. The model gets slightly worse, but it suddenly fits.":fb==0?"32 bits are hardly ever used for answering. It's a waste of memory.":"")+(n[0]=="phone"?" Even a phone can manage it.":"")}$("fiA").addEventListener("input",fi);btns("fiB",FB.map(b=>b+" bits"),i=>{fb=i;fi()});
+const SP=[["Laptop",100],["Laptop with fast shared memory",400],["Gaming card",1000],["Server chip",4000]];let sp=0;const TXT="The cat sat on the warm wall and looked at the sea . A boat came in , and with it the smell of fish . So the cat stood up , stretched , and walked down the old stone steps to the harbour , as it did on every evening of its long and lazy life .".split(" ");function spd(){on("spB",sp);const g=+$("spR").value,r=SP[sp][1]/g;$("spV").textContent=g+" GB";const n=Math.max(0,Math.round(r)),w=TXT.slice(0,Math.min(n,TXT.length)).join(" ").replace(/ ([.,])/g,"$1");$("spX").textContent=(r<1?`(One token takes about ${(1/r).toFixed(1)} seconds.)`:w+(n>TXT.length?" … and so on.":""));$("spM").innerHTML=`${SP[sp][1].toLocaleString("en-GB")} GB per second ÷ ${g} GB = at most about <b>${r<10?r.toFixed(1):Math.round(r)} tokens a second</b>. `+(r<4?"Slower than you read. You'd go and make tea.":r<15?"About as fast as you read.":"Faster than you can read.")}$("spR").addEventListener("input",spd);btns("spB",SP.map(s=>s[0]),i=>{sp=i;spd()});
+const BN=[1,2,4,8,16,32,64,128];function ba(){const n=BN[+$("baR").value],t=20+.5*n,per=1000/t,all=per*n;$("baV").textContent=n;$("baD").innerHTML=[["each user gets",per,50,"tokens a second"],["the chip makes",all,1600,"tokens a second"],["cost per answer",100000/20.5/all,100,"% (alone: 100%)"]].map((r,i)=>`<text x="10" y="${22+i*68}" font-size="14">${r[0]}: ${r[1]<10?r[1].toFixed(1):Math.round(r[1])}${r[3][0]=='%'?'':' '}${r[3]}</text><rect x="10" y="${30+i*68}" width="320" height="22" rx="4" fill="var(--pale)" stroke="currentColor"/><rect x="10" y="${30+i*68}" width="${Math.max(3,Math.min(320,320*r[1]/r[2]))}" height="22" rx="4" fill="${["var(--good)","var(--blue)","var(--bad)"][i]}"/>`).join("");$("baD").setAttribute("aria-label",`${Math.round(per)} tokens a second for each, ${Math.round(all)} in total`);$("baM").innerHTML=n==1?"One guest has the whole restaurant to themselves. Very pleasant, and very expensive.":n<=32?"<b>A good deal.</b> Each user notices hardly any difference, and the price falls sharply.":"<b>It's getting crowded.</b> Even cheaper, but everybody waits longer. And the memory has to hold all the conversations at once."}$("baR").addEventListener("input",ba);
+cases("we",[["You want to try out an idea, with ten questions a day.",["A provider","Buy your own server"],0,"It costs pennies, and you can stop tomorrow."],["A camera on a tractor has to tell weeds from crops, in a field without a signal.",["A provider on the internet","On the device"],1,"A small special model is enough here, and it answers at once."],["A hospital wants to summarise letters. By law and contract, the data must stay in the building.",["Its own computers with an open model","Any free chatbot"],0,"More work, but the data stays there. Some providers also offer contracts and data centres for such cases, and that's worth checking.",{1:"Then patients' data would go to a stranger, without a contract."}],["Your app has a million requests every hour, day and night, and a medium-sized open model is good enough.",["Work out whether your own rented chips are cheaper","It's always cheaper with a provider"],0,"If the chips are busy all the time, renting by the hour can pay off. But count the people who look after them too."]],"Case","It depends on how much, how secret, and how far from the internet.");
+const OP=["data","train","test","release","watch"],OPT=["Collect fresh examples, and check them. Bad data makes bad models, however good the rest is.","Train again, or fine-tune. A program does this automatically, so that no step is forgotten.","Compare the new model with the old one, on the same test. If it isn't better, it doesn't go out. Test small groups separately as well.","Swap the model carefully, first for a few people. Always keep the old one ready.","Watch the answers, the speed, the cost and the complaints. If something goes wrong, the round starts again."];stepper("opS",OPT.map(t=>({t})),(s,i)=>{$("opD").innerHTML=OP.map((n,k)=>{const a=-Math.PI/2+k*2*Math.PI/5,x=170+108*Math.cos(a),y=150+108*Math.sin(a),b=a+2*Math.PI/5,p=a+.48,q=b-.48;return ar(170+108*Math.cos(p),150+108*Math.sin(p),170+108*Math.cos(q),150+108*Math.sin(q))+box(x-46,y-22,92,44,n,...(k==i?HI:[]))}).join("");$("opD").setAttribute("aria-label","Step: "+OP[i])});
+const RE=["The program code","The exact model file, with a number","The data it was trained on","The input from that day","The settings, such as the limit for \"yes\""];$("reB").innerHTML=RE.map((r,i)=>`<label class="sw"><input type="checkbox" data-i="${i}"${i?"":" checked"}>${r}</label>`).join("");function re(){const c=[...$("reB").querySelectorAll("input")].map(x=>x.checked);$("reM").innerHTML=!c[1]?"<b>You can't repeat the decision.</b> The model has been replaced three times since March, and nobody knows which one answered.":!c[3]?"<b>You have the right model, but not the question.</b> Without the input, you can't let it decide again.":!c[4]?"<b>Nearly.</b> The model says \"62%\". Was the limit for a yes 60 or 65 at that time?":!c[0]?"<b>Nearly.</b> The program around the model prepares the input. Without it, the same input may give a different result.":!c[2]?"<b>You can repeat it exactly.</b> But if somebody asks <b>why</b> the model thinks like that, you'd need the training data.":'<span class="ok">You can repeat it and look into the reasons.</span> But mind privacy: you may keep people\'s data only for as long as you need it for a good reason.'}$("reB").addEventListener("change",re);
+const DE=[9,11,8,12,10,9,11,24,29,33,36,38,41,43];function dr(){const l=+$("drR").value,i=DE.findIndex(x=>x>=l),X=k=>34+k*22,Y=v=>180-v*3;$("drV").textContent=l+"%";$("drD").innerHTML=`<path d="M24 20V180H332" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 ${Y(l)}H332" stroke="var(--bad)" stroke-width="3" stroke-dasharray="7 6"/><path d="${DE.map((v,k)=>(k?"L":"M")+X(k)+" "+Y(v)).join("")}" fill="none" stroke="var(--blue)" stroke-width="4"/>`+DE.map((v,k)=>`<circle cx="${X(k)}" cy="${Y(v)}" r="${k==i?9:4}" fill="${k==i?"var(--bad)":"var(--blue)"}"/>`).join("")+`<text x="178" y="206" font-size="14" text-anchor="middle">month 1 to 14, error in %</text>`;$("drD").setAttribute("aria-label",i<0?"No alarm":"Alarm in month "+(i+1));$("drM").innerHTML=i<0?"<b>The alarm never goes off.</b> The shop has been ordering far too many umbrellas for half a year.":i<7?`<b>A false alarm in month ${i+1}.</b> Everything is still normal, only a bit of chance. If that happens often, nobody listens any more.`:`<b>Alarm in month ${i+1}</b>, ${i==7?"right when it happened. Well chosen.":`${i-7} month${i>8?"s":""} after the change.`} Now train again with the latest months, or use a simple rule until you have enough data.`}$("drR").addEventListener("input",dr);
+const RL=[["All at once",[[100,1]],"<b>Bold.</b> If it goes wrong, it goes wrong for everybody. Only for things where a mistake does no harm."],["Shadow",[[100,0],[100,2]],"<b>In the shadow:</b> the new model gets every question too, but nobody sees its answers. You compare in peace. It costs twice as much, but it's very safe."],["A few first",[[95,0],[5,1]],"<b>The canary:</b> 5% get the new model. If all goes well, 20%, then 50%, then everybody. If not, you go back at once."],["Half and half",[[50,0],[50,1]],"<b>A/B test:</b> two groups, chosen by chance. After a while, you compare: are people more satisfied? Do they come back? The lesson Statistics for computing shows how to tell chance from a real difference."]];function rl(i){on("rlB",i);const n=["old model","new model","new model, in secret"];$("rlD").innerHTML=box(110,10,120,40,"users")+RL[i][1].map((r,k)=>{const w=RL[i][1].length==1?170:k?255:85;return ar(170,50,w,112,r[1]==2?"var(--g)":null,Math.max(2,r[0]/12),r[1]==2?"6 5":"")+box(w-75,118,150,50,n[r[1]]+"|"+r[0]+"% of questions",...(r[1]==1?HI:["var(--pale)"]))}).join("");$("rlD").setAttribute("aria-label",RL[i][1].map(r=>n[r[1]]+" "+r[0]+"%").join(", "));$("rlM").innerHTML=RL[i][2]}btns("rlB",RL.map(r=>r[0]),rl);
+const PO=[1,10,50,200,1000,10000];function po(){const n=PO[+$("poR").value],w=n*.24;$("poV").textContent=n.toLocaleString("en-GB");$("poM").innerHTML=`<b>${w<1000?+w.toFixed(2)+" watt-hours":+(w/1000).toFixed(1)+" kilowatt-hours"}</b> a day. `+(w<20?`A 10-watt LED lamp would shine for ${w<1?"a minute and a half":w/10*60<60?Math.round(w/10*60)+" minutes":(w/10).toFixed(1)+" hours"} with it.`:w<500?`Boiling a litre of water takes roughly 100 watt-hours, so that's about ${w/100<1?"half a":+(w/100).toFixed(1)} litre${w/100>1?"s":""} of tea.`:"That's no longer one person, but a whole office. A household in Britain uses roughly 7 kilowatt-hours of electricity a day.")}$("poR").addEventListener("input",po);
+SITE.boot(()=>{tw(1);$("fiA").value=2;fi();$("spR").value=5;spd();$("baR").value=0;ba();re();$("drR").value=20;dr();rl(2);$("poR").value=1;po()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>
