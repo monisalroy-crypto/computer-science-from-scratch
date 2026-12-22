@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assembly language and floating point</title>
+<meta name="claude:search" content="Part of a beginner computer science course: the language closest to the machine, and how computers store very large and very small numbers. You run and change real little programs, flip the bits of a number, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.asm{width:100%;font:16px/1.6 var(--mono);background:#15161c;color:#fff;border:0;border-radius:12px;padding:14px;min-height:300px;resize:vertical;white-space:pre;overflow:auto;font-variant-ligatures:none}
+.regs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.regs div{border:1.5px solid var(--line);border-radius:10px;padding:8px;background:var(--card);text-align:center;font:700 18px var(--mono);overflow:hidden}.regs span{display:block;font:600 13px var(--body)}.regs .ch{background:var(--hi);color:#15161c}
+.scr{background:#15161c;color:#fff;border-radius:12px;padding:14px;font:15px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-variant-ligatures:none}.scr mark{background:var(--hi);color:#15161c}
+.fb{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0}.fb button{width:32px;min-width:0;min-height:44px;padding:0;font:700 17px var(--mono);border-radius:6px}.fb .s{background:var(--bad);color:#fff}.fb .e{background:var(--hi);color:#15161c}.fb .m{background:var(--blue);color:#fff}
+@media(max-width:480px){.fb button{width:28px}}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="physical">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Assembly language and floating point</h1>
+<p>Beneath every app, there's a very long list of tiny orders: "fetch this number", "add 1", "if it's smaller, go back three lines". <a class="term" href="#words" data-g="asm">Assembly language</a> is a way to write these orders by hand.</p>
+<p>Hardly anybody has to do that for a living any more. But if you've done it once, you'll know what a computer <b>really</b> does. The second half is about something just as basic: how a computer squeezes numbers such as 0.1 into a few bits.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#why">What is it?</a><a href="#lab">Try it</a><a href="#jump">Only jumps</a><a href="#who">Who still writes it?</a><a href="#float">Inside a decimal</a><a href="#gap">Growing gaps</a><a href="#order">Order matters</a><a href="#small">Fewer bits for AI</a><a href="#patriot">When rounding kills</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="why"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>A name for every tiny order</h2>
+<div class="two">
+<div>
+<p>A processor understands only numbers. So people gave each order a short name, such as ADD, and a small program turns the names into numbers. This program is the <a class="term" href="#words" data-g="assembler">assembler</a>.</p>
+<p>One line in a normal language becomes several lines here. Choose one.</p>
+<div class="row" id="whB"></div>
+</div>
+<div class="panel"><pre class="scr" id="whX"></pre><p class="msg" id="whM" aria-live="polite" style="margin-top:14px;margin-bottom:0"></p></div>
+</div>
+</div></section>
+
+<section class="band" id="lab"><div class="in">
+<h2>A small processor of your own</h2>
+<p>This one has four <a class="term" href="#words" data-g="reg">registers</a>, r1 to r4. Those are the only places where it can calculate. Choose a program, go through it <b>line by line</b>, and then change something.</p>
+<div class="row" id="asB" style="margin-bottom:14px"></div>
+<div class="two">
+<div>
+<label for="asE" style="font-weight:600">The program</label>
+<textarea class="asm" id="asE" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="row"><button type="button" class="primary" id="asS">One line</button><button type="button" id="asR">Run it all</button><button type="button" id="asZ">Back to the start</button></div>
+</div>
+<div class="panel">
+<div class="regs" id="asG"></div>
+<p class="msg" id="asM" aria-live="polite" style="margin-top:14px"></p>
+<p style="margin-bottom:6px"><b>Output</b></p><pre class="scr" id="asO" style="min-height:52px"></pre>
+<p style="margin:14px 0 6px"><b>Your task:</b> <span id="asT"></span></p>
+</div>
+</div>
+<table class="stack" style="margin-top:24px"><thead><tr><th>Order</th><th>What it does</th></tr></thead><tbody>
+<tr><td data-label="Order"><code>mov r1, 5</code></td><td data-label="What it does">Put 5 into r1. (Or: <code>mov r1, r2</code>, copy r2 into r1)</td></tr>
+<tr><td data-label="Order"><code>add r1, r2</code></td><td data-label="What it does">Add r2 to r1. In the same way: <code>sub</code> (minus) and <code>mul</code> (times)</td></tr>
+<tr><td data-label="Order"><code>cmp r1, 10</code></td><td data-label="What it does">Compare the two, and remember which is larger</td></tr>
+<tr><td data-label="Order"><code>jl again</code></td><td data-label="What it does">If it was less, jump to the line "again:". Also: <code>jg</code> (greater), <code>je</code> (equal), <code>jne</code> (not equal), <code>jmp</code> (always)</td></tr>
+<tr><td data-label="Order"><code>out r1</code></td><td data-label="What it does">Show r1</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band pale" id="jump"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>There's no "if" and no "while", only jumps</h2>
+<div class="two">
+<div>
+<p>The machine knows nothing of loops and conditions. It knows: <b>compare</b>, and <b>perhaps jump</b>. Everything else is built from that.</p>
+<div class="row" id="juB"></div>
+<p class="msg" id="juM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>You write</b></p><pre class="scr" id="juA"></pre><p><b>The machine gets</b></p><pre class="scr" id="juC"></pre></div>
+</div>
+</div></section>
+
+<section class="band" id="who"><div class="in">
+<h2>Who still writes it?</h2>
+<div class="cards">
+<div class="card"><h3>Makers of operating systems</h3><p>Some of the very first orders after switching on have to be written this way.</p></div>
+<div class="card"><h3>Speed hunters</h3><p>For films, encryption and AI, a few lines by hand can beat what a compiler produces.</p></div>
+<div class="card"><h3>Investigators</h3><p>They read malware. Nobody gives them the source, so they read the orders.</p></div>
+<div class="card"><h3>The curious</h3><p>And everybody who looks for a mistake that "can't be possible".</p></div>
+</div>
+<p style="margin-top:16px">A warning: each family of processors has its own assembly. What you write for x86 is useless on Arm. That's the main reason why people prefer C, Python and the others.</p>
+</div></section>
+
+<section class="band pale" id="float"><div class="in">
+<h2>Inside a number with a decimal point</h2>
+<div class="two">
+<div>
+<p>How do you store 0.1 or 6 billion billion in 32 bits? Like scientists do: 6.0 × 10<sup>18</sup>. Some bits hold the <a class="term" href="#words" data-g="mant">digits</a>, some say how far the point is moved, and one is for plus or minus. This is <a class="term" href="#words" data-g="float">floating point</a>.</p>
+<p>Choose a number, then <b>tap single bits</b> and watch.</p>
+<div class="row" id="flB"></div>
+</div>
+<div class="panel"><p style="margin-top:0;font:700 24px var(--mono);overflow-wrap:anywhere" id="flV"></p><div class="fb" id="flF"></div><p class="msg" id="flM" aria-live="polite" style="margin-bottom:0"></p></div>
+</div>
+<p style="margin-top:16px">Red: plus or minus. Yellow: how large (the exponent). Blue: the digits.</p>
+</div></section>
+
+<section class="band" id="gap"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>The larger the number, the wider the gaps</h2>
+<div class="two">
+<div>
+<p>32 bits allow about 4 billion patterns, but there are infinitely many numbers. So most of them have to be rounded to the nearest neighbour. Near zero, the neighbours are close together. Far away, they aren't.</p>
+<div class="ctl"><label>The number: <span id="gaV"></span><input type="range" id="gaR" min="0" max="7"></label></div>
+<p class="msg" id="gaM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="gaD" viewBox="0 0 340 150" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="order"><div class="in">
+<h2>Suddenly the order matters</h2>
+<div class="two">
+<div>
+<p>At school, you learned that it doesn't matter in which order you add. For computers, that isn't quite true. Python uses 64 bits, but even there it happens.</p>
+<p>Before you press Run: what do you expect?</p>
+<ul><li>Never compare such numbers with ==. Ask whether they're <b>close enough</b>.</li><li>Count money in whole pence.</li><li>Add small numbers first.</li></ul>
+</div>
+<div id="orE"></div>
+</div>
+</div></section>
+
+<section class="band" id="small"><div class="in">
+<h2>Fewer bits, more speed</h2>
+<div class="two">
+<div>
+<p>An AI model has billions of numbers. If each takes only half as many bits, the model needs half the memory, and it runs faster. Surprisingly, it hardly gets worse. Here's what remains of pi:</p>
+<div class="row" id="smB"></div>
+<p class="msg" id="smM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="smD" viewBox="0 0 340 170" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="patriot"><div class="in">
+<h2>When a tiny error becomes a disaster</h2>
+<div class="two">
+<div>
+<p>25 February 1991, during the Gulf War.</p>
+<div id="ptS"></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>How the error grew</b></p><div class="ctl" style="margin-top:0"><label>Hours since it was switched on: <span id="ptV"></span><input type="range" id="ptR" min="0" max="100" step="4"></label></div><p class="msg" id="ptM" aria-live="polite" style="margin:14px 0 0"></p></div>
+</div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">The small processor is invented, but it closely resembles real ones. The numbers on the Patriot system come from the <a href="https://www-users.cse.umn.edu/~arnold/disasters/patriot.html">University of Minnesota</a>. That system used fixed point numbers, a related method in which the decimal point doesn't move.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"assembly.html",
+gl:[
+["asm","Assembly language","Readable names for the orders of a processor.","Stage directions for every single step.","add r1, r2"],
+["mc","Machine code","The same orders as numbers, as the processor reads them.","Holes in the paper roll of a music box.","01 d0"],
+["assembler","Assembler","Turns assembly language into machine code.","A word-for-word translator.","One line, usually one order"],
+["reg","Register","A place inside the processor for one number.","What you can hold in one hand.","r1, or eax on x86"],
+["jump","Jump","Carry on at a different line.","\"Go back to square 3.\"","jl again"],
+["float","Floating point","Numbers stored as digits plus the position of the point.","6.02 × 10²³ on a calculator.","0.1, 3.14, 1e30"],
+["mant","Digits (mantissa)","The part of a floating point number that holds its digits.","The 6.02 in 6.02 × 10²³.","23 bits out of 32"],
+["exp","Exponent","The part that says how large the number is.","The 23 in 10²³.","8 bits out of 32"],
+["quant","Quantising","Storing numbers with fewer bits, on purpose.","Rounding prices to whole pounds.","Smaller AI models"]
+],
+quiz:[
+["What does an assembler do?",["It builds furniture","It turns names such as ADD into machine code","It checks spelling","It speeds up the internet"],1,"Usually one line becomes one order."],
+["Where does a processor calculate?",["On the disk","In its registers","On the screen","In the cloud"],1,"The numbers have to be fetched there first."],
+["How does a machine carry out a \"while\" loop?",["It has a special loop chip","It compares and jumps back","It asks the user","It can't"],1,"Compare, and perhaps jump. That's all."],
+["Why does hardly anyone write whole apps in assembly?",["It's secret","It takes very long, and works on only one family of processors","It's too slow","It's forbidden"],1,"Compilers do it well, and for every processor."],
+["What does the exponent say?",["The colour","How large the number is, by moving the point","The author","Whether it's prime"],1,"Like the 23 in 10²³."],
+["What happens to the gaps between floating point numbers as they get larger?",["They stay the same","They get wider","They disappear","They get narrower"],1,"The number of digits stays the same."],
+["How should you check whether two decimals are equal?",["With ==","Check whether they're close enough","By eye","You can't"],1,"Tiny rounding errors are normal."],
+["Why are AI models stored with fewer bits?",["They look nicer","They need less memory and run faster, with little loss","It's cheaper to print","For secrecy"],1,"It's called quantising."],
+["What caused the Patriot error to grow?",["The heat","A tiny rounding error, added up over many hours","A thief","Rain"],1,"After 100 hours, it was about a third of a second."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+const WH=[["x = a + b","load  r1, a\nload  r2, b\nadd   r1, r2\nstore r1, x","Fetch, fetch, calculate, put back. A processor can't add in the memory itself, at least not on Arm."],["x = x + 1","load  r1, x\nadd   r1, 1\nstore r1, x","Three orders! If another thread gets in between, one of the two additions is lost. The lesson Threads and locks shows this."],["total = price * 3","load  r1, price\nmul   r1, 3\nstore r1, total","A clever compiler might write \"double it, then add it once\" instead, if that's quicker."]];function wh(i){on("whB",i);$("whX").textContent=WH[i][1];$("whM").textContent=WH[i][2]}btns("whB",WH.map(w=>w[0]),wh);
+
+/* the small processor */
+const RG=["r1","r2","r3","r4"],PG=[["Count to 5","mov r1, 1\n\nagain:\nout r1\nadd r1, 1\ncmp r1, 6\njl  again","Make it count in twos: 1, 3, 5.",o=>o=="1,3,5","Change \"add r1, 1\" to \"add r1, 2\"."],["Add 1 to 10","mov r1, 0    ; the total\nmov r2, 1    ; the number\n\nnext:\nadd r1, r2\nadd r2, 1\ncmp r2, 11\njl  next\nout r1","Multiply 1 to 5 instead (the answer is 120).",o=>o=="120","Start the total at 1, use mul, and stop before 6."],["The larger one","mov r1, 17\nmov r2, 42\n\ncmp r1, r2\njg  first\nout r2\njmp end\n\nfirst:\nout r1\n\nend:","Make it show the smaller one.",o=>o=="17","Swap jg for jl. One letter is enough."],["An empty page","; your own program\nmov r1, 7\nout r1","Show the first five square numbers: 1, 4, 9, 16, 25.",o=>o=="1,4,9,16,25","Count in r1. Copy it into r2, then mul r2, r1."]];let pg=0,cp;
+function asmParse(t){const L=[],lab={};t.split("\n").forEach((raw,n)=>{let s=raw.replace(/;.*/,"").trim().toLowerCase();const m=/^([a-z_]\w*):\s*/.exec(s);if(m){if(m[1]in lab)throw[n,`The name "${m[1]}" is used twice.`];lab[m[1]]=L.length;s=s.slice(m[0].length)}if(!s)return;const q=/^([a-z]+)\s*(.*)$/.exec(s);if(!q)throw[n,"I don't understand this line."];const a=q[2]?q[2].split(",").map(x=>x.trim()):[],op=q[1],need={mov:2,add:2,sub:2,mul:2,cmp:2,out:1,jmp:1,jl:1,jg:1,je:1,jne:1}[op];if(!need)throw[n,`I don't know the order "${op}".`];if(a.length!=need)throw[n,`"${op}" needs ${need==1?"one thing":"two things, with a comma between them"}.`];if(op[0]!="j"){if(op!="out"&&!RG.includes(a[0]))throw[n,`After "${op}" there must be a register, r1 to r4.`];a.forEach(x=>{if(!RG.includes(x)&&!/^-?\d{1,9}$/.test(x))throw[n,`"${x}" is neither a register nor a whole number.`]})}L.push([op,a,n])});L.forEach(l=>{if(l[0][0]=="j"&&!(l[1][0]in lab))throw[l[2],`There's no line called "${l[1][0]}:".`]});return[L,lab]}
+function asmReset(m){cp={r:[0,0,0,0],pc:0,c:0,o:[],n:0,ch:-1,p:null};asmDraw(m)}
+function asmDraw(m){$("asG").innerHTML=RG.map((r,i)=>`<div class="${cp.ch==i?"ch":""}"><span>${r}</span>${cp.r[i]}</div>`).join("");$("asO").textContent=cp.o.join("\n");if(m!=null)$("asM").innerHTML=m}
+function asmLoad(){if(cp.p)return true;try{cp.p=asmParse($("asE").value);return true}catch(e){if(!Array.isArray(e))throw e;$("asM").innerHTML=`<span class="no">Line ${e[0]+1}:</span> ${esc(e[1])}`;return false}}
+function asmDone(){const ok=PG[pg][3](cp.o.join());return`Finished after ${cp.n} orders. `+(ok?'<span class="ok">Task solved!</span>':"")}
+function asmStep(){const[L,lab]=cp.p;if(cp.pc>=L.length)return null;const[op,a,n]=L[cp.pc],v=x=>RG.includes(x)?cp.r[RG.indexOf(x)]:+x,d=RG.indexOf(a[0]);cp.pc++;cp.n++;cp.ch=-1;let t;const set=x=>{if(Math.abs(x)>999999999)throw"big";cp.r[d]=x;cp.ch=d};
+ if(op=="mov"){set(v(a[1]));t=`${a[0]} is now ${cp.r[d]}.`}else if(op=="add"||op=="sub"||op=="mul"){const o=cp.r[d],w=v(a[1]);set(op=="add"?o+w:op=="sub"?o-w:o*w);t=`${o} ${{add:"+",sub:"−",mul:"×"}[op]} ${w} = ${cp.r[d]}, into ${a[0]}.`}else if(op=="cmp"){cp.c=v(a[0])-v(a[1]);t=`${v(a[0])} is ${cp.c<0?"less than":cp.c>0?"greater than":"equal to"} ${v(a[1])}. It remembers that.`}else if(op=="out"){cp.o.push(v(a[0]));if(cp.o.length>40)cp.o.shift();t=`Shows ${v(a[0])}.`}else{const y=op=="jmp"||(op=="jl"&&cp.c<0)||(op=="jg"&&cp.c>0)||(op=="je"&&cp.c==0)||(op=="jne"&&cp.c!=0);if(y)cp.pc=lab[a[0]];t=y?`Jumps to "${a[0]}".`:"The condition isn't met, so it simply goes on."}
+ return[n,t]}
+function asmGo(all){if(!asmLoad())return;try{let s;if(all){while(cp.n<20000&&(s=asmStep()));cp.ch=-1;asmDraw(cp.n>=20000?'<span class="no">Stopped after 20,000 orders.</span> It seems to go round for ever. Does the number that you compare ever change?':asmDone())}else{s=asmStep();if(s){const e=$("asE"),l=e.value.split("\n"),st=l.slice(0,s[0]).join("\n").length+(s[0]?1:0);asmDraw(`<b>Line ${s[0]+1}, ${esc(l[s[0]].replace(/;.*/,"").trim())}:</b> ${esc(s[1])}`);e.setSelectionRange(st,st+l[s[0]].length);e.scrollTop=Math.max(0,s[0]*25-120)}else{cp.ch=-1;asmDraw(asmDone())}}}catch(e){if(e!="big")throw e;asmDraw('<span class="no">Overflow.</span> The number no longer fits into the register.')}}
+function prog(i){pg=i;on("asB",i);$("asE").value=PG[i][1];$("asT").innerHTML=PG[i][2]+` <button type="button" class="link" id="asH">Hint</button>`;$("asH").onclick=()=>{$("asT").textContent=PG[i][2]+" Hint: "+PG[i][4]};asmReset("Press \"One line\".")}
+btns("asB",PG.map(p=>p[0]),prog);$("asS").addEventListener("click",()=>asmGo(0));$("asR").addEventListener("click",()=>{const l=cp.p&&cp.pc>=cp.p[0].length;if(l)asmReset();asmGo(1)});$("asZ").addEventListener("click",()=>asmReset("Back at the first line."));$("asE").addEventListener("input",()=>asmReset("Changed. It starts from the top again."));
+
+const JU=[["if / else","if age >= 18:\n    print(\"welcome\")\nelse:\n    print(\"sorry\")","    cmp r1, 18\n    <mark>jl  sorry</mark>\n    out \"welcome\"\n    <mark>jmp end</mark>\nsorry:\n    out \"sorry\"\nend:","The condition is turned round: jump away if it does <b>not</b> hold. And after the first part, it must jump over the second."],["while","while r1 < 5:\n    r1 = r1 + 1","check:\n    cmp r1, 5\n    <mark>jge done</mark>\n    add r1, 1\n    <mark>jmp check</mark>\ndone:","A loop is simply a jump backwards. (jge means: jump if greater or equal.)"],["function","def double(x):\n    return x * 2\n\ny = double(4)","    mov r1, 4\n    <mark>call double</mark>\n    ...\n\ndouble:\n    mul r1, 2\n    <mark>ret</mark>","\"call\" notes where it came from, and jumps. \"ret\" jumps back to there. The notes pile up on the stack, which the lesson How programs use memory explains."]];function ju(i){on("juB",i);$("juA").textContent=JU[i][1];$("juC").innerHTML=JU[i][2];$("juM").innerHTML=JU[i][3]}btns("juB",JU.map(j=>j[0]),ju);
+
+/* 32-bit float */
+const dv=new DataView(new ArrayBuffer(4)),FN=[["1",1],["0.1",.1],["−2.5",-2.5],["6 × 10¹⁸",6e18],["16,777,216",16777216]];let fw=0;const f32=w=>{dv.setUint32(0,w>>>0);return dv.getFloat32(0)};
+const exact=x=>{if(!Number.isFinite(x))return String(x).replace("-","−").replace("Infinity","infinity").replace("NaN","not a number");const a=Math.abs(x);return(a!=0&&(a>=1e15||a<1e-6)?x.toExponential(8).replace(/\.?0+e/,"e").replace(/e([+-]\d+)/,(m,e)=>" × 10"+[...String(+e)].map(c=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[c]||"⁻").join("")):x.toLocaleString("en-GB",{maximumFractionDigits:20})).replace("-","−")};
+function fl(m){const s=fw>>>31,e=fw>>>23&255,d=fw&0x7fffff;$("flV").textContent=exact(f32(fw));$("flF").innerHTML=[...Array(32)].map((_,i)=>`<button type="button" data-i="${31-i}" class="${i==0?"s":i<9?"e":"m"}" aria-label="Bit ${i+1}: ${fw>>>(31-i)&1}">${fw>>>(31-i)&1}</button>`).join("");$("flM").innerHTML=(e==255?"All yellow bits are 1. This pattern is reserved for infinity and \"not a number\".":e==0?(d?"All yellow bits are 0. This pattern is reserved for extremely small numbers.":"All zeros mean zero."):`${s?"minus ":""}${(1+d/8388608).toLocaleString("en-GB",{maximumFractionDigits:7})} × 2<sup>${(""+(e-127)).replace("-","−")}</sup>`)+(e==255?"":m||"");const k=FN.findIndex(n=>{dv.setFloat32(0,n[1]);return dv.getUint32(0)==fw>>>0});on("flB",k);if(k==1&&!m)$("flM").innerHTML+="<br>It isn't exactly 0.1, only the nearest number that fits. That's why 0.1 + 0.2 surprises people."}
+btns("flB",FN.map(n=>n[0]),i=>{dv.setFloat32(0,FN[i][1]);fw=dv.getUint32(0);fl()});$("flF").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;fw=(fw^(1<<i))>>>0;fl(i==31?"<br>You flipped the sign.":i>22?"<br>A yellow bit changes the size, often enormously.":i>16?"<br>A blue bit at the front changes it noticeably.":"<br>A blue bit further back hardly changes anything.");$("flF").querySelector(`[data-i="${i}"]`).focus()});
+
+const GA=[1,100,1e4,1e6,16777216,1e9,1e12,1e18];function gap(){const x=GA[+$("gaR").value];dv.setFloat32(0,x);const w=dv.getUint32(0),g=f32(w+1)-f32(w),f=g<1?(g<.001?"about "+g.toFixed(g<1e-6?8:g<1e-4?7:5):g.toLocaleString("en-GB",{maximumFractionDigits:4})):g.toLocaleString("en-GB");$("gaV").textContent=x.toLocaleString("en-GB");const n=Math.min(7,Math.max(1,Math.round(7-Math.log10(g*1e7+1)*.42)));let h=`<path d="M10 70H330" stroke="currentColor" stroke-width="3"/>`;for(let i=0;i<=n*2;i++)h+=`<path d="M${10+i*160/n} 52V88" stroke="var(--blue)" stroke-width="5"/>`;$("gaD").innerHTML=h+`<text x="170" y="34" font-size="16" text-anchor="middle">gap: ${f}</text><text x="170" y="122" font-size="14" text-anchor="middle">nothing exists between the blue lines</text>`;$("gaD").setAttribute("aria-label","Gap "+f);$("gaM").innerHTML=g<=.001?"Very fine steps. You'd hardly notice the rounding.":g<1?"Pennies already get lost here.":x==16777216?"<b>From here on, not even every whole number exists.</b> 16,777,216 + 1 gives 16,777,216 again. A counter that uses this type simply gets stuck.":`<b>If you add 1, nothing happens.</b> The next number is ${f} further on.`}$("gaR").addEventListener("input",gap);
+
+PY.mount($("orE"),{rows:11,code:'big = 10000000000000000.0   # 16 zeros\n\nprint(big + 1 - big)       # you expect 1\nprint(big - big + 1)       # the other order\n\nprint(0.1 + 0.2 == 0.3)\n\n# better: are they close enough?\nprint(abs((0.1 + 0.2) - 0.3) < 0.000001)\n'});
+
+const SM=[["32 bits",23,"3.1415927410","float32, the traditional choice"],["16 bits",10,"3.140625","float16: good to about three digits"],["16 bits for AI",7,"3.140625","bfloat16: fewer digits, but it can hold numbers as large as float32. Pi happens to come out the same as with float16"],["8 bits",3,"3.25","one of the 8-bit types: only 3 bits for the digits"]],SB=[32,16,16,8];function sm(i){on("smB",i);const m=SM[i][1],v=Math.round(Math.PI/2*2**m)/2**m*2,er=Math.abs(v-Math.PI)/Math.PI*100;$("smD").innerHTML=`<text x="10" y="30" font-size="22">${v.toLocaleString("en-GB",{maximumFractionDigits:10})}</text><text x="10" y="66" font-size="15">wrong by ${er<.001?"far less than 0.001":er.toFixed(er<1?2:1)}%</text><text x="10" y="106" font-size="15">A model of 7 billion numbers: ${7*SB[i]/8} GB</text><rect x="10" y="118" width="320" height="28" rx="4" fill="var(--pale)" stroke="currentColor"/><rect x="10" y="118" width="${10*SB[i]}" height="28" rx="4" fill="var(--blue)"/>`;$("smD").setAttribute("aria-label",`Pi as ${v}`);$("smM").innerHTML=`<b>${SM[i][3]}.</b>`+(i==3?" That's rough. But in a large model, millions of small errors largely cancel each other out.":"")}btns("smB",SM.map(s=>s[0]),sm);
+
+stepper("ptS",["A Patriot system in Dhahran, Saudi Arabia, guards a base. It has been running for about 100 hours without a restart.","Its clock counts tenths of a second. To get seconds, it multiplies by 0.1. But in binary, 0.1 never ends, so it was cut off after 24 bits.","The error is less than a ten-millionth each time. But it's multiplied by a counter that keeps growing.","After 100 hours, it's 0.34 seconds. In that time, the Scud missile flies more than half a kilometre. The system looks in the wrong place, and sees nothing.","The missile hit a barracks. 28 soldiers died, and about 100 people were injured."].map(t=>({t})),()=>{});
+function pt(){const h=+$("ptR").value,s=h*.3433/100;$("ptV").textContent=h;$("ptM").innerHTML=h==0?"Freshly started, there's no error.":`<b>${s.toFixed(3)} seconds.</b> A Scud flies about ${Math.round(s*1676)} metres in that time. A restart sets the error back to zero.`}$("ptR").addEventListener("input",pt);
+SITE.boot(()=>{wh(0);prog(0);ju(0);dv.setFloat32(0,1);fw=dv.getUint32(0);fl();$("gaR").value=0;gap();sm(0);$("ptR").value=20;pt()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

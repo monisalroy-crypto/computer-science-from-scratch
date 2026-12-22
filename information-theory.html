@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Information theory</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how to measure information, why files can be squeezed only so far, and how messages repair themselves. You guess letters, squeeze a text, damage a message, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.hint{font:700 26px/1.5 var(--mono);letter-spacing:2px;overflow-wrap:anywhere;margin:0}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.keys button{width:44px;min-width:0;padding:0;font:700 17px var(--mono)}
+.hu{width:100%;border-collapse:collapse;font-size:15px}.hu td,.hu th{padding:6px;border-bottom:1px solid var(--line);text-align:left}.hu td:last-child{font-family:var(--mono);font-weight:700}
+.pix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center;font-weight:600;font-size:15px}.pix svg{width:100%;height:auto;display:block;border:1.5px solid var(--edge);border-radius:8px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="advanced">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Information theory</h1>
+<p>"It's raining in the desert" is news. "The sun rose this morning" isn't, although it's just as long. So information isn't about length. It's about <b>surprise</b>.</p>
+<p>In 1948, Claude Shannon turned this thought into mathematics. Since then, we've known how far a file can be squeezed, how much fits down a line, and how a message can repair itself. Your phone uses all three, all the time.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#surprise">Surprise</a><a href="#twenty">I'll guess it</a><a href="#letters">Guess the letters</a><a href="#entropy">Entropy</a><a href="#squeeze">Squeeze a text</a><a href="#limit">The limit</a><a href="#noise">Noise</a><a href="#repair">A message that heals</a><a href="#digit">The last digit</a><a href="#line">A full line</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="surprise"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Information is surprise</h2>
+<div class="two">
+<div>
+<p>The less likely something is, the more you learn when it happens. It's measured in <a class="term" href="#words" data-g="bit">bits</a>. One bit is the answer to a question that could go either way.</p>
+<div class="ctl"><label>How likely is it? <span id="suV"></span><input type="range" id="suR" min="0" max="7"></label></div>
+<p class="msg" id="suM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="suD" viewBox="0 0 340 170" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="twenty"><div class="in">
+<h2>I'll find your number in six questions</h2>
+<div class="two">
+<div>
+<p>Think of a whole number from 1 to 64. I'll ask only yes-or-no questions, and I'll need exactly six. Each answer halves what's left, so each is worth one bit.</p>
+<p id="twQ" style="font-weight:700;font-size:19px" aria-live="polite"></p>
+<div class="row" id="twB"><button type="button" class="primary" data-a="1">Yes</button><button type="button" class="primary" data-a="0">No</button><button type="button" data-a="r">Start again</button></div>
+</div>
+<div class="panel"><svg id="twD" viewBox="0 0 340 340" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="letters"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>How much is in a letter?</h2>
+<div class="two">
+<div>
+<p>Guess this English sentence, letter by letter. You'll notice that some letters are nearly free, because you <b>know</b> what comes next. They carry almost no information.</p>
+<p class="hint" id="leH" aria-live="polite"></p>
+<div class="keys" id="leK"></div>
+<div class="row"><button type="button" id="leN">Another sentence</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Tries for each letter</b></p><svg id="leD" viewBox="0 0 340 150" role="img"></svg><p class="msg" id="leM" aria-live="polite" style="margin-bottom:0"></p></div>
+</div>
+<p style="margin-top:16px">Shannon did this with real people in 1951. His estimate: in ordinary English, each letter is worth only about <b>one bit</b>, although we usually store it with eight. Chatbots play the same game: they guess what comes next.</p>
+</div></section>
+
+<section class="band" id="entropy"><div class="in">
+<h2>The average surprise</h2>
+<div class="two">
+<div>
+<p>If you take the average surprise over all possible messages, you get the <a class="term" href="#words" data-g="ent">entropy</a>. A weather station sends "sun" or "rain" once a day. How often does it rain there?</p>
+<div class="ctl"><label>Chance of rain: <span id="enV"></span><input type="range" id="enR" min="0" max="100" step="5"></label></div>
+<p class="msg" id="enM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="enD" viewBox="0 0 340 210" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="squeeze"><div class="in">
+<h2>Short codes for common letters</h2>
+<div class="two">
+<div>
+<p>In Morse code, the common E is a single dot. The <a class="term" href="#words" data-g="huff">Huffman</a> method does this perfectly for any text: it always joins the two rarest letters first. Type something, and watch.</p>
+<label for="sqT" style="font-weight:600">Your text</label>
+<input class="tin" id="sqT" maxlength="60" autocomplete="off">
+<p class="msg" id="sqM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><table class="hu"><thead><tr><th>Letter</th><th>How often</th><th>Code</th></tr></thead><tbody id="sqL"></tbody></table></div>
+</div>
+</div></section>
+
+<section class="band" id="limit"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Why you can't squeeze it twice</h2>
+<div class="two">
+<div>
+<p>A ZIP file of a ZIP file doesn't get smaller. Once all the repetition is gone, every bit is a surprise. The entropy is the floor, and nobody gets below it without losing something.</p>
+<div class="row" id="liB"></div>
+<p class="msg" id="liM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="liD" viewBox="0 0 340 170" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">There's also a simple proof that no program can shorten <b>every</b> file. There are 8 different messages of 3 bits, but only 7 shorter ones (counting the empty one). If all 8 got shorter, two would have to share the same short form, and you couldn't tell them apart any more.</p>
+</div></section>
+
+<section class="band pale" id="noise"><div class="in">
+<h2>Say it three times</h2>
+<div class="two">
+<div>
+<p>Now the opposite. On a bad line, bits get flipped. So we <b>add</b> something: redundancy, but this time on purpose. The simplest way is to send each bit three times and let the majority decide.</p>
+<div class="ctl"><label>Flipped bits on the line: <span id="noV"></span><input type="range" id="noR" min="0" max="30"></label></div>
+<div class="row"><button type="button" class="primary" id="noG">Send it again</button></div>
+<p class="msg" id="noM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><div class="pix"><div>sent<svg id="noA" viewBox="0 0 12 12" role="img" aria-label="A smiling face"></svg></div><div>sent once<svg id="noB" viewBox="0 0 12 12" role="img"></svg></div><div>three times<svg id="noC" viewBox="0 0 12 12" role="img"></svg></div></div></div>
+</div>
+</div></section>
+
+<section class="band" id="repair"><div class="in">
+<h2>Break one bit, and I'll find it</h2>
+<div class="two">
+<div>
+<p>Three times is a lot. In 1950, Richard Hamming found something better: only <b>three</b> extra bits for four bits of data. In each circle, the number of ones must be <b>even</b>.</p>
+<p><b>Tap any bit to break it.</b> The circles that no longer add up show exactly where it is.</p>
+<p class="msg" id="haM" aria-live="polite"></p>
+<div class="row"><button type="button" class="primary" id="haF">Repair it</button><button type="button" id="haN">New message</button></div>
+</div>
+<div class="panel"><svg id="haD" viewBox="0 0 340 310" role="group" aria-label="Seven bits in three circles"></svg></div>
+</div>
+<p style="margin-top:16px">QR codes, Wi-Fi, mobile networks, disks and space probes use stronger relatives of this idea. That's why a QR code still works with a scratch on it.</p>
+</div></section>
+
+<section class="band pale" id="digit"><div class="in">
+<h2>The last digit is a guard</h2>
+<div class="two">
+<div>
+<p>Card numbers end with a <a class="term" href="#words" data-g="check">check digit</a>. It's calculated from the others, so a typing mistake is noticed before anything is sent. This number is made up. Change one digit.</p>
+<label for="diT" style="font-weight:600">Number</label>
+<input class="tin" id="diT" inputmode="numeric" maxlength="19" autocomplete="off" style="font-family:var(--mono)">
+<div class="row" id="diB"></div>
+<p class="msg" id="diM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>How it's checked</b></p><ol><li>Go from right to left. Double every second digit.</li><li>If the result is above 9, take away 9.</li><li>Add everything up. It must end in 0.</li></ol><p style="margin-bottom:0">Please don't type your real card number into web pages just to try something out. Not even here, although this page sends nothing anywhere.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="line"><div class="in">
+<h2>How much fits down a line?</h2>
+<p>Shannon's most surprising result: every line has a fixed <a class="term" href="#words" data-g="cap">capacity</a>. If you stay below it, you can make the errors <b>as rare as you like</b>, even though the line is noisy. You only need a good enough code. If you go above it, no code in the world will help.</p>
+<p>He proved that such codes exist, but not how to build practical ones. Engineers needed about fifty years to get close to the limit. Today's mobile phones and Wi-Fi work not far below it. You can try out noise and room in the lesson Wireless, fibre and satellites.</p>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Claude Shannon, <a href="https://sites.socsci.uci.edu/~rfutrell/teaching/itl-davis/readings/shannon1951prediction.pdf">Prediction and Entropy of Printed English</a> (1951). His estimate lay roughly between 0.6 and 1.3 bits per letter for long texts. The noise and the pictures are simulated.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"information-theory.html",
+gl:[
+["bit","Bit","The amount of information in a fair yes-or-no answer. Also: a 0 or a 1.","The result of one coin toss.","6 bits: one of 64"],
+["ent","Entropy","The average surprise of a source. The limit for squeezing without loss.","How exciting a news channel is on average.","A coin: 1 bit"],
+["red","Redundancy","More symbols than strictly necessary.","\"Tuesday, the 5th\": if you know one, you nearly know the other.","U after Q"],
+["huff","Huffman code","Short codes for common symbols, long ones for rare symbols.","Nicknames for people you see every day.","Part of ZIP, PNG and JPEG"],
+["parity","Parity","Whether the number of ones is even or odd.","Counting whether everybody has a partner.","One extra bit"],
+["hamm","Hamming code","A code that finds and repairs one flipped bit.","A crossword: the crossing words show the mistake.","Memory in servers"],
+["check","Check digit","An extra digit calculated from the others.","A seal on an envelope.","Card numbers, ISBN, IBAN"],
+["cap","Capacity","The most information a line can carry without errors.","The width of a pipe.","Measured in bits per second"]
+],
+quiz:[
+["Which message contains the most information?",["The sun rose today","It snowed in the Sahara","Monday follows Sunday","2 + 2 = 4"],1,"It's the least expected."],
+["How many yes-or-no questions do you need for one of 64 numbers?",["3","6","32","64"],1,"2 × 2 × 2 × 2 × 2 × 2 = 64."],
+["When is the entropy of \"sun or rain\" highest?",["When it never rains","When both are equally likely","When it always rains","In winter"],1,"Then you can't predict anything."],
+["What does a Huffman code do?",["It encrypts","It gives common letters short codes","It repairs mistakes","It counts words"],1,"So the text gets shorter on average."],
+["Why doesn't a second ZIP make a file smaller?",["ZIP is broken","The repetition is already gone","The disk is full","It needs a password"],1,"What's left looks like pure chance."],
+["Why do we add extra bits before sending?",["To look important","So that errors can be noticed and repaired","To fill the line","For secrecy"],1,"Redundancy on purpose."],
+["What can the Hamming code with 7 bits do?",["Repair one flipped bit","Repair all seven","Nothing","Halve the length"],0,"If two are flipped, it's fooled."],
+["What's a check digit for?",["For decoration","To notice typing mistakes","To store money","To hide the number"],1,"It only notices them. It doesn't repair them."],
+["What did Shannon show about noisy lines?",["They're useless","Below a certain rate, errors can be made as rare as you like","They're always free of errors","Only gold wires work"],1,"With a good enough code."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+const SU=[[1,"certain","The sun rises tomorrow"],[.5,"1 in 2","A coin shows heads"],[1/6,"1 in 6","A die shows a six"],[1/52,"1 in 52","You draw the ace of spades"],[1/365,"1 in 365","A stranger has the same birthday as you"],[1/1e4,"1 in 10,000","You guess a 4-digit PIN at the first try"],[1/1e6,"1 in a million","You guess a 6-digit code"],[1/45057474,"1 in 45 million","Six right numbers out of 59 in a lottery"]];function su(){const s=SU[+$("suR").value],b=-Math.log2(s[0])+0;$("suV").textContent=s[1];const n=Math.ceil(b);$("suD").innerHTML=`<text x="10" y="32" font-size="24">${b.toFixed(b==Math.round(b)?0:1)} ${b==1?"bit":"bits"}</text>`+[...Array(26)].map((_,i)=>{const f=Math.max(0,Math.min(1,b-i));return`<rect x="${10+(i%13)*25}" y="${52+Math.floor(i/13)*50}" width="20" height="38" rx="4" fill="var(--pale)" stroke="currentColor"/>`+(f?`<rect x="${10+(i%13)*25}" y="${52+Math.floor(i/13)*50}" width="${20*f}" height="38" rx="4" fill="var(--blue)"/>`:"")}).join("");$("suD").setAttribute("aria-label",b.toFixed(1)+" bits");$("suM").innerHTML=`<b>${s[2]}.</b> `+(b==0?"You already knew that, so you learn nothing.":b==1?"Exactly one bit.":`That's as surprising as about ${Math.round(b)} heads in a row.`)}$("suR").addEventListener("input",su);
+
+let tw;function twd(){const n=tw.hi-tw.lo+1,m=(tw.lo+tw.hi-1)/2;$("twD").innerHTML=[...Array(64)].map((_,i)=>{const v=i+1,o=v>=tw.lo&&v<=tw.hi,x=6+(i%8)*41.5,y=6+Math.floor(i/8)*41.5;return`<rect x="${x}" y="${y}" width="37" height="37" rx="6" fill="${o?"var(--hi)":"none"}" stroke="currentColor" stroke-width="${o?2:.5}"/><text x="${x+18.5}" y="${y+24}" font-size="14" text-anchor="middle"${o?' style="fill:#15161c"':' opacity=".4"'}>${v}</text>`}).join("");$("twD").setAttribute("aria-label",`${n} numbers left`);$("twQ").textContent=n==1?`It's ${tw.lo}! Six answers, six bits.`:`Question ${tw.q}: is it larger than ${Math.floor(m)}?`;[0,1].forEach(i=>$("twB").children[i].disabled=n==1)}function twr(){tw={lo:1,hi:64,q:1};twd()}$("twB").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.a=="r")return twr();const m=Math.floor((tw.lo+tw.hi)/2);if(b.dataset.a=="1")tw.lo=m+1;else tw.hi=m;tw.q++;twd()});
+
+const LT=["THE QUICK QUEEN","THANK YOU VERY MUCH","ONCE UPON A TIME"];let lt=0,lp,ltr,lt1;$("leK").innerHTML=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(c=>`<button type="button">${c}</button>`).join("");
+function led(m){const s=LT[lt];$("leH").textContent=[...s].map((c,i)=>i<lp||c==" "?c==" "?"\u00a0":c:"_").join("");$("leH").setAttribute("aria-label",s.slice(0,lp)+", "+(s.length-lp)+" to go");const w=320/s.length;$("leD").innerHTML=[...s].map((c,i)=>i<lp&&c!=" "?`<rect x="${10+i*w}" y="${120-Math.min(100,ltr[i]*9)}" width="${w-4}" height="${Math.min(100,ltr[i]*9)}" fill="${ltr[i]==1?"var(--good)":"var(--blue)"}"/><text x="${10+i*w+w/2-2}" y="140" font-size="14" text-anchor="middle">${c}</text>`:"").join("");$("leM").innerHTML=m||"Start with any letter."}
+function lnew(){lp=0;ltr=[];lt1=0;$("leK").querySelectorAll("button").forEach(b=>b.disabled=false);led()}
+$("leK").addEventListener("click",e=>{const b=e.target.closest("button"),s=LT[lt];if(!b||lp>=s.length)return;lt1++;if(b.textContent==s[lp]){ltr[lp]=lt1;lp++;while(s[lp]==" ")lp++;lt1=0;$("leK").querySelectorAll("button").forEach(x=>x.disabled=false);const f=ltr.filter(x=>x==1).length,t=ltr.filter(x=>x).length;led(lp>=s.length?`<span class="ok">Done.</span> ${f} of ${t} letters right at the first try. If all letters were equally likely, you'd manage about 1 in 26.`:ltr[lp-1]==1?"First try! That letter told you next to nothing.":"Got it.")}else{b.disabled=true;led("No, not "+b.textContent+".")}});$("leN").addEventListener("click",()=>{lt=(lt+1)%LT.length;lnew()});
+
+const H=p=>p<=0||p>=1?0:-p*Math.log2(p)-(1-p)*Math.log2(1-p);function en(){const p=+$("enR").value/100,h=H(p),X=v=>30+v*290,Y=v=>170-v*140;let d="";for(let i=0;i<=100;i++)d+=(i?"L":"M")+X(i/100).toFixed(1)+" "+Y(H(i/100)).toFixed(1);$("enV").textContent=Math.round(p*100)+"%";$("enD").innerHTML=`<path d="M30 20V170H325" fill="none" stroke="currentColor" stroke-width="2"/><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="4"/><circle cx="${X(p)}" cy="${Y(h)}" r="9" fill="var(--hi)" stroke="currentColor" stroke-width="3"/><text x="24" y="35" font-size="14" text-anchor="end">1</text><text x="24" y="174" font-size="14" text-anchor="end">0</text><text x="175" y="198" font-size="14" text-anchor="middle">chance of rain</text>`;$("enD").setAttribute("aria-label",h.toFixed(2)+" bits a day");$("enM").innerHTML=`<b>${h.toFixed(2)} bits a day.</b> `+(h==0?"It's always the same. You can cancel the report.":h>.99?"It's a coin toss. Every message counts.":h<.5?`Most days are as expected. A year of reports would fit into about ${Math.round(h*365)} bits instead of 365.`:"There's a tendency, but surprises are common.")}$("enR").addEventListener("input",en);
+
+function huff(t){const c={};for(const x of t)c[x]=(c[x]||0)+1;let q=Object.keys(c).map(k=>({w:c[k],s:[[k,""]]}));if(q.length==1)return[[q[0].s[0][0],q[0].w,"0"]];while(q.length>1){q.sort((a,b)=>a.w-b.w);const[a,b]=q.splice(0,2);q.push({w:a.w+b.w,s:[...a.s.map(([k,v])=>[k,"0"+v]),...b.s.map(([k,v])=>[k,"1"+v])]})}return q[0].s.map(([k,v])=>[k,c[k],v]).sort((a,b)=>b[1]-a[1]||a[2].length-b[2].length)}
+function sq(){const t=$("sqT").value;if(!t){$("sqL").innerHTML="";$("sqM").textContent="Type a few letters.";return}const h=huff(t),n=[...t].length,b=h.reduce((s,x)=>s+x[1]*x[2].length,0),e=h.reduce((s,x)=>s-x[1]*Math.log2(x[1]/n),0);$("sqL").innerHTML=h.slice(0,12).map(x=>`<tr><td>${x[0]==" "?"space":esc(x[0])}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join("")+(h.length>12?`<tr><td colspan="3">and ${h.length-12} more</td></tr>`:"");$("sqM").innerHTML=`Normally: ${n} × 8 = <b>${n*8} bits</b>.<br>With these codes: <b>${b} bits</b>.<br>The entropy for these letters: ${e.toFixed(1)} bits. No code that treats each letter on its own can do better.<br>(The table of codes has to be sent along too, so it pays off only for longer texts.)`}$("sqT").addEventListener("input",sq);
+
+const LI=[["A novel",100,35,34.9,"Language repeats itself a lot. The first time, it shrinks to about a third."],["A photo (JPEG)",100,99.5,99.5,"It was already squeezed when it was saved."],["Pure chance",100,100.1,100.2,"There's nothing to find. With the ZIP label, it even gets a bit larger."],["A million times A",100,.2,.1,"\"A million times A\" says it all."]];function lim(i){on("liB",i);const l=LI[i];$("liD").innerHTML=["original","ZIP","ZIP of the ZIP"].map((n,k)=>`<text x="10" y="${22+k*54}" font-size="15">${n}: ${l[k+1]<1?"under 1":Math.round(l[k+1])}%</text><rect x="10" y="${30+k*54}" width="${Math.max(2,l[k+1]*3.1)}" height="18" rx="3" fill="${k?"var(--blue)":"var(--g)"}" stroke="currentColor"/>`).join("");$("liD").setAttribute("aria-label",`${l[1]}, ${l[2]}, ${l[3]} percent`);$("liM").textContent=l[4]+" (Typical values, rounded.)"}btns("liB",LI.map(l=>l[0]),lim);
+
+const FC=["000111111000","001000000100","010000000010","100110011001","100110011001","100000000001","100000000001","100100001001","100011110001","010000000010","001000000100","000111111000"].join("");const pic=(id,b)=>$(id).innerHTML='<rect width="12" height="12" fill="#fff"/>'+[...b].map((x,i)=>+x?`<rect x="${i%12}" y="${Math.floor(i/12)}" width="1.02" height="1.02" fill="${id!="noA"&&x!=FC[i]?"#c5221f":"#15161c"}"/>`:id!="noA"&&x!=FC[i]?`<rect x="${i%12}" y="${Math.floor(i/12)}" width="1.02" height="1.02" fill="#ffb4b0"/>`:"").join("");
+function send(){const p=+$("noR").value/100,f=x=>Math.random()<p?1-x:+x;$("noV").textContent=Math.round(p*100)+"%";const a=[...FC].map(f),c=[...FC].map(x=>f(x)+f(x)+f(x)>1?1:0),e=v=>v.filter((x,i)=>x!=FC[i]).length;pic("noA",[...FC]);pic("noB",a);pic("noC",c);$("noB").setAttribute("aria-label",e(a)+" dots wrong");$("noC").setAttribute("aria-label",e(c)+" dots wrong");$("noM").innerHTML=`Wrong dots (red), out of 144: <b>${e(a)}</b> when sent once, <b>${e(c)}</b> with three times. `+(p==0?"A perfect line needs no help.":p<.12?"It helps a lot. But the message is three times as long.":"On such a bad line, two of three are often wrong. Then the majority is mistaken as well.")}$("noR").addEventListener("input",send);$("noG").addEventListener("click",send);
+
+/* Hamming circles: d0 in all three, d1 AB, d2 AC, d3 BC, p4 A, p5 B, p6 C */
+const HP=[[170,150],[170,92],[118,178],[222,178],[104,96],[236,96],[170,250]],HC=[[0,1,2,4],[0,1,3,5],[0,2,3,6]],HX=[[136,118],[204,118],[170,192]];let hb,hw;function hnew(){const d=[0,1,2,3].map(()=>Math.random()<.5?1:0);hb=[...d,d[0]^d[1]^d[2],d[0]^d[1]^d[3],d[0]^d[2]^d[3]];hw=0;hdr("All three circles are even. Now break one.")}
+function hbad(){return HC.map(c=>c.reduce((s,i)=>s^hb[i],0))}
+function hdr(m){const b=hbad();$("haD").innerHTML=HX.map((c,i)=>`<circle cx="${c[0]}" cy="${c[1]}" r="96" fill="${b[i]?"var(--bad)":"var(--good)"}" fill-opacity=".16" stroke="${b[i]?"var(--bad)":"var(--good)"}" stroke-width="4"/>`).join("")+HP.map((p,i)=>`<g role="button" tabindex="0" data-i="${i}" aria-label="Bit ${i+1}: ${hb[i]}" style="cursor:pointer"><circle cx="${p[0]}" cy="${p[1]}" r="22" fill="${i>3?"var(--g)":"var(--hi)"}" stroke="currentColor" stroke-width="2"/><text x="${p[0]}" y="${p[1]+7}" font-size="20" text-anchor="middle" style="fill:#15161c">${hb[i]}</text></g>`).join("");$("haM").innerHTML=m}
+function hflip(i){hb[i]^=1;hw++;const b=hbad(),n=b.filter(x=>x).length;hdr(n==0?"All even again.":hw>1?`You've changed ${hw} bits. This code can handle only one.`:`<b>${n==3?"All three circles are":n==2?"Two circles are":"One circle is"} odd.</b> Only one bit lies in exactly ${n==1?"this circle and no other":"these circles"}. That must be the broken one.`)}
+$("haD").addEventListener("click",e=>{const g=e.target.closest("g");if(g)hflip(+g.dataset.i)});$("haD").addEventListener("keydown",e=>{const g=e.target.closest("g");if(g&&(e.key=="Enter"||e.key==" ")){e.preventDefault();const i=g.dataset.i;hflip(+i);$("haD").querySelector(`[data-i="${i}"]`).focus()}});
+$("haF").addEventListener("click",()=>{const b=hbad();if(!b.some(x=>x))return hdr(hw>1?"Everything looks even, so I see no mistake. With so many changes, this code can be fooled.":"There's nothing to repair.");const i=[0,1,2,3,4,5,6].find(k=>HC.every((c,j)=>c.includes(k)==!!b[j]));hb[i]^=1;const w=hw;hw=0;hdr(w==1?'<span class="ok">Found and repaired.</span> I didn\'t look at what you did. The circles told me.':'<span class="no">The circles are even, but the message is wrong.</span> With two broken bits, the code picks the wrong one.')});$("haN").addEventListener("click",hnew);
+
+const DN="4929 1234 5678 9015",luhn=s=>[...s].reverse().reduce((t,c,i)=>{let d=+c;if(i%2){d*=2;if(d>9)d-=9}return t+d},0);function dig(){const s=$("diT").value.replace(/\D/g,"");if(s.length<2){$("diM").textContent="Type at least two digits.";return}const t=luhn(s);$("diM").innerHTML=`The sum is ${t}. `+(t%10==0?'<span class="ok">It ends in 0, so the number could be right.</span>':'<span class="no">It doesn\'t end in 0. There\'s a typing mistake.</span>')}$("diT").addEventListener("input",dig);btns("diB",["One digit wrong","Two swapped","The original"],i=>{const o=DN;$("diT").value=i==0?o.replace("5678","5478"):i==1?o.replace("1234","1324"):o;dig()});
+SITE.boot(()=>{$("suR").value=1;su();twr();lnew();$("enR").value=20;en();$("sqT").value="the bees see the trees";sq();lim(0);$("noR").value=6;send();hnew();$("diT").value=DN;dig()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

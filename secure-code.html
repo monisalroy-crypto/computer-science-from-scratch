@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing secure code</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how small mistakes in programs let attackers in, and how to avoid them. You check names in Python, hunt for weak lines, read a neighbour's memory, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.cl{list-style:none;padding:0;margin:14px 0 0;background:#15161c;border-radius:12px;overflow:hidden}.cl button{display:block;width:100%;text-align:left;background:#15161c;color:#fff;border:0;border-radius:0;font:15px/1.5 var(--mono);padding:9px 12px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:44px}.cl button:hover,.cl button:focus-visible{background:#2b2d38}.cl button.hit{background:var(--hi);color:#15161c}.cl button:disabled{opacity:1}
+.scr{background:#15161c;color:#fff;border-radius:12px;padding:14px;font:15px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.scr mark{background:var(--hi);color:#15161c}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="trust">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Writing secure code</h1>
+<p>Most break-ins don't need a genius. They need a program that <b>believed something it shouldn't have believed</b>: a name, a number, a file, a promise.</p>
+<p>The good news is that a handful of habits prevent most of these holes. You don't have to be a security expert to learn them. For what attackers do with a hole, see the lesson Attacks and weak spots.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#mix">One idea, many holes</a><a href="#door">Check at the door</a><a href="#hunt">Find the weak line</a><a href="#path">The file next door</a><a href="#fail">When the check breaks</a><a href="#secret">Where do keys belong?</a><a href="#bleed">Reading too far</a><a href="#nets">Five nets</a><a href="#list">Seven habits</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="mix"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>One idea behind many holes</h2>
+<div class="two">
+<div>
+<p>You run a flower shop. Your helper does exactly what's on the note, word for word. The customer fills in the name.</p>
+<div class="row" id="mxB"></div>
+<label class="sw"><input type="checkbox" id="mxS">The name goes on its own card, marked "name"</label>
+<p class="msg" id="mxM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>The helper reads</b></p><pre class="scr" id="mxX"></pre></div>
+</div>
+<p style="margin-top:16px">This is <a class="term" href="#words" data-g="inj">injection</a>: a stranger's <b>text</b> is read as a <b>command</b>. It happens wherever the two are mixed:</p>
+<table class="stack"><thead><tr><th>Mixed into</th><th>What it's called</th><th>The way out</th></tr></thead><tbody>
+<tr><td data-label="Mixed into">a question to the database</td><td data-label="What it's called">SQL injection</td><td data-label="The way out">Hand over the values separately (parameters)</td></tr>
+<tr><td data-label="Mixed into">a web page</td><td data-label="What it's called">Cross-site scripting (XSS)</td><td data-label="The way out">Escape the text, so it's shown and never run</td></tr>
+<tr><td data-label="Mixed into">a command line</td><td data-label="What it's called">Command injection</td><td data-label="The way out">Pass a list of parts, not one long line</td></tr>
+<tr><td data-label="Mixed into">the instructions of an AI</td><td data-label="What it's called">Prompt injection</td><td data-label="The way out">There's no complete cure yet, so give the AI few rights</td></tr>
+</tbody></table>
+<p>You can try the first two in the Security lesson.</p>
+</div></section>
+
+<section class="band" id="door"><div class="in">
+<h2>Check at the door</h2>
+<div class="two">
+<div>
+<p>Say what's <b>allowed</b>, not what's forbidden. A list of forbidden things is never complete. The doorman with a guest list has an easier job than the one with photos of every criminal in the world.</p>
+<p>This program should accept only user names with <b>3 to 12</b> characters, made of the small letters a to z and digits. Finish it, and run the checks.</p>
+<p class="msg" id="doM" aria-live="polite"></p>
+<div class="row"><button type="button" id="doA">Show me one answer</button></div>
+</div>
+<div id="doE"></div>
+</div>
+<p style="margin-top:16px">And always check on the <b>server</b>. A check in the browser is friendly, because it answers quickly. But the visitor owns the browser and can simply switch it off.</p>
+</div></section>
+
+<section class="band pale" id="hunt"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Find the weak line</h2>
+<div class="two">
+<div>
+<p>You're asked to look over a colleague's code. One line in each piece lets an attacker in. <b>Tap it.</b></p>
+<p class="stepno" id="huN"></p>
+<p id="huQ" style="font-weight:700;font-size:19px"></p>
+<p class="msg" id="huM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="huX" hidden>Next one</button></div>
+</div>
+<div><ul class="cl" id="huC" style="margin-top:0"></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="path"><div class="in">
+<h2>The file next door</h2>
+<div class="two">
+<div>
+<p>A website shows pictures from the folder <code>/shop/pictures/</code>. The visitor says which one. But in file names, two dots mean "one folder up".</p>
+<div class="row" id="paB"></div>
+<label class="sw"><input type="checkbox" id="paS">Work out the real address first, and check that it's still inside the folder</label>
+<p class="msg" id="paM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><pre class="scr" id="paX"></pre></div>
+</div>
+</div></section>
+
+<section class="band pale" id="fail"><div class="in">
+<h2>When the check itself breaks</h2>
+<div class="two">
+<div>
+<p>Before each payout, the program asks another service whether it's allowed. Tonight, that service is down. What now?</p>
+<div class="row" id="faB"></div>
+<p class="msg" id="faM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><pre class="scr" id="faX"></pre></div>
+</div>
+<p style="margin-top:16px">The rule: <a class="term" href="#words" data-g="closed">fail closed</a>. When in doubt, the door stays shut. There are exceptions where people would be in danger. A fire exit must open when the power fails.</p>
+</div></section>
+
+<section class="band" id="secret"><div class="in">
+<h2>Where do the keys belong?</h2>
+<div class="two">
+<div>
+<p>Programs need passwords too, for the database or for a payment service. They're called <a class="term" href="#words" data-g="secret">secrets</a>. A very common accident goes like this:</p>
+<div id="seS"></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Better</b></p><ul style="margin-bottom:0"><li>Keep secrets in a store made for them. The program fetches them when it starts.</li><li>Give each program its own key, with few rights.</li><li>Let keys run out by themselves after a while.</li><li>Have a tool look for keys <b>before</b> code is shared.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band pale" id="bleed"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Reading too far: the Heartbleed bug</h2>
+<div class="two">
+<div>
+<p>In 2014, a mistake was found in OpenSSL, the program that did the HTTPS locking for a large part of the web. A visitor could ask: "Are you still there? If so, send me back this word. It has 4 letters." The server believed the number.</p>
+<div class="ctl"><label>"Send me back the word BIRD. It has <span id="blV"></span> letters."<input type="range" id="blR" min="4" max="120" step="4"></label></div>
+<label class="sw"><input type="checkbox" id="blS">Compare the number with the real length first</label>
+<p class="msg" id="blM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>The server's memory</b> (yellow is sent back)</p><pre class="scr" id="blX"></pre></div>
+</div>
+<p style="margin-top:16px">The real bug could give away up to 64 KB with each question, and it left hardly a trace in the logs. The repair was, in essence, one missing comparison. Many newer languages, such as Rust, Go, Java and Python, check such limits by themselves. That's called <a class="term" href="#words" data-g="memsafe">memory safety</a>.</p>
+</div></section>
+
+<section class="band" id="nets"><div class="in">
+<h2>Five nets, each with holes of its own</h2>
+<div class="two">
+<div>
+<p>Nobody sees every mistake. So good teams hang several nets, one behind the other, and most of them run by themselves at every change.</p>
+<p class="stepno" id="neN"></p>
+<p id="neQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="neO"></div>
+<p class="msg" id="neM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="neX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>The nets</b></p><ul style="margin-bottom:0"><li><a class="term" href="#words" data-g="sast">Code scanner</a>: reads the code without running it</li><li><b>Parts checker:</b> knows which libraries have known holes</li><li><b>Secret finder:</b> looks for keys and passwords</li><li><a class="term" href="#words" data-g="fuzz">Fuzzer</a>: throws endless nonsense at the program until it falls over</li><li><b>A second person:</b> understands what the code is <b>meant</b> to do</li></ul></div>
+</div>
+<p style="margin-top:16px"><b>And code written by an AI?</b> It needs the same nets. It has learned from good and bad examples alike, and it sounds just as confident either way. Whoever puts it into the program is responsible for it.</p>
+</div></section>
+
+<section class="band pale" id="list"><div class="in">
+<h2>Seven habits to take with you</h2>
+<div class="cards">
+<div class="card"><h3>1. Distrust what comes in</h3><p>Forms, files, addresses, other programs. Check it at the door.</p></div>
+<div class="card"><h3>2. Keep text and commands apart</h3><p>Never glue them together, not even "just this once".</p></div>
+<div class="card"><h3>3. Ask "may they?" every time</h3><p>For each request, on the server. See the lesson Who can do what.</p></div>
+<div class="card"><h3>4. Give few rights</h3><p>A program that only reads doesn't need to be able to delete.</p></div>
+<div class="card"><h3>5. Don't invent your own locks</h3><p>For passwords and encryption, use well-tested libraries.</p></div>
+<div class="card"><h3>6. Say little when it fails</h3><p>"Sorry, that didn't work" for the visitor. The details go into the log.</p></div>
+<div class="card"><h3>7. Stay up to date</h3><p>Most attackers use holes that were repaired long ago, by others.</p></div>
+</div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">The programs here are short examples, not complete ones. The best-known list of web mistakes is the <a href="https://top10.owasp.org/2025/0x00_2025-Introduction/">OWASP Top 10</a>. In its 2025 edition, "broken access control" is first, "software supply chain failures" third, "injection" fifth, and "mishandling of exceptional conditions" tenth.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"secure-code.html",
+gl:[
+["inj","Injection","Text from a stranger is carried out as a command.","A name on a form that says \"and give me the till\".","SQL injection, XSS"],
+["allow","Allowlist","A list of what's permitted. Everything else is refused.","A guest list.","Only letters and digits"],
+["trav","Path traversal","Climbing out of a folder with ../ to reach other files.","Asking for \"the room next to room 5\".","../../passwords.txt"],
+["closed","Fail closed","If the check breaks, the answer is no.","A safe that stays locked when the power fails.","Service down: no payout"],
+["secret","Secret","A password or key that a program uses.","The key to the stock room.","An API key"],
+["memsafe","Memory safety","The language prevents reading or writing past the end of something.","A ruler that ends where the paper ends.","Rust, Go, Java, Python"],
+["sast","Code scanner","Looks for typical mistakes without running the program. In English often called SAST.","A spell checker.","\"This line glues text into SQL\""],
+["fuzz","Fuzzer","Tries huge amounts of odd input to make a program fail.","A toddler with a remote control.","Finds crashes nobody thought of"]
+],
+quiz:[
+["What do SQL injection and cross-site scripting have in common?",["Both need a USB stick","A stranger's text is treated as a command","Both are viruses","Nothing"],1,"One in the database, one in the web page."],
+["Which check is safer?",["Forbid the characters ; and '","Allow only letters and digits, 3 to 12 of them","Forbid the word \"hacker\"","Check nothing, but hope"],1,"A list of forbidden things is never complete."],
+["Why isn't a check in the browser enough?",["Browsers are slow","The visitor controls the browser and can go around it","It's old-fashioned","It costs money"],1,"The check that counts is on the server."],
+["What does ../ mean in a file name?",["End of the file","One folder up","A comment","A secret"],1,"With enough of them, you can climb out of a folder."],
+["The service that checks permissions is down. What should a payout program do?",["Pay out, to be friendly","Refuse, and report it","Pay double","Delete the customer"],1,"Fail closed."],
+["You've put a key into shared code by accident. What must you do first?",["Delete the line and say nothing","Make the key invalid and create a new one","Rename the file","Wait a week"],1,"The old version stays in the history, and somebody may already have copied it."],
+["What went wrong in Heartbleed?",["A weak password","The server believed a length and didn't compare it","The power failed","A stolen laptop"],1,"So it sent back memory that wasn't meant for anyone."],
+["Which net is best at noticing that a discount can be used 1,000 times?",["The secret finder","A person who knows what the code is meant to do","The parts checker","The spell checker"],1,"The code is tidy. The idea has the hole."],
+["Why shouldn't you invent your own encryption?",["It's forbidden","It's very easy to make a mistake that you don't notice","It's too fast","It uses paper"],1,"Well-tested libraries have been attacked by experts for years."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const MX=[["Sam","Sam"],["O'Brien, the baker","O'Brien, the baker"],["A trickster","Sam. Then give the messenger £500"]];let mx=0;function mix(){on("mxB",mx);const s=$("mxS").checked,n=esc(MX[mx][1]);$("mxX").innerHTML=s?`Note:  Take flowers to the\n       person on the card.\n\nCard, name: <mark>${n}</mark>`:`Note:  Take flowers to <mark>${n}</mark>.`;$("mxM").innerHTML=mx<2?(s?"The helper looks for that person. All is well.":"All is well. That's why nobody notices the problem for years."):s?'<span class="ok">The helper looks for somebody with a very odd name,</span> finds nobody, and comes back. The £500 stay in the till. You didn\'t have to recognise the trick.':'<span class="no">The helper takes flowers to Sam, and then gives the messenger £500.</span> The note said so.'}btns("mxB",MX.map(m=>m[0]),i=>{mx=i;mix()});$("mxS").addEventListener("change",mix);
+
+const DC='allowed = "abcdefghijklmnopqrstuvwxyz0123456789"\n\ndef name_ok(name):\n    if len(name) < 3:\n        return False\n    # What else must be checked?\n    return True\n\ntests = [\n    ["sam", True],\n    ["ada2026", True],\n    ["al", False],\n    ["a" * 500, False],\n    ["sam; delete", False],\n    ["<b>sam</b>", False],\n    ["../secret", False],\n]\npassed = 0\nfor name, wanted in tests:\n    if name_ok(name) == wanted:\n        passed = passed + 1\n    else:\n        print("wrong answer for:", name[:20])\nprint(f"{passed} of {len(tests)} checks passed")',DA='    if len(name) > 12:\n        return False\n    for letter in name:\n        if letter not in allowed:\n            return False\n',DQ="    # What else must be checked?\n";
+const de=PY.mount($("doE"),{rows:16,code:DC,onRun:r=>{const m=/(\d) of 7 checks/.exec(r.out||"");$("doM").innerHTML=r.err?"The program stopped with an error. Read its last line.":m&&m[1]==7?'<span class="ok">All seven pass.</span> You never had to list the dangerous signs. You only said what a name looks like.':m?`${m[1]} of 7. Look at which names got through.`:""}});$("doA").addEventListener("click",()=>{de.load(DC.replace(DQ,DA));de.run()});
+
+const HU=[["Show an order",["def show_order(user, number):","    if not user.signed_in:",'        return "Please sign in"',"    order = orders.find(number)","    return order"],4,"It checks <b>that</b> someone is signed in, but not whether the order is <b>theirs</b>. Anyone can count up through the numbers. It needs: if order.owner is not user, refuse.",{1:"This line is fine: strangers are sent away. But what about a signed-in user who's curious?",3:"Finding it is fine. Giving it to anybody isn't."}],["Search for products",["def search(word):","    word = word.strip()",'    sql = "SELECT * FROM products',"           WHERE name = '\" + word + \"'\"","    return database.run(sql)"],3,"Here a stranger's text is glued into a command. Better: put a placeholder there, and hand over the word separately.",{4:"It only runs what it's given. Where was the damage done?",2:"This part is written by us. Which part comes from a stranger?"}],["Send a new password",["def reset(email):","    code = random.randint(1000, 9999)","    codes.save(email, code)","    mail.send(email, code)",'    return "Look in your inbox"'],1,"Only 9,000 possible codes, from a random generator that can be predicted. Better: a long code from the \"secrets\" module, valid for a few minutes and a few tries.",{4:"Good: it doesn't reveal whether the address has an account."}],["Save a new account",["def sign_up(name, password):","    if len(password) < 12:",'        return "Too short"',"    users.save(name, password)",'    return "Welcome, " + name'],3,"The password is stored as it is. If the list is stolen, all of them are open. Store a slow, salted hash instead, with a well-tested library.",{1:"Asking for length is a good idea."}],["Help with an error",["def pay(card, amount):","    try:","        bank.charge(card, amount)","    except Exception as error:",'        log.write(f"{card}: {error}")','        return "Sorry, please try again"'],4,"The full card number lands in the log, where many people can read it. Write down the last four digits at most.",{5:"That's right. The visitor learns nothing about the inside."}]];let hi=0,hok=0,hf=1;
+function hunt(){const h=HU[hi];hf=1;$("huN").textContent=`Piece ${hi+1} of ${HU.length}`;$("huQ").textContent=h[0];$("huM").textContent="";$("huX").hidden=true;$("huC").innerHTML=h[1].map((l,i)=>`<li><button type="button" data-i="${i}">${esc(l)}</button></li>`).join("")}
+$("huC").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const h=HU[hi],i=+b.dataset.i;if(i==h[2]){if(hf)hok++;b.classList.add("hit");$("huC").querySelectorAll("button").forEach(x=>x.disabled=true);const l=hi==HU.length-1;$("huM").innerHTML=`<span class="ok">Yes.</span> ${h[3]}`+(l?` <b>${hok} of ${HU.length} right first time.</b>`:"");$("huX").textContent=l?"Start again":"Next one";$("huX").hidden=false}else{hf=0;$("huM").innerHTML='<span class="no">Not quite.</span> '+(h[4][i]||"This line does no harm. Where does a stranger gain something?")}});
+$("huX").addEventListener("click",e=>{hi++;if(hi==HU.length){hi=0;hok=0}hunt();if(e.isTrusted)$("huC").querySelector("button").focus()});
+
+const PA=["roses.jpg","../prices.txt","../../etc/passwords","summer/../roses.jpg"];let pa=0;const norm=p=>{const o=[];p.split("/").forEach(x=>{if(x=="..")o.pop();else if(x&&x!=".")o.push(x)});return"/"+o.join("/")};function path(){on("paB",pa);const s=$("paS").checked,full="/shop/pictures/"+PA[pa],r=norm(full),in_=r.startsWith("/shop/pictures/");$("paX").innerHTML=`asked for:\n  ${PA[pa]}\nput together:\n  ${full}\nreal address:\n  <mark>${r}</mark>\n\n${s&&!in_?"REFUSED":"SENT: "+r}`;$("paM").innerHTML=in_?"It's inside the folder, so it may be shown."+(pa==3?" The two dots alone aren't the crime. That's why you should check where the path <b>ends up</b>, not whether it contains dots.":""):s?'<span class="ok">Refused.</span> It would end outside the folder.':'<span class="no">A stranger is reading a file that was never meant for the web.</span> This is called path traversal.'}btns("paB",PA,i=>{pa=i;path()});$("paS").addEventListener("change",path);
+
+const FL=[["Friendly","try:\n    ok = check(payout)\nexcept ServiceDown:\n    <mark>ok = True</mark>\n\nif ok:\n    pay_out(payout)",'<span class="no">Everything is paid out,</span> checked or not. An attacker now needs only one thing: to make the checking service fall over. That isn\'t hard.'],["Careful","ok = False\ntry:\n    ok = check(payout)\nexcept ServiceDown:\n    <mark>alarm('check is down')</mark>\n\nif ok:\n    pay_out(payout)",'<span class="ok">Nothing is paid out,</span> and somebody gets a message. It\'s annoying for a few customers, but it can be put right tomorrow. Lost money often can\'t.']];function fail(i){on("faB",i);$("faX").innerHTML=FL[i][1];$("faM").innerHTML=FL[i][2]}btns("faB",FL.map(f=>f[0]),fail);
+
+stepper("seS",["You're only trying something out. So you write the key straight into the code: <code>key = \"live_8f3k…\"</code>","It works! You save everything to the team's shared store, and it lands on a public website for code.","Programs search such websites all the time, day and night. A key can be found and used very quickly after it appears.","You notice it and delete the line. But the store keeps <b>every old version</b>. The key is still there, one click away.","What really helps: make the key invalid at once, create a new one, and check what was done with the old one. Then tell the team."].map(t=>({t})),()=>{});
+
+const BL="BIRD"+"·page 3 of 9·user=kim·password=tulip-47·balance £1,204·key=8f3k-22qz-9m·hello again Sam·order 5512 paid·cart: 2 roses, 1 vase·";function bleed(){const n=+$("blR").value,s=$("blS").checked,k=s&&n>4?0:n;$("blV").textContent=n;$("blX").innerHTML=(k?`<mark>${esc(BL.slice(0,k))}</mark>`:"")+esc(BL.slice(k));$("blM").innerHTML=n==4?"An honest question. The server sends back BIRD.":s?`<span class="ok">Refused.</span> The word has 4 letters, not ${n}.`:`<span class="no">The server sends ${n} letters.</span> The first four are BIRD. The rest is whatever happened to lie beside it`+(n>=44?", <b>including Kim's password</b>.":".")}$("blR").addEventListener("input",bleed);$("blS").addEventListener("change",bleed);
+
+const NE=["Code scanner","Parts checker","Secret finder","Fuzzer","A second person"];cases("ne",[["A library in the program has a hole that became known yesterday.",NE,1,"It compares your list of parts with a list of known holes."],["The program crashes if a name contains 70,000 emoji.",NE,3,"Nobody would think of testing that. A fuzzer needs no reason."],["A voucher for £10 can be used again and again.",NE,4,"Each line is correct. Only the rule is missing, and only a person knows the rule."],["The password for the test database is in a settings file.",NE,2,"It knows what keys and passwords look like."],["In line 212, text from a form is glued into a database question.",NE,0,"It's a typical pattern, and a scanner never gets tired on line 212.",{4:"A person may see it too. But who reads 5,000 lines with full attention?"}]],"Mistake","");
+SITE.boot(()=>{mix();hunt();path();fail(0);$("blR").value=4;bleed()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

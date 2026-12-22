@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the box</title>
+<meta name="claude:search" content="Part of a beginner computer science course: what's on a motherboard and how the parts talk. You explore a board, race a film down different roads, let a helper do the copying, cool a chip, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.brd rect.pt{cursor:pointer}.lst{display:flex;justify-content:space-between;gap:10px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="physical">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Inside the box</h1>
+<p>Open a desktop computer and you'll see a large green or black board, a few plugged-in cards, some fans and many cables. It looks like a small city from above.</p>
+<p>And that's quite a good picture. There are houses where work is done, storehouses, and <b>roads</b> between them. A computer is often slow not because the houses are slow, but because the goods are stuck in traffic.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#board">The board</a><a href="#fit">Do they fit?</a><a href="#road">Roads</a><a href="#addr">House numbers</a><a href="#dma">A helper who carries</a><a href="#bell">Too many bells</a><a href="#heat">Power and heat</a><a href="#near">Why everything moves closer</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="board"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>A city map</h2>
+<div class="two">
+<div>
+<p>The large board is called the <a class="term" href="#words" data-g="mobo">motherboard</a>. Everything plugs into it. Choose a part.</p>
+<div class="row" id="boB"></div>
+<p class="msg" id="boM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="boD" viewBox="0 0 340 300" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">In a phone or a thin laptop, the same parts are there, only much closer together. Many of them sit on a single chip, and most are fixed in place. That saves room and power, but you can't swap them.</p>
+</div></section>
+
+<section class="band" id="fit"><div class="in">
+<h2>Do these parts fit together?</h2>
+<div class="two">
+<div>
+<p class="stepno" id="ftN"></p>
+<p id="ftQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="ftO"></div>
+<p class="msg" id="ftM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="ftX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Before you open a computer</b></p><ul style="margin-bottom:0"><li>Shut it down and pull out the plug.</li><li>Touch bare metal on the case, so that a spark from your finger doesn't kill a chip.</li><li>Take a photo before you unplug anything.</li><li><b>Never open the power supply.</b> It can hold a dangerous charge even when it's unplugged.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band pale" id="road"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Narrow roads and motorways</h2>
+<div class="two">
+<div>
+<p>The roads are called <a class="term" href="#words" data-g="bus">buses</a>. The important ones today are bundles of <a class="term" href="#words" data-g="lane">lanes</a>, in a system named <a class="term" href="#words" data-g="pcie">PCI Express</a>. More lanes mean that more data can travel side by side.</p>
+<p>A film of 50 GB has to be moved. How long does it take on each road?</p>
+<div class="row" id="roB"></div>
+<p class="msg" id="roM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="roD" viewBox="0 0 340 250" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">A chain is as fast as its slowest part. A quick disk in a slow socket is a slow disk.</p>
+</div></section>
+
+<section class="band" id="addr"><div class="in">
+<h2>Every device has house numbers</h2>
+<div class="two">
+<div>
+<p>How does the processor talk to the sound chip? Often with a simple trick: it writes to an address, as if it were memory. But at this address there's no memory. There's a device listening. This is called <a class="term" href="#words" data-g="mmio">memory-mapped</a> input and output.</p>
+<div class="row" id="adB"></div>
+<p class="msg" id="adM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="adD" viewBox="0 0 340 230" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="dma"><div class="in">
+<h2>A helper who carries the boxes</h2>
+<div class="two">
+<div>
+<p>A song is to go from the disk into memory. The processor could fetch every piece itself. That's like a head chef who carries potatoes all day.</p>
+<p>With <a class="term" href="#words" data-g="dma">direct memory access</a>, the chef only says: "Bring 5 MB from there to here, and ring when you're done." The bell is an <a class="term" href="#words" data-g="irq">interrupt</a>.</p>
+<div class="row" id="dmB"></div>
+<p class="msg" id="dmM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="dmD" viewBox="0 0 340 200" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="bell"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>When the bell never stops</h2>
+<div class="two">
+<div>
+<p>A fast network card receives a great many packets. If it rings for each one, the processor does nothing but run to the door. So the card collects some first.</p>
+<div class="ctl"><label>Packets per second: <span id="blPV"></span><input type="range" id="blP" min="0" max="4"></label><label>Ring after <span id="blCV"></span><input type="range" id="blC" min="0" max="4"></label></div>
+<p class="msg" id="blM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="blD" viewBox="0 0 340 170" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="heat"><div class="in">
+<h2>Power goes in, heat comes out</h2>
+<div class="two">
+<div>
+<p>Almost all the electricity that a computer uses ends up as heat. If the chip gets too warm, it slows itself down to protect itself. This is called <a class="term" href="#words" data-g="throttle">throttling</a>. Have you ever wondered why a dusty laptop gets slower? Here's why.</p>
+<div class="ctl"><label>How hard it works: <span id="heWV"></span><input type="range" id="heW" min="10" max="150" step="10"></label></div>
+<div class="row" id="heB"></div>
+<p class="msg" id="heM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="heD" viewBox="0 0 340 220" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="near"><div class="in">
+<h2>Why everything moves closer together</h2>
+<div class="cards">
+<div class="card"><h3>Distance costs time</h3><p>At 4 GHz, light itself travels only about 7.5 cm in one tick. A signal in a wire is slower still.</p></div>
+<div class="card"><h3>Distance costs power</h3><p>Moving a number across the board can cost far more energy than calculating with it.</p></div>
+<div class="card"><h3>So: one chip</h3><p>A system on a chip has processor, graphics and more on one piece, with memory right beside it.</p></div>
+<div class="card"><h3>Or: several small ones</h3><p>Large chips often have faults. So makers build <a class="term" href="#words" data-g="chiplet">chiplets</a>, small pieces that are joined very closely, like bricks.</p></div>
+</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">The board is simplified. Speeds are rounded best cases in one direction: PCI Express 5.0 carries about 4 GB per second on each lane, and SATA about 0.55 GB per second. The temperatures come from a simple model, not from a real chip.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"inside-the-box.html",
+gl:[
+["mobo","Motherboard","The large board that everything plugs into.","The ground plan of a city, roads included.","In every desktop PC"],
+["bus","Bus","A connection on which parts exchange data.","A road between two houses.","PCI Express, USB"],
+["lane","Lane","One path of a bus. Several work side by side.","A lane on a motorway.","x1, x4, x16"],
+["pcie","PCI Express","The usual fast road for cards and disks inside a computer.","The city's motorway.","Graphics card: 16 lanes"],
+["mmio","Memory-mapped","A device is reached by an address, just like memory.","A letterbox that belongs to a machine.","Write 80 here: volume 80"],
+["dma","DMA","Direct memory access: a device moves data into memory by itself.","A delivery service with its own key.","Disk, network, sound"],
+["irq","Interrupt","A signal: \"Look here, something has happened.\"","A doorbell.","\"The copy is finished\""],
+["throttle","Throttling","A chip slows down so as not to overheat.","A runner who walks for a while in the heat.","A laptop on a blanket"],
+["psu","Power supply","Turns the mains voltage into the low voltages for the parts.","The city's power station.","230 V in, 12 V out"],
+["chiplet","Chiplet","A small chip that's joined with others to make one large one.","A house of ready-made parts.","Many modern processors"]
+],
+quiz:[
+["What's the job of the motherboard?",["It calculates","It connects all the parts","It stores photos","It cools the room"],1,"It's the city's road network."],
+["A graphics card uses 16 lanes, a disk 4. Why?",["The card is prettier","The card moves much more data at once","The disk is shy","It's a mistake"],1,"More lanes, more data side by side."],
+["You put a very fast disk into a slow socket. What do you get?",["Full speed","The speed of the socket","Double speed","A fire"],1,"The slowest part decides."],
+["What does DMA save?",["Electricity bills only","The processor's time, because devices move data by themselves","Paper","Disk space"],1,"The chef no longer carries potatoes."],
+["How does the processor learn that a copy is finished?",["It asks a person","An interrupt","It guesses","By smell"],1,"The bell rings."],
+["Why does a network card sometimes wait before it rings?",["It's tired","So that one ring stands for many packets","To save cable","It's broken"],1,"Fewer interruptions, but a tiny delay."],
+["Your dusty laptop is slow when it works hard. What's a likely reason?",["The letters are worn","It's too hot and slows itself down","The internet is full","It's too light"],1,"Clean the fans, and don't use it on a blanket."],
+["What must you never open yourself?",["The case","The power supply","The lid of the laptop","The manual"],1,"It can hold a dangerous charge even when unplugged."],
+["Why are parts put on one chip?",["It looks neat","Short ways are faster and use less power","It's the law","So that they can be swapped"],1,"The price is that you can't swap them."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const HI=["var(--hi)","#15161c"],box=(x,y,w,h,t,f,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f||"var(--card)"}" stroke="currentColor" stroke-width="2"/>${String(t).split("|").map((s,i,a)=>`<text x="${x+w/2}" y="${y+h/2+5+(i-(a.length-1)/2)*17}" font-size="14" text-anchor="middle"${c?` style="fill:${c}"`:""}>${s}</text>`).join("")}`,ar=(x1,y1,x2,y2,c,w,d)=>{const l=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/l,v=(y2-y1)/l;return`<path d="M${x1} ${y1}L${x2} ${y2}M${x2-u*10-v*6} ${y2-v*10+u*6}L${x2} ${y2}L${x2-u*10+v*6} ${y2-v*10-u*6}" fill="none" stroke="${c||"currentColor"}" stroke-width="${w||2.5}"${d?` stroke-dasharray="${d}"`:""}/>`};
+const BO=[["Processor",[120,40,80,70],"CPU","It does the calculating. It sits in a <b>socket</b>, under a large cooler."],["Memory",[225,30,50,94],"RAM","The desk for current work. It's close to the processor because they talk all the time. Two sticks are faster than one, because each has its own road."],["Graphics card",[30,175,190,34],"graphics card","In the longest slot, with 16 lanes. It has its own memory and its own fans."],["Disk",[120,134,80,28],"SSD","A small card, no bigger than a stick of chewing gum. It keeps your files without power."],["Chipset",[240,170,76,50],"chipset","The local roads. It collects the slower things, such as USB, sound and network, and passes them on."],["Sockets outside",[14,30,60,110],"USB, etc.","The city gates: USB, network, sound, screen."],["Power",[285,30,42,94],"12 V","The thick plug from the {power} supply. That box turns the mains voltage into 12 volts and less."],["Small battery",[240,236,34,34],"","A coin cell. It keeps the clock going when the plug is out. If your old computer always thinks it's years ago, this battery is empty."]];function bo(i){on("boB",i);$("boD").innerHTML=`<rect x="4" y="16" width="332" height="270" rx="12" fill="var(--g)" stroke="currentColor" stroke-width="2"/><path d="M200 75H225M160 110V134M130 110V175M200 150H258V170" stroke="currentColor" stroke-width="5" fill="none"/>`+BO.map((b,k)=>{const[x,y,w,h]=b[1],s=k==i;return k==7?`<circle cx="${x+17}" cy="${y+17}" r="17" fill="${s?"var(--hi)":"var(--card)"}" stroke="currentColor" stroke-width="2"/>`:box(x,y,w,h,b[2].replace(" etc.","|etc."),s?"var(--hi)":"var(--card)",s?"#15161c":"var(--ink)")}).join("");$("boD").setAttribute("aria-label","Motherboard, marked: "+BO[i][0]);$("boM").innerHTML=`<b>${BO[i][0]}.</b> ${BO[i][3].replace("{power}","power")}`}btns("boB",BO.map(b=>b[0]),bo);
+
+const YN=["It fits","It doesn't fit"];cases("ft",[["A processor from AMD, in a board made for Intel processors.",YN,1,"The sockets are different. Even within one brand, they change every few years."],["DDR4 memory in a DDR5 slot.",YN,1,"The notch is in a different place, on purpose, so that you can't force it."],["A PCI Express 4.0 disk in a 5.0 socket.",YN,0,"Old and new understand each other. They agree on the slower speed."],["A long graphics card with a power supply that's already at its limit.",YN,1,"The plug may match, but the computer will switch off as soon as a game gets exciting. Add up the watts first."],["A second stick of the same memory in a free slot.",YN,0,"It's the simplest upgrade of all, if your computer has slots. Many thin laptops don't."]],"Case","");
+
+const RO=[["USB 2 stick",.035],["Old disk socket (SATA)",.55],["1 lane",4],["4 lanes (fast disk)",15],["16 lanes (graphics card)",60]],tm=s=>s<1?s.toFixed(1)+" seconds":s<90?Math.round(s)+" seconds":Math.round(s/60)+" minutes";function road(i){on("roB",i);$("roD").innerHTML=RO.map((r,k)=>{const y=20+k*47;return`<text x="8" y="${y}" font-size="14">${r[0]}: ${r[1]} GB/s</text><rect x="8" y="${y+7}" width="${Math.max(3,Math.log10(r[1]/.02)*92)}" height="16" rx="3" fill="${k==i?"var(--blue)":"var(--g)"}" stroke="currentColor"/>`}).join("");$("roD").setAttribute("aria-label",RO[i][0]);$("roM").innerHTML=`<b>50 GB in about ${tm(50/RO[i][1])}.</b> `+["Make yourself a cup of tea, or two.","The road is older than the disks that use it today.","Lane speed doubles with nearly every new version. This is version 5.","This is about the most that a fast disk of this kind can use.","If only the disk could deliver that quickly! The road is no longer the problem."][i]+" In the picture, each step to the right means many times faster."}btns("roB",RO.map(r=>r[0].replace(/ \(.*/,"")),road);
+
+const AD=[["Write 80 to address 9,001",3,"No memory cell remembers the 80. The sound chip was listening at this address, and turns the volume to 80."],["Read address 9,020",4,"The keyboard's chip answers: the last key was \"A\"."],["Write \"H\" to address 500",0,"That's ordinary memory. The H stays there until something else is written."],["Write to the screen's range",2,"Each address belongs to a dot on the screen. If you write red here, a dot turns red."]],AR=[["0 to 7,999","memory"],["",""],["8,000 to 8,999","screen"],["9,000 to 9,009","sound"],["9,020","keyboard"]];function adr(i){on("adB",i);let y=10;$("adD").innerHTML=AR.map((a,k)=>{if(k==1)return"";const h=k==0?74:40,s=AD[i][1]==k,o=`<rect x="150" y="${y}" width="180" height="${h}" fill="${s?"var(--hi)":"var(--card)"}" stroke="currentColor" stroke-width="2"/><text x="240" y="${y+h/2+5}" font-size="15" text-anchor="middle"${s?' style="fill:#15161c"':""}>${a[1]}</text><text x="142" y="${y+h/2+5}" font-size="14" text-anchor="end">${a[0]}</text>`;y+=h+5;return o}).join("");$("adD").setAttribute("aria-label",AR[AD[i][1]][1]);$("adM").innerHTML=AD[i][2]+" (The numbers are made up.)"}btns("adB",AD.map(a=>a[0]),adr);
+
+function dma(i){on("dmB",i);const W=(x,w,f)=>`<rect x="${x}" y="40" width="${w}" height="34" fill="${f}" stroke="currentColor"/>`;$("dmD").innerHTML=`<text x="10" y="28" font-size="15">The processor's time</text>`+(i==0?W(10,250,"var(--bad)")+W(260,70,"var(--good)"):W(10,8,"var(--bad)")+W(18,240,"var(--good)")+W(258,8,"var(--bad)")+W(266,64,"var(--good)"))+`<text x="10" y="104" font-size="15">The helper's time</text><rect x="10" y="116" width="320" height="34" fill="var(--pale)" stroke="currentColor"/>`+(i?`<rect x="18" y="116" width="240" height="34" fill="var(--blue)" stroke="currentColor"/>`:"")+`<text x="10" y="182" font-size="14">red: carrying, green: free for you</text>`;$("dmD").setAttribute("aria-label",i?"Processor almost free":"Processor busy carrying");$("dmM").innerHTML=i?'<span class="ok">Two short moments of work:</span> give the order, and answer the bell. In between, the processor belongs to your programs.':'<span class="no">The processor carries every piece itself.</span> In the meantime, the mouse jerks and the music stutters.'}btns("dmB",["The processor carries","The helper carries"],dma);
+
+const PP=[1e3,1e4,1e5,1e6,3e6],PC=[1,4,16,64,256];function bell(){const p=PP[+$("blP").value],c=PC[+$("blC").value],r=p/c,b=Math.min(100,r*2e-6*100+p*.15e-6*100),w=(c-1)/p*1e6;$("blPV").textContent=p.toLocaleString("en-GB");$("blCV").textContent=c==1?"every packet":c+" packets";$("blD").innerHTML=`<text x="10" y="24" font-size="15">Processor busy with packets: ${b<1?"under 1":Math.round(b)}%</text><rect x="10" y="34" width="320" height="34" rx="4" fill="var(--pale)" stroke="currentColor"/><rect x="10" y="34" width="${Math.max(2,3.2*b)}" height="34" rx="4" fill="${b>=60?"var(--bad)":b>25?"var(--hi)":"var(--good)"}"/><text x="10" y="112" font-size="15">Rings per second: ${Math.round(r).toLocaleString("en-GB")}</text><text x="10" y="148" font-size="15">First packet waits: ${w<1?"not at all":w<1000?Math.round(w)+" millionths of a second":(w/1000).toFixed(w<1e4?1:0)+" thousandths of a second"}</text>`;$("blD").setAttribute("aria-label",`Busy ${Math.round(b)} percent`);$("blM").innerHTML=b>=60?'<span class="no">There\'s hardly any time left for real work.</span> Ring less often.':w>2000?'The processor is calm, <span class="no">but the first packet waits too long.</span> In a game, you\'d notice. That\'s why real cards also ring after a set time, even if the box isn\'t full.':"A good balance: little running, little waiting."}["blP","blC"].forEach(k=>$(k).addEventListener("input",bell));
+
+const CO=[["Good fan",.45,"var(--good)"],["Dusty fan",.8],["On a blanket",1.3]];let hc=0;function heat(){on("heB",hc);const w=+$("heW").value,k=CO[hc][1],t=25+w*k,lim=95,p=t>lim?(lim-25)/k:w,T=Math.min(lim,t),s=Math.round(100*Math.cbrt(p/w)),f=(T-20)/80;$("heWV").textContent=w+" watts";$("heD").innerHTML=`<rect x="50" y="16" width="36" height="150" rx="18" fill="var(--card)" stroke="currentColor" stroke-width="2"/><rect x="56" y="${160-138*f}" width="24" height="${138*f}" rx="10" fill="${T>=lim?"var(--bad)":T>75?"var(--hi)":"var(--good)"}"/><circle cx="68" cy="178" r="24" fill="${T>=lim?"var(--bad)":T>75?"var(--hi)":"var(--good)"}" stroke="currentColor" stroke-width="2"/><text x="150" y="60" font-size="26">${Math.round(T)} °C</text><text x="150" y="112" font-size="16">speed</text><text x="150" y="142" font-size="26">${s}%</text>`;$("heD").setAttribute("aria-label",`${Math.round(T)} degrees, speed ${s} percent`);$("heM").innerHTML=t>lim?`<span class="no">Too hot.</span> The chip allows itself only ${Math.round(p)} watts and slows down. It won't break, but you wait longer.`:T>75?"Warm, but fine. You'd hear the fan now.":"Cool and quiet."}btns("heB",CO.map(c=>c[0]),i=>{hc=i;heat()});$("heW").addEventListener("input",heat);
+SITE.boot(()=>{bo(0);road(3);adr(0);dma(0);$("blP").value=3;$("blC").value=0;bell();$("heW").value=80;heat()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

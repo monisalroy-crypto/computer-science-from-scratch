@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attacks and weak spots</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how weak spots are found, named, used and repaired. You rate a hole, choose what to repair tonight, watch a worm spread, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.fx{display:grid;gap:8px;margin-top:14px}.fx button{text-align:left;width:100%}.fx small{display:block;font:500 14px var(--body)}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.parts button{font:700 22px var(--mono)}
+.gr{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="trust">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Attacks and weak spots</h1>
+<p>The news says: "Critical hole found, millions affected, update now!" What does that mean? Who found it? Is it dangerous for <b>you</b>? And why do people hunt for such holes for a living, quite legally?</p>
+<p>This lesson looks at attacks from the defender's side. If you know how a break-in works, you know where to put the lock.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#words3">Hole, tool, thief</a><a href="#life">The race</a><a href="#name">A name and a number</a><a href="#first">What to repair first</a><a href="#parts">Inside malware</a><a href="#detect">How it's recognised</a><a href="#worm">A worm on the loose</a><a href="#people">The con</a><a href="#legal">Hunters with permission</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="words3"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>A hole, a tool and a thief</h2>
+<div class="two">
+<div>
+<p>Three words are often mixed up. Think of a house whose bathroom window doesn't close properly.</p>
+<ul><li>The bad window is the <a class="term" href="#words" data-g="vuln">vulnerability</a>, the weak spot.</li><li>The trick with the wire that opens it is the <a class="term" href="#words" data-g="exploit">exploit</a>.</li><li>The person in the bushes is the <b>threat</b>.</li></ul>
+<p>For a break-in, you need all three. You can't get rid of the thieves. So you repair the window.</p>
+</div>
+<div class="panel">
+<p class="stepno" id="wdN"></p>
+<p id="wdQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="wdO"></div>
+<p class="msg" id="wdM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="wdX" hidden>Next one</button></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="life"><div class="in">
+<h2>The life of a hole is a race</h2>
+<div class="two">
+<div>
+<p>Here's a typical story. The repair is called a <a class="term" href="#words" data-g="patch">patch</a>. As soon as it's out, attackers compare the old and the new version, and that shows them where the hole was. From then on, <b>everyone who hasn't updated is an easy target.</b></p>
+<div class="ctl"><label>You install the patch <span id="liV"></span><input type="range" id="liR" min="0" max="90" step="5"></label></div>
+<p class="msg" id="liM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="liD" viewBox="0 0 340 190" role="img" style="width:100%;height:auto;display:block"></svg></div>
+</div>
+<p style="margin-top:16px">The WannaCry attack on 12 May 2017 hit at least 81 of 236 hospital trusts in England. The patch had been out since March. If attackers use a hole <b>before</b> there's a patch, it's called a <a class="term" href="#words" data-g="zero">zero-day</a>.</p>
+</div></section>
+
+<section class="band pale" id="name"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Every hole gets a name and a number</h2>
+<div class="two">
+<div>
+<p>So that everybody means the same thing, known holes get a <a class="term" href="#words" data-g="cve">CVE</a> number. Tap its parts.</p>
+<div class="parts" id="cvB"></div>
+<p class="msg" id="cvM" aria-live="polite"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>How bad is it, from 0 to 10?</b></p><p>The <a class="term" href="#words" data-g="cvss">CVSS</a> score asks simple questions. Answer them for a hole of your own.</p><div id="scF"></div><p class="msg" id="scM" aria-live="polite" style="margin-bottom:0"></p></div>
+</div>
+</div></section>
+
+<section class="band" id="first"><div class="in">
+<h2>You can repair two tonight. Which ones?</h2>
+<div class="two">
+<div>
+<p>Tens of thousands of new holes are listed every year. No company can repair everything at once. Choose two.</p>
+<div class="fx" id="fiB"></div>
+<div class="row"><button type="button" class="primary" id="fiG">Good night</button></div>
+</div>
+<div class="panel"><p class="msg" id="fiM" aria-live="polite" style="margin:0">Choose two, and then see how the night goes.</p></div>
+</div>
+<p style="margin-top:16px">A US government agency keeps a public list of holes that are <b>known to be in use</b> by attackers. At the end of 2025, it had 1,484 entries. That's a tiny part of all known holes, and a very good place to start.</p>
+</div></section>
+
+<section class="band pale" id="parts"><div class="in">
+<h2>What malware is made of</h2>
+<div class="two">
+<div>
+<p>Whatever its name, <a class="term" href="#words" data-g="mal">malware</a> usually has the same parts. That's good for the defenders, because each part is a chance to notice it.</p>
+<div id="maS"></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Where you can catch it</b></p><p class="msg" id="maM" aria-live="polite" style="margin-bottom:0"></p></div>
+</div>
+</div></section>
+
+<section class="band" id="detect"><div class="in">
+<h2>How does antivirus recognise it?</h2>
+<div class="two">
+<div>
+<p>There are two ways: by its <b>fingerprint</b>, or by its <b>behaviour</b>. Try both on four programs.</p>
+<div class="row" id="deB"></div>
+<p class="msg" id="deM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><div class="gr" id="deG"></div></div>
+</div>
+</div></section>
+
+<section class="band pale" id="worm"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>A worm on the loose</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="worm">worm</a> needs no click. Each infected computer tries its neighbours by itself. The one in the middle has just been infected. How many computers have the patch?</p>
+<div class="ctl"><label>Patched: <span id="woV"></span><input type="range" id="woR" min="0" max="90" step="10"></label></div>
+<div class="row"><button type="button" class="primary" id="woG">Let it loose</button></div>
+<p class="msg" id="woM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="woD" viewBox="0 0 340 340" role="img" style="width:100%;height:auto;display:block"></svg></div>
+</div>
+<p style="margin-top:16px">As with vaccines, the patched ones protect the others too, because the worm finds no way through. Walls inside a network do the same job. That's why companies divide theirs into sections.</p>
+</div></section>
+
+<section class="band" id="people"><div class="in">
+<h2>The oldest hole: people</h2>
+<div class="two">
+<div>
+<p>Why break a lock when somebody will open the door for you? These tricks work on clever people too, because they use <b>hurry, fear, help and respect</b>. What do you do?</p>
+<p class="stepno" id="peN"></p>
+<p id="peQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="peO"></div>
+<p class="msg" id="peM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="peX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>One rule against almost all of them</b></p><p>If it's urgent and secret, <b>stop</b>. Then ask back, on a way that <b>you</b> choose: a number you already have, or the person at the next desk.</p><p style="margin-bottom:0">And if you did fall for it, say so at once. Quick news is worth a lot. In a good company, nobody is laughed at for it.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="legal"><div class="in">
+<h2>Hunters with permission</h2>
+<div class="two">
+<div>
+<p>Many holes are found by the good side: by <a class="term" href="#words" data-g="pentest">penetration testers</a> hired for it, and by hobby hunters who are paid for each find, in a <a class="term" href="#words" data-g="bounty">bug bounty</a> programme. The tools are often the same as the attackers'. The difference is <b>permission</b>.</p>
+<p class="stepno" id="leN"></p>
+<p id="leQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="leO"></div>
+<p class="msg" id="leM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="leX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>You've found a hole. What now?</b></p><ol><li>Stop. Don't look at more than you need to prove it.</li><li>Tell the maker in private. Many websites have a page called security.txt for this.</li><li>Give them time to repair it. Google's team, for example, has waited 90 days, and plans to shorten that.</li><li>Only then tell the world, so that others can learn from it.</li></ol><p style="margin-bottom:0">This is called <a class="term" href="#words" data-g="cvd">coordinated disclosure</a>. If you'd like to practise, there are games made for it, such as picoCTF.</p></div>
+</div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">The computers, holes and nights here are made up. The score uses the public formula of CVSS 3.1 with a few of its questions. Version 4.0 is newer and calculates differently. Sources: <a href="https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/">UK National Audit Office on WannaCry</a>, <a href="https://www.securityweek.com/cisa-kev-catalog-expanded-20-in-2025-topping-1480-entries/">SecurityWeek on the list of used holes</a>, <a href="https://projectzero.google/vulnerability-disclosure-policy.html">Google Project Zero's rules</a>. General information, not legal advice.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"attacks.html",
+gl:[
+["vuln","Vulnerability","A weak spot that could be used for an attack.","A window that doesn't close.","A missing check in a program"],
+["exploit","Exploit","A way to make use of a weak spot.","The bent wire that opens the window.","A message that makes a program crash"],
+["patch","Patch","An update that repairs a hole.","A new window lock.","\"Restart to install updates\""],
+["zero","Zero-day","A hole that's used before a repair exists. The maker had zero days to prepare.","A thief with a key nobody knows about.","Rare, and expensive"],
+["cve","CVE number","The common name of a known hole.","The number plate of a car.","CVE-2024-3094"],
+["cvss","CVSS","A score from 0 to 10 for how serious a hole is.","The strength of an earthquake.","9.8 is critical"],
+["mal","Malware","Software made to do harm.","A burglar in a delivery uniform.","Ransomware, spyware, worms"],
+["worm","Worm","Malware that spreads by itself.","A cold in a school.","WannaCry"],
+["social","Social engineering","Tricking people instead of computers.","\"I'm from the gas company, may I come in?\"","A fake call from the boss"],
+["pentest","Penetration test","A break-in on order, with a contract and a report.","A locksmith who tests your door.","Once a year"],
+["bounty","Bug bounty","A reward for reporting a hole.","A finder's reward.","From a few pounds to very large sums"],
+["cvd","Coordinated disclosure","Tell the maker first, and the world after the repair.","Telling the neighbour quietly that the door is open, not shouting it down the street.","Often after 90 days"]
+],
+quiz:[
+["What's an exploit?",["A repair","A way to make use of a weak spot","A kind of password","An antivirus"],1,"The window is the hole. The wire is the exploit."],
+["Why does it get more dangerous right after a patch is released?",["The patch is broken","Attackers can compare the versions and see where the hole was","Computers get slower","It doesn't"],1,"From then on, it's a race against everyone who hasn't updated."],
+["What does the year in CVE-2024-3094 tell you?",["When the number was assigned or the hole made public","When you must update","The age of the attacker","The version of Windows"],0,"The last part is a running number."],
+["Hole A scores 9.8, but the machine isn't connected to anything. Hole B scores 7.5, is on your website and is being used by attackers. Which first?",["A","B","Neither","The one with the nicer name"],1,"The score doesn't know your situation. You do."],
+["Malware is changed slightly, so its fingerprint is new. What can still catch it?",["Nothing","Its behaviour, such as locking hundreds of files","Its colour","Its name"],1,"What it wants to do stays the same."],
+["What makes a worm special?",["It's slow","It spreads without anyone clicking","It only lives in email","It's harmless"],1,"That's why it can go round the world in a day."],
+["\"This is your boss. I urgently need gift cards, and please tell nobody.\" What do you do?",["Buy them quickly","Call the boss on a number you already have","Reply and ask if it's true","Send your own money"],1,"Urgent and secret together is the sign."],
+["What makes a penetration test legal?",["Good intentions","Written permission from the owner","A fast computer","Doing it at night"],1,"Without permission, it's a crime in many countries, even if you mean well."],
+["You find a hole in an app. What's the right first step?",["Post it online","Tell the maker in private","Sell it","Try how far you get"],1,"So that it can be repaired before others use it."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const HI=["var(--hi)","#15161c"],box=(x,y,w,h,t,f,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f||"var(--card)"}" stroke="currentColor" stroke-width="2"/>${String(t).split("|").map((s,i,a)=>`<text x="${x+w/2}" y="${y+h/2+5+(i-(a.length-1)/2)*17}" font-size="14" text-anchor="middle"${c?` style="fill:${c}"`:""}>${s}</text>`).join("")}`,ar=(x1,y1,x2,y2,c,w,d)=>{const l=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/l,v=(y2-y1)/l;return`<path d="M${x1} ${y1}L${x2} ${y2}M${x2-u*10-v*6} ${y2-v*10+u*6}L${x2} ${y2}L${x2-u*10+v*6} ${y2-v*10-u*6}" fill="none" stroke="${c||"currentColor"}" stroke-width="${w||2.5}"${d?` stroke-dasharray="${d}"`:""}/>`};
+const W3=["Vulnerability","Exploit","Threat"];cases("wd",[["An app doesn't check how long a name is.",W3,0,"It's only a weak spot. So far, nobody has done anything."],["A special file that makes this app run foreign commands.",W3,1,"This is the tool that uses the weak spot."],["A gang that blackmails hospitals.",W3,2,"The gang is there whether you have a hole or not."],["The router still has the password \"admin\".",W3,0,"A weak spot needn't be a mistake in a program."]],"Example","");
+
+function life(){const d=+$("liR").value,x=v=>16+v*3.4;$("liV").textContent=d==0?"on the first day":`after ${d} days`;const L=[[0,"patch"],[10,"first tool"],[45,"mass attacks"]];const bad=Math.max(0,d-10);$("liD").innerHTML=`<rect x="${x(0)}" y="60" width="${x(90)-x(0)}" height="34" rx="4" fill="var(--pale)"/>`+(d>10?`<rect x="${x(10)}" y="60" width="${x(d)-x(10)}" height="34" fill="${d>45?"var(--bad)":"var(--hi)"}"/>`:"")+L.map(([v,t],i)=>`<path d="M${x(v)} 50V102" stroke="currentColor" stroke-width="2"/><text x="${x(v)+(i?0:-6)}" y="${i==1?38:122}" font-size="14" text-anchor="${i?"middle":"start"}">${t}</text>`).join("")+`<path d="M${x(d)} 56V146" stroke="var(--blue)" stroke-width="5"/><text x="${Math.min(300,Math.max(30,x(d)))}" y="166" font-size="15" text-anchor="middle">you</text>`;$("liD").setAttribute("aria-label",`Open for ${bad} days after the first tool`);$("liM").innerHTML=d<=10?'<span class="ok">You\'re ahead of them.</span> The first tool comes out, and it finds nothing at your place.':d<=45?`For ${bad} days, anybody with the tool could have got in. Perhaps you were lucky.`:`<span class="no">Your door was open for ${bad} days,</span> even while programs were trying every address on the internet. That's no longer a question of luck.`}$("liR").addEventListener("input",life);
+
+const CV=[["CVE","Common Vulnerabilities and Exposures. A public list that everyone uses, so that nobody talks at cross purposes."],["2024","The year in which the number was assigned or the hole was made public. The hole itself may be much older."],["3094","A running number. It says nothing about how bad it is. This one belongs to the trap in the tool \"xz\", which is told in the lesson Defending an organisation."]];function cv(i){on("cvB",i);$("cvM").textContent=CV[i][1]}btns("cvB",CV.map(c=>c[0]),cv);
+
+const SC=[["It can be reached over the internet",.85,.55],["No account is needed",.85,.62],["Nobody has to click on anything",.85,.62],["The attacker gets full control",.56,.22]];let sc=[1,1,1,1];$("scF").innerHTML=SC.map((s,i)=>`<label class="sw"><input type="checkbox" data-i="${i}" checked>${s[0]}</label>`).join("");
+function score(){const v=SC.map((s,i)=>sc[i]?s[1]:s[2]),iss=1-Math.pow(1-v[3],3),r=Math.min(10,6.42*iss+8.22*v[0]*.77*v[1]*v[2]),n=Math.ceil(Math.round(r*1e5)/1e4)/10,w=n>=9?"critical":n>=7?"high":n>=4?"medium":"low";$("scM").innerHTML=`<b style="font-size:26px">${n.toFixed(1)}</b> <b>${w}</b><br>${n>=9?"This one makes the evening news.":n>=7?"Repair it within days.":"Repair it with the next regular update."}`}$("scF").addEventListener("change",e=>{sc[+e.target.dataset.i]=e.target.checked?1:0;score()});
+
+const FI=[["The office door display","Score 9.8. Not connected to the internet. No attacks known.",0],["The web shop","Score 8.1. Open to the world. Attackers are using it right now.",1],["The VPN gateway for staff","Score 7.5. Open to the world. Attackers are using it right now.",1],["The design team's drawing program","Score 8.8. Somebody would have to open a prepared file. No attacks known.",0],["The coffee machine","Score 9.1. In its own small network.",0]];let fi=new Set();
+$("fiB").innerHTML=FI.map((f,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${f[0]}<small>${f[1]}</small></button>`).join("");$("fiB").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;if(fi.has(i))fi.delete(i);else{if(fi.size==2){$("fiM").textContent="Only two tonight. Take one away first.";return}fi.add(i)}[...$("fiB").children].forEach((x,k)=>{x.classList.toggle("on",fi.has(k));x.setAttribute("aria-pressed",fi.has(k))});$("fiM").textContent=`${fi.size} of 2 chosen.`});
+$("fiG").addEventListener("click",()=>{if(fi.size<2){$("fiM").textContent="You have time for two.";return}const l=[1,2].filter(i=>!fi.has(i));$("fiM").innerHTML=l.length?`<span class="no">Not a quiet night.</span> At 3:12, somebody came in through ${l.map(i=>["","the web shop","the VPN gateway"][i]).join(" and ")}. The hole was in use, and reachable from anywhere. A high score alone doesn't say that.`:'<span class="ok">A quiet night.</span> You didn\'t take the highest scores. You asked: is it being used, and can they reach it? The others get their turn this week.'});
+
+const MA=[["<b>The way in.</b> An attachment, a hole that wasn't repaired, a stolen password, or a program from a dubious website.","Updates, two-step login, and filters for email. Most attacks end here, and nobody ever hears about them."],["<b>The foothold.</b> It arranges to be started again after every restart, and gives itself a harmless name.","Tools that notice when something new adds itself to the list of programs that start automatically."],["<b>The call home.</b> It contacts its owner and asks for orders. Thousands of such computers together form a botnet.","A computer that contacts an unknown address every 60 seconds stands out in the network, day and night."],["<b>The spread.</b> It looks for passwords and other computers.","Walls between the parts of the network. Accounts that can do only what they need."],["<b>The goal.</b> Lock files, copy secrets, watch, or use your electricity to mint coins.","Now it's late. An alarm when many files change quickly, and a backup that it can't reach."]];stepper("maS",MA.map(m=>({t:m[0]})),(_,i)=>$("maM").textContent=MA[i][1]);
+
+const DE=[["Known malware",1,1,"The fingerprint is on the list. It's stopped before it starts."],["The same, with one byte changed",0,1,"A completely new fingerprint, so the list doesn't know it. But it still locks file after file, and that gives it away."],["Your photo program",0,0,"Not on the list, and it behaves normally. It may run."],["A program that locks files for your backup",0,1,"A false alarm! It really does lock hundreds of files, but on your orders. Behaviour is a clue, not proof. A person has to decide."]];function det(i){on("deB",i);const d=DE[i],c=(t,y)=>`<b>${t}</b><span class="${y?"no":"ok"}">${y?"suspicious":"nothing found"}</span>`;$("deG").innerHTML=c("Fingerprint",d[1])+c("Behaviour",d[2]);$("deM").textContent=d[3]}btns("deB",DE.map(d=>d[0]),det);
+
+const N=15;let wg=[],wt=0;const col=["var(--card)","var(--good)","var(--bad)"];
+function wgrid(){const p=+$("woR").value/100;$("woV").textContent=Math.round(p*100)+"%";clearInterval(wt);wg=[];const id=[...Array(N*N).keys()].filter(i=>i!=112);for(let i=id.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[id[i],id[j]]=[id[j],id[i]]}wg=Array(N*N).fill(0);id.slice(0,Math.round(p*224)).forEach(i=>wg[i]=1);wg[112]=2;wdraw()}
+function wdraw(){const n=wg.filter(x=>x==2).length;$("woD").innerHTML=wg.map((v,i)=>`<rect x="${6+(i%N)*22}" y="${6+Math.floor(i/N)*22}" width="18" height="18" rx="4" fill="${col[v]}" stroke="currentColor" stroke-width="1"/>`).join("");$("woD").setAttribute("aria-label",`${n} of 225 infected`);return n}
+function wstep(){const add=[];wg.forEach((v,i)=>{if(v!=2)return;const x=i%N;[[x>0,i-1],[x<N-1,i+1],[i>=N,i-N],[i<N*(N-1),i+N]].forEach(([k,j])=>{if(k&&wg[j]==0)add.push(j)})});add.forEach(j=>wg[j]=2);return add.length}
+function wend(){const n=wdraw(),o=wg.filter(x=>x==0).length;$("woM").innerHTML=`<b>${n} of 225 infected.</b> `+(o?`${o} computers had no patch and still stayed healthy, because the others were in the way.`:n>1?"Every unpatched computer was caught.":"It got nowhere.")+(n>150?" Try more patches.":"")}
+$("woR").addEventListener("input",()=>{wgrid();$("woM").innerHTML="Green: patched. White: not patched. Red: infected."});$("woG").addEventListener("click",()=>{wgrid();if(RM){while(wstep());wend();return}$("woM").textContent="It's spreading…";wt=setInterval(()=>{if(!wstep()){clearInterval(wt);wend()}else wdraw()},140)});
+
+cases("pe",[["\"IT support here. We're repairing your account. Please read me the code on your phone.\"",["Read it out","Hang up, and call IT yourself"],1,"Real IT never needs your code. The caller has your password already, and only the code is missing."],["Your phone asks again and again: \"Approve sign-in?\" You're not signing in.",["Approve, so that it stops","Refuse, change the password, and report it"],1,"Somebody has your password and hopes you'll give in. This is called push bombing."],["The boss's voice on the phone: \"Transfer £8,000 now. I'm in a meeting, so don't call back.\"",["Transfer it, it's the boss's voice","Call back on the known number anyway"],1,"Voices can be copied with AI. A fixed rule helps: no payment without calling back."],["Someone with their arms full of boxes asks you to hold the door.",["Hold it, that's polite","Offer help, and walk with them to the reception"],1,"Kind and safe at the same time. The trick is called tailgating."]],"Situation","");
+
+const LG=["Allowed","Not allowed"];cases("le",[["You test your own home router.",LG,0,"It's yours."],["You try passwords on a neighbour's Wi-Fi, just to warn them.",LG,1,"Good intentions are no permission. Talk to them instead."],["A company runs a bug bounty. You test its shop, which is on the list, by its rules.",LG,0,"The published rules are your permission. What's not on the list is off limits."],["You're hired to test the web shop. You notice that the wages server is open too, and have a look.",LG,1,"It's not in the contract. Report that it's reachable, and don't go in."],["You solve puzzles on a training website made for hacking.",LG,0,"That's what it's for. It's the best way to begin."]],"Case","");
+SITE.boot(()=>{$("liR").value=30;life();cv(0);score();det(0);$("woR").value=20;wgrid();$("woM").textContent="Green: patched. White: not patched. Red: infected."});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

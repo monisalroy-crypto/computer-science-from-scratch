@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinds of processor</title>
+<meta name="claude:search" content="Part of a beginner computer science course: CPU, GPU, TPU and NPU, Arm and x86, and why more cores don't always help. You give out jobs, add cores, train a chip to guess, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.pre{background:#15161c;color:#fff;border-radius:12px;padding:14px;font:15px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.sq{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.sq span{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font:700 15px var(--mono);border:1.5px solid var(--edge);background:var(--card)}.sq .y{background:var(--good);color:var(--bg)}.sq .n{background:var(--bad);color:#fff}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="physical">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Kinds of processor</h1>
+<p>In the shop, they say: "This laptop has an 8-core Arm CPU, a 10-core GPU and an NPU." Is that good? Do you need it?</p>
+<p>No processor is best at everything. A racing car is fast, but it's a poor way to move house. This lesson shows who's good at what, and why.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#four">Four workers</a><a href="#cores">More cores</a><a href="#lang">x86, Arm, RISC-V</a><a href="#risc">Short or long orders?</a><a href="#big">Big and small cores</a><a href="#simd">One order for many</a><a href="#guess">The guessing chip</a><a href="#wave">The factory line</a><a href="#buy">What do I need?</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="four"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Four workers, four talents</h2>
+<div class="two">
+<div>
+<ul><li>The <a class="term" href="#words" data-g="cpu">CPU</a> is a <b>head chef</b>. It can do everything, and one thing after another very quickly.</li><li>The <a class="term" href="#words" data-g="gpu">GPU</a> is a <b>hall of kitchen helpers</b>. Each is simple, but there are thousands, and they all cut onions at once.</li><li>The <a class="term" href="#words" data-g="tpu">TPU</a> is a <b>factory line</b> for one dish: the multiplications that AI needs.</li><li>The <a class="term" href="#words" data-g="npu">NPU</a> is a <b>small</b> line of that kind, for phones and laptops. It saves the battery.</li></ul>
+</div>
+<div class="panel">
+<p style="margin-top:0"><b>Give them a job:</b></p>
+<div class="row" id="foB"></div>
+<svg id="foD" viewBox="0 0 340 200" role="img" style="margin-top:14px"></svg>
+<p class="msg" id="foM" aria-live="polite" style="margin-bottom:0"></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="cores"><div class="in">
+<h2>Eight cooks, one soup</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="core">core</a> is a complete processor of its own. Eight of them sound eight times as fast. But some work can't be shared: the soup must boil before it's served, no matter how many cooks stand around it.</p>
+<div class="ctl"><label>Cores: <span id="coNV"></span><input type="range" id="coN" min="0" max="7"></label><label>Work that can be shared: <span id="coPV"></span><input type="range" id="coP" min="0" max="100" step="5"></label></div>
+<p class="msg" id="coM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="coD" viewBox="0 0 340 220" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="lang"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Three languages: x86, Arm and RISC-V</h2>
+<div class="two">
+<div>
+<p>Each processor understands one language of commands, its <a class="term" href="#words" data-g="isa">instruction set</a>. A program made for one doesn't run on another, unless it's translated.</p>
+<div class="row" id="laB"></div>
+</div>
+<div class="panel"><p class="msg" id="laM" aria-live="polite" style="margin:0"></p></div>
+</div>
+</div></section>
+
+<section class="band" id="risc"><div class="in">
+<h2>Many short orders, or a few long ones?</h2>
+<div class="two">
+<div>
+<p>The job: raise the price in the memory by 5. There are two schools.</p>
+<div class="row" id="riB"></div>
+<p class="msg" id="riM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><pre class="pre" id="riX"></pre></div>
+</div>
+<p style="margin-top:16px">Today, the two have grown together. Modern x86 chips cut their long orders into short ones inside. The number of short or long orders no longer decides which chip is faster. How well it's built does.</p>
+</div></section>
+
+<section class="band pale" id="big"><div class="in">
+<h2>Big cores, small cores</h2>
+<div class="two">
+<div>
+<p>Many phones and laptops have two kinds of core: big ones that are fast and hungry, and small ones that are slower and thrifty. Who should do the job?</p>
+<p class="stepno" id="bcN"></p>
+<p id="bcQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="bcO"></div>
+<p class="msg" id="bcM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="bcX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Who decides?</b></p><p style="margin-bottom:0">The operating system does, many times a second. That's part of the reason why a modern laptop lasts all day: most of the time, the big cores are asleep.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="simd"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>One order, many numbers</h2>
+<div class="two">
+<div>
+<p>"Make this photo brighter" means: add 20 to every dot. It's always the same order. With <a class="term" href="#words" data-g="simd">SIMD</a>, a core gives the order once and it counts for several numbers side by side.</p>
+<div class="ctl"><label>Numbers side by side: <span id="siV"></span><input type="range" id="siR" min="0" max="4"></label></div>
+<p class="msg" id="siM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="siD" viewBox="0 0 340 170" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">A GPU takes this idea further: large groups of threads carry out the same order at the same time. If half of them need something else ("if the dot is dark…"), the others wait. So GPUs like simple, equal work.</p>
+</div></section>
+
+<section class="band pale" id="guess"><div class="in">
+<h2>The chip that guesses</h2>
+<div class="two">
+<div>
+<p>A processor starts the next orders before the last ones are finished. But at an "if", it doesn't know yet where to go. So it <b>guesses</b>, with the help of the past. If it's right, no time is lost. If it's wrong, it throws the work away.</p>
+<p>This simple <a class="term" href="#words" data-g="branch">predictor</a> remembers how sure it is. It must be wrong twice before it changes its mind. Choose what really happens:</p>
+<div class="row" id="guB"></div>
+<p class="msg" id="guM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Guesses</b> (Y: "if" is true, N: it isn't. Green: guessed right)</p><div class="sq" id="guS"></div></div>
+</div>
+<p style="margin-top:16px">Real predictors also remember patterns, and in ordinary programs they're nearly always right. In 2018, researchers showed that these guesses can leave traces that reveal secrets. The attack is called Spectre. Even a guess that was thrown away had left footprints in the cache.</p>
+</div></section>
+
+<section class="band" id="wave"><div class="in">
+<h2>How the factory line works</h2>
+<div class="two">
+<div>
+<p>AI is mostly one thing: multiply, add, multiply, add. A CPU fetches both numbers from memory each time and puts the result back. In a TPU, the numbers <b>flow</b> through a grid, and each cell passes them on to its neighbour.</p>
+<div id="waS"></div>
+</div>
+<div class="panel"><svg id="waD" viewBox="0 0 340 270" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">Google's first TPU had 256 by 256 such cells, so 65,536 in all. The same idea with less precise numbers makes it thriftier still. More about that is in the lesson Assembly language and floating point.</p>
+</div></section>
+
+<section class="band pale" id="buy"><div class="in">
+<h2>So what do you need?</h2>
+<table class="stack"><thead><tr><th>You want to</th><th>Look at</th><th>Not so important</th></tr></thead><tbody>
+<tr><td data-label="You want to">Write, browse, learn to code</td><td data-label="Look at">Enough memory and an SSD. Almost any new CPU will do</td><td data-label="Not so important">The number of cores</td></tr>
+<tr><td data-label="You want to">Play games</td><td data-label="Look at">The GPU</td><td data-label="Not so important">More than about 8 cores</td></tr>
+<tr><td data-label="You want to">Cut films, build large programs</td><td data-label="Look at">Many cores, much memory</td><td data-label="Not so important">An NPU</td></tr>
+<tr><td data-label="You want to">Run AI models at home</td><td data-label="Look at">A GPU with as much memory as possible, or a chip with large shared memory</td><td data-label="Not so important">CPU speed</td></tr>
+<tr><td data-label="You want to">Travel with a long battery life</td><td data-label="Look at">A thrifty chip, and tests of the battery</td><td data-label="Not so important">Top speed</td></tr>
+</tbody></table>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">The race and the predictor are simplified models. The number of cells in the first TPU comes from <a href="https://cloud.google.com/blog/products/ai-machine-learning/an-in-depth-look-at-googles-first-tensor-processing-unit-tpu">Google's own description</a>.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"processors.html",
+gl:[
+["cpu","CPU","The main processor. It can do any job, step by step, very quickly.","A head chef.","Intel Core, AMD Ryzen, Apple M series"],
+["gpu","GPU","A processor with thousands of simple units for equal work.","A hall full of kitchen helpers.","Games, films, AI"],
+["tpu","TPU","Google's chip for the multiplications in AI.","A factory line for one dish.","In data centres"],
+["npu","NPU","A small, thrifty chip for AI in phones and laptops.","A mini factory line in your pocket.","Blurring the background in a call"],
+["core","Core","A complete processor within a chip.","One cook in the kitchen.","8 cores"],
+["isa","Instruction set","The list of commands that a processor understands.","The language a cook speaks.","x86-64, Arm, RISC-V"],
+["risc","RISC and CISC","Two styles: many simple commands, or fewer, more powerful ones.","\"Take, cut, put\" or \"make a salad\".","Arm is RISC, x86 comes from CISC"],
+["simd","SIMD","One command works on several numbers at once.","A cutter with eight blades.","Brightening a photo"],
+["branch","Branch predictor","Guesses which way an \"if\" will go.","A waiter who brings your usual coffee before you order.","Right in most cases"]
+],
+quiz:[
+["Which processor is best for thousands of equal, simple jobs?",["The CPU","The GPU","The hard disk","The keyboard"],1,"A hall full of helpers."],
+["Half of a job can't be shared. How much faster can it get with endless cores?",["Endlessly","At most twice as fast","100 times","Not at all"],1,"The half that can't be shared always remains."],
+["Why doesn't a program for x86 run directly on an Arm chip?",["It's too large","The chips understand different commands","It's forbidden","Arm has no memory"],1,"It must be translated, or built again for Arm."],
+["What's special about RISC-V?",["It's the fastest","Its instruction set is open for everyone to use","It needs no power","It's only for games"],1,"Nobody has to pay for the language itself."],
+["Why do phones have small cores?",["For children","To save battery on easy work","They're cheaper to post","For better photos"],1,"The big ones sleep most of the time."],
+["What does SIMD do?",["It cools the chip","One order works on several numbers","It deletes files","It guesses"],1,"Like a cutter with eight blades."],
+["What happens when a chip guesses an \"if\" wrongly?",["The program crashes","It throws away the work it started and goes the other way","Nothing, it doesn't matter","It asks the user"],1,"The result is right in the end. Only time is lost."],
+["What's a TPU made for?",["Printing","Multiplying and adding, as AI needs it","Storing photos","Wi-Fi"],1,"It can do little else, but it does this very well."],
+["Your laptop is slow when you write letters. Would a 32-core processor help?",["Yes, 32 times","Hardly. Writing doesn't need many cores","Yes, but only at night","It would get slower"],1,"First look at memory and disk."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const HI=["var(--hi)","#15161c"],box=(x,y,w,h,t,f,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f||"var(--card)"}" stroke="currentColor" stroke-width="2"/>${String(t).split("|").map((s,i,a)=>`<text x="${x+w/2}" y="${y+h/2+5+(i-(a.length-1)/2)*17}" font-size="14" text-anchor="middle"${c?` style="fill:${c}"`:""}>${s}</text>`).join("")}`,ar=(x1,y1,x2,y2,c,w,d)=>{const l=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/l,v=(y2-y1)/l;return`<path d="M${x1} ${y1}L${x2} ${y2}M${x2-u*10-v*6} ${y2-v*10+u*6}L${x2} ${y2}L${x2-u*10+v*6} ${y2-v*10-u*6}" fill="none" stroke="${c||"currentColor"}" stroke-width="${w||2.5}"${d?` stroke-dasharray="${d}"`:""}/>`};
+const FO=[["Do my tax return",[1,.12,0,0],"It's full of \"if this, then that\", one step after another. A job for the head chef. The factory lines can't do it at all."],["Draw a game, 60 times a second",[.05,1,0,0],"Millions of dots, all treated in the same way. That's what the GPU was invented for."],["Train a large AI",[.01,.8,1,.02],"Endless multiplications. GPUs and TPUs do this in large data centres."],["Blur the background in a video call",[.35,.9,0,1],"The GPU could do it as well, but it would drain your battery. The NPU does it on the side. (There's no TPU in your laptop.)"]],F4=["CPU","GPU","TPU","NPU"];function fo(i){on("foB",i);const b=FO[i][1];$("foD").innerHTML=F4.map((n,k)=>`<text x="6" y="${34+k*46}" font-size="15">${n}</text><rect x="56" y="${16+k*46}" width="276" height="28" rx="4" fill="var(--pale)"/>`+(b[k]?`<rect x="56" y="${16+k*46}" width="${Math.max(4,276*b[k])}" height="28" rx="4" fill="${b[k]==1?"var(--good)":"var(--blue)"}"/>`:`<text x="66" y="${35+k*46}" font-size="14">not suitable</text>`)).join("");$("foD").setAttribute("aria-label","Best: "+F4[b.indexOf(1)]);$("foM").innerHTML=FO[i][2]}btns("foB",FO.map(f=>f[0]),fo);
+
+const CN=[1,2,4,8,16,32,64,1024];function cor(){const n=CN[+$("coN").value],p=+$("coP").value/100,t=(1-p)+p/n,s=1/t;$("coNV").textContent=n.toLocaleString("en-GB");$("coPV").textContent=Math.round(p*100)+"%";$("coD").innerHTML=`<text x="10" y="24" font-size="15">With one core</text><rect x="10" y="34" width="${320*(1-p)}" height="36" fill="var(--bad)" stroke="currentColor"/><rect x="${10+320*(1-p)}" y="34" width="${320*p}" height="36" fill="var(--blue)" stroke="currentColor"/><text x="10" y="106" font-size="15">With ${n.toLocaleString("en-GB")} core${n>1?"s":""}</text><rect x="10" y="116" width="${320*(1-p)}" height="36" fill="var(--bad)" stroke="currentColor"/><rect x="${10+320*(1-p)}" y="116" width="${320*p/n}" height="36" fill="var(--blue)" stroke="currentColor"/><text x="10" y="184" font-size="14">red: can't be shared, blue: can be shared</text>`;$("coD").setAttribute("aria-label",`${s.toFixed(1)} times as fast`);$("coM").innerHTML=`<b>${s>=100?Math.round(s).toLocaleString("en-GB"):s.toFixed(1)} times as fast.</b> `+(n==1?"Add some cores.":p==1?"Everything can be shared. That's rare.":p==0?"Nothing can be shared, so the others just watch.":`Even with endless cores, it could never be more than ${(1/(1-p)).toFixed(1).replace(".0","")} times as fast. This is Amdahl's law.`)}["coN","coP"].forEach(k=>$(k).addEventListener("input",cor));
+
+const LA=[["x86","Made by <b>Intel and AMD</b>. It goes back to a chip from 1978, and every new one still understands the old commands. You'll find it in most Windows PCs and in many servers."],["Arm","The company Arm mostly <b>doesn't sell chips</b>. It sells the designs and the right to use the language. Others build their own, such as Apple, Qualcomm and Amazon. It's in nearly every smartphone, in newer Macs, and in more and more servers."],["RISC-V","The language is <b>open</b>: anybody may build a chip that speaks it, without paying for the right to use it. It began at the University of California, Berkeley, in 2010. So far, it's mostly in small devices and in research, but it's growing."],["How do they get along?","When Apple moved its Macs from x86 to Arm in 2020, it added a translator called Rosetta 2. It turns old programs into the new language, usually before they start. For new programs, the maker simply builds them twice."]];function la(i){on("laB",i);$("laM").innerHTML=LA[i][1]}btns("laB",LA.map(l=>l[0]),la);
+
+const RI=[["One long order","add [price], 5","<b>CISC</b>, the style that x86 comes from. A single order fetches the number, adds 5 and puts it back. The programs are short, but the chip has more to puzzle out."],["Three short ones","load  r1, price\nadd   r1, r1, 5\nstore r1, price","<b>RISC</b>, the style of Arm and RISC-V. Each order does one small thing, and they're all nearly the same length. The chip can read many at once without much thought."]];function ri(i){on("riB",i);$("riX").textContent=RI[i][1];$("riM").innerHTML=RI[i][2]}btns("riB",RI.map(r=>r[0]),ri);
+
+const BC=["A big core","A small core"];cases("bc",[["You tap on an app, and it should open at once.",BC,0,"It's a short burst, and you're waiting."],["Fetch new emails while the phone is in your pocket.",BC,1,"Nobody's waiting. It may take twice as long."],["Play music with the screen off.",BC,1,"It's easy work, but for hours. Every bit of power counts."],["Calculate a film that you want to send now.",BC,0,"And the small ones may help."]],"Job","");
+
+const SI=[1,2,4,8,16];function sim(){const w=SI[+$("siR").value],n=Math.ceil(16/w);$("siV").textContent=w;$("siD").innerHTML=[...Array(16)].map((_,i)=>{const x=10+(i%8)*41,y=16+Math.floor(i/8)*52,g=Math.floor(i/w);return`<rect x="${x}" y="${y}" width="36" height="40" rx="6" fill="${g%2?"var(--g)":"var(--hi)"}" stroke="currentColor" stroke-width="2"/><text x="${x+18}" y="${y+26}" font-size="15" text-anchor="middle" style="fill:#15161c">+20</text>`}).join("")+`<text x="170" y="150" font-size="17" text-anchor="middle">${n} order${n>1?"s":""} for 16 dots</text>`;$("siD").setAttribute("aria-label",`${n} orders for 16 dots`);$("siM").innerHTML=w==1?"One order for each dot. It works, but it's a lot of talking.":`<b>${n==1?"1 order":n+" orders"} instead of 16.</b> Boxes of the same colour next to each other are done together.`+(w==16?" Large processors in servers can handle 16 such numbers at once.":"")}$("siR").addEventListener("input",sim);
+
+const GU=[["Nearly always yes","YYYYYYYNYYYYYYYN"],["Yes and no in turn","YNYNYNYNYNYNYNYN"],["A coin","r"],["First no, then yes","NNNNNNNNYYYYYYYY"]];function gu(i){on("guB",i);let h=GU[i][1];if(h=="r")h=[...Array(16)].map(()=>Math.random()<.5?"Y":"N").join("");let c=2,ok=0;$("guS").innerHTML=[...h].map(x=>{const g=c>=2?"Y":"N",r=g==x;if(r)ok++;c=x=="Y"?Math.min(3,c+1):Math.max(0,c-1);return`<span class="${r?"y":"n"}">${x}</span>`}).join("");$("guM").innerHTML=`<b>${ok} of 16 right.</b> `+["That's how loops look: again, again, again, and then done. One mistake at the end of each round is hard to avoid.","For this simple guesser, it's a trap. Better ones notice the pattern at once.","Nobody can guess a coin. Unsorted data feels like this to a chip, so the same program can be quicker on a sorted list.","It takes two mistakes before it changes its mind. Then it's sure again."][i]}btns("guB",GU.map(g=>g[0]),gu);
+
+const WT=["The grid already holds the fixed numbers, the weights. Now new numbers come in from the left.","In the first beat, only the corner works. It multiplies, passes the result <b>down</b> and its input <b>to the right</b>.","The wave spreads. Nobody has to fetch anything from memory, because each number comes from the neighbour.","Now most of the cells work at the same time, each on its own small sum.","The first finished results fall out at the bottom, and from now on more follow with every beat."];stepper("waS",WT.map(t=>({t})),(_,s)=>{let h="";for(let r=0;r<4;r++)for(let c=0;c<4;c++){const o=s>0&&r+c<=(s-1)*2;h+=`<rect x="${70+c*62}" y="${14+r*52}" width="48" height="40" rx="8" fill="${o?"var(--hi)":"var(--card)"}" stroke="currentColor" stroke-width="2"/><text x="${94+c*62}" y="${39+r*52}" font-size="14" text-anchor="middle"${o?' style="fill:#15161c"':""}>× +</text>`}for(let r=0;r<4;r++)h+=ar(24,34+r*52,62,34+r*52,"var(--blue)",4);if(s==4)for(let c=0;c<4;c++)h+=ar(94+c*62,218,94+c*62,246,"var(--good)",4);$("waD").innerHTML=h;$("waD").setAttribute("aria-label","Step "+(s+1)+" of the wave")});
+SITE.boot(()=>{fo(0);$("coN").value=3;$("coP").value=80;cor();la(0);ri(0);$("siR").value=0;sim();gu(0)});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>
