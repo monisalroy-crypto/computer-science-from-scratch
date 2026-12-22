@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Networks in depth</title>
+<meta name="claude:search" content="Part of a beginner computer science course: what really happens between your computer and a website. You wrap a message in envelopes, split a network, teach a switch, open doors in a home router, lose a packet, choose a route, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.bits{display:flex;flex-wrap:wrap;gap:3px 10px;font:700 15px var(--mono,monospace)}.bits span{padding:2px 0}.bits i{font-style:normal;display:inline-block;width:1.15em;text-align:center;border-radius:3px}.bits .n{background:var(--g)}.bits .h{background:var(--hi);color:#15161c}
+.env{border:2px solid currentColor;border-radius:10px;padding:10px 12px;background:var(--card)}.env .env{margin-top:8px}.env b{display:block;font-size:15px}
+.nt{width:100%;border-collapse:collapse;font-size:15px}.nt td,.nt th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="connected">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Networks in depth</h1>
+<p>The Networks lesson showed the big picture: addresses, packets, names and layers. This lesson opens the boxes. How does a new phone get an address? How do ten devices at home share one? Who decides where a packet goes next?</p>
+<p>This is the everyday knowledge of the people who keep networks running, and it explains most of the strange things that home routers do.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#wrap">Envelopes in envelopes</a><a href="#dhcp">Getting an address</a><a href="#subnet">Streets of addresses</a><a href="#switch">How a switch learns</a><a href="#nat">Ten devices, one address</a><a href="#tcp">Hello, hello, goodbye</a><a href="#route">Which way now?</a><a href="#fault">Find the fault</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="wrap"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Envelopes inside envelopes</h2>
+<div class="two">
+<div>
+<p>You ask for a web page. On the way down, each layer puts your request into its own envelope and writes on it only what that layer needs. The other side opens them in the opposite order.</p>
+<div id="wrS"></div>
+</div>
+<div class="panel" id="wrD"></div>
+</div>
+<p style="margin-top:16px">Engineers say "layer 2", "layer 3" or "layer 7". Those numbers come from an older model with seven layers, called <a class="term" href="#words" data-g="osi">OSI</a>. The internet itself uses fewer, but the numbers stayed.</p>
+<table class="stack"><thead><tr><th>OSI layer</th><th>Question it answers</th><th>Example</th></tr></thead><tbody>
+<tr><td><b>7, 6, 5</b> Application</td><td>What does the app want to say?</td><td>HTTP, DNS</td></tr>
+<tr><td><b>4</b> Transport</td><td>Which program is it for? Did it all arrive?</td><td>TCP, UDP, ports</td></tr>
+<tr><td><b>3</b> Network</td><td>Which computer in the world?</td><td>IP addresses, routers</td></tr>
+<tr><td><b>2</b> Data link</td><td>Which device on this cable or Wi-Fi?</td><td>MAC addresses, switches</td></tr>
+<tr><td><b>1</b> Physical</td><td>How does a bit look on the way?</td><td>Voltage, light, radio</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="dhcp"><div class="in">
+<h2>Getting an address: DHCP</h2>
+<div class="two">
+<div>
+<p>A phone joins the Wi-Fi in a café. It has no address and knows nobody. So it shouts. This takes well under a second and is called <a class="term" href="#words" data-g="dhcp">DHCP</a>.</p>
+<div id="dhS"></div>
+</div>
+<div class="panel"><svg id="dhD" viewBox="0 0 340 190" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">The address is only <b>lent</b>, often for a few hours or a day. That's why your phone may have a different one tomorrow. And if a device gives itself an address starting with 169.254, it shouted and nobody answered.</p>
+</div></section>
+
+<section class="band pale" id="subnet"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Streets of addresses: subnets</h2>
+<div class="two">
+<div>
+<p>An IPv4 address has 32 bits. The first part names the street, the <a class="term" href="#words" data-g="sub">subnet</a>, and the rest names the house. The number after the slash says how many bits belong to the street. This way of writing is called <a class="term" href="#words" data-g="cidr">CIDR</a>.</p>
+<div class="ctl"><label>Address: 192.168.10.77 / <span id="snV"></span><input type="range" id="snR" min="16" max="30" value="24"></label></div>
+<div class="bits" id="snB" style="margin-top:14px"></div>
+</div>
+<div class="panel"><table class="nt"><tbody id="snT"></tbody></table><p class="msg" id="snM" style="margin-bottom:0"></p></div>
+</div>
+<p style="margin-top:16px">Two devices on the same street talk directly. For anything else, a device hands the packet to its <a class="term" href="#words" data-g="gw">gateway</a>, usually the router. Companies use this to keep the guests' Wi-Fi, the office and the payment machines apart.</p>
+</div></section>
+
+<section class="band" id="switch"><div class="in">
+<h2>How a switch learns</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="switch">switch</a> joins devices by cable. Nobody tells it who sits where. It finds out by watching. Choose who sends to whom.</p>
+<div class="row" id="swA"></div>
+<div class="row" id="swB"></div>
+<div class="row"><button type="button" class="primary" id="swG">Send</button><button type="button" id="swX">Switch it off and on</button></div>
+<p class="msg" id="swM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="swD" viewBox="0 0 340 200" role="img"></svg><p id="swT" style="margin-bottom:0"></p></div>
+</div>
+<p style="margin-top:16px">One question is left. You know the IP address of the printer, but a switch needs its MAC address. So your computer asks everyone on the street: "Who has 192.168.10.5?" The printer answers. That's <a class="term" href="#words" data-g="arp">ARP</a>.</p>
+</div></section>
+
+<section class="band pale" id="nat"><div class="in">
+<h2>Ten devices, one address: NAT</h2>
+<div class="two">
+<div>
+<p>Your provider gives your home <b>one</b> public address. Inside, the router hands out private ones. When a packet leaves, the router swaps the address and notes who sent it. That's <a class="term" href="#words" data-g="nat">NAT</a>.</p>
+<div class="row" id="ntB"></div>
+<div class="row"><button type="button" id="ntI">A stranger knocks on port 5000</button><button type="button" id="ntF">Set up port forwarding</button></div>
+<p class="msg" id="ntM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>The router's notebook</b><br>Public address: 203.0.113.8</p><table class="nt"><thead><tr><th>Inside</th><th>Outside port</th></tr></thead><tbody id="ntT"></tbody></table></div>
+</div>
+<p style="margin-top:16px">Three groups of addresses are kept for private use: those that start with <b>10</b>, from <b>172.16</b> to <b>172.31</b>, and those that start with <b>192.168</b>. Millions of homes use the same ones, and it doesn't matter. IPv6 has enough addresses for each device to have its own, but you still want a firewall.</p>
+</div></section>
+
+<section class="band" id="tcp"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>How TCP keeps its promise</h2>
+<div class="two">
+<div>
+<p>The network underneath may lose anything. TCP makes a reliable connection out of it by counting and answering.</p>
+<div class="row" id="tcB"></div>
+<div id="tcS1"></div><div id="tcS2" hidden></div>
+</div>
+<div class="panel"><svg id="tcD" viewBox="0 0 340 300" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">TCP also feels its way. It starts slowly, sends more and more, and slows down as soon as packets get lost. If everybody sent at full speed, the network would choke. UDP does none of this. For a phone call, a lost moment is better than a late one.</p>
+</div></section>
+
+<section class="band pale" id="route"><div class="in">
+<h2>Which way now? How a router decides</h2>
+<div class="two">
+<div>
+<p>A router has a table of streets and next stops. Often, several lines fit. Then the <b>most exact</b> one wins: the longest number after the slash. Choose where the packet is going.</p>
+<div class="row" id="rtB"></div>
+<p class="msg" id="rtM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><table class="nt"><thead><tr><th>Street</th><th>Send it to</th></tr></thead><tbody id="rtT"></tbody></table></div>
+</div>
+<p style="margin-top:16px">Inside a company, routers tell each other about cable failures and find new ways by themselves. Between companies, they use <a class="term" href="#words" data-g="bgp">BGP</a>: each network announces, "you can reach these addresses through me". It's built on trust. A wrong announcement can make a large website vanish for hours, and it has happened.</p>
+</div></section>
+
+<section class="band" id="fault"><div class="in">
+<h2>Find the fault</h2>
+<div class="two">
+<div>
+<p>Good network people go through the layers from the bottom up. What would you suspect?</p>
+<p class="stepno" id="fdN"></p>
+<p id="fdQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="fdO"></div>
+<p class="msg" id="fdM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="fdX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Four commands worth knowing</b></p><p><code>ping</code>: are you there, and how long does it take?</p><p><code>traceroute</code> (<code>tracert</code> on Windows): which stops lie on the way?</p><p><code>nslookup</code>: which address belongs to this name?</p><p style="margin-bottom:0"><code>ipconfig</code> on Windows, <code>ip addr</code> on Linux, <code>ifconfig</code> on a Mac: which address do I have?</p></div>
+</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://www.rfc-editor.org/rfc/rfc1918">RFC 1918, private addresses</a>. The public addresses on this page come from ranges that are kept for examples. The switch, router and connection are simplified.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"networks-in-depth.html",
+gl:[
+["osi","OSI model","A way to describe networks in seven layers, from cable to app.","Floors of a building, each with its own job.","\"Layer 3\" means IP addresses"],
+["mac","MAC address","The hardware address of a network chip, used on the local network.","A name badge in one room.","3C:22:FB:1A:09:7E"],
+["dhcp","DHCP","The service that lends a new device an address.","The desk that hands out room keys.","Your home router does it"],
+["sub","Subnet","A group of addresses that can talk directly to each other.","A street.","192.168.10.0/24"],
+["cidr","CIDR","Writing a subnet as an address, a slash and the number of fixed bits.","\"Everyone whose postcode begins with...\"","/24 leaves 8 bits free"],
+["gw","Gateway","The router that a device uses for everything beyond its own subnet.","The gate at the end of the street.","192.168.10.1"],
+["switch","Switch","A box that passes data to the right device on a local network.","A porter who remembers which door is whose.","In every office"],
+["arp","ARP","Asking which MAC address belongs to an IP address.","\"Which of you is Sam?\"","Only on the local network"],
+["nat","NAT","Swapping private addresses for one public address on the way out.","A receptionist who makes all calls from one number.","Every home router"],
+["bgp","BGP","How large networks tell each other which addresses they can reach.","Countries exchanging road maps.","Between internet providers"]
+],
+quiz:[
+["What does each layer do with the message from the layer above?",["Deletes it","Puts it in its own envelope, with its own notes","Translates it to English","Prints it"],1,"The other side opens them in the opposite order."],
+["A phone joins a network. Who lends it an address?",["DNS","DHCP","HTTP","The phone maker"],1,"Usually your home router does that job."],
+["How many addresses does a /24 leave for devices?",["24","254","1,024","65,534"],1,"8 free bits make 256. One names the street, and one means \"everyone\"."],
+["A device wants to reach an address on another subnet. Where does the packet go first?",["To the gateway","To every device","To the printer","Nowhere"],0,"The router takes it from there."],
+["What does a switch do when it doesn't know where someone is?",["Gives up","Sends the data out of all the other ports","Asks the internet","Restarts"],1,"The answer shows it where that device sits."],
+["Why do home networks use NAT?",["To look modern","So that many devices can share one public address","To make Wi-Fi faster","To store files"],1,"There aren't enough IPv4 addresses for everybody."],
+["Three packets start a TCP connection. What are they for?",["Payment","Both sides agree on numbers and know the other can hear them","Sending the page","Choosing a colour"],1,"SYN, SYN and ACK, ACK."],
+["Two lines in a routing table fit. Which wins?",["The first","The most exact one, with the longest number after the slash","The shortest","A random one"],1,"A /24 beats a /8."],
+["You can open pages by number but not by name. What's broken?",["The cable","DNS","The screen","The switch"],1,"Everything below it clearly works."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const WR=[["Your request","GET /shoes","The browser writes its wish in HTTP."],["TCP","from port 51000 to port 443, part 1","The transport layer adds port numbers and counts the parts. (HTTPS also locks the content here.)"],["IP","from 192.168.10.77 to 203.0.113.50","The network layer adds the addresses of both computers."],["Wi-Fi or Ethernet","from your chip to the router's chip","The link layer adds hardware addresses, only for the next stop. Each router takes this envelope off and puts a new one on. The IP envelope stays."]];
+stepper("wrS",WR.map(w=>({t:`<b>${w[0]}.</b> ${w[2]}`})),(_,i)=>{let h="";for(let k=0;k<=i;k++)h=`<div class="env" style="background:${["var(--hi);color:#15161c","var(--card)","var(--g)","var(--card)"][k]}"><b>${WR[k][0]}</b>${WR[k][1]}${h}</div>`;$("wrD").innerHTML=h});
+
+const DH=[[0,"Is there a DHCP server?","The phone shouts to everyone on the network, because it doesn't know whom to ask."],[1,"You may have 10.0.0.42","The router looks in its list and offers a free address."],[0,"Yes please, 10.0.0.42","The phone says out loud which offer it takes, in case there were several."],[1,"It's yours for 8 hours","The router writes it down. It also tells the phone the gateway and the DNS server."]];
+stepper("dhS",DH.map(d=>({t:d[2]})),(_,i)=>{const [w,t]=DH[i];$("dhD").innerHTML=`<rect x="24" y="40" width="54" height="92" rx="9" fill="var(--card)" stroke="currentColor" stroke-width="3"/><text x="51" y="156" font-size="14" text-anchor="middle">phone</text><text x="51" y="92" font-size="13" text-anchor="middle">${i<3?"?":".42"}</text><rect x="240" y="84" width="80" height="46" rx="8" fill="var(--g)" stroke="currentColor" stroke-width="3"/><path d="M256 84V54M304 84V54" stroke="currentColor" stroke-width="3"/><text x="280" y="156" font-size="14" text-anchor="middle">router</text><path d="${w?"M232 106H92M102 98L92 106L102 114":"M88 106H228M218 98L228 106L218 114"}" fill="none" stroke="var(--blue)" stroke-width="4"/><text x="170" y="30" font-size="14" text-anchor="middle">${t}</text>`;$("dhD").setAttribute("aria-label",(w?"Router: ":"Phone: ")+t)});
+
+const ip=n=>[24,16,8,0].map(s=>(n>>>s)&255).join("."),num=a=>a.split(".").reduce((x,y)=>x*256+ +y,0),IPA=num("192.168.10.77");
+function sub(){const p=+$("snR").value,m=(0xffffffff<<(32-p))>>>0,net=(IPA&m)>>>0,bc=(net|~m)>>>0,b=IPA.toString(2).padStart(32,"0"),n=2**(32-p);$("snV").textContent=p;$("snB").innerHTML=[0,1,2,3].map(o=>"<span>"+[...b.slice(o*8,o*8+8)].map((c,i)=>`<i class="${o*8+i<p?"n":"h"}">${c}</i>`).join("")+"</span>").join("");$("snT").innerHTML=[["Street",ip(net)+"/"+p],["First house",ip(net+1)],["Last house",ip(bc-1)],["Everyone",ip(bc)],["Mask",ip(m)],["Room for",(n-2).toLocaleString("en-GB")+" devices"]].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("");$("snM").innerHTML=p==24?"The usual size at home: the first three numbers are the street.":p>24?"A small street. One bit more for the street halves the room for houses.":"A large street, for a big company or campus."}$("snR").addEventListener("input",sub);
+
+const SN=["Amy","Ben","Cleo","printer"],SP=[[50,40],[290,40],[50,160],[290,160]];let sa=0,sb=3,kn=new Set,lit=[];function sw(m){on("swA",sa);on("swB",sb);$("swD").innerHTML=SP.map(([x,y],i)=>`<path d="M${x} ${y}L170 100" stroke="${lit.includes(i)?"var(--blue)":"currentColor"}" stroke-width="${lit.includes(i)?5:2}"/>`).join("")+`<rect x="126" y="78" width="88" height="44" rx="8" fill="var(--g)" stroke="currentColor" stroke-width="3"/><text x="170" y="105" font-size="15" text-anchor="middle">switch</text>`+SP.map(([x,y],i)=>`<rect x="${x-38}" y="${y-19}" width="76" height="38" rx="8" fill="${lit.includes(i)?"var(--hi)":"var(--card)"}" stroke="currentColor" stroke-width="2"/><text x="${x}" y="${y+5}" font-size="14" text-anchor="middle"${lit.includes(i)?' style="fill:#15161c"':""}>${SN[i]}</text>`).join("");$("swD").setAttribute("aria-label","The data reached: "+(lit.map(i=>SN[i]).join(", ")||"nobody yet"));$("swT").innerHTML="<b>The switch knows:</b> "+([...kn].map(i=>`${SN[i]} is at socket ${i+1}`).join(", ")||"nothing yet");$("swM").innerHTML=m||""}btns("swA",SN.map(n=>"From "+n),i=>{sa=i;sw()});btns("swB",SN.map(n=>"To "+n),i=>{sb=i;sw()});$("swG").addEventListener("click",()=>{if(sa==sb)return sw("Choose two different devices.");const k=kn.has(sb);kn.add(sa);lit=k?[sa,sb]:[0,1,2,3];sw(k?`It knows where ${SN[sb]} is, so only that cable is used. The others notice nothing.`:`It doesn't know ${SN[sb]} yet, so it sends to <b>everybody</b>. All but ${SN[sb]} ignore it. But now it knows where ${SN[sa]} sits. Try sending an answer back.`)});$("swX").addEventListener("click",()=>{kn.clear();lit=[];sw("Its memory is empty. It will learn everything again within moments.")});
+
+const ND=[["Laptop","192.168.1.20"],["Phone","192.168.1.21"],["TV","192.168.1.22"]];let nl=[],np=40001,fw=false;function nat(m){$("ntT").innerHTML=nl.map(r=>`<tr><td>${ND[r[0]][0]}, ${ND[r[0]][1]}</td><td>${r[1]}</td></tr>`).join("")+(fw?"<tr><td>Laptop, 192.168.1.20 (fixed rule)</td><td>5000</td></tr>":"")||'<tr><td colspan="2">empty</td></tr>';if(m)$("ntM").innerHTML=m;$("ntF").textContent=fw?"Remove port forwarding":"Set up port forwarding"}$("ntB").innerHTML=ND.map((d,i)=>`<button type="button" data-i="${i}">${d[0]} opens a page</button>`).join("");$("ntB").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;nl.push([i,np]);if(nl.length>5)nl.shift();nat(`To the website, it looks as if 203.0.113.8, port ${np}, is asking. The answer comes back to that port, and the notebook says: it's for the <b>${ND[i][0]}</b>.`);np++});$("ntI").addEventListener("click",()=>nat(fw?`<span class="no">The door is open.</span> The rule sends the stranger straight to the laptop. That's what you want for a game server, and only if its software is up to date.`:`<span class="ok">Thrown away.</span> There's no line for port 5000 in the notebook, so the router doesn't know whom it's for. NAT keeps strangers out as a side effect.`));$("ntF").addEventListener("click",()=>{fw=!fw;nat(fw?"Now everything that arrives at port 5000 goes to the laptop.":"The fixed rule is gone.")});
+
+const TC=[[["SYN: let's talk, I start counting at 100",0,0],["SYN, ACK: fine, I start at 500",1,0],["ACK: I heard you",0,0]],[["Part 1",0,0],["Got part 1",1,0],["Part 2",0,1],["Part 3",0,0],["Still waiting for part 2",1,0],["Part 2, once more",0,0],["Got everything up to 3",1,0]]],TX=[["You begin. You say which number you'll count from.","The server agrees and tells you its own first number.","You confirm. Now both know that the other one can hear and answer. Only then does the real data start."],["The first part arrives.","The server confirms it.","Part 2 gets lost on the way. Nobody tells you.","You've already sent part 3. It's faster not to wait for each answer.","The server got part 3, but it's missing part 2, and it says so.","You send part 2 again. If no answer comes at all, you also try again after a while.","The server puts them in order. The program above never noticed a thing."]];let tm=0;const td=(m,i)=>{$("tcD").innerHTML=`<text x="40" y="20" font-size="14" text-anchor="middle">you</text><text x="300" y="20" font-size="14" text-anchor="middle">server</text><path d="M40 28V292M300 28V292" stroke="currentColor" stroke-width="2"/>`+TC[m].slice(0,i+1).map(([t,d,l],k)=>{const y=52+k*(m?35:80),c=l?"var(--bad)":k==i?"var(--blue)":"currentColor",a=d?300:40,b=l?200:d?40:300,s=d?-1:1;return`<text x="170" y="${y-6}" font-size="13" text-anchor="middle">${t}</text><path d="M${a} ${y}L${b} ${y+10}${l?"":`M${b-s*11} ${y+3}L${b} ${y+10}L${b-s*12} ${y+15}`}" fill="none" stroke="${c}" stroke-width="${k==i?4:2}"/>${l?`<path d="M192 ${y+2}l16 16m0 -16l-16 16" stroke="var(--bad)" stroke-width="4"/>`:""}`}).join("");$("tcD").setAttribute("aria-label",TC[m][i][0])};let ti=[0,0];[0,1].forEach(m=>stepper("tcS"+(m+1),TX[m].map(t=>({t})),(_,i)=>{ti[m]=i;if(tm==m)td(m,i)}));btns("tcB",["Saying hello","A part gets lost"],i=>{tm=i;on("tcB",i);$("tcS1").hidden=i!=0;$("tcS2").hidden=i!=1;td(i,ti[i])});
+
+const RT=[["0.0.0.0/0","the internet provider"],["10.0.0.0/8","head office"],["10.20.0.0/16","the Leeds branch"],["10.20.30.0/24","the lab in Leeds"]],RD=["10.20.30.7","10.20.99.1","10.50.1.1","198.51.100.9"];function route(i){on("rtB",i);const a=num(RD[i]),fit=RT.map(r=>{const [n,p]=r[0].split("/"),m=p==0?0:(0xffffffff<<(32-p))>>>0;return((a&m)>>>0)==num(n)}),w=fit.lastIndexOf(true);$("rtT").innerHTML=RT.map((r,k)=>`<tr${k==w?' style="background:var(--hi);color:#15161c;font-weight:700"':""}><td>${r[0]}</td><td>${r[1]}${k==w?"":fit[k]?" (fits too)":""}</td></tr>`).join("");$("rtM").innerHTML=`${fit.filter(Boolean).length} of 4 lines fit <b>${RD[i]}</b>. The most exact is ${RT[w][0]}, so it goes to <b>${RT[w][1]}</b>. `+(w==0?"The line 0.0.0.0/0 fits everything. It's the default route, for \"all the rest\".":"")}btns("rtB",RD,route);
+
+cases("fd",[["The laptop's address is 169.254.12.9.",["DNS","DHCP gave no answer","The website is down"],1,"It made that address up itself. Check the cable, the Wi-Fi or the router."],["You can ping 192.168.1.1, your router, but nothing on the internet.",["Your Wi-Fi","The router's connection to the provider","Your browser"],1,"Everything up to the router works."],["Ping to a public address works, but no website opens by name.",["DNS","The cable","The switch"],0,"Numbers work and names don't."],["Everybody else can open the shop's site. You get \"connection refused\" from your own test server.",["The internet is broken","The program isn't running, or listens on another port","DHCP"],1,"The computer answered. Nobody is behind that door."],["Two devices keep losing their connection in turn.",["They have the same IP address","The cable is too short","DNS"],0,"Somebody typed in a fixed address that DHCP also lent out."]],"Case","");
+SITE.boot(()=>{sub();sw("Pick a sender and a receiver, and press Send.");nat("Let some devices open a page.");on("tcB",0);route(0)});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

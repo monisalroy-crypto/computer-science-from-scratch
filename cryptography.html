@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cryptography</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how two strangers can share a secret in public. You swap colours and numbers, sign a message with real maths, break a chain of certificates, see why a picture shows through bad encryption, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.chain{display:grid;gap:8px}.chain div{border:2px solid currentColor;border-radius:10px;padding:10px 13px;background:var(--card)}.chain div.x{border-color:var(--bad);border-width:4px}.chain b{display:block}
+canvas.px{width:100%;height:auto;image-rendering:pixelated;border-radius:6px;display:block}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="trust">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Cryptography</h1>
+<p>You've never met the shop, and hundreds of strangers pass your messages on. Yet within a blink, your phone and the shop share a secret that nobody else knows. How can that work?</p>
+<p>The Security lesson introduced hashes, keys and padlocks. This one shows the machinery, with sums small enough to follow. Then it shows how real systems fail, which is hardly ever the maths.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#four">Four promises</a><a href="#share">A secret in public</a><a href="#sign">Sign with numbers</a><a href="#chain">Who vouches for the key?</a><a href="#hello">The first tenth of a second</a><a href="#modes">When the picture shows through</a><a href="#quantum">Before the quantum computers</a><a href="#fail">How it really fails</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="four"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Four different promises</h2>
+<div class="two">
+<div>
+<p>"Encrypted" isn't the same as "safe". There are four separate promises, and each has its own tool. Which one is missing here?</p>
+<p class="stepno" id="frN"></p>
+<p id="frQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="frO"></div>
+<p class="msg" id="frM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="frX" hidden>Next one</button></div>
+</div>
+<div class="panel">
+<p style="margin-top:0"><b>Secret:</b> only the right people can read it. <br>Tool: encryption</p>
+<p><b>Unchanged:</b> nobody altered it on the way. <br>Tool: a keyed fingerprint</p>
+<p><b>Genuine:</b> it's from who it says. <br>Tool: a signature, with a certificate</p>
+<p style="margin-bottom:0"><b>Can't be denied:</b> the sender can't say later "that wasn't me". <br>Tool: a signature</p></div>
+</div>
+</div></section>
+
+<section class="band" id="share"><div class="in">
+<h2>Agree on a secret in public</h2>
+<div class="two">
+<div>
+<p>Amy and Ben shout across a crowded room. At the end, they share a number that nobody else in the room knows. This is a <a class="term" href="#words" data-g="dh">key exchange</a>, published by Diffie and Hellman in 1976. Everybody may hear: "Use 5 and 23."</p>
+<div class="ctl"><label>Amy's secret number: <span id="dhA"></span><input type="range" id="dhX" min="2" max="20" value="6"></label><label>Ben's secret number: <span id="dhB"></span><input type="range" id="dhY" min="2" max="20" value="15"></label></div>
+</div>
+<div class="panel" id="dhD"></div>
+</div>
+<p style="margin-top:16px">It's clock maths, from the Maths you actually use lesson. Going forwards is easy. Going back, from 8 to Amy's 6, means trying them all. With 23, that takes a moment. Real systems use numbers with hundreds of digits, or points on a curve. Then all computers in the world together couldn't do it.</p>
+</div></section>
+
+<section class="band pale" id="sign"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Sign a message, with real sums</h2>
+<div class="two">
+<div>
+<p>To <a class="term" href="#words" data-g="sig">sign</a> something, you make its fingerprint, then do a sum that only your private key can do. Anyone can check it with your public key. This is a tiny version of a real method, RSA.</p>
+<label for="sgI" style="font-weight:600">Ben's message</label><input class="tin" id="sgI" maxlength="60" autocomplete="off" value="Pay Amy £20">
+<p id="sgS" style="margin:14px 0"></p>
+<label for="sgJ" style="font-weight:600">What arrives (change it, if you like)</label><input class="tin" id="sgJ" maxlength="60" autocomplete="off" value="Pay Amy £20">
+</div>
+<div class="panel"><p style="margin-top:0"><b>Amy checks</b></p><p id="sgC"></p><p id="sgM" class="msg" aria-live="polite" style="margin-bottom:0"></p></div>
+</div>
+<p style="margin-top:16px">With numbers this small, about one change in 3,000 slips through, and anybody could work out the private key. Real keys have more than 600 digits.</p>
+</div></section>
+
+<section class="band" id="chain"><div class="in">
+<h2>Who vouches for the key?</h2>
+<div class="two">
+<div>
+<p>The shop sends its public key. But is it really the shop's? A <a class="term" href="#words" data-g="cert">certificate</a> says so, signed by an <a class="term" href="#words" data-g="ca">authority</a> that your device already trusts. Spoil something, and see what the browser says.</p>
+<div class="row" id="ctB"></div>
+<p class="msg" id="ctM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><div class="chain" id="ctD"></div></div>
+</div>
+<p style="margin-top:16px">Certificates for websites live shorter and shorter lives. In 2025, browser makers and authorities agreed to cut the limit in steps, from 398 days to 47 days by March 2029. A stolen key is then useful for only a short time. Nobody can renew that often by hand, so programs do it. An expired certificate is still a classic reason why a large website is suddenly down.</p>
+</div></section>
+
+<section class="band pale" id="hello"><div class="in">
+<h2>The first tenth of a second: TLS</h2>
+<div class="two">
+<div>
+<p>Now everything comes together. This happens each time you open a page with HTTPS. The method is called <a class="term" href="#words" data-g="tls">TLS</a>, and version 1.3 needs just one round trip.</p>
+<div id="tlS"></div>
+</div>
+<div class="panel"><svg id="tlD" viewBox="0 0 340 270" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">The keys are thrown away afterwards. So even if a thief steals the shop's private key next year, yesterday's recorded traffic stays locked. That's called <a class="term" href="#words" data-g="fs">forward secrecy</a>.</p>
+</div></section>
+
+<section class="band" id="modes"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>When the picture shows through</h2>
+<div class="two">
+<div>
+<p>AES locks 16 bytes at a time. The simplest way is to lock each block with the same key, on its own. What could go wrong?</p>
+<div class="row" id="mdB"></div>
+<p class="msg" id="mdM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><canvas class="px" id="mdC" width="48" height="40" role="img" aria-label="A picture before or after encryption"></canvas></div>
+</div>
+</div></section>
+
+<section class="band pale" id="quantum"><div class="in">
+<h2>Before the quantum computers come</h2>
+<div class="two">
+<div>
+<p>A large quantum computer could undo the sums behind today's key exchange and signatures. Nobody has built one that big. So why hurry?</p>
+<p><b>Because thieves can record now and open it later.</b> Does it affect you? Move the sliders.</p>
+<div class="ctl"><label>It must stay secret for: <span id="quA"></span><input type="range" id="quX" min="0" max="30" value="15"></label><label>Changing our systems takes: <span id="quB"></span><input type="range" id="quY" min="1" max="15" value="6"></label><label>Your guess, such a computer arrives in: <span id="quC"></span><input type="range" id="quZ" min="3" max="40" value="15"></label></div>
+</div>
+<div class="panel"><svg id="quD" viewBox="0 0 340 150" role="img"></svg><p class="msg" id="quM" aria-live="polite" style="margin-bottom:0"></p></div>
+</div>
+<p style="margin-top:16px">New methods are ready. The US standards body, NIST, published the first three in August 2024: one for agreeing on keys (ML-KEM) and two for signatures (ML-DSA and SLH-DSA). It plans to phase out the old ones by 2035. Ordinary locks such as AES with long keys, and good hashes, are much less affected.</p>
+</div></section>
+
+<section class="band" id="fail"><div class="in">
+<h2>How it really fails</h2>
+<div class="cards">
+<div class="card"><h3>Home-made locks</h3><p>"I invented my own encryption." Everybody can design a lock that they can't open themselves. Use well-known libraries.</p></div>
+<div class="card"><h3>Keys lying around</h3><p>In the program code, in an email, in a public folder. The best lock is useless if the key hangs beside it.</p></div>
+<div class="card"><h3>Poor chance</h3><p>Keys must be impossible to guess. Ordinary random functions, for games, aren't good enough. Use the system's secure one.</p></div>
+<div class="card"><h3>A check switched off</h3><p>"The certificate gives an error, so I turned the check off." Now anybody can pretend to be the server.</p></div>
+</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://www.rfc-editor.org/info/rfc9846/">RFC 9846, TLS 1.3</a> (July 2026); <a href="https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/">CA/Browser Forum, certificate lifetimes</a>; <a href="https://csrc.nist.gov/projects/post-quantum-cryptography">NIST, post-quantum cryptography</a>. The small sums are real, but far too small to be safe. Never use them for anything secret. The picture is scrambled with a simple stand-in for AES.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"cryptography.html",
+gl:[
+["sym","Symmetric encryption","The same key locks and unlocks.","One key for the front door.","AES"],
+["dh","Key exchange","A way to agree on a secret although everybody is listening.","Mixing paint: easy to mix, hard to separate.","Diffie-Hellman"],
+["sig","Digital signature","A sum that only the private key can do and anybody can check.","A seal that only one ring can make.","On app updates"],
+["mac","Keyed fingerprint","A fingerprint that needs a shared key, to show that nothing was changed.","A wax seal known to both of you.","HMAC"],
+["cert","Certificate","A signed statement: this public key belongs to this name.","A passport.","For shop.example, valid until May"],
+["ca","Certificate authority","An organisation that checks and signs certificates.","The passport office.","Let's Encrypt"],
+["tls","TLS","The method behind HTTPS for a private, unchanged and genuine connection.","A sealed tube between two people.","TLS 1.3"],
+["fs","Forward secrecy","Using fresh keys each time, so a key stolen later doesn't open old messages.","A new lock for every letter.","Part of TLS 1.3"],
+["pqc","Post-quantum cryptography","Methods for ordinary computers that should also resist quantum computers.","Building the flood wall before the flood.","ML-KEM"]
+],
+quiz:[
+["A message is encrypted but not signed. What do you NOT know?",["Whether it's secret","Who really sent it","How long it is","That it arrived"],1,"Secret and genuine are two different promises."],
+["Why is a key exchange so remarkable?",["It's fast","Two people get a shared secret although everybody hears the conversation","It needs no maths","It works without electricity"],1,"Forwards is easy, backwards is hopeless."],
+["Which key makes a signature?",["The sender's private key","The receiver's private key","Any public key","The password"],0,"And the sender's public key checks it."],
+["One letter of a signed message is changed. What happens?",["Nothing","The check fails","It's repaired","The key changes"],1,"The fingerprint no longer fits."],
+["What does a website's certificate prove?",["That the shop is honest","That this key belongs to this web address","That the prices are fair","That there are no viruses"],1,"Scammers can get one for their own address, too."],
+["Why do certificates run out?",["To earn money only","So that stolen or wrong ones are useful for a short time only","The ink fades","By mistake"],1,"That's why the limits are getting shorter."],
+["What is forward secrecy?",["Hiding the future","A key stolen later can't open old conversations","A faster connection","A longer password"],1,"Each conversation had its own keys, long since thrown away."],
+["Equal blocks give equal scrambled blocks. Why is that bad?",["It's slow","Patterns show through","It uses more space","It isn't"],1,"You can recognise a picture without the key."],
+["Why change to post-quantum methods before quantum computers can break today's?",["Fashion","Recorded data could be opened later","They're prettier","It's cheaper"],1,"Some secrets must last for decades."],
+["You need encryption in your app. What do you do?",["Invent something clever","Use a well-known, tested library","Reverse the text","Hide the file"],1,"And keep the keys out of the code."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const FP=["Secret","Unchanged","Genuine"];cases("fr",[["The café's owner reads your chat.",FP,0,"It should have been encrypted."],["Somebody turns \"£20\" into \"£200\" on the way, without being able to read the rest.",FP,1,"A keyed fingerprint would no longer fit."],["A fake bank page uses a perfectly good lock.",FP,2,"You're talking privately to a thief. The certificate is for the thief's address, not the bank's."],["A program update comes from somebody else's server, with a virus in it.",FP,2,"Updates are signed by the maker, and your device checks."]],"Case","");
+
+const pw=(b,e,m)=>{let r=1n;b=BigInt(b)%BigInt(m);e=BigInt(e);m=BigInt(m);while(e){if(e&1n)r=r*b%m;b=b*b%m;e>>=1n}return Number(r)};
+function dh(){const a=+$("dhX").value,b=+$("dhY").value,A=pw(5,a,23),B=pw(5,b,23),k=pw(B,a,23);$("dhA").textContent=a;$("dhB").textContent=b;$("dhD").innerHTML=`<p style="margin-top:0"><b>Amy</b> works out 5 to the power of ${a}, divides by 23 and keeps the rest. She shouts: <b>${A}</b></p><p><b>Ben</b> does the same with ${b}. He shouts: <b>${B}</b></p><p style="background:var(--g);color:#15161c;padding:8px 11px;border-radius:8px"><b>The room heard:</b> 5, 23, ${A}, ${B}</p><p>Amy: ${B} to the power of ${a}, the rest is <b>${k}</b><br>Ben: ${A} to the power of ${b}, the rest is <b>${pw(A,b,23)}</b></p><p style="margin-bottom:0"><span class="ok">Both have ${k}.</span> Nobody shouted it.</p>`}["dhX","dhY"].forEach(i=>$(i).addEventListener("input",dh));
+
+/* textbook RSA: n=61*53, e=17, d=2753 */
+const fpr=t=>{let h=7;for(const c of t)h=(h*131+c.codePointAt(0))%3233;return h};function sign(){const a=$("sgI").value,b=$("sgJ").value,f=fpr(a),s=pw(f,2753,3233),g=fpr(b),o=pw(s,17,3233);$("sgS").innerHTML=`Fingerprint: <b>${f}</b><br>Ben's private key makes the signature: <b>${s}</b>`;$("sgC").innerHTML=`Fingerprint of what arrived: <b>${g}</b><br>Signature opened with Ben's public key: <b>${o}</b>`;$("sgM").innerHTML=g==o?(a==b?'<span class="ok">They match.</span> Ben wrote it, and nobody changed it.':'<span class="no">They match by chance,</span> although the text is different. That\'s why real fingerprints are so long.'):'<span class="no">They don\'t match.</span> Somebody changed the message, or Ben didn\'t write it.'}["sgI","sgJ"].forEach(i=>$(i).addEventListener("input",sign));
+
+const CT=[["All in order",-1,'<span class="ok">Secure.</span> Each one is signed by the one above, and your device knows the top one.'],["Wrong address",2,'<span class="no">Warning: the name doesn\'t match.</span> You wanted shop.example. Perhaps it\'s a mistake, perhaps somebody is between you.'],["Run out",2,'<span class="no">Warning: expired yesterday.</span> Usually somebody forgot to renew. The browser can\'t know that, so it stops you.'],["Unknown authority",0,'<span class="no">Warning: unknown authority.</span> Anybody can make a certificate at home. Your device doesn\'t have this name on its list.'],["Changed by a thief",2,'<span class="no">Warning: the signature is wrong.</span> The thief put in their own key, but can\'t sign as the authority.']];function cert(i){on("ctB",i);const c=CT[i];$("ctD").innerHTML=[["Root authority",i==3?"Totally Honest Ltd. Not on your device's list":"On your device's list since it was made"],["In-between authority","Signed by the root. Does the daily work"],["Certificate for "+(i==1?"other-shop.example":"shop.example"),["Valid","Valid","Ran out yesterday","Valid","The key was swapped"][i]+". Signed by the in-between authority"+(i==4?", but the signature doesn't fit":"")]].map((r,k)=>`<div class="${k==c[1]?"x":""}"><b>${r[0]}</b>${r[1]}</div>`).join("");$("ctM").innerHTML=c[2]}btns("ctB",CT.map(c=>c[0]),cert);
+
+const TL=[["hello, my half of a key",0,"Your browser says which methods it knows, and sends its half of a key exchange straight away."],["hello, my half too",1,"The shop answers with its half. From now on, both can work out the same secret. Everything after this is locked."],["my certificate, signed",1,"The shop shows its certificate and signs the conversation so far. That proves it really holds the private key."],["check, and done",0,"Your browser checks the chain, the name and the date. Then it confirms."],["GET /shoes (locked)",0,"The first real request. From here on, a fast lock with one shared key does the work, such as AES."]];
+stepper("tlS",TL.map(t=>({t:t[2]})),(_,i)=>{$("tlD").innerHTML=`<text x="40" y="20" font-size="14" text-anchor="middle">you</text><text x="300" y="20" font-size="14" text-anchor="middle">shop</text>`+(i>0?`<rect x="30" y="100" width="280" height="166" rx="8" fill="var(--g)" opacity=".6"/>`:"")+`<path d="M40 28V262M300 28V262" stroke="currentColor" stroke-width="2"/>`+TL.slice(0,i+1).map(([t,d],k)=>{const y=54+k*44,a=d?300:40,b=d?40:300,s=d?-1:1;return`<text x="170" y="${y-6}" font-size="14" text-anchor="middle">${t}</text><path d="M${a} ${y}L${b} ${y+8}M${b-s*11} ${y+1}L${b} ${y+8}L${b-s*12} ${y+13}" fill="none" stroke="${k==i?"var(--blue)":"currentColor"}" stroke-width="${k==i?4:2}"/>`}).join("");$("tlD").setAttribute("aria-label",TL[i][0])});
+
+/* toy cipher: 2x2 pixel blocks, scrambled by a keyed mix */
+const PX=(x,y)=>{const e=(a,b,r,s)=>((x-a)/r)**2+((y-b)/s)**2<1;if(e(19,14,2,2)||e(29,14,2,2))return 0;if(e(24,20,4,2.4))return 3;if(e(24,24,9,12)||e(24,14,9,8))return 2;if(e(24,22,15,17))return 0;return 1},SH=[[22,22,28],[165,216,255],[255,255,255],[255,204,0]],mix=(v,k)=>{let h=Math.imul(v+1,2654435761)^Math.imul(k+7,1597334677);h=Math.imul(h^h>>>15,2246822519);h=Math.imul(h^h>>>13,3266489917);return(h^h>>>16)>>>0};
+function mode(i){on("mdB",i);const c=$("mdC").getContext("2d"),im=c.createImageData(48,40);for(let by=0;by<20;by++)for(let bx=0;bx<24;bx++){let v=0;for(let j=0;j<4;j++)v=v*4+PX(bx*2+j%2,by*2+(j>>1));const h=mix(v,i==2?1000+by*24+bx:5);for(let j=0;j<4;j++){const p=((by*2+(j>>1))*48+bx*2+j%2)*4,q=i?[0,8,16].map(s=>(mix(h,j)>>>s)&255):SH[PX(bx*2+j%2,by*2+(j>>1))];im.data.set([...q,255],p)}}c.putImageData(im,0,0);$("mdM").innerHTML=["A picture, before it's locked.",'<span class="no">You can still see it.</span> Each block really is locked. But equal blocks turn into equal nonsense, so the shape remains. This way is called ECB.','<span class="ok">Only noise.</span> Now each block is also mixed with its own number, so equal blocks come out different. Real programs use such a way, for example GCM, which also notices changes.'][i]}btns("mdB",["The picture","Each block alone","With a counter"],mode);
+
+function qu(){const a=+$("quX").value,b=+$("quY").value,c=+$("quZ").value,S=290/Math.max(45,a+b),y=n=>n+(n==1?" year":" years");$("quA").textContent=y(a);$("quB").textContent=y(b);$("quC").textContent=y(c);$("quD").innerHTML=`<rect x="25" y="30" width="${b*S}" height="34" fill="var(--g)" stroke="currentColor" stroke-width="2"/><rect x="${25+b*S}" y="30" width="${a*S}" height="34" fill="var(--hi)" stroke="currentColor" stroke-width="2"/><rect x="25" y="84" width="${c*S}" height="34" fill="${a+b>c?"var(--bad)":"var(--good)"}" stroke="currentColor" stroke-width="2"/><text x="25" y="22" font-size="14">change, then keep secret</text><text x="25" y="138" font-size="14">until the computer arrives</text>`;$("quD").setAttribute("aria-label",`${a+b} years against ${c} years`);$("quM").innerHTML=a+b>c?`<span class="no">You're ${y(a+b-c)} late.</span> What you send just before the change is finished could be opened while it still matters. Start with the longest secrets.`:`<span class="ok">With this guess, there's time.</span> But nobody knows the third number. That's why it's wise to begin early.`}["quX","quY","quZ"].forEach(i=>$(i).addEventListener("input",qu));
+SITE.boot(()=>{dh();sign();cert(0);mode(0);qu()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

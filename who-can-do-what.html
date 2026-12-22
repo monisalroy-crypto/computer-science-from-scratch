@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who can do what</title>
+<meta name="claude:search" content="Part of a beginner computer science course: signing in, and what you may do afterwards. You forge a token, let an app fetch your photos without your password, give out roles, find a famous security hole, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.rt{width:100%;border-collapse:collapse;font-size:15px}.rt td,.rt th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}.rt th:first-child,.rt td:first-child{text-align:left}.rt .y{background:var(--good);color:#fff;font-weight:700}
+.tok3 span{display:block;padding:9px 11px;border-radius:8px;margin-bottom:6px;font:600 15px var(--mono,monospace);overflow-wrap:anywhere;color:#15161c}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="trust">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Who can do what</h1>
+<p>At a hotel, the desk checks your passport once. After that, a card opens your room, the pool and the gym, but not the kitchen and not room 214. When you leave, the card stops working.</p>
+<p>Computer systems need the same: prove who you are, get a card, and let the card open only the right doors. Many of the worst leaks in the news happened because one door didn't check.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#two">Two questions</a><a href="#stay">Staying signed in</a><a href="#token">Look inside a token</a><a href="#oauth">Let an app in</a><a href="#roles">Roles</a><a href="#rules">Rules with conditions</a><a href="#door">The door nobody checked</a><a href="#life">Joining, moving, leaving</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="two"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Two different questions</h2>
+<div class="two">
+<div>
+<p><a class="term" href="#words" data-g="authn">Authentication</a> asks: <b>who are you?</b> <a class="term" href="#words" data-g="authz">Authorisation</a> asks: <b>may you do this?</b> Which one is at work here?</p>
+<p class="stepno" id="aaN"></p>
+<p id="aaQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="aaO"></div>
+<p class="msg" id="aaM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="aaX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>In web answers:</b></p><p><b>401</b> means "I don't know who you are. Sign in."</p><p style="margin-bottom:0"><b>403</b> means "I know who you are, and the answer is no."</p></div>
+</div>
+</div></section>
+
+<section class="band" id="stay"><div class="in">
+<h2>How a site remembers you</h2>
+<div class="two">
+<div>
+<p>Each web request stands alone. So after you sign in, the site gives you something to show each time. There are two ways.</p>
+<div class="row" id="ssB"></div>
+<div id="ssM" aria-live="polite" style="margin-top:14px"></div>
+</div>
+<div class="panel"><svg id="ssD" viewBox="0 0 340 190" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="token"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Look inside a token, and forge it</h2>
+<div class="two">
+<div>
+<p>A common kind of token is the <a class="term" href="#words" data-g="jwt">JWT</a>. It has three parts: how it's signed, what it says, and the signature. Anyone can <b>read</b> it, so never put secrets in. But can you change it?</p>
+<div class="ctl"><label for="jwR">Role</label></div><div class="row" id="jwR"></div>
+<label class="sw"><input type="checkbox" id="jwF"> I also make up a new signature</label>
+<p class="msg" id="jwM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel tok3" id="jwD"></div>
+</div>
+</div></section>
+
+<section class="band" id="oauth"><div class="in">
+<h2>Let an app in, without your password</h2>
+<div class="two">
+<div>
+<p>A photo printing site wants to fetch your holiday pictures. You <b>don't</b> give it your Google password. Instead, this happens. The method is called <a class="term" href="#words" data-g="oauth">OAuth</a>.</p>
+<div id="oaS"></div>
+</div>
+<div class="panel"><svg id="oaD" viewBox="0 0 340 270" role="img"></svg></div>
+</div>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Name</th><th>What it's for</th><th>Where you meet it</th></tr></thead><tbody>
+<tr><td><b>OAuth 2.0</b></td><td>Letting an app <b>do</b> something for you, without your password</td><td>"Allow this app to see your calendar?"</td></tr>
+<tr><td><b><a class="term" href="#words" data-g="oidc">OpenID Connect</a></b></td><td>Telling an app <b>who</b> you are. It's built on OAuth</td><td>"Sign in with Google" or Apple</td></tr>
+<tr><td><b><a class="term" href="#words" data-g="saml">SAML</a></b></td><td>Also "who you are". Older, and written in XML</td><td>Signing in once for all the apps at work</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band pale" id="roles"><div class="in">
+<h2>Roles: rights for the job, not the person</h2>
+<div class="two">
+<div>
+<p>A shop with 200 staff can't set each right for each person. So rights belong to <a class="term" href="#words" data-g="rbac">roles</a>, and people get roles. Set up Sam, who works at the till and stands in for the manager this week.</p>
+<div id="rlC"></div>
+<p class="msg" id="rlM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><table class="rt"><thead><tr><th>May</th><th>Till</th><th>Stock</th><th>Manager</th><th>Sam</th></tr></thead><tbody id="rlT"></tbody></table></div>
+</div>
+</div></section>
+
+<section class="band" id="rules"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Rules with conditions</h2>
+<div class="two">
+<div>
+<p>"Doctors may read patient files" isn't good enough. Which doctor, which patient, and from where? <a class="term" href="#words" data-g="abac">Attribute rules</a> look at the whole situation. Here, all of these must be true:</p>
+<div id="abC"></div>
+<p class="msg" id="abM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Break the glass.</b> In an emergency, a doctor must get in anyway. Good systems allow it, write it down, and somebody asks about it the next day.</p><p style="margin-bottom:0"><b>A third way</b> follows relationships: "You may see this document because you're in a team that owns the folder." Shared drives work like that.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="door"><div class="in">
+<h2>The door nobody checked</h2>
+<div class="two">
+<div>
+<p>You're signed in as customer 17 and open your invoice. Look at the address. What happens if you change the number?</p>
+<label for="idI" style="font-weight:600">shop.example/invoice/</label><input class="tin" id="idI" inputmode="numeric" maxlength="4" value="1041" autocomplete="off">
+<label class="sw"><input type="checkbox" id="idC"> The server checks whose invoice it is</label>
+<p class="msg" id="idM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel" id="idD"></div>
+</div>
+<p style="margin-top:16px">This mistake is called broken access control. It's number one on the <a href="https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/index.html">OWASP list of web risks</a> of 2025, as it was in 2021. Signing in worked. But nobody asked the second question. Hiding a button isn't enough, because the request can be sent without it. <b>Try this only on systems that you're allowed to test.</b></p>
+</div></section>
+
+<section class="band" id="life"><div class="in">
+<h2>Joining, moving, leaving</h2>
+<div class="cards">
+<div class="card"><h3>Joining</h3><p>On the first day, you get the roles for your job. No more. This is the <a class="term" href="#words" data-g="lp">least privilege</a> idea.</p></div>
+<div class="card"><h3>Moving</h3><p>After three changes of team, many people still have all their old rights. Take the old ones away when the new ones come.</p></div>
+<div class="card"><h3>Leaving</h3><p>All access ends on the last day, in one place. With a single sign-in for all apps, that's one click. Without it, someone forgets one.</p></div>
+<div class="card"><h3>Not only people</h3><p>Programs have accounts, too. Their keys are often older and more powerful than anybody's password. Give them an end date.</p></div>
+</div>
+<div class="note" style="margin-top:20px"><b>Starting a new job?</b> If you can see something that you obviously shouldn't, such as everybody's wages, tell someone. Don't look around or copy anything. You've found a door without a lock, and a good team will be glad to know.</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://www.okta.com/en-sg/identity-101/whats-the-difference-between-oauth-openid-connect-and-saml/">Okta, OAuth, OpenID Connect and SAML</a>. The shop, the people and the invoices are made up. The signature in the token demo is a short stand-in for a real one.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"who-can-do-what.html",
+gl:[
+["authn","Authentication","Checking who somebody is.","Showing your passport.","Password and a code"],
+["authz","Authorisation","Deciding what somebody may do.","Which doors your card opens.","\"Only managers can give refunds\""],
+["sess","Session","The site's own note that you're signed in, found by a random number in a cookie.","A cloakroom ticket.","Ends when you sign out"],
+["jwt","JWT","A signed token that carries facts about you. Anyone can read it, and nobody can change it unnoticed.","A stamped festival wristband.","Often valid for minutes"],
+["sso","Single sign-on","Signing in once for many apps.","One key card for the whole building.","At most large companies"],
+["oauth","OAuth","A way to let an app act for you, without giving it your password.","A valet key that starts the car but doesn't open the boot.","\"Allow access to your photos?\""],
+["oidc","OpenID Connect","A layer on OAuth that tells an app who you are.","A letter of introduction.","\"Sign in with Google\""],
+["saml","SAML","An older standard for signing in to work apps.","The same letter, in formal language.","Company portals"],
+["rbac","Role-based access","Rights are tied to roles, and people get roles.","A uniform.","\"Cashier\", \"manager\""],
+["abac","Attribute-based access","Rights depend on facts about the person, the thing and the situation.","\"Only staff, only on weekdays, only on this floor\".","Own patients, on duty, hospital device"],
+["lp","Least privilege","Giving only the rights that are needed.","The plumber gets the key to the cellar, not to the safe.","A report program that may only read"]
+],
+quiz:[
+["\"I know who you are, but you may not open this.\" Which question was answered with no?",["Authentication","Authorisation","Encryption","Backup"],1,"In web answers, that's 403."],
+["Why should you never put a secret into a JWT?",["It gets too long","Anyone who has it can read it","It's forbidden by law","It breaks the signature"],1,"Signed isn't the same as locked."],
+["You change \"customer\" to \"admin\" in your token. What does a careful server do?",["Makes you admin","Refuses, because the signature no longer fits","Asks for money","Restarts"],1,"You'd need the server's key to sign it again."],
+["What's the main point of OAuth?",["Longer passwords","An app can act for you without ever seeing your password","Faster pages","Hiding your name"],1,"And you can take the permission back."],
+["\"Sign in with Google\" uses which layer to say who you are?",["OpenID Connect","SQL","DHCP","SMTP"],0,"It's built on top of OAuth."],
+["Why use roles?",["They sound important","You set the rights once for each job, not for each person","To save electricity","So everyone can do everything"],1,"With 200 people, nothing else stays tidy."],
+["You change the number in the address and see somebody else's invoice. What's missing?",["A password","A check whether this invoice belongs to you","A nicer page","HTTPS"],1,"Broken access control."],
+["Somebody changes team. What's most often forgotten?",["A new desk","Taking away the old rights","A new photo","The welcome cake"],1,"Rights pile up over the years."],
+["What does least privilege mean?",["Nobody has rights","Everybody gets only what the job needs","Only the boss has rights","Rights cost money"],1,"Then a stolen account does less harm."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const AA=["Who are you?","May you do this?"];cases("aa",[["You type a code from your phone.",AA,0,"The code shows that you have the phone."],["The intern clicks \"Delete all customers\" and gets an error.",AA,1,"The system knows exactly who it is."],["Your face unlocks the phone.",AA,0,"It compares you with the owner."],["A film is only for people with a subscription.",AA,1,"You're signed in. The question is what you've paid for."]],"Situation","");
+
+const box=(x,y,w,h,t,f,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f||"var(--card)"}" stroke="currentColor" stroke-width="2"/>${String(t).split("|").map((s,i,a)=>`<text x="${x+w/2}" y="${y+h/2+5+(i-(a.length-1)/2)*17}" font-size="14" text-anchor="middle"${c?` style="fill:${c}"`:""}>${s}</text>`).join("")}`,arr=(x1,y1,x2,y2,c,w)=>{const l=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/l,v=(y2-y1)/l;return`<path d="M${x1} ${y1}L${x2} ${y2}M${x2-u*10-v*6} ${y2-v*10+u*6}L${x2} ${y2}L${x2-u*10+v*6} ${y2-v*10-u*6}" fill="none" stroke="${c||"currentColor"}" stroke-width="${w||2.5}"/>`};
+function sess(i){on("ssB",i);$("ssD").innerHTML=box(10,70,80,50,"you")+arr(94,95,196,95,"var(--blue)",4)+`<text x="145" y="${i?44:84}" font-size="14" text-anchor="middle">${i?"":"ticket 8f3c"}</text>`+(i?box(88,30,116,48,"Sam, till,|until 14:15","var(--hi)","#15161c"):"")+box(200,70,130,50,"the site","var(--g)")+(i?box(200,140,130,40,"checks the stamp"):box(200,140,130,40,"8f3c = Sam, till"))+arr(265,122,265,138);$("ssD").setAttribute("aria-label",i?"You carry the facts, signed":"You carry a number, the site has the list");$("ssM").innerHTML=i?'<p style="margin-top:0"><b>A signed token.</b> The facts are in the card itself, with a stamp. Any server can check it without looking anything up. That suits big systems.</p><p style="margin-bottom:0"><b>The price:</b> you can\'t easily call it back. So it\'s made to run out after a few minutes, and is then renewed.</p>':'<p style="margin-top:0"><b>A session.</b> You carry only a long random number in a cookie. The site keeps the list. To throw you out, it deletes one line.</p><p style="margin-bottom:0"><b>The price:</b> every server must reach that list. And whoever steals the number <b>is</b> you, so it needs HTTPS and careful cookies.</p>'}btns("ssB",["A number and a list","A signed card"],sess);
+
+const hs=t=>{let a=0x811c9dc5,b=0x1234567;for(const c of t){a=Math.imul(a^c.charCodeAt(0),16777619);b=Math.imul(b+c.charCodeAt(0),2654435761)^a}return(a>>>0).toString(16).padStart(8,"0")+(b>>>0).toString(16).padStart(8,"0")},JR=["till","manager","admin"];let jr=0;function jwt(){on("jwR",jr);const p=r=>`{"name": "Sam", "role": "${r}", "until": "14:15"}`,g=r=>hs(p(r)+"the server's secret"),f=$("jwF").checked,s=f?hs(p(JR[jr])+"my guess"):g("till"),ok=s==g(JR[jr]);$("jwD").innerHTML=`<span style="background:#ffd0c2">{"alg": "HS256"}</span><span style="background:#d9c8ff">${esc(p(JR[jr]))}</span><span style="background:#b9ead9">${s}</span><p style="margin:10px 0 0">The server works out for itself: <b>${g(JR[jr])}</b></p>`;$("jwM").innerHTML=ok?'<span class="ok">Accepted.</span> The signature fits. Now make Sam the manager.':f?'<span class="no">Refused.</span> Without the server\'s secret, you can only guess. The two don\'t match.':'<span class="no">Refused.</span> You changed the text, but the old signature doesn\'t fit it.'}btns("jwR",JR,i=>{jr=i;jwt()});$("jwF").addEventListener("change",jwt);
+
+const OA=[[0,1,"print my photos","You click \"Fetch my photos from Google\" on the printing site."],[1,2,"please ask this person","The site sends your browser to Google, with a note: who's asking, and for what. It adds a random number, to recognise the answer later."],[0,2,"password, and yes","You sign in on <b>Google's own page</b>. It asks: may this site see your photos? Only see, not delete. Check the address before you type."],[2,1,"a one-time code","Google sends you back with a code. It works once, for a short time. If somebody steals it, it's useless, because another secret is needed to use it."],[1,2,"code, and my secret","The site swaps the code for a token, directly from server to server. Your browser never sees this."],[1,2,"token: photos, please","The site fetches the pictures with the token. It can do only what you allowed, and you can cancel it at any time in your Google account."]];
+stepper("oaS",OA.map(o=>({t:o[3]})),(_,i)=>{const P=[[60,40],[60,222],[280,131]],N=["you","printing site","Google"],[a,b,t]=OA[i],[x1,y1]=P[a],[x2,y2]=P[b],l=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/l,v=(y2-y1)/l,m=a+b==1?26:62;$("oaD").innerHTML=arr(x1+u*m,y1+v*(m==26?26:42),x2-u*m,y2-v*(m==26?26:42),"var(--blue)",4)+P.map(([x,y],k)=>box(x-(k==2?44:52),y-22,k==2?88:104,44,N[k],k==a?"var(--hi)":k==2?"var(--g)":"",k==a?"#15161c":"")).join("")+`<text x="${a+b==1?76:a+b==2?196:196}" y="${a+b==1?136:a+b==2?52:226}" font-size="14"${a+b==1?"":' text-anchor="middle"'}>${t}</text>`;$("oaD").setAttribute("aria-label",`${N[a]} to ${N[b]}: ${t}`)});
+
+const RW=["Sell","See stock","Change stock","Give a refund","See wages"],RR=[[1,1,0,0,0],[0,1,1,0,0],[1,1,1,1,0]],RN=["Till","Stock","Manager"];$("rlC").innerHTML=RN.map((r,i)=>`<label class="sw"><input type="checkbox" data-i="${i}"${i==0?" checked":""}> Sam has the role ${r}</label>`).join("");function role(){const h=[...$("rlC").querySelectorAll("input")].map(x=>x.checked),s=RW.map((_,k)=>RR.some((r,i)=>h[i]&&r[k]));$("rlT").innerHTML=RW.map((w,k)=>`<tr><td>${w}</td>${RR.map(r=>`<td>${r[k]?"yes":""}</td>`).join("")}<td class="${s[k]?"y":""}">${s[k]?"yes":"no"}</td></tr>`).join("");$("rlM").innerHTML=!h.some(Boolean)?"Sam can do nothing at all, and will ring you in a minute.":h[2]&&h[0]&&!h[1]?'<span class="ok">Right for this week.</span> Set an end date for the manager role. "Just this week" easily turns into five years. Even a manager can\'t see the wages here.':h[2]?"That works. But has Sam still got a role that isn't needed?":"Sam still can't give a refund."}$("rlC").addEventListener("change",role);
+
+const AB=["Is a doctor","The patient is in this doctor's care","Is on duty now","Uses a hospital device"];$("abC").innerHTML=AB.map((a,i)=>`<label class="sw"><input type="checkbox"${i<3?" checked":""}> ${a}</label>`).join("");function abac(){const c=[...$("abC").querySelectorAll("input")].map(x=>x.checked),m=c.indexOf(false);$("abM").innerHTML=m<0?'<span class="ok">Allowed.</span> And written down: who, what and when.':'<span class="no">Refused.</span> '+["Only doctors may read the whole file.","Curiosity about a famous patient or a neighbour is no reason. This does happen, and people lose their jobs for it.","Outside working hours, there's usually no need.","A private phone can get lost, and nobody knows what's on it."][m]}$("abC").addEventListener("change",abac);
+
+function idor(){const n=+$("idI").value,c=$("idC").checked,own=n==1041,ex=n>=1000&&n<=1080,W=["Priya N.","Tom B.","Lena K.","Omar S.","Jo F."][n%5];$("idD").innerHTML=!ex?'<p style="margin:0"><b>404.</b> There\'s no such invoice. Try a number near 1041.</p>':own?'<p style="margin-top:0"><b>Invoice 1041</b></p><p>For: you (customer 17)</p><p style="margin-bottom:0">A lamp, £24</p>':c?'<p style="margin:0"><b>404.</b> No such invoice for you.</p>':`<p style="margin-top:0"><b>Invoice ${n}</b></p><p>For: <b>${W}</b>, 12 Example Road</p><p style="margin-bottom:0">${["A tent, £89","Medicine, £12","A ring, £450","Boots, £60"][n%4]}</p>`;$("idM").innerHTML=!ex?"":own?"Your own invoice. Now try 1040.":c?'<span class="ok">Checked.</span> The server says "not found" instead of "forbidden", so you don\'t even learn that it exists.':'<span class="no">That isn\'t yours.</span> You see a stranger\'s name, address and shopping. A small program could now collect them all.'}["idI","idC"].forEach(i=>$(i).addEventListener("input",idor));
+SITE.boot(()=>{sess(0);jwt();role();abac();idor()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

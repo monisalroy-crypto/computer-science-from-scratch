@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private networks and proxies</title>
+<meta name="claude:search" content="Part of a beginner computer science course: VPNs, proxies and gateways, without the advertising. You check who can see your traffic, peel an onion route, send visitors through a front door, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.see{width:100%;border-collapse:collapse;font-size:15px}.see td,.see th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="connected">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Private networks and proxies</h1>
+<p>"Protect yourself with a VPN!" The adverts are everywhere. At work, you may also hear: "Turn on the VPN", "It's behind a proxy", "The gateway blocked it."</p>
+<p>All of these are the same simple idea: somebody stands <b>in the middle</b> and passes your messages on. What matters is who that is, whom they work for, and what they can see.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#see">Who can see what?</a><a href="#tunnel">How a tunnel works</a><a href="#work">A VPN at work</a><a href="#proxy">Two kinds of proxy</a><a href="#door">The front door</a><a href="#onion">Through three strangers</a><a href="#zero">No more "inside"</a><a href="#pick">What helps here?</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="see"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Who can see what?</h2>
+<div class="two">
+<div>
+<p>You're sitting in a café and reading about an illness on a health website. Choose how you're connected.</p>
+<div class="row" id="seB"></div>
+<p class="msg" id="seM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><table class="see"><thead><tr><th>Who</th><th>What they can see</th></tr></thead><tbody id="seT"></tbody></table></div>
+</div>
+<p style="margin-top:16px">So a <a class="term" href="#words" data-g="vpn">VPN</a> doesn't make you invisible. It <b>moves the trust</b>: from the café and your provider to the VPN company. If that company is free, ask yourself how it earns its money.</p>
+</div></section>
+
+<section class="band" id="tunnel"><div class="in">
+<h2>How the tunnel works</h2>
+<div class="two">
+<div>
+<p>A VPN puts your whole packet, address and all, into a new locked envelope. That's a <a class="term" href="#words" data-g="tunnel">tunnel</a>.</p>
+<div id="tuS"></div>
+</div>
+<div class="panel"><svg id="tuD" viewBox="0 0 340 170" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="work"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>A VPN at work</h2>
+<div class="cards">
+<div class="card"><h3>From home to the office</h3><p>Your laptop acts as if it were in the building. You reach the internal pages and printers that the internet can't see.</p></div>
+<div class="card"><h3>From office to office</h3><p>Two routers keep a tunnel open all the time. The staff in both places don't notice it. This is called site to site.</p></div>
+<div class="card"><h3>To the cloud</h3><p>The company's servers in a data centre belong to its private network, though they're far away.</p></div>
+</div>
+<div class="two" style="margin-top:26px">
+<div>
+<p><b>Everything through the tunnel, or only work?</b> You're working from home and join a video call that has nothing to do with the office.</p>
+<div class="row" id="spB"></div>
+<p class="msg" id="spM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="spD" viewBox="0 0 340 180" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="proxy"><div class="in">
+<h2>Whose helper is it? Two kinds of proxy</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="proxy">proxy</a> passes requests on. The question is on whose side it stands.</p>
+<div class="row" id="pxB"></div>
+<p class="msg" id="pxM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="pxD" viewBox="0 0 340 200" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="door"><div class="in">
+<h2>What the front door does</h2>
+<div class="two">
+<div>
+<p>Nearly every large website has a <a class="term" href="#words" data-g="rev">reverse proxy</a> at the front. Send some visitors and see what it does with each.</p>
+<div class="row" id="gwB"></div>
+<p class="msg" id="gwM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>At the front door</b></p><ol id="gwL" style="margin-bottom:0"></ol></div>
+</div>
+<p style="margin-top:16px">Some doors look only at the address and port. That's fast, and called layer 4. Others open the request and can decide by the page you want. That's layer 7. An <a class="term" href="#words" data-g="apigw">API gateway</a> is a layer 7 door for programs, and a CDN is a chain of such doors near the visitors.</p>
+</div></section>
+
+<section class="band" id="onion"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Through three strangers: Tor</h2>
+<div class="two">
+<div>
+<p>With a VPN, one company knows both who you are and where you go. <a class="term" href="#words" data-g="tor">Tor</a> splits that knowledge between three volunteers. Your message gets three layers, like an onion, and each stop can peel only one.</p>
+<div id="onS"></div>
+</div>
+<div class="panel"><svg id="onD" viewBox="0 0 340 210" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">Reporters and people in countries with censorship use it. The price is speed. And if you sign in with your real name, no onion in the world will hide you.</p>
+</div></section>
+
+<section class="band pale" id="zero"><div class="in">
+<h2>No more "inside": zero trust</h2>
+<p>A company VPN is a castle wall. Whoever is inside may walk around freely, and that includes a thief with a stolen password. So many companies now follow another rule, <a class="term" href="#words" data-g="zt">zero trust</a>: <b>being inside proves nothing.</b> For each app and each request, check:</p>
+<ul><li>Who is it, and did they sign in with two steps?</li><li>Is it a company laptop, with the latest updates?</li><li>Do they need this app for their work?</li></ul>
+<div class="two" style="margin-top:20px">
+<div>
+<p>A thief has the password of someone in accounts. What can they reach?</p>
+<div class="row" id="ztB"></div>
+<p class="msg" id="ztM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="ztD" viewBox="0 0 340 190" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="pick"><div class="in">
+<h2>What helps here?</h2>
+<div class="two">
+<div>
+<p class="stepno" id="pkN"></p>
+<p id="pkQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="pkO"></div>
+<p class="msg" id="pkM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="pkX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>A VPN doesn't protect you from</b></p><ul style="margin-bottom:0"><li>a fake website that you type your password into</li><li>a virus in a download</li><li>a website that recognises you by cookies or your account</li><li>the VPN company itself</li></ul></div>
+</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">The websites, visitors and routes are made up. What each side can see is simplified: names of websites can be hidden further with newer methods (encrypted DNS and encrypted client hello), when both sides support them.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"vpn-and-proxies.html",
+gl:[
+["vpn","VPN","Virtual private network. A locked tunnel to another network, through the internet.","A private corridor through a public building.","From home into the office network"],
+["tunnel","Tunnel","Packing whole packets inside other, locked packets.","A letter inside another letter.","WireGuard, IPsec"],
+["split","Split tunnel","Only traffic for work goes through the VPN.","The company car for business, your own bike for the rest.","Video calls go direct"],
+["proxy","Proxy","A computer that passes requests on for somebody else.","A messenger.","In front of users, or in front of servers"],
+["rev","Reverse proxy","A proxy that stands in front of servers and receives all visitors.","The reception desk of a company.","nginx, a load balancer"],
+["apigw","API gateway","A front door for programs: checks keys, limits and directions.","A ticket desk.","In front of many small services"],
+["tor","Tor","A network that sends traffic through three volunteers, so none knows the whole path.","A note passed on by three strangers.","Tor Browser"],
+["zt","Zero trust","Never trusting a request only because it comes from inside.","Showing your badge at every door, not just at the entrance.","Checks for each app"]
+],
+quiz:[
+["What does a VPN company learn when you use its service?",["Nothing at all","Which websites you visit","Your thoughts","Only the weather"],1,"The trust moves from your provider to them."],
+["You use HTTPS without a VPN. What can the café's Wi-Fi see?",["Everything you type","Which site you visit, but not the page or what you type","Nothing","Your files"],1,"The content is locked, the destination isn't."],
+["Why do companies use VPNs?",["For faster films","So staff outside can reach the internal network safely","To save paper","To hide from customers"],1,"The laptop acts as if it were in the building."],
+["What's a split tunnel?",["A broken cable","Only work traffic uses the VPN","Two VPN companies","A slow connection"],1,"The rest goes directly to the internet."],
+["On whose side does a reverse proxy stand?",["The visitor's","The website's","Nobody's","The police's"],1,"It receives visitors for the servers behind it."],
+["Which of these can a front door NOT do if it works only on layer 4?",["Look at the port","Choose a server by the page you asked for","Pass on data","Look at the address"],1,"For that, it must open the request."],
+["Why does Tor use three stops?",["For speed","So that no single one knows both who you are and where you go","It's a lucky number","To save power"],1,"The first knows you, the last knows the site."],
+["What does zero trust mean?",["Trust nobody ever","Being inside the network proves nothing, so check each request","No passwords","No internet"],1,"Who, which device, and do they need it?"],
+["A fake bank page asks for your password. Does a VPN help?",["Yes, always","No","Only on Mondays","Only on a phone"],1,"It carries your password safely to the scammer."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const SW=["The café's Wi-Fi","Internet provider","VPN company","The health website"],SE=[["Old HTTP",["<b>Everything:</b> the site, the page, what you type","<b>Everything</b>","not involved","Everything, and the café's address"],"Rare today, and your browser warns you. Never type a password on such a page."],["HTTPS",["That you visit <b>this website</b>, but not which page","The same","not involved","The page you read, and the café's address"],"The content is locked. The name of the site usually isn't."],["HTTPS and a VPN",["That you use a VPN, and nothing else","That a VPN is used here","That you visit <b>this website</b>, but not which page","The page you read, and the VPN's address"],"The café and the provider learn nothing. The VPN company now knows what the provider knew before."],["HTTPS, a VPN, and signed in",["That you use a VPN, and nothing else","That a VPN is used here","That you visit <b>this website</b>, but not which page","<b>Who you are,</b> and every page you read"],"You told the website your name yourself. No VPN changes that."]];function see(i){on("seB",i);const s=SE[i];$("seT").innerHTML=SW.map((w,k)=>`<tr><th>${w}</th><td>${s[1][k]}</td></tr>`).join("");$("seM").innerHTML=s[2]}btns("seB",SE.map(s=>s[0]),see);
+
+const box=(x,y,w,h,t,f,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f||"var(--card)"}" stroke="currentColor" stroke-width="2"/>${String(t).split("|").map((s,i,a)=>`<text x="${x+w/2}" y="${y+h/2+5+(i-(a.length-1)/2)*17}" font-size="14" text-anchor="middle"${c?` style="fill:${c}"`:""}>${s}</text>`).join("")}`,ar=(x1,y1,x2,y2,c,w,d)=>{const l=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/l,v=(y2-y1)/l;return`<path d="M${x1} ${y1}L${x2} ${y2}M${x2-u*10-v*6} ${y2-v*10+u*6}L${x2} ${y2}L${x2-u*10+v*6} ${y2-v*10-u*6}" fill="none" stroke="${c||"currentColor"}" stroke-width="${w||2.5}"${d?` stroke-dasharray="${d}"`:""}/>`},HI=["var(--hi)","#15161c"];
+const TU=["You ask for a page. Your packet says: from you, to the health site.","The VPN program on your device locks the <b>whole</b> packet and puts it into a new one: from you, to the VPN server.","The café and the provider pass it on. All they can read is the outer envelope.","The VPN server opens it, and sends the inner packet on under its own address. The answer comes back the same way."];
+stepper("tuS",TU.map(t=>({t})),(_,i)=>{$("tuD").innerHTML=(i==0?box(70,50,200,60,"to: health site|page request",...HI):i==3?box(10,60,110,50,"VPN server","var(--g)")+ar(124,85,166,85,"var(--blue)",4)+box(172,50,160,70,"from: VPN server|to: health site",...HI):`<rect x="30" y="24" width="280" height="122" rx="10" fill="${i==2?"var(--ink)":"var(--card)"}" stroke="currentColor" stroke-width="3"/><text x="170" y="48" font-size="15" text-anchor="middle"${i==2?' style="fill:var(--card)"':""}>to: VPN server</text>`+(i==1?box(70,66,200,60,"to: health site|page request",...HI):`<text x="170" y="104" font-size="15" text-anchor="middle" style="fill:var(--card)">locked</text>`));$("tuD").setAttribute("aria-label","Step "+(i+1)+" of the tunnel")});
+
+function split(i){on("spB",i);const y=i?52:128;$("spD").innerHTML=box(10,70,70,44,"you")+box(130,110,84,44,"office","var(--g)")+box(250,14,80,44,"video call")+box(250,110,80,44,"work files")+ar(82,100,126,126,"var(--blue)",5)+ar(216,132,246,132,"var(--blue)",4)+(i?ar(78,68,246,36,"var(--blue)",4):ar(208,108,262,62,"var(--blue)",4));$("spD").setAttribute("aria-label",i?"The video goes direct":"The video goes through the office");$("spM").innerHTML=i?"<b>Split tunnel:</b> only work goes through the office. The video is quicker, and the office line has less to carry. But the company no longer sees or protects the rest.":"<b>Full tunnel:</b> even the video takes the long way through the office. The company's filters protect everything, but it's slow, and the office can see which sites you visit."}btns("spB",["Everything","Only work"],split);
+
+function px(i){on("pxB",i);const R=[24,82,140];$("pxD").innerHTML=(i==0?R.map(y=>box(8,y,76,36,"staff")).join("")+R.map(y=>ar(86,y+18,128,100)).join("")+box(132,72,84,56,"proxy",...HI)+ar(218,100,252,100)+box(256,72,76,56,"the web","var(--g)"):box(8,72,76,56,"visitors")+ar(86,100,128,100)+box(132,72,84,56,"proxy",...HI)+R.map(y=>ar(218,100,252,y+18)).join("")+R.map(y=>box(256,y,76,36,"server","var(--g)")).join(""));$("pxD").setAttribute("aria-label",i?"Visitors, proxy, servers":"Staff, proxy, web");$("pxM").innerHTML=i?"<b>Reverse proxy.</b> It works for the <b>website</b>. Visitors think they're talking to the site itself. Behind it, servers can come and go.":"<b>Forward proxy.</b> It works for the <b>people who browse</b>, in a company or school. It can block dangerous sites and keep a record. The website sees only the proxy. If yours at work opens HTTPS as well, it can read everything, so do your banking at home."}btns("pxB",["In front of people","In front of servers"],px);
+
+const GW=[["A normal visitor",[1,1,1,1,1],"Lock, limit, answer from memory if possible, choose a healthy server, note it down."],["Someone with 1,000 requests a second",[1,0],"Stopped at the limit. The servers behind never notice."],["Somebody asks for the logo again",[1,1,2],"The door has a copy and answers at once. No server is needed."],["Server 2 has just died",[1,1,1,3,1],"The door asks each server every few seconds: \"Are you well?\" Server 2 didn't answer, so visitors go to 1 and 3."]],GT=["Open the lock (HTTPS)","Is this visitor asking too often?","Do I have a fresh copy?","Choose a healthy server","Write it in the log"];function gw(i){on("gwB",i);const s=GW[i][1];$("gwL").innerHTML=GT.map((t,k)=>`<li style="${k<s.length?"font-weight:700":"opacity:.55"}">${t}${s[k]===0?' <span class="no">refused</span>':s[k]==2?' <span class="ok">yes, done</span>':s[k]==3?" (not number 2)":k>=s.length?" (not reached)":""}</li>`).join("");$("gwM").innerHTML=GW[i][2]}btns("gwB",GW.map(g=>g[0]),gw);
+
+const ON=["Your computer picks three stops and locks the message three times.","The <b>first stop</b> knows who you are. It peels its layer and sees only: pass it on to the second.","The <b>second stop</b> knows neither you nor the website. It only knows its two neighbours.","The <b>third stop</b> sees which website is wanted, but not who's asking. With HTTPS, it can't read the content either."];
+stepper("onS",ON.map(t=>({t})),(_,i)=>{const N=["you","first","second","third","site"],X=[34,102,170,238,306],y=150;let h="";for(let k=0;k<4;k++)h+=ar(X[k]+27,y,X[k+1]-29,y,k==i?"var(--blue)":"currentColor",k==i?4:2);h+=N.map((n,k)=>`<circle cx="${X[k]}" cy="${y}" r="26" fill="${k==i?"var(--hi)":"var(--card)"}" stroke="currentColor" stroke-width="2"/><text x="${X[k]}" y="${y+5}" font-size="13" text-anchor="middle"${k==i?' style="fill:#15161c"':""}>${n}</text>`).join("");const c=Math.min(290,Math.max(50,X[i]));for(let r=3-i;r>0;r--)h+=`<circle cx="${c}" cy="60" r="${12+r*11}" fill="${["","var(--g)","var(--pale)","var(--card)"][r]}" stroke="currentColor" stroke-width="2"/>`;h+=`<circle cx="${c}" cy="60" r="12" fill="var(--blue)" stroke="currentColor" stroke-width="2"/>`;$("onD").innerHTML=h;$("onD").setAttribute("aria-label",`${3-i} layers left at: ${N[i]}`)});
+
+function zt(i){on("ztB",i);const A=["accounts","wages","designs","email","servers"],P=[[80,40],[170,40],[260,40],[125,96],[215,96]],r=i?[]:[0,1,2,3,4];$("ztD").innerHTML=`<rect x="22" y="10" width="296" height="118" rx="12" fill="none" stroke="currentColor" stroke-width="${i?2:5}"${i?' stroke-dasharray="6 6"':""}/>`+A.map((a,k)=>box(P[k][0]-40,P[k][1]-18,80,36,a,r.includes(k)?"var(--bad)":"var(--card)",r.includes(k)?"#fff":"")).join("")+box(130,150,80,34,"thief",...HI)+ar(170,148,170,i?132:118,"var(--bad)",4);$("ztD").setAttribute("aria-label",i?"Nothing reached":"Everything reached");$("ztM").innerHTML=i?'<span class="ok">Nothing.</span> The password is right, but the second step is missing and the laptop is unknown. Even with both, they\'d get only the apps that accounts needs.':'<span class="no">Everything that answers inside the wall.</span> From there, the thief looks for old servers and weak passwords.'}btns("ztB",["Wall around the company","Zero trust"],zt);
+
+const PK=["VPN","Forward proxy","Reverse proxy","Tor","None of these"];cases("pk",[["Staff at home need the internal holiday planner.",PK,0,"Or a zero trust gateway, just for this one app."],["Your shop has three servers and must look like one.",PK,2,"It shares out the visitors, and also takes care of HTTPS."],["A school wants to block gambling sites.",PK,1,"It stands between the pupils and the web."],["A witness wants to send documents to a newspaper without being traced.",PK,3,"Several newspapers offer special addresses for exactly this."],["You got an email with a strange attachment.",PK,4,"Don't open it. A tunnel carries bad things just as safely as good ones."]],"Situation","");
+SITE.boot(()=>{see(1);split(0);px(0);gw(0);zt(0)});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

@@ -91,7 +91,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <h2>Why 100% busy is slow</h2>
 <div class="two">
 <div>
-<p>A server needs 10 thousandths of a second for each request. Surely it's best to keep it busy all the time? Move the slider.</p>
+<p>A server needs about 10 thousandths of a second for each request. Some take less, some take more. Surely it's best to keep it busy all the time? Move the slider.</p>
 <div class="ctl"><label>How busy it is: <span id="buV"></span><input type="range" id="buR" min="10" max="99" value="50"></label></div>
 <p class="msg" id="buM" aria-live="polite" style="margin-top:14px"></p>
 </div>
@@ -147,7 +147,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-<p class="src">The sums on this page are real. The cache and the load balancer are small simulations with made-up visitors. The waiting times use the standard formula for a single queue with random arrivals.</p>
+<p class="src">The sums on this page are real. The cache and the load balancer are small simulations with made-up visitors. The waiting times use the standard formula for a single queue in which both the arrivals and the time for each request vary at random.</p>
 </div></section>
 
 <footer class="band" id="siteFooter"></footer>
@@ -172,7 +172,7 @@ quiz:[
 ["Why does even a small cache help so much?",["Memory is pretty","A few things get most of the requests","Databases are broken","It doesn't"],1,"Popular things are asked for again and again."],
 ["What's the hard part of caching?",["Buying it","Old copies: knowing when to throw them out","Its colour","Counting"],1,"Ask how old an answer may be."],
 ["Why keep servers stateless?",["So that any server can answer any request","To save paint","So they forget passwords","It's the law"],0,"Then you can add, remove or lose one."],
-["At 90% busy, how long is the average wait compared with an idle server?",["The same","About twice as long","About ten times as long","Shorter"],2,"1 ÷ (1 − 0.9) = 10."],
+["At 90% busy, how long does an average request take, waiting included, compared with an idle server?",["The same","About twice as long","About ten times as long","Shorter"],2,"1 ÷ (1 − 0.9) = 10."],
 ["What does a rate limiter protect against?",["Rain","One visitor using up everything","Slow typing","Old photos"],1,"Everyone else still gets an answer."],
 ["Ten parts, each 99.9% reliable, are all needed. How reliable is the whole?",["99.99%","About 99%","99.9%","100%"],1,"0.999 multiplied by itself ten times."],
 ["What is a single point of failure?",["A small mistake","One part whose failure stops the whole system","A full stop","A test"],1,"Look for it in each design."],
@@ -204,7 +204,7 @@ function cache(){const n=+$("caR").value,h=LR[n/5],t=h*1+(1-h)*51,X=v=>40+v*2.8,
 /* load balancer: 60 s, 32 requests a second, servers finish 10,10,3.3,10 a second */
 const SP=[10,10,10/3,10],LM=["Take turns","At random","Fewest waiting"];function lbal(m){on("lbB",m);let s=5;const r=()=>(s=(s*16807)%2147483647)/2147483647,q=[0,0,0,0];let k=0;for(let t=0;t<600;t++){for(let j=0;j<(t%5?3:4);j++){const i=m==0?k++%4:m==1?Math.floor(r()*4):q.indexOf(Math.min(...q));q[i]++}for(let i=0;i<4;i++)q[i]=Math.max(0,q[i]-SP[i]/10)}const v=q.map(x=>Math.round(x)),mx=Math.max(...v);$("lbD").innerHTML=v.map((x,i)=>`<div><span>Server ${i+1}</span><i class="${x>50?"hot":""}" style="width:${Math.min(100,x/3.2)}%"></i><span>${x} waiting</span></div>`).join("");$("lbM").innerHTML=[`Fair, but not wise. Server 3 gets as many as the others and can't keep up: ${v[2]} people wait there.`,`Chance spreads them out about evenly, so server 3 drowns here too.`,`The slow server gets less work by itself, because its line is longer. Nobody had to tell the balancer that it's old.`][m]}btns("lbB",LM,lbal);
 
-function busy(){const u=$("buR").value/100,w=10/(1-u),X=v=>40+v*285,Y=v=>195-Math.min(300,v)*.6;let p="";for(let x=.1;x<=.991;x+=.01)p+=(p?"L":"M")+X(x).toFixed(1)+" "+Y(10/(1-x)).toFixed(1);$("buV").textContent=Math.round(u*100)+"%";$("buD").innerHTML=`<path d="M40 10V195H330" fill="none" stroke="currentColor" stroke-width="2"/><path d="${p}" fill="none" stroke="var(--blue)" stroke-width="4"/><circle cx="${X(u)}" cy="${Y(w)}" r="8" fill="var(--hi)" stroke="currentColor" stroke-width="2"/><text x="48" y="22" font-size="14">time for each request</text><text x="40" y="218" font-size="14">idle</text><text x="328" y="218" font-size="14" text-anchor="end">always busy</text>`;$("buD").setAttribute("aria-label",`${Math.round(w)} thousandths of a second`);$("buM").innerHTML=`On average, a visitor waits <b>${Math.round(w)}</b> thousandths of a second, ${(w/10).toFixed(w<100?1:0)} times as long as with no queue. `+(u>.9?"A tiny bit more traffic now makes it far slower.":u>.7?"The line is starting to bend upwards.":"")}$("buR").addEventListener("input",busy);
+function busy(){const u=$("buR").value/100,w=10/(1-u),X=v=>40+v*285,Y=v=>195-Math.min(300,v)*.6;let p="";for(let x=.1;x<=.991;x+=.01)p+=(p?"L":"M")+X(x).toFixed(1)+" "+Y(10/(1-x)).toFixed(1);$("buV").textContent=Math.round(u*100)+"%";$("buD").innerHTML=`<path d="M40 10V195H330" fill="none" stroke="currentColor" stroke-width="2"/><path d="${p}" fill="none" stroke="var(--blue)" stroke-width="4"/><circle cx="${X(u)}" cy="${Y(w)}" r="8" fill="var(--hi)" stroke="currentColor" stroke-width="2"/><text x="48" y="22" font-size="14">time for each request</text><text x="40" y="218" font-size="14">idle</text><text x="328" y="218" font-size="14" text-anchor="end">always busy</text>`;$("buD").setAttribute("aria-label",`${Math.round(w)} thousandths of a second`);$("buM").innerHTML=`On average, a request takes <b>${Math.round(w)}</b> thousandths of a second, waiting included. That's ${(w/10).toFixed(w<100?1:0)} times as long as with no queue. `+(u>.9?"A tiny bit more traffic now makes it far slower.":u>.7?"The line is starting to bend upwards.":"")}$("buR").addEventListener("input",busy);
 
 let tk=8,okc=0,noc=0;function bucket(m){$("rlD").innerHTML=Array.from({length:8},(_,i)=>`<i class="${i<tk?"f":""}"></i>`).join("");$("rlC").textContent=`${okc} answered, ${noc} refused`;$("rlM").innerHTML=m||"The bucket is full: 8 tokens."}
 const rsend=n=>{let a=0;for(let i=0;i<n;i++)if(tk>0){tk--;okc++;a++}else noc++;bucket(a==n?`Answered. ${tk} token${tk==1?"":"s"} left. Short bursts are allowed.`:`<span class="no">${n-a} refused</span> with "429, too many requests". The bucket is empty. A polite program now waits.`)};$("rlS").addEventListener("click",()=>rsend(1));$("rlT").addEventListener("click",()=>rsend(5));$("rlW").addEventListener("click",()=>{tk=Math.min(8,tk+3);bucket(tk==8?"The bucket is full again. More tokens would spill over.":"Three new tokens dropped in.")});
