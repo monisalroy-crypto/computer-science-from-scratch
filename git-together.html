@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working together with Git</title>
+<meta name="claude:search" content="Part of a beginner computer science course: an optional practical lesson. Share code without losing anyone's work, settle a merge conflict, open a good pull request, undo mistakes, and see how Git stores it all.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.trio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.trio ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.trio li{border:1.5px solid var(--edge);border-radius:8px;padding:6px 10px;font-size:15px;line-height:1.35}.trio li.new{border-style:dashed}
+.rec{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:15px/1.6 var(--mono)}
+.fix{width:100%;box-sizing:border-box;font:15px/1.6 var(--mono);padding:12px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.tin{width:100%;box-sizing:border-box;font:16px var(--mono);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.panel svg{width:100%;height:auto;display:block;max-width:460px;margin-inline:auto}
+.lab{display:block;font-weight:600;margin:0 0 6px}.ids{list-style:none;padding:0;margin:0;display:grid;gap:8px}.ids li{border-top:1px solid var(--line);padding-top:8px;overflow-wrap:anywhere}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="optional">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Working together with Git</h1>
+<p>Two people change the same file on the same afternoon. With files sent by email, somebody's work gets lost. Git keeps both, and tells you exactly where you need to talk.</p>
+<p>It's optional. No other lesson depends on it. New to Git? Start with <a href="17-software-dev.html#git">a time machine for code</a> in Building software.</p>
+<div class="lvs"><a href="#share">Beginner</a><a href="#clash">Intermediate</a><a href="#inside">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 10px">One change, start to finish</p><p style="margin:0 0 6px">1. Get the latest version.</p><p style="margin:0 0 6px">2. Work on your own branch.</p><p style="margin:0 0 6px">3. Share it.</p><p style="margin:0 0 6px">4. Someone else reads it.</p><p style="margin:0">5. It joins the main code.</p></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#share">Everybody has a copy</a><a href="#day">One change</a><a href="#clash">When two changes meet</a><a href="#ask">Pull requests</a><a href="#oops">Undo</a><a href="#inside">Behind the screen</a><a href="#line">Merge or rebase</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="share"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Everybody has the whole project</h2>
+<p>With Git, each person has a full copy of the project and its history. One more copy lives on a server, such as GitHub. That's the <a class="term" href="#words" data-g="remote">remote</a>. You <a class="term" href="#words" data-g="push">push</a> your commits to it, and <a class="term" href="#words" data-g="pull">pull</a> the ones from others.</p>
+<p>Try this order: you commit, Sam pushes, you push. Then get yourself out of it.</p>
+<div class="row" role="group" aria-label="What happens next" id="shB"></div>
+<div class="panel" style="margin-top:14px"><div class="trio"><div><b>On your computer</b><ol id="shY"></ol></div><div><b>On the server</b><ol id="shR"></ol></div></div></div>
+<p class="msg" id="shM" aria-live="polite" style="margin-top:12px"></p>
+<p>When both sides have something new, a freshly installed Git may stop at the pull and ask how to join them. <code>git config --global pull.rebase false</code> answers once and for all: merge, as shown here. The other way, <a href="#line">rebase</a>, comes later.</p>
+</div></section>
+
+<section class="band" id="day"><div class="in">
+<h2>One change, from idea to main</h2>
+<p>This is what most working days look like. Go through it once, and the names stop being scary.</p>
+<div class="two"><div id="dyS"></div><div class="panel"><pre class="rec" id="dyC"></pre></div></div>
+</div></section>
+
+<section class="band pale" id="clash"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>When two changes meet</h2>
+<p>Git compares three versions: the old one that you both started from, yours, and Sam's. If only one of you changed a place, Git takes that change. If both changed the same place in different ways, it can't know who's right. That's a <a class="term" href="#words" data-g="conf">merge conflict</a>. It isn't an error. It's a question.</p>
+<div class="two">
+<div>
+<p class="lab" id="clL1">You change</p><div class="row" role="group" aria-labelledby="clL1" id="clY"></div>
+<p class="lab" id="clL2" style="margin-top:14px">Sam changes</p><div class="row" role="group" aria-labelledby="clL2" id="clS"></div>
+<p class="msg" id="clM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><b>After the merge</b><pre class="rec" id="clP" style="margin-top:8px"></pre></div>
+</div>
+<p style="margin-top:16px">Changes on lines right next to each other also count as the same place. And a merge without a conflict can still be wrong: Sam renames a function in one file while you call it by its old name in another. Git sees no clash. Only your <a href="17-software-dev.html#tests">tests</a> will.</p>
+<h3 style="margin-top:26px">Your turn: settle it</h3>
+<p>You wanted 3 cups. Sam wanted buckwheat flour. You talked, and you want both. Edit the text: keep what's right, and remove the three marker lines.</p>
+<label class="lab" for="fxT">The file with the conflict</label>
+<textarea class="fix" id="fxT" rows="15" spellcheck="false"></textarea>
+<div class="row" style="margin-top:12px"><button type="button" class="primary" id="fxB">Check it</button><button type="button" id="fxR">Start again</button></div>
+<p class="msg" id="fxM" aria-live="polite" style="margin-top:12px"></p>
+</div></section>
+
+<section class="band" id="ask"><div class="in">
+<h2>A pull request that people like to read</h2>
+<p>A <a class="term" href="#words" data-g="pr">pull request</a> says: "Here's my change. Please read it before it joins the main code." Two people ask you to review. Whose do you open first?</p>
+<div class="cards">
+<div class="card"><h3>Request A</h3><p><b>"Updates"</b></p><p>2,140 lines in 63 files. No description.</p></div>
+<div class="card"><h3>Request B</h3><p><b>"Show the price with tax in the cart"</b></p><p>84 lines in 3 files. "Customers were surprised at checkout. To test: add a book, and open the cart. The tax rules themselves aren't changed."</p></div>
+</div>
+<div class="row" role="group" aria-label="Which request" id="prB" style="margin-top:14px"></div>
+<p class="msg" id="prM" aria-live="polite" style="margin-top:12px"></p>
+<ul>
+<li><b>One request, one purpose.</b> Tidying up goes in another one.</li>
+<li><b>Say why.</b> The code shows what changed. It can't show the reason.</li>
+<li><b>Say how to test it.</b> Add a picture if something looks different.</li>
+<li><b>As a reviewer, talk about the code, not the person.</b> "Could this be empty?" works better than "You forgot the empty case."</li>
+</ul>
+<p>On many teams, nobody can push straight to the main branch. The tests must pass, and at least one other person must agree. In <a href="17-software-dev.html#open">open source</a>, strangers can't push at all. They make their own copy on the server, a <a class="term" href="#words" data-g="fork">fork</a>, and send the pull request from there.</p>
+</div></section>
+
+<section class="band pale" id="oops"><div class="in">
+<h2>How do I undo that?</h2>
+<p>What went wrong? Pick one.</p>
+<div class="row" role="group" aria-label="What went wrong" id="opB"></div>
+<div class="panel" style="margin-top:14px"><pre class="rec" id="opC"></pre></div>
+<p class="msg" id="opM" aria-live="polite" style="margin-top:12px"></p>
+<div class="note"><p><b>The rule behind it:</b> as long as only you have a commit, you may change it. Once others have it, don't rewrite it. Add a new commit that puts things right.</p></div>
+</div></section>
+
+<section class="band" id="inside"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Behind the screen: names made from content</h2>
+<p>How does Git notice every tiny change? It runs each file through a <a class="term" href="#words" data-g="hash">hash function</a>: a sum that turns any content into a number of fixed length. That number is the file's name inside Git. This is the real one. Type something, and compare. If you have Git, <code>echo "Pancakes" | git hash-object --stdin</code> gives the same name on a Mac or Linux.</p>
+<div class="two">
+<div>
+<label class="lab" for="haT">The content of a file</label><input class="tin" id="haT" value="Pancakes" maxlength="60" autocomplete="off" spellcheck="false">
+<p class="msg" id="haM" aria-live="polite" style="margin-top:12px"></p>
+<p>Changing one letter gives a completely different name. Two files with the same content get the same name, so Git stores them only once.</p>
+</div>
+<div class="panel"><b>Three commits in a row</b> <span class="muted">(without names and dates)</span><ol class="ids" id="haL" style="margin-top:8px"></ol><div class="row" style="margin-top:12px"><button type="button" id="haC">Change the first commit</button></div><p class="msg" id="haN" aria-live="polite" style="margin-top:10px"></p></div>
+</div>
+<ul style="margin-top:16px">
+<li>A <b>commit</b> is a small note: the name of a snapshot of all files, the name of the commit before it, who, when, and the message. Its own name is the hash of that note.</li>
+<li>So each name depends on everything that came before. If somebody changes old history, all later names change, and everyone can see it. <a href="money.html">Blockchains</a> use the same trick.</li>
+<li>A <b>branch</b> is hardly anything: a label that holds the name of one commit, 40 characters. That's why making one takes no time, even in a huge project.</li>
+</ul>
+<p>Those 40 characters stand for 160 bits. There are 2<sup>160</sup> such names, a number with 49 digits, so it practically never happens that two different files get the same one by plain chance. Attackers have managed to build two files with the same SHA-1 hash on purpose, though. Git checks for that kind of attack, and it can also use the longer SHA-256.</p>
+</div></section>
+
+<section class="band pale" id="line"><div class="in">
+<h2>Merge or rebase?</h2>
+<div class="two">
+<div>
+<p>You worked on a branch while main moved on. There are two ways to bring them together.</p>
+<div class="row" role="group" aria-label="Way to join" id="reB"></div>
+<p class="msg" id="reM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="reS" viewBox="0 0 340 190" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">Neither is wrong. Teams choose one and stick to it. But never <a class="term" href="#words" data-g="rebase">rebase</a> commits that others already build on. Their copies would still hold the old ones, and the same work would turn up twice.</p>
+<h3 style="margin-top:26px">Practice for real</h3>
+<p>Install Git (see <a href="coding-setup.html">Setting up to code</a>), and make two folders that share one project. You can be both you and Sam:</p>
+<pre class="rec">git init --bare server.git
+git clone server.git me
+git clone server.git sam
+cd me
+echo "2 cups flour" > recipe.txt
+git add recipe.txt
+git commit -m "First version"
+git push
+cd ../sam
+git pull</pre>
+<p style="margin-top:12px">Git warns that the project is empty when you clone it. That's fine. Now both folders have the recipe. Change the line in both, commit in both, and push from each. The second push is refused, so pull, and settle the conflict. Nothing can break except your two practice folders.</p>
+<p><b>How it links to the rest:</b> hash functions come back in <a href="cryptography.html">Cryptography</a>. The history of commits is a <a href="graph-theory.html">graph</a>. What happens after the merge is in <a href="working-in-tech.html">Working in a tech company</a>.</p>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Pulling can stop until you say how to join two histories.<span><a href="https://git-scm.com/docs/git-pull/2.42.0">git-pull</a>, Git documentation.</span></li><li>The reflog keeps entries for 90 days, or 30 if nothing points to them.<span><a href="https://git-scm.com/docs/git-reflog">git-reflog</a>, Git documentation.</span></li><li>SHA-1 has been broken on purpose, Git uses a hardened version, and SHA-256 comes next.<span><a href="https://git-scm.com/docs/hash-function-transition/2.52.0">hash-function-transition</a>, Git documentation.</span></li></ul>
+<div class="srckeep"><p class="src">Sam and the recipe are invented. The file names inside Git are worked out on your device with the same rule that Git uses. All commands were tried with a real Git. Read more: <a href="https://git-scm.com/book/en/v2">Pro Git</a>, a free book.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"git-together.html",
+gl:[
+["remote","Remote","The shared copy of the project on a server.","The notice board that everyone in the house can see.","GitHub, GitLab"],
+["push","Push","Send your commits to the shared copy.","Pinning your note to the board.","git push"],
+["pull","Pull","Get other people's commits and join them with yours.","Reading the board and updating your own notes.","git pull"],
+["conf","Merge conflict","Two people changed the same place in different ways, and Git asks which is right.","Two people wrote different dinner plans on the same line of the calendar.","<<<<<<< HEAD"],
+["pr","Pull request","A request to read a change and take it into the main code. GitLab calls it a merge request.","Asking a friend to read your letter before you send it.","\"Show the price with tax in the cart\""],
+["fork","Fork","Your own copy of somebody else's project on the server.","Photocopying a recipe so that you can write on it.","How strangers help an open source project"],
+["hash","Hash function","A sum that turns any content into a number of fixed length.","A fingerprint.","\"Pancakes\" becomes 40 characters"],
+["rebase","Rebase","Move your commits so that they start from the newest version.","Rewriting your notes on top of the latest edition.","git rebase main"]
+],
+quiz:[
+["Your push is refused because the server has commits that you don't have. What do you do?",["Force it","Pull first, then push again","Delete the server's copy","Send the files by email"],1,"Forcing would throw away the other person's commits."],
+["Two people changed different parts of a file, far apart. What does Git do?",["It asks both people","It keeps only the newer change","It joins both changes by itself","It deletes the file"],2,"Only changes at the same place need a person."],
+["A merge went through without a conflict. What do you know?",["Git found no place that both changed","The program is correct","Nobody else changed anything","The tests passed"],0,"Two changes can still be wrong together. That's what tests are for."],
+["Which pull request gets the best review?",["The one with the most lines","One that mixes five topics","One without a description, to save time","A small one with a clear purpose and a reason"],3,"People read 80 lines with care. Nobody reads 2,000 lines that way."],
+["A bad change is already on main, and others have it. What's the safe way back?",["Delete the project","git reset, then push with force","git revert, which adds a new commit that undoes it","Wait until somebody notices"],2,"Shared history stays as it was, and everybody gets the repair with the next pull."],
+["You pushed a password by mistake. What comes first?",["Change the password","Delete the file and commit","Rename the branch","Nothing, the project is small"],0,"The old commit still holds it, and somebody may have copied it already. The old password must stop working."],
+["You change an old commit. What happens to the names of the commits after it?",["They stay the same","They all change","Only the last one changes","They're deleted"],1,"Each commit holds the name of the one before it, and that's part of what gets hashed."],
+["What is a branch inside Git?",["A full copy of all files","A second server","A label that holds the name of one commit","A zip file"],2,"That's why making a branch is instant, even in a huge project."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})},on=(id,i)=>[...$(id).children].forEach((b,k)=>b.classList.toggle("on",k==i));
+/* two copies and a server */
+const YW=["You: add blueberries","You: fix a typo","You: add a photo","You: note the pan size"],SW=["Sam: less sugar","Sam: add a title","Sam: list the tools","Sam: oven tip"];let me,re,ny,ns;
+const list=(L,other)=>L.map(c=>`<li class="${other.includes(c)?"":"new"}">${c}${other.includes(c)?"":' <span class="muted">(only here)</span>'}</li>`).join("");
+const showShare=m=>{$("shY").innerHTML=list(me,re);$("shR").innerHTML=list(re,me);$("shM").innerHTML=m;const b=$("shB").children;b[0].disabled=ny>=4;b[1].disabled=ns>=4};
+const start=()=>{me=["First version"];re=["First version"];ny=ns=0;showShare("Both copies are the same.")};
+btns("shB",["You commit","Sam pushes a commit","You push","You pull","Start again"],i=>{const mine=me.filter(c=>!re.includes(c)),theirs=re.filter(c=>!me.includes(c));
+ if(i==0){me=[...me,YW[ny++]];showShare("Saved, but only on your computer. Nobody else can see it yet.")}
+ if(i==1){re=[...re,SW[ns++]];showShare("Sam's commit is on the server. Your copy doesn't know about it yet.")}
+ if(i==2)theirs.length?showShare('<span class="no">Refused.</span> The server has something you don\'t have. Git won\'t let you write over it. Pull first.'):mine.length?(re=[...me],showShare('<span class="ok">Done.</span> Now both copies are the same.')):showShare("Nothing to push. The server already has everything.");
+ if(i==3){if(!theirs.length)return showShare("Already up to date.");if(mine.length){me=[...me,...theirs,`Merge ${1+me.filter(c=>c.startsWith("Merge")).length}: yours and Sam's`];showShare("Git fetched Sam's work and joined it with yours. The join is a commit too, with two parents. Now you can push.")}else{me=[...re];showShare("You had nothing new, so your copy simply moved forward.")}}
+ if(i==4)start()});
+const DY=[["Get the latest version.","git switch main\ngit pull"],["Make a branch for your change. Give it a name that says what it's for.","git switch -c tax-in-cart"],["Change the code. Then look at what you changed. It's the cheapest review there is.","git status\ngit diff"],["Choose what goes into the snapshot, and save it with a message.","git add cart.py\ngit commit -m \"Show the price with tax in the cart\""],["Send your branch to the server. The first time, tell Git where it belongs.","git push -u origin tax-in-cart"],["Open a pull request on the website. Tests start by themselves, and a teammate reads it. You answer, commit again and push again.","git commit -am \"Handle an empty cart\"\ngit push"],["It's approved and merged. Tidy up, and you're ready for the next one.","git switch main\ngit pull\ngit branch -d tax-in-cart"]];
+stepper("dyS",DY.map(d=>({t:d[0]})),(s,i)=>{$("dyC").textContent=DY[i][1]});
+/* a three-way merge, line by line */
+const BASE=["Pancakes for 4","","2 cups flour","1 cup milk","2 eggs","","Fry until golden.","Serve with syrup."],YO=[["Nothing",{}],["3 cups flour",{2:"3 cups flour"}],["Serve with honey",{7:"Serve with honey."}]],SA=[["Nothing",{}],["Buckwheat flour",{2:"2 cups buckwheat flour"}],["Serve with berries",{7:"Serve with berries."}],["3 cups flour too",{2:"3 cups flour"}]];
+const merge=(a,b)=>{let n=0;const L=[];BASE.forEach((l,i)=>{const x=a[i]??l,y=b[i]??l;if(x==y||y==l)L.push(x);else if(x==l)L.push(y);else{n++;L.push("<<<<<<< HEAD",x,"=======",y,">>>>>>> sam")}});return{t:L.join("\n"),n}};window.GIT={BASE,YO,SA,merge};
+let cy=1,cs=1;function clash(){on("clY",cy);on("clS",cs);const a=YO[cy][1],b=SA[cs][1],m=merge(a,b);$("clP").textContent=m.t;$("clM").innerHTML=m.n?'<span class="no">Conflict.</span> Git writes both versions into the file. The part above ======= is yours, the part below is Sam\'s. You decide.':cy==1&&cs==3?'<span class="ok">No conflict.</span> You both made the very same change.':cy&&cs?'<span class="ok">No conflict.</span> The changes are far apart, so Git takes both.':cy||cs?'<span class="ok">No conflict.</span> Only one of you changed something, so Git takes it.':"Nobody changed anything."}
+btns("clY",YO.map(x=>x[0]),i=>{cy=i;clash()});btns("clS",SA.map(x=>x[0]),i=>{cs=i;clash()});
+const reset=()=>{$("fxT").value=merge(YO[1][1],SA[1][1]).t;$("fxM").textContent=""};
+$("fxR").addEventListener("click",reset);$("fxB").addEventListener("click",()=>{const t=$("fxT").value,L=t.split("\n").map(x=>x.trim().toLowerCase()),fl=L.filter(l=>l.includes("flour")),rest=BASE.filter(l=>l&&!l.includes("flour")).every(l=>L.includes(l.toLowerCase()));
+ $("fxM").innerHTML=/^(<{7}|={7}|>{7})/m.test(t)?'<span class="no">Not yet.</span> A marker line is still there. Markers aren\'t part of the recipe, and a program with one in it won\'t run.':!fl.length?'<span class="no">Not yet.</span> The flour is gone. That\'s how work gets lost.':fl.length>1?'<span class="no">Not yet.</span> Two lines with flour would make very dry pancakes. Join them into one.':!/\b(3|three) cups\b/.test(fl[0])?'<span class="no">Not yet.</span> Your 3 cups are missing.':!fl[0].includes("buckwheat")?'<span class="no">Not yet.</span> Sam\'s buckwheat is missing.':!rest?'<span class="no">Not yet.</span> Another line of the recipe has changed or gone. Settling a conflict shouldn\'t touch the rest.':'<span class="ok">Settled.</span> For real, you\'d now run the tests, then <code>git add</code> and <code>git commit</code>.'});
+const PQ=["Most people open B. Ten minutes, and it's done. A will wait for days, and then somebody will scroll through it and say \"looks good\".","Good choice. You know what it does, why, and how to try it, all before you read one line of code."];btns("prB",["Request A","Request B"],i=>{on("prB",i);$("prM").textContent=PQ[i]});
+const OP=[["I want my file back as it was","git restore recipe.txt","The file goes back to how it was at your last git add or commit. Careful: your changes since then are gone for good, because Git never saw them."],
+["There's a typo in my last message","git commit --amend -m \"Less sugar\"","This replaces the last commit with a new one. Fine if you haven't pushed it yet."],
+["I committed on main by mistake","git switch -c my-change\ngit branch -f main origin/main","The commit now lives on a new branch, and your main goes back to where the server's main was when you last looked. For commits that you haven't pushed."],
+["A bad change is on main, and everyone has it","git revert 3f2a91c","This adds a new commit that does the opposite of the bad one. The history stays honest, and nobody's copy breaks."],
+["I'm lost in the middle of a merge","git merge --abort","Everything goes back to how it was before the merge. Breathe, then try again."],
+["I threw away commits with reset","git reflog\ngit switch -c rescue 3f2a91c","The reflog lists where you've been. Commits stay in your copy for weeks, even when no branch points to them. Take the name from the list, and give it a branch."],
+["I pushed a password","(first change the password, wherever it's used)","Deleting the file isn't enough, because the old commit still holds it. Treat it as stolen: make it useless first. Cleaning up the history comes second."]];
+const oops=i=>{on("opB",i);$("opC").textContent=OP[i][1];$("opM").textContent=OP[i][2]};btns("opB",OP.map(o=>o[0]),oops);
+/* SHA-1, as Git uses it: the word "blob", the length, a zero byte, then the content */
+function sha1(B){const n=B.length,w=new Uint8Array(((n+8>>6)+1)*64);w.set(B);w[n]=128;new DataView(w.buffer).setUint32(w.length-4,n*8);const rl=(x,k)=>x<<k|x>>>32-k,H=[0x67452301,0xefcdab89,0x98badcfe,0x10325476,0xc3d2e1f0],V=new DataView(w.buffer);
+ for(let o=0;o<w.length;o+=64){const W=[];for(let i=0;i<80;i++)W[i]=i<16?V.getUint32(o+i*4):rl(W[i-3]^W[i-8]^W[i-14]^W[i-16],1);let [a,b,c,d,e]=H;for(let i=0;i<80;i++){const [f,k]=i<20?[b&c|~b&d,0x5a827999]:i<40?[b^c^d,0x6ed9eba1]:i<60?[b&c|b&d|c&d,0x8f1bbcdc]:[b^c^d,0xca62c1d6],t=rl(a,5)+f+e+k+W[i]|0;e=d;d=c;c=rl(b,30);b=a;a=t}[a,b,c,d,e].forEach((x,i)=>H[i]=H[i]+x|0)}
+ return H.map(x=>(x>>>0).toString(16).padStart(8,"0")).join("")}
+const git=(kind,t)=>{const E=new TextEncoder(),b=E.encode(t),h=E.encode(`${kind} ${b.length}\0`),a=new Uint8Array(h.length+b.length);a.set(h);a.set(b,h.length);return sha1(a)};window.GIT.name=git;
+const hash=()=>{$("haM").innerHTML=`Its name in Git: <code style="overflow-wrap:anywhere">${git("blob",$("haT").value+"\n")}</code>`};$("haT").addEventListener("input",hash);
+let old=null,ch=false;function chain(){let p="",o=[];const M=[ch?"First version (changed)":"First version","Less sugar","Add blueberries"];M.forEach(m=>{p=git("commit",`tree ${git("blob",m)}\n${p?`parent ${p}\n`:""}\n${m}\n`);o.push(p)});$("haL").innerHTML=o.map((h,i)=>`<li><b>${M[i]}</b><br><code>${h.slice(0,10)}</code>${i?` <span class="muted">after ${o[i-1].slice(0,10)}</span>`:""}</li>`).join("");$("haC").textContent=ch?"Put it back":"Change the first commit";$("haN").textContent=ch?"You touched only the first one, yet all three names are new.":old?"The old content gives the old names again.":"Each one holds the name of the one before.";old=o}
+$("haC").addEventListener("click",()=>{ch=!ch;chain()});
+const RE=[["Before","Main got two new commits, 3 and 4, while you made A and B."],["Merge","A new commit M joins both lines. The history shows what really happened. With many people, it can look like a subway map."],["Rebase","Git makes A and B again, on top of 4. The history is one straight line, easy to read. But A' and B' are new commits with new names."]];
+function join(i){on("reB",i);const c=(x,y,t,k)=>`<circle cx="${x}" cy="${y}" r="17" fill="${k?"var(--hi)":"var(--card)"}" stroke="currentColor" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${k?"#15161c":"currentColor"}">${t}</text>`,l=(a,b,d,e)=>`<path d="M${a} ${b}L${d} ${e}" stroke="currentColor" stroke-width="2.5"/>`;
+ const main=l(28,130,196,130)+[1,2,3,4].map((n,k)=>c(28+k*56,130,n)).join("");$("reS").innerHTML=(i==2?l(196,130,308,130)+main+c(252,130,"A'",1)+c(308,130,"B'",1):l(84,130,140,60)+l(140,60,210,60)+(i==1?l(210,60,280,130)+l(196,130,280,130):"")+main+c(140,60,"A",1)+c(210,60,"B",1)+(i==1?c(280,130,"M"):""))+`<text x="28" y="176" font-size="14" fill="currentColor">main</text>${i<2?'<text x="140" y="28" text-anchor="middle" font-size="14" fill="currentColor">your branch</text>':""}`;$("reS").setAttribute("aria-label",RE[i][1]);$("reM").textContent=RE[i][1]}
+btns("reB",RE.map(r=>r[0]),join);
+SITE.boot(()=>{start();clash();reset();oops(3);hash();chain();join(0)});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

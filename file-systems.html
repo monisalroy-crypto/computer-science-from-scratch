@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File systems, recovery and disks</title>
+<meta name="claude:search" content="Part of a beginner computer science course: an optional practical lesson. See how files are really stored, pull the plug in the middle of a save, rescue deleted photos, and break disks in a RAID.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;padding:4px 0;line-height:1.35}.sw input{width:22px;height:22px;flex:none}
+.lab{display:block;font-weight:600;margin:14px 0 6px}
+.blk{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}.blk span{border:1.5px solid var(--edge);border-radius:6px;min-height:36px;display:grid;place-items:center;font-size:14px;font-weight:700}.blk .p{background:var(--hi);color:#15161c}.blk .g{border-style:dashed}.blk .n{background:var(--fill);color:#fff}
+.dk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.dk button{display:grid;gap:4px;padding:10px 4px;min-height:96px;font-size:14px;line-height:1.3;align-content:center;justify-items:center}.dk .dead{text-decoration:line-through}
+.big{font:700 18px/1.7 var(--mono);margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.steps{margin:0;padding-left:1.3em}.steps li{padding:4px 0}.steps .un{opacity:.75}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="optional">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>File systems, recovery and disks</h1>
+<p>A disk knows nothing about photos or folders. It only has millions of numbered boxes. This lesson shows who turns boxes into files, what happens when the power fails in the middle, and how to get things back.</p>
+<p>It's optional. No other lesson depends on it. It builds on <a href="06-operating-systems.html#files-sec">Keeping track of files</a> in Operating systems.</p>
+<div class="lvs"><a href="#format">Beginner</a><a href="#boxes">Intermediate</a><a href="#raid">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 10px">From the bottom up</p><p style="margin:0 0 6px"><b>Disk:</b> numbered boxes.</p><p style="margin:0 0 6px"><b>Partition:</b> a part of the disk.</p><p style="margin:0 0 6px"><b>File system:</b> the rules for that part.</p><p style="margin:0"><b>File:</b> a name, a note and some boxes.</p></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#format">Choose a format</a><a href="#names">A name isn't the file</a><a href="#boxes">Finding the boxes</a><a href="#plug">Pull the plug</a><a href="#rescue">Get it back</a><a href="#raid">When a disk dies</a><a href="#care">Look after disks</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="format"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Which format for this USB drive?</h2>
+<p>A <a class="term" href="#words" data-g="fs">file system</a> is a set of rules for where names, notes and contents go. A drive has to be prepared for one, which is called <a class="term" href="#words" data-g="form">formatting</a>. There are several, because different companies made their own. A computer can only use a drive if it knows the rules on it.</p>
+<div class="two">
+<div class="panel"><p class="lab" id="foL" style="margin-top:0">The drive must work with</p><div role="group" aria-labelledby="foL" id="foB"></div></div>
+<div class="panel"><p class="msg" id="foM" aria-live="polite" style="margin:0"></p></div>
+</div>
+<p style="margin-top:16px"><b>The math behind the 4 GB limit:</b> FAT32 writes down the size of a file with 32 bits. The largest number that fits is 2<sup>32</sup> − 1 = 4,294,967,295 bytes, a little under 4.3 billion. A longer film simply can't be written down, even if the drive is empty.</p>
+<div class="note"><p><b>Formatting removes what's on the drive.</b> Check twice that you've picked the right one, and that you have a copy.</p></div>
+</div></section>
+
+<section class="band" id="names"><div class="in">
+<h2>The name isn't the file</h2>
+<p>In your folder you see a name. Behind it is only a number. The number leads to a note, often called an <a class="term" href="#words" data-g="inode">inode</a>: how big the file is, who may read it, when it was changed, and which boxes hold the content. Linux, Mac and Windows (on NTFS drives) let one file have several names. Try it, the way it works on Linux and Mac.</p>
+<div class="row" role="group" aria-label="What to do with the file" id="naB"></div>
+<div class="two" style="margin-top:14px">
+<div class="panel"><b>The folder</b><ul class="steps" id="naF" style="margin-top:8px"></ul></div>
+<div class="panel"><b>The note, number 8412</b><p id="naI" style="margin:8px 0 0"></p></div>
+</div>
+<p class="msg" id="naM" aria-live="polite" style="margin-top:12px"></p>
+<p>This explains some everyday puzzles. Renaming a huge film takes no time, because only the name changes. So does moving it to another folder on the same drive. Moving it to another drive is slow, because now every box must be copied.</p>
+</div></section>
+
+<section class="band pale" id="boxes"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Where are all the boxes?</h2>
+<div class="two">
+<div>
+<p>A box usually holds 4 KB. The note is small, so how can it list the boxes of a huge film? The classic Unix answer: it holds 12 box numbers directly. If that isn't enough, one box is filled with nothing but numbers of other boxes. Then come boxes full of numbers of boxes full of numbers.</p>
+<div class="ctl"><label>Size of the file: <span id="bxV"></span><input type="range" id="bxR" min="0" max="7" value="2"></label></div>
+<p class="msg" id="bxM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><table><thead><tr><th>Steps on the way</th><th>Reaches up to</th></tr></thead><tbody id="bxT"></tbody></table></div>
+</div>
+<p style="margin-top:16px"><b>The math:</b> a number takes 4 bytes, so 4,096 ÷ 4 = 1,024 of them fit in one box. Each extra step reaches 1,024 times as far. It's the same trick that makes <a href="data-structures-2.html">trees</a> so quick. Newer systems such as ext4 save even more. They write "2,000 boxes in a row, starting at number 70,000", which is one short line.</p>
+</div></section>
+
+<section class="band" id="plug"><div class="in">
+<h2>Pull the plug in the middle of a save</h2>
+<p>Saving one file means several separate writes. If the power fails between them, the disk contradicts itself. Choose the moment.</p>
+<div class="two">
+<div>
+<label class="sw"><input type="checkbox" id="crJ">With a journal</label>
+<div class="ctl"><label>The power fails: <span id="crV"></span><input type="range" id="crR" min="0" max="3" value="1"></label></div>
+<p class="msg" id="crM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><ol class="steps" id="crS"></ol></div>
+</div>
+<p style="margin-top:16px">A <a class="term" href="#words" data-g="jour">journal</a> is a notebook on the disk. Before anything is changed, the plan goes into the notebook. After a crash, the computer reads the last page. If the plan is complete, it carries it out again. If not, it throws the page away. Either way, everything fits together, and it takes seconds. Without a journal, it had to search the whole disk for contradictions. <a href="databases-at-scale.html#plug">Databases</a> use the same idea.</p>
+<div class="note"><p><b>What a journal doesn't promise:</b> your last few seconds of work. Most systems only write the notes and names into the journal, not the contents. And many keep new data in memory for a moment, because that's faster. So use "Eject" before you pull out a USB drive.</p></div>
+</div></section>
+
+<section class="band pale" id="rescue"><div class="in">
+<h2>Deleted by mistake: get it back</h2>
+<p>Deleting takes away the name and marks the boxes as free. The contents often stay until something else is written there. Here's a photo in 8 boxes. Delete it, then keep using the computer.</p>
+<div class="row" role="group" aria-label="What happens next" id="reB"></div>
+<label class="sw" style="margin-top:6px"><input type="checkbox" id="reT">The drive is an SSD that clears free boxes (TRIM)</label>
+<div class="panel" style="margin-top:8px"><div class="blk" id="reS" role="img"></div></div>
+<p class="msg" id="reM" aria-live="polite" style="margin-top:12px"></p>
+<h3 style="margin-top:26px">If it happens to you</h3>
+<ol>
+<li><b>Stop using that drive.</b> Every save, and even browsing the web, can write over your file.</li>
+<li><b>Look in the easy places.</b> The trash, "Recently Deleted", the website of your cloud storage, your <a href="looking-after.html#backup">backup</a>.</li>
+<li><b>Only then use a recovery program.</b> Run it from another drive, and save what it finds to another drive.</li>
+<li><b>Strange noises, or a drive that vanishes?</b> Switch it off. Each new try can make it worse. This is a job for a recovery company, if the data is worth the money.</li>
+</ol>
+<p>On most modern SSDs, <a class="term" href="#words" data-g="trim">TRIM</a> runs soon after you delete, and then recovery programs find nothing. A backup is the only plan that you can count on.</p>
+</div></section>
+
+<section class="band" id="raid"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>When a whole disk dies</h2>
+<p>Every disk fails one day. A <a class="term" href="#words" data-g="raid">RAID</a> joins several, usually so that the work goes on when one is lost. Four disks of 4 TB each. Tap a disk to break it.</p>
+<div class="row" role="group" aria-label="Way to join the disks" id="raB"></div>
+<div class="panel" style="margin-top:14px"><div class="dk" id="raD" role="group" aria-label="Four disks"></div></div>
+<p class="msg" id="raM" aria-live="polite" style="margin-top:12px"></p>
+<h3 style="margin-top:26px">The math: how can one extra disk replace any other?</h3>
+<div class="two">
+<div>
+<p>It's done with a sum so simple that it sounds like a trick. <a class="term" href="#words" data-g="xor">XOR</a> compares bits: if the number of 1s in a column is odd, write 1, otherwise 0. The result goes on the extra disk. If any disk is lost, do the same sum with the ones that are left. Out comes the missing one.</p>
+<p class="lab" id="paL">Which disk is lost?</p><div class="row" role="group" aria-labelledby="paL" id="paB"></div>
+<div class="row" style="margin-top:12px"><button type="button" id="paN">New numbers</button></div>
+</div>
+<div class="panel"><p class="big" id="paT"></p><p class="msg" id="paM" aria-live="polite" style="margin-top:12px"></p></div>
+</div>
+<h3 style="margin-top:26px">More disks, more trouble</h3>
+<div class="two">
+<div class="ctl"><label>Number of disks: <span id="mdV"></span><input type="range" id="mdR" min="1" max="60" value="4"></label><label>Chance that one disk fails within a year: <span id="mpV"></span><input type="range" id="mpR" min="1" max="10" value="2"></label></div>
+<div class="panel"><p class="msg" id="mdM" aria-live="polite" style="margin:0"></p></div>
+</div>
+<div class="note" style="margin-top:16px"><p><b>RAID is not a backup.</b> If you delete a file, or ransomware scrambles it, all disks do so at once. The same goes for fire and theft. RAID keeps you working. A backup gets you back.</p></div>
+</div></section>
+
+<section class="band pale" id="care"><div class="in">
+<h2>Looking after disks</h2>
+<table class="stack"><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody>
+<tr><td>A disk is nearly full</td><td>Find out what takes the space. On Linux and Mac, <code>df -h</code> shows how full each disk is, and <code>du -sh *</code> how big each folder is.</td></tr>
+<tr><td>"No space left", but there is space</td><td>On Linux, all notes may be used up by millions of tiny files. <code>df -i</code> shows it.</td></tr>
+<tr><td>You deleted a huge log file, and nothing got free</td><td>A program still has it open. The boxes are only freed when it closes the file.</td></tr>
+<tr><td>The disk reports its own errors (SMART)</td><td>Copy everything now, then replace it. But no warning doesn't mean that all is well: many disks die without one.</td></tr>
+<tr><td>Files can't be read after a crash</td><td>Let the system check itself: <code>chkdsk</code> on Windows, First Aid in Disk Utility on a Mac, <code>fsck</code> on Linux. On Linux, never on a disk that's in use. Copy what matters first.</td></tr>
+</tbody></table>
+<h3 style="margin-top:26px">Never write over the old version</h3>
+<p>Newer file systems, such as APFS on Apple devices, and ZFS and Btrfs on Linux, work differently. They write changes into free boxes, and only at the end switch over to the new version. That's called <a class="term" href="#words" data-g="cow">copy on write</a>. It has two lovely results:</p>
+<ul>
+<li>A <b>snapshot</b> of the whole disk takes a moment. You just keep the old version instead of freeing it. Only what changes afterwards needs new space.</li>
+<li>ZFS and Btrfs also keep a <b>checksum</b> for every box. So they notice when a disk quietly returns a wrong bit, and repair it from a second copy, if there is one.</li>
+</ul>
+<h3 style="margin-top:26px">Try it in Python</h3>
+<p>Rebuild a lost disk yourself. In Python, <code>^</code> is XOR.</p>
+<div id="pyE"></div>
+<p style="margin-top:16px"><b>How it links to the rest:</b> XOR is one of the gates from <a href="binary-and-logic.html">Binary and logic</a>. Repairing data with extra bits is in <a href="information-theory.html">Information theory</a>. Copies on many computers are in <a href="distributed-systems.html">Distributed systems</a>.</p>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>FAT32 stops at 4 GB per file, and which formats have a journal.<span><a href="https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison">File system functionality comparison</a>, Microsoft.</span></li><li>Which systems can read and write which format.<span><a href="https://kb.wisc.edu/helpdesk/page.php?id=11300&amp;no_frill=1">File Systems Overview</a>, University of Wisconsin-Madison.</span></li><li>Linux can read and write exFAT.<span><a href="https://docs.kernel.org/filesystems/exfat.html">The Linux exFAT filesystem driver</a>, Linux kernel documentation.</span></li><li>12 direct entries, then boxes with 1,024 numbers each.<span><a href="https://docs.kernel.org/filesystems/ext4/blockmap.html">The contents of inode.i_block</a>, Linux kernel documentation.</span></li><li>What the journal of ext4 protects.<span><a href="https://docs.kernel.org/admin-guide/ext4.html">ext4 General Information</a>, Linux kernel documentation.</span></li><li>APFS doesn&#x27;t write over file data in place.<span><a href="https://developer.apple.com/library/prerelease/content/documentation/FileManagement/Conceptual/APFS_Guide/FAQ/FAQ.html">Apple File System Guide (retired)</a>, Apple.</span></li><li>Checksums notice a wrong bit, and a second copy repairs it.<span><a href="https://btrfs.readthedocs.io/en/latest/Auto-repair.html">Auto-repair on read</a>, Btrfs documentation.</span></li><li>Many disks fail without a SMART warning.<span><a href="https://www.usenix.org/legacy/event/fast07/tech/full_papers/pinheiro/pinheiro_html/index.html">Failure Trends in a Large Disk Drive Population</a>, Pinheiro, Weber and Barroso, Google, 2007.</span></li></ul>
+<div class="srckeep"><p class="src">The drives and failure rates in the demos are invented. File size limits and formats: <a href="https://learn.microsoft.com/en-us/windows/win32/fileio/filesystem-functionality-comparison">Microsoft</a>. Journals on Linux: <a href="https://docs.kernel.org/admin-guide/ext4.html">the Linux kernel documentation</a>.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"file-systems.html",
+gl:[
+["fs","File system","The rules for where names, notes and contents go on a disk.","The way a library arranges its shelves and its catalog.","NTFS, APFS, ext4, exFAT"],
+["form","Formatting","Preparing a drive with a file system. What was there before is lost to you.","Clearing a library and printing an empty catalog.","\"Format as exFAT\""],
+["inode","Inode","The note about a file: its size, its owner, its dates and where its contents are. Not its name.","The card in a library's catalog.","Number 8412"],
+["jour","Journal","A notebook where the file system writes its plan before it changes anything.","Writing down each step before you move furniture in the dark.","ext4 and NTFS have one"],
+["trim","TRIM","The system tells an SSD which boxes are free, so that the drive can clear them in advance.","Telling the cleaners which hotel rooms are empty.","Why deleted files on an SSD are often gone"],
+["raid","RAID","Several disks that work as one, for speed, for safety or for both.","Four people carry a table that three could also hold.","RAID 1: two disks with the same content"],
+["xor","XOR","A sum on bits. The result is 1 if the number of 1s is odd.","A light with two switches: each flip changes it.","1 XOR 1 = 0"],
+["cow","Copy on write","Never change the old version. Write a new one next to it, then switch over.","Writing a clean new page before you tear out the old one.","How snapshots work"]
+],
+quiz:[
+["You want to carry a 6 GB film between a Windows PC and a Mac. Which format fits?",["FAT32","exFAT","ext4","None can"],1,"FAT32 stops just below 4.3 billion bytes. Both systems can read and write exFAT."],
+["Why does renaming a huge file take no time?",["The computer copies it in the background","Only the name in the folder changes, not the contents","It's compressed first","It isn't really renamed"],1,"The name leads to a note, and the note leads to the boxes. Those stay as they are."],
+["A file has two names on Linux. You delete one. What happens to the contents?",["They're deleted","Half of them are deleted","They're moved to the trash","They stay, because one name is left"],3,"The boxes are freed only when the last name is gone and no program has the file open."],
+["The power fails while the plan is being written into the journal. What happens at the next start?",["The unfinished plan is thrown away, and the old state still fits together","The disk is destroyed","The plan is carried out halfway","All files are deleted"],0,"Nothing else had been touched yet."],
+["You deleted important photos from a memory card. What's the first thing to do?",["Take more photos","Format the card","Stop using the card","Restart the camera many times"],2,"New photos could be written over the old ones."],
+["Three disks hold 1, 1 and 0. What does the extra disk hold with XOR?",["0","1","2","Nothing"],0,"There are two 1s, an even number, so the result is 0."],
+["Why isn't RAID a backup?",["It's too slow","It only works with old disks","It copies a mistake to all disks at once","It needs the internet"],2,"Deleted here means deleted everywhere. A backup is separate."],
+["How can a snapshot of a whole disk take only a moment?",["It copies at the speed of light","It leaves out the large files","It's only a list of names","Nothing is copied: the old boxes are simply kept, and changes go elsewhere"],3,"That's copy on write. Space is only used for what changes afterwards."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,esc}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})},on=(id,i)=>[...$(id).children].forEach((b,k)=>b.classList.toggle("on",k==i)),fmt=n=>n.toLocaleString("en-US");
+/* which format */
+const FO=["Windows","Mac","Linux","An old TV, radio or camera","Single files larger than 4 GB"];$("foB").innerHTML=FO.map((f,i)=>`<label class="sw"><input type="checkbox" data-i="${i}"${i<2?" checked":""}>${f}</label>`).join("");
+function format(){const [w,m,l,o,b]=[...$("foB").querySelectorAll("input")].map(x=>x.checked);$("foM").innerHTML=!(w||m||l||o)?"Tick at least one device.":o&&b?"<b>Try exFAT.</b> Many older devices know only FAT32, and that can't hold a file this big. If the device can't read exFAT, you'll have to split or shrink the file.":o?"<b>FAT32.</b> The oldest and simplest format, and nearly everything can read it. No single file may be larger than 4 GB.":w+m+l>1?`<b>exFAT.</b> ${[w&&"Windows",m&&"Mac",l&&"Linux"].filter(Boolean).join(", ").replace(/, ([^,]*)$/," and $1")} can read and write it. It has no journal, so always eject the drive before you pull it out.`:w?"<b>NTFS.</b> The usual format on Windows, with a journal and rights for each user. A Mac can read it, but by itself it can't write to it.":m?"<b>APFS.</b> The usual format on Macs since 2017, with snapshots and encryption. Windows can't read it without extra software.":"<b>ext4.</b> The usual choice on many Linux systems, with a journal. Windows and Mac can't read it without extra software."}
+$("foB").addEventListener("change",format);
+/* names and the note */
+let nm,op;const NA=["report.txt","backup-of-report.txt"];
+function names(t){$("naF").innerHTML=nm.length?nm.map(n=>`<li>${n} → 8412</li>`).join(""):'<li class="muted">empty</li>';const alive=nm.length||op;$("naI").innerHTML=alive?`Size: 12 KB<br>Boxes: 501, 502, 977<br>Names: <b>${nm.length}</b><br>Open in a program: <b>${op?"yes":"no"}</b>`:"Free again. Boxes 501, 502 and 977 may be used by others.";const b=$("naB").children;b[0].disabled=nm.length!=1||nm[0]==NA[1];b[1].disabled=!alive||op;b[2].disabled=!nm.length;b[3].disabled=!op;$("naM").innerHTML=t}
+const fresh=()=>{nm=[NA[0]];op=false;names("One name leads to the note. The note leads to three boxes.")};
+btns("naB",["Give it a second name","Open it in a program","Delete a name","Close the program","Start again"],i=>{if(i==0){nm.push(NA[1]);names("Two names, but still only one file. Change it under one name, and the other shows the change too.")}if(i==1){op=true;names("The program now holds on to the note. It doesn't need the name any more.")}if(i==2){const n=nm.shift();names(nm.length?`${n} is gone. The file is still there under its other name.`:op?"No name is left, but a program still has the file open. So the boxes stay taken, and you can't see by what.":"The last name is gone, and nobody has it open. Only now are the boxes free.")}if(i==3){op=false;names(nm.length?"Closed. The file stays, because it still has a name.":"Closed, and there's no name left. Now the boxes are free.")}if(i==4)fresh()});
+/* classic block pointers: 12 direct, then one, two and three levels of 1,024 */
+const KB=1024,LIM=[12*4*KB,(12+1024)*4*KB,(12+1024+1024**2)*4*KB,(12+1024+1024**2+1024**3)*4*KB],LN=["none: straight from the note","1","2","3"],size=b=>b>=KB**4?+(b/KB**4).toFixed(1)+" TB":b>=KB**3?+(b/KB**3).toFixed(1)+" GB":b>=KB**2?+(b/KB**2).toFixed(1)+" MB":+(b/KB).toFixed(1)+" KB",BX=[[2*KB,"a short letter"],[40*KB,"a page with a logo"],[3*KB**2,"a photo"],[8*KB**2,"a song"],[700*KB**2,"an hour of video"],[6*KB**3,"a film"],[90*KB**3,"a game"],[1.5*KB**4,"a video archive"]];
+function boxes(){const [b,n]=BX[+$("bxR").value],k=LIM.findIndex(l=>b<=l),c=Math.ceil(b/4096);$("bxV").textContent=`${size(b)}, ${n}`;$("bxT").innerHTML=LIM.map((l,i)=>`<tr${i==k?' style="font-weight:700"':""}><td>${LN[i]}${i==k?" (this file)":""}</td><td>${size(l)}</td></tr>`).join("");$("bxM").innerHTML=`${fmt(c)} box${c>1?"es":""} of 4 KB. To find the last one, the computer reads the note${k?`, then <b>${k}</b> box${k>1?"es":""} full of numbers`:" and is there at once"}.${b<4096?" The letter fills only half of its box. The rest stays empty.":""}`}
+$("bxR").addEventListener("input",boxes);
+/* a crash in the middle */
+const CA=["Mark three boxes as taken","Write the note that lists them","Put the name into the folder"],CB=["Write the plan into the journal","Write \"plan complete\"","Carry out all three changes"],MA=["Nothing had happened yet. The new file is lost, but the disk is in order.",'<span class="no">A contradiction.</span> Three boxes are marked as taken, but no file uses them. The space is lost until somebody searches the whole disk.','<span class="no">A contradiction.</span> A note exists, but no folder knows it. Your file is there, and you can\'t find it. A disk check may put it into a folder called "lost+found".','<span class="ok">Lucky.</span> All three writes were done.'],MB=['<span class="ok">In order.</span> The plan wasn\'t started. The disk is as it was before.','<span class="ok">In order.</span> The plan isn\'t marked as complete, so it\'s thrown away. The old state is untouched.','<span class="ok">In order.</span> The plan is complete, so the computer carries it out at the next start. The file is there.','<span class="ok">In order.</span> All was done. If only part of it had been, the plan would simply be carried out once more.'];
+function crash(){const j=$("crJ").checked,n=+$("crR").value,S=j?CB:CA;$("crV").textContent=n?`after step ${n}`:"before step 1";$("crS").innerHTML=S.map((s,i)=>`<li class="${i<n?"":"un"}">${s} <b>${i<n?"✓ done":"✗ never happened"}</b></li>`).join("");$("crM").innerHTML=(j?MB:MA)[n]}
+$("crR").addEventListener("input",crash);$("crJ").addEventListener("change",crash);
+/* deleted photo: P photo, 0 free, N new */
+let bl,gone,trim;const spots=[2,3,4,9,10,11,17,18],used=[0,1,7,12,20];
+function rescue(t){const left=spots.filter(i=>bl[i]=="P").length;$("reS").innerHTML=bl.map(b=>b=="P"?`<span class="${gone?"g":"p"}">${gone?"(P)":"P"}</span>`:b=="N"?'<span class="n">new</span>':b=="U"?"<span>file</span>":"<span></span>").join("");$("reS").setAttribute("aria-label",`${left} of 8 boxes still hold parts of the photo.`);const b=$("reB").children;b[0].disabled=gone;b[1].disabled=!gone||!bl.some((x,i)=>x==""||(x=="P"&&gone));$("reM").innerHTML=t||`<b>${left} of 8</b> boxes still hold the photo. ${left==8?"A recovery program could get it all back.":left?'<span class="no">Part of the picture is gone for good.</span>':'<span class="no">Nothing is left to recover.</span>'}`}
+function whole(){bl=Array(24).fill("");spots.forEach(i=>bl[i]="P");used.forEach(i=>bl[i]="U");gone=false;rescue("The photo is in the 8 boxes marked P.")}
+btns("reB",["Delete the photo","Save something new","Start again"],i=>{if(i==0){gone=true;if($("reT").checked)spots.forEach(k=>bl[k]="");rescue($("reT").checked?'The system told the SSD that these boxes are free, and the drive cleared them. <span class="no">Nothing is left to recover.</span>':"The name is gone, but all 8 boxes still hold the photo, marked (P). A recovery program could get it all back.")}if(i==1){const f=bl.map((x,k)=>x==""||x=="P"?k:-1).filter(k=>k>=0);for(let k=0;k<3&&f.length;k++)bl[f.splice(Math.floor(Math.random()*f.length),1)[0]]="N";rescue()}if(i==2)whole()});$("reT").addEventListener("change",whole);
+/* RAID */
+const RA=[["RAID 0: split",16,d=>d.length==0,["A","B","C","D"],"Every file is spread over all four. Fast, and no space is lost. But if any disk dies, everything is gone."],["RAID 10: pairs",8,d=>!(d.includes(0)&&d.includes(1))&&!(d.includes(2)&&d.includes(3)),["A","A","B","B"],"Two pairs, and each pair holds the same twice. Half of the space is the price."],["RAID 5: one extra",12,d=>d.length<=1,["A","B","C","XOR"],"The space of one disk goes to the XOR sums. In real systems, these are spread over all disks."],["RAID 6: two extra",8,d=>d.length<=2,["A","B","XOR","2nd sum"],"Two different sums. Any two disks may die, even while you're replacing the first."]];
+let rk=2,dead=[];function raid(){on("raB",rk);const [n,tb,ok,L,t]=RA[rk];$("raD").innerHTML=L.map((l,i)=>`<button type="button" data-i="${i}" class="${dead.includes(i)?"dead":""}" aria-pressed="${dead.includes(i)}"><b>Disk ${i+1}</b><span>${l}</span><span>${dead.includes(i)?"broken ✗":"works ✓"}</span></button>`).join("");
+ $("raM").innerHTML=`${t} Room for your files: <b>${tb} of 16 TB</b>.<br>${!dead.length?"All disks work.":ok(dead)?`<span class="ok">Your files are safe.</span> ${dead.length} broken, and the work goes on. Put in a new disk soon.`:'<span class="no">Your files are lost.</span> Now you need the backup.'}`}
+btns("raB",RA.map(r=>r[0]),i=>{rk=i;dead=[];raid()});$("raD").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;dead=dead.includes(i)?dead.filter(x=>x!=i):[...dead,i];raid();$("raD").children[i].focus({preventScroll:true})});
+let V=[0b10110010,0b01101100,0b11100001],lost=1;const b8=n=>n.toString(2).padStart(8,"0").replace(/(....)/,"$1 ");
+function parity(){on("paB",lost);const A=[...V,V[0]^V[1]^V[2]],N=["Disk 1","Disk 2","Disk 3","Extra "],r=A.filter((_,i)=>i!=lost).reduce((a,c)=>a^c);$("paT").textContent=A.map((v,i)=>`${N[i]}  ${i==lost?"???? ????":b8(v)}`).join("\n")+`\n\nXOR of the\nother three:\n        ${b8(r)}`;$("paM").innerHTML=`${lost==3?"The extra disk":"Disk "+(lost+1)} held ${b8(A[lost])}. ${r==A[lost]?'<span class="ok">Exactly the same.</span>':""} It works because XOR with the same number twice changes nothing.`}
+btns("paB",["Disk 1","Disk 2","Disk 3","The extra one"],i=>{lost=i;parity()});$("paN").addEventListener("click",()=>{V=V.map(()=>Math.floor(Math.random()*256));parity()});
+function many(){const n=+$("mdR").value,p=+$("mpR").value/100,q=1-(1-p)**n;$("mdV").textContent=n;$("mpV").textContent=Math.round(p*100)+"%";$("mdM").innerHTML=`All ${n==1?"is well":n+" survive the year"} with a chance of ${(1-p).toFixed(2)}${n>1?`<sup>${n}</sup>`:""} = ${((1-q)*100).toFixed(1)}%. So the chance of losing at least one is <b>${(q*100).toFixed(1)}%</b>. ${q>.5?"With this many disks, a failure is normal, and you plan for it.":""}<br><span class="muted">This assumes that disks fail independently. Disks from the same box, in the same heat, often don't.</span>`}
+["mdR","mpR"].forEach(i=>$(i).addEventListener("input",many));
+PY.mount($("pyE"),{code:`disk1 = [ord(c) for c in "HOLIDAY "]
+disk2 = [ord(c) for c in "PHOTOS, "]
+disk3 = [ord(c) for c in "ALL OF.."]
+
+extra = [a ^ b ^ c for a, b, c in zip(disk1, disk2, disk3)]
+print("extra disk:", extra)
+
+# disk 2 is lost. Rebuild it from the other three
+rebuilt = [a ^ c ^ x for a, c, x in zip(disk1, disk3, extra)]
+print("rebuilt:", "".join(chr(n) for n in rebuilt))
+print("correct:", rebuilt == disk2)`,rows:12,step:true});
+SITE.boot(()=>{format();fresh();boxes();crash();whole();raid();parity();many()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

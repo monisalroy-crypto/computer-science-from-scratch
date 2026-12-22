@@ -14,7 +14,7 @@ const PARTS=[
  ["advanced","Advanced computer science","The big questions, and what computers can never do."],
  ["world","Technology in the real world","How it all gets used, and what it means for people."],
  ["projects","Hands-on projects","Put several lessons together and build something that works."],
- ["optional","Optional: going deeper","Math and theory for the curious. Skip it freely: no other lesson needs it."]];
+ ["optional","Optional: going deeper","Practical extras first, then math and theory for the curious. Skip any of it freely: no other lesson needs it."]];
 /* file, title, one-line summary, what you do there, part */
 const TOPICS=[
  ["01-what-is-a-computer.html","What a computer is","The big picture: input, processing, memory, output.","Sort everyday things into input, processing, memory and output.","foundations"],
@@ -122,6 +122,11 @@ const TOPICS=[
  ["project-model.html","Project: train and test a model","A model that guesses whether an avocado is ripe, and an honest test.","Build it from lists and loops in seven checked steps.","projects"],
  ["project-distributed.html","Project: an app that survives failures","Messages get lost and servers stop, and the app keeps the right count.","Lose messages, copy the data, stop a server, and let it catch up.","projects"],
  ["project-health-data.html","Project: exchange health data safely","Test results from another lab, for invented patients, without mix-ups.","Check, convert, match and protect results in eight checked steps.","projects"],
+ ["pick-a-language.html","Choosing a language for a real project","From the needs of a project to a language, and a note that says why.","Cross out what can't work, weigh up the rest, and write down the reasons.","optional"],
+ ["decision-trees.html","Decision trees and forests","Models that ask questions, and why many of them do better together.","Cut 80 days in two, grow a tree too deep, and let a forest vote.","optional"],
+ ["git-together.html","Working together with Git","Share code, settle clashes, ask for a review and undo mistakes.","Get a push refused, settle a merge conflict, and make Git's own fingerprints.","optional"],
+ ["under-load.html","Testing under load and finding the slow part","How many people can it carry, and where does the time go?","Send crowds at five servers, read a flame graph, and catch a lucky measurement.","optional"],
+ ["file-systems.html","File systems, recovery and disks","How files are really stored, and how to get them back.","Pull the plug during a save, rescue a photo, and break disks in a RAID.","optional"],
  ["calculus.html","Calculus","Speed right now, adding up tiny pieces, and rolling downhill.","Shrink a time gap, walk down a valley, and see where computers must be careful.","optional"],
  ["eigenvectors.html","Eigenvectors and SVD","The directions a matrix doesn't turn, and the patterns hidden in a table.","Hunt for the arrows that don't turn, and rebuild a picture from a few layers.","optional"],
  ["analyzing-algorithms.html","Analyzing algorithms","What Big O means exactly, and how to prove that a loop is right.","Find a limit that holds, unfold merge sort, and count the copies of a growing list.","optional"],
@@ -131,7 +136,7 @@ const TOPICS=[
  ["database-theory.html","Database theory","The math that lets a database rearrange your question.","Build a query from three operations, find a key, and pick the cheapest plan.","optional"]
 ];
 /* about how many minutes each lesson takes, made by site-tools/minutes.js */
-const MINUTES={"01-what-is-a-computer.html":10,"05-media.html":25,"06-operating-systems.html":55,"07-algorithms.html":35,"08-programming.html":30,"09-data-structures.html":25,"10-programming-2.html":25,"11-json.html":25,"12-networks.html":25,"13-web.html":20,"14-databases.html":30,"15-cloud.html":25,"16-security.html":55,"17-software-dev.html":25,"18-data-analysis.html":35,"19-ai-ml.html":25,"20-big-ideas.html":25,"21-society.html":30,"advanced-sql.html":20,"analyzing-algorithms.html":20,"apps-talk.html":30,"arduino.html":20,"assembly.html":20,"attacks.html":25,"backend.html":25,"bell-curve.html":25,"binary-and-logic.html":25,"building-with-ai.html":25,"calculus.html":20,"careful-machine-learning.html":20,"coding-setup.html":25,"computational-thinking.html":20,"containers.html":20,"counting-and-chance.html":25,"cryptography.html":20,"data-engineering.html":25,"data-structures-2.html":15,"database-design.html":15,"database-theory.html":15,"databases-at-scale.html":20,"debugging.html":20,"defending.html":20,"designing-for-people.html":30,"distributed-systems.html":25,"eigenvectors.html":20,"electricity.html":20,"electronics.html":20,"email-live.html":20,"games.html":25,"gates-to-cpu.html":40,"graph-theory.html":20,"graphics.html":25,"hard-problems.html":20,"health.html":25,"how-languages-work.html":20,"information-theory.html":25,"inside-the-box.html":20,"kinds-of-database.html":25,"language-models.html":20,"libraries.html":25,"linear-algebra.html":20,"linux.html":20,"looking-after.html":25,"machines-and-languages.html":20,"maps.html":25,"maths-you-use.html":20,"mobile-apps.html":20,"money.html":25,"more-graph-algorithms.html":15,"networks-in-depth.html":25,"neural-networks.html":15,"one-tap.html":10,"plan-and-play.html":25,"privacy.html":20,"problem-patterns.html":20,"processors.html":35,"program-memory.html":20,"programming-practice.html":90,"project-api.html":90,"project-database.html":90,"project-distributed.html":90,"project-expenses.html":90,"project-health-data.html":90,"project-model.html":90,"project-search.html":90,"proof.html":25,"proving.html":20,"quantum.html":20,"regex.html":15,"right-and-wrong.html":25,"robots.html":25,"running-ai.html":25,"running-well.html":25,"search-engines.html":15,"secure-code.html":25,"signals.html":20,"simulation.html":20,"software-architecture.html":25,"statistics.html":20,"supercomputers.html":25,"system-design.html":20,"tap-pay.html":20,"tech-at-work.html":25,"terminal.html":25,"threads-and-locks.html":20,"training-models.html":20,"types-compilers-memory.html":20,"vpn-and-proxies.html":20,"ways-to-program.html":30,"who-can-do-what.html":20,"wireless.html":20,"working-in-tech.html":35};
+const MINUTES={"01-what-is-a-computer.html":10,"05-media.html":25,"06-operating-systems.html":55,"07-algorithms.html":35,"08-programming.html":30,"09-data-structures.html":25,"10-programming-2.html":25,"11-json.html":25,"12-networks.html":25,"13-web.html":20,"14-databases.html":30,"15-cloud.html":25,"16-security.html":55,"17-software-dev.html":25,"18-data-analysis.html":35,"19-ai-ml.html":25,"20-big-ideas.html":25,"21-society.html":30,"advanced-sql.html":20,"analyzing-algorithms.html":20,"apps-talk.html":30,"arduino.html":20,"assembly.html":20,"attacks.html":25,"backend.html":25,"bell-curve.html":25,"binary-and-logic.html":25,"building-with-ai.html":25,"calculus.html":20,"careful-machine-learning.html":20,"coding-setup.html":25,"computational-thinking.html":20,"containers.html":20,"counting-and-chance.html":25,"cryptography.html":20,"data-engineering.html":25,"data-structures-2.html":15,"database-design.html":15,"database-theory.html":15,"databases-at-scale.html":20,"debugging.html":20,"decision-trees.html":20,"defending.html":20,"designing-for-people.html":30,"distributed-systems.html":25,"eigenvectors.html":20,"electricity.html":20,"electronics.html":20,"email-live.html":20,"file-systems.html":25,"games.html":25,"gates-to-cpu.html":40,"git-together.html":20,"graph-theory.html":20,"graphics.html":25,"hard-problems.html":20,"health.html":25,"how-languages-work.html":20,"information-theory.html":25,"inside-the-box.html":20,"kinds-of-database.html":25,"language-models.html":20,"libraries.html":25,"linear-algebra.html":20,"linux.html":20,"looking-after.html":25,"machines-and-languages.html":20,"maps.html":25,"maths-you-use.html":20,"mobile-apps.html":20,"money.html":25,"more-graph-algorithms.html":15,"networks-in-depth.html":25,"neural-networks.html":15,"one-tap.html":10,"pick-a-language.html":20,"plan-and-play.html":25,"privacy.html":20,"problem-patterns.html":20,"processors.html":35,"program-memory.html":20,"programming-practice.html":90,"project-api.html":90,"project-database.html":90,"project-distributed.html":90,"project-expenses.html":90,"project-health-data.html":90,"project-model.html":90,"project-search.html":90,"proof.html":25,"proving.html":20,"quantum.html":20,"regex.html":15,"right-and-wrong.html":25,"robots.html":25,"running-ai.html":25,"running-well.html":25,"search-engines.html":15,"secure-code.html":25,"signals.html":20,"simulation.html":20,"software-architecture.html":25,"statistics.html":20,"supercomputers.html":25,"system-design.html":20,"tap-pay.html":20,"tech-at-work.html":25,"terminal.html":25,"threads-and-locks.html":20,"training-models.html":20,"types-compilers-memory.html":20,"under-load.html":25,"vpn-and-proxies.html":20,"ways-to-program.html":30,"who-can-do-what.html":20,"wireless.html":20,"working-in-tech.html":40};
 /* Suggestions on the home page. Nothing depends on them: every lesson can be opened at any time. */
 const ROUTES=[
  {key:"start",name:"The basics",why:"Five short lessons with ideas that many other lessons use.",files:["01-what-is-a-computer.html","binary-and-logic.html","computational-thinking.html","08-programming.html","12-networks.html"]},
@@ -194,6 +199,7 @@ const PRINTS={"01-what-is-a-computer.html":["1805438186"],
  "database-theory.html":["2061993533"],
  "databases-at-scale.html":["515991407","2023230747"],
  "debugging.html":["-2144889906","1542005569"],
+ "decision-trees.html":["304682043"],
  "defending.html":["-1367539706","2037579547"],
  "designing-for-people.html":["148999110"],
  "distributed-systems.html":["-1974714979"],
@@ -201,8 +207,10 @@ const PRINTS={"01-what-is-a-computer.html":["1805438186"],
  "electricity.html":["-141171256","1461324675"],
  "electronics.html":["1047996731","-597411054"],
  "email-live.html":["-208444758","-1078879092"],
+ "file-systems.html":["1056789155"],
  "games.html":["1428511644","845359451"],
  "gates-to-cpu.html":["1875296955","46131091"],
+ "git-together.html":["-1283840511"],
  "graph-theory.html":["-400106988","1682740641"],
  "graphics.html":["1197843290"],
  "hard-problems.html":["-1242468562"],
@@ -225,6 +233,7 @@ const PRINTS={"01-what-is-a-computer.html":["1805438186"],
  "networks-in-depth.html":["-677090572","-163358925"],
  "neural-networks.html":["-1053158408","-826883976"],
  "one-tap.html":["-404867199"],
+ "pick-a-language.html":["1876147669"],
  "plan-and-play.html":["678480951"],
  "privacy.html":["-921832123","-593490082"],
  "problem-patterns.html":["289091961","254436970"],
@@ -260,6 +269,7 @@ const PRINTS={"01-what-is-a-computer.html":["1805438186"],
  "threads-and-locks.html":["-1189437390"],
  "training-models.html":["1038036809","534650704"],
  "types-compilers-memory.html":["1793864812"],
+ "under-load.html":["-698796201"],
  "vpn-and-proxies.html":["-466935780","-1395590657"],
  "ways-to-program.html":["-1984133059"],
  "who-can-do-what.html":["1630448937","1579641812"],
@@ -453,6 +463,7 @@ const AGING={"16-security.html":[["2028-12","2026-12","Broken access control is 
  "building-with-ai.html":[["2027-06","2026-12","MCP is an open standard for connecting AI apps to data and tools","https://modelcontextprotocol.io/specification/latest"]],
  "coding-setup.html":[["2027-12","2026-12","VS Code needs Python and the Python extension","https://code.visualstudio.com/docs/python/python-tutorial"]],
  "cryptography.html":[["2027-03","2026-12","Website certificates shrink from 398 to 47 days by March 2029","https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/"],["2027-08","2026-12","NIST published its first quantum-safe standards in August 2024","https://csrc.nist.gov/projects/post-quantum-cryptography"]],
+ "decision-trees.html":[["2027-12","2026-12","Trees beat neural networks on medium-sized tables in 2022, and newer networks are catching up","https://pubmed.ncbi.nlm.nih.gov/39780007/"]],
  "defending.html":[["2027-12","2026-12","After a ransomware attack, isolate the affected computers first","https://www.cisa.gov/stopransomware/ive-been-hit-ransomware"]],
  "hard-problems.html":[["2027-12","2026-12","P versus NP is unsolved, with a $1 million prize","https://www.claymath.org/millennium-problems"]],
  "health.html":[["2027-06","2026-12","US rules for medical software depend on its purpose and risk","https://www.fda.gov/medical-devices/digital-health/mobile-medical-applications"],["2027-12","2026-12","Normal fasting blood sugar is 99 mg/dL or below","https://www.cdc.gov/diabetes/diabetes-testing/index.html"]],

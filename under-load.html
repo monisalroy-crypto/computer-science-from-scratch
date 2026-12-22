@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing under load and finding the slow part</title>
+<meta name="claude:search" content="Part of a beginner computer science course: an optional practical lesson. Send pretend crowds to a server, find out which test shows which fault, read a flame graph, and measure whether a repair really helped.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.panel svg{width:100%;height:auto;display:block;max-width:520px;margin-inline:auto}
+.lab{display:block;font-weight:600;margin:14px 0 6px}
+.flame{display:grid;gap:4px}.flame div{position:relative;height:46px}.flame button{position:absolute;top:0;bottom:0;padding:2px 4px;min-width:0;min-height:0;height:46px;border-radius:6px;font-size:14px;line-height:1.15;overflow:hidden;background:var(--g);color:var(--ink);border:1.5px solid var(--edge)}.flame button.on{background:var(--hi);color:#15161c}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="optional">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Testing under load and finding the slow part</h1>
+<p>On your computer, the shop works perfectly. Then the sale starts, 5,000 people arrive at once, and it falls over. This lesson shows how to find that out before the customers do, and how to find the part that's to blame.</p>
+<p>It's optional. No other lesson depends on it. It builds on <a href="running-well.html">Running software well</a>.</p>
+<div class="lvs"><a href="#crowd">Beginner</a><a href="#fair">Intermediate</a><a href="#better">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 10px">Two different questions</p><p style="margin:0 0 10px"><b>Load test:</b> how many people can it carry, and what happens after that?</p><p style="margin:0"><b>Profiling:</b> where does the time go?</p></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#crowd">One or a thousand</a><a href="#kinds">Five tests</a><a href="#fair">A fair test</a><a href="#flame">Where time goes</a><a href="#suspects">The usual suspects</a><a href="#better">Is it really faster?</a><a href="#routine">The routine</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="crowd"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Why fine for one isn't fine for a thousand</h2>
+<p>One person at the only checkout pays at once. With thirty in line, the last one waits half an hour, though the cashier works just as fast as before. Computers have the same lines: for the processor, for the database, for the disk.</p>
+<p>There's a simple rule about any line. It holds in the long run, as long as the line doesn't keep growing. It's called <a class="term" href="#words" data-g="little">Little's law</a>:</p>
+<p style="font-weight:700;font-size:20px">people inside = people arriving per second × seconds each one stays</p>
+<div class="two">
+<div class="ctl"><label>Requests per second: <span id="liA"></span><input type="range" id="liR" min="1" max="200" value="40"></label><label>Time for each request: <span id="liB"></span><input type="range" id="liT" min="1" max="40" value="5"></label></div>
+<div class="panel"><p class="msg" id="liM" aria-live="polite" style="margin:0"></p></div>
+</div>
+<p style="margin-top:16px">Here's the trap. If the database gets slower, each request stays longer. So more of them are inside at once, and they all want the database. That makes it slower still. A small delay can turn into a total standstill.</p>
+</div></section>
+
+<section class="band" id="kinds"><div class="in">
+<h2>Five tests, five kinds of trouble</h2>
+<p>A <a class="term" href="#words" data-g="load">load test</a> sends pretend visitors and watches what happens. Each kind of test sends them in a different way. Five servers are waiting here. One is healthy, and four have a hidden fault. Which test finds which fault?</p>
+<p class="lab" id="kiL1">The test</p><div class="row" role="group" aria-labelledby="kiL1" id="kiT"></div>
+<p class="lab" id="kiL2">The server</p><div class="row" role="group" aria-labelledby="kiL2" id="kiS"></div>
+<div class="panel" style="margin-top:14px"><svg id="kiG" viewBox="0 0 480 250" role="img"></svg><p class="muted" style="margin:8px 0 0">Solid line: waiting time. Dashed line: visitors. Red bars: requests that failed.</p></div>
+<p class="msg" id="kiM" aria-live="polite" style="margin-top:12px"></p>
+<div class="row"><button type="button" class="primary" id="kiW">What's wrong with this server?</button></div>
+<p class="msg" id="kiA" aria-live="polite" style="margin-top:12px"></p>
+</div></section>
+
+<section class="band pale" id="fair"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>A test that doesn't fool you</h2>
+<p>It's easy to get a lovely number that means nothing. Check these first:</p>
+<div class="cards">
+<div class="card"><h3>Say what "good" is</h3><p>Before you start: "At 200 requests per second, 95 of 100 take less than half a second, and fewer than 1 in 1,000 fail."</p></div>
+<div class="card"><h3>Use data of real size</h3><p>A search through 50 products is always fast. Your customers have 500,000.</p></div>
+<div class="card"><h3>Behave like people</h3><p>Real visitors look at different pages and pause to read. A thousand calls for the same page mostly test the <a href="system-design.html#cache">cache</a>.</p></div>
+<div class="card"><h3>Test from another computer</h3><p>If one machine is both crowd and server, they fight over the same processor.</p></div>
+</div>
+<div class="note" style="margin-top:16px"><p><b>Only test what's yours.</b> Sending a crowd to somebody else's site can knock it over. Without permission, that's an attack, and in many countries a crime. Ask your cloud company about its rules too.</p></div>
+<h3 style="margin-top:26px">The polite tester problem</h3>
+<p>Many simple tools work like this: send a request, wait for the answer, send the next. If the server gets stuck for 10 seconds, the tool waits too, and notes <b>one</b> slow request. Real people don't wait their turn. They keep arriving, and all of them are stuck. So the result looks far better than the truth. Experts call it <a class="term" href="#words" data-g="co">coordinated omission</a>.</p>
+<div class="two">
+<div>
+<div class="ctl"><label>The server freezes for: <span id="coV"></span><input type="range" id="coR" min="0" max="20" value="10"></label></div>
+<p class="muted">A test of 100 seconds. People arrive 10 times per second, and an answer normally takes 0.1 seconds.</p>
+</div>
+<div class="panel"><div class="bars" id="coB"></div><p class="msg" id="coM" aria-live="polite" style="margin-top:12px"></p></div>
+</div>
+<p style="margin-top:16px">Look for a tool that can send at a fixed rate, no matter how slowly the server answers.</p>
+</div></section>
+
+<section class="band" id="flame"><div class="in">
+<h2>Where does the time go?</h2>
+<p>The page with your orders takes 840 milliseconds. Guessing which part is slow goes wrong surprisingly often. A <a class="term" href="#words" data-g="prof">profiler</a> looks inside the running program many times a second and writes down what it's doing. The result is often drawn as a <a class="term" href="#words" data-g="flame">flame graph</a>. The wider a block, the more time. Here, a block sits under the one that called it. Many tools draw it the other way up. From left to right isn't the order in time.</p>
+<p>One catch: many profilers count only the time when the processor is working. To see time spent waiting for a database, as here, choose one that counts waiting too.</p>
+<div class="panel"><div class="flame" id="flS" role="group" aria-label="Flame graph. Choose a block."></div></div>
+<p class="msg" id="flM" aria-live="polite" style="margin-top:12px"></p>
+<p>Two numbers matter for each block. The <b>total</b> time includes everything it called. The <b>own</b> time is what it did itself. "Load orders" looks terrible, but it hardly does anything itself. It's waiting for a block below it. That's the one to look at.</p>
+</div></section>
+
+<section class="band pale" id="suspects"><div class="in">
+<h2>The usual suspects</h2>
+<div class="two">
+<div>
+<p>The slow block above is a classic. The program asks for the list of orders. Then, for <b>each</b> order, it asks the database again: "Who's the customer?" That's called the <a class="term" href="#words" data-g="n1">N+1 problem</a>.</p>
+<div class="ctl"><label>Orders on the page: <span id="n1V"></span><input type="range" id="n1R" min="0" max="5" value="3"></label></div>
+</div>
+<div class="panel"><div class="bars" id="n1B"></div><p class="msg" id="n1M" aria-live="polite" style="margin-top:12px"></p></div>
+</div>
+<p style="margin-top:16px">Each question is quick. It's the trips back and forth that add up. Asking for all customers in one go, with a <a href="advanced-sql.html">join</a>, takes one trip. On the developer's computer, with 3 test orders, nobody notices.</p>
+<table class="stack"><thead><tr><th>What you see</th><th>Often the reason</th><th>Often the repair</th></tr></thead><tbody>
+<tr><td>Hundreds of tiny database calls</td><td>A question inside a loop</td><td>Ask once for all of them</td></tr>
+<tr><td>One slow database call</td><td>It reads the whole table</td><td>An <a href="14-databases.html">index</a></td></tr>
+<tr><td>Fine with 100 things, terrible with 10,000</td><td>A loop inside a loop</td><td>A better method. See <a href="07-algorithms.html">Algorithms</a></td></tr>
+<tr><td>The processor is idle, but everything waits</td><td>A <a href="threads-and-locks.html">lock</a>, or another service</td><td>Hold the lock for less time, or don't wait</td></tr>
+<tr><td>Short freezes now and then</td><td>Memory is being <a href="program-memory.html">tidied up</a></td><td>Create fewer short-lived things</td></tr>
+<tr><td>Memory only ever goes up</td><td>Something is kept and never let go</td><td>Find who still holds it</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="better"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Is it really faster, or was that luck?</h2>
+<div class="two">
+<div>
+<p>You've repaired something. Before: 100 milliseconds. Now it should be 97. But no two runs take exactly the same time. Other programs run, the processor changes its speed, a cache is full or empty.</p>
+<p>So measure. Is one run of each enough?</p>
+<div class="ctl"><label>Runs of each version: <span id="abV"></span><input type="range" id="abR" min="0" max="5" value="0"></label></div>
+<div class="row" style="margin-top:12px"><button type="button" class="primary" id="abB">Measure both</button></div>
+</div>
+<div class="panel"><svg id="abS" viewBox="0 0 340 170" role="img"></svg><p class="msg" id="abM" aria-live="polite" style="margin-top:12px"></p></div>
+</div>
+<p style="margin-top:16px"><b>The math:</b> the average of n runs wobbles √n times less than a single run. So four times as many runs only halve the wobble. To see a 3% gain through a wobble of 8%, you need many dozens of runs. <a href="statistics.html">Statistics for computing</a> explains why.</p>
+<h3 style="margin-top:26px">How far can it go?</h3>
+<p>Say you carry one job on more and more processors. The part that can't be shared limits you: that's Amdahl's law, from <a href="supercomputers.html">Supercomputers</a>. In real systems it's worse. The helpers also have to agree with each other, and that work grows with each pair. So the curve can go up, flatten, and then come <b>down</b> again: with more servers, the whole gets slower. Only a test shows you where your peak is.</p>
+</div></section>
+
+<section class="band pale" id="routine"><div class="in">
+<h2>The routine, and one for your own code</h2>
+<ol>
+<li><b>Set a goal.</b> Without one, you'll never know when to stop.</li>
+<li><b>Measure.</b> Write the number down, with the date and the version.</li>
+<li><b>Find the widest block.</b> Don't guess.</li>
+<li><b>Change one thing.</b> With two changes, you won't know which one helped.</li>
+<li><b>Measure again, in the same way.</b> If it didn't help, take the change out. It only made the code harder to read.</li>
+<li><b>Good enough? Stop.</b> Fast code that nobody understands is expensive too.</li>
+</ol>
+<h3 style="margin-top:26px">Try it in Python</h3>
+<p>Both functions find the names that two lists share. This program counts the steps, so the result is the same on every computer. Double the size and watch what happens.</p>
+<div id="pyE"></div>
+<p style="margin-top:16px">On your own computer, <code>python -m cProfile my_program.py</code> shows how often each function was called and how long it took.</p>
+<p><b>How it links to the rest:</b> planning for a crowd is in <a href="system-design.html">System design</a>. Counting steps is in <a href="analyzing-algorithms.html">Analyzing algorithms</a>. How computers really share out the work is in <a href="06-operating-systems.html">Operating systems</a>.</p>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Little&#x27;s law, and when it holds.<span><a href="https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf">Little&#x27;s Law as Viewed on Its 50th Anniversary</a>, John Little, 2011.</span></li><li>Coordinated omission, and testing at a fixed rate.<span><a href="https://raw.githubusercontent.com/giltene/wrk2/master/README.md">wrk2</a>, Gil Tene.</span></li><li>What the width of a block in a flame graph means.<span><a href="https://www.brendangregg.com/flamegraphs.html">Flame Graphs</a>, Brendan Gregg.</span></li></ul>
+<div class="srckeep"><p class="src">The servers, the page and all times are invented, and the demos are simplified models that run on your device. Little's law: <a href="https://doi.org/10.1287/opre.9.3.383">Little, 1961</a>. Flame graphs: <a href="https://www.brendangregg.com/flamegraphs.html">Brendan Gregg</a>.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"under-load.html",
+gl:[
+["load","Load test","Sending many pretend visitors to see how a system copes.","Filling a boat with sandbags before people get on.","200 requests per second for 30 minutes"],
+["little","Little's law","How many are inside = how many arrive per second × how long each one stays.","60 guests an hour who each stay 2 hours: 120 guests in the café.","40 per second × 0.5 seconds = 20"],
+["co","Coordinated omission","A test that waits together with the server, and so misses most of the slow answers.","Asking only the people who got in how long the line was.","\"Average 0.2 seconds\", while users waited 10"],
+["prof","Profiler","A tool that shows where a program spends its time.","A fitness watch for code.","cProfile for Python"],
+["flame","Flame graph","A picture of a profile. The wider the block, the more time it took.","A map of your day, where wide means long.","Look for wide blocks with nothing below them"],
+["n1","N+1 problem","One question for the list, then one more for each thing on it.","Going to the store once for every egg.","100 orders: 101 trips to the database"],
+["bott","Bottleneck","The one part that limits everything else.","The narrow neck of a bottle.","A database that only manages 50 calls a second"]
+],
+quiz:[
+["40 requests arrive per second, and each takes half a second. About how many are inside at once?",["20","40","80","0.5"],0,"40 × 0.5 = 20. That's Little's law."],
+["A server works well for an hour, but crashes after two days. Which test would have shown it?",["A quick check with one visitor","A spike of one minute","A long test at normal traffic","No test can"],2,"Such a soak test finds slow leaks."],
+["A site handles 200 requests per second, if they grow slowly. When 200 come at once, it fails. Which test finds that?",["A spike test","A unit test","A long, calm test","A test with one visitor"],0,"Extra servers need time to start."],
+["May you load test a friend's website to surprise them?",["Yes, it's a favor","Yes, but only at night","Only with fewer than 5,000 visitors","No, not without permission"],3,"It could knock the site over. Without permission, that's an attack."],
+["Your tool waits for each answer before it sends the next request. Why can that mislead you?",["It uses too much power","When the server is stuck, the tool stops asking, so it misses most of the waiting","It's too fast for the server","It only works with Python"],1,"Real visitors keep coming."],
+["A block in a flame graph is wide, but nearly all its time is in the blocks below it. Where do you look?",["At that block's own code","At the narrowest block","At the wide block below it","Nowhere, it's fine"],2,"The upper one is only waiting."],
+["A page with 100 orders makes 101 trips to the database. What's the usual repair?",["Buy a faster server","Ask for everything in one or two questions","Show fewer colors","Restart the database"],1,"The trips cost the time, not the questions themselves."],
+["You measured once before and once after. The new version was 3% faster. What do you know?",["Not much, it may be luck","It's exactly 3% faster","It's 3 times as fast","The old one was broken"],0,"Runs differ by themselves. Measure many times, and compare."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,esc}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})},on=(id,i)=>[...$(id).children].forEach((b,k)=>b.classList.toggle("on",k==i)),fmt=n=>n.toLocaleString("en-US");
+const T=(x,y,t,a="middle")=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="14" font-weight="600" fill="currentColor">${t}</text>`,bars=(id,L)=>$(id).innerHTML=L.map(([n,w,t])=>`<div class="bar"><b>${n}</b><div class="track"><div class="fill" style="width:${Math.min(100,w)}%"></div><em>${t}</em></div></div>`).join("");
+function little(){const a=+$("liR").value,t=+$("liT").value/10,n=a*t;$("liA").textContent=a;$("liB").textContent=t.toFixed(1)+" seconds";$("liM").innerHTML=`${a} × ${t.toFixed(1)} = <b>${fmt(Math.round(n*10)/10)} requests inside at once</b>. ${n>100?'<span class="no">Suppose the server has room for 100.</span> The others wait outside, or are turned away.':"If the server has room for 100, that's fine. Now make each request slower."}`}
+["liR","liT"].forEach(i=>$(i).addEventListener("input",little));
+/* five tests against five servers. A line that fills when more arrives than the server can finish */
+const N=240,KT=[["Smoke test: a few visitors",2,"minutes",()=>1,"Is anything on fire? Run it first, because it takes no time."],["Load test: the normal crowd",60,"minutes",x=>x<.1?300*x:30,"The traffic you expect on a busy day."],["Stress test: more and more",60,"minutes",x=>100*x,"Keep adding until it breaks. You want to know where, and how."],["Spike test: all at once",20,"minutes",x=>x>.3&&x<.55?70:10,"The sale starts, or a famous person shares your link."],["Soak test: for two days",48,"hours",()=>30,"Normal traffic, but for a very long time."]];
+const KS=["Server A","Server B","Server C","Server D","Server E"],WH=["<b>Nothing: it's healthy.</b> Add helpers and it grows to 80 requests per second. The stress test still breaks it at the end, as it breaks every server. That's its limit, not a fault.","<b>A wrong password for the database.</b> Every single request fails. The smoke test shows it in two minutes. It would be a shame to find out after an hour.","<b>Too small.</b> It can only finish 22 requests per second, and the normal crowd is 30. The smoke test looks perfect. The load test shows it.","<b>It leaks memory.</b> Each request leaves a little behind, and it gets slower and slower. After an hour you see nothing. After a day it's stuck. Only the soak test finds it.","<b>Its helpers start too slowly.</b> It can grow just as large as server A, but takes minutes instead of seconds. When the crowd grows slowly, that's fine. The spike test catches it."];
+function run(t,k){const [,len,unit,f]=KT[t],sec=len*(unit=="hours"?3600:60),dt=sec/N/20;let q=0,cap=k==2?22:40,done=0;const R=[],E=[],L=[];let bad=0,all=0;
+ for(let i=0;i<N;i++){let r=0,e=0;for(let j=0;j<20;j++){const lam=f((i+j/20)/N);if(k!=2){const want=Math.min(80,Math.max(40,lam*1.35)),rate=k==4?.06:3;cap=want>cap?Math.min(want,cap+rate*dt):want}
+   const mu=k==3?cap/(1+done/6e6):cap,u=Math.min(.97,lam/mu),room=mu*8,ns=q+(lam-mu)*dt;let lost=0;q=Math.max(0,ns);if(q>room){lost=Math.min(1,(lam-mu)/lam);q=room}done+=Math.min(lam,mu)*dt;const w=.12*(mu<cap?cap/mu:1)/(1-u*.9)+q/mu;r+=w/20;e+=(k==1?1:lost)/20}
+  R.push(k==1?.02:r);E.push(e);L.push(f((i+.5)/N));bad+=e*L[i];all+=L[i]}return{R,E,L,bad:bad/all*100,len,unit}}window.LOAD={run,KT};
+let kt=0,ks=0;function kinds(){on("kiT",kt);on("kiS",ks);$("kiA").innerHTML="";const r=run(kt,ks),X=i=>44+i*420/(N-1),Y=v=>220-Math.min(9,v)*20,YL=v=>220-v*1.8,ln=(A,y,c,x)=>`<path d="${A.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+y(v).toFixed(1)).join("")}" fill="none" stroke="${c}" stroke-width="3" ${x||""}/>`;let ar="";r.E.forEach((e,i)=>{if(e>.02)ar+=`<rect x="${X(i)}" y="${(220-190*Math.min(1,e)).toFixed(1)}" width="2" height="${(190*Math.min(1,e)).toFixed(1)}" fill="var(--bad)" fill-opacity=".5"/>`});
+ $("kiG").innerHTML=ar+`<path d="M44 30V220H464" fill="none" stroke="currentColor"/>`+ln(r.L,YL,"var(--soft)",'stroke-dasharray="6 5"')+ln(r.R,Y,"var(--blue)")+T(38,225,"0","end")+T(38,125,"5 s","end")+T(44,240,"start","start")+T(464,240,`${r.len} ${r.unit}`,"end");const mx=Math.max(...r.R),i=r.E.findIndex(e=>e>.02),g=i=>{const v=i/N*r.len;return v<1?"at once":`after ${Math.round(v)} ${r.unit}`};$("kiG").setAttribute("aria-label",`Longest wait ${mx.toFixed(1)} seconds. ${r.bad.toFixed(0)} percent of requests failed.`);
+ $("kiM").innerHTML=`${KT[kt][4]}<br>${ks==1?'<span class="no">Every request fails.</span> It "answers" very fast, but only with an error.':i>=0?`<span class="no">Trouble ${g(i)}</span>, at ${Math.round(r.L[i])} requests per second. In all, ${r.bad.toFixed(0)}% failed.`:mx>1?`<span class="no">Slow.</span> At worst, people wait ${mx.toFixed(1)} seconds. Nothing failed.`:`<span class="ok">All good.</span> The longest wait is ${mx.toFixed(1)} seconds.`}`}
+btns("kiT",KT.map(k=>k[0]),i=>{kt=i;kinds()});btns("kiS",KS,i=>{ks=i;kinds()});$("kiW").addEventListener("click",()=>{$("kiA").innerHTML=WH[ks]});
+/* a polite tester against people who keep arriving */
+function polite(){const f=+$("coR").value;$("coV").textContent=f+" second"+(f==1?"":"s");const A=[],P=[];for(let i=0;i<1000;i++){const t=(i+.5)/10;A.push(t>=40&&t<40+f?40+f-t+.1:.1)}let t=0;while(t<100){const w=t>=40&&t<40+f?40+f-t+.1:.1;P.push(w);t+=w}const pc=(L,q)=>{const s=[...L].sort((a,b)=>a-b);return s[Math.min(s.length-1,Math.ceil(q*s.length)-1)]},a=pc(A,.95),p=pc(P,.95);
+ bars("coB",[["The tool says",p*5,`p95: ${p.toFixed(1)} s`],["People feel",a*5,`p95: ${a.toFixed(1)} s`]]);$("coM").innerHTML=f==0?"Without a freeze, both agree.":`The tool noted ${P.filter(x=>x>.15).length} slow request out of ${P.length}. Of the people, <b>${A.filter(x=>x>.15).length} of 1,000</b> had to wait.`}
+$("coR").addEventListener("input",polite);
+/* flame graph: name, start, width, own time, comment */
+const FL=[[["Show orders page",0,840,20]],[["Check login",0,70,70],["Load orders",70,570,20],["Build page",640,180,70]],[["Get list",70,70,70],["Get customer, 80 times",140,480,480],["Format dates",640,110,110]]],FT={"Show orders page":"Everything is inside this one. It tells you only how long the whole takes.","Check login":"Even at zero, you'd save 70 of 840. Nobody would notice.","Load orders":"Wide, but it does almost nothing itself. Look below it.","Build page":"Some of it is its own work, more is in the dates.","Get list":"One call to the database, 70 milliseconds. Fine.","Get customer, 80 times":"Here it is: 80 trips of about 6 milliseconds each. The next section shows the repair.","Format dates":"110 milliseconds just for dates is odd. A good second step."};
+$("flS").innerHTML=FL.map(r=>`<div>${r.map(([n,x,w])=>`<button type="button" data-n="${n}" aria-label="${n}, ${w} milliseconds" style="left:${x/8.4}%;width:${w/8.4}%">${w>130?n:""}</button>`).join("")}</div>`).join("");
+function flame(n){const [,,w,o]=FL.flat().find(x=>x[0]==n);$("flS").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.n==n));$("flM").innerHTML=`<b>${n}.</b> Total ${w} ms, own ${o} ms. If its own work took no time at all, the page would take <b>${840-o} ms</b>. ${FT[n]}`}
+$("flS").addEventListener("click",e=>{const b=e.target.closest("button");if(b)flame(b.dataset.n)});
+const NN=[3,10,30,80,300,1000];function n1(){const n=NN[+$("n1R").value],a=(n+1)*6,b=2*6+n*.02,s=v=>v>=1000?(v/1000).toFixed(1)+" s":Math.round(v)+" ms";$("n1V").textContent=fmt(n);bars("n1B",[["One by one",a/6006*100,`${fmt(n+1)} trips, ${s(a)}`],["All at once",b/6006*100,`2 trips, ${s(b)}`]]);$("n1M").textContent=n<=10?"With test data, you'd never notice.":n>=300?"Same code, same server. Only the data has grown.":"Now it's the slowest thing on the page."}
+$("n1R").addEventListener("input",n1);
+/* two versions, 100 and 97 ms, with noise of 8 */
+const AB=[1,3,10,30,100,300],G=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random()),mean=(m,n)=>{let s=0;for(let i=0;i<n;i++)s+=m+8*G();return s/n};
+function ab(){const n=AB[+$("abR").value],a=mean(100,n),b=mean(97,n);let w=0;for(let i=0;i<1000;i++)w+=100+8/Math.sqrt(n)*G()<97+8/Math.sqrt(n)*G();const X=v=>20+(Math.max(75,Math.min(125,v))-75)*6;$("abS").innerHTML=`<path d="M20 130H320" stroke="currentColor"/>${[80,90,100,110,120].map(v=>`<path d="M${X(v)} 130v6" stroke="currentColor"/>${T(X(v),152,v)}`).join("")}`+[[a,45,"old"],[b,95,"new"]].map(([v,y,t])=>`<path d="M${X(v-16/Math.sqrt(n))} ${y}H${X(v+16/Math.sqrt(n))}" stroke="var(--soft)" stroke-width="5"/><circle cx="${X(v)}" cy="${y}" r="8" fill="${t=="new"?"var(--hi)":"var(--blue)"}" stroke="currentColor" stroke-width="2"/>${T(X(v),y-14,`${t}: ${v.toFixed(1)} ms`)}`).join("");$("abS").setAttribute("aria-label",`Old ${a.toFixed(1)}, new ${b.toFixed(1)} milliseconds.`);
+ $("abM").innerHTML=`${b<a?"The new version looks faster.":'<span class="no">The new version looks slower, though it isn\'t.</span>'} We repeated this 1,000 times: the wrong one won <b>${w} times</b>. ${w>150?"That's not a measurement, it's a coin with a slight bend.":w>10?"Better, but don't bet on it yet.":"Now you can trust it."}`}
+$("abB").addEventListener("click",ab);$("abR").addEventListener("input",()=>{$("abV").textContent=AB[+$("abR").value];ab()});
+PY.mount($("pyE"),{code:`def slow(a, b):
+    steps = 0
+    shared = []
+    for name in a:
+        for other in b:
+            steps = steps + 1
+            if name == other:
+                shared.append(name)
+    return shared, steps
+
+def fast(a, b):
+    steps = 0
+    known = set()
+    for other in b:
+        steps = steps + 1
+        known.add(other)
+    shared = []
+    for name in a:
+        steps = steps + 1
+        if name in known:
+            shared.append(name)
+    return shared, steps
+
+for size in [10, 20, 40, 80]:
+    a = ["user" + str(i) for i in range(size)]
+    b = ["user" + str(i * 2) for i in range(size)]
+    one, s1 = slow(a, b)
+    two, s2 = fast(a, b)
+    print(size, "names:", s1, "steps or", s2, "- same answer:", one == two)`,rows:29,step:true});
+SITE.boot(()=>{$("abV").textContent=1;little();kinds();polite();flame("Load orders");n1();ab()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

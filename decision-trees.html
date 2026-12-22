@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision trees and forests</title>
+<meta name="claude:search" content="Part of a beginner computer science course: an optional practical lesson. Grow a decision tree by hand, see it learn too much, let a forest of trees vote, and add small trees that repair each other's mistakes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.panel svg{width:100%;height:auto;display:block;max-width:460px;margin-inline:auto}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;font-size:15px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="optional">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Decision trees and forests</h1>
+<p>Think of the game Twenty Questions. Each yes or no brings you closer to the answer. A decision tree plays that game with data, and it works out by itself which questions to ask.</p>
+<p>It's optional. No other lesson depends on it. It builds on <a href="training-models.html">Training and testing models</a>.</p>
+<div class="lvs"><a href="#walk">Beginner</a><a href="#mix">Intermediate</a><a href="#boost">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 10px">From one tree to many</p><p style="margin:0 0 6px"><b>One tree:</b> easy to read, easily fooled.</p><p style="margin:0 0 6px"><b>A forest:</b> many trees vote.</p><p style="margin:0"><b>Boosting:</b> each new tree repairs what the others got wrong.</p></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#walk">Read a tree</a><a href="#split">Ask one question</a><a href="#mix">How mixed is it?</a><a href="#deep">Too deep</a><a href="#forest">Ask a crowd</a><a href="#boost">Repair mistakes</a><a href="#which">When to use what</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="walk"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>A tree is a list of questions</h2>
+<div class="two">
+<div>
+<p>Is it a good day for a picnic? Start at the top and answer. Each answer sends you down one branch, until you reach a <a class="term" href="#words" data-g="leaf">leaf</a> with the verdict.</p>
+<p id="waQ" aria-live="polite" style="font-weight:600"></p>
+<div class="row"><button type="button" class="primary" id="waY">Yes</button><button type="button" id="waN">No</button><button type="button" id="waR">Start again</button></div>
+</div>
+<div class="panel"><svg id="waS" viewBox="0 0 340 240" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">That's the charm of a <a class="term" href="#words" data-g="tree">decision tree</a>: you can see why it said yes. A bank or a doctor's office can check each step. With a <a href="neural-networks.html">neural network</a>, that's much harder.</p>
+</div></section>
+
+<section class="band" id="split"><div class="in">
+<h2>Which question should come first?</h2>
+<div class="two">
+<div>
+<p>Here are 80 days. On some, people enjoyed their picnic, on others not. Choose a question that separates the two kinds as well as you can.</p>
+<div class="row" role="group" aria-label="What to ask about" id="spB"></div>
+<div class="ctl"><label>Cut at: <span id="spV"></span><input type="range" id="spR" min="1" max="39" value="8"></label></div>
+<div class="row" style="margin-top:12px"><button type="button" class="primary" id="spA">Show the best single question</button></div>
+<p class="msg" id="spM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="spS" viewBox="0 0 340 300" role="img"></svg><p class="key"><span>● a good day</span><span>× a bad day</span></p></div>
+</div>
+<p style="margin-top:16px">The computer does just what you did, but it tries every possible cut and keeps the best one. Then it does the same again on each side. That's the whole recipe.</p>
+</div></section>
+
+<section class="band pale" id="mix"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>A number for "how mixed is this group?"</h2>
+<div class="two">
+<div>
+<p>To compare cuts, the computer needs a score. A common one is <a class="term" href="#words" data-g="gini">Gini impurity</a>: take two days from the group at random, putting the first one back. How often are they of different kinds?</p>
+<div class="ctl"><label>Good days in a group of 20: <span id="giV"></span><input type="range" id="giR" min="0" max="20" value="10"></label></div>
+<p class="msg" id="giM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="giS" viewBox="0 0 340 200" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">0 means that all are alike. With two kinds, 0.5 is as mixed as it gets. The best cut is the one that leaves the two sides least mixed, with larger sides counting for more.</p>
+</div></section>
+
+<section class="band" id="deep"><div class="in">
+<h2>A tree that asks too much</h2>
+<div class="two">
+<div>
+<p>Let the tree ask more and more questions. In the end it has a private little box for every odd day. That's perfect for the 80 days it has seen. But what about 400 new ones?</p>
+<div class="ctl"><label>Questions in a row, at most: <span id="deV"></span><input type="range" id="deR" min="1" max="10" value="2"></label></div>
+<div class="bars" id="deB" style="margin-top:14px"></div>
+<p class="msg" id="deM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="deS" viewBox="0 0 340 300" role="img"></svg><p class="key"><span>shaded: the tree says "good day"</span></p></div>
+</div>
+<p style="margin-top:16px">This is <a href="19-ai-ml.html#overfit">overfitting</a>, and single trees are very prone to it. You can stop them early, or cut back branches that don't help on data they haven't seen. That's called <a class="term" href="#words" data-g="prune">pruning</a>. Or you do something cleverer.</p>
+</div></section>
+
+<section class="band pale" id="forest"><div class="in">
+<h2>Ask many trees, and let them vote</h2>
+<div class="two">
+<div>
+<p>One friend's advice may be odd. The advice of a hundred friends evens out, as long as they don't all copy each other. So each tree in a <a class="term" href="#words" data-g="forest">random forest</a> is made a little different:</p>
+<ul>
+<li>It learns from its own <b>random draw</b> of the days. Some days come twice, some not at all.</li>
+<li>At each question, it may only look at <b>some of the facts</b>, picked at random.</li>
+</ul>
+<div class="ctl"><label>Trees in the forest: <span id="foV"></span><input type="range" id="foR" min="0" max="5" value="0"></label></div>
+<p class="msg" id="foM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="foS" viewBox="0 0 340 300" role="img"></svg><p class="key"><span>the darker, the more trees say "good day"</span></p></div>
+</div>
+<p style="margin-top:16px">The odd little boxes fade, because no two trees have the same ones. Joining several models like this is called <a class="term" href="#words" data-g="ens">ensemble learning</a>. More trees don't make a forest overfit more. They only take longer.</p>
+<h3 style="margin-top:26px">The math behind the vote</h3>
+<div class="two">
+<div>
+<p>Suppose each tree is right a bit more often than a coin, and that their mistakes have nothing to do with each other. Then you can count, as in <a href="counting-and-chance.html">Counting and chance</a>, how often more than half of them are right.</p>
+<div class="ctl"><label>Each tree is right: <span id="voP"></span><input type="range" id="voR" min="40" max="80" value="60"></label></div>
+<p class="msg" id="voM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><div class="bars" id="voB"></div></div>
+</div>
+<p style="margin-top:16px">Real trees learn from the same data, so they do share some mistakes, and the vote gains less than this. That's exactly why a forest works so hard to make its trees different.</p>
+</div></section>
+
+<section class="band" id="boost"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Boosting: each tree repairs the last</h2>
+<div class="two">
+<div>
+<p>A forest grows its trees side by side. <a class="term" href="#words" data-g="boost">Boosting</a> grows them one after another. The first tiny tree makes a rough guess. The next one learns only what's still wrong, and so on. Each adds a small correction.</p>
+<p>Here every tree asks just one question. Together they follow a wave.</p>
+<div class="ctl"><label>Trees so far: <span id="boV"></span><input type="range" id="boR" min="0" max="8" value="1"></label></div>
+<div class="bars" id="boB" style="margin-top:14px"></div>
+<p class="msg" id="boM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="boS" viewBox="0 0 340 260" role="img"></svg><p class="key"><span>dashed: the true wave</span></p></div>
+</div>
+<p style="margin-top:16px">Unlike a forest, boosting can overdo it: in the end it repairs mistakes that were only noise. So stop when the score on <a href="training-models.html#split">validation data</a> no longer gets better.</p>
+</div></section>
+
+<section class="band pale" id="which"><div class="in">
+<h2>Which one should you use?</h2>
+<table class="stack"><thead><tr><th>Method</th><th>Good at</th><th>Careful</th></tr></thead><tbody>
+<tr><td>One small tree</td><td>Showing people why. Printing it on a card.</td><td>Often less accurate. A few other examples can give quite a different tree.</td></tr>
+<tr><td>Random forest</td><td>A strong first try with hardly any settings.</td><td>Nobody can read 500 trees.</td></tr>
+<tr><td>Boosted trees</td><td>Often the best scores on tables of facts.</td><td>More settings to choose. Can overfit.</td></tr>
+<tr><td>Neural network</td><td>Pictures, sound and text.</td><td>Usually wants more data and more computing.</td></tr>
+</tbody></table>
+<p style="margin-top:16px">In a large comparison from 2022, on tables of medium size with about 10,000 rows, models made of trees beat the neural networks of that time. Newer networks made for tables are catching up, and some report better results on small tables. No method wins everywhere. For every kind of problem where one does better, there's another kind where it does worse. So try a simple one first, and measure.</p>
+<div class="note"><p><b>"Which fact was the most important?"</b> Forests can list how much each fact helped. Read that with care. If two facts say nearly the same thing, they share the credit, and both can look less important than they are. And helping to predict isn't the same as being the cause.</p></div>
+<h3 style="margin-top:26px">Try it in Python</h3>
+<p>The heart of every tree: try all cuts and keep the least mixed one. Add your own days.</p>
+<div id="pyE"></div>
+<p style="margin-top:16px"><b>How it links to the rest:</b> the tree itself is one from <a href="09-data-structures.html#tree">Data structures</a>. Random draws come from <a href="bell-curve.html">Random numbers and the bell curve</a>. How to test such a model fairly is in <a href="careful-machine-learning.html">Careful machine learning</a>.</p>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Random forests don&#x27;t overfit as more trees are added.<span><a href="https://www.stat.berkeley.edu/~breiman/randomforest2001.pdf">Random Forests</a>, Leo Breiman, 2001.</span></li><li>Trees beat neural networks on medium-sized tables in 2022.<span><a href="https://arxiv.org/abs/2207.08815">Why do tree-based models still outperform deep learning on tabular data?</a>, Grinsztajn, Oyallon and Varoquaux, 2022.</span></li><li>A newer neural network reports better results on small tables.<span><a href="https://pubmed.ncbi.nlm.nih.gov/39780007/">Accurate predictions on small data with a tabular foundation model</a>, Hollmann and others, Nature, 2025. This can change. Next check due: December 2027.</span></li></ul>
+<div class="srckeep"><p class="src">All days and measurements are invented, and the demos grow real trees on your device. Random forests: <a href="https://link.springer.com/article/10.1023/A:1010933404324">Breiman, 2001</a>. Trees and neural networks on tables: <a href="https://arxiv.org/abs/2207.08815">Grinsztajn and others, 2022</a>.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"decision-trees.html",
+gl:[
+["tree","Decision tree","A model that asks one question after another until it reaches an answer.","The game Twenty Questions.","Warmer than 65°F? Then: windy?"],
+["leaf","Leaf","The end of a branch, where the tree gives its answer.","The last page of a choose-your-own-story book.","\"A good day\""],
+["gini","Gini impurity","A number for how mixed a group is. 0 means that all are alike.","How often do two socks from the drawer not match?","10 good and 10 bad days: 0.5"],
+["prune","Pruning","Cutting off branches that don't help with new data.","Trimming a hedge.","20 leaves become 5"],
+["forest","Random forest","Many different trees that vote.","Asking a hundred people, not one.","71 of 100 trees say yes"],
+["ens","Ensemble learning","Joining several models so that together they do better than one.","A choir covers for one wrong note.","Forests and boosting"],
+["boost","Boosting","Small models built one after another. Each repairs what is still wrong.","Sanding wood: each pass removes what the last one left.","50 tiny trees added up"]
+],
+quiz:[
+["How does a decision tree reach an answer?",["It asks one question after another","It takes the average of all examples","It asks the internet","It rolls dice"],0,"Each answer leads down one branch, until a leaf gives the verdict."],
+["How does the computer choose the first question?",["At random, always","A person types it in","It tries every cut and keeps the one that leaves the least mixed groups","It takes the first column"],2,"Then it repeats this on each side."],
+["A group has 20 good days and no bad ones. What's its Gini impurity?",["0","0.5","1","20"],0,"Nothing is mixed, so two random picks are never different."],
+["A very deep tree gets 100% on the days it has seen. What do you expect on new days?",["Also 100%","Always 0%","More than 100%","Fewer right answers than on the days it knows"],3,"It has learned the odd days by heart."],
+["Why does each tree in a forest get a different random draw of the data?",["To save storage","So that the trees make different mistakes, which the vote evens out","So that each tree is perfect","Because the data is secret"],1,"A hundred copies of the same tree would be no better than one."],
+["What does each new tree in boosting learn?",["The same as the first one","What's still wrong after the trees before it","Only the easy examples","A random number"],1,"That's why they're built one after another."],
+["You keep adding trees to a boosted model. What can happen?",["It starts to learn noise","Nothing can go wrong","It turns into a forest","It forgets the first tree"],0,"Watch the score on validation data, and stop when it no longer gets better."],
+["You have a table with 5,000 customers and 12 facts about each. What's a sensible first try?",["A huge neural network","A forest or boosted trees","A chatbot","No model can do that"],1,"Models made of trees are strong on tables. Compare them with a simple model too."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,esc}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})},on=(id,i)=>[...$(id).children].forEach((b,k)=>b.classList.toggle("on",k==i));
+const T=(x,y,t,a="middle",c="currentColor",w=600)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="14" font-weight="${w}" fill="${c}">${t}</text>`;
+/* walk through one tree */
+const WT={q:"Is it warmer than 65°F?",x:170,y:30,y1:{q:"Is the wind over 15 mph?",x:240,y:110,y1:{a:"Stay home: the plates fly away",s:"Stay home",x:184,y:200},n1:{a:"Go! A good day",s:"Go!",x:286,y:200}},n1:{a:"Stay home: too cold",s:"Stay home",x:60,y:110}};
+let path=[];
+function walk(){let n=WT;const seen=[n];for(const p of path){n=p?n.y1:n.n1;seen.push(n)}const hit=x=>seen.includes(x),cur=n;
+ const draw=n=>{const kids=n.q?[[n.y1,"yes"],[n.n1,"no"]]:[];const w=n.q?(n==WT?150:140):92;return kids.map(([k,l])=>`<path d="M${n.x} ${n.y+16}L${k.x} ${k.y-16}" stroke="${hit(k)?"var(--blue)":"var(--soft)"}" stroke-width="${hit(k)?4:2}"/>`+T((n.x+k.x)/2+(k.x<n.x?-22:22),(n.y+k.y)/2+4,l)+draw(k)).join("")+`<rect x="${n.x-w/2}" y="${n.y-17}" width="${w}" height="34" rx="${n.q?8:17}" fill="${n==cur?"var(--hi)":"var(--card)"}" stroke="currentColor" stroke-width="${hit(n)?2.5:1.2}"/>`+T(n.x,n.y+5,n.q?(n==WT?"warmer than 65°F?":"wind over 15 mph?"):n.s,"middle",n==cur?"#15161c":"currentColor")};
+ $("waS").innerHTML=draw(WT);$("waS").setAttribute("aria-label",`A tree with two questions and three leaves. You are at: ${n.q||n.a}.`);$("waQ").textContent=n.q||n.a+".";$("waY").disabled=$("waN").disabled=!n.q;if(!n.q&&document.activeElement===document.body)$("waR").focus({preventScroll:true})}
+$("waY").addEventListener("click",()=>{path.push(1);walk()});$("waN").addEventListener("click",()=>{path.push(0);walk()});$("waR").addEventListener("click",()=>{path=[];walk()});
+/* the days: temperature 40 to 100 °F, wind 0 to 30 mph. True rule plus some odd days */
+const rng=s=>()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const make=(n,r)=>Array.from({length:n},()=>{const a=r(),b=r(),g=((a-.62)/.3)**2+(b/.68)**2<1?1:0;return[a,b,r()<.12?1-g:g]});
+const D=make(80,rng(12)),N=make(400,rng(512));
+const gi=(a,n)=>n?2*(a/n)*(1-a/n):0,cnt=L=>L.reduce((s,d)=>s+d[2],0);
+function best(L,fs){let b=null;for(const f of fs){const S=[...L].sort((p,q)=>p[f]-q[f]),all=cnt(S);let c=0;for(let i=1;i<S.length;i++){c+=S[i-1][2];if(S[i][f]==S[i-1][f])continue;const v=(i*gi(c,i)+(S.length-i)*gi(all-c,S.length-i))/S.length;if(!b||v<b.v-1e-12)b={v,f,t:(S[i][f]+S[i-1][f])/2}}}return b}
+function grow(L,d,r){const g=cnt(L),leaf={p:g/L.length};if(!d||g==0||g==L.length)return leaf;const b=best(L,r?[r()<.5?0:1]:[0,1]);if(!b)return leaf;return{f:b.f,t:b.t,l:grow(L.filter(x=>x[b.f]<=b.t),d-1,r),r:grow(L.filter(x=>x[b.f]>b.t),d-1,r)}}
+const ask=(t,x)=>{while(t.l)t=x[t.f]<=t.t?t.l:t.r;return t.p},acc=(h,L)=>L.filter(x=>(h(x)>.5?1:0)==x[2]).length/L.length*100,leaves=t=>t.l?leaves(t.l)+leaves(t.r):1;window.TREES={D,N,grow,ask,acc,best,leaves,rng};
+const X=v=>40+v*290,Y=v=>260-v*245,deg=v=>Math.round(40+v*60),mph=v=>Math.round(v*30);
+const dots=`${D.map(([a,b,g])=>g?`<circle cx="${X(a)}" cy="${Y(b)}" r="4.5" fill="var(--blue)" stroke="var(--bg)"/>`:`<path d="M${X(a)-4} ${Y(b)-4}l8 8m0-8l-8 8" stroke="var(--ink)" stroke-width="2.2"/>`).join("")}`,axes=`<rect x="40" y="15" width="290" height="245" fill="none" stroke="var(--soft)"/>${T(40,278,"40°F","start")}${T(330,278,"100°F","end")}${T(185,294,"temperature")}${T(34,262,"0","end")}${T(34,28,"30","end")}<text transform="translate(16 140) rotate(-90)" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">wind in mph</text>`;
+let sf=0;
+function split(){const t=+$("spR").value/40;on("spB",sf);const A=D.filter(d=>d[sf]<=t),B=D.filter(d=>d[sf]>t),side=L=>{const g=cnt(L);return L.length?{g,b:L.length-g,s:g*2>L.length?"good":"bad",w:Math.min(g,L.length-g)}:{g:0,b:0,s:"nothing",w:0}},a=side(A),b=side(B),v=(A.length*gi(a.g,A.length)+B.length*gi(b.g,B.length))/80;
+ $("spV").textContent=sf?`${mph(t)} mph`:`${deg(t)}°F`;$("spS").innerHTML=(sf?`<path d="M40 ${Y(t)}H330" stroke="var(--bad)" stroke-width="4"/>`:`<path d="M${X(t)} 15V260" stroke="var(--bad)" stroke-width="4"/>`)+dots+axes;$("spS").setAttribute("aria-label",`80 days by temperature and wind, cut at ${$("spV").textContent}.`);
+ $("spM").innerHTML=`${sf?"Calmer":"Colder"} side: ${a.g} good, ${a.b} bad. ${sf?"Windier":"Warmer"} side: ${b.g} good, ${b.b} bad. If each side says what most of its days are, <b>${a.w+b.w} of 80</b> are wrong. How mixed: ${v.toFixed(3)}.`}
+btns("spB",["Temperature","Wind"],i=>{sf=i;split()});$("spR").addEventListener("input",split);
+$("spA").addEventListener("click",()=>{let b=null;for(const f of [0,1])for(let k=1;k<40;k++){const L=D.filter(d=>d[f]<=k/40),R=D.filter(d=>d[f]>k/40),v=L.length*gi(cnt(L),L.length)+R.length*gi(cnt(R),R.length);if(!b||v<b.v)b={v,f,k}}sf=b.f;$("spR").value=b.k;split();$("spM").insertAdjacentHTML("beforeend",' <span class="ok">No other cut on these sliders leaves the sides less mixed.</span>')});
+function gini(){const g=+$("giR").value,v=gi(g,20);$("giV").textContent=g;let c="";for(let i=0;i<=40;i++)c+=(i?"L":"M")+(40+i*7)+" "+(160-gi(i,40)*260).toFixed(1);
+ $("giS").innerHTML=`<path d="M40 160H320" stroke="currentColor"/><path d="${c}" fill="none" stroke="var(--blue)" stroke-width="3"/><circle cx="${40+g*14}" cy="${160-v*260}" r="8" fill="var(--hi)" stroke="currentColor" stroke-width="2"/>${T(34,165,"0","end")}${T(34,35,"0.5","end")}${T(40,182,"none good","start")}${T(320,182,"all good","end")}`;$("giS").setAttribute("aria-label",`Gini impurity is ${v.toFixed(2)}`);
+ $("giM").innerHTML=`${g} good and ${20-g} bad: impurity <b>${v.toFixed(2)}</b>. In numbers: 1 − (${g}/20)² − (${20-g}/20)². ${v==0?"Pure. Nothing left to ask.":v==.5?"As mixed as it gets.":""}`}
+$("giR").addEventListener("input",gini);
+const area=(t,x0=0,x1=1,y0=0,y1=1)=>t.l?t.f==0?area(t.l,x0,t.t,y0,y1)+area(t.r,t.t,x1,y0,y1):area(t.l,x0,x1,y0,t.t)+area(t.r,x0,x1,t.t,y1):t.p>.5?`<rect x="${X(x0)}" y="${Y(y1)}" width="${(x1-x0)*290}" height="${(y1-y0)*245}" fill="var(--hi)" fill-opacity=".55"/>`:"";
+const two=(id,a,b)=>$(id).innerHTML=[["Days it has seen",a],["400 new days",b]].map(([n,v])=>`<div class="bar"><b>${n}</b><div class="track"><div class="fill" style="width:${v}%"></div><em>${Math.round(v)}% right</em></div></div>`).join("");
+const DA=Array.from({length:10},(_,i)=>{const t=grow(D,i+1);return acc(x=>ask(t,x),N)}),BD=DA.indexOf(Math.max(...DA))+1;function deep(){const d=+$("deR").value,t=grow(D,d),a=acc(x=>ask(t,x),D),b=acc(x=>ask(t,x),N),n=leaves(t);$("deV").textContent=d;$("deS").innerHTML=area(t)+dots+axes;$("deS").setAttribute("aria-label",`The tree has ${n} leaves.`);two("deB",a,b);
+ $("deM").innerHTML=`${n} leaves. ${d==BD?'<span class="ok">The best place to stop here.</span> No other setting does better on the new days.':d<BD?"Simple, but it can't draw the whole shape yet.":'<span class="no">It has learned odd days by heart.</span> On new days they only mislead.'}`}
+$("deR").addEventListener("input",deep);
+const FN=[1,3,10,30,100,300],fr=rng(5),FT=[];
+const forest=n=>{while(FT.length<n)FT.push(grow(Array.from({length:80},()=>D[Math.floor(fr()*80)]),20,fr));const L=FT.slice(0,n);return x=>L.reduce((s,t)=>s+(ask(t,x)>.5),0)/n};window.TREES.forest=forest;
+const FULL=grow(D,20),one=acc(x=>ask(FULL,x),N);function woods(){const n=FN[+$("foR").value],h=forest(n),b=acc(h,N);let g="";for(let i=0;i<29;i++)for(let j=0;j<25;j++){const p=h([(i+.5)/29,(j+.5)/25]);if(p>.04)g+=`<rect x="${40+i*10}" y="${Y((j+1)/25)}" width="10.3" height="10.1" fill="var(--hi)" fill-opacity="${(p*.75).toFixed(2)}"/>`}
+ $("foV").textContent=n;$("foS").innerHTML=g+dots+axes;$("foS").setAttribute("aria-label",`${n} trees vote. ${Math.round(b)} percent of new days are right.`);$("foM").innerHTML=`On 400 new days, this forest gets <b>${Math.round(b)}%</b> right. One full tree that saw all 80 days gets ${Math.round(one)}%.${n==1?" One tree with a random draw is nothing special.":n>=100?" More trees hardly change it any more.":""}`}
+$("foR").addEventListener("input",woods);
+/* chance that more than half of n independent voters are right */
+const maj=(n,p)=>{let c=(1-p)**n,s=0;for(let k=0;k<=n;k++){if(k>n/2)s+=c;c=c*(n-k)/(k+1)*p/(1-p)}return s};window.TREES.maj=maj;
+function vote(){const p=+$("voR").value/100,a=[1,11,101].map(n=>[n,maj(n,p)*100]);$("voP").textContent=Math.round(p*100)+"% of the time";$("voB").innerHTML=a.map(([n,v])=>`<div class="bar"><b>${n} tree${n>1?"s":""}</b><div class="track"><div class="fill" style="width:${v}%"></div><em>${v>99.9?"over 99.9":v<.1?"under 0.1":v.toFixed(1)}% right</em></div></div>`).join("");
+ $("voM").innerHTML=p<.5?'<span class="no">Worse than a coin.</span> Now the crowd is even more surely wrong than one tree.':p==.5?"Like tossing a coin. A crowd of guessers is still guessing.":'<span class="ok">Better than a coin.</span> The larger the crowd, the more often it\'s right.'}
+$("voR").addEventListener("input",vote);
+/* boosting on a line: one-question trees that follow what is left */
+const br=rng(21),gs=()=>Math.sqrt(-2*Math.log(1-br()))*Math.cos(2*Math.PI*br()),wave=x=>Math.sin(6*x)*.8+x*.4,P=Array.from({length:50},(_,i)=>{const x=(i+.5)/50;return[x,wave(x)+gs()*.28]}),Q=Array.from({length:300},()=>{const x=br();return[x,wave(x)+gs()*.28]}),BN=[0,1,2,5,10,20,50,200,1000],ST=[];let res=P.map(p=>p[1]);
+const stump=()=>{let b=null;const tot=res.reduce((a,c)=>a+c,0);let l=0;for(let i=1;i<50;i++){l+=res[i-1];const g=l*l/i+(tot-l)**2/(50-i);if(!b||g>b.g)b={g,t:(P[i][0]+P[i-1][0])/2,a:l/i,b:(tot-l)/(50-i)}}ST.push([b.t,b.a*.3,b.b*.3]);res=res.map((r,i)=>r-(P[i][0]<=b.t?b.a:b.b)*.3)};
+const sum=(n,x)=>{let s=0;for(let i=0;i<n;i++)s+=x<=ST[i][0]?ST[i][1]:ST[i][2];return s},er=(n,L)=>Math.sqrt(L.reduce((s,[x,y])=>s+(sum(n,x)-y)**2,0)/L.length);window.TREES.er=(n,k)=>{while(ST.length<n)stump();return er(n,k?Q:P)};
+function boost(){const n=BN[+$("boR").value];while(ST.length<n)stump();const a=er(n,P),b=er(n,Q),x=v=>20+v*300,y=v=>120-v*75;$("boV").textContent=n.toLocaleString("en-US");let w="",c="";for(let i=0;i<=150;i++){const v=i/150;w+=(i?"L":"M")+x(v).toFixed(1)+" "+y(wave(v)).toFixed(1);c+=(i?"L":"M")+x(v).toFixed(1)+" "+y(sum(n,v)).toFixed(1)}
+ $("boS").innerHTML=`<path d="${w}" fill="none" stroke="var(--soft)" stroke-width="3" stroke-dasharray="6 5"/>${P.map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4.5" fill="var(--hi)" stroke="currentColor" stroke-width="1.3"/>`).join("")}<path d="${c}" fill="none" stroke="var(--blue)" stroke-width="3"/>`;$("boS").setAttribute("aria-label",`${n} small trees added up, next to 50 points on a wave.`);
+ $("boB").innerHTML=[["Seen points",a],["New points",b]].map(([m,e])=>`<div class="bar"><b>${m}</b><div class="track"><div class="fill" style="width:${e*100}%"></div><em>${e.toFixed(2)} off</em></div></div>`).join("");
+ $("boM").innerHTML=n==0?"No trees yet, so the guess is 0 everywhere.":n==1?"One question gives one step.":n<20?"The steps begin to follow the wave.":n<=50?'<span class="ok">A good place to stop.</span> The dots themselves are about 0.28 off the wave.':'<span class="no">Now it chases single dots.</span> It gets better on the points it knows, and worse on new ones.'}
+$("boR").addEventListener("input",boost);
+PY.mount($("pyE"),{code:`# (temperature, wind, was it a good day?)
+days = [(50, 5, False), (58, 20, False), (62, 8, False), (68, 6, True),
+        (70, 12, True), (72, 25, False), (75, 9, True), (78, 22, False),
+        (80, 4, True), (84, 11, True), (88, 27, False), (74, 14, True)]
+names = ["temperature", "wind"]
+
+def gini(group):
+    if not group:
+        return 0
+    good = sum(1 for day in group if day[2]) / len(group)
+    return 1 - good ** 2 - (1 - good) ** 2
+
+best = None
+for fact in [0, 1]:
+    for cut in sorted(day[fact] for day in days)[:-1]:
+        left = [day for day in days if day[fact] <= cut]
+        right = [day for day in days if day[fact] > cut]
+        mixed = (len(left) * gini(left) + len(right) * gini(right)) / len(days)
+        if best is None or mixed < best[0]:
+            best = (mixed, fact, cut)
+
+print("before any question:", round(gini(days), 3))
+print("best question:", names[best[1]], "at most", best[2], "?")
+print("after it:", round(best[0], 3))`,rows:25,step:true});
+SITE.boot(()=>{walk();split();gini();deep();woods();vote();boost()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

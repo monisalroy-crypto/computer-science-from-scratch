@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choosing a language for a real project</title>
+<meta name="claude:search" content="Part of a beginner computer science course: an optional practical lesson. Rule out languages that can't do the job, score the rest, try the risky part first, and write down why you chose.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;padding:6px 0;line-height:1.35}.sw input{width:22px;height:22px;flex:none}
+.lans{list-style:none;padding:0;margin:0;display:grid;gap:8px}.lans li{display:grid;grid-template-columns:7em 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.lans .out b{text-decoration:line-through}
+.rec{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:15px/1.6 var(--mono)}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="optional">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Choosing a language for a real project</h1>
+<p>A builder doesn't ask which tool is the best. They look at the job first. This lesson does the same for programming languages, from the first question to the note that explains your choice.</p>
+<p>It's optional. No other lesson depends on it. For a quick tip about what to learn first, see <a href="ways-to-program.html#choose">Ways to program</a>.</p>
+<div class="lvs"><a href="#ask">Beginner</a><a href="#weigh">Intermediate</a><a href="#later">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 10px">Four steps</p><p style="margin:0 0 6px">1. Cross out what can't work.</p><p style="margin:0 0 6px">2. Score what's left.</p><p style="margin:0 0 6px">3. Try the risky part.</p><p style="margin:0">4. Write down why.</p></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#ask">Ask first</a><a href="#must">Cross out</a><a href="#weigh">Score</a><a href="#same">Same job</a><a href="#try">Try it</a><a href="#later">What it costs later</a><a href="#note">Write it down</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="ask"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Look at the job, not at the language</h2>
+<p>People argue about languages for hours. Most of the answer lies in the project itself. Ask these four questions before you name any language.</p>
+<div class="cards">
+<div class="card"><h3>Where must it run?</h3><p>In a browser, on a phone, on a server, or on a chip the size of a fingernail? This alone can decide it.</p></div>
+<div class="card"><h3>What exists already?</h3><p>A good <a href="libraries.html">library</a> can save months. So can the code that the project already has.</p></div>
+<div class="card"><h3>Who will work on it?</h3><p>A language that nobody on the team knows costs weeks before the first useful line.</p></div>
+<div class="card"><h3>How long must it live?</h3><p>A script for one afternoon may be a mess. A program for ten years needs updates, and people who can read it.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="must"><div class="in">
+<h2>Cross out what can't work</h2>
+<p>Some wishes are <a class="term" href="#words" data-g="must">must-haves</a>. If a language can't meet one, no other strength makes up for it. Tick what your project needs, and watch the list.</p>
+<div class="two">
+<div class="panel"><div role="group" aria-label="Must-haves" id="muB"></div></div>
+<div class="panel"><ul class="lans" id="muL"></ul></div>
+</div>
+<p class="msg" id="muM" aria-live="polite" style="margin-top:12px"></p>
+<p class="muted">Seven common languages, and a rough picture. Nearly everything is possible with enough extra tools. The question is whether you want to depend on them.</p>
+</div></section>
+
+<section class="band pale" id="weigh"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Score the ones that are left</h2>
+<div class="two">
+<div>
+<p>A small theater wants to sell tickets online. Three languages could do it. The scores from 0 to 5 are invented for this one team. You decide what matters.</p>
+<div class="ctl" id="scW"></div>
+</div>
+<div class="panel"><div class="bars" id="scB"></div><p class="msg" id="scM" aria-live="polite" style="margin-top:14px"></p></div>
+</div>
+<p style="margin-top:16px">This is a <a class="term" href="#words" data-g="matrix">decision matrix</a>. Now turn "Speed" up to 5. A different language wins, although no language has changed. So the table doesn't decide for you. It shows what you'd have to believe for each answer to be right.</p>
+<p><b>The math:</b> multiply each score by its weight, and add up. For Python that's 5×4 + 4×4 + 3×3 + 1×2 = 47 with the first settings. Mathematicians call it a dot product. It's the same small sum that <a href="linear-algebra.html">recommends films</a> and runs inside every neural network.</p>
+<div class="note"><p><b>Watch out:</b> it's easy to turn the sliders until your favorite wins. Agree on the weights first, and only then fill in the scores.</p></div>
+</div></section>
+
+<section class="band" id="same"><div class="in">
+<h2>The same small job, four times</h2>
+<p>Add up all the orders over $10. Read the four versions. You don't need to know the languages to see what's alike.</p>
+<div class="row" role="group" aria-label="Language" id="saB"></div>
+<div class="panel" style="margin-top:14px"><pre class="rec" id="saC"></pre></div>
+<p class="msg" id="saM" aria-live="polite" style="margin-top:12px"></p>
+<p>The idea is the same everywhere: go through a list, check, add. That's why the second language is so much easier than the first.</p>
+<h3 style="margin-top:26px">What happens behind the screen</h3>
+<p>For this job, the processor only has to compare and add. The languages differ in how much happens around that. In Go, the list is a row of plain numbers in memory, 8 bytes each. The compiler has already turned the loop into a few machine instructions.</p>
+<p>In standard Python, the list holds the addresses of number objects, 24 bytes or more each on a usual computer. For every <code>+</code>, Python first follows the address, looks up what kind of thing it found, and picks the matching way to add. That's why such a loop is often dozens of times slower. It's also why Python's libraries for heavy math do their loops in C. See <a href="how-languages-work.html">How programming languages work</a> and <a href="program-memory.html">How programs use memory</a>.</p>
+</div></section>
+
+<section class="band pale" id="try"><div class="in">
+<h2>Try the risky part first</h2>
+<p>Tables can't tell you everything. Before you decide, build a <a class="term" href="#words" data-g="spike">spike</a>: a tiny version of the hardest part, in a day or two, that you throw away afterwards.</p>
+<p>Which part would you try first for the theater?</p>
+<div class="row" role="group" aria-label="What to try first" id="tyB"></div>
+<p class="msg" id="tyM" aria-live="polite" style="margin-top:12px"></p>
+</div></section>
+
+<section class="band" id="later"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>The bill comes later</h2>
+<p>Writing the first version is often the small part. A program then has to be kept alive.</p>
+<table class="stack"><thead><tr><th>Question</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>How long does each version get repairs?</td><td>Each yearly Python version gets fixes for about five years. After that, security holes stay open, so you have to move to a newer one.</td></tr>
+<tr><td>Can you find people for it?</td><td>A rare language can be a joy, until the only person who knows it leaves.</td></tr>
+<tr><td>How do you leave again?</td><td>If only one company makes the tools, it also sets the rules and the price. That's <a class="term" href="#words" data-g="lock">lock-in</a>.</td></tr>
+<tr><td>How do you test and find faults?</td><td>Good tools for tests, <a href="debugging.html">debugging</a> and updates save time every week.</td></tr>
+</tbody></table>
+<h3 style="margin-top:26px">You may need more than one</h3>
+<p>Most real systems mix. The theater might use JavaScript in the browser, Python on the server, and SQL for the <a href="14-databases.html">database</a>. But each extra language is one more thing that everybody has to learn and keep up to date. So add one only when it earns its place.</p>
+<h3 style="margin-top:26px">Should we rewrite it all?</h3>
+<p>It's tempting to start again in a newer language. But old code also holds hundreds of small repairs that nobody wrote down. It's often safer to replace one piece at a time, while the rest keeps running. <a href="software-architecture.html">Software architecture</a> shows how to cut a program into such pieces.</p>
+</div></section>
+
+<section class="band pale" id="note"><div class="in">
+<h2>Write down why</h2>
+<p>In two years, somebody will ask: "Why on earth did they use this?" A <a class="term" href="#words" data-g="adr">decision record</a> answers in half a page. This one is written from your sliders above. Change them and it changes too.</p>
+<div class="panel"><pre class="rec" id="noT" aria-live="polite"></pre></div>
+<p style="margin-top:16px">The most useful line is the last one. It says when to think again, so that nobody has to be stubborn or start a fight.</p>
+<h3 style="margin-top:26px">Try it in Python</h3>
+<p>The same scoring, in code. Put in your own project, languages and weights.</p>
+<div id="pyE"></div>
+<p style="margin-top:16px"><b>How it links to the rest:</b> what makes languages fast or strict is in <a href="how-languages-work.html">How programming languages work</a>. Weighing up choices like this comes back in <a href="system-design.html">System design</a>.</p>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Each Python version gets repairs for about five years.<span><a href="https://devguide.python.org/versions/">Status of Python versions</a>, Python Developer&#x27;s Guide.</span></li><li>Go can run on a small Arduino chip, with a special version.<span><a href="https://tinygo.org/docs/reference/microcontrollers/boards/arduino-uno/">Arduino Uno</a>, TinyGo.</span></li></ul>
+<div class="srckeep"><p class="src">The theater, its team and all scores are invented. How long Python versions are supported: <a href="https://devguide.python.org/versions/">Python Developer's Guide</a>.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"pick-a-language.html",
+gl:[
+["must","Must-have","A need so important that nothing else can make up for it.","A boat has to float. A nice color doesn't help if it sinks.","\"It has to run in a browser\""],
+["matrix","Decision matrix","A table that scores each choice on several points, with a weight for each point.","Comparing apartments by rent, size and distance to work.","Team knowledge counts 5, speed counts 1"],
+["spike","Spike","A quick, small trial that answers one risky question and is then thrown away.","Painting a test patch before you paint the whole wall.","One day to see if the payment service works with it"],
+["lock","Lock-in","When leaving a tool or company has become so hard that you stay even if you don't want to.","A printer that only takes one brand of ink.","Tools that only one company makes"],
+["adr","Decision record","A short note: what we chose, why, what else we looked at, and when to think again.","A note inside a recipe book: \"less sugar, the last one was too sweet\".","\"We chose Python because...\""],
+["wasm","WebAssembly","A format that lets programs in many languages run inside a web page.","A travel adapter for plugs.","A photo editor written in C++, in the browser"]
+],
+quiz:[
+["What should you look at first?",["Which language is the most popular","What the project needs","Which language is the newest","What your friends use"],1,"Where it runs, what exists, who works on it, and how long it must live."],
+["A language is great at nine things but can't run on the chip you have to use. What now?",["Cross it out","Take it, because nine beats one","Give it a high score","Wait a year"],0,"The chip is a must-have. Other strengths can't make up for it."],
+["You change one weight, and another language wins. What does that tell you?",["The table is broken","Languages change quickly","The choice depends on how much that point matters to you","The first winner was cheating"],2,"So talk about the weight. That's the real question."],
+["What is a spike?",["A sudden crowd of visitors","A small trial of the riskiest part","A finished first version","A kind of error"],1,"You learn what you wanted to know, and then throw it away."],
+["Which part should you try first?",["The part you're least sure about","The part that's the most fun","The color of the buttons","The easiest part"],0,"If it can't work, you want to know on day two and not in month six."],
+["A language version no longer gets repairs. What's the problem?",["The program stops at once","It gets slower every day","Nothing, old is good","New security holes stay open"],3,"It keeps running, which is why people forget to move on."],
+["Why write down why you chose?",["The law asks for it","So that people later know the reasons and can tell when they no longer hold","To prove that others were wrong","The program needs the file to run"],1,"Reasons get forgotten much faster than code."],
+["What's the risk of using five languages in a small project?",["None","The computer mixes them up","Everybody must learn and update all five","It's not allowed"],2,"A few can make sense, such as JavaScript, Python and SQL. Each one has to earn its place."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,esc}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})},on=(id,i)=>[...$(id).children].forEach((b,k)=>b.classList.toggle("on",k==i));
+/* must-haves: 2 fine, 1 only with extra tools or effort, 0 no */
+const LA=["Python","JavaScript","Java","C#","C++","Go","Rust"],MU=[
+["It must run inside a web page",[1,2,1,1,1,1,1],"in a page only through extra tools such as WebAssembly"],
+["It must fit on a chip with 32 KB of storage",[0,0,0,0,2,1,2],"on a chip only with a special small version","too big for this chip"],
+["It needs the usual tools for machine learning",[2,1,1,1,1,1,1],"fewer ready-made tools for machine learning"],
+["It must be one file that starts without installing anything",[1,1,1,2,2,2,2],"one single file only with extra tools"],
+["The team only knows Python, and it's due in three weeks",[2,0,0,0,0,0,0],"","no time to learn it"]];
+$("muB").innerHTML=MU.map((m,i)=>`<label class="sw"><input type="checkbox" data-i="${i}">${m[0]}</label>`).join("");
+function must(){const S=[...$("muB").querySelectorAll("input")].map((x,i)=>x.checked?i:-1).filter(i=>i>=0);let ok=[],ex=0;
+ $("muL").innerHTML=LA.map((l,k)=>{const no=S.filter(i=>!MU[i][1][k]),so=S.filter(i=>MU[i][1][k]==1);if(!no.length&&!so.length)ok.push(l);else if(!no.length)ex++;return `<li class="${no.length?"out":""}"><b>${l}</b><span>${no.length?'<span class="no">Out:</span> '+no.map(i=>MU[i][3]).join(", "):so.length?"Possible, but "+so.map(i=>MU[i][2]).join(", and "):S.length?'<span class="ok">Fits.</span>':"Still in."}</span></li>`}).join("");
+ $("muM").innerHTML=!S.length?"No must-haves yet, so all seven are still in.":ok.length?`Fits without extra work: <b>${ok.join(", ")}</b>.`:ex?"Nothing fits without extra work. Pick the extra work you can live with.":"Nothing is left. One of these must-haves has to go, or the project needs two languages."}
+$("muB").addEventListener("change",must);
+/* weighted scores */
+const CR=["The team knows it","Libraries for tickets and payments","Easy to keep running for years","Speed"],W=[5,4,3,1],TH=["Python","JavaScript","Go"],SC=[[4,4,3,2],[3,5,2,3],[1,3,5,5]];
+$("scW").innerHTML=CR.map((c,i)=>`<label>${c}: <span id="w${i}"></span><input type="range" id="r${i}" data-i="${i}" min="0" max="5" value="${W[i]}"></label>`).join("");
+const total=k=>SC[k].reduce((s,x,i)=>s+x*W[i],0);
+function score(){const T=TH.map((n,k)=>[n,total(k)]).sort((a,b)=>b[1]-a[1]),mx=5*W.reduce((a,b)=>a+b,0)||1,gap=T[0][1]-T[1][1];W.forEach((w,i)=>$("w"+i).textContent=["0, ignore it","1, a little","2","3, matters","4","5, matters most"][w]);
+ $("scB").innerHTML=TH.map((n,k)=>`<div class="bar"><b>${n}</b><div class="track"><div class="fill" style="width:${total(k)/mx*100}%"></div><em>${total(k)} of ${5*W.reduce((a,b)=>a+b,0)}</em></div></div>`).join("");
+ const zero=!T[0][1];$("scM").innerHTML=zero?"If nothing matters, every choice is equally good.":gap==0?`<b>${T.filter(t=>t[1]==T[0][1]).map(t=>t[0]).join(" and ")}</b> are level. The table can't help here. Try both.`:gap<=3?`<b>${T[0][0]}</b> is just ahead of ${T[1][0]}. That's too close to call from guessed scores.`:`<b>${T[0][0]}</b> is clearly ahead.`;
+ const a=TH.indexOf(T[0][0]),b=TH.indexOf(T[1][0]),top=W.reduce((m,w,i)=>w*(SC[a][i]-SC[b][i])>W[m]*(SC[a][m]-SC[b][m])?i:m,0);
+ $("noT").textContent=zero?"Give at least one point some weight first.":`Decision: the language for the ticket site\n\nWe chose: ${T[0][0]}\n\nWhy: its biggest plus over ${T[1][0]} was\n"${CR[top]}".\n${T[0][0]} got ${T[0][1]} points, ${T[1][0]} ${T[1][1]}, and ${T[2][0]} ${T[2][1]}.${gap<=3?"\nIt was close, so we tried the risky part\nin the first two.":""}\n\nWhat we give up:\n${T[0][0]=="Python"?"some speed. That's fine for a small theater.":T[0][0]=="JavaScript"?"an easy life with updates. Its libraries\nchange often.":"time. Most of the team has to learn it first."}\n\nThink again if:\n${T[0][0]=="Python"?"we sell for many theaters, and it gets slow.":T[0][0]=="JavaScript"?"updates take more than a day a month.":"nobody feels at home in it after three months."}`}
+$("scW").addEventListener("input",e=>{W[+e.target.dataset.i]=+e.target.value;score()});
+/* one job, four languages */
+const SA=[["Python",`orders = [12.5, 8, 30, 4.25]
+
+total = 0
+for amount in orders:
+    if amount > 10:
+        total += amount
+
+print(total)`,"Few signs, and the spaces at the start of a line have a meaning."],
+["JavaScript",`const orders = [12.5, 8, 30, 4.25];
+
+let total = 0;
+for (const amount of orders) {
+  if (amount > 10) {
+    total += amount;
+  }
+}
+
+console.log(total);`,"Curly brackets show what belongs together."],
+["Java",`public class Orders {
+  public static void main(String[] args) {
+    double[] orders = {12.5, 8, 30, 4.25};
+
+    double total = 0;
+    for (double amount : orders) {
+      if (amount > 10) {
+        total += amount;
+      }
+    }
+
+    System.out.println(total);
+  }
+}`,"More to write. In return, the kind of each value is written down, and checked before the program runs."],
+["Go",`package main
+
+import "fmt"
+
+func main() {
+	orders := []float64{12.5, 8, 30, 4.25}
+
+	total := 0.0
+	for _, amount := range orders {
+		if amount > 10 {
+			total += amount
+		}
+	}
+
+	fmt.Println(total)
+}`,"Types are checked as in Java, with less to write. It becomes one file that runs by itself."]];
+const same=i=>{on("saB",i);$("saC").textContent=SA[i][1].replace(/\t/g,"  ");$("saM").innerHTML=`<b>${SA[i][0]}.</b> ${SA[i][2]} The result is 42.5.`};btns("saB",SA.map(s=>s[0]),same);
+const TY=[["The page with the program for the season",'<span class="no">Not this one.</span> Every language can show a page. You\'d learn nothing new.'],["Two people buy the last seat at the same moment",'<span class="ok">Good choice.</span> It\'s hard, and it must never go wrong. Selling one seat twice would hurt. The lesson <a href="databases-at-scale.html">Databases at scale</a> shows why it\'s tricky.'],["The colors and the logo",'<span class="no">Not this one.</span> It matters, but the language makes no difference to it.']];
+const trial=i=>{on("tyB",i);$("tyM").innerHTML=TY[i][1]};btns("tyB",TY.map(t=>t[0]),trial);
+PY.mount($("pyE"),{code:`weights = {"team knows it": 5, "libraries": 4, "upkeep": 3, "speed": 1}
+
+scores = {
+    "Python":     {"team knows it": 4, "libraries": 4, "upkeep": 3, "speed": 2},
+    "JavaScript": {"team knows it": 3, "libraries": 5, "upkeep": 2, "speed": 3},
+    "Go":         {"team knows it": 1, "libraries": 3, "upkeep": 5, "speed": 5},
+}
+
+def total(language):
+    return sum(weights[p] * scores[language][p] for p in weights)
+
+for language in sorted(scores, key=total, reverse=True):
+    print(language, total(language))
+
+print()
+print("What if one point mattered most?")
+for point in weights:
+    old = weights[point]
+    weights[point] = 10
+    print(point, "->", max(scores, key=total))
+    weights[point] = old`,rows:21,step:true});
+SITE.boot(()=>{must();score();same(0)});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>
