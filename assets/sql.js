@@ -62,7 +62,7 @@ function parser(T){let p=0,tip=0;const t=()=>T[p],is=v=>(t().k=="kw"||t().k=="op
   if(eat("delete")){need("from");const n=name("a table name");return{k:"delete",n,where:eat("where")?expr():null,line}}
   for(const w of ["begin","commit","rollback"])if(eat(w)){eat("transaction");return{k:w,line}}
   bad(`A statement can't start with ${x.raw||x.v}`,"Start with SELECT, INSERT, UPDATE, DELETE or CREATE TABLE.")}
- return{all(){const o=[];while(t().k!="end"){if(eat(";"))continue;tip=0;const s=stmt();if(tip)s.tip="Comparing anything with NULL gives NULL, which means \"unknown\", so WHERE never picks the row. To ask whether a value is missing, write IS NULL or IS NOT NULL.";o.push(s);if(t().k!="end"&&!is(";"))bad(`Didn't expect ${t().k=="str"?"'"+t().v+"'":t().raw||t().v} here`,"Is a comma or a semicolon missing just before it?")}return o}}}
+ return{all(){const o=[];while(t().k!="end"){if(eat(";"))continue;tip=0;const s=stmt();if(tip)s.tip="WHERE keeps a row only when the whole condition is true. Comparing a value with NULL using signs such as = or < gives NULL, which means \"unknown\". To test for a missing value, write IS NULL or IS NOT NULL.";o.push(s);if(t().k!="end"&&!is(";"))bad(`Didn't expect ${t().k=="str"?"'"+t().v+"'":t().raw||t().v} here`,"Is a comma or a semicolon missing just before it?")}return o}}}
 
 const hasAgg=e=>!!e&&typeof e=="object"&&(e.agg||["a","b","lo","hi","el"].some(k=>Array.isArray(e[k])?e[k].some(hasAgg):hasAgg(e[k]))||(e.w||[]).some(([c,v])=>hasAgg(c)||hasAgg(v))||(e.l||[]).some(hasAgg));
 const same=(x,y)=>JSON.stringify(x,(k,v)=>k=="line"?undefined:k=="c"||k=="t"?low(String(v)):v)==JSON.stringify(y,(k,v)=>k=="line"?undefined:k=="c"||k=="t"?low(String(v)):v);
