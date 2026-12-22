@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal processing</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how computers clean up sound, pictures and measurements. You build a wave from pure tones, take it apart again, remove a hum, sharpen a picture and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}.px{image-rendering:pixelated}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.duo p{margin:0 0 6px;font-weight:600}
+.ker{display:grid;grid-template-columns:repeat(3,64px);gap:6px}.ker input{width:64px;height:48px;text-align:center;font:700 17px var(--mono);border:1.5px solid var(--edge);border-radius:8px;background:var(--card);color:var(--ink)}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="advanced">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Signal processing</h1>
+<p>Your headphones make an airplane fall silent. Your watch finds your pulse, although you're waving your arm. A doctor hears a heart murmur that nobody could hear before.</p>
+<p>In each case, there's something you want, hidden in something you don't want. Signal processing is the art of separating the two. Its most important trick is over 200 years old: <b>every wave is a mixture of simple waves.</b></p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What's a signal?</a><a href="#smooth">Smoothing</a><a href="#mix">Mix a wave</a><a href="#spec">Take it apart</a><a href="#filter">Remove the hum</a><a href="#alias">The wrong wheel</a><a href="#image">Pictures too</a><a href="#fast">A clever shortcut</a><a href="#use">Where it's used</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="what"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Anything that changes</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="signal">signal</a> is a value that changes: from moment to moment, or from place to place. Choose one.</p>
+<div class="row" id="whB"></div>
+<p class="msg" id="whM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="whD" viewBox="0 0 340 180" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="smooth"><div class="in">
+<h2>The simplest filter: ask your neighbors</h2>
+<div class="two">
+<div>
+<p>A temperature sensor trembles a bit. That's <a class="term" href="#words" data-g="noise">noise</a>. If you replace each value by the average of its neighbors, the trembling disappears. But take care: too much of it, and you also lose what's real.</p>
+<div class="ctl"><label>Number of values averaged: <span id="smV"></span><input type="range" id="smR" min="0" max="20"></label></div>
+<p class="msg" id="smM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><canvas id="smC" width="560" height="340" role="img" aria-label="Trembling values and a smooth line"></canvas></div>
+</div>
+<p style="margin-top:16px">For single wild outliers, it's better to take the <b>middle</b> value (the median) than the average. One mad value then has no effect at all.</p>
+</div></section>
+
+<section class="band pale" id="mix"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Mix your own wave</h2>
+<div class="two">
+<div>
+<p>In 1807, Joseph Fourier claimed that you can build any repeating shape out of pure waves, if you only take enough of them. Many didn't believe him. Try to build a <b>square</b>.</p>
+<div class="ctl" id="miS"></div>
+<div class="row"><button type="button" class="primary" id="miQ">Show the square</button><button type="button" id="miZ">Clear</button></div>
+<p class="msg" id="miM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><canvas id="miC" width="560" height="340" role="img" aria-label="The mixed wave"></canvas></div>
+</div>
+</div></section>
+
+<section class="band" id="spec"><div class="in">
+<h2>And back again: the prism</h2>
+<div class="two">
+<div>
+<p>A prism splits light into its colors. The <a class="term" href="#words" data-g="fourier">Fourier transform</a> does the same for any signal: it shows how much of each <a class="term" href="#words" data-g="freq">frequency</a> is in it. Here are recordings, as they'd look from a microphone. Which one is which can't be seen on the left. On the right, it's obvious.</p>
+<div class="row" id="spB"></div>
+<p class="msg" id="spM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>The wave</b></p><canvas id="spW" width="560" height="170" role="img" aria-label="The wave"></canvas><p><b>What's in it</b></p><canvas id="spF" width="560" height="190" role="img" aria-label="The frequencies"></canvas></div>
+</div>
+</div></section>
+
+<section class="band pale" id="filter"><div class="in">
+<h2>Take out what you don't want</h2>
+<div class="two">
+<div>
+<p>A recording has a hum from the wall power (50 vibrations a second in this one, which was made in Europe. In North America it would be 60) and a hiss at the top. The voice is in between. Take away what's too low and what's too high.</p>
+<div class="ctl"><label>Remove everything below: <span id="fiAV"></span><input type="range" id="fiA" min="0" max="400" step="10"></label><label>Remove everything above: <span id="fiBV"></span><input type="range" id="fiB" min="200" max="2000" step="50"></label></div>
+<p class="msg" id="fiM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><canvas id="fiC" width="560" height="220" role="img" aria-label="Frequencies, with the part that's kept"></canvas><p style="margin:14px 0 6px"><b>What you hear</b></p><canvas id="fiW" width="560" height="150" role="img" aria-label="The wave after filtering"></canvas></div>
+</div>
+</div></section>
+
+<section class="band" id="alias"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Why wheels turn backwards in films</h2>
+<div class="two">
+<div>
+<p>If you measure too rarely, a fast wave looks like a slow one. This is <a class="term" href="#words" data-g="alias">aliasing</a>. In a film, a wheel then seems to stand still, or to turn backwards. The rule: measure <b>more than twice</b> per wave.</p>
+<div class="ctl"><label>The wave really vibrates: <span id="alAV"></span><input type="range" id="alA" min="1" max="20"></label><label>Measurements a second: <span id="alBV"></span><input type="range" id="alB" min="4" max="50"></label></div>
+<p class="msg" id="alM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><canvas id="alC" width="560" height="280" role="img" aria-label="A wave and its measurements"></canvas></div>
+</div>
+</div></section>
+
+<section class="band pale" id="image"><div class="in">
+<h2>A picture is a signal as well</h2>
+<div class="two">
+<div>
+<p>In a picture, the value changes from dot to dot. A small table of nine numbers slides across it. Each dot becomes the sum of itself and its neighbors, multiplied by these numbers. This is <a class="term" href="#words" data-g="conv">convolution</a>. AI for pictures works with exactly this, except that it <b>learns</b> the numbers.</p>
+<div class="row" id="imB"></div>
+<p style="font-weight:600;margin:14px 0 6px">Or your own numbers</p>
+<div class="ker" id="imK"></div>
+<p class="msg" id="imM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel duo"><div><p>before</p><canvas id="imA" class="px" width="64" height="64" role="img" aria-label="A small house"></canvas></div><div><p>after</p><canvas id="imC" class="px" width="64" height="64" role="img" aria-label="The filtered picture"></canvas></div></div>
+</div>
+</div></section>
+
+<section class="band" id="fast"><div class="in">
+<h2>The shortcut that runs the world</h2>
+<div class="two">
+<div>
+<p>To find all the frequencies, you could compare every value with every frequency. For a second of music, that's nearly 2 billion steps. In 1965, James Cooley and John Tukey published a shortcut, the <a class="term" href="#words" data-g="fft">FFT</a>. (Carl Friedrich Gauss had already had the idea around 1805.) It splits the work in half, again and again.</p>
+<div class="ctl"><label>Number of values: <span id="faV"></span><input type="range" id="faR" min="3" max="20"></label></div>
+<p class="msg" id="faM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="faD" viewBox="0 0 340 170" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">Without this shortcut, there'd be no Wi-Fi as we know it, and no MRI pictures in a few minutes. Close relatives of it squeeze JPEG photos and MP3 music.</p>
+</div></section>
+
+<section class="band pale" id="use"><div class="in">
+<h2>Where you meet it every day</h2>
+<div class="cards">
+<div class="card"><h3>Headphones</h3><p>They play the opposite of the noise. The two waves cancel each other out.</p></div>
+<div class="card"><h3>Your pulse</h3><p>A watch shines green light on your skin, and looks for the rhythm in what comes back.</p></div>
+<div class="card"><h3>Machines</h3><p>A bearing that will break soon vibrates differently, weeks before anybody hears it.</p></div>
+<div class="card"><h3>Music recognition</h3><p>An app compares the strongest frequencies of a few seconds with millions of songs.</p></div>
+</div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">All the signals on this page are calculated in your browser. The recordings are imitations, and nothing uses your microphone.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"signals.html",
+gl:[
+["signal","Signal","A value that changes over time or from place to place.","The line on a heart monitor.","Sound, temperature, brightness"],
+["noise","Noise","What gets mixed in and that you don't want.","The chatter in a café when you're on the phone.","Hiss, trembling, dust in a photo"],
+["freq","Frequency","How often something repeats itself in a second, in hertz (Hz).","How fast you swing a jump rope.","50 Hz: the hum of European wall power"],
+["filter","Filter","Lets through what you want, and holds back the rest.","A coffee filter.","Bass and treble controls"],
+["fourier","Fourier transform","Shows which frequencies a signal consists of.","A prism for sound.","The dancing bars on a music player"],
+["fft","FFT","A very fast way to calculate the Fourier transform.","A shortcut through the forest.","Fast Fourier transform, 1965"],
+["alias","Aliasing","A fast wave looks like a slow one, because it's measured too rarely.","A wheel turning backwards in a film.","Striped shirts on television"],
+["conv","Convolution","A small table of numbers slides across a signal and mixes neighbors.","A stamp that looks at nine dots at a time.","Blurring, sharpening, finding edges"]
+],
+quiz:[
+["What does the Fourier transform show?",["The volume only","Which frequencies are in a signal","The name of the singer","The battery level"],1,"Like a prism for light."],
+["What happens if you average over far too many values?",["Nothing","The noise goes, but so does what's real","The signal gets louder","It gets more exact"],1,"Every filter is a compromise."],
+["How do noise-canceling headphones work?",["With thick wool","They play the opposite wave","They switch off the engine","They're simply louder"],1,"Up and down cancel each other out."],
+["A wave vibrates 10 times a second. How often must you measure?",["5 times a second","More than 20 times a second","Once","Exactly 10 times"],1,"More than twice per wave, or else you get aliasing."],
+["What does a small table of nine numbers do in picture processing?",["It counts the pictures","It mixes each dot with its neighbors","It stores a password","It prints"],1,"The numbers decide whether it blurs, sharpens or finds edges."],
+["Why is the FFT so important?",["It's prettier","It makes the calculation enormously faster","It needs no numbers","It's secret"],1,"For a million values, about 50,000 times fewer steps."],
+["One sensor value is completely mad. What helps best?",["The average of its neighbors","The middle value (median) of its neighbors","Multiplying by 2","Nothing"],1,"The median simply ignores a single outlier."],
+["Why do you have to filter BEFORE you measure too rarely?",["It's a tradition","Afterwards, the false slow wave can't be told from a real one","It saves ink","You don't"],1,"What's lost can't be brought back."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+const probe=document.createElement("i");probe.hidden=true;document.body.append(probe);const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+const line=(c,a,y0,h,col,w=3)=>{c.strokeStyle=css(col);c.lineWidth=w;c.beginPath();a.forEach((v,i)=>{const x=i*c.canvas.width/(a.length-1),y=y0-v*h;i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke()};const clr=c=>c.clearRect(0,0,c.canvas.width,c.canvas.height);
+let sd=5;const rr=()=>(sd=sd*16807%2147483647)/2147483647-.5;
+const WH=[["Sound","Air pressure, moment by moment. A microphone turns it into numbers, 44,100 a second on a CD.",x=>Math.sin(x*22)*(.4+.6*Math.sin(x*3)**2)],["Temperature","One value a minute is plenty. Slow, with a rhythm of day and night.",x=>Math.sin(x*6.3*2)*.7],["Heartbeat","The electricity of the heart, measured on the skin. The sharp peak is one beat.",x=>{const t=(x*4)%1;return t>.4&&t<.46?1:t>.46&&t<.5?-.35:t>.65&&t<.8?.22*Math.sin((t-.65)/.15*Math.PI):0}],["One row of a photo","Not over time, but from left to right: how bright is each dot? Sky, roof, sky.",x=>x<.3?.6:x<.7?-.6:.6]];function wh(i){on("whB",i);let d="";for(let k=0;k<=320;k++)d+=(k?"L":"M")+(10+k)+" "+(90-WH[i][2](k/320)*70).toFixed(1);$("whD").innerHTML=`<path d="M10 90H330" stroke="currentColor" opacity=".4"/><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="3.5"/>`;$("whD").setAttribute("aria-label",WH[i][0]);$("whM").textContent=WH[i][1]}btns("whB",WH.map(w=>w[0]),wh);
+const T0=[...Array(200)].map((_,i)=>-.5+.9/(1+Math.exp(-(i-60)/7))-(i>135&&i<147?.75:0)),TN=T0.map(v=>v+rr()*.5);function sm(){const n=+$("smR").value*2+1,h=(n-1)/2,o=TN.map((_,i)=>{const a=TN.slice(Math.max(0,i-h),i+h+1);return a.reduce((x,y)=>x+y,0)/a.length}),c=$("smC").getContext("2d");clr(c);line(c,TN,170,150,"--line",3);line(c,o,170,150,"--blue",5);$("smV").textContent=n;$("smM").innerHTML=n==1?"No smoothing. The rise and the short dip are there, but they tremble.":n<=9?"<b>Good.</b> The trembling is nearly gone, and you still see that somebody opened the window for a moment.":n<=17?"The short dip gets flatter. Is that all right for you?":"<b>Too much.</b> The open window has almost disappeared, and the rise looks slower than it was."}$("smR").addEventListener("input",sm);
+const HM=[1,2,3,4,5,7,9];$("miS").innerHTML=HM.map((h,i)=>`<label>${h==1?"The basic wave":h+" times as fast"}: <span id="miV${i}"></span><input type="range" id="mi${i}" min="0" max="100"></label>`).join("");function mi(){const a=HM.map((h,i)=>+$("mi"+i).value/100),c=$("miC").getContext("2d"),o=[...Array(400)].map((_,k)=>a.reduce((s,v,i)=>s+v*Math.sin(HM[i]*k/400*4*Math.PI),0));a.forEach((v,i)=>$("miV"+i).textContent=Math.round(v*100)+"%");clr(c);line(c,[...Array(400)].map((_,k)=>(k%200<100?1:-1)*.785),170,130,"--line",3);line(c,o,170,130,"--blue",5);const e=Math.sqrt(o.reduce((s,v,k)=>s+(v-(k%200<100?1:-1)*.785)**2,0)/400);$("miM").innerHTML=e<.2?'<span class="ok">That\'s nearly a square!</span> The recipe: only the odd ones, and the 3rd with a third, the 5th with a fifth, and so on. With endless waves, it would be perfect, except for tiny overshoots at the corners.':a.every(v=>!v)?"Silence. Pull up the first control.":"The gray line is the target. Hint: the even ones (2 and 4) don't help you."}HM.forEach((_,i)=>$("mi"+i).addEventListener("input",mi));$("miQ").addEventListener("click",()=>{HM.forEach((h,i)=>$("mi"+i).value=h%2?Math.round(100/h):0);mi()});$("miZ").addEventListener("click",()=>{HM.forEach((_,i)=>$("mi"+i).value=0);mi()});
+const SP=[["A tuning fork",[[440,1]],"One single peak at 440 Hz, the note A. A pure tone."],["A guitar string",[[220,.8],[440,.55],[660,.4],[880,.25],[1100,.15]],"The note, plus its multiples: 220, 440, 660... This mixture is what makes a guitar sound like a guitar, and not like a flute."],["Three notes at once",[[262,.7],[330,.7],[392,.7]],"C, E and G: a chord. On the left it's a tangle, on the right you can simply read off the notes."],["Hiss",null,"A bit of everything. No peak, so no note."]];function dft(x,N,F){return F.map(f=>{let r=0,m=0;x.forEach((v,i)=>{const w=.5-.5*Math.cos(2*Math.PI*i/N);r+=v*w*Math.cos(2*Math.PI*f*i/4000);m+=v*w*Math.sin(2*Math.PI*f*i/4000)});return Math.hypot(r,m)*4/N})}const FR=[...Array(140)].map((_,i)=>i*10);function spc(i){on("spB",i);sd=9;const N=800,x=[...Array(N)].map((_,k)=>SP[i][1]?SP[i][1].reduce((s,[f,a])=>s+a*Math.sin(2*Math.PI*f*k/4000+f),0):rr()*2.4),m=dft(x,N,FR),c=$("spW").getContext("2d"),d=$("spF").getContext("2d");clr(c);clr(d);line(c,x.slice(0,160),85,34,"--blue",3);d.fillStyle=css("--blue");m.forEach((v,k)=>d.fillRect(k*4,150-v*125,3.4,v*125));d.fillStyle=css("--ink");d.fillRect(0,150,560,2);d.font="600 20px Inter,sans-serif";[200,400,600,800,1000,1200].forEach(f=>d.fillText(f,f*.4-16,178));$("spM").textContent=SP[i][2]}btns("spB",SP.map(s=>s[0]),spc);
+const FP=[[50,1,0],[300,.55,1],[600,.7,1],[900,.4,1],[1200,.25,1],[1700,.5,0]];function fi(){const a=+$("fiA").value,b=+$("fiB").value,k=FP.map(p=>p[0]>=a&&p[0]<=b),c=$("fiC").getContext("2d"),d=$("fiW").getContext("2d");$("fiAV").textContent=a+" Hz";$("fiBV").textContent=b+" Hz";clr(c);clr(d);c.fillStyle=css("--g");if(b>a)c.fillRect(a*.28,0,(b-a)*.28,180);FP.forEach((p,i)=>{c.fillStyle=css(p[2]?"--blue":"--bad");c.globalAlpha=k[i]?1:.25;c.fillRect(p[0]*.28-6,180-p[1]*150,12,p[1]*150)});c.globalAlpha=1;c.fillStyle=css("--ink");c.fillRect(0,180,560,2);c.font="600 20px Inter,sans-serif";c.fillText("50",4,208);c.fillText("600",152,208);c.fillText("1,700",446,208);line(d,[...Array(500)].map((_,t)=>FP.reduce((s,p,i)=>s+(k[i]?p[1]*Math.sin(2*Math.PI*p[0]*t/12500+i):0),0)),75,28,"--blue",3);const bad=FP.filter((p,i)=>!p[2]&&k[i]).length,good=FP.filter((p,i)=>p[2]&&k[i]).length;$("fiM").innerHTML=!bad&&good==4?'<span class="ok">Clean.</span> The hum and the hiss are gone, and the voice is complete.':good<4?`<b>You're cutting into the voice.</b> ${good} of its 4 parts are left, so it sounds ${b<1200?"muffled":"thin"}.`:(k[0]?"The hum is still there. ":"")+(k[5]?"The hiss is still there.":"")}["fiA","fiB"].forEach(i=>$(i).addEventListener("input",fi));
+function al(){const f=+$("alA").value,s=+$("alB").value,c=$("alC").getContext("2d"),r=((f%s)+s)%s,ap=r>s/2?r-s:r;$("alAV").textContent=f+" times a second";$("alBV").textContent=s;clr(c);line(c,[...Array(1200)].map((_,i)=>Math.sin(2*Math.PI*f*i/1199)),140,110,"--line",3);if(s<=2*f)line(c,[...Array(1200)].map((_,i)=>Math.sin(2*Math.PI*ap*i/1199)),140,110,"--bad",4);c.fillStyle=css("--blue");for(let i=0;i<=s;i++){c.beginPath();c.arc(i/s*560,140-Math.sin(2*Math.PI*f*i/s)*110,7,0,7);c.fill()}$("alM").innerHTML=s>2*f?'<span class="ok">Enough.</span> From the blue dots, the wave can be rebuilt exactly.':ap==0||s==2*f?'<span class="no">It seems to stand still.</span> Each measurement hits the same place in the wave.':`<span class="no">Fooled!</span> The dots fit just as well on the red wave with only ${Math.abs(ap)} vibration${Math.abs(ap)==1?"":"s"} a second${ap<0?", and it even runs backwards":""}.`}["alA","alB"].forEach(i=>$(i).addEventListener("input",al));
+const IM=[...Array(4096)].map((_,k)=>{const x=k%64,y=Math.floor(k/64);if(y>=52)return 90;if(x>=14&&x<50&&y>=30&&y<52){if(x>=20&&x<28&&y>=35&&y<43)return 235;if(x>=34&&x<43&&y>=37)return 40;return 170}if(y>=12&&y<30&&Math.abs(x-32)<(y-10)*1.15)return 60;if((x-54)**2+(y-10)**2<30)return 255;return 205}),KE=[["Blur",[1,1,1,1,1,1,1,1,1],"Each dot becomes the average of nine. That's the smoothing from above, in two directions."],["Sharpen",[0,-1,0,-1,5,-1,0,-1,0],"Differences from the neighbors are made larger. Real detail isn't added, it only looks crisper."],["Find edges",[-1,-1,-1,-1,8,-1,-1,-1,-1],"Where all neighbors are alike, it gives 0, so black. Only the outlines remain."],["Leave it",[0,0,0,0,1,0,0,0,0],"Only the dot itself counts. Nothing changes."]];$("imK").innerHTML=[...Array(9)].map((_,i)=>`<input id="im${i}" inputmode="numeric" aria-label="Number ${i+1} of 9">`).join("");function pix(id,a){const c=$(id).getContext("2d"),d=c.createImageData(64,64);a.forEach((v,i)=>{d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v;d.data[i*4+3]=255});c.putImageData(d,0,0)}function img(m){const k=[...Array(9)].map((_,i)=>parseFloat($("im"+i).value.replace("−","-"))||0),s=k.reduce((a,b)=>a+b,0)||1;pix("imC",IM.map((_,p)=>{const x=p%64,y=Math.floor(p/64);let t=0;for(let j=0;j<9;j++){const X=Math.min(63,Math.max(0,x+j%3-1)),Y=Math.min(63,Math.max(0,y+Math.floor(j/3)-1));t+=k[j]*IM[Y*64+X]}return Math.max(0,Math.min(255,t/s))}));$("imM").textContent=m||"Your own filter. (The result is divided by the sum of the nine numbers, so that the brightness stays the same.)"}function imk(i){on("imB",i);KE[i][1].forEach((v,j)=>$("im"+j).value=v);img(KE[i][2])}btns("imB",KE.map(k=>k[0]),imk);[...Array(9)].forEach((_,i)=>$("im"+i).addEventListener("input",()=>{on("imB",-1);img()}));
+function fa(){const e=+$("faR").value,n=2**e,a=n*n,b=n*e,q=a/b,tm=s=>s<1e-3?"less than a thousandth of a second":s<1?(s*1000).toFixed(0)+" thousandths of a second":s<90?s.toFixed(0)+" seconds":s<5400?Math.round(s/60)+" minutes":(s/3600).toFixed(1)+" hours";$("faV").textContent=n.toLocaleString("en-US");$("faD").innerHTML=`<text x="10" y="24" font-size="15">each with each: ${a.toLocaleString("en-US")} steps</text><rect x="10" y="34" width="320" height="28" rx="4" fill="var(--bad)" stroke="currentColor"/><text x="10" y="100" font-size="15">with the shortcut: ${b.toLocaleString("en-US")} steps</text><rect x="10" y="110" width="320" height="28" rx="4" fill="var(--pale)" stroke="currentColor"/><rect x="10" y="110" width="${Math.max(1,320/q)}" height="28" rx="4" fill="var(--good)"/>`;$("faD").setAttribute("aria-label",Math.round(q)+" times fewer steps");$("faM").innerHTML=`<b>${q<10?q.toFixed(1):Math.round(q).toLocaleString("en-US")} times fewer steps.</b> At 100 million steps a second: ${tm(a/1e8)} against ${tm(b/1e8)}.`}$("faR").addEventListener("input",fa);
+SITE.boot(()=>{wh(0);$("smR").value=0;sm();HM.forEach((_,i)=>$("mi"+i).value=i?0:100);mi();spc(0);$("fiA").value=0;$("fiB").value=2000;fi();$("alA").value=9;$("alB").value=10;al();pix("imA",IM);imk(2);$("faR").value=10;fa()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

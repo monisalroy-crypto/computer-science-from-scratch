@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computers in health care</title>
+<meta name="claude:search" content="Part of a beginner computer science course: what computers do in a hospital and in biology. You read a hospital message, look into a body with a slider, set an alarm, put DNA back together, learn from a deadly bug and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+canvas{width:100%;height:auto;display:block;border-radius:10px}
+.fld{font:15px/1.6 var(--mono);font-variant-ligatures:none;display:flex;flex-wrap:wrap;gap:6px}.fld button{font:inherit;font-variant-ligatures:none;min-height:44px;padding:8px 10px;overflow-wrap:anywhere;text-align:left}
+.dna{font:700 17px/1.9 var(--mono);letter-spacing:2px;overflow-x:auto;white-space:pre}.dna i{font-style:normal;background:var(--hi);color:#15161c}.dna b{background:var(--good);color:var(--card)}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="world">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Computers in health care</h1>
+<p>In a hospital, you see doctors, nurses and beds. You don't see the dozens of computer systems that all have to talk to each other, day and night, without a mistake.</p>
+<p>Here you'll see how a blood test finds the right patient, how a scanner turns numbers into pictures, and how a computer reads DNA. You'll also see why "we'll fix it later" isn't good enough here.</p>
+<p><b>This lesson is about the technology. It isn't medical advice.</b></p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#who">Who talks to whom?</a><a href="#msg">One language</a><a href="#scan">Look inside</a><a href="#alarm">The alarm that nobody hears</a><a href="#bug">A deadly bug</a><a href="#dna">The book of life</a><a href="#puzzle">A giant puzzle</a><a href="#align">Spot the difference</a><a href="#protein">From text to shape</a><a href="#care">Take care</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="who"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Follow a blood test</h2>
+<div class="two">
+<div>
+<p>Somebody comes to the hospital with a fever. Follow what happens in the background.</p>
+<div id="whS"></div>
+</div>
+<div class="panel"><svg id="whD" viewBox="0 0 340 250" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="msg"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>How systems understand each other</h2>
+<div class="two">
+<div>
+<p>The systems come from different companies. So there have to be common rules. <a class="term" href="#words" data-g="hl7">HL7 version 2</a> has been in use since 1989 and still carries most of the messages in hospitals. <a class="term" href="#words" data-g="fhir">FHIR</a> is its modern successor, built like the web. Here's the same result in both. Tap a part.</p>
+<div class="row" id="msB"></div>
+<p class="msg" id="msM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><div class="fld" id="msX"></div></div>
+</div>
+<p style="margin-top:16px">Numbers from a code list, here from LOINC, make sure that "glucose" means the same thing everywhere. In practice, two systems can still disagree, because the rules leave room.</p>
+</div></section>
+
+<section class="band pale" id="scan"><div class="in">
+<h2>A picture made of numbers</h2>
+<div class="two">
+<div>
+<p>A CT scanner measures how strongly each tiny spot in the body holds back X-rays. Air is −1,000, water is 0, bone is several hundred or more. That's far more steps than your eye can tell apart. So you choose which range to look at.</p>
+<div class="row" id="scB"></div>
+<div class="ctl"><label>Center: <span id="scAV"></span><input type="range" id="scA" min="-800" max="600" step="10"></label><label>Width: <span id="scCV"></span><input type="range" id="scC" min="50" max="2000" step="50"></label></div>
+<p class="msg" id="scM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><canvas id="scX" width="300" height="230" role="img" aria-label="An imitation of a slice through the chest"></canvas></div>
+</div>
+<p style="margin-top:16px">The files are called <a class="term" href="#words" data-g="dicom">DICOM</a>. Besides the picture, they contain the name, the date and the settings, so a scan never travels without its label. The slice here is drawn, and doesn't show a real person.</p>
+</div></section>
+
+<section class="band" id="alarm"><div class="in">
+<h2>Too many alarms are dangerous too</h2>
+<div class="two">
+<div>
+<p>A monitor should warn when a pulse gets too fast. Where do you set the limit? Too low, and it rings all the time. After the hundredth false alarm, people stop listening. This is called <a class="term" href="#words" data-g="fatigue">alarm fatigue</a>.</p>
+<div class="ctl"><label>Alarm above: <span id="alV"></span><input type="range" id="alR" min="80" max="170" step="5"></label></div>
+<div class="ctl"><label class="sw"><input type="checkbox" id="alC"> Only if it lasts for 3 readings</label></div>
+<p class="msg" id="alM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="alD" viewBox="0 0 340 220" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="bug"><div class="in">
+<h2>What Therac-25 teaches us</h2>
+<div class="two">
+<div>
+<p>Between 1985 and 1987, a radiation machine called Therac-25 gave six people a massive overdose. Several of them died. The machine showed only a cryptic message: "Malfunction 54". What had gone wrong? Tap a cause.</p>
+<div class="row" id="buB"></div>
+<p class="msg" id="buM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Today</b></p><ul style="margin-bottom:0"><li>Software that treats or diagnoses counts as a medical device, and has to be approved.</li><li>Each risk is written down, together with what's done about it.</li><li>A second, independent safeguard has to exist, not in the same program.</li><li>Reports of problems are collected, and taken seriously.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="dna"><div class="in">
+<h2>A text with four letters</h2>
+<div class="two">
+<div>
+<p>In almost every one of your cells, there's a text made of only four letters: A, C, G and T. It has about <b>3 billion</b> of them. This is your <a class="term" href="#words" data-g="genome">genome</a>. Since a letter needs 2 bits, how much space is that?</p>
+<div class="ctl"><label>Letters: <span id="dnV"></span><input type="range" id="dnR" min="0" max="4"></label></div>
+<p class="msg" id="dnM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>What it cost to read a human genome</b></p><svg id="dnD" viewBox="0 0 340 190" role="img" aria-label="Costs fell from over 500 million dollars to under 1,500 dollars"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="puzzle"><div class="in">
+<h2>Put the snippets back together</h2>
+<div class="two">
+<div>
+<p>Most machines can't read the text in one go. They read millions of short snippets, and nobody knows where each one belongs. The computer looks for ends that overlap. This is <a class="term" href="#words" data-g="asm">assembly</a>. Choose the snippet that comes next.</p>
+<div class="row" id="puB"></div>
+<div class="row"><button type="button" id="puR">Start again</button></div>
+<p class="msg" id="puM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><div class="dna" id="puX" aria-live="polite"></div></div>
+</div>
+<p style="margin-top:16px">It's difficult where the text repeats itself. If a human genome has been read before, it's easier: you simply look where each snippet fits best.</p>
+</div></section>
+
+<section class="band" id="align"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Where do two texts differ?</h2>
+<div class="two">
+<div>
+<p>Compare two pieces of DNA, for example from two viruses. Letters may have been swapped, added or lost. The computer looks for the arrangement with the best score: +1 for a match, −1 for a swap or a gap. Type your own (A, C, G, T).</p>
+<p><label for="anA" style="font-weight:600">First text</label><br><input class="tin" id="anA" maxlength="16" autocomplete="off" spellcheck="false" style="width:100%"></p>
+<p><label for="anB" style="font-weight:600">Second text</label><br><input class="tin" id="anB" maxlength="16" autocomplete="off" spellcheck="false" style="width:100%"></p>
+<p class="msg" id="anM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><div class="dna" id="anX"></div></div>
+</div>
+<p style="margin-top:16px">This is dynamic programming, as in the lesson Problem-solving patterns. With it, you can follow how a virus changes and travels, or find the change behind a rare disease.</p>
+</div></section>
+
+<section class="band pale" id="protein"><div class="in">
+<h2>What AI has changed</h2>
+<div class="two">
+<div>
+<p>Pieces of the DNA are building plans for <a class="term" href="#words" data-g="prot">proteins</a>. Those are long chains that fold into a shape. The shape decides what they do. Measuring it in the laboratory can take months or years.</p>
+<p>In 2020, the AI system AlphaFold predicted many shapes about as well as a measurement. Today, there's a free collection with over 200 million predictions. In 2024, Demis Hassabis and John Jumper received half of the Nobel Prize in Chemistry for this. The other half went to David Baker, for designing new proteins.</p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>What it can't do</b></p><ul style="margin-bottom:0"><li>It's a prediction, not a measurement. It says itself how sure it is of each part.</li><li>Many proteins move, or change their shape.</li><li>A shape isn't a medicine yet. After that, there are years of tests, first in the laboratory and then with people.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="care"><div class="in">
+<h2>Four decisions</h2>
+<div class="two">
+<div><p class="stepno" id="caN"></p><p id="caQ" style="font-weight:700"></p><div class="opts2" id="caO"></div><p class="msg" id="caM" aria-live="polite" style="margin-top:14px"></p><div class="row"><button type="button" class="primary" id="caX" hidden>Next one</button></div></div>
+<div class="panel"><p style="margin-top:0"><b>Health data is special</b></p><p style="margin-bottom:0">You can change a stolen password, but not your medical history or your DNA. And your DNA also says something about your relatives, who were never asked. The lesson Privacy goes further into this.</p></div>
+</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: Leveson and Turner on Therac-25; National Human Genome Research Institute, cost of sequencing; Nobel Prize in Chemistry 2024. The messages are shortened, and all the patients, values and pictures are invented.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"health.html",
+gl:[
+["ehr","Electronic health record","All the information about a patient in one place.","A folder that never gets lost, and that several people can read at once.","Diagnoses, medicines, results"],
+["hl7","HL7 version 2","An old and very common way to send hospital messages.","A form where the order of the boxes is fixed.","OBX|1|NM|..."],
+["fhir","FHIR","The modern way: each piece of information has an address on the web. Say \"fire\".","A well-labeled drawer for each thing.","Patient, Observation"],
+["dicom","DICOM","The format for medical pictures.","A photo with a label that's firmly attached.","X-ray, CT, MRI, ultrasound"],
+["fatigue","Alarm fatigue","People stop reacting because there are too many alarms.","The car alarm that nobody looks at any more.","Hundreds of beeps in one shift"],
+["genome","Genome","The complete DNA text of a living thing.","The whole recipe book.","Human: about 3 billion letters"],
+["asm","Assembly","Joining short snippets to form a long text.","Putting a shredded newspaper back together.","Overlapping ends"],
+["prot","Protein","A long folded chain that does the work in the cell.","A tool whose shape decides what it's good for.","Insulin, hemoglobin"]
+],
+quiz:[
+["Why do hospitals need standards like HL7 and FHIR?",["To look modern","So that systems from different makers understand each other","To save paper only","For the billing only"],1,"Otherwise every pair of systems would need its own translation."],
+["Why do you choose a range when looking at a CT picture?",["To save memory","There are far more steps than your eye can tell apart","The doctor likes gray","The scanner is broken"],1,"For lungs, bones and soft tissue, you need different ones."],
+["What's dangerous about too many alarms?",["They use electricity","People stop reacting to them","They're too quiet","Nothing"],1,"So a good alarm rings rarely, and rightly."],
+["What was a main mistake with Therac-25?",["The wrong color","The safety depended on software alone","The machine was too small","Too many tests"],1,"Older models had mechanical locks that would have caught the error."],
+["How many different letters does DNA have?",["2","4","10","26"],1,"A, C, G and T. So 2 bits are enough for each."],
+["How does the computer put DNA snippets together?",["By their color","It looks for ends that overlap","At random","By the date"],1,"Repeats in the text make it difficult."],
+["What does AlphaFold do?",["It folds paper","It predicts the shape of proteins","It heals illnesses","It reads X-rays"],1,"A prediction is a very good starting point, but it isn't a medicine."],
+["Why is stolen DNA data worse than a stolen password?",["It isn't","You can't change it, and it concerns your relatives as well","It's larger","It's more expensive"],1,"So it needs special protection."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const HI=["var(--hi)","#15161c"],box=(x,y,w,h,t,f,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f||"var(--card)"}" stroke="currentColor" stroke-width="2"/>${String(t).split("|").map((s,i,a)=>`<text x="${x+w/2}" y="${y+h/2+5+(i-(a.length-1)/2)*17}" font-size="14" text-anchor="middle"${c?` style="fill:${c}"`:""}>${s}</text>`).join("")}`,ar=(x1,y1,x2,y2,c,w,d)=>{const l=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/l,v=(y2-y1)/l;return`<path d="M${x1} ${y1}L${x2} ${y2}M${x2-u*10-v*6} ${y2-v*10+u*6}L${x2} ${y2}L${x2-u*10+v*6} ${y2-v*10-u*6}" fill="none" stroke="${c||"currentColor"}" stroke-width="${w||2.5}"${d?` stroke-dasharray="${d}"`:""}/>`};
+const probe=document.createElement("i");probe.hidden=true;document.body.append(probe);
+const WS=[["Reception","<b>Reception.</b> The person gets a number. From now on, <b>everything</b> hangs on this number, because there may be two people with the same name.",0],["Record","<b>The ward.</b> A doctor orders a blood test in the {{r}}. A label with a barcode is printed.",1],["Laboratory","<b>The laboratory.</b> The sample is scanned. The machine already knows from the order what it should measure.",2],["Record","<b>Back to the record.</b> The result is sent as a message. One value is too high, so it's marked.",1],["Pharmacy","<b>The pharmacy.</b> A medicine is ordered. The computer checks: allergy? Does it go with the others? Is the dose right?",3],["Bedside","<b>At the bed.</b> The wristband and the medicine are both scanned. Only if they belong together does the system say yes.",4]].map(w=>[w[0],w[1].replace("{{r}}","electronic health record"),w[2]]),WB=[[92,8,"Reception"],[100,104,"Health record"],[8,192,"Laboratory"],[228,104,"Pharmacy"],[228,192,"Bedside"]];
+stepper("whS",WS.map(w=>({t:w[1]})),(s,i)=>{const k=WS[i][2],W=[104,100,104,104,104];$("whD").innerHTML=ar(144,52,144,100,"var(--ink)",2)+ar(120,148,76,188,"var(--ink)",2)+ar(202,126,225,126,"var(--ink)",2)+ar(280,148,280,188,"var(--ink)",2)+WB.map((b,j)=>box(b[0]-(j==1?14:0),b[1],j==1?116:104,44,b[2],...(j==k?HI:["var(--card)"]))).join("");$("whD").setAttribute("aria-label",WS[i][0])});
+const MS=[["HL7 version 2",[["OBX","\"This line is a result.\" The order of the boxes is fixed, and they're separated by |."],["1","The first result in this message."],["NM","The value is a number (numeric)."],["2345-7^Glucose^LN","What was measured: number 2345-7 in the LOINC list, so glucose (sugar) in the blood."],["","Empty: there's nothing to say here. The place is kept all the same."],["182","The value."],["mg/dL","The unit. In many countries, mmol/L is used instead. A number without its unit is dangerous!"],["70-99","The normal range."],["H","High: above the normal range."]],"|"],["FHIR",[['"resourceType": "Observation"',"\"This is an observation.\" Each box has a name, so the order doesn't matter."],['"status": "final"',"The result is final, and not provisional."],['"code": LOINC 2345-7',"What was measured: the same number from the same list."],['"subject": "Patient/4711"',"Who it belongs to: a link to the patient, like on the web."],['"value": 182',"The value."],['"unit": "mg/dL"',"The unit, always right beside the value."],['"interpretation": "H"',"High."]],""]];let mj=0;function ms(k){[...$("msX").children].forEach((b,i)=>b.setAttribute("aria-pressed",i==k));$("msM").textContent=MS[mj][1][k][1]}function msb(i){mj=i;on("msB",i);$("msX").innerHTML=MS[i][1].map(p=>`<button type="button">${esc(p[0]||"(empty)")}</button>`).join("");[...$("msX").children].forEach((b,k)=>b.addEventListener("click",()=>ms(k)));ms(0)}btns("msB",MS.map(m=>m[0]),msb);
+const SW=300,SH=230,HUF=(()=>{let s=3;const r=()=>(s=s*16807%2147483647)/2147483647-.5,a=new Float32Array(SW*SH),E=(x,y,cx,cy,rx,ry)=>((x-cx)/rx)**2+((y-cy)/ry)**2;for(let y=0;y<SH;y++)for(let x=0;x<SW;x++){let v=-1000;const b=E(x,y,150,115,138,100);if(b<1){v=-90;if(E(x,y,150,115,126,88)<1)v=50;const rib=E(x,y,150,115,112,78);if(rib<1&&rib>.86&&Math.sin(Math.atan2(y-115,x-150)*14)>.15)v=700;if(E(x,y,88,108,46,58)<1||E(x,y,212,108,46,58)<1){v=-850+(Math.sin(x*.31+Math.sin(y*.2)*3)*Math.sin(y*.27)>.86?250:0);if(E(x,y,226,86,8,8)<1)v=30}if(E(x,y,160,112,30,36)<1)v=45;if(E(x,y,166,116,15,19)<1)v=130;if(E(x,y,150,176,17,14)<1)v=500;if(E(x,y,150,172,6,5)<1)v=25;v+=r()*30}a[y*SW+x]=v}return a})();const sctx=$("scX").getContext("2d");function sca(){const c=+$("scA").value,w=+$("scC").value,d=sctx.createImageData(SW,SH);for(let i=0;i<HUF.length;i++){const g=Math.max(0,Math.min(255,(HUF[i]-c+w/2)/w*255));d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=g;d.data[i*4+3]=255}sctx.putImageData(d,0,0);$("scAV").textContent=String(c).replace("-","−");$("scCV").textContent=w;$("scM").innerHTML=c<-400&&w>=800?"<b>Lungs.</b> Now the fine vessels appear. And do you see the small bright round spot in the lung on the right? In the other settings, it's easy to overlook.":c>=250?"<b>Bones.</b> Ribs and spine stand out, everything else disappears.":c>-60&&c<150&&w<=600?"<b>Soft tissue.</b> Muscles, fat and the heart can be told apart. The lungs are simply black.":"Black is everything below the range, and white is everything above it."}["scA","scC"].forEach(i=>$(i).addEventListener("input",()=>{on("scB",-1);sca()}));btns("scB",["Soft tissue","Lungs","Bones"],i=>{on("scB",i);[$("scA").value,$("scC").value]=[[40,400],[-600,1500],[450,1500]][i];sca()});
+const PU=(()=>{let s=11;const r=()=>(s=s*16807%2147483647)/2147483647-.5,a=[];for(let i=0;i<120;i++){let v=78+12*Math.sin(i/9)+r()*14;if([14,31,52,70,77].includes(i))v+=62;if(i>=92&&i<106)v=138+r()*12;a.push(v)}return a})();function al(){const l=+$("alR").value,c=$("alC").checked,hit=PU.map((v,i)=>v>l&&(!c||(i>1&&PU[i-1]>l&&PU[i-2]>l))),st=hit.map((h,i)=>h&&!hit[i-1]?i:-1).filter(i=>i>=0),good=st.some(i=>i>=92&&i<106),bad=st.filter(i=>i<92||i>=106).length,X=i=>10+i*2.7,Y=v=>200-(v-50)*1.45;$("alV").textContent=l;$("alD").innerHTML=`<rect x="${X(92)}" y="20" width="${14*2.7}" height="180" fill="var(--g)"/><path d="${PU.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1)).join("")}" fill="none" stroke="var(--blue)" stroke-width="2.5"/><path d="M10 ${Y(l)}H334" stroke="var(--bad)" stroke-width="3" stroke-dasharray="7 5"/>${st.map(i=>`<circle cx="${X(i)}" cy="${Y(PU[i])}" r="5.5" fill="${i>=92&&i<106?"var(--good)":"var(--bad)"}"/>`).join("")}<text x="${X(99)}" y="216" font-size="14" text-anchor="middle">emergency</text>`;$("alD").setAttribute("aria-label",`${bad} false alarms, emergency ${good?"noticed":"missed"}`);$("alM").innerHTML=(good?'<span class="ok">The emergency was noticed.</span> ':'<span class="no">The emergency was missed!</span> ')+`False alarms: <b>${bad}</b>. `+(good&&!bad?"Very good. The short peaks were only movements or a loose sensor.":good&&bad>8?"Who will still be running by the evening?":"")}["alR","alC"].forEach(i=>$(i).addEventListener("input",al));
+const BU=[["The lock was missing","Older machines had mechanical locks that prevented an overdose. In the new one, they were left out, because people relied on the software alone."],["The timing","If a practiced operator corrected an entry very quickly, one part of the program didn't notice the change. Two processes got in each other's way: a race condition, as in the lesson Threads and locks."],["The message","\"Malfunction 54\" said nothing to anybody. Such messages came up often, so people had learned to carry on with one key."],["Nobody believed it","After the first reports, the maker said that an overdose was impossible. Only when a physicist in a hospital in Texas managed to repeat the error was it understood."],["Old code","Parts of the program came from earlier machines. There, the same error had been hidden, because the mechanical locks had caught it."]];btns("buB",BU.map(b=>b[0]),i=>{on("buB",i);$("buM").textContent=BU[i][1]});
+const DN=[["a small virus, about 30,000",3e4],["a bacterium, about 4.6 million",4.6e6],["a fruit fly, about 140 million",1.4e8],["a human, about 3 billion",3e9],["bread wheat, about 16 billion",1.6e10]];function dn(){const[t,n]=DN[+$("dnR").value],b=n/4,k=b<1e6?(b/1e3).toFixed(1)+" KB":b<1e9?(b/1e6).toFixed(0)+" MB":(b/1e9).toFixed(0)+" GB";$("dnV").textContent=t;$("dnM").innerHTML=`At 2 bits per letter: about <b>${k}</b>. ${n==3e9?"So the plan for a person fits on an old CD, or nearly. (In practice, the raw data is over 100 times larger, because every place is read about 30 times, and you also store how sure each letter is.)":n>1e10?"Wheat has far more than you. The length says little about how complicated a living thing is.":""}`}$("dnR").addEventListener("input",dn);$("dnD").innerHTML=[["first genome","$500 million or more",300],["2006","about $14 million",240],["2015","under $1,500",104]].map(([a,b,w],i)=>`<text x="10" y="${20+i*56}" font-size="14">${a}: ${b}</text><rect x="10" y="${28+i*56}" width="${w}" height="18" rx="3" fill="var(--blue)"/>`).join("")+'<text x="10" y="184" font-size="13">the bars shrink evenly for each ten times cheaper</text>';
+const GN="ATGGCATTCGACCTGAAGT",FRG=[[0,8],[4,12],[8,16],[11,19]].map(([a,b])=>GN.slice(a,b)),ORD=[2,0,3,1];let pk;function pu(m){let s="",o=[];pk.forEach(i=>{const p=[0,4,8,11][i];o.push(" ".repeat(p)+(i?`<i>${FRG[i].slice(0,[0,4,4,5][i])}</i>${FRG[i].slice([0,4,4,5][i])}`:FRG[i]));s=GN.slice(0,p+8)});$("puX").innerHTML=o.join("\n")+(pk.length>1?`\n\n<b>${s}</b>`:"");[...$("puB").children].forEach((b,k)=>b.disabled=pk.includes(ORD[k]));$("puM").innerHTML=m||(pk.length==4?'<span class="ok">Put together!</span> 32 letters in 4 snippets became a text of 19. For a human genome, there are hundreds of millions of snippets.':`Which one begins with the last letters of <b>${FRG[pk[pk.length-1]]}</b>?`)}btns("puB",ORD.map(i=>FRG[i]),k=>{const i=ORD[k];on("puB",-1);if(i==pk.length){pk.push(i);pu()}else pu("Not quite. Compare the end of the last snippet with the beginning of this one.")});const pur=()=>{pk=[0];on("puB",-1);pu()};$("puR").addEventListener("click",pur);
+function an(){const cl=i=>{const e=$(i),v=e.value.toUpperCase().replace(/[^ACGT]/g,"");if(e.value!=v)e.value=v;return v},a=cl("anA"),b=cl("anB"),n=a.length,m=b.length,D=[...Array(n+1)].map((_,i)=>[...Array(m+1)].map((_,j)=>i?(j?0:-i):-j));for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)D[i][j]=Math.max(D[i-1][j-1]+(a[i-1]==b[j-1]?1:-1),D[i-1][j]-1,D[i][j-1]-1);let i=n,j=m,A="",M="",B="",eq=0,sw=0,gp=0;while(i||j){if(i&&j&&D[i][j]==D[i-1][j-1]+(a[i-1]==b[j-1]?1:-1)){const e=a[i-1]==b[j-1];A=a[i-1]+A;B=(e?b[j-1]:`<i>${b[j-1]}</i>`)+B;M=(e?"|":" ")+M;e?eq++:sw++;i--;j--}else if(i&&D[i][j]==D[i-1][j]-1){A=a[i-1]+A;B="<i>-</i>"+B;M=" "+M;gp++;i--}else{A="<i>-</i>"+A;B=b[j-1]+B;M=" "+M;gp++;j--}}$("anX").innerHTML=A+"\n"+M+"\n"+B;$("anM").innerHTML=n&&m?`<b>Score ${String(D[n][m]).replace("-","−")}:</b> ${eq} match${eq==1?"":"es"}, ${sw} swapped, ${gp} gap${gp==1?"":"s"}. The computer filled in a table of ${(n*m)} boxes for this.`:"Type some letters in both boxes."}["anA","anB"].forEach(i=>$(i).addEventListener("input",an));
+cases("ca",[["An AI marks suspicious places on X-rays. Who decides?",["The AI, because it's faster","A doctor, with the AI as a second pair of eyes"],1,"It can see things that a tired person overlooks, and the other way round. It should also be tested on patients like those in this hospital."],["The computer system fails. What does a well-prepared hospital do?",["Everybody goes home","It carries on with paper, as it has practiced"],1,"The care must go on. Forms are ready, and the most important data is printed or stored separately."],["You'd like to develop a new program with patient data. What do you use at first?",["A copy of the real data","Invented patients"],1,"There are generators for this. Real data only with permission, a good reason, and as little as possible."],["A web page promises to interpret your DNA for free. What do you check first?",["The colors","Who gets the data, and whether you can have it deleted"],1,"If a company is sold or hacked, your DNA goes with it. And you can't change it."]],"Decision","Ask: what happens to the patient if the technology is wrong?");
+SITE.boot(()=>{msb(0);ms(5);on("scB",0);$("scA").value=40;$("scC").value=400;sca();$("alR").value=105;al();$("buB").children[0].click();$("dnR").value=3;dn();pur();$("anA").value="GATTACAGC";$("anB").value="GATCACGC";an()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

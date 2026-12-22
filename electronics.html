@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -115,7 +115,7 @@ input[type=range]{width:100%}
 <tr><td>Readings jump about</td><td>Electrical noise adds small wobbles</td><td>Take several readings and average them</td></tr>
 <tr><td>Small changes are missed</td><td>The steps are too big</td><td>Use an ADC with more bits, which costs more or takes longer</td></tr>
 <tr><td>The program gets stuck</td><td>Bugs happen, and nobody is there to restart a fridge</td><td>Use a watchdog: a timer that restarts the chip if the program stops checking in</td></tr>
-<tr><td>The power fails</td><td>Batteries go flat</td><td>Decide beforehand what's safe. A fire door should unlock. A safe should stay locked</td></tr>
+<tr><td>The power fails</td><td>Batteries die</td><td>Decide beforehand what's safe. A fire door should unlock. A safe should stay locked</td></tr>
 </tbody></table>
 <h3 style="margin-top:26px">How small are the steps?</h3>
 <label for="rsN"><b>Bits in the ADC:</b> <span id="rsV"></span></label><input type="range" id="rsN" min="4" max="16" value="10">
@@ -140,7 +140,7 @@ gl:[
 ["micro","Microcontroller","A small computer on one chip that runs one program.","A worker with one job.","Inside toys, kettles, cars, and the Arduino Uno"],
 ["pin","Pin","A metal leg on a chip where a signal goes in or out.","A doorbell button, or the bell.","Pin 13 switches a small light."],
 ["sensor","Sensor","A part that turns something real into an electrical signal.","A nose, an ear or a fingertip.","Temperature, light, movement, distance"],
-["adc","ADC","Short for analogue-to-digital converter. It turns a voltage into a number.","Reading a ruler: you pick the nearest mark.","0.75 volts becomes 153"],
+["adc","ADC","Short for analog-to-digital converter. It turns a voltage into a number.","Reading a ruler: you pick the nearest mark.","0.75 volts becomes 153"],
 ["relay","Relay","A switch moved by an electromagnet.","Pressing a button that presses a bigger button.","The click when a heater turns on"],
 ["transistor","Transistor","A tiny switch with no moving parts, turned on by a small voltage.","A tap turned by a trickle of water.","It can switch a motor or a strip of lights."],
 ["pwm","PWM","Short for pulse-width modulation. Switching something on and off very fast to control its average power.","Flicking a light switch faster than anyone can see.","Dimming an LED"],
@@ -154,8 +154,8 @@ quiz:[
 ["A 10-bit ADC has how many steps?",["10","100","1,024","1,000,000"],2,"2 multiplied by itself ten times is 1,024."],
 ["How does a program make an LED look half as bright?",["It asks nicely","It turns it on and off very fast, on for half the time","It halves the program","It uses a smaller screen"],1,"This is PWM. Your eye sees the average."],
 ["Why does a thermostat turn on and off at slightly different temperatures?",["To save memory","Because sensors are always wrong","To stop it flicking on and off all the time","To confuse people"],2,"The gap means that tiny wobbles don't trigger it."],
-["Why put a diode across a lock or motor?",["To make it quieter","To absorb the voltage spike when it's switched off","To make it stronger","To change its colour"],1,"Coils push back when they're switched off, and the spike can damage the chip."],
-["You want your phone to turn on a kettle. What's the safe choice?",["Wire a relay into the kettle","Connect the plug to an Arduino","A ready-made smart plug that's rated for the kettle","Tape the switch down"],2,"Leave mains electricity to finished, tested products."],
+["Why put a diode across a lock or motor?",["To make it quieter","To absorb the voltage spike when it's switched off","To make it stronger","To change its color"],1,"Coils push back when they're switched off, and the spike can damage the chip."],
+["You want your phone to turn on a kettle. What's the safe choice?",["Wire a relay into the kettle","Connect the plug to an Arduino","A ready-made smart plug that's rated for the kettle","Tape the switch down"],2,"Leave household electricity to finished, tested products."],
 ["The sensor reads 24.7 when the room is 25.0. What's a likely reason?",["The program is broken","The ADC works in steps, so it lands on the nearest one below","25 isn't a real number","The room moved"],1,"With 10 bits, each step here is about half a degree."],
 ["A fire door has an electric lock. What should it do if the power fails?",["Unlock","Stay locked","Flash","Restart"],0,"People must be able to get out. Engineers decide the safe state beforehand."]
 ]};
@@ -173,13 +173,13 @@ const arr=(x1,y1,x2,y2)=>{const a=Math.atan2(y2-y1,x2-x1),p=d=>`${x2-10*Math.cos
 stepper("lpStep",[["<b>Sense.</b> A light sensor by the front door gives a low voltage, because it's getting dark.",0],["<b>Decide.</b> The program asks: <code>if light &lt; 200:</code> The answer is yes.",1],["<b>Act.</b> The program turns the pin on, and the porch lamp lights up.",2],["<b>Again.</b> A moment later it checks once more. In the morning, the same <code>if</code> turns the lamp off.",0]].map(x=>({t:x[0],k:x[1]})),s=>{$("bdS").innerHTML=box(8,30,104,60,"Sensor",s.k==0,"light")+box(148,30,104,60,"Program",s.k==1,"if…")+box(288,30,104,60,"Lamp",s.k==2,"on or off")+arr(114,60,144,60)+arr(254,60,284,60)+`<path d="M340 94V150H60V104" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="7 6"/><polygon points="60,94 54,106 66,106" fill="currentColor"/><text x="200" y="172" text-anchor="middle" font-size="14" fill="currentColor">and round again</text>`});
 
 /* loads */
-const LD=[["Small light","LED and resistor","10 mA at 5 V"],["Buzzer","Buzzer","30 mA at 5 V"],["Door lock","12 V lock","650 mA at 12 V"],["Toy motor","Motor","250 mA at 5 V"],["Kettle","Kettle","mains power"]],HOW=["Straight to the pin","Transistor","Relay board"];let la=0,lh=0;
+const LD=[["Small light","LED and resistor","10 mA at 5 V"],["Buzzer","Buzzer","30 mA at 5 V"],["Door lock","12 V lock","650 mA at 12 V"],["Toy motor","Motor","250 mA at 5 V"],["Kettle","Kettle","wall power"]],HOW=["Straight to the pin","Transistor","Relay board"];let la=0,lh=0;
 const LR=[
 ["The pin can manage this. The resistor keeps the current near 10 mA.","It works, but you don't need it. The pin could do this alone.","It works, but a relay clicks and wears out. It's far too much for one small light."],
 ["This asks for more than the 20 mA the pin is meant for. It might beep, but you'd be straining the chip.","A transistor handles this easily and silently.","It works, but a transistor is cheaper, smaller and silent."],
 ["The lock needs over 30 times what the pin is meant to give, and 12 volts, not 5. It won't open, and the pin may be damaged.","The pin turns on the transistor, and a separate 12 V supply moves the lock. Choose a transistor made for this much current, and add a diode across the lock.","The pin controls the relay board, and the relay connects the 12 V supply to the lock. You'll hear it click."],
 ["Motors take a lot of current, most of all when they start. This could damage the pin.","This is the usual choice. It can also change the speed, by switching very fast. Add a diode across the motor.","It turns the motor on and off, but a relay is too slow to control the speed."],
-["Never do this. It would destroy the board and could kill you.","Never do this. A small transistor isn't made for mains power, and it's dangerous.","Some relays are rated for mains, but wiring one yourself is dangerous. Use a ready-made smart plug that's rated for a kettle."]],
+["Never do this. It would destroy the board and could kill you.","Never do this. A small transistor isn't made for wall power, and it's dangerous.","Some relays are rated for wall power, but wiring one yourself is dangerous. Use a ready-made smart plug that's rated for a kettle."]],
 OK=[[1,1,1],[0,1,1],[0,1,1],[0,1,1],[0,0,0]];
 function loads(){on("ldB",la);on("ldH",lh);const l=LD[la],ok=OK[la][lh],mid=lh>0;
  $("ldS").innerHTML=box(8,20,104,64,"Pin",0,"5 V, 20 mA")+(mid?box(148,20,104,64,lh==1?"Transistor":"Relay",0,"the switch")+box(148,136,104,54,la==4?"Mains":la==2?"12 V supply":"5 V supply",0)+arr(114,52,144,52)+arr(254,52,284,52)+arr(200,134,200,90):arr(114,52,284,52))+box(288,20,104,64,l[0],ok&&1,ok?"on":la==4?"danger":"not safe")+`<text x="340" y="106" text-anchor="middle" font-size="13" fill="currentColor">${l[2]}</text>`+(ok?"":`<path d="M${mid?256:186} 38l28 28m0-28l-28 28" stroke="var(--bad)" stroke-width="6" stroke-linecap="round"/>`);
@@ -206,7 +206,7 @@ function thermo(){const g=+$("thG").value/10;$("thV").textContent=g?g.toFixed(1)
 $("thG").addEventListener("input",thermo);
 
 /* resolution */
-function res(){const n=+$("rsN").value,s=5/2**n;$("rsV").textContent=n;$("rsM").innerHTML=`<b>${(2**n).toLocaleString("en-GB")}</b> steps between 0 and 5 volts. With this sensor, each step is about <b>${s*100<.01?(s*100).toFixed(4):s*100<1?(s*100).toFixed(2):(s*100).toFixed(1)} °C</b>. ${n<8?"You'd miss most changes in a room.":n<13?"Good enough for a room.":"Finer than the sensor itself is accurate, so the extra digits don't tell you much."}`}
+function res(){const n=+$("rsN").value,s=5/2**n;$("rsV").textContent=n;$("rsM").innerHTML=`<b>${(2**n).toLocaleString("en-US")}</b> steps between 0 and 5 volts. With this sensor, each step is about <b>${s*100<.01?(s*100).toFixed(4):s*100<1?(s*100).toFixed(2):(s*100).toFixed(1)} °C</b>. ${n<8?"You'd miss most changes in a room.":n<13?"Good enough for a room.":"Finer than the sensor itself is accurate, so the extra digits don't tell you much."}`}
 $("rsN").addEventListener("input",res);
 
 SITE.boot(()=>{loads();sense();pwm();thermo();res()});

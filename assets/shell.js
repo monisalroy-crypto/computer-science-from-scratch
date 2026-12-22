@@ -47,7 +47,7 @@ function make(files){
   history:()=>J(hist.map((h,i)=>String(i+1).padStart(4)+"  "+h)),
   which:a=>C[a[0]]?`/usr/bin/${a[0]}\n`:"",
   bash:a=>{if(!a[0])no("bash: give it a script, such as: bash report.sh");if(depth>3)no("bash: that script keeps starting itself");depth++;try{const s=read("bash",a[0]);let o="";const keep={...env},was=cwd;for(const l of s.split("\n")){try{o+=exec(l,a)}catch(e){if(!(e instanceof Oops))throw e;o+=e.message+"\n"}}for(const k in env)delete env[k];Object.assign(env,keep);cwd=was;return o}finally{depth--}},
-  ssh:()=>no("This practice terminal can't reach other computers. The SSH section shows what you'd see."),crontab:()=>no("This practice terminal has no timetable. Try the cron section further down."),
+  ssh:()=>no("This practice terminal can't reach other computers. The SSH section shows what you'd see."),crontab:()=>no("This practice terminal has no schedule. Try the cron section further down."),
  help:()=>"Commands here: pwd ls cd cat head tail grep wc sort uniq cut echo mkdir touch cp mv rm env export history bash\nJoin them with |   Save with >   Add to the end with >>\n"};
  function exec(line,args=["bash"]){const t=lex(line,args);let out="",stage=[],inp,first=true;if(!t.length)return "";
   const assign=t.length==1&&/^(\w+)=/.exec(line.trim());if(assign&&t[0].w!=null&&/^[A-Za-z_]/.test(assign[1])){env[assign[1]]=t[0].w.slice(assign[1].length+1);return ""}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -51,7 +51,7 @@
 
 <section class="band" id="split"><div class="in">
 <h2>Repair it in three steps</h2>
-<p>Splitting tables so that each fact is stored in <b>one place</b> is called <a class="term" href="#words" data-g="norm">normalisation</a>. There are three main steps, known as first, second and third normal form. The names sound grand, but the questions are simple.</p>
+<p>Splitting tables so that each fact is stored in <b>one place</b> is called <a class="term" href="#words" data-g="norm">normalization</a>. There are three main steps, known as first, second and third normal form. The names sound grand, but the questions are simple.</p>
 <div class="two">
 <div id="nfS"></div>
 <div class="panel tw sets" id="nfT" tabindex="0" aria-label="The tables at this step"></div>
@@ -76,7 +76,7 @@
 <h2>Rules that keep bad data out</h2>
 <div class="two">
 <div>
-<p>A <a class="term" href="#words" data-g="cons">constraint</a> is a rule that the database itself checks. Apps have bugs, and people paste in odd things. The database is the last line of defence, so put the important rules there.</p>
+<p>A <a class="term" href="#words" data-g="cons">constraint</a> is a rule that the database itself checks. Apps have bugs, and people paste in odd things. The database is the last line of defense, so put the important rules there.</p>
 <p>Try to add each of these rows.</p>
 <div class="row" id="cnB"></div>
 <p class="msg" id="cnM" aria-live="polite" style="margin-top:14px"></p>
@@ -111,7 +111,7 @@
 <h2>When to bend the rules</h2>
 <div class="cards" style="margin-top:0">
 <div class="card"><h3>Prices on old orders</h3><p>If the price of a mug changes, last year's orders must not. So copy the price onto the order line. It isn't a repeat. It's a different fact: what the customer paid <b>that day</b>.</p></div>
-<div class="card"><h3>Reports</h3><p>A data warehouse often stores repeated values on purpose, so that big reports need fewer joins. That's called denormalising. The data is loaded by a program, so it stays consistent.</p></div>
+<div class="card"><h3>Reports</h3><p>A data warehouse often stores repeated values on purpose, so that big reports need fewer joins. That's called denormalizing. The data is loaded by a program, so it stays consistent.</p></div>
 <div class="card"><h3>Counts you show constantly</h3><p>Counting a million likes on every view is slow. You might store the total. Now something must keep it correct, and that's the price you pay.</p></div>
 </div>
 <p style="margin-top:18px">A good habit is to <b>start with tidy tables</b>, measure what's slow, and only then store something twice.</p>
@@ -132,7 +132,7 @@
 window.PAGE={file:"database-design.html",
 gl:[
 ["schema","Schema","The plan of a database: its tables, columns and rules.","The floor plan of a house.","customers, orders, products"],
-["norm","Normalisation","Splitting tables so that each fact is stored once.","One address book, not an address on every letter.","Moving addresses into a customers table"],
+["norm","Normalization","Splitting tables so that each fact is stored once.","One address book, not an address on every letter.","Moving addresses into a customers table"],
 ["er","ER diagram","A drawing of the things you store and how they're linked. ER stands for entity and relationship.","A family tree for your tables.","Customer to orders: one to many"],
 ["cons","Constraint","A rule that the database enforces.","A turnstile that won't open without a ticket.","A price must be above 0"],
 ["plan","Query plan","The steps a database chooses to answer a question.","The route a sat nav picks.","Search using an index"],
@@ -140,12 +140,12 @@ gl:[
 ],
 quiz:[
 ["A customer's address is stored on every order. What can go wrong?",["The table is too short","You update one order and miss the others","Orders get lost","Nothing"],1,"Now the database holds two different answers."],
-["What's the main aim of normalisation?",["To use more tables","To store each fact in one place","To make names shorter","To hide data"],1,"Then there's only one place to change it."],
+["What's the main aim of normalization?",["To use more tables","To store each fact in one place","To make names shorter","To hide data"],1,"Then there's only one place to change it."],
 ["A cell holds \"mug, pen, hat\". What should you do?",["Leave it","Give each item its own row","Add more commas","Delete it"],1,"One value in each cell makes it possible to search and count."],
 ["One customer can place many orders. Where does the link go?",["A customer_id column in orders","A list of orders in customers","In both tables","Nowhere"],0,"Each order belongs to exactly one customer."],
 ["A student takes many classes, and a class has many students. What do you need?",["One big table","A third table that links the two","Two copies of everything","A longer key"],1,"Each row says \"this student is in this class\"."],
 ["What does a foreign key prevent?",["Slow queries","An order for a customer who doesn't exist","Spelling mistakes","Too many rows"],1,"It must match a real row in the other table."],
-["Why put rules in the database as well as in the app?",["It looks tidy","Apps can have bugs, and other programs may write data too","Databases are faster at typing","You shouldn't"],1,"It's the last line of defence."],
+["Why put rules in the database as well as in the app?",["It looks tidy","Apps can have bugs, and other programs may write data too","Databases are faster at typing","You shouldn't"],1,"It's the last line of defense."],
 ["What does EXPLAIN show?",["The answer","How the database plans to find the answer","A lesson about SQL","The table's history"],1,"Look for whether it scans or uses an index."],
 ["Why not add an index to every column?",["It's not allowed","Each one takes space and slows down inserts","Indexes delete rows","They only work for numbers"],1,"Every change has to update the indexes too."],
 ["Why copy the price onto each order line?",["To save space","It records what the customer paid that day","It's a mistake","To make joins longer"],1,"The product's price may change later."]
@@ -161,16 +161,16 @@ const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k==
 const table=(name,cols,rows,mark=()=>"",keys=[])=>`<table><caption>${name}</caption><thead><tr>${cols.map(c=>`<th class="${keys.includes(c)?"key":""}">${c}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr>${r.map((v,j)=>`<td class="${mark(i,j)}">${v===null?"(empty)":v}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 
 /* the big table */
-const BC=["order","customer","address","product","price"],BR=[[1,"Sam","4 Hill Road","Mug","£8"],[2,"Sam","4 Hill Road","Pen","£2"],[3,"Bea","9 Lake Street","Mug","£8"]];
-const BG=[["Sam moves house",()=>[BR.map((r,i)=>i==0?[1,"Sam","7 Park Lane","Mug","£8"]:r),(i,j)=>j==2&&i<2?"bad":""],"You changed order 1 and forgot order 2. Now Sam has <b>two addresses</b>, and nothing says which is right."],["Delete Bea's order",()=>[BR.slice(0,2),()=>""],"The order has gone, and so has <b>everything you knew about Bea</b>. Her address existed only on that row."],["Add a new product",()=>[[...BR,[null,null,null,"Hat","£12"]],(i,j)=>i==3&&j<3?"bad":""],"Nobody has bought a hat yet, so you have to invent a row with <b>no order and no customer</b>."],["Put it back",()=>[BR,()=>""],"Three orders, five columns. What could go wrong?"]];
+const BC=["order","customer","address","product","price"],BR=[[1,"Sam","4 Hill Road","Mug","$8"],[2,"Sam","4 Hill Road","Pen","$2"],[3,"Bea","9 Lake Street","Mug","$8"]];
+const BG=[["Sam moves house",()=>[BR.map((r,i)=>i==0?[1,"Sam","7 Park Lane","Mug","$8"]:r),(i,j)=>j==2&&i<2?"bad":""],"You changed order 1 and forgot order 2. Now Sam has <b>two addresses</b>, and nothing says which is right."],["Delete Bea's order",()=>[BR.slice(0,2),()=>""],"The order has gone, and so has <b>everything you knew about Bea</b>. Her address existed only on that row."],["Add a new product",()=>[[...BR,[null,null,null,"Hat","$12"]],(i,j)=>i==3&&j<3?"bad":""],"Nobody has bought a hat yet, so you have to invent a row with <b>no order and no customer</b>."],["Put it back",()=>[BR,()=>""],"Three orders, five columns. What could go wrong?"]];
 function big(i){on("bgB",i==3?-1:i);const [r,m]=BG[i][1]();$("bgT").innerHTML=table("shop",BC,r,m);$("bgM").innerHTML=BG[i][2]}btns("bgB",BG.map(b=>b[0]),big);
 
 /* normal forms */
 const NF=[["The start. Order 1 has <b>two things in one cell</b>. You can't easily count mugs or add up the prices.",()=>table("orders",["order","customer","town","products"],[[1,"Sam","Leeds","Mug, Pen"],[2,"Bea","York","Mug"]],(i,j)=>i==0&&j==3?"bad":"")],
-["<b>First: one value in each cell.</b> Each product gets its own row. Now two columns together name a row: the order and the product. (Key columns are underlined.)",()=>table("order lines",["order","product","price","how many","customer","town"],[[1,"Mug","£8",1,"Sam","Leeds"],[1,"Pen","£2",3,"Sam","Leeds"],[2,"Mug","£8",2,"Bea","York"]],(i,j)=>j==2||j>3?"bad":"",["order","product"])],
-["<b>Second: depend on the whole key.</b> The price depends only on the product, and the customer depends only on the order. Move each to its own table. \"How many\" needs both, so it stays.",()=>table("order lines",["order","product","how many"],[[1,"Mug",1],[1,"Pen",3],[2,"Mug",2]],undefined,["order","product"])+table("products",["product","price"],[["Mug","£8"],["Pen","£2"]],undefined,["product"])+table("orders",["order","customer","town"],[[1,"Sam","Leeds"],[2,"Bea","York"]],(i,j)=>j==2?"bad":"",["order"])],
-["<b>Third: depend on nothing but the key.</b> The town belongs to the <b>customer</b>, not the order. So customers get a table, and each order keeps only a link. In real life you'd use an id number, because two people can be called Sam.",()=>table("orders",["order","customer_id"],[[1,1],[2,2]],undefined,["order"])+table("customers",["id","name","town"],[[1,"Sam","Leeds"],[2,"Bea","York"]],()=>"new",["id"])+table("order lines",["order","product","how many"],[[1,"Mug",1],[1,"Pen",3],[2,"Mug",2]],undefined,["order","product"])+table("products",["product","price"],[["Mug","£8"],["Pen","£2"]],undefined,["product"])],
-["Finished. Sam moves? Change <b>one row</b>. A new product? Add <b>one row</b>. Delete an order, and the customer stays. To see it all together again, join the tables.",()=>table("customers",["id","name","town"],[[1,"Sam","Hull"],[2,"Bea","York"]],(i,j)=>i==0&&j==2?"new":"",["id"])+table("products",["product","price"],[["Mug","£8"],["Pen","£2"],["Hat","£12"]],i=>i==2?"new":"",["product"])]];
+["<b>First: one value in each cell.</b> Each product gets its own row. Now two columns together name a row: the order and the product. (Key columns are underlined.)",()=>table("order lines",["order","product","price","how many","customer","town"],[[1,"Mug","$8",1,"Sam","Leeds"],[1,"Pen","$2",3,"Sam","Leeds"],[2,"Mug","$8",2,"Bea","York"]],(i,j)=>j==2||j>3?"bad":"",["order","product"])],
+["<b>Second: depend on the whole key.</b> The price depends only on the product, and the customer depends only on the order. Move each to its own table. \"How many\" needs both, so it stays.",()=>table("order lines",["order","product","how many"],[[1,"Mug",1],[1,"Pen",3],[2,"Mug",2]],undefined,["order","product"])+table("products",["product","price"],[["Mug","$8"],["Pen","$2"]],undefined,["product"])+table("orders",["order","customer","town"],[[1,"Sam","Leeds"],[2,"Bea","York"]],(i,j)=>j==2?"bad":"",["order"])],
+["<b>Third: depend on nothing but the key.</b> The town belongs to the <b>customer</b>, not the order. So customers get a table, and each order keeps only a link. In real life you'd use an id number, because two people can be called Sam.",()=>table("orders",["order","customer_id"],[[1,1],[2,2]],undefined,["order"])+table("customers",["id","name","town"],[[1,"Sam","Leeds"],[2,"Bea","York"]],()=>"new",["id"])+table("order lines",["order","product","how many"],[[1,"Mug",1],[1,"Pen",3],[2,"Mug",2]],undefined,["order","product"])+table("products",["product","price"],[["Mug","$8"],["Pen","$2"]],undefined,["product"])],
+["Finished. Sam moves? Change <b>one row</b>. A new product? Add <b>one row</b>. Delete an order, and the customer stays. To see it all together again, join the tables.",()=>table("customers",["id","name","town"],[[1,"Sam","Hull"],[2,"Bea","York"]],(i,j)=>i==0&&j==2?"new":"",["id"])+table("products",["product","price"],[["Mug","$8"],["Pen","$2"],["Hat","$12"]],i=>i==2?"new":"",["product"])]];
 stepper("nfS",NF.map(n=>({t:n[0]})),(k,i)=>{$("nfT").innerHTML=NF[i][1]()});
 
 /* ER diagrams */
@@ -196,7 +196,7 @@ CREATE TABLE orders (
 btns("cnB",CN.map(c=>c[0]),i=>cons(i));function cons(i){on("cnB",i);const c=CN[i];$("cnP").textContent=CS+"\n"+c[1]+"\n"+(c[2]?"-- Error: "+c[2]:"-- OK, 1 row added");$("cnM").innerHTML=(c[2]?'<span class="no">Refused.</span> ':'<span class="ok">Accepted.</span> ')+c[3]}
 
 /* plans */
-let ix=0;function plan(){const n=10**+$("plN").value,s=ix?Math.max(1,Math.ceil(Math.log(n)/Math.log(200)))+1:n;$("plV").textContent=n.toLocaleString("en-GB");$("plP").textContent=(ix?"CREATE INDEX by_email\n  ON customers(email);\n\n":"")+"EXPLAIN QUERY PLAN\nSELECT name FROM customers\nWHERE email = 'sam@example.com';\n\n"+(ix?"SEARCH customers USING INDEX\n  by_email (email=?)":"SCAN customers");$("plM").innerHTML=ix?`<b>SEARCH</b> means it goes down the index and picks out the row. That's about <b>${s} steps</b>, even with ${n.toLocaleString("en-GB")} rows. (This assumes 200 keys at each step.)`:`<b>SCAN</b> means it reads every row: all <b>${n.toLocaleString("en-GB")}</b> of them, to find one person.`}
+let ix=0;function plan(){const n=10**+$("plN").value,s=ix?Math.max(1,Math.ceil(Math.log(n)/Math.log(200)))+1:n;$("plV").textContent=n.toLocaleString("en-US");$("plP").textContent=(ix?"CREATE INDEX by_email\n  ON customers(email);\n\n":"")+"EXPLAIN QUERY PLAN\nSELECT name FROM customers\nWHERE email = 'sam@example.com';\n\n"+(ix?"SEARCH customers USING INDEX\n  by_email (email=?)":"SCAN customers");$("plM").innerHTML=ix?`<b>SEARCH</b> means it goes down the index and picks out the row. That's about <b>${s} steps</b>, even with ${n.toLocaleString("en-US")} rows. (This assumes 200 keys at each step.)`:`<b>SCAN</b> means it reads every row: all <b>${n.toLocaleString("en-US")}</b> of them, to find one person.`}
 btns("plB",["No index","With an index"],i=>{ix=i;on("plB",i);plan()});$("plN").addEventListener("input",plan);
 SITE.boot(()=>{big(3);er(1);cons(1);on("plB",0);plan()});
 }

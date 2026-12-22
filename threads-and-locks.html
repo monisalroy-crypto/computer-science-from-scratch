@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,7 +41,7 @@
 <h2>Processes and threads</h2>
 <div class="two">
 <div>
-<p>A <a class="term" href="#words" data-g="process">process</a> is a running program with its own memory. Think of a kitchen. A thread is a cook in that kitchen. Two cooks share the same fridge and the same worktop.</p>
+<p>A <a class="term" href="#words" data-g="process">process</a> is a running program with its own memory. Think of a kitchen. A thread is a cook in that kitchen. Two cooks share the same fridge and the same countertop.</p>
 <p>Two processes are two separate kitchens. They can't knock over each other's soup, but passing something between them takes more effort.</p>
 </div>
 <div class="panel"><svg viewBox="0 0 340 190" role="img" aria-label="One process with two threads sharing memory, and a second process with one thread and its own memory"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="24" width="190" height="156" rx="12"/><rect x="216" y="24" width="118" height="156" rx="12"/></g><g font-size="14" fill="currentColor" text-anchor="middle"><text x="101" y="16" font-weight="700">Process 1</text><text x="275" y="16" font-weight="700">Process 2</text><rect x="20" y="40" width="74" height="54" rx="8" fill="var(--g)" stroke="currentColor"/><rect x="108" y="40" width="74" height="54" rx="8" fill="var(--g)" stroke="currentColor"/><rect x="236" y="40" width="78" height="54" rx="8" fill="var(--g)" stroke="currentColor"/><text x="57" y="72">Thread A</text><text x="145" y="72">Thread B</text><text x="275" y="72">Thread C</text><rect x="20" y="118" width="162" height="48" rx="8" fill="var(--card)" stroke="currentColor"/><rect x="236" y="118" width="78" height="48" rx="8" fill="var(--card)" stroke="currentColor"/><text x="101" y="147">Shared memory</text><text x="275" y="147">Memory</text><path d="M57 94V118M145 94V118M275 94V118" stroke="currentColor" stroke-width="2"/></g></svg></div>
@@ -57,8 +57,8 @@
 <h2>Make the bank lose money</h2>
 <div class="two">
 <div>
-<p>An account has £100. Two threads each add £10, so it should end at £120. But "add £10" is really three steps: read the balance, add 10, and write it back.</p>
-<p><b>You decide who goes next.</b> Can you make the account end at £110?</p>
+<p>An account has $100. Two threads each add $10, so it should end at $120. But "add $10" is really three steps: read the balance, add 10, and write it back.</p>
+<p><b>You decide who goes next.</b> Can you make the account end at $110?</p>
 <label class="sw"><input type="checkbox" id="rcL"> Use a lock</label>
 <div class="row"><button type="button" id="rcR">Start again</button><button type="button" id="rcS">Show me how it breaks</button></div>
 <p class="msg" id="rcM" aria-live="polite" style="margin-top:12px"></p>
@@ -175,7 +175,7 @@ gl:[
 ],
 quiz:[
 ["What do two threads in the same process share?",["Nothing","Memory","A keyboard","A name"],1,"That's what makes them quick, and risky."],
-["Two threads each add £10 to £100, and it ends at £110. What happened?",["The bank took a fee","Both read £100 before either wrote","One thread crashed","A lock was used"],1,"The second write replaced the first."],
+["Two threads each add $10 to $100, and it ends at $110. What happened?",["The bank took a fee","Both read $100 before either wrote","One thread crashed","A lock was used"],1,"The second write replaced the first."],
 ["Why are race conditions hard to find?",["They only happen on old computers","They depend on timing, so they may appear rarely","They're always in the first line","They have no effect"],1,"The code can work a thousand times first."],
 ["What does a lock do?",["Makes the program faster","Lets only one thread in at a time","Stops hackers","Saves the file"],1,"The others wait for their turn."],
 ["What is a deadlock?",["A thread that finished","Threads waiting for each other forever","A broken lock","A slow disk"],1,"Each holds something the other needs."],
@@ -198,10 +198,10 @@ const T=(x,y,t,a="start",c="currentColor")=>`<text x="${x}" y="${y}" font-size="
 let rc;const RS=["read","add","write"];
 const rcReset=()=>{const l=$("rcL").checked;rc={bal:100,own:null,log:"",t:[0,1].map(()=>({pc:0,v:null,steps:l?["lock",...RS,"unlock"]:RS}))};rcDraw()};
 const rcCan=i=>{const t=rc.t[i],s=t.steps[t.pc];return s&&!(s=="lock"&&rc.own!==null)};
-function rcStep(i){if(!rcCan(i))return;const t=rc.t[i],s=t.steps[t.pc++],n="Thread "+"AB"[i];if(s=="lock"){rc.own=i;rc.log=`${n} takes the lock. The other one has to wait.`}else if(s=="unlock"){rc.own=null;rc.log=`${n} releases the lock.`}else if(s=="read"){t.v=rc.bal;rc.log=`${n} reads £${t.v} and keeps its own copy.`}else if(s=="add"){t.v+=10;rc.log=`${n} works out £${t.v}. The account hasn't changed yet.`}else{rc.bal=t.v;rc.log=`${n} writes £${t.v} into the account.`}rcDraw()}
-function rcDraw(){const L=s=>({lock:"Take the lock",read:"Read the balance",add:"Add £10 to my copy",write:"Write my copy back",unlock:"Release the lock"})[s],end=rc.t.every(t=>t.pc==t.steps.length);$("rcB").innerHTML=`<small>Account</small>£${rc.bal}${$("rcL").checked?`<small>Lock: ${rc.own===null?"free":"held by thread "+"AB"[rc.own]}</small>`:""}`;
- $("rcT").innerHTML=rc.t.map((t,i)=>{const c=rcCan(i),d=t.pc==t.steps.length;return `<div><b>Thread ${"AB"[i]}</b> <span class="muted">copy: ${t.v===null?"none":"£"+t.v}</span><ol>${t.steps.map((s,k)=>`<li class="${k<t.pc?"dn":k==t.pc?"nx":""}">${L(s)}</li>`).join("")}</ol><button type="button" data-t="${i}" ${c?"":"disabled"}>${d?"Finished":c?`${"AB"[i]} takes a step`:"Waiting"}</button></div>`}).join("");
- $("rcM").innerHTML=(rc.log||"Press a button under a thread.")+(end?rc.bal==120?` <span class="ok">£120. Correct.</span> ${$("rcL").checked?"With the lock, no order can break it.":"This order was safe. Another one isn't."}`:' <span class="no">£110. One payment has vanished.</span> Both threads read £100, so the second write wiped out the first.':"")}
+function rcStep(i){if(!rcCan(i))return;const t=rc.t[i],s=t.steps[t.pc++],n="Thread "+"AB"[i];if(s=="lock"){rc.own=i;rc.log=`${n} takes the lock. The other one has to wait.`}else if(s=="unlock"){rc.own=null;rc.log=`${n} releases the lock.`}else if(s=="read"){t.v=rc.bal;rc.log=`${n} reads $${t.v} and keeps its own copy.`}else if(s=="add"){t.v+=10;rc.log=`${n} works out $${t.v}. The account hasn't changed yet.`}else{rc.bal=t.v;rc.log=`${n} writes $${t.v} into the account.`}rcDraw()}
+function rcDraw(){const L=s=>({lock:"Take the lock",read:"Read the balance",add:"Add $10 to my copy",write:"Write my copy back",unlock:"Release the lock"})[s],end=rc.t.every(t=>t.pc==t.steps.length);$("rcB").innerHTML=`<small>Account</small>$${rc.bal}${$("rcL").checked?`<small>Lock: ${rc.own===null?"free":"held by thread "+"AB"[rc.own]}</small>`:""}`;
+ $("rcT").innerHTML=rc.t.map((t,i)=>{const c=rcCan(i),d=t.pc==t.steps.length;return `<div><b>Thread ${"AB"[i]}</b> <span class="muted">copy: ${t.v===null?"none":"$"+t.v}</span><ol>${t.steps.map((s,k)=>`<li class="${k<t.pc?"dn":k==t.pc?"nx":""}">${L(s)}</li>`).join("")}</ol><button type="button" data-t="${i}" ${c?"":"disabled"}>${d?"Finished":c?`${"AB"[i]} takes a step`:"Waiting"}</button></div>`}).join("");
+ $("rcM").innerHTML=(rc.log||"Press a button under a thread.")+(end?rc.bal==120?` <span class="ok">$120. Correct.</span> ${$("rcL").checked?"With the lock, no order can break it.":"This order was safe. Another one isn't."}`:' <span class="no">$110. One payment has vanished.</span> Both threads read $100, so the second write wiped out the first.':"")}
 $("rcT").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(b)rcStep(+b.dataset.t)});$("rcR").addEventListener("click",rcReset);$("rcL").addEventListener("change",rcReset);$("rcS").addEventListener("click",()=>{$("rcL").checked=false;rcReset();[0,1,0,1,0,1].forEach(rcStep)});
 
 /* deadlock */
@@ -215,11 +215,11 @@ $("ddT").addEventListener("click",e=>{const b=e.target.closest("button[data-t]")
 
 /* three downloads: a little work, a long wait, a little work */
 const AS=[["One after another",[0,4.2,8.4],"Each one waits for the last to finish. Most of the time is spent doing nothing."],["Async, one thread",[0,.6,1.2],"One thread starts all three, then deals with each as it arrives. The waits overlap, so it takes about half the time."],["Three threads",[0,0,0],"They all start together. It's a little quicker still, but each thread needs its own memory, and you need locks if they share anything."]];
-function asy(i){on("asB",i);const s=AS[i][1],X=t=>30+t*23.5;let e=0,h="";s.forEach((t,k)=>{const y=28+k*36,back=i==1?4.2+k*.6:t+3.6;h+=T(6,y+16,k+1)+`<rect x="${X(t)}" y="${y}" width="${.6*23.5}" height="22" fill="var(--fill)"/><rect x="${X(t+.6)}" y="${y+7}" width="${(back-t-.6)*23.5}" height="8" fill="color-mix(in srgb,var(--ink) 20%,transparent)"/><rect x="${X(back)}" y="${y}" width="${.6*23.5}" height="22" fill="var(--fill)"/>`;e=Math.max(e,back+.6)});h+=`<path d="M${X(e)} 14V138" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>`+T(Math.min(330,X(e)+4),152,`done at ${e.toFixed(1)} s`,X(e)>250?"end":"start")+T(30,12,"Blue: working. Grey: waiting.");$("asS").innerHTML=h;$("asS").setAttribute("aria-label",`${AS[i][0]}: done after ${e.toFixed(1)} seconds`);$("asM").innerHTML=`<b>${e.toFixed(1)} seconds.</b> ${AS[i][2]}`}
+function asy(i){on("asB",i);const s=AS[i][1],X=t=>30+t*23.5;let e=0,h="";s.forEach((t,k)=>{const y=28+k*36,back=i==1?4.2+k*.6:t+3.6;h+=T(6,y+16,k+1)+`<rect x="${X(t)}" y="${y}" width="${.6*23.5}" height="22" fill="var(--fill)"/><rect x="${X(t+.6)}" y="${y+7}" width="${(back-t-.6)*23.5}" height="8" fill="color-mix(in srgb,var(--ink) 20%,transparent)"/><rect x="${X(back)}" y="${y}" width="${.6*23.5}" height="22" fill="var(--fill)"/>`;e=Math.max(e,back+.6)});h+=`<path d="M${X(e)} 14V138" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>`+T(Math.min(330,X(e)+4),152,`done at ${e.toFixed(1)} s`,X(e)>250?"end":"start")+T(30,12,"Blue: working. Gray: waiting.");$("asS").innerHTML=h;$("asS").setAttribute("aria-label",`${AS[i][0]}: done after ${e.toFixed(1)} seconds`);$("asM").innerHTML=`<b>${e.toFixed(1)} seconds.</b> ${AS[i][2]}`}
 btns("asB",AS.map(a=>a[0]),asy);
 
 /* Amdahl */
-function amd(){const p=+$("amP").value/100,n=2**+$("amN").value,t=1-p+p/n,s=1/t;$("amPV").textContent=Math.round(p*100)+"%";$("amNV").textContent=n.toLocaleString("en-GB");const bar=(y,l,a,b)=>T(10,y-6,l)+`<rect x="10" y="${y}" width="${a*320}" height="22" fill="var(--bad)"/><rect x="${10+a*320}" y="${y}" width="${b*320}" height="22" fill="var(--fill)"/>`;$("amS").innerHTML=bar(24,"One core",1-p,p)+bar(82,`${n.toLocaleString("en-GB")} core${n>1?"s":""}`,1-p,p/n);$("amS").setAttribute("aria-label",`${s.toFixed(1)} times faster`);$("amM").innerHTML=`<b>${s.toFixed(1)} times faster</b> with ${n.toLocaleString("en-GB")} core${n>1?"s":""}. ${p==1?"Nothing gets in the way here, which is rare in real life.":p==0?"Nothing can be shared, so extra cores don't help at all.":`Even with endless cores, it could never be more than <b>${(1/(1-p)).toFixed(1).replace(".0","")} times</b> faster.`} Red can't be shared. Blue can.`}
+function amd(){const p=+$("amP").value/100,n=2**+$("amN").value,t=1-p+p/n,s=1/t;$("amPV").textContent=Math.round(p*100)+"%";$("amNV").textContent=n.toLocaleString("en-US");const bar=(y,l,a,b)=>T(10,y-6,l)+`<rect x="10" y="${y}" width="${a*320}" height="22" fill="var(--bad)"/><rect x="${10+a*320}" y="${y}" width="${b*320}" height="22" fill="var(--fill)"/>`;$("amS").innerHTML=bar(24,"One core",1-p,p)+bar(82,`${n.toLocaleString("en-US")} core${n>1?"s":""}`,1-p,p/n);$("amS").setAttribute("aria-label",`${s.toFixed(1)} times faster`);$("amM").innerHTML=`<b>${s.toFixed(1)} times faster</b> with ${n.toLocaleString("en-US")} core${n>1?"s":""}. ${p==1?"Nothing gets in the way here, which is rare in real life.":p==0?"Nothing can be shared, so extra cores don't help at all.":`Even with endless cores, it could never be more than <b>${(1/(1-p)).toFixed(1).replace(".0","")} times</b> faster.`} Red can't be shared. Blue can.`}
 ["amP","amN"].forEach(i=>$(i).addEventListener("input",amd));
 SITE.boot(()=>{rcReset();ddReset();asy(0);amd()});
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -42,7 +42,7 @@
 <div class="card"><h3>Part of it breaks</h3><p>One computer either works or it doesn't. With a thousand, something is nearly always broken, while the rest carries on.</p></div>
 <div class="card"><h3>There's no shared "now"</h3><p>Each computer has its own clock, and they never agree exactly. So "which came first?" is a hard question.</p></div>
 </div>
-<p style="margin-top:18px">Think of friends planning a trip by post. No phones, some letters go missing, and nobody knows whether silence means "no", "not yet" or "never got it".</p>
+<p style="margin-top:18px">Think of friends planning a trip by mail. No phones, some letters go missing, and nobody knows whether silence means "no", "not yet" or "never got it".</p>
 </div></section>
 
 <section class="band" id="dead"><div class="in">
@@ -63,7 +63,7 @@
 <h2>Did it arrive? How many times?</h2>
 <div class="two">
 <div>
-<p>A shop asks a payment system to charge you £20. No answer comes back. Should it ask again? Choose a plan, then choose what goes wrong.</p>
+<p>A shop asks a payment system to charge you $20. No answer comes back. Should it ask again? Choose a plan, then choose what goes wrong.</p>
 <p style="margin-bottom:6px"><b>The plan</b></p><div class="row" id="onP"></div>
 <p style="margin:14px 0 6px"><b>What goes wrong</b></p><div class="row" id="onF"></div>
 <p class="msg" id="onM" aria-live="polite" style="margin-top:14px"></p>
@@ -77,7 +77,7 @@
 <h2>When the network splits: pick one</h2>
 <div class="two">
 <div>
-<p>A cinema has two servers, in Leeds and York. Each keeps a copy of "seats left", and they tell each other about every sale. <b>One seat is left.</b> Now a digger cuts the cable between them.</p>
+<p>A movie theater has two servers, in Leeds and York. Each keeps a copy of "seats left", and they tell each other about every sale. <b>One seat is left.</b> Now a digger cuts the cable between them.</p>
 <p style="margin-bottom:6px"><b>Your rule</b></p><div class="row" id="cpR"></div>
 <div class="row" style="margin-top:14px"><button type="button" id="cpC"></button><button type="button" id="cpL">Buy in Leeds</button><button type="button" id="cpY">Buy in York</button><button type="button" id="cpX">Start again</button></div>
 <p class="msg" id="cpM" aria-live="polite" style="margin-top:14px"></p>
@@ -86,7 +86,7 @@
 </div>
 <p style="margin-top:16px">This is the <a class="term" href="#words" data-g="cap">CAP theorem</a>. While the network is split, a system can either stay <b>consistent</b> (everyone sees the same truth) or stay <b>available</b> (everyone gets an answer). It can't promise both. When the network is fine, you can have both.</p>
 <table class="stack"><thead><tr><th>Usually better to be correct</th><th>Usually better to answer</th></tr></thead><tbody>
-<tr><td>Bank transfers</td><td>Likes on a post</td></tr><tr><td>The last seat on a plane</td><td>Products in your basket</td></tr><tr><td>Who is allowed to log in</td><td>The number of people watching</td></tr></tbody></table>
+<tr><td>Bank transfers</td><td>Likes on a post</td></tr><tr><td>The last seat on a plane</td><td>Products in your cart</td></tr><tr><td>Who is allowed to log in</td><td>The number of people watching</td></tr></tbody></table>
 <p style="margin-top:14px">Many systems choose to answer, then fix the differences later. For a moment, two people may see different things. That's <a class="term" href="#words" data-g="event">eventual consistency</a>.</p>
 </div></section>
 
@@ -121,7 +121,7 @@
 <h2>How big systems stay up</h2>
 <div class="two">
 <div>
-<p>When one service is struggling, thousands of retries can finish it off, and then its neighbours fall too. A <a class="term" href="#words" data-g="breaker">circuit breaker</a> stops that, like the one in your home's fuse box.</p>
+<p>When one service is struggling, thousands of retries can finish it off, and then its neighbors fall too. A <a class="term" href="#words" data-g="breaker">circuit breaker</a> stops that, like the one in your home's fuse box.</p>
 <div id="brS"></div>
 </div>
 <div class="panel"><svg id="brD" viewBox="0 0 340 190" role="img"></svg></div>
@@ -150,8 +150,8 @@ window.PAGE={file:"distributed-systems.html",
 gl:[
 ["ds","Distributed system","Many computers that work together and look like one.","An orchestra that sounds like one instrument.","A search engine, a bank, online games"],
 ["timeout","Timeout","How long you wait before giving up.","Leaving the café when a friend is 30 minutes late.","Give up after 2 seconds"],
-["idem","Idempotent","Safe to do more than once, because repeats change nothing.","Pressing a lift button five times.","\"Charge order 142\" with the same id"],
-["cap","CAP theorem","When a network splits, you must choose between correct answers and always answering.","Two shop assistants with one last mug and no phone.","Refuse the sale, or risk selling it twice"],
+["idem","Idempotent","Safe to do more than once, because repeats change nothing.","Pressing an elevator button five times.","\"Charge order 142\" with the same id"],
+["cap","CAP theorem","When a network splits, you must choose between correct answers and always answering.","Two store clerks with one last mug and no phone.","Refuse the sale, or risk selling it twice"],
 ["event","Eventual consistency","Copies may differ for a moment, but they end up the same.","News spreading through a village.","A like count that catches up"],
 ["cons","Consensus","A way for several computers to agree on one answer, even if some fail.","A committee that needs more than half the votes.","Raft, Paxos"],
 ["leader","Leader","The server that's in charge of ordering changes for now.","The person who chairs the meeting.","If it dies, the others elect a new one"],
@@ -189,9 +189,9 @@ $("toR").addEventListener("input",tmo);
 
 /* delivery */
 let pl=0,fl=0;const PL=["Ask once","Keep asking","Keep asking, with an id"],FL=["Nothing","The request is lost","The answer is lost"];
-function once(){on("onP",pl);on("onF",fl);const L=[["£20, please",1,fl!=1]];if(fl!=1)L.push(["Done",0,fl!=2]);const again=pl&&fl;if(again){L.push(["£20, please"+(pl==2?" (same id)":""),1,true]);L.push([pl==2&&fl==2?"Already done":"Done",0,true])}
+function once(){on("onP",pl);on("onF",fl);const L=[["$20, please",1,fl!=1]];if(fl!=1)L.push(["Done",0,fl!=2]);const again=pl&&fl;if(again){L.push(["$20, please"+(pl==2?" (same id)":""),1,true]);L.push([pl==2&&fl==2?"Already done":"Done",0,true])}
  const n=(fl!=1?1:0)+(again&&!(pl==2&&fl==2)?1:0);$("onD").innerHTML=box(6,8,86,38,"Shop","var(--g)")+box(236,8,98,38,"Payments","var(--g)")+`<path d="M49 46V240M285 46V240" stroke="currentColor" stroke-dasharray="4 5"/>`+L.map(([t,r,ok],i)=>{const y=76+i*44,a=r?55:279,b=ok?(r?279:55):(r?185:149);return`<path d="M${a} ${y}H${b}" stroke="${ok?"currentColor":"var(--bad)"}" stroke-width="2.5"/>`+(ok?`<path d="M${b-(r?9:-9)} ${y-6}L${b} ${y}L${b-(r?9:-9)} ${y+6}" fill="none" stroke="currentColor" stroke-width="2.5"/>`:`<path d="M${b-7} ${y-7}L${b+7} ${y+7}M${b+7} ${y-7}L${b-7} ${y+7}" stroke="var(--bad)" stroke-width="3"/>`)+`<text x="167" y="${y-8}" font-size="14" text-anchor="middle">${t}${ok?"":" (lost)"}</text>`}).join("");
- $("onD").setAttribute("aria-label",`Charged ${n} times`);$("onM").innerHTML=(n==1?'<span class="ok">Charged once.</span> ':`<span class="no">Charged ${n==0?"zero times":"twice"}.</span> `)+(n==2?"The payment worked the first time, but the shop didn't know. This is a real and famous kind of bug.":n==0?"The money never moved, and nobody noticed.":fl==0?"When nothing goes wrong, every plan works. That's why these bugs hide in testing.":pl==0?"It worked, but the shop never heard back. It doesn't know whether to send your parcel.":fl==1?"The second try got through.":"The payment system had seen this id before, so it didn't charge again. It only repeated the answer.")}
+ $("onD").setAttribute("aria-label",`Charged ${n} times`);$("onM").innerHTML=(n==1?'<span class="ok">Charged once.</span> ':`<span class="no">Charged ${n==0?"zero times":"twice"}.</span> `)+(n==2?"The payment worked the first time, but the shop didn't know. This is a real and famous kind of bug.":n==0?"The money never moved, and nobody noticed.":fl==0?"When nothing goes wrong, every plan works. That's why these bugs hide in testing.":pl==0?"It worked, but the shop never heard back. It doesn't know whether to send your package.":fl==1?"The second try got through.":"The payment system had seen this id before, so it didn't charge again. It only repeated the answer.")}
 btns("onP",PL,i=>{pl=i;once()});btns("onF",FL,i=>{fl=i;once()});
 
 /* CAP */

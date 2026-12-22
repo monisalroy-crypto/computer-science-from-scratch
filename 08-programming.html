@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Programming basics</title>
-<meta name="claude:search" content="Part of a beginner computer science course on programming basics, with a plain-language glossary. You step through a short program line by line and watch variable boxes fill, slide a thermometer to see if/else decisions, run loops, call functions, find a bug, and try code in a small JavaScript playground, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course on programming basics, with a plain-language glossary. You step through a short program line by line and watch variable boxes fill, slide a thermometer to see if/else decisions, run loops, call functions, find a bug, and try code in a small JavaScript playground, then take a quiz. A flat field of the course part's color on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -67,7 +67,7 @@ input[type=range]{width:100%;min-height:44px;padding:0;border:0;accent-color:var
 <div class="two">
 <div>
 <p>In the Algorithms lesson you met <b>algorithms</b>: step-by-step recipes. A <a class="term" href="#words" data-g="program">program</a> is an algorithm written in a <a class="term" href="#words" data-g="lang">programming language</a>, so a computer can carry it out.</p>
-<p>Computers are fast but completely literal. A person reading "add a pinch of salt" fills in the gaps. A computer can't. If you misspell one word or forget one bracket, it stops and shows an error. That's why code looks strict: every symbol has one exact meaning.</p>
+<p>Computers are fast but completely literal. A person reading "add a pinch of salt" fills in the gaps. A computer can't. If you misspell one word or forget one parenthesis, it stops and shows an error. That's why code looks strict: every symbol has one exact meaning.</p>
 <p>Remember from the Gates to CPU lesson that the CPU only understands <b>machine code</b>: patterns of 1s and 0s. Nobody wants to write that. So we write in languages that look closer to English, and a translator program does the rest. A <b>compiler</b> translates everything ahead of time. Python first turns your code into simpler steps called <b>bytecode</b>, and an <b>interpreter</b> carries those out.</p>
 </div>
 <div>
@@ -98,11 +98,11 @@ input[type=range]{width:100%;min-height:44px;padding:0;border:0;accent-color:var
 </div></section>
 
 <section class="band pale" id="vars"><div class="in">
-<h2>Variables: labelled boxes that hold a value</h2>
+<h2>Variables: labeled boxes that hold a value</h2>
 <div class="two">
 <div>
 <p>A <a class="term" href="#words" data-g="var">variable</a> is a name for a piece of memory that holds a <a class="term" href="#words" data-g="value">value</a>. Think of a box with a label on it. You can look inside, or swap what's inside.</p>
-<p>In most languages, <code>=</code> does <b>not</b> mean "equals" like in maths. It means <b>"put the value on the right into the box on the left"</b>. So <code>score = score + 10</code> makes sense: take what's in <code>score</code>, add 10, put the answer back in.</p>
+<p>In most languages, <code>=</code> does <b>not</b> mean "equals" like in math. It means <b>"put the value on the right into the box on the left"</b>. So <code>score = score + 10</code> makes sense: take what's in <code>score</code>, add 10, put the answer back in.</p>
 <p>Step through the program on the right and watch the boxes change.</p>
 </div>
 <div class="panel">
@@ -174,7 +174,7 @@ input[type=range]{width:100%;min-height:44px;padding:0;border:0;accent-color:var
 <div>
 <p>A <a class="term" href="#words" data-g="func">function</a> is a set of steps with a name. You write it once, then <a class="term" href="#words" data-g="call">call</a> it whenever you need it. It's like a blender: put things in, press go, get something out.</p>
 <ul>
-<li>What you put in are <a class="term" href="#words" data-g="param">parameters</a>: the names inside the brackets, like <code>price</code>. The actual values you pass in, like <code>50</code>, are called <b>arguments</b>.</li>
+<li>What you put in are <a class="term" href="#words" data-g="param">parameters</a>: the names inside the parentheses, like <code>price</code>. The actual values you pass in, like <code>50</code>, are called <b>arguments</b>.</li>
 <li>What comes out is the <b>return value</b>.</li>
 </ul>
 <pre><span class="k">def</span> add_tax(price):
@@ -198,7 +198,7 @@ total = add_tax(<span class="n">50</span>)   <span class="c"># total is now 60.0
 <div>
 <p>A <a class="term" href="#words" data-g="bug">bug</a> is a mistake in code. Finding and fixing bugs is called <b>debugging</b>, and professionals spend a lot of their time on it. There are three kinds:</p>
 <ul>
-<li><b>Syntax error:</b> the code breaks the language's grammar, like a missing bracket. The program won't start.</li>
+<li><b>Syntax error:</b> the code breaks the language's grammar, like a missing parenthesis. The program won't start.</li>
 <li><b>Runtime error:</b> the code starts, then crashes, for example dividing by zero.</li>
 <li><b>Logic error:</b> the code runs fine but gives the wrong answer. The hardest kind to spot.</li>
 </ul>
@@ -237,7 +237,7 @@ gl:[
  ["program","Program","A complete set of code that does a job. Apps are programs.","A whole cookbook recipe, start to finish.","A calculator app, a web browser."],
  ["lang","Programming language","A strict, made-up language for writing instructions a computer can follow, after translation.","English or French, but with rules so exact there's no guesswork.","Python, JavaScript, Java, C."],
  ["compiler","Compiler / interpreter","Two ways to get your code running. A compiler translates it all beforehand; an interpreter carries it out step by step while the program runs.","A book translator versus a live interpreter.","The C compiler; the Python interpreter."],
- ["var","Variable","A named box in memory that holds a value. The value can change.","A labelled jar in the kitchen.","score = 0, name = \"Sam\""],
+ ["var","Variable","A named box in memory that holds a value. The value can change.","A labeled jar in the kitchen.","score = 0, name = \"Sam\""],
  ["value","Value","A piece of data: a number, some text, true or false.","What's inside the jar.","42, \"Hello\", true"],
  ["type","Data type","What kind of value something is. It decides what you can do with it.","You can pour milk but not a brick.","Number, string (text), boolean (true/false)."],
  ["if","If statement","Code that runs only when a condition is true, with an optional \"else\" for when it isn't.","\"If it rains, take an umbrella, otherwise wear sunglasses.\"","if temp < 10: wear coat"],
@@ -248,12 +248,12 @@ gl:[
  ["call","Call","To run a function by using its name.","Pressing the blender's button.","add_tax(50)"],
  ["param","Parameter","An input a function expects. When you call it, the actual value you pass is the argument.","The slot where you put the fruit.","price in add_tax(price)"],
  ["lib","Library","A collection of ready-made code that others wrote, which you can use.","A shelf of cookbooks you can borrow from.","Python's math library has sqrt() for square roots."],
- ["bug","Bug and debugging","A bug is a mistake in code. Debugging is finding and fixing it.","A typo in a recipe that ruins the cake.","Forgetting a bracket; dividing by the wrong number."],
+ ["bug","Bug and debugging","A bug is a mistake in code. Debugging is finding and fixing it.","A typo in a recipe that ruins the cake.","Forgetting a parenthesis; dividing by the wrong number."],
  ["syntax","Syntax","The grammar rules of a programming language.","Spelling and punctuation rules.","In Python a colon must end an if line."],
  ["comment","Comment","A note in code for humans. The computer ignores it.","A sticky note on a recipe.","# this line adds tax (Python) or // in JavaScript"]
 ],
 quiz:[
-["What is a variable?",["A type of loop","A named box in memory that holds a value","An error in the code","A kind of computer"],1,"Like a labelled jar. You can change what's inside."],
+["What is a variable?",["A type of loop","A named box in memory that holds a value","An error in the code","A kind of computer"],1,"Like a labeled jar. You can change what's inside."],
 ["In most languages, what does score = score + 1 do?",["Nothing, it's impossible","Checks if score equals score plus one","Takes the current score, adds 1, and stores the result back in score","Deletes score"],2,"A single = means \"store into\", not \"is equal to\"."],
 ["Which symbol checks if two values are equal in Python and JavaScript?",["=","==","=>","+"],1,"Two equals signs ask a question. One stores a value. (JavaScript also has === for an even stricter check.)"],
 ["What type is the value \"42\" (with quotes)?",["Number","Boolean","String (text)","Function"],2,"Quotes make it text. \"42\" + \"1\" gives \"421\", not 43."],
@@ -262,7 +262,7 @@ quiz:[
 ["What is a function?",["A named block of steps you can reuse","A number","A type of bug","A screen"],0,"Write once, call many times."],
 ["The code runs without crashing but gives the wrong total. What kind of bug is this?",["Syntax error","Runtime error","Logic error","Not a bug"],2,"Logic errors are the sneaky ones: the computer did exactly what you said, not what you meant."],
 ["What does a compiler do?",["Runs the internet","Translates a whole program into machine code before it runs","Fixes all bugs automatically","Draws the screen"],1,"An interpreter carries the code out step by step instead."],
-["Why do programs use libraries?",["To slow down","To reuse code others already wrote and tested","Libraries are required for loops","To store books"],1,"No need to rewrite square roots or date maths from scratch."]
+["Why do programs use libraries?",["To slow down","To reuse code others already wrote and tested","Libraries are required for loops","To store books"],1,"No need to rewrite square roots or date math from scratch."]
 ]};
 </script>
 <script src="assets/site.js"></script>
@@ -331,7 +331,7 @@ const BC=['a = <span class="n">80</span>','b = <span class="n">90</span>','c = <
 $("bugCode").innerHTML=line(BC,-1);
 $("bugBtns").innerHTML=BC.map((_,i)=>`<button data-l="${i}">Line ${i+1}</button>`).join("");
 $("bugBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const l=+b.dataset.l;st.p.bug=l;bug(l)});
-function bug(l){if(l==null)return;$("bugCode").innerHTML=line(BC,l);$("bugMsg").innerHTML=l==3?'<span class="ok">Yes, line 4.</span> Like in maths, division happens before addition, so this works out 80 + 90 + (100 ÷ 3) ≈ 203.3. The fix is brackets: <code>(a + b + c) / 3</code>. This is a logic error: it runs, but the answer is wrong.':'<span class="no">Not that one.</span> That line does what it says. Look at the order of the maths.'}
+function bug(l){if(l==null)return;$("bugCode").innerHTML=line(BC,l);$("bugMsg").innerHTML=l==3?'<span class="ok">Yes, line 4.</span> Like in math, division happens before addition, so this works out 80 + 90 + (100 ÷ 3) ≈ 203.3. The fix is parentheses: <code>(a + b + c) / 3</code>. This is a logic error: it runs, but the answer is wrong.':'<span class="no">Not that one.</span> That line does what it says. Look at the order of the math.'}
 
 /* playground */
 const EX={

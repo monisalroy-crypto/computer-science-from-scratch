@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,7 +22,7 @@
 <div>
 <div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Statistics for computing</h1>
-<p>You change a button from green to blue, and more people click it. Did the colour help, or did you get lucky?</p>
+<p>You change a button from green to blue, and more people click it. Did the color help, or did you get lucky?</p>
 <p><a class="term" href="#words" data-g="stat">Statistics</a> is the set of tools for answering that. The Data analysis lesson showed averages and charts. Here you'll learn how much to trust them.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#spread">Same average, different day</a><a href="#percent">What averages hide</a><a href="#sure">How sure can you be?</a><a href="#ab">Did the change work?</a><a href="#line">Drawing the best line</a><a href="#many">Test enough things</a><a href="#stream">An average without the list</a><a href="#quiz-sec">Quiz</a></div></nav>
@@ -47,7 +47,7 @@
 <div class="panel"><svg id="spS" viewBox="0 0 340 170" role="img"></svg></div>
 </div>
 <h3 style="margin-top:24px">How to work it out</h3>
-<ol><li>Find the average.</li><li>For each value, find how far it is from the average, and square that. Squaring stops the minuses cancelling the pluses.</li><li>Take the average of those squares.</li><li>Take the square root, to get back to minutes.</li></ol>
+<ol><li>Find the average.</li><li>For each value, find how far it is from the average, and square that. Squaring stops the minuses canceling the pluses.</li><li>Take the average of those squares.</li><li>Take the square root, to get back to minutes.</li></ol>
 </div></section>
 
 <section class="band" id="percent"><div class="in">
@@ -161,11 +161,11 @@ gl:[
 ["reg","Linear regression","Finding the straight line that fits the dots best.","Laying a stick through a trail of pebbles.","Sales from temperature"]
 ],
 quiz:[
-["Two buses take 20 minutes on average. What tells you which is more reliable?",["The average","The standard deviation","The colour of the bus","The number of stops"],1,"A smaller spread means fewer surprises."],
+["Two buses take 20 minutes on average. What tells you which is more reliable?",["The average","The standard deviation","The color of the bus","The number of stops"],1,"A smaller spread means fewer surprises."],
 ["What does a p95 of 800 milliseconds mean?",["95 visits took 800 milliseconds","95% of visits took 800 milliseconds or less","The average is 800","5% of visits failed"],1,"The slowest 5% took at least that long."],
 ["Why do engineers look at p95 as well as the average?",["It's always smaller","An average can hide a few very slow visits","It's easier to say","The average is illegal"],1,"A few people waiting for seconds barely move an average."],
 ["You want to halve the \"give or take\" in a poll. How many people do you need?",["Twice as many","Four times as many","Half as many","The same number"],1,"The range shrinks with the square root of the number of people."],
-["A poll asks 10,000 people, but only at a football match. What's wrong?",["Nothing, it's huge","The range is too small to read","The people aren't like everyone else","It needs a p-value"],2,"Size can't fix asking the wrong people."],
+["A poll asks 10,000 people, but only at a football game. What's wrong?",["Nothing, it's huge","The range is too small to read","The people aren't like everyone else","It needs a p-value"],2,"Size can't fix asking the wrong people."],
 ["In an A/B test, why shuffle the labels?",["To hide the results","To see how big a gap luck makes on its own","To make B win","To save memory"],1,"If luck often makes a gap that big, yours isn't strong evidence."],
 ["A p-value is 0.01. What does it tell you?",["The change is very useful","Luck alone would rarely give a gap this big","There's a 1% chance you made a typing mistake","99% of people liked it"],1,"It says nothing about how useful the change is."],
 ["What makes a line the best fit in linear regression?",["It touches the most dots","Its squared misses add up to the smallest total","It starts at zero","It's the steepest"],1,"That's why the method is called least squares."],
@@ -177,7 +177,7 @@ quiz:[
 <script src="assets/py.js"></script>
 <script>
 {
-const {$,RM,esc}=SITE,F=n=>n.toLocaleString("en-GB");
+const {$,RM,esc}=SITE,F=n=>n.toLocaleString("en-US");
 const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
 const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
 const T=(x,y,t,a="middle")=>`<text x="${x}" y="${y}" font-size="14" text-anchor="${a}" fill="currentColor">${t}</text>`;

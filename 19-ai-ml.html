@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI and machine learning</title>
-<meta name="claude:search" content="Part of a beginner computer science course on artificial intelligence and machine learning, with a plain-language glossary. You place example fruits on a chart and train a simple model to draw the line between them, adjust the weights of one artificial neuron, watch a tiny language model predict the next word, see text split into tokens, explore overfitting, and learn the limits and risks of AI, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course on artificial intelligence and machine learning, with a plain-language glossary. You place example fruits on a chart and train a simple model to draw the line between them, adjust the weights of one artificial neuron, watch a tiny language model predict the next word, see text split into tokens, explore overfitting, and learn the limits and risks of AI, then take a quiz. A flat field of the course part's color on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -45,8 +45,8 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <div>
 <div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>AI and machine learning</h1>
-<p><b>Artificial intelligence</b> (AI) means computers doing tasks that normally need human intelligence: understanding speech, recognising faces, translating, writing. Most modern AI is built with <a class="term" href="#words" data-g="ml">machine learning</a>: instead of a programmer writing every rule, the computer <b>finds the patterns itself from examples</b>.</p>
-<p>Try it. Tap the chart to add apples (red circles) and lemons (yellow diamonds) by size and colour, then press <b>Train</b>. The model learns a line that separates them, then guesses for new fruit.</p>
+<p><b>Artificial intelligence</b> (AI) means computers doing tasks that normally need human intelligence: understanding speech, recognizing faces, translating, writing. Most modern AI is built with <a class="term" href="#words" data-g="ml">machine learning</a>: instead of a programmer writing every rule, the computer <b>finds the patterns itself from examples</b>.</p>
+<p>Try it. Tap the chart to add apples (red circles) and lemons (yellow diamonds) by size and color, then press <b>Train</b>. The model learns a line that separates them, then guesses for new fruit.</p>
 </div>
 <div class="stage">
 <div class="row"><button id="hA" class="on">Add apples</button><button id="hB">Add lemons</button><button id="hAdd">Add one for me</button><button class="primary" id="hTrain">Train</button><button id="hTest">Test a new fruit</button><button id="hClear">Start again</button></div>
@@ -99,7 +99,7 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <div>
 <h3>The machine learning way: show examples</h3>
 <div class="flow">
-<div class="box"><b>Examples</b><span>Millions of emails, each labelled spam or not spam</span></div><div class="arrow">→</div>
+<div class="box"><b>Examples</b><span>Millions of emails, each labeled spam or not spam</span></div><div class="arrow">→</div>
 <div class="box h"><b>Training</b><span>The computer adjusts its numbers to fit the examples</span></div><div class="arrow">→</div>
 <div class="box d"><b>Model</b><span>Can now judge emails it has never seen</span></div>
 </div>
@@ -113,7 +113,7 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <div class="two">
 <div>
 <ol>
-<li><b>Collect data.</b> Lots of examples. Each has <a class="term" href="#words" data-g="feature">features</a> (facts the model can see, like size and colour) and, often, a <a class="term" href="#words" data-g="label">label</a> (the right answer, like "apple").</li>
+<li><b>Collect data.</b> Lots of examples. Each has <a class="term" href="#words" data-g="feature">features</a> (facts the model can see, like size and color) and, often, a <a class="term" href="#words" data-g="label">label</a> (the right answer, like "apple").</li>
 <li><b>Split it.</b> Keep some examples aside for testing. Never test on the questions you studied.</li>
 <li><b>Train.</b> The <a class="term" href="#words" data-g="model">model</a> starts with random numbers (<a class="term" href="#words" data-g="weight">weights</a>), guesses, measures how wrong it was (the <b>error</b> or <b>loss</b>), and nudges each weight a little to be less wrong. Repeat thousands or millions of times.</li>
 <li><b>Test.</b> Check its accuracy on the held-back examples.</li>
@@ -132,7 +132,7 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <section class="band" id="kinds"><div class="in">
 <h2>Three kinds of machine learning</h2>
 <div class="cards">
-<div class="card"><h3>Supervised learning</h3><p>Learn from examples with the right answers attached.</p><p class="eg">Photos labelled "cat" or "dog". House details with their sale prices. Spam filters.</p></div>
+<div class="card"><h3>Supervised learning</h3><p>Learn from examples with the right answers attached.</p><p class="eg">Photos labeled "cat" or "dog". House details with their sale prices. Spam filters.</p></div>
 <div class="card"><h3>Unsupervised learning</h3><p>No answers given. The model finds groups and patterns by itself.</p><p class="eg">Grouping shoppers with similar habits. Spotting unusual bank transactions.</p></div>
 <div class="card"><h3>Reinforcement learning</h3><p>Learn by trial and error, earning rewards for good actions and penalties for bad ones.</p><p class="eg">Game-playing AI like DeepMind's AlphaGo. Robots learning to walk.</p></div>
 </div>
@@ -163,18 +163,18 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <div class="two">
 <div>
 <p>Connect thousands or billions of neurons in <b>layers</b>, and the network can learn very complex patterns. The first layer takes the raw input (the pixels of a photo). Middle "hidden" layers find simple features, then combine them into complex ones. The last layer gives the answer.</p>
-<p>For a photo, early layers tend to react to edges and colours, middle layers to shapes like eyes or wheels, and later layers to whole objects. Nobody programs those features; they emerge from training.</p>
-<p>Training uses a method called <b>backpropagation</b>: after each guess, work out how much each weight contributed to the error, and nudge every weight a little in the direction that reduces it (this nudging is called <b>gradient descent</b>). It needs huge amounts of arithmetic, which is why AI is trained on chips built for parallel maths, like GPUs.</p>
+<p>For a photo, early layers tend to react to edges and colors, middle layers to shapes like eyes or wheels, and later layers to whole objects. Nobody programs those features; they emerge from training.</p>
+<p>Training uses a method called <b>backpropagation</b>: after each guess, work out how much each weight contributed to the error, and nudge every weight a little in the direction that reduces it (this nudging is called <b>gradient descent</b>). It needs huge amounts of arithmetic, which is why AI is trained on chips built for parallel math, like GPUs.</p>
 </div>
 <svg viewBox="0 0 420 260" style="width:100%;height:auto" role="img" aria-label="A neural network with an input layer, two hidden layers and an output layer" id="netSvg"></svg>
 </div>
 </div></section>
 
 <section class="band pale" id="overfit"><div class="in">
-<h2>Overfitting: memorising instead of learning</h2>
+<h2>Overfitting: memorizing instead of learning</h2>
 <div class="two">
 <div>
-<p>A model that fits its training examples <b>too</b> perfectly often does worse on new data. It has learned the noise and quirks of the examples, not the real pattern. That's <a class="term" href="#words" data-g="overfit">overfitting</a>, like a student who memorised past exam answers but can't handle a new question.</p>
+<p>A model that fits its training examples <b>too</b> perfectly often does worse on new data. It has learned the noise and quirks of the examples, not the real pattern. That's <a class="term" href="#words" data-g="overfit">overfitting</a>, like a student who memorized past exam answers but can't handle a new question.</p>
 <p>The opposite, <b>underfitting</b>, is a model too simple to capture the pattern at all. Good models sit in between, and the held-back test set is how you check.</p>
 <p>More and more varied data is one of the best cures.</p>
 </div>
@@ -190,7 +190,7 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <div class="two">
 <div>
 <p>Chatbots like Claude are built on <a class="term" href="#words" data-g="llm">large language models</a> (LLMs). At heart, an LLM is trained on a huge amount of text to do one thing: <b>predict what comes next</b>. Given "The cat sat on the", it gives each possible next word a probability: "mat" high, "banana" low.</p>
-<p>It picks a word, adds it to the text, and predicts again, one piece at a time. Because predicting well across so much text requires picking up grammar, facts and patterns of reasoning, this simple goal leads to surprisingly capable behaviour.</p>
+<p>It picks a word, adds it to the text, and predicts again, one piece at a time. Because predicting well across so much text requires picking up grammar, facts and patterns of reasoning, this simple goal leads to surprisingly capable behavior.</p>
 <p>After this first training, models are further trained with examples and human feedback to follow instructions, be helpful and refuse harmful requests. Most modern LLMs use a neural network design called the <b>transformer</b> (2017), which is good at working out which earlier words matter most for the next one.</p>
 <p>The toy on the right is tiny by comparison: it only counts which word followed which in a few sentences. Real models use billions of weights and much more context, but the "predict, pick, repeat" loop is the same idea.</p>
 </div>
@@ -225,8 +225,8 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <section class="band pale" id="apps"><div class="in">
 <h2>What AI is used for</h2>
 <div class="cards">
-<div class="card"><h3>Computer vision</h3><p>Understanding images and video: unlocking your phone with your face, reading number plates, spotting tumours in scans, helping cars see lanes and people.</p></div>
-<div class="card"><h3>Natural language processing</h3><p>Working with human language: translation, spam filters, voice assistants turning speech into text, summarising documents, chatbots.</p></div>
+<div class="card"><h3>Computer vision</h3><p>Understanding images and video: unlocking your phone with your face, reading license plates, spotting tumors in scans, helping cars see lanes and people.</p></div>
+<div class="card"><h3>Natural language processing</h3><p>Working with human language: translation, spam filters, voice assistants turning speech into text, summarizing documents, chatbots.</p></div>
 <div class="card"><h3>Recommendations</h3><p>"Because you watched…": learning patterns from what millions of people chose, to guess what you'll like.</p></div>
 <div class="card"><h3>Prediction</h3><p>Forecasting weather, demand in shops, traffic, or which bank payments look like fraud.</p></div>
 <div class="card"><h3>Generation</h3><p>Creating new text, images, music, code and video from a description (a prompt).</p></div>
@@ -262,7 +262,7 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <div class="card"><h3>Bias</h3><p>Models learn from human-made data, including its unfairness. A hiring model trained on past decisions can copy past discrimination.</p></div>
 <div class="card"><h3>Privacy</h3><p>Training data and the things you type can include personal information. Read a service's data policy before sharing anything sensitive.</p></div>
 <div class="card"><h3>Deepfakes and scams</h3><p>AI can fake voices, faces and convincing messages. The Security lesson's advice matters more than ever: verify through another channel.</p></div>
-<div class="card"><h3>Energy and cost</h3><p>Training and running big models uses a great deal of computing power, electricity and water for cooling in data centres.</p></div>
+<div class="card"><h3>Energy and cost</h3><p>Training and running big models uses a great deal of computing power, electricity and water for cooling in data centers.</p></div>
 <div class="card"><h3>Bigger questions</h3><p>Bias, privacy, deepfakes, copyright and the environment are covered in depth in <a href="21-society.html">the Computers and society lesson</a>.</p></div>
 <div class="card"><h3>No real understanding?</h3><p>Researchers still debate how much these systems "understand". Either way, they can fail in ways a person wouldn't, so keep a human in charge of decisions that matter.</p></div>
 </div>
@@ -278,13 +278,13 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <li><b>Ask it to show its working,</b> then check the steps.</li>
 <li><b>Verify facts,</b> numbers and sources it gives you, especially for health, money and law.</li>
 <li><b>Use it to learn, not to skip learning.</b> Ask it to quiz you, explain a mistake, or give a hint instead of the answer.</li>
-<li><b>Give it a role and an example.</b> "You're a patient maths tutor. Here's the kind of answer I like: …" steers tone and format.</li>
+<li><b>Give it a role and an example.</b> "You're a patient math tutor. Here's the kind of answer I like: …" steers tone and format.</li>
 <li><b>Break big jobs into steps</b> (decomposition, the Algorithms lesson): outline first, then each part.</li>
 <li><b>Iterate.</b> Treat the first answer as a draft and say what to change.</li>
 <li><b>Protect secrets.</b> Don't paste passwords, ID numbers or private data unless you know how it's handled.</li>
 </ul>
 </div>
-<div class="note" style="margin-top:0"><b>Where AI fits in the whole path.</b> An AI model is a program (see the Programming basics lesson) built from huge arrays of numbers (see the Data structures lesson), trained on data often stored as JSON and in databases (see the JSON and Databases lessons), run on GPUs in cloud data centres (see the Cloud lesson), reached over the internet with HTTPS (see the Networks and Security lessons), and built by software teams (see the Building software lesson). Underneath, it's billions of multiply-and-add operations done by logic gates (see the Gates to CPU lesson). Everything you've learned connects here.</div>
+<div class="note" style="margin-top:0"><b>Where AI fits in the whole path.</b> An AI model is a program (see the Programming basics lesson) built from huge arrays of numbers (see the Data structures lesson), trained on data often stored as JSON and in databases (see the JSON and Databases lessons), run on GPUs in cloud data centers (see the Cloud lesson), reached over the internet with HTTPS (see the Networks and Security lessons), and built by software teams (see the Building software lesson). Underneath, it's billions of multiply-and-add operations done by logic gates (see the Gates to CPU lesson). Everything you've learned connects here.</div>
 </div>
 </div></section>
 
@@ -301,31 +301,31 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 window.PAGE={file:"19-ai-ml.html",
 gl:[
  ["ai","Artificial intelligence (AI)","Computers doing tasks that normally need human intelligence.","A very capable assistant.","Voice assistants, translation, chatbots."],
- ["ml","Machine learning (ML)","A way of building AI where the computer learns patterns from examples instead of following hand-written rules.","Learning to recognise birds by seeing thousands of bird photos.","Spam filters, recommendations."],
+ ["ml","Machine learning (ML)","A way of building AI where the computer learns patterns from examples instead of following hand-written rules.","Learning to recognize birds by seeing thousands of bird photos.","Spam filters, recommendations."],
  ["deep","Deep learning","Machine learning with neural networks that have many layers.","Many stages of a factory, each refining the product.","Image recognition, speech recognition, LLMs."],
- ["data","Training data","The examples a model learns from.","Past exam papers used for practice.","Millions of labelled photos."],
- ["feature","Feature","A measurable fact about an example that the model uses.","The clues a detective looks at.","A fruit's size and colour."],
- ["label","Label","The correct answer attached to a training example.","The answer key.","\"apple\", \"spam\", \"£250,000\""],
+ ["data","Training data","The examples a model learns from.","Past exam papers used for practice.","Millions of labeled photos."],
+ ["feature","Feature","A measurable fact about an example that the model uses.","The clues a detective looks at.","A fruit's size and color."],
+ ["label","Label","The correct answer attached to a training example.","The answer key.","\"apple\", \"spam\", \"$250,000\""],
  ["model","Model","What training produces: a program plus learned numbers that make predictions.","A student's trained instinct after practice.","A spam detector; a language model."],
  ["weight","Weight","A number inside a model saying how much one input matters. Training adjusts weights.","How much you trust each friend's advice.","Large models have billions of weights."],
- ["train","Training","Repeatedly adjusting a model's weights to reduce its errors on examples.","Practising and correcting mistakes.","Guess, measure error, adjust, repeat."],
- ["infer","Inference","Using a trained model to make predictions on new data.","Taking the real exam after practice.","Your phone recognising your face."],
+ ["train","Training","Repeatedly adjusting a model's weights to reduce its errors on examples.","Practicing and correcting mistakes.","Guess, measure error, adjust, repeat."],
+ ["infer","Inference","Using a trained model to make predictions on new data.","Taking the real exam after practice.","Your phone recognizing your face."],
  ["neuron","Artificial neuron","A tiny unit that multiplies inputs by weights, adds them up, and outputs how strongly it fires.","A voter weighing several opinions.","The beach-decision neuron on this page."],
  ["nn","Neural network","Many artificial neurons connected in layers.","A team where each layer passes its findings on.","Image classifiers, LLMs."],
- ["overfit","Overfitting","When a model memorises its training examples, including noise, and does badly on new data.","Memorising answers instead of understanding.","100% on practice, 60% on the real test."],
+ ["overfit","Overfitting","When a model memorizes its training examples, including noise, and does badly on new data.","Memorizing answers instead of understanding.","100% on practice, 60% on the real test."],
  ["llm","Large language model (LLM)","A very large neural network trained on huge amounts of text to predict the next token.","An autocomplete that has read a vast library.","Claude, GPT, Gemini, Llama."],
  ["token","Token","A chunk of text, a word or piece of a word, that a language model reads and writes.","Syllables, roughly.","\"un\" + \"believ\" + \"ably\""],
  ["halluc","Hallucination","When an AI states something false or made up as if it were true.","A confident guess presented as fact.","A citation to a book that doesn't exist."],
- ["bias","Bias","Systematic unfairness a model picks up, often from its training data.","Learning prejudice from old newspapers.","A face recogniser that works worse on some groups."]
+ ["bias","Bias","Systematic unfairness a model picks up, often from its training data.","Learning prejudice from old newspapers.","A face recognizer that works worse on some groups."]
 ],
 quiz:[
 ["What's the key idea of machine learning?",["Programmers write every rule","The computer learns patterns from examples","It only works on phones","It needs no data"],1,"Examples in, patterns out."],
 ["Which fits inside which?",["AI is inside deep learning","Deep learning is inside machine learning, which is inside AI","They're unrelated","Machine learning is bigger than AI"],1,"Like nesting dolls."],
-["Photos labelled \"cat\" or \"dog\" are used for...",["Supervised learning","Unsupervised learning","Reinforcement learning","No learning"],0,"The labels are the supervision."],
+["Photos labeled \"cat\" or \"dog\" are used for...",["Supervised learning","Unsupervised learning","Reinforcement learning","No learning"],0,"The labels are the supervision."],
 ["A game AI learns by getting points for winning. That's...",["Supervised","Unsupervised","Reinforcement learning","Hashing"],2,"Trial, error and reward."],
 ["What does training change inside a model?",["The screen","Its weights","The internet","Its name"],1,"Nudge weights to reduce error, again and again."],
 ["Why keep some data aside for testing?",["To save space","To check the model works on examples it never trained on","Testing data is faster","It isn't needed"],1,"Otherwise you can't spot overfitting."],
-["A model scores 100% on training data but badly on new data. This is...",["Underfitting","Overfitting","Encryption","Perfect"],1,"It memorised instead of learning the pattern."],
+["A model scores 100% on training data but badly on new data. This is...",["Underfitting","Overfitting","Encryption","Perfect"],1,"It memorized instead of learning the pattern."],
 ["At heart, what is a large language model trained to do?",["Search the web","Predict the next token in text","Store passwords","Draw pictures only"],1,"Then further trained to follow instructions helpfully."],
 ["What is a hallucination in AI?",["A visual glitch","A confident but false or made-up answer","A type of neuron","Slow internet"],1,"Always check important facts."],
 ["What's a token?",["A coin","A chunk of text a model reads, often a word or part of a word","A password","A GPU"],1,"Text becomes tokens, tokens become numbers."]
@@ -394,7 +394,7 @@ const words=CORPUS.split(" ");const big={};for(let i=0;i<words.length-1;i++){con
 function gen(){P.gen=P.gen||["the"];const last=P.gen[P.gen.length-1];const nx=big[last]||{};const tot=Object.values(nx).reduce((a,b)=>a+b,0);
  $("gen").textContent=P.gen.join(" ").replace(/ \./g,".");
  const opts=Object.entries(nx).sort((a,b)=>b[1]-a[1]);
- $("next").innerHTML=opts.length&&P.gen.length<14?opts.map(([w,c])=>`<button data-w="${esc(w)}"><span>${w=="."?"(full stop)":esc(w)}</span><span class="tr"><i style="width:${c/tot*100}%"></i></span><span>${Math.round(c/tot*100)}%</span></button>`).join(""):'<p class="muted">Done. Press Start again.</p>';
+ $("next").innerHTML=opts.length&&P.gen.length<14?opts.map(([w,c])=>`<button data-w="${esc(w)}"><span>${w=="."?"(period)":esc(w)}</span><span class="tr"><i style="width:${c/tot*100}%"></i></span><span>${Math.round(c/tot*100)}%</span></button>`).join(""):'<p class="muted">Done. Press Start again.</p>';
  $("gAuto").disabled=!opts.length||P.gen.length>=14}
 $("next").addEventListener("click",e=>{const b=e.target.closest("button[data-w]");if(!b)return;P.gen.push(b.dataset.w);gen()});
 $("gAuto").addEventListener("click",()=>{const nx=big[P.gen[P.gen.length-1]];if(!nx)return;const tot=Object.values(nx).reduce((a,b)=>a+b,0);let r=Math.random()*tot;for(const [w,c] of Object.entries(nx)){r-=c;if(r<=0){P.gen.push(w);break}}gen()});

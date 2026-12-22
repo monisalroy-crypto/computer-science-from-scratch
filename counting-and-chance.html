@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -55,9 +55,9 @@
 <h2>Count by multiplying</h2>
 <div class="two">
 <div>
-<p>You have 3 tops and 2 pairs of trousers. Each top goes with either pair, so there are 3 × 2 = 6 outfits. You didn't need to list them.</p>
+<p>You have 3 tops and 2 pairs of pants. Each top goes with either pair, so there are 3 × 2 = 6 outfits. You didn't need to list them.</p>
 <p>That's the main trick of counting: <b>when you make one choice and then another, multiply</b>.</p>
-<div class="ctl"><label>Tops: <span id="ouAV"></span><input type="range" id="ouA" min="1" max="6" value="3"></label><label>Trousers: <span id="ouBV"></span><input type="range" id="ouB" min="1" max="5" value="2"></label><label>Shoes: <span id="ouCV"></span><input type="range" id="ouC" min="1" max="4" value="1"></label></div>
+<div class="ctl"><label>Tops: <span id="ouAV"></span><input type="range" id="ouA" min="1" max="6" value="3"></label><label>Pants: <span id="ouBV"></span><input type="range" id="ouB" min="1" max="5" value="2"></label><label>Shoes: <span id="ouCV"></span><input type="range" id="ouC" min="1" max="4" value="1"></label></div>
 </div>
 <div class="panel"><p class="msg" id="ouM" aria-live="polite" style="margin-top:0"></p><div class="chips" id="ouL"></div></div>
 </div>
@@ -113,7 +113,7 @@
 </div>
 <div class="panel"><svg id="bdS" viewBox="0 0 340 190" role="img" style="width:100%;height:auto"></svg><p class="msg" id="bdM" aria-live="polite" style="margin:10px 0 0"></p></div>
 </div>
-<p style="margin-top:18px"><b>Why programmers care.</b> A hash turns any file or name into a number of fixed size, like giving it a birthday. Two different things can land on the same number, which is a <a class="term" href="#words" data-g="coll">collision</a>. The birthday surprise says it happens much sooner than you'd expect. That's one reason hashes used for security are so long. (This sum ignores 29 February and assumes every date is equally likely.)</p>
+<p style="margin-top:18px"><b>Why programmers care.</b> A hash turns any file or name into a number of fixed size, like giving it a birthday. Two different things can land on the same number, which is a <a class="term" href="#words" data-g="coll">collision</a>. The birthday surprise says it happens much sooner than you'd expect. That's one reason hashes used for security are so long. (This sum ignores February 29 and assumes every date is equally likely.)</p>
 </div></section>
 
 <section class="band" id="test"><div class="in">
@@ -175,7 +175,7 @@ quiz:[
 ["A café sells 4 drinks and 5 cakes. How many ways can you pick one of each?",["9","20","45","5"],1,"One choice and then another means multiply: 4 × 5."],
 ["Which one is a combination, where order doesn't matter?",["A PIN","The top three in a race","Three pizza toppings","A phone number"],2,"Ham, olives and corn is the same pizza in any order."],
 ["What's the chance of rolling two sixes with two dice?",["1 in 6","1 in 12","1 in 36","2 in 6"],2,"1/6 × 1/6 = 1/36."],
-["What's the easiest way to find the chance of at least one six?",["Add 1/6 for each dice","Work out the chance of no sixes and take it from 1","Multiply 1/6 by itself","Guess"],1,"\"Not\" is often the easy way in."],
+["What's the easiest way to find the chance of at least one six?",["Add 1/6 for each die","Work out the chance of no sixes and take it from 1","Multiply 1/6 by itself","Guess"],1,"\"Not\" is often the easy way in."],
 ["About how many people are needed for a better than even chance of a shared birthday?",["23","57","183","365"],0,"23 people make 253 pairs, and every pair is a chance to match."],
 ["An illness is very rare, and a test for it has some false alarms. Most people who get a \"yes\" could be...",["Ill","Healthy","Doctors","Tested twice"],1,"There are so many healthy people that a small share of them can outnumber the ill ones."],
 ["Two games start from the same seed. What happens?",["The game crashes","They get the same \"random\" numbers","They get different numbers","The second runs faster"],1,"The numbers come from a sum, so the same start gives the same list."],
@@ -185,7 +185,7 @@ quiz:[
 <script src="assets/site.js"></script>
 <script>
 {
-const {$,RM,esc}=SITE,F=n=>n.toLocaleString("en-GB"),pc=x=>{const v=x*100;return (v>0&&v<1?v.toFixed(1):v>99&&v<100?v.toFixed(1):Math.round(v))+"%"};
+const {$,RM,esc}=SITE,F=n=>n.toLocaleString("en-US"),pc=x=>{const v=x*100;return (v>0&&v<1?v.toFixed(1):v>99&&v<100?v.toFixed(1):Math.round(v))+"%"};
 const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
 const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
 const T=(x,y,t,a="start")=>`<text x="${x}" y="${y}" font-size="14" text-anchor="${a}" fill="currentColor">${t}</text>`;
@@ -194,11 +194,11 @@ const T=(x,y,t,a="start")=>`<text x="${x}" y="${y}" font-size="14" text-anchor="
 let N=0,H=0,pts=[];
 function coin(){const X=n=>44+(N>1?(n-1)/(N-1):0)*286,Y=v=>150-v*130;let d="";const st=Math.max(1,Math.floor(pts.length/300));for(let i=0;i<pts.length;i+=st)d+=(d?"L":"M")+X(pts[i][0]).toFixed(1)+" "+Y(pts[i][1]).toFixed(1);if(pts.length)d+="L"+X(N)+" "+Y(H/N).toFixed(1);
  $("flS").innerHTML=T(38,25,"100%","end")+T(38,90,"50%","end")+T(38,155,"0%","end")+`<line x1="44" x2="330" y1="85" y2="85" stroke="currentColor" stroke-dasharray="4 4"/><path d="M44 20V150H330" fill="none" stroke="currentColor"/>`+(d?`<path d="${d}" fill="none" stroke="var(--blue)" stroke-width="3"/>`:"")+T(187,178,N?`${F(N)} flips`:"No flips yet","middle");
- $("flM").innerHTML=N?`<b>${F(H)}</b> heads in ${F(N)} flips: <b>${(H/N*100).toFixed(1)}%</b>. ${N<50?"With so few flips, anything from very low to very high is normal.":N<1000?"It's settling down. Keep going.":"The line gets pulled towards 50%. This is called the law of large numbers."}`:"Press a button to start."}
+ $("flM").innerHTML=N?`<b>${F(H)}</b> heads in ${F(N)} flips: <b>${(H/N*100).toFixed(1)}%</b>. ${N<50?"With so few flips, anything from very low to very high is normal.":N<1000?"It's settling down. Keep going.":"The line gets pulled toward 50%. This is called the law of large numbers."}`:"Press a button to start."}
 document.querySelectorAll(".fl").forEach(b=>b.addEventListener("click",()=>{if(N>=50000)return;for(let i=0;i<+b.dataset.f;i++){N++;if(Math.random()<.5)H++;pts.push([N,H/N])}coin()}));$("flR").addEventListener("click",()=>{N=H=0;pts=[];coin()});
 
 /* outfits */
-function outfit(){const [a,b,c]=["ouA","ouB","ouC"].map(i=>{$(i+"V").textContent=$(i).value;return +$(i).value}),L=[];for(let i=1;i<=a;i++)for(let j=1;j<=b;j++)for(let k=1;k<=c;k++)L.push("T"+i+" P"+j+(c>1?" S"+k:""));$("ouM").innerHTML=`${a} × ${b} × ${c} = <b>${a*b*c} outfit${a*b*c>1?"s":""}</b>. T is a top, P is a pair of trousers${c>1?", S is a pair of shoes":""}.`;$("ouL").innerHTML=L.map(x=>`<span>${x}</span>`).join("")}
+function outfit(){const [a,b,c]=["ouA","ouB","ouC"].map(i=>{$(i+"V").textContent=$(i).value;return +$(i).value}),L=[];for(let i=1;i<=a;i++)for(let j=1;j<=b;j++)for(let k=1;k<=c;k++)L.push("T"+i+" P"+j+(c>1?" S"+k:""));$("ouM").innerHTML=`${a} × ${b} × ${c} = <b>${a*b*c} outfit${a*b*c>1?"s":""}</b>. T is a top, P is a pair of pants${c>1?", S is a pair of shoes":""}.`;$("ouL").innerHTML=L.map(x=>`<span>${x}</span>`).join("")}
 ["ouA","ouB","ouC"].forEach(i=>$(i).addEventListener("input",outfit));
 
 /* permutations and combinations of five friends */

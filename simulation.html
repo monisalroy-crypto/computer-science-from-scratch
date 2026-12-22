@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation and scientific computing</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how to try out the world inside a computer. You let water cool, spread a cold through a town, find pi with raindrops, see why weather can't be forecast for a month, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}.px{image-rendering:pixelated}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="advanced">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Simulation and scientific computing</h1>
+<p>What happens if the bridge gets twice as much traffic? If a new illness arrives? If the sea gets two degrees warmer? You can't, or mustn't, simply try these things out. But you can try them out <b>in a computer</b>.</p>
+<p>Beside experiment and theory, this has become a third way of doing science. This lesson shows how it works, and also when you shouldn't believe it.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#step">Step by step</a><a href="#size">How big a step?</a><a href="#town">A cold in town</a><a href="#rain">Throwing dice</a><a href="#root">Closing in</a><a href="#grid">Little boxes</a><a href="#chaos">The butterfly</a><a href="#trust">Can you trust it?</a><a href="#tools">Tools</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="step"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Tomorrow is today plus a bit</h2>
+<div class="two">
+<div>
+<p>The basic idea is astonishingly simple. You know how things are <b>now</b>. You know a rule for how they <b>change</b>. So you calculate one small step, then the next. This is a <a class="term" href="#words" data-g="sim">simulation</a>.</p>
+<p>A cup of tea at 90 °C stands in a room at 20 °C. The rule: every minute, it loses a tenth of the difference.</p>
+<div class="row"><button type="button" class="primary" id="stN">One minute later</button><button type="button" id="stT">Ten minutes</button><button type="button" id="stR">Fresh tea</button></div>
+<p class="msg" id="stM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="stD" viewBox="0 0 340 220" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="size"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Large steps are quick, and wrong</h2>
+<div class="two">
+<div>
+<p>A planet circles its sun. In reality, it comes back to where it started. In the computer, that depends on the <a class="term" href="#words" data-g="stepsize">step size</a>. You calculate one round and look at how far off you are.</p>
+<div class="ctl"><label>Steps for one round: <span id="siV"></span><input type="range" id="siR" min="0" max="6"></label></div>
+<div class="row" id="siB"></div>
+<p class="msg" id="siM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="siD" viewBox="0 0 340 320" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">A better method is often worth more than a faster computer. That's what <a class="term" href="#words" data-g="num">numerical methods</a> are about: getting a good answer with as little calculation as possible.</p>
+</div></section>
+
+<section class="band pale" id="town"><div class="in">
+<h2>A cold goes round a small town</h2>
+<div class="two">
+<div>
+<p>Each square is a person. Yellow means ill, and after a while they're well again and protected (blue). Every day, an ill person may infect each neighbor.</p>
+<div class="ctl"><label>Chance of infection a day: <span id="toAV"></span><input type="range" id="toA" min="5" max="60" step="5"></label><label>Already protected: <span id="toBV"></span><input type="range" id="toB" min="0" max="80" step="10"></label></div>
+<div class="row"><button type="button" class="primary" id="toG">Start</button></div>
+<p class="msg" id="toM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><canvas id="toC" class="px" width="60" height="60" role="img" aria-label="A town of 3,600 people"></canvas></div>
+</div>
+<p style="margin-top:16px">Such a model doesn't tell you what <b>will</b> happen. It shows what difference something would make. Real models also have schools, buses, ages and habits.</p>
+</div></section>
+
+<section class="band" id="rain"><div class="in">
+<h2>Finding pi with raindrops</h2>
+<div class="two">
+<div>
+<p>Some questions are too complicated for a formula. Then you let chance do the work, many thousands of times, and count. This is the <a class="term" href="#words" data-g="monte">Monte Carlo method</a>, named after the casino.</p>
+<p>Here, raindrops fall on a square with a quarter of a circle in it. The share of drops inside the circle, times 4, gives <b>pi</b>.</p>
+<div class="row"><button type="button" class="primary" id="raA">100 drops</button><button type="button" id="raB">10,000 drops</button><button type="button" id="raR">Start again</button></div>
+<p class="msg" id="raM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><canvas id="raC" width="400" height="400" role="img" aria-label="Drops on a square"></canvas></div>
+</div>
+<p style="margin-top:16px">The catch: for one more correct digit, you need about <b>100 times</b> as many drops. The method is used for prices on the stock market, for light in animated films, and for radiation therapy.</p>
+</div></section>
+
+<section class="band pale" id="root"><div class="in">
+<h2>Guess, check, get closer</h2>
+<div class="two">
+<div>
+<p>How does a computer find the square root of 2? It has no magic table. It guesses, and improves the guess. Newton's method: take the average of your guess and "number divided by guess".</p>
+<div class="ctl"><label>Square root of: <span id="roV"></span><input type="range" id="roR" min="2" max="100"></label></div>
+<div class="row"><button type="button" class="primary" id="roN">Improve the guess</button><button type="button" id="roZ">From the beginning</button></div>
+</div>
+<div class="panel"><div id="roX" style="font:16px/1.9 var(--mono);overflow-wrap:anywhere" aria-live="polite"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="grid"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Cut the world into little boxes</h2>
+<div class="two">
+<div>
+<p>For weather, bridges or blood in a vein, space is cut into small boxes. Each box has its values, and it exchanges something with its neighbors. The smaller the boxes, the better, and the more expensive.</p>
+<div class="ctl"><label>Size of a box: <span id="gdV"></span><input type="range" id="gdR" min="0" max="5"></label></div>
+<p class="msg" id="gdM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="gdD" viewBox="0 0 340 250" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="chaos"><div class="in">
+<h2>Why nobody knows the weather in a month</h2>
+<div class="two">
+<div>
+<p>Two simulations with the same rule. They start with a tiny difference. How long do they agree? Such behavior is called <a class="term" href="#words" data-g="chaos">chaos</a>: there's no chance in it at all, and yet you can't predict it for long.</p>
+<div class="ctl"><label>Difference at the start: <span id="chV"></span><input type="range" id="chR" min="1" max="9"></label></div>
+<p class="msg" id="chM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="chD" viewBox="0 0 340 200" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">That's why weather services calculate the same day dozens of times, each time with a slightly different start. If it rains in 7 out of 10 runs, the app says: 70% chance of rain. <b>Climate</b> is a different question. It isn't about the rain on one day, but about the average over decades, and that can be calculated much better.</p>
+</div></section>
+
+<section class="band" id="trust"><div class="in">
+<h2>"All models are wrong, but some are useful"</h2>
+<div class="two">
+<div><p class="stepno" id="trN"></p><p id="trQ" style="font-weight:700"></p><div class="opts2" id="trO"></div><p class="msg" id="trM" aria-live="polite" style="margin-top:14px"></p><div class="row"><button type="button" class="primary" id="trX" hidden>Next one</button></div></div>
+<div class="panel"><p style="margin-top:0"><b>Two different questions</b></p><ul style="margin-bottom:0"><li><b>Did I calculate correctly?</b> Does the program do what the formula says? Test it on a case whose answer is known.</li><li><b>Did I calculate the right thing?</b> Does the formula fit reality? Only measurements can show you that.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band pale" id="tools"><div class="in">
+<h2>What scientists work with</h2>
+<p><b>Python</b> with NumPy (fast tables of numbers) and SciPy (ready-made methods) is the most common start. Besides that, there are Julia, R, MATLAB, and Fortran, which was born in the 1950s and still calculates the weather. Good scientists publish their program and their data together with the result, so that others can check it.</p>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">The quotation is from the statistician George Box. All the simulations on this page are strongly simplified, and the town isn't a model of any real illness.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"simulation.html",
+gl:[
+["sim","Simulation","Letting something happen in a computer instead of in reality.","A flight simulator.","Weather, crash tests, traffic"],
+["model","Model","The simplified rules that stand for reality.","A map: useful because it leaves things out.","\"It loses a tenth of the difference each minute\""],
+["stepsize","Step size","How much time passes in one calculation step.","How often you look at the road while driving.","1 minute, or 0.001 seconds"],
+["num","Numerical methods","Clever ways to calculate nearly exact answers.","Getting closer and closer to the right key.","Newton's method"],
+["monte","Monte Carlo method","Trying out with random numbers, many times, and counting.","Asking 1,000 people instead of all of them.","Prices, light, radiation"],
+["chaos","Chaos","Tiny differences at the start become huge ones.","A ball on the tip of a mountain: which way will it roll?","Weather after about two weeks"],
+["ens","Ensemble","The same simulation many times, each time with a slightly different start.","Asking 50 experts instead of one.","\"70% chance of rain\""],
+["valid","Validation","Comparing a model with reality.","Tasting the soup.","Forecast against measured rain"]
+],
+quiz:[
+["What does every step of a simulation need?",["A formula for the end","The state now, and a rule for how it changes","A supercomputer","An internet connection"],1,"Then it's step by step into the future."],
+["Smaller steps make a simulation...",["quicker and worse","more exact, but slower","prettier only","impossible"],1,"A better method can save you many steps."],
+["What's the Monte Carlo method?",["A card game","Trying out at random very often, and counting","Guessing once","A way to store data"],1,"Chance as a tool."],
+["How many more drops do you need for one more correct digit of pi?",["Twice as many","About 100 times as many","One more","None"],1,"The error shrinks only with the square root."],
+["Why can't the weather be forecast exactly for a month?",["The computers are lazy","Tiny errors at the start grow very large","Nobody measures it","It's secret"],1,"This is chaos."],
+["What does \"70% chance of rain\" mean, roughly?",["It will rain on 70% of the country","In about 7 out of 10 runs, it rained","It will rain for 70% of the day","Someone guessed"],1,"The same day was calculated many times."],
+["You make the boxes half as large in all three directions. How much work does it become?",["Twice as much","At least 8 times as much","The same","Half"],1,"2 × 2 × 2. And usually the time steps must get smaller too."],
+["What's the best test of a model?",["It has beautiful pictures","It's compared with real measurements it hasn't seen","It's expensive","The boss likes it"],1,"Without that, it's only a nice film."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const probe=document.createElement("i");probe.hidden=true;document.body.append(probe);const css=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+let ta;function std(){const X=i=>30+i*4.8,Y=v=>190-(v-20)*2.2,n=ta.length-1,v=ta[n];$("stD").innerHTML=`<path d="M30 20V190H330" fill="none" stroke="currentColor" stroke-width="2"/><path d="M30 ${Y(20)}H330" stroke="var(--good)" stroke-dasharray="6 6" stroke-width="3"/><path d="${ta.map((t,i)=>(i?"L":"M")+X(i)+" "+Y(t).toFixed(1)).join("")}" fill="none" stroke="var(--blue)" stroke-width="4"/><circle cx="${X(n)}" cy="${Y(v)}" r="7" fill="var(--hi)" stroke="currentColor" stroke-width="2"/><text x="180" y="212" font-size="14" text-anchor="middle">minutes</text><text x="326" y="182" font-size="14" text-anchor="end">room: 20 °C</text>`;$("stD").setAttribute("aria-label",`After ${n} minutes: ${v.toFixed(1)} degrees`);$("stM").innerHTML=n?`<b>Minute ${n}: ${v.toFixed(1)} °C.</b> ${ta[n-1].toFixed(1)} − (${ta[n-1].toFixed(1)} − 20) ÷ 10. ${v<60&&v>50?"Now you can drink it.":v<30?"Cold tea. It gets closer and closer to 20, but more and more slowly.":""}`:"90 °C. Too hot."}const tstep=k=>{while(k--&&ta.length<=60){const v=ta[ta.length-1];ta.push(v-(v-20)/10)}std()};$("stN").addEventListener("click",()=>tstep(1));$("stT").addEventListener("click",()=>tstep(10));const trs=()=>{ta=[90];std()};$("stR").addEventListener("click",trs);
+const SN=[12,24,50,100,250,1000,5000];let sm=0;function orb(n,m){let x=1,y=0,u=0,v=1;const h=2*Math.PI/n,p=[[x,y]],acc=(x,y)=>{const r=Math.hypot(x,y)**3;return[-x/r,-y/r]};for(let i=0;i<n;i++){const[a,b]=acc(x,y);if(m){u+=a*h/2;v+=b*h/2;x+=u*h;y+=v*h;const[c,d]=acc(x,y);u+=c*h/2;v+=d*h/2}else{x+=u*h;y+=v*h;u+=a*h;v+=b*h}p.push([x,y])}return p}function si(){on("siB",sm);const n=SN[+$("siR").value],p=orb(n,sm),q=p[n],e=Math.hypot(q[0]-1,q[1]),X=a=>170+Math.max(-3,Math.min(3,a))*62,Y=a=>160-Math.max(-3,Math.min(3,a))*62;$("siV").textContent=n.toLocaleString("en-US");$("siD").innerHTML=`<circle cx="170" cy="160" r="62" fill="none" stroke="var(--good)" stroke-width="3" stroke-dasharray="6 6"/><circle cx="170" cy="160" r="13" fill="var(--hi)" stroke="currentColor" stroke-width="2"/><path d="${p.filter((_,i)=>n<300||i%Math.ceil(n/300)==0||i==n).map((a,i)=>(i?"L":"M")+X(a[0]).toFixed(1)+" "+Y(a[1]).toFixed(1)).join("")}" fill="none" stroke="var(--blue)" stroke-width="3"/><circle cx="${X(1)}" cy="160" r="6" fill="var(--good)"/><circle cx="${X(q[0])}" cy="${Y(q[1])}" r="8" fill="var(--bad)"/>`;$("siD").setAttribute("aria-label","Off by "+(e*100).toFixed(1)+"% of the distance to the sun");$("siM").innerHTML=`Off by <b>${e*100<.1?"less than 0.1":(e*100).toFixed(e>.1?0:1)}%</b> of the distance to the sun (red against green). `+(sm?"This method looks at the force at the beginning <b>and</b> at the end of each step. It costs hardly more, and it's far more exact.":e>.5?"The planet spirals away into space. In reality, it doesn't do that.":"It's getting better, but you pay for it with many steps.")}$("siR").addEventListener("input",si);btns("siB",["Simple method","Better method"],i=>{sm=i;si()});
+const N=60;let tw,tid=0,tday,tmax;const tctx=$("toC").getContext("2d");function tdraw(){const col=["--card","--hi","--blue","--good"].map(css);tw.forEach((s,i)=>{tctx.fillStyle=col[s==0?0:s>0?1:s==-1?2:3];tctx.fillRect(i%N,Math.floor(i/N),1,1)})}function tnew(){clearInterval(tid);tid=0;$("toG").textContent="Start";const b=+$("toB").value/100;$("toAV").textContent=$("toA").value+"%";$("toBV").textContent=$("toB").value+"%";tw=[...Array(N*N)].map(()=>Math.random()<b?-2:0);tday=0;tmax=0;for(let y=29;y<31;y++)for(let x=29;x<31;x++)tw[y*N+x]=5;tdraw();$("toM").innerHTML="Four people come back from a journey with a cold. (Green: protected from the start.)"}
+function tstp(){const p=+$("toA").value/100,o=tw.slice();for(let i=0;i<N*N;i++)if(tw[i]>0){const x=i%N,y=Math.floor(i/N);[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{const X=x+a,Y=y+b;if(X>=0&&Y>=0&&X<N&&Y<N&&tw[Y*N+X]==0&&Math.random()<p)o[Y*N+X]=5});o[i]=tw[i]==1?-1:tw[i]-1}tw=o;tday++;const ill=tw.filter(s=>s>0).length;tmax=Math.max(tmax,ill);return ill}function tend(){clearInterval(tid);tid=0;$("toG").textContent="Again";const g=tw.filter(s=>s==-1).length,s=tw.filter(s=>s==-1||s==0).length;$("toM").innerHTML=`<b>Over after ${tday} days.</b> ${g.toLocaleString("en-US")} people had it (${Math.round(g/s*100)}% of those without protection), at most ${tmax} at the same time. `+(g/s<.1?"It fizzled out. Those who were protected also protected the others.":"Now protect more people beforehand, and compare.")}
+$("toG").addEventListener("click",()=>{if(tid){tnew();return}tnew();$("toG").textContent="Stop";if(RM){while(tstp()&&tday<900);tdraw();tend();return}tid=setInterval(()=>{const a=tstp();tdraw();$("toM").innerHTML=`Day ${tday}: <b>${a}</b> ill.`;if(!a)tend()},60)});["toA","toB"].forEach(i=>$(i).addEventListener("input",tnew));
+let rn,rk;const rc=$("raC").getContext("2d");function rnew(){rn=rk=0;rc.clearRect(0,0,400,400);rc.strokeStyle=css("--ink");rc.lineWidth=3;rc.beginPath();rc.arc(0,400,400,-Math.PI/2,0);rc.stroke();$("raM").textContent="No drops yet."}function rain(n){const a=css("--blue"),b=css("--bad");for(let i=0;i<n;i++){const x=Math.random(),y=Math.random(),h=x*x+y*y<1;rn++;if(h)rk++;if(rn<=30000){rc.fillStyle=h?a:b;rc.fillRect(x*400-1.5,400-y*400-1.5,3,3)}}const p=4*rk/rn,e=Math.abs(p-Math.PI);$("raM").innerHTML=`${rk.toLocaleString("en-US")} of ${rn.toLocaleString("en-US")} inside, times 4: <b>${p.toFixed(4)}</b>. Off by ${e.toFixed(4)}. ${rn<1000?"Rather rough. Let it rain more.":""}`}$("raA").addEventListener("click",()=>rain(100));$("raB").addEventListener("click",()=>rain(10000));$("raR").addEventListener("click",rnew);
+let rg;function rod(){const a=+$("roR").value,r=Math.sqrt(a);$("roV").textContent=a;$("roX").innerHTML=rg.map((g,i)=>{const s=g.toFixed(12),t=r.toFixed(12);let k=0;while(k<s.length&&s[k]==t[k])k++;return`${i}: <b class="ok">${s.slice(0,k)}</b>${s.slice(k)}`}).join("<br>")+`<br><span style="font:600 15px var(--body)">${rg.length>1&&Math.abs(rg[rg.length-1]-r)<1e-12?`Exact to 12 places after only ${rg.length-1} steps.`:"Green: the digits that are already right. Their number roughly doubles with each step, once the guess is close."}</span>`}function roz(){rg=[+$("roR").value];rod()}$("roR").addEventListener("input",roz);$("roZ").addEventListener("click",roz);$("roN").addEventListener("click",()=>{const a=+$("roR").value,g=rg[rg.length-1];if(rg.length<12&&Math.abs(g-Math.sqrt(a))>1e-13)rg.push((g+a/g)/2);rod()});
+const GD=[200,100,50,25,9,1];function gd(){const k=+$("gdR").value,s=GD[k],n=Math.round(510e6/(s*s)*100),w=(200/s)**3,c=[4,6,9,13,20,34][k];$("gdV").textContent=s+" km";const cl=[];for(let y=0;y<Math.round(c*.7);y++)for(let x=0;x<c;x++){const u=(x+.5)/c,v=(y+.5)/Math.round(c*.7),h=Math.exp(-((u-.45)**2)*30)*.9+Math.exp(-((u-.8)**2)*160)*.55;cl.push(`<rect x="${10+x*320/c}" y="${10+y*224/Math.round(c*.7)}" width="${320/c+.3}" height="${224/Math.round(c*.7)+.3}" fill="${1-v<h?"var(--good)":"var(--g)"}" ${c<21?'stroke="var(--card)"':""}/>`)}$("gdD").innerHTML=cl.join("");$("gdD").setAttribute("aria-label","Mountains drawn with boxes of "+s+" km");$("gdM").innerHTML=`${n>1e9?(n/1e9).toFixed(0)+" billion":n>1e6?(n/1e6).toFixed(0)+" million":n.toLocaleString("en-US")} boxes for the whole earth, with 100 layers of air. ${w>1?`Compared with 200 km: about <b>${Math.round(w).toLocaleString("en-US")} times</b> the work, because the time steps have to get smaller too. `:""}`+(s==200?"The Alps are a gentle hill.":s==9?"The global forecast of the European weather center works at about this size.":s==1?"Now single thunderstorms become visible. Whole-earth calculations like this need the largest computers in the world.":"")}
+$("gdR").addEventListener("input",gd);
+function ch(){const e=+$("chR").value,d=10**-e;let a=.3,b=.3+d;const A=[a],B=[b];for(let i=0;i<60;i++){a=3.9*a*(1-a);b=3.9*b*(1-b);A.push(a);B.push(b)}const k=A.findIndex((v,i)=>Math.abs(v-B[i])>.2),P=(q)=>q.map((v,i)=>(i?"L":"M")+(10+i*5.35).toFixed(1)+" "+(180-v*160).toFixed(1)).join("");$("chV").textContent=d.toFixed(e);$("chD").innerHTML=(k>0?`<rect x="10" y="10" width="${k*5.35}" height="180" fill="var(--g)" opacity=".7"/>`:"")+`<path d="${P(A)}" fill="none" stroke="var(--blue)" stroke-width="3"/><path d="${P(B)}" fill="none" stroke="var(--bad)" stroke-width="3" stroke-dasharray="5 4"/>`;$("chD").setAttribute("aria-label",`They part after ${k} steps`);$("chM").innerHTML=`They stay together for about <b>${k} steps</b> (colored), then each goes its own way. ${e>4?"Measuring ten times more exactly gives you only a few more steps.":"Now make the difference ten times smaller."}`}$("chR").addEventListener("input",ch);
+cases("tr",[["A model has been adjusted until it fits last year's figures perfectly. Will it be right next year?",["Certainly","Not necessarily"],1,"With enough screws, you can make anything fit the past. Test it on data that it hasn't seen."],["A simulation says that the bridge will hold 41.3827 metric tons.",["The four decimals show how exact it is","The input was rough, so the decimals mean nothing"],1,"The result can't be more exact than what you put in. An honest answer: about 40 metric tons, give or take 5."],["You halve the step size, and the result changes a lot.",["The first result wasn't reliable","That's always the case"],0,"Halve it until the result hardly changes any more. Only then can you believe it."],["Your program calculates a case whose answer you know from a textbook, and it's right.",["Then the model fits reality","Then at least the calculation seems to be right"],1,"It's an important test, but only of the first question."]],"Case","Ask three things: what went in, what was left out, and was it compared with reality?");
+SITE.boot(()=>{trs();$("siR").value=1;si();$("toA").value=30;$("toB").value=0;tnew();rnew();$("roR").value=2;roz();$("gdR").value=1;gd();$("chR").value=3;ch()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

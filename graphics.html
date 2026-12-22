@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,7 +24,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div>
 <div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Computer graphics</h1>
-<p>Your screen is a flat grid of coloured dots. Yet a game can show you a mountain, a wet street or a dragon, and redraw the whole scene 60 times a second.</p>
+<p>Your screen is a flat grid of colored dots. Yet a game can show you a mountain, a wet street or a dragon, and redraw the whole scene 60 times a second.</p>
 <p>It's done with triangles, simple sums and a chip that can do billions of them at once. Every picture on this page is worked out live by your own device.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#kinds">Two kinds of picture</a><a href="#tri">Everything is triangles</a><a href="#persp">Far things look small</a><a href="#pipe">From corners to pixels</a><a href="#light">Light is a sum</a><a href="#ray">Following the light</a><a href="#budget">Why you need a special chip</a><a href="#quiz-sec">Quiz</a></div></nav>
@@ -41,7 +41,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <h2>Two kinds of picture</h2>
 <div class="two">
 <div>
-<p>A <a class="term" href="#words" data-g="raster">raster image</a>, such as a photo, stores the colour of every dot. A <a class="term" href="#words" data-g="vector">vector image</a>, such as a logo or a letter on this page, stores the <b>shapes</b>: "a circle here, this big".</p>
+<p>A <a class="term" href="#words" data-g="raster">raster image</a>, such as a photo, stores the color of every dot. A <a class="term" href="#words" data-g="vector">vector image</a>, such as a logo or a letter on this page, stores the <b>shapes</b>: "a circle here, this big".</p>
 <p>Zoom in, and see the difference.</p>
 <div class="ctl"><label>Zoom: <span id="zmV"></span><input type="range" id="zmR" min="1" max="12" value="3"></label></div>
 <p class="msg" id="zmM" aria-live="polite" style="margin-top:14px"></p>
@@ -67,7 +67,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <h2>Far things look small: one division</h2>
 <div class="two">
 <div>
-<p>How do you flatten a solid world onto glass? Divide by the distance. A corner that is 2 metres to the right and 4 metres away appears at 2 ÷ 4 = 0.5. Move it 8 metres away, and it appears at 0.25: nearer the middle, so it looks smaller. That's <a class="term" href="#words" data-g="persp">perspective</a>.</p>
+<p>How do you flatten a solid world onto glass? Divide by the distance. A corner that is 2 meters to the right and 4 meters away appears at 2 ÷ 4 = 0.5. Move it 8 meters away, and it appears at 0.25: nearer the middle, so it looks smaller. That's <a class="term" href="#words" data-g="persp">perspective</a>.</p>
 <div class="ctl"><label>Distance: <span id="psV"></span><input type="range" id="psD" min="25" max="120" value="40"></label><label>Turn it<input type="range" id="psT" min="0" max="360" value="35"></label></div>
 <label class="sw"><input type="checkbox" id="psC" checked> Divide by the distance</label>
 <p class="msg" id="psM" aria-live="polite" style="margin-top:8px"></p>
@@ -93,15 +93,15 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <h2>Light is a sum</h2>
 <div class="two">
 <div>
-<p>Why does one side of a ball look brighter? Because it <b>faces</b> the light. For each dot, ask how closely the surface points towards the lamp. Straight at it gives 1, and sideways gives 0. The dot product from the Linear algebra lesson gives you that number.</p>
-<p>A small program that works out the colour of a dot is called a <a class="term" href="#words" data-g="shader">shader</a>.</p>
+<p>Why does one side of a ball look brighter? Because it <b>faces</b> the light. For each dot, ask how closely the surface points toward the lamp. Straight at it gives 1, and sideways gives 0. The dot product from the Linear algebra lesson gives you that number.</p>
+<p>A small program that works out the color of a dot is called a <a class="term" href="#words" data-g="shader">shader</a>.</p>
 <div class="ctl"><label>Move the lamp<input type="range" id="shA" min="0" max="360" value="215"></label><label>Shine<input type="range" id="shS" min="0" max="10" value="6"></label></div>
 <label class="sw"><input type="checkbox" id="shT"> Cartoon style: only 3 shades</label>
 </div>
 <div class="panel"><canvas id="shC" width="280" height="210" role="img" aria-label="A lit ball"></canvas><pre style="margin:14px 0 0">light = dot(surface, to_lamp)
 light = max(light, 0)
 shine = dot(mirror, to_eye) ** 40
-<span id="shL"></span>colour = base * light + shine</pre></div>
+<span id="shL"></span>color = base * light + shine</pre></div>
 </div>
 </div></section>
 
@@ -114,7 +114,7 @@ shine = dot(mirror, to_eye) ** 40
 <label class="sw"><input type="checkbox" id="ryS" checked> Shadows</label>
 <p class="msg" id="ryM" aria-live="polite" style="margin-top:8px"></p>
 </div>
-<div class="panel"><canvas id="ryC" width="320" height="220" role="img" aria-label="Three balls on a chequered floor"></canvas></div>
+<div class="panel"><canvas id="ryC" width="320" height="220" role="img" aria-label="Three balls on a checkered floor"></canvas></div>
 </div>
 <p style="margin-top:16px">Films use this kind of method, and one frame can take hours. Many games mix the two: the pipeline for most of the picture, and a few rays for reflections and shadows. Software then smooths out the grain.</p>
 </div></section>
@@ -151,12 +151,12 @@ shine = dot(mirror, to_eye) ** 40
 <script>
 window.PAGE={file:"graphics.html",
 gl:[
-["raster","Raster image","A picture stored as a grid of coloured dots.","A mosaic.","A photo: JPEG, PNG"],
+["raster","Raster image","A picture stored as a grid of colored dots.","A mosaic.","A photo: JPEG, PNG"],
 ["vector","Vector image","A picture stored as shapes and sums.","A recipe for drawing it.","A logo: SVG. The letters in a font"],
 ["mesh","Mesh","A surface made of many small triangles.","A paper lantern folded from flat pieces.","A game character with 50,000 triangles"],
 ["persp","Perspective","Making far things smaller by dividing by the distance.","Railway tracks that seem to meet.","2 ÷ 4 = 0.5, and 2 ÷ 8 = 0.25"],
-["pipe","Graphics pipeline","The fixed steps that turn corners into coloured dots.","A factory line.","Corners, triangles, dots, depth, colour"],
-["shader","Shader","A tiny program that runs for every corner or every dot.","One instruction shouted to a stadium of painters.","colour = base * light"],
+["pipe","Graphics pipeline","The fixed steps that turn corners into colored dots.","A factory line.","Corners, triangles, dots, depth, color"],
+["shader","Shader","A tiny program that runs for every corner or every dot.","One instruction shouted to a stadium of painters.","color = base * light"],
 ["ray","Ray tracing","Following lines of light through a scene.","Tracing a snooker ball backwards.","Mirrors, glass, soft shadows"],
 ["frame","Frame","One complete picture in a moving scene.","One page of a flick book.","60 frames a second"],
 ["gpu","Graphics processor (GPU)","A chip with thousands of simple workers.","A stadium of people who each add two numbers.","Games, video, AI"]
@@ -167,7 +167,7 @@ quiz:[
 ["Why are models built from triangles?",["They look nice","Three points always make a flat surface","Triangles are the smallest shape","Tradition"],1,"So the sums always work."],
 ["Something moves twice as far away. How tall does it look?",["The same","Half as tall","Twice as tall","It vanishes"],1,"You divide by the distance."],
 ["Two triangles cover the same dot. Which one is shown?",["The bigger one","The nearer one","The first one drawn","Both, mixed"],1,"The computer keeps the depth of each dot to find out."],
-["What does a shader do?",["Closes the curtains","Works out things such as the colour of each dot","Stores photos","Speeds up the internet"],1,"The same small program runs for every dot."],
+["What does a shader do?",["Closes the curtains","Works out things such as the color of each dot","Stores photos","Speeds up the internet"],1,"The same small program runs for every dot."],
 ["When does a surface look brightest?",["When it faces the light","When it's sideways to the light","When it's far away","When it's round"],0,"The dot product is then close to 1."],
 ["What is ray tracing especially good at?",["Saving battery","Reflections and shadows","Typing","Making files smaller"],1,"Because it follows the light itself."],
 ["At 60 frames a second, how long is there for each frame?",["About 1 second","About 17 thousandths of a second","About 1 millionth of a second","1 minute"],1,"1 ÷ 60 is about 0.0167 seconds."],
@@ -181,7 +181,7 @@ const {$,RM,esc,stepper}=SITE;
 const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
 const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
 const css=n=>getComputedStyle(document.body).getPropertyValue(n).trim();
-/* a theme colour as [red, green, blue], read back from a painted dot */
+/* a theme color as [red, green, blue], read back from a painted dot */
 const probe=document.createElement("canvas").getContext("2d",{willReadFrequently:true});
 function rgb(v){const s=document.createElement("span");s.style.color=v;document.body.append(s);const c=getComputedStyle(s).color;s.remove();probe.clearRect(0,0,1,1);probe.fillStyle=c;probe.fillRect(0,0,1,1);return[...probe.getImageData(0,0,1,1).data].slice(0,3)}
 const col=a=>`rgb(${a.map(Math.round).join()})`;
@@ -199,10 +199,10 @@ function ball(){const n=+$("msR").value,rows=Math.max(2,Math.round(n/2)),a=$("ms
 
 /* cube corners and faces */
 const CB=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],FC=[[0,1,2,3],[5,4,7,6],[4,0,3,7],[1,5,6,2],[4,5,1,0],[3,2,6,7]],ED=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
-function persp(){const d=$("psD").value/10,a=$("psT").value*Math.PI/180,on=$("psC").checked,c=$("psX").getContext("2d"),ink=col(rgb("var(--ink)")),bl=col(rgb("var(--blue)")),P=CB.map(p=>{const q=turn(p,a,-.3);const z=q[2]+d;return[280+q[0]/(on?z:4)*420,210+q[1]/(on?z:4)*420,z]});c.clearRect(0,0,560,420);const M=P.reduce((s,p)=>s+p[2],0)/8;ED.map(e=>[e,(P[e[0]][2]+P[e[1]][2])/2]).sort((x,y)=>y[1]-x[1]).forEach(([e,z])=>{c.strokeStyle=z<M?ink:bl;c.lineWidth=z<M?5:2.5;c.beginPath();c.moveTo(...P[e[0]]);c.lineTo(...P[e[1]]);c.stroke()});$("psV").textContent=d.toFixed(1)+" metres";$("psM").innerHTML=on?d<3.5?"Very close: the near edges (thick) look huge beside the far ones (thin). Wide camera lenses give this look.":"The near edges (thick) are longer than the far ones (thin, blue). Your brain sees depth.":"Without the division, distance changes nothing, and near and far edges are the same length. Engineers like this for plans, because you can measure it."}["psD","psT","psC"].forEach(i=>$(i).addEventListener("input",persp));
+function persp(){const d=$("psD").value/10,a=$("psT").value*Math.PI/180,on=$("psC").checked,c=$("psX").getContext("2d"),ink=col(rgb("var(--ink)")),bl=col(rgb("var(--blue)")),P=CB.map(p=>{const q=turn(p,a,-.3);const z=q[2]+d;return[280+q[0]/(on?z:4)*420,210+q[1]/(on?z:4)*420,z]});c.clearRect(0,0,560,420);const M=P.reduce((s,p)=>s+p[2],0)/8;ED.map(e=>[e,(P[e[0]][2]+P[e[1]][2])/2]).sort((x,y)=>y[1]-x[1]).forEach(([e,z])=>{c.strokeStyle=z<M?ink:bl;c.lineWidth=z<M?5:2.5;c.beginPath();c.moveTo(...P[e[0]]);c.lineTo(...P[e[1]]);c.stroke()});$("psV").textContent=d.toFixed(1)+" meters";$("psM").innerHTML=on?d<3.5?"Very close: the near edges (thick) look huge beside the far ones (thin). Wide camera lenses give this look.":"The near edges (thick) are longer than the far ones (thin, blue). Your brain sees depth.":"Without the division, distance changes nothing, and near and far edges are the same length. Engineers like this for plans, because you can measure it."}["psD","psT","psC"].forEach(i=>$(i).addEventListener("input",persp));
 
 /* the pipeline, on a small grid so that each dot is visible */
-const PS=[["Move the corners.","The scene arrives as a list of corners. A <b>vertex shader</b> turns, moves and divides each one, to find its place on the screen."],["Join them up.","Corners are joined in threes to make triangles. Anything outside the screen is cut off. Usually, triangles that face away are dropped too."],["Fill in the dots.","<b>Rasterising</b>: for each triangle, which dots does it cover? Here the picture is wrong, because the far block was drawn last and covers the near one."],["Check the depth.","Each dot remembers how far away it is. A new colour is kept only if it's <b>nearer</b> than what's there already. Now the order of drawing doesn't matter."],["Colour each dot.","A <b>fragment shader</b> runs for every dot and adds light, texture and shadow. Then the frame goes to your screen, and the whole thing starts again."]];
+const PS=[["Move the corners.","The scene arrives as a list of corners. A <b>vertex shader</b> turns, moves and divides each one, to find its place on the screen."],["Join them up.","Corners are joined in threes to make triangles. Anything outside the screen is cut off. Usually, triangles that face away are dropped too."],["Fill in the dots.","<b>Rasterizing</b>: for each triangle, which dots does it cover? Here the picture is wrong, because the far block was drawn last and covers the near one."],["Check the depth.","Each dot remembers how far away it is. A new color is kept only if it's <b>nearer</b> than what's there already. Now the order of drawing doesn't matter."],["Color each dot.","A <b>fragment shader</b> runs for every dot and adds light, texture and shadow. Then the frame goes to your screen, and the whole thing starts again."]];
 stepper("ppS",PS.map(p=>({t:`<b>${p[0]}</b> ${p[1]}`})),(s,k)=>{const W=112,H=84,c=$("ppC").getContext("2d"),im=c.createImageData(W,H),bg=rgb("var(--pale)"),ink=rgb("var(--ink)"),A=[rgb("var(--g)"),[255,204,0]],Z=new Float32Array(W*H).fill(99),put=(x,y,q)=>{x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=W||y>=H)return;const i=(y*W+x)*4;im.data.set([...q,255],i)};for(let y=0;y<H;y++)for(let x=0;x<W;x++)put(x,y,bg);
  const L=V.unit([-.4,-.8,-.6]),obs=[[[-.55,.1,5.2],.6,A[1]],[[.75,-.1,7.2],-.5,A[0]]];obs.forEach(([o,a,cl])=>{const w=CB.map(p=>V.add(turn(p,a,-.35),o)),P=w.map(q=>[W/2+q[0]/q[2]*120,H/2+q[1]/q[2]*120,q[2]]);
   if(k==0){P.forEach(p=>{for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)put(p[0]+i,p[1]+j,ink)});return}
@@ -213,14 +213,14 @@ stepper("ppS",PS.map(p=>({t:`<b>${p[0]}</b> ${p[1]}`})),(s,k)=>{const W=112,H=84
 /* one lit ball, dot by dot */
 function shade(){const c=$("shC").getContext("2d"),W=280,H=210,im=c.createImageData(W,H),a=$("shA").value*Math.PI/180,L=V.unit([Math.cos(a),Math.sin(a),-.9]),sh=$("shS").value/10,toon=$("shT").checked,b=[70,120,255],bg=rgb("var(--pale)");for(let y=0;y<H;y++)for(let x=0;x<W;x++){const X=(x-140)/90,Y=(y-105)/90,r=X*X+Y*Y;let q=bg;if(r<1){const n=[X,Y,-Math.sqrt(1-r)];let l=Math.max(0,V.dot(n,L)),R=V.sub(V.mul(n,2*V.dot(n,L)),L),s=Math.pow(Math.max(0,-R[2]),40)*sh;if(toon){l=l>.66?1:l>.25?.6:.25;s=s>.3?sh:0}q=b.map(v=>Math.min(255,v*(.12+.88*l)+255*s))}im.data.set([...q,255],(y*W+x)*4)}c.putImageData(im,0,0);$("shL").textContent=toon?"light = one of 3 steps\n":""}["shA","shS","shT"].forEach(i=>$(i).addEventListener("input",shade));
 
-/* a very small ray tracer: place, size, colour, how mirror-like */
+/* a very small ray tracer: place, size, color, how mirror-like */
 const SP=[[[0,0,6],1,[230,60,50],.35],[[-2.1,-.15,7],1.15,[235,235,240],.8],[[1.9,.35,5],.65,[60,120,255],.3]],LAMP=V.unit([-.6,-1,-.7]);
 function hit(o,d){let t=1e9,h=null;for(const s of SP){const oc=V.sub(o,s[0]),b=V.dot(oc,d),q=b*b-V.dot(oc,oc)+s[1]*s[1];if(q>0){const u=-b-Math.sqrt(q);if(u>1e-3&&u<t){t=u;h=s}}}if(d[1]>1e-4){const u=(1-o[1])/d[1];if(u>1e-3&&u<t){t=u;h="floor"}}return h&&[t,h]}
 function trace(o,d,n,sd){const r=hit(o,d);if(!r){const k=.5-.5*d[1];return[150+70*(1-k),195+35*(1-k),250]}const [t,h]=r,p=V.add(o,V.mul(d,t));let N,c,m;if(h=="floor"){N=[0,-1,0];c=(Math.floor(p[0])+Math.floor(p[2]))&1?[245,240,225]:[90,95,110];m=.12}else{N=V.unit(V.sub(p,h[0]));c=h[2];m=h[3]}let l=Math.max(0,V.dot(N,LAMP));if(sd&&l>0&&hit(V.add(p,V.mul(N,.001)),LAMP))l=0;let q=c.map(v=>v*(.25+.75*l));if(n>0&&m){const R=V.sub(d,V.mul(N,2*V.dot(d,N))),f=trace(V.add(p,V.mul(N,.001)),R,n-1,sd);q=q.map((v,i)=>v*(1-m)+f[i]*m)}return q}
-function rays(){const n=+$("ryR").value,sd=$("ryS").checked,c=$("ryC").getContext("2d"),W=320,H=220,im=c.createImageData(W,H),t=performance.now();for(let y=0;y<H;y++)for(let x=0;x<W;x++)im.data.set([...trace([0,-.3,0],V.unit([(x-W/2)/230,(y-H/2)/230+.04,1]),n,sd),255],(y*W+x)*4);c.putImageData(im,0,0);const ms=Math.max(1,Math.round(performance.now()-t));$("ryV").textContent=n;$("ryM").innerHTML=(["No bounces: every ball looks like painted wood.","One bounce: the balls reflect the floor, the sky and each other. But look inside a reflection: the balls in there look dull.","Two bounces: now you can see reflections inside reflections.","Three bounces: only tiny details change.","Four bounces: you'd hardly notice. Knowing when to stop saves a lot of work."][n])+` Your device worked out ${(W*H).toLocaleString("en-GB")} dots in about ${ms} thousandths of a second.`}["ryR","ryS"].forEach(i=>$(i).addEventListener("input",rays));
+function rays(){const n=+$("ryR").value,sd=$("ryS").checked,c=$("ryC").getContext("2d"),W=320,H=220,im=c.createImageData(W,H),t=performance.now();for(let y=0;y<H;y++)for(let x=0;x<W;x++)im.data.set([...trace([0,-.3,0],V.unit([(x-W/2)/230,(y-H/2)/230+.04,1]),n,sd),255],(y*W+x)*4);c.putImageData(im,0,0);const ms=Math.max(1,Math.round(performance.now()-t));$("ryV").textContent=n;$("ryM").innerHTML=(["No bounces: every ball looks like painted wood.","One bounce: the balls reflect the floor, the sky and each other. But look inside a reflection: the balls in there look dull.","Two bounces: now you can see reflections inside reflections.","Three bounces: only tiny details change.","Four bounces: you'd hardly notice. Knowing when to stop saves a lot of work."][n])+` Your device worked out ${(W*H).toLocaleString("en-US")} dots in about ${ms} thousandths of a second.`}["ryR","ryS"].forEach(i=>$(i).addEventListener("input",rays));
 
 /* budget */
-const SC=[["Phone",1080,2400],["Full HD",1920,1080],["4K",3840,2160]],FP=[30,60,120];let bs=1,bf=1;function bud(){on("bgS",bs);on("bgF",bf);const s=SC[bs],p=s[1]*s[2],f=FP[bf];$("bgM").innerHTML=`${s[1].toLocaleString("en-GB")} × ${s[2].toLocaleString("en-GB")} is <b>${(p/1e6).toFixed(1)} million dots</b>. At ${f} frames a second, that's <b>${Math.round(p*f/1e6).toLocaleString("en-GB")} million dots every second</b>, with only ${(1000/f).toFixed(1)} thousandths of a second for each frame. And each dot may need hundreds of sums.`}btns("bgS",SC.map(s=>s[0]),i=>{bs=i;bud()});btns("bgF",FP.map(f=>f+" a second"),i=>{bf=i;bud()});
+const SC=[["Phone",1080,2400],["Full HD",1920,1080],["4K",3840,2160]],FP=[30,60,120];let bs=1,bf=1;function bud(){on("bgS",bs);on("bgF",bf);const s=SC[bs],p=s[1]*s[2],f=FP[bf];$("bgM").innerHTML=`${s[1].toLocaleString("en-US")} × ${s[2].toLocaleString("en-US")} is <b>${(p/1e6).toFixed(1)} million dots</b>. At ${f} frames a second, that's <b>${Math.round(p*f/1e6).toLocaleString("en-US")} million dots every second</b>, with only ${(1000/f).toFixed(1)} thousandths of a second for each frame. And each dot may need hundreds of sums.`}btns("bgS",SC.map(s=>s[0]),i=>{bs=i;bud()});btns("bgF",FP.map(f=>f+" a second"),i=>{bf=i;bud()});
 SITE.boot(()=>{zoom();ball();persp();shade();rays();bud()});
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>{zoom();ball();persp();shade()});
 }

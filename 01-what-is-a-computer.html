@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What a computer is</title>
-<meta name="claude:search" content="Part of a beginner computer science course, explaining what a computer is through an interactive diagram of input, processing, memory, storage and output. You tap through everyday examples like typing a letter or playing a song, sort devices into the right part, switch the power off to see memory empty, and finish with a short quiz. Bold flat colour for each part of the course.">
+<meta name="claude:search" content="Part of a beginner computer science course, explaining what a computer is through an interactive diagram of input, processing, memory, storage and output. You tap through everyday examples like typing a letter or playing a song, sort devices into the right part, switch the power off to see memory empty, and finish with a short quiz. Bold flat color for each part of the course.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -149,7 +149,7 @@ nav.jump .scroll{overflow-x:auto}
 
 <section class="band"><div class="in">
 <h2>Memory forgets, storage remembers</h2>
-<p>Memory (RAM) is fast, but it only holds things while the power is on. Storage is slower, but it keeps your files when the power is off. That is why unsaved work is lost in a power cut, and why a computer takes a moment to start: it copies programs from storage back into memory.</p>
+<p>Memory (RAM) is fast, but it only holds things while the power is on. Storage is slower, but it keeps your files when the power is off. That is why unsaved work is lost in a power outage, and why a computer takes a moment to start: it copies programs from storage back into memory.</p>
 <div class="row"><button id="pwr" class="primary">Turn the power off</button></div>
 <div class="power">
 <div class="bin" id="ramBin"><h3>Memory (RAM)</h3><div class="chips" id="ramChips"></div></div>
@@ -197,7 +197,7 @@ const N={
 const W=[["inp","cpu"],["cpu","out"],["cpu","ram"],["cpu","sto"]];
 const P={
  inp:{t:"Input",d:"How information gets into the computer.",eg:"Keyboard, mouse, touchscreen, microphone, camera.",k:"Kitchen: groceries and the order arriving."},
- cpu:{t:"Processing (CPU)",d:"The processor follows instructions one tiny step at a time, billions of times a second. It does the maths and makes the decisions.",eg:"The chip inside, made by companies like Intel, AMD, Apple or Qualcomm.",k:"Kitchen: the chef who follows the recipe."},
+ cpu:{t:"Processing (CPU)",d:"The processor follows instructions one tiny step at a time, billions of times a second. It does the math and makes the decisions.",eg:"The chip inside, made by companies like Intel, AMD, Apple or Qualcomm.",k:"Kitchen: the chef who follows the recipe."},
  ram:{t:"Memory (RAM)",d:"Short-term workspace for whatever you are using right now. Very fast, but wiped when the power goes off.",eg:"A phone often has about 8 GB of RAM.",k:"Kitchen: the countertop, where ingredients sit while you cook."},
  sto:{t:"Storage",d:"Long-term keeping for apps, photos and files. Slower than memory, but it keeps everything when the power is off.",eg:"SSD, hard drive, USB stick, memory card.",k:"Kitchen: the pantry and fridge."},
  out:{t:"Output",d:"How the computer shows or gives you the result.",eg:"Screen, speakers, headphones, printer, phone vibration.",k:"Kitchen: the meal served at the table."}
@@ -218,7 +218,7 @@ const S={
  photo:{n:"Open a photo",s:[
   ["inp","cpu","You tap a photo in your gallery. The touchscreen tells the processor where you tapped."],
   ["sto","ram","The photo file is copied from storage into memory, where it can be worked on quickly."],
-  ["ram","cpu","The processor reads the photo data and works out the colour of every dot (pixel)."],
+  ["ram","cpu","The processor reads the photo data and works out the color of every dot (pixel)."],
   ["cpu","out","The screen lights up each pixel, and you see the photo."]]},
  calc:{n:"Add 7 + 5",s:[
   ["inp","cpu","You type 7, then +, then 5 into a calculator app."],
@@ -325,7 +325,7 @@ const D=[["Smartphone","touchscreen, microphone, camera","the phone's processor"
 ["Microwave","keypad and the start button","a small chip counts down the time","heat, beep, display"],
 ["Smart thermostat","temperature sensor, your settings","compares room and target temperature","turns the heating on or off"],
 ["Car","pedals, sensors, buttons","dozens of small computers","dashboard, engine control, brakes"],
-["Cash machine (ATM)","card reader, keypad","checks your account","cash, receipt, screen"],
+["ATM","card reader, keypad","checks your account","cash, receipt, screen"],
 ["Game console","controller","runs the game","TV picture and sound"]];
 $("devs").innerHTML=D.map(d=>`<div class="dev"><b>${d[0]}</b><div><span>In:</span> ${d[1]}</div><div><span>Process:</span> ${d[2]}</div><div><span>Out:</span> ${d[3]}</div></div>`).join("");
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,7 +28,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>System design</h1>
 <p>"Build something like that, for ten million people." It's a popular question in job interviews, and a real one at work. There's no single right answer. There's a way of thinking.</p>
-<p>First ask, then do a rough sum, then start simple, and add a part only when you can say what it's for. This lesson practises each step.</p>
+<p>First ask, then do a rough sum, then start simple, and add a part only when you can say what it's for. This lesson practices each step.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#ask">Ask, then estimate</a><a href="#grow">Grow step by step</a><a href="#cache">Remember the popular things</a><a href="#share">Share out the work</a><a href="#busy">Why 100% busy is slow</a><a href="#limit">Stop greedy visitors</a><a href="#avail">How often is it down?</a><a href="#try">Design a link shortener</a><a href="#quiz-sec">Quiz</a></div></nav>
 
@@ -84,7 +84,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><p style="margin-top:0;font-weight:700">Requests waiting after one minute</p><div class="srv" id="lbD"></div></div>
 </div>
-<p style="margin-top:16px">This only works if any server can answer any request. So don't keep a visitor's basket in one server's memory. Keep it in the database or a shared cache. Servers like that are called <a class="term" href="#words" data-g="sless">stateless</a>, and you can add or remove them at any time.</p>
+<p style="margin-top:16px">This only works if any server can answer any request. So don't keep a visitor's cart in one server's memory. Keep it in the database or a shared cache. Servers like that are called <a class="term" href="#words" data-g="sless">stateless</a>, and you can add or remove them at any time.</p>
 </div></section>
 
 <section class="band pale" id="busy"><div class="in">
@@ -97,7 +97,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><svg id="buD" viewBox="0 0 340 230" role="img"></svg></div>
 </div>
-<p style="margin-top:16px">Requests don't arrive evenly. They come in bunches, like customers at a till. Without some free time, a queue never empties. That's why teams often add servers at 60 or 70%.</p>
+<p style="margin-top:16px">Requests don't arrive evenly. They come in bunches, like customers at a register. Without some free time, a queue never empties. That's why teams often add servers at 60 or 70%.</p>
 </div></section>
 
 <section class="band" id="limit"><div class="in">
@@ -159,23 +159,23 @@ gl:[
 ["lat","Latency","How long one request takes.","The wait at the counter.","120 thousandths of a second"],
 ["thr","Throughput","How many requests are finished in a given time.","Customers served in an hour.","2,000 a second"],
 ["cache","Cache","A small, fast store for things that are often needed.","Salt on the table, not in the cellar.","Popular photos in memory"],
-["lb","Load balancer","A part that shares requests among several servers.","The person who sends you to a free till.","In front of ten web servers"],
+["lb","Load balancer","A part that shares requests among several servers.","The person who sends you to a free register.","In front of ten web servers"],
 ["sless","Stateless","Keeping nothing about the visitor in the server's own memory.","A waiter who writes the order down, so any waiter can take over.","Any server can answer"],
-["repl","Replica","A live copy of a database.","A second copy of the class register.","Read from the copies, write to the main one"],
+["repl","Replica","A live copy of a database.","A second copy of the attendance sheet.","Read from the copies, write to the main one"],
 ["queue","Queue","A waiting line for jobs that needn't be done at once.","Tickets in a kitchen.","\"Make small versions of this photo\""],
 ["rl","Rate limiter","A rule on how many requests one visitor may send.","\"Two free samples each\".","Error 429: too many requests"],
 ["spof","Single point of failure","One part whose failure stops everything.","The only bridge into town.","One database without a copy"]
 ],
 quiz:[
-["What should you do first when asked to design a system?",["Draw boxes","Ask what it must do, and for how many people","Buy servers","Choose a colour"],1,"The answers change everything else."],
+["What should you do first when asked to design a system?",["Draw boxes","Ask what it must do, and for how many people","Buy servers","Choose a color"],1,"The answers change everything else."],
 ["864,000 requests a day is on average how many a second?",["10","100","1,000","86,400"],0,"A day has 86,400 seconds."],
 ["Why does even a small cache help so much?",["Memory is pretty","A few things get most of the requests","Databases are broken","It doesn't"],1,"Popular things are asked for again and again."],
-["What's the hard part of caching?",["Buying it","Old copies: knowing when to throw them out","Its colour","Counting"],1,"Ask how old an answer may be."],
+["What's the hard part of caching?",["Buying it","Old copies: knowing when to throw them out","Its color","Counting"],1,"Ask how old an answer may be."],
 ["Why keep servers stateless?",["So that any server can answer any request","To save paint","So they forget passwords","It's the law"],0,"Then you can add, remove or lose one."],
 ["At 90% busy, how long does an average request take, waiting included, compared with an idle server?",["The same","About twice as long","About ten times as long","Shorter"],2,"1 ÷ (1 − 0.9) = 10."],
 ["What does a rate limiter protect against?",["Rain","One visitor using up everything","Slow typing","Old photos"],1,"Everyone else still gets an answer."],
 ["Ten parts, each 99.9% reliable, are all needed. How reliable is the whole?",["99.99%","About 99%","99.9%","100%"],1,"0.999 multiplied by itself ten times."],
-["What is a single point of failure?",["A small mistake","One part whose failure stops the whole system","A full stop","A test"],1,"Look for it in each design."],
+["What is a single point of failure?",["A small mistake","One part whose failure stops the whole system","A period","A test"],1,"Look for it in each design."],
 ["Sending welcome emails is slow. Where should it happen?",["Before the page answers","In a queue, after the page has answered","Never","In the cache"],1,"The visitor needn't wait for it."]
 ]};
 </script>
@@ -189,7 +189,7 @@ const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k==
 function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
  $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
  $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
-const fm=v=>Math.round(v).toLocaleString("en-GB");
+const fm=v=>Math.round(v).toLocaleString("en-US");
 const ES=[100,1000,10000,100000,1000000,10000000],EY=[5,20,50,100,200];function est(){const a=ES[$("esX").value],b=EY[$("esY").value],r=a*b/86400,p=r*3;$("esA").textContent=fm(a);$("esB").textContent=b;$("esV").textContent=(p<10?p.toFixed(1):fm(+p.toPrecision(2)))+" a second";$("esM").innerHTML=`${fm(a)} × ${b} = ${fm(a*b)} a day. A day has 86,400 seconds, so that's ${r<10?r.toFixed(2):fm(r)} on average. The busiest time is often about three times that. `+(p<100?"<b>One ordinary server is enough.</b>":p<5000?"<b>A few servers and a cache.</b>":"<b>Many servers, copies of the data, and careful planning.</b>")}["esX","esY"].forEach(i=>$(i).addEventListener("input",est));
 
 /* growing diagram: boxes appear step by step */

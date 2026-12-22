@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,7 +28,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Problem-solving patterns</h1>
 <p>Good programmers don't invent something new each time. They look at a problem and think: "I've seen that shape before."</p>
-<p>This lesson teaches seven shapes. You'll see each one work, and at the end you'll practise recognising them. Programming basics and Algorithms are enough to follow along.</p>
+<p>This lesson teaches seven shapes. You'll see each one work, and at the end you'll practice recognizing them. Programming basics and Algorithms are enough to follow along.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#cut">Throw most of it away</a><a href="#ends">Two fingers</a><a href="#maze">Explore a maze two ways</a><a href="#back">Try, and take it back</a><a href="#table">Small answers first</a><a href="#right">Is it right?</a><a href="#which">Which pattern is it?</a><a href="#quiz-sec">Quiz</a></div></nav>
 
@@ -58,7 +58,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <h2>Two fingers on a sorted list</h2>
 <div class="two">
 <div>
-<p>You have a £50 voucher and want two things that cost <b>exactly</b> £50 together. The prices are sorted. Put one finger at each end.</p>
+<p>You have a $50 voucher and want two things that cost <b>exactly</b> $50 together. The prices are sorted. Put one finger at each end.</p>
 <div id="tpS"></div>
 </div>
 <div class="panel"><svg id="tpD" viewBox="0 0 340 130" role="img"></svg><p id="tpC" style="margin-bottom:0"></p></div>
@@ -96,7 +96,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <h2>Small answers first: dynamic programming</h2>
 <div class="two">
 <div>
-<p>Walk from the top left to the bottom right, moving only right or down. Collect as many coins as you can. Always taking the richer neighbour is called <a class="term" href="#words" data-g="greedy">greedy</a>. Does it win?</p>
+<p>Walk from the top left to the bottom right, moving only right or down. Collect as many coins as you can. Always taking the richer neighbor is called <a class="term" href="#words" data-g="greedy">greedy</a>. Does it win?</p>
 <div class="row" id="dpB"></div>
 <p class="msg" id="dpM" aria-live="polite" style="margin-top:14px"></p>
 <div class="row"><button type="button" id="dpX">New coins</button></div>
@@ -150,7 +150,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 window.PAGE={file:"problem-patterns.html",
 gl:[
 ["dac","Divide and conquer","Cut a problem into smaller ones of the same kind, solve them, and join the results.","Sharing out a pile of exam papers.","Merge sort"],
-["ptr","Two pointers","Two positions in a sorted list that move towards each other.","Two people closing in on a page from both ends of a book.","Find two prices that add up to 50"],
+["ptr","Two pointers","Two positions in a sorted list that move toward each other.","Two people closing in on a page from both ends of a book.","Find two prices that add up to 50"],
 ["bfs","Breadth-first search","Explore everything one step away, then two steps, and so on. It uses a queue.","Ripples in a pond.","Shortest way through a maze"],
 ["dfs","Depth-first search","Follow one path as far as it goes, then go back. It uses a stack.","Walking a maze with one hand on the wall.","Is there any way out?"],
 ["bt","Backtracking","Build an answer piece by piece, and undo the last piece when it can't work.","Solving a sudoku in pencil.","Placing queens"],
@@ -165,7 +165,7 @@ quiz:[
 ["Which store does breadth-first search use?",["A stack","A queue","A database","A cache"],1,"First in, first out. So near places come first."],
 ["What happens in backtracking when nothing fits?",["The program stops","It undoes the last choice and tries the next one","It starts with a bigger board","It guesses"],1,"Whole groups of bad answers are skipped at once."],
 ["When is a greedy method risky?",["Always","When the best next step can lead to a worse end","When it's fast","Never"],1,"Check it, or prove it."],
-["What's the heart of dynamic programming?",["Using colour","Storing answers to small questions so each is solved once","Random numbers","Typing quickly"],1,"The table does the work."],
+["What's the heart of dynamic programming?",["Using color","Storing answers to small questions so each is solved once","Random numbers","Typing quickly"],1,"The table does the work."],
 ["What is an invariant?",["A bug","A statement that stays true every time round the loop","A kind of list","A variable that is never used"],1,"It helps you to show that the result is right."],
 ["Which test is most likely to find a bug in \"find the largest\"?",["A normal list","An empty list, or one with only negative numbers","A very long list","A list of names"],1,"Mistakes live at the edges."],
 ["You're stuck. What's a good next step?",["Buy a faster computer","Solve a tiny example by hand and watch what you do","Delete everything","Write more code at once"],1,"Your hands often know the method already."]
@@ -187,7 +187,7 @@ function newc(){hv=Math.floor(Math.random()*9);cand=[0,1,2,3,4,5,6,7,8];wn=0;lr=
 $("cnW").addEventListener("click",()=>{const n=+$("cnR").value,a=cand.slice(0,n),b=cand.slice(n,2*n),r=cand.slice(2*n);wn++;lr=[a,b];const w=a.includes(hv)?"left":b.includes(hv)?"right":"";cand=w=="left"?a:w=="right"?b:r;const t=w?`The <b>${w}</b> side goes down. So it's there.`:"It balances! So the heavy one is <b>not on the scale</b>.";coins(cand.length==1?`${t} <span class="ok">It's coin ${hv+1}, after ${wn} weighing${wn==1?"":"s"}.</span> `+(wn==1?"That was luck. Try the same way again.":wn==2?"Three on each side always does it in two. Each weighing leaves one third.":"Can you be sure of finding it in two?"):`${t} ${cand.length} coins are left.`)});
 
 const PR=[4,9,13,18,22,31,37,44,52],TS=[];{let i=0,j=PR.length-1;for(;;){const s=PR[i]+PR[j];TS.push([i,j,s]);if(s==50||i>=j)break;s>50?j--:i++}}
-stepper("tpS",TS.map(([i,j,s],k)=>({t:`£${PR[i]} + £${PR[j]} = <b>£${s}</b>. `+(s==50?`<span class="ok">Exactly.</span> Found after ${k+1} steps.`:s>50?"Too much. The right finger must go to something cheaper.":"Too little. The left finger must go to something dearer.")})),(_,k)=>{const [i,j]=TS[k];$("tpD").innerHTML=PR.map((p,n)=>`<rect x="${6+n*37}" y="30" width="33" height="44" rx="6" fill="${n==i||n==j?"var(--hi)":n<i||n>j?"var(--pale)":"var(--card)"}" stroke="currentColor" stroke-width="${n<i||n>j?1:2}"/><text x="${22+n*37}" y="58" font-size="16" text-anchor="middle"${n==i||n==j?' style="fill:#15161c"':n<i||n>j?' opacity=".5"':""}>${p}</text>`+(n==i||n==j?`<path d="M${22+n*37} 100V82M${16+n*37} 90L${22+n*37} 82L${28+n*37} 90" fill="none" stroke="var(--blue)" stroke-width="4"/>`:"")).join("");$("tpD").setAttribute("aria-label",`Fingers on ${PR[i]} and ${PR[j]}`);$("tpC").textContent=`Prices ruled out: ${k} of ${PR.length}.`});
+stepper("tpS",TS.map(([i,j,s],k)=>({t:`$${PR[i]} + $${PR[j]} = <b>$${s}</b>. `+(s==50?`<span class="ok">Exactly.</span> Found after ${k+1} steps.`:s>50?"Too much. The right finger must go to something cheaper.":"Too little. The left finger must go to something dearer.")})),(_,k)=>{const [i,j]=TS[k];$("tpD").innerHTML=PR.map((p,n)=>`<rect x="${6+n*37}" y="30" width="33" height="44" rx="6" fill="${n==i||n==j?"var(--hi)":n<i||n>j?"var(--pale)":"var(--card)"}" stroke="currentColor" stroke-width="${n<i||n>j?1:2}"/><text x="${22+n*37}" y="58" font-size="16" text-anchor="middle"${n==i||n==j?' style="fill:#15161c"':n<i||n>j?' opacity=".5"':""}>${p}</text>`+(n==i||n==j?`<path d="M${22+n*37} 100V82M${16+n*37} 90L${22+n*37} 82L${28+n*37} 90" fill="none" stroke="var(--blue)" stroke-width="4"/>`:"")).join("");$("tpD").setAttribute("aria-label",`Fingers on ${PR[i]} and ${PR[j]}`);$("tpC").textContent=`Prices ruled out: ${k} of ${PR.length}.`});
 
 const MZ=["S..#.......","##.#.###.#.","...#...#.#.",".#####.#.#.",".......#.#.",".###.###.#.",".#.....#.#.",".#.###.#.##","...#......G"],MH=MZ.length,MW=11,SX=30;let mk=0;const at=(x,y)=>y>=0&&y<MH&&x>=0&&x<MW&&MZ[y][x]!="#";
 const walk=q=>{const st=[[0,0]],from=new Map([["0,0",null]]),ord=[];while(st.length){const [x,y]=q?st.shift():st.pop(),k=x+","+y;if(!q){if(ord.includes(k))continue}ord.push(k);if(MZ[y][x]=="G")break;const N=[[1,0],[0,1],[-1,0],[0,-1]];(q?N:N.slice().reverse()).forEach(([a,b])=>{const n=(x+a)+","+(y+b);if(at(x+a,y+b)&&!(q?from.has(n):ord.includes(n))){from.set(n,k);st.push([x+a,y+b])}})}const p=[];for(let k=ord.at(-1);k;k=from.get(k))p.push(k);return{ord,p}};const MR=[walk(1),walk(0)];
@@ -199,7 +199,7 @@ function qdraw(){const r=qs.length-1,bad=!qd&&qs[r]>=0&&!okq();$("qnD").innerHTM
 const qgo=n=>{for(let i=0;i<n&&!qd;i++)qstep();qdraw()};$("qnS").addEventListener("click",()=>qgo(1));$("qnT").addEventListener("click",()=>qgo(20));$("qnA").addEventListener("click",()=>qgo(1e5));$("qnX").addEventListener("click",()=>{qs=[-1];qc=qb=0;qd=false;qdraw()});
 
 let G=[[1,3,1,2,1],[2,1,4,1,1],[1,1,1,9,2],[1,8,9,1,1],[1,9,9,8,1]],dm=0;const best=g=>{const T=g.map(r=>r.slice());for(let y=0;y<5;y++)for(let x=0;x<5;x++)T[y][x]+=Math.max(y?T[y-1][x]:0,x?T[y][x-1]:0);const p=new Set;let x=4,y=4;for(;;){p.add(y*5+x);if(!x&&!y)break;if(!y||(x&&T[y][x-1]>=T[y-1][x]))x--;else y--}return{T,p,s:T[4][4]}},grd=g=>{let x=0,y=0,s=g[0][0];const p=new Set([0]);while(x<4||y<4){if(y==4||(x<4&&g[y][x+1]>=g[y+1][x]))x++;else y++;s+=g[y][x];p.add(y*5+x)}return{p,s}};
-function dpd(){on("dpB",dm);const b=best(G),g=grd(G),p=dm==1?g.p:dm==3?b.p:new Set;$("dpD").innerHTML=G.flatMap((r,y)=>r.map((v,x)=>`<span style="${p.has(y*5+x)?"background:var(--hi);color:#15161c":""}">${dm>1?b.T[y][x]:v}</span>`)).join("");$("dpM").innerHTML=["These are the coins on each square.",`The greedy walk collects <b>${g.s}</b>. `+(g.s<b.s?`The best possible is ${b.s}. It took a richer neighbour and missed the treasure.`:"This time it's the best possible. Greedy is sometimes lucky. Try new coins."),`Each square shows the best total for reaching it. For example, the last one: its own ${G[4][4]}, plus the larger of ${b.T[3][4]} (above) and ${b.T[4][3]} (left), makes <b>${b.s}</b>.`,`Now walk backwards from the end, always to the larger number. That gives the best route, with <b>${b.s}</b> coins.`][dm]}
+function dpd(){on("dpB",dm);const b=best(G),g=grd(G),p=dm==1?g.p:dm==3?b.p:new Set;$("dpD").innerHTML=G.flatMap((r,y)=>r.map((v,x)=>`<span style="${p.has(y*5+x)?"background:var(--hi);color:#15161c":""}">${dm>1?b.T[y][x]:v}</span>`)).join("");$("dpM").innerHTML=["These are the coins on each square.",`The greedy walk collects <b>${g.s}</b>. `+(g.s<b.s?`The best possible is ${b.s}. It took a richer neighbor and missed the treasure.`:"This time it's the best possible. Greedy is sometimes lucky. Try new coins."),`Each square shows the best total for reaching it. For example, the last one: its own ${G[4][4]}, plus the larger of ${b.T[3][4]} (above) and ${b.T[4][3]} (left), makes <b>${b.s}</b>.`,`Now walk backwards from the end, always to the larger number. That gives the best route, with <b>${b.s}</b> coins.`][dm]}
 btns("dpB",["1. Coins","2. Greedy walk","3. Fill the table","4. Best route"],i=>{dm=i;dpd()});$("dpX").addEventListener("click",()=>{do{G=Array.from({length:5},()=>Array.from({length:5},()=>1+Math.floor(Math.random()*9)))}while(Math.random()<.8&&grd(G).s==best(G).s);dpd()});
 
 const FA=`def second_largest(numbers):
@@ -228,7 +228,7 @@ print(second_largest([3, 7, 9]))
 const fxe=PY.mount($("fxE"),{code:FA,rows:12,run:(s,o)=>{const q=PY.run(s,o);if(q.err){$("fxM").innerHTML="";return q}const r=FT.map(([a,w])=>{const t=PY.run(s+`\nanswer_ = repr(second_largest(${a}))\n`,{input:""});return[a,w,t.err?t.err.type:(t.get("answer_")||"").replace(/^'|'$/g,"")]}),n=r.filter(x=>x[1]==x[2]).length;$("fxM").innerHTML=`<p><b>${n} of ${FT.length}</b> tests pass. ${n==FT.length?'<span class="ok">Repaired.</span> The invariant is now true from the start: "best and second are the two largest different numbers so far, or None".':"Look at the ones that fail. What's special about them?"}</p><table class="stack"><thead><tr><th>List</th><th>Should be</th><th>Your answer</th></tr></thead><tbody>${r.map(x=>`<tr><td data-label="List"><code>${x[0]}</code></td><td data-label="Should be">${x[1]}</td><td data-label="Your answer"><b class="${x[1]==x[2]?"ok":"no"}">${esc(x[2])}${x[1]==x[2]?"":" (wrong)"}</b></td></tr>`).join("")}</tbody></table>`;return q}});$("fxS").addEventListener("click",()=>{fxe.load(FB);fxe.run()});
 
 const WH=["Divide and conquer","Breadth-first search","Backtracking","Dynamic programming","Two pointers"];
-cases("wh",[["Find the fewest changes of train between two stations.",WH,1,"\"Fewest steps\" in a network nearly always means breadth-first."],["Seat 40 wedding guests so that no enemies share a table.",WH,2,"Place one, check, and undo when it can't work."],["Find the smallest number of coins that makes 87p, with odd coins such as 1p, 9p and 20p.",WH,3,"Work out 1p, 2p, 3p and so on. Each answer uses smaller ones. Greedy can fail with odd coins."],["Find the first bad version among 1,000 versions of a program.",WH,0,"Test the middle one, and drop half. Git has this built in: git bisect."],["In a sorted list of heights, find two people who are 350 cm tall together.",WH,4,"Start at both ends and move inwards."]],"Problem","");
+cases("wh",[["Find the fewest changes of train between two stations.",WH,1,"\"Fewest steps\" in a network nearly always means breadth-first."],["Seat 40 wedding guests so that no enemies share a table.",WH,2,"Place one, check, and undo when it can't work."],["Find the smallest number of coins that makes 87¢, with odd coins such as 1¢, 9¢ and 20¢.",WH,3,"Work out 1¢, 2¢, 3¢ and so on. Each answer uses smaller ones. Greedy can fail with odd coins."],["Find the first bad version among 1,000 versions of a program.",WH,0,"Test the middle one, and drop half. Git has this built in: git bisect."],["In a sorted list of heights, find two people who are 350 cm tall together.",WH,4,"Start at both ends and move inwards."]],"Problem","");
 SITE.boot(()=>{newc();maze();qdraw();dpd()});
 }
 </script>

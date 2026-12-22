@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Networks and the internet</title>
-<meta name="claude:search" content="Part of a beginner computer science course on networks and the internet, with a plain-language glossary. You follow a web page request step by step from phone to router to DNS to server, take apart a web address, split a message into packets that arrive out of order and get rebuilt, look up domain names, meet HTTP status codes, and see why distance adds delay, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course on networks and the internet, with a plain-language glossary. You follow a web page request step by step from phone to router to DNS to server, take apart a web address, split a message into packets that arrive out of order and get rebuilt, look up domain names, meet HTTP status codes, and see why distance adds delay, then take a quiz. A flat field of the course part's color on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -63,9 +63,9 @@ svg.net{width:100%;height:auto;display:block}
 <h2>From your living room to the whole planet</h2>
 <div class="cards">
 <div class="card"><h3>Home network (LAN)</h3><p>A Local Area Network joins the devices in one home, school or office. Your phone, laptop and smart TV talk to one box: the <a class="term" href="#words" data-g="router">router</a>.</p><p class="eg">Connected by Wi-Fi or by cables (Ethernet).</p></div>
-<div class="card"><h3>Your internet provider (ISP)</h3><p>Your router connects to an Internet Service Provider through fibre, cable, phone line or mobile signal. The ISP's network links to other big networks.</p><p class="eg">Comcast, BT, Vodafone, Jio and so on.</p></div>
-<div class="card"><h3>The internet backbone</h3><p>Huge networks of fibre-optic cable, including cables laid along the sea floor between continents, carry most of the world's traffic.</p><p class="eg">Hundreds of undersea cables link the continents.</p></div>
-<div class="card"><h3>Servers</h3><p>A <a class="term" href="#words" data-g="server">server</a> is a computer that waits for requests and answers them. Websites, email and apps live on servers, often in big buildings called data centres.</p><p class="eg">More on this in the Cloud lesson.</p></div>
+<div class="card"><h3>Your internet provider (ISP)</h3><p>Your router connects to an Internet Service Provider through fiber, cable, phone line or mobile signal. The ISP's network links to other big networks.</p><p class="eg">Comcast, BT, Vodafone, Jio and so on.</p></div>
+<div class="card"><h3>The internet backbone</h3><p>Huge networks of fiber-optic cable, including cables laid along the sea floor between continents, carry most of the world's traffic.</p><p class="eg">Hundreds of undersea cables link the continents.</p></div>
+<div class="card"><h3>Servers</h3><p>A <a class="term" href="#words" data-g="server">server</a> is a computer that waits for requests and answers them. Websites, email and apps live on servers, often in big buildings called data centers.</p><p class="eg">More on this in the Cloud lesson.</p></div>
 </div>
 <div class="note"><b>The internet versus the web.</b> They're not the same thing. The internet is the network itself: the cables, routers and rules. The <b>World Wide Web</b> is one service that runs on it: pages and links you open in a browser. Email, video calls and online games also use the internet but aren't "the web".</div>
 </div></section>
@@ -162,7 +162,7 @@ Content-Type: text/html
 <div><b>Application</b><span>What the app wants to say. HTTP for web, SMTP for email, DNS for names.</span></div>
 <div><b>Transport</b><span>Splitting into packets, numbering them, checking they all arrive. TCP or UDP. Also <a class="term" href="#words" data-g="port">ports</a>: which app on the computer the data is for (web servers usually use port 443 for HTTPS).</span></div>
 <div><b>Internet</b><span>Addressing and routing each packet across networks. IP.</span></div>
-<div><b>Link</b><span>Actually moving bits over a wire, fibre or radio to the next device. Ethernet, Wi-Fi.</span></div>
+<div><b>Link</b><span>Actually moving bits over a wire, fiber or radio to the next device. Ethernet, Wi-Fi.</span></div>
 </div>
 </div></section>
 
@@ -172,16 +172,16 @@ Content-Type: text/html
 <div>
 <p>"Fast internet" means two different things:</p>
 <ul>
-<li><a class="term" href="#words" data-g="bandwidth">Bandwidth</a> is how much data can flow per second, measured in megabits per second (Mbps). Like the width of a motorway: more lanes, more cars at once.</li>
+<li><a class="term" href="#words" data-g="bandwidth">Bandwidth</a> is how much data can flow per second, measured in megabits per second (Mbps). Like the width of a highway: more lanes, more cars at once.</li>
 <li><a class="term" href="#words" data-g="latency">Latency</a> is how long one piece takes to get there and back, in milliseconds (ms). Like the length of the drive.</li>
 </ul>
-<p>Big downloads need bandwidth. Games and video calls need low latency. Even light has a speed limit: in fibre-optic glass, light travels at roughly 200,000 km per second, about two thirds of its speed in a vacuum. So distance always adds delay.</p>
+<p>Big downloads need bandwidth. Games and video calls need low latency. Even light has a speed limit: in fiber-optic glass, light travels at roughly 200,000 km per second, about two thirds of its speed in a vacuum. So distance always adds delay.</p>
 </div>
 <div class="panel">
 <h3>Minimum round trip from distance</h3>
 <label for="dist" class="muted">Distance to the server: <b id="distShow"></b></label>
 <input type="range" id="dist" min="10" max="20000" step="10" value="5600">
-<div class="big"><div><b id="rtt"></b><span>minimum there-and-back time through fibre</span></div><div><b id="dl"></b><span>to download a 100 MB file at 100 Mbps (ignoring latency)</span></div></div>
+<div class="big"><div><b id="rtt"></b><span>minimum there-and-back time through fiber</span></div><div><b id="dl"></b><span>to download a 100 MB file at 100 Mbps (ignoring latency)</span></div></div>
 <p class="muted">Real cables don't run in straight lines and every router adds a little, so real numbers are higher. About 5,600 km is roughly London to New York.</p>
 </div>
 </div>
@@ -190,14 +190,14 @@ Content-Type: text/html
 <section class="band pale" id="wifi"><div class="in">
 <h2>Wi-Fi and mobile data</h2>
 <div class="cards">
-<div class="card"><h3>Wi-Fi</h3><p>Your router sends and receives data as radio waves, usually on 2.4 GHz (reaches further, through walls) or 5 GHz (faster, shorter range). Newer routers also use 6 GHz.</p><p class="eg">Walls, distance and neighbours' networks all weaken it.</p></div>
+<div class="card"><h3>Wi-Fi</h3><p>Your router sends and receives data as radio waves, usually on 2.4 GHz (reaches further, through walls) or 5 GHz (faster, shorter range). Newer routers also use 6 GHz.</p><p class="eg">Walls, distance and neighbors' networks all weaken it.</p></div>
 <div class="card"><h3>Mobile (4G, 5G)</h3><p>Your phone talks by radio to the nearest cell tower, which connects to the mobile company's network and on to the internet.</p><p class="eg">As you move, your phone is handed from tower to tower.</p></div>
-<div class="card"><h3>Cables and fibre</h3><p>Copper cables carry electrical signals. Fibre-optic cables carry pulses of light down thin glass strands, over far greater distances with less loss.</p><p class="eg">The Electricity and switches lesson: it's still 1s and 0s, as voltage or light.</p></div>
+<div class="card"><h3>Cables and fiber</h3><p>Copper cables carry electrical signals. Fiber-optic cables carry pulses of light down thin glass strands, over far greater distances with less loss.</p><p class="eg">The Electricity and switches lesson: it's still 1s and 0s, as voltage or light.</p></div>
 <div class="card"><h3>MAC addresses</h3><p>Every network chip also has a hardware address, like <code>3C:22:FB:1A:09:7E</code>, used to deliver data within one local network. IP addresses get data across the internet; MAC addresses handle the last hop. When you join Wi-Fi, a service called DHCP hands your device an IP address automatically.</p><p class="eg">Phones often use a random MAC per network for privacy.</p></div>
 <div class="card"><h3>Checksums</h3><p>Bits can get flipped by interference on the way. Each packet carries a <b>checksum</b>: a small number calculated from its contents. The receiver recalculates it; if they don't match, the packet was damaged and is thrown away or re-sent.</p><p class="eg">The simplest version is a parity bit: an extra bit that makes the count of 1s even.</p></div>
 <div class="card"><h3>Firewalls</h3><p>A firewall checks traffic coming in and out and blocks what isn't allowed. Your router and your operating system both have one.</p><p class="eg">More in the Security lesson.</p></div>
 </div>
-<details class="hood"><summary>Under the hood: what a 1 looks like on its way to you</summary><div><p>Inside a chip, a 1 is a higher voltage and a 0 is a lower one. In a fibre cable, they become changes in light. Over Wi-Fi, they become changes in a radio wave.</p><p>Every signal fades and picks up noise as it travels. Each router reads the bits and sends out a fresh, clean copy, so small errors don't pile up. Extra check bits help spot the ones that do go wrong. See <a href="electricity.html#r3">Electricity and switches</a> to add noise to a signal yourself.</p></div></details>
+<details class="hood"><summary>Under the hood: what a 1 looks like on its way to you</summary><div><p>Inside a chip, a 1 is a higher voltage and a 0 is a lower one. In a fiber cable, they become changes in light. Over Wi-Fi, they become changes in a radio wave.</p><p>Every signal fades and picks up noise as it travels. Each router reads the bits and sends out a fresh, clean copy, so small errors don't pile up. Extra check bits help spot the ones that do go wrong. See <a href="electricity.html#r3">Electricity and switches</a> to add noise to a signal yourself.</p></div></details>
 </div></section>
 
 <section class="band" id="quiz-sec"><div class="in">
@@ -214,7 +214,7 @@ window.PAGE={file:"12-networks.html",
 gl:[
  ["network","Network","Computers connected so they can share data.","A road system linking houses.","Your home Wi-Fi; the internet."],
  ["internet","Internet","The worldwide network of networks, all using the same rules (protocols).","All the world's roads joined up.","What your phone joins when you go online."],
- ["router","Router","A device that passes packets between networks and picks which way to send them.","A post sorting office.","The box from your internet provider."],
+ ["router","Router","A device that passes packets between networks and picks which way to send them.","A mail sorting center.","The box from your internet provider."],
  ["server","Server","A computer that waits for requests and answers them.","A shop counter waiting for customers.","The computer that sends you a web page."],
  ["client","Client","The device or app that makes the request.","The customer at the counter.","Your browser."],
  ["ip","IP address","A number that identifies a device on a network so data can reach it.","A home address.","192.168.1.20 (IPv4), 2001:db8::1 (IPv6)."],
@@ -223,11 +223,11 @@ gl:[
  ["tcp","TCP","Transmission Control Protocol. Makes sure every packet arrives, in order, re-sending lost ones.","Recorded delivery with a signature.","Web pages, email, file downloads."],
  ["udp","UDP","User Datagram Protocol. Sends packets with no checking. Faster but may lose some.","Shouting across a room.","Video calls, live games."],
  ["dns","DNS","Domain Name System. Turns names like example.com into IP addresses.","A phone book.","example.com → an IP address"],
- ["url","URL","Uniform Resource Locator. The full address of something on the web.","A full postal address down to the flat number.","https://shop.example.com/shoes?size=9"],
+ ["url","URL","Uniform Resource Locator. The full address of something on the web.","A full postal address down to the apartment number.","https://shop.example.com/shoes?size=9"],
  ["http","HTTP / HTTPS","The rules browsers and servers use to request and send web pages. HTTPS adds encryption.","Ordering at a counter, versus in a private booth.","GET /index.html → 200 OK"],
- ["port","Port","A number that says which program on a computer the data is for.","A flat number in an apartment building.","443 for HTTPS, 25 for passing email between mail servers."],
+ ["port","Port","A number that says which program on a computer the data is for.","An apartment number in a building.","443 for HTTPS, 25 for passing email between mail servers."],
  ["layer","Layer","One level of networking that handles one job and relies on the level below.","Letter, envelope, van, road.","Application, transport, internet, link."],
- ["bandwidth","Bandwidth","How much data can be sent per second.","How many lanes a motorway has.","100 Mbps broadband."],
+ ["bandwidth","Bandwidth","How much data can be sent per second.","How many lanes a highway has.","100 Mbps broadband."],
  ["latency","Latency","How long data takes to travel there and back. Also called ping.","How long the drive takes.","20 ms to a nearby server."]
 ],
 quiz:[
@@ -291,7 +291,7 @@ $("dnsGo").addEventListener("click",()=>{const n=$("dnsSel").value;const tld=n.s
 
 /* URL */
 const U=[["https://","u0","The scheme (protocol). Here, secure HTTP."],["shop.","u1","A subdomain: one section of the site, chosen by its owner."],["example.com","u2","The domain name: the part you register. DNS looks up the full name, shop.example.com. .com is the top-level domain."],["/shoes/red","u3","The path: which page or file on that server."],["?size=9","u4","The query: extra details sent to the server, here a filter for size 9."]];
-function url(i){P.url=i;$("urlParts").innerHTML=U.map((u,j)=>`<span class="${u[1]}${i===j?" h":""}" data-i="${j}" tabindex="0" role="button">${u[0]}</span>`).join("");$("urlMsg").textContent=i==null?"Tap a coloured part.":U[i][2]}
+function url(i){P.url=i;$("urlParts").innerHTML=U.map((u,j)=>`<span class="${u[1]}${i===j?" h":""}" data-i="${j}" tabindex="0" role="button">${u[0]}</span>`).join("");$("urlMsg").textContent=i==null?"Tap a colored part.":U[i][2]}
 $("urlParts").addEventListener("click",e=>{const s=e.target.closest("[data-i]");if(s)url(+s.dataset.i)});
 $("urlParts").addEventListener("keydown",e=>{const s=e.target.closest("[data-i]");if(s&&(e.key=="Enter"||e.key==" ")){e.preventDefault();url(+s.dataset.i)}});
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -167,7 +167,7 @@
 </div>
 <div class="panel">
 <label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" id="idK" style="width:24px;min-height:24px;flex:none"> Send the same label with every try</label>
-<div class="row" style="margin-top:12px"><button class="primary" id="idGo">Pay £20</button><button id="idR">Start over</button></div>
+<div class="row" style="margin-top:12px"><button class="primary" id="idGo">Pay $20</button><button id="idR">Start over</button></div>
 <ol id="idLog" style="margin-top:14px" aria-live="polite"></ol>
 <div class="big"><div><b id="idT"></b><span>taken from your card</span></div></div>
 <p class="msg" id="idMsg" style="margin-top:14px"></p>
@@ -228,9 +228,9 @@ gl:[
  ["queue","Message queue","A safe waiting line of jobs between two programs.","Order slips on a rail in a kitchen.","RabbitMQ, Amazon SQS."],
  ["event","Event","A short record that something happened, with the time.","A line in a diary.","\"Order 7 placed at 14:02.\""],
  ["kafka","Kafka","Free software that stores events in order, so that many programs can read them.","A ship's log that every officer can read, and nobody rubs out.","Used for payments, deliveries, sensors and website activity."],
- ["topic","Topic (in Kafka)","A named list of events of one kind. Nothing to do with the lessons of this course.","One labelled notebook on a shelf.","A topic called orders."],
+ ["topic","Topic (in Kafka)","A named list of events of one kind. Nothing to do with the lessons of this course.","One labeled notebook on a shelf.","A topic called orders."],
  ["micro","Microservice","A small program that does one job and talks to others over a network.","One stall in a food market, not a whole restaurant.","A service that only sends emails."],
- ["idem","Idempotency key","A label sent with a request, so that repeats of it are recognised and done only once.","A numbered cloakroom ticket: showing it twice doesn't get you two coats.","A random code attached to one payment."],
+ ["idem","Idempotency key","A label sent with a request, so that repeats of it are recognized and done only once.","A numbered cloakroom ticket: showing it twice doesn't get you two coats.","A random code attached to one payment."],
  ["token","Token","A signed note that proves who you are or what you may do, without your password.","A festival wristband.","What a site receives after you sign in with Google."]
 ],
 quiz:[
@@ -244,7 +244,7 @@ quiz:[
 ["What does an idempotency key do?",["Hides your card number","Makes the payment faster","Signs you in","Lets the server spot a repeat and not do it twice"],3,"The same label means the same payment, however often it's sent."],
 ["You use \"Sign in with Google\" on a shop's site. What does the shop get?",["Your Google password","All your emails","A signed note saying who you are","Nothing at all"],2,"You type the password only on Google's own page."],
 ["Which is a fair reason to stay with one big program?",["It can never crash","A small team can build and run it more simply","It needs no computer","It's always faster for millions of users"],1,"Many small programs bring extra work: networks, more places to look, more things to run."],
-["Code 429 means you've sent too many requests. What should your program do?",["Send them faster","Change its name","Give up for ever","Wait, then try again more slowly"],3,"That's a rate limit. Good programs wait a little longer after each refusal."]
+["Code 429 means you've sent too many requests. What should your program do?",["Send them faster","Change its name","Give up forever","Wait, then try again more slowly"],3,"That's a rate limit. Good programs wait a little longer after each refusal."]
 ]};
 </script>
 <script src="assets/site.js"></script>
@@ -259,7 +259,7 @@ const flow=(id,list,on)=>{$(id).innerHTML=list.map((f,j)=>`<div class="box${on.i
 const HF=[["Your phone","You"],["Shop","Takes orders"],["Payment","Charges the card"],["Warehouse","Packs the box"],["Email","Tells you"]];
 stepper("hStep",[
 {t:"You press <b>Buy</b>. Your phone sends a request to the shop's server.",on:[0,1]},
-{t:"The shop asks the payment company to take £40. That's an <b>API call</b>: ask, then wait for the answer.",on:[1,2]},
+{t:"The shop asks the payment company to take $40. That's an <b>API call</b>: ask, then wait for the answer.",on:[1,2]},
 {t:"The payment company says yes. If your bank takes longer, it sends the news later, by <b>webhook</b>.",on:[2,1]},
 {t:"The shop writes down \"order paid\". Both the warehouse and the email service need to know. That's an <b>event</b>.",on:[1,3,4]},
 {t:"The email service is busy, so your message waits in a <b>queue</b>. The shop doesn't wait. It already told you \"Thank you\".",on:[4]},
@@ -300,7 +300,7 @@ $("quS").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
 $("quR").addEventListener("click",()=>{P.qu=fresh();qu()});
 
 /* kafka */
-const EV=["Order placed","Payment taken","Order placed","Parcel sent","Payment refused","Order placed","Payment taken","Parcel sent"];
+const EV=["Order placed","Payment taken","Order placed","Package sent","Payment refused","Order placed","Payment taken","Package sent"];
 const kf0=()=>({n:4,r:[["Warehouse",4],["Email",2]],msg:"Warehouse has read everything. Email is two events behind, and that's fine."});
 function kf(){const k=P.kf,at=i=>k.r.filter(r=>r[1]==i+1).map(r=>r[0]);
  $("kfLog").innerHTML=Array.from({length:k.n},(_,i)=>`<div class="ev"><b>${i+1}</b>${EV[i%EV.length]}<br><span class="muted" style="font-size:13px">${at(i).length?"Read up to here: "+at(i).join(", "):""}</span></div>`).join("");
@@ -321,12 +321,12 @@ btns("miBtns",MI.map(m=>m[0]),mi);
 
 /* retry */
 const id0=()=>({t:0,c:0,l:[]});
-function idm(){const s=P.id,k=$("idK").checked;$("idT").textContent="£"+s.c;$("idLog").innerHTML=s.l.map(x=>`<li>${x}</li>`).join("")||"<li>Nothing sent yet.</li>";$("idGo").textContent=s.t==0?"Pay £20":"Try again";$("idGo").disabled=s.t>=3;
- $("idMsg").innerHTML=s.t==0?"":s.t==1?"The screen says \"Something went wrong\". Your money has gone, but the shop doesn't know. Try again.":k?`<span class="ok">Paid once.</span> The label matched, so the repeat was harmless.`:`<span class="no">Paid ${s.c/20} times for one order.</span> Tick the box and see the difference.`}
+function idm(){const s=P.id,k=$("idK").checked;$("idT").textContent="$"+s.c;$("idLog").innerHTML=s.l.map(x=>`<li>${x}</li>`).join("")||"<li>Nothing sent yet.</li>";$("idGo").textContent=s.t==0?"Pay $20":"Try again";$("idGo").disabled=s.t>=3;
+ $("idMsg").innerHTML=s.t==0?"":s.t==1?"The screen says \"Something went wrong\". Your money has gone, but the shop doesn't know. Try again.":k?`<span class="ok">Paid once.</span> The label matched, so the repeat was harmless.`:`<span class="no">Paid ${s.c/20} times for one order.</span> Check the box and see the difference.`}
 $("idGo").addEventListener("click",()=>{const s=P.id,k=$("idK").checked,L=k?" with label <code>7f3a</code>":"";s.t++;
- if(s.t==1){s.c=20;s.l.push(`The shop sends "pay £20"${L}. The card is charged, but <b>the reply gets lost</b>.`)}
- else if(k)s.l.push(`The shop sends "pay £20"${L}. "I've seen 7f3a. Here's the first result: <b>paid</b>."`);
- else{s.c+=20;s.l.push(`The shop sends "pay £20". It looks like a new payment, so <b>the card is charged again</b>.`)}idm()});
+ if(s.t==1){s.c=20;s.l.push(`The shop sends "pay $20"${L}. The card is charged, but <b>the reply gets lost</b>.`)}
+ else if(k)s.l.push(`The shop sends "pay $20"${L}. "I've seen 7f3a. Here's the first result: <b>paid</b>."`);
+ else{s.c+=20;s.l.push(`The shop sends "pay $20". It looks like a new payment, so <b>the card is charged again</b>.`)}idm()});
 $("idR").addEventListener("click",()=>{P.id=id0();idm()});$("idK").addEventListener("change",()=>{P.idk=$("idK").checked;P.id=id0();idm()});
 
 /* sign in */
@@ -342,7 +342,7 @@ stepper("siStep",[
 /* which tool */
 const T=["API call","Webhook","Message queue","Event stream"];
 const G=[["A travel site needs the price of one flight, right now, to show on the screen.",0,"It needs an answer straight away, so it asks and waits."],
-["A parcel company wants to tell a shop the moment a box is delivered.",1,"The news starts on the parcel company's side, and the shop only needs to hear it once."],
+["A package company wants to tell a shop the moment a box is delivered.",1,"The news starts on the package company's side, and the shop only needs to hear it once."],
 ["Users upload thousands of videos. Each must be shrunk once, by whichever computer is free.",2,"Each job is done once and can wait in line."],
 ["Every ride event must reach the map, the billing, the safety and the reports programs.",3,"Many readers need the same events, each at its own pace."],
 ["A new team wants to study the last 30 days of clicks that other teams already used.",3,"The stream still has them, if it was set to keep 30 days."],

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maps and location</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how your phone knows where you are, and how digital maps work. You stretch Greenland, lay layers on top of each other, find yourself with satellites, search a map quickly and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+#laD label{display:flex}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="world">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Maps and location</h1>
+<p>A blue dot on a map. Behind it are satellites at a height of 20,000 kilometers, clocks that have to allow for Einstein, and a map in billions of small squares.</p>
+<p>In this lesson, you'll find out how it all fits together. You'll also see what the dot gives away about you.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#coord">Two numbers</a><a href="#flat">Every map lies</a><a href="#layers">Layer on layer</a><a href="#kinds">Dots or lines?</a><a href="#gps">Where am I?</a><a href="#einstein">Einstein in your pocket</a><a href="#near">What's nearby?</a><a href="#code">Calculate it</a><a href="#trace">What it gives away</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="coord"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Two numbers for every place on earth</h2>
+<div class="two">
+<div>
+<p><a class="term" href="#words" data-g="lat">Latitude</a> tells you how far north or south you are: 0 at the equator, 90 at the pole. <a class="term" href="#words" data-g="lon">Longitude</a> tells you how far east or west of Greenwich in London. How exact do you need to be?</p>
+<div class="ctl"><label>Digits after the point: <span id="coV"></span><input type="range" id="coR" min="0" max="7"></label></div>
+<p class="msg" id="coM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="coD" viewBox="0 0 340 260" role="img" aria-label="A globe with lines of latitude and longitude"></svg><p style="margin:12px 0 0">A classic mistake: some programs want the latitude first, others the longitude. If they're swapped, London ends up in the sea off East Africa.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="flat"><div class="in">
+<h2>You can't flatten an orange</h2>
+<div class="two">
+<div>
+<p>The earth is round, and a map is flat. Something always gets distorted. Most maps on the web use the <a class="term" href="#words" data-g="merc">Mercator projection</a> from 1569: angles are right, but sizes aren't. Move Greenland to the south.</p>
+<div class="ctl"><label>Its middle lies at: <span id="flV"></span><input type="range" id="flR" min="0" max="72" step="2"></label></div>
+<p class="msg" id="flM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="flD" viewBox="0 0 340 340" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="layers"><div class="in">
+<h2>A map is a pile of layers</h2>
+<div class="two">
+<div>
+<p>In a <a class="term" href="#words" data-g="gis">geographic information system</a> (GIS), each kind of thing has its own layer. Only when you lay them on top of each other do you get answers. <b>Your task:</b> where could a new playground go? It should be far from the river, on free land, and close to homes.</p>
+<div class="ctl" id="laD"></div>
+<p class="msg" id="laM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="laX" viewBox="0 0 340 300" role="group" aria-label="A town map with six possible places"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="kinds"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Two ways to store a map</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="raster">raster</a> is a grid of squares, like a photo. A <a class="term" href="#words" data-g="vector">vector</a> map stores points, lines and areas, together with facts about them. Which suits what?</p>
+<p class="stepno" id="kiN"></p><p id="kiQ" style="font-weight:700"></p><div class="opts2" id="kiO"></div><p class="msg" id="kiM" aria-live="polite" style="margin-top:14px"></p><div class="row"><button type="button" class="primary" id="kiX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Zooming with tiles</b></p><p>Web maps are cut into square tiles. With each level of zoom, every tile becomes four. Your phone fetches only the ones you're looking at.</p><div class="ctl"><label>Zoom: <span id="tiV"></span><input type="range" id="tiR" min="0" max="20"></label></div><p class="msg" id="tiM" aria-live="polite" style="margin-bottom:0"></p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="gps"><div class="in">
+<h2>Find yourself with satellites</h2>
+<div class="two">
+<div>
+<p>Each satellite calls out: "It's now exactly this time, and I'm here." Your phone only listens. From the delay, it works out the distance. From one satellite, you know a circle that you must be on. (In space, it's a sphere.)</p>
+<div class="row" id="gpB"></div>
+<div class="ctl"><label>Your phone's clock is wrong by: <span id="gpV"></span><input type="range" id="gpR" min="-10" max="10"></label></div>
+<p class="msg" id="gpM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="gpD" viewBox="0 0 340 320" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">Your phone has no atomic clock. So it needs a <b>fourth</b> satellite: with it, it can work out its own clock error as well. Besides the American GPS, there's Galileo from Europe, GLONASS from Russia and BeiDou from China. Most phones use several of them.</p>
+</div></section>
+
+<section class="band" id="einstein"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Clocks run faster up there</h2>
+<div class="two">
+<div>
+<p>According to Einstein, a fast clock runs slower: 7 millionths of a second a day here. But a clock far from the earth's gravity runs faster: 45 millionths. So together, the satellite clocks gain <b>38 millionths of a second a day</b>. What if nobody had thought of this?</p>
+<div class="ctl"><label>Time without correction: <span id="eiV"></span><input type="range" id="eiR" min="0" max="7"></label></div>
+<p class="msg" id="eiM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>What else gets in the way</b></p><ul style="margin-bottom:0"><li><b>High buildings:</b> the signal bounces off walls and takes a detour.</li><li><b>Indoors:</b> it's hardly ever strong enough. Then Wi-Fi and phone masts help out.</li><li><b>Air:</b> the upper atmosphere slows the signal down. A second frequency helps.</li><li><b>Jamming and faking:</b> the signal is very weak, so it's easy to disturb. Ships and airplanes need a second way to find their position.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band pale" id="near"><div class="in">
+<h2>"Cafés near me", from millions</h2>
+<div class="two">
+<div>
+<p>To find the nearest cafés, you could work out the distance to every one in the world. It's faster with a <a class="term" href="#words" data-g="sidx">spatial index</a>: the map is divided into boxes, and you look only in your own box and those around it. Tap the map.</p>
+<div class="ctl"><label>Boxes per side: <span id="neV"></span><input type="range" id="neR" min="1" max="20"></label></div>
+<p class="msg" id="neM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="neD" viewBox="0 0 340 340" role="img" style="cursor:pointer;touch-action:manipulation"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="code"><div class="in">
+<h2>How far is it as the crow flies?</h2>
+<p>On a sphere, you can't simply use a ruler. This formula is called "haversine". Run it, and then change the places.</p>
+<div id="pyM"></div>
+</div></section>
+
+<section class="band pale" id="trace"><div class="in">
+<h2>Your dot tells a story</h2>
+<div class="two">
+<div>
+<p>Here's a week of positions, without a name. Tap a place. What do you learn about this person?</p>
+<div class="row" id="trB"></div>
+<p class="msg" id="trM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>What you can do</b></p><ul style="margin-bottom:0"><li>Allow an app your location only while you're using it, or not at all.</li><li>Many phones can give an app a <b>rough</b> location only. For the weather, that's enough.</li><li>Photos often contain the place where they were taken. Remove it before you post them.</li><li>Look now and then at who you're sharing your location with.</li></ul></div>
+</div>
+<p style="margin-top:16px">How the route itself is found, you can see in the lesson Graph theory. And if you'd like to help with a map: <b>OpenStreetMap</b> is a free map of the world that anybody can work on.</p>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: Penn State University on the clocks of GPS satellites. The town, the cafés and the week of positions are invented. The satellite picture is flat and not to scale.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"maps.html",
+gl:[
+["lat","Latitude","How far north or south, from 0 to 90 degrees.","The rungs of a ladder.","London: 51.5 north"],
+["lon","Longitude","How far east or west of Greenwich, from 0 to 180 degrees.","The segments of an orange.","New York: 74 west"],
+["merc","Mercator projection","A flat map with the right angles but the wrong sizes.","Flattening an orange peel until it tears.","Most web maps"],
+["gis","GIS","A program that stores and compares things by their place.","Transparent sheets on top of each other.","QGIS (free), ArcGIS"],
+["raster","Raster","A map made of small squares, each with a value.","A mosaic.","Aerial photo, height, rain"],
+["vector","Vector data","Points, lines and areas, with facts about them.","A drawing with labels.","Road: \"High Street, 30 mph\""],
+["tril","Trilateration","Finding a place from several distances.","\"I'm 3 km from the church and 5 km from the station.\"","GPS"],
+["sidx","Spatial index","A way of sorting that makes it quick to find things nearby.","The grid squares in a street atlas.","Quadtree, R-tree, geohash"]
+],
+quiz:[
+["What does your phone send to the GPS satellites?",["Its name","Nothing at all, it only listens","Your position","A photo"],1,"It's the apps that pass your position on, not GPS."],
+["Why does Greenland look as big as Africa on many maps?",["It is that big","The Mercator projection stretches everything near the poles","It's a printing error","For political reasons"],1,"Really, Africa is about 14 times as large."],
+["Why do you need a fourth satellite?",["As a spare","To work out the error of your own clock","For the colors","For the height of the satellites"],1,"Three for the place, and one for the time."],
+["What's a GIS?",["A type of satellite","A program that stores and compares things by their place, in layers","A phone","A road sign"],1,"The answers come from laying the layers over each other."],
+["What's a raster good for?",["Street names","Values that change everywhere, such as height or rain","Phone numbers","Opening times"],1,"Things with clear edges and facts are better as vectors."],
+["How does an app find cafés near you so quickly?",["It asks all of them","It looks only in the boxes around you","It guesses","It phones them"],1,"This is a spatial index."],
+["What if nobody corrected the satellite clocks for Einstein's effects?",["Nothing","The error would grow by about 11 km a day","The satellites would fall","The phone would explode"],1,"38 millionths of a second, times the speed of light."],
+["Someone has positions without names for a month. Is that harmless?",["Yes, there's no name","No: home and work are usually enough to find out who it is","Yes, after a week","Only at night"],1,"Where you sleep and where you work, almost nobody else has both the same."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+function co(){const k=+$("coR").value,la=51.5007292,lo=-.1246254,m=111320/10**k;$("coV").textContent=k;$("coM").innerHTML=`<span style="font:600 17px var(--mono)">${la.toFixed(k)}, ${lo.toFixed(k).replace("-","−")}</span><br>One step in the last digit is about <b>${m>=1000?Math.round(m/1000)+" km":m>=1?(m>=10?Math.round(m):m.toFixed(1))+" m":m>=.1?Math.round(m*100)+" cm":(m*100).toFixed(0)+" cm"}</b> from north to south. ${["A region.","A town.","A village.","A street.","A house: you've found Big Ben.","A person.","A flagstone. Phones can't really do this.","Pointless for a phone. More digits don't make it more exact."][k]}`}$("coR").addEventListener("input",co);$("coD").innerHTML=(()=>{let s='<circle cx="170" cy="130" r="105" fill="var(--g)" stroke="currentColor" stroke-width="2"/>';[-60,-30,0,30,60].forEach(a=>{const y=130-105*Math.sin(a*Math.PI/180),r=105*Math.cos(a*Math.PI/180);s+=`<path d="M${170-r} ${y}H${170+r}" stroke="${a?"currentColor":"var(--bad)"}" stroke-width="${a?1.2:4}"/>`});[30,60].forEach(a=>{s+=`<ellipse cx="170" cy="130" rx="${105*Math.sin(a*Math.PI/180)}" ry="105" fill="none" stroke="currentColor" stroke-width="1.2"/>`});return s+'<path d="M170 25V235" stroke="var(--blue)" stroke-width="4"/><text x="282" y="135" font-size="14">equator</text><text x="170" y="16" font-size="14" text-anchor="middle">Greenwich</text>'})();
+const GR=[[-10,-11],[-3,-12.5],[6,-12],[11,-8],[9,-2],[5,3],[1,7],[-2,12],[-5,9],[-7,2],[-9,-4]],my=l=>Math.log(Math.tan(Math.PI/4+l*Math.PI/360))*180/Math.PI;function fl(){const c=+$("flR").value,k=1/Math.cos(c*Math.PI/180),S=1.45,Y=l=>284-my(l)*S,P=GR.map(([x,y])=>{const l=Math.min(84,c-y),xx=x/Math.cos(l*Math.PI/180)*.95;return(238+xx*S).toFixed(1)+","+Y(l).toFixed(1)});$("flV").textContent=c+"° north";$("flD").innerHTML=`<rect x="1" y="1" width="338" height="338" fill="var(--pale)"/>`+[0,30,60,75].map(l=>`<path d="M0 ${Y(l)}H340" stroke="currentColor" opacity=".35"/><text x="132" y="${Y(l)-5}" font-size="13">${l}°</text>`).join("")+`<path d="M${36+-6*S} ${Y(35)}L${36+10*S} ${Y(37)}L${36+11*S} ${Y(33)}L${36+20*S} ${Y(31)}L${36+32*S} ${Y(31)}L${36+37*S} ${Y(22)}L${36+43*S} ${Y(12)}L${36+51*S} ${Y(11)}L${36+40*S} ${Y(-3)}L${36+40*S} ${Y(-15)}L${36+33*S} ${Y(-25)}L${36+27*S} ${Y(-34)}L${36+18*S} ${Y(-34)}L${36+12*S} ${Y(-17)}L${36+13*S} ${Y(-6)}L${36+9*S} ${Y(3)}L${36+5*S} ${Y(6)}L${36+-8*S} ${Y(4)}L${36+-17*S} ${Y(14)}L${36+-16*S} ${Y(24)}L${36+-10*S} ${Y(31)}Z" fill="var(--g)" stroke="currentColor"/><text x="${36+16*S}" y="${Y(12)}" font-size="14" text-anchor="middle">Africa</text><polygon points="${P.join(" ")}" fill="var(--good)" stroke="currentColor"/>`;$("flD").setAttribute("aria-label",`Greenland at ${c} degrees, drawn ${(k*k).toFixed(1)} times as large as at the equator`);$("flM").innerHTML=`Here, everything is drawn about <b>${(k*k).toFixed(1)} times</b> as large as at the equator. `+(c>=70?"This is where Greenland really lies. It looks as large as Africa.":c<=10?"Now you see its real size next to Africa: Africa is about 14 times as large.":"")}$("flR").addEventListener("input",fl);
+const LN=["River","Free land","Homes"],SP=[[60,60],[250,70],[150,150],[285,185],[70,240],[205,250]],SPO=[["It's right by the river. With small children, that's dangerous."],["It isn't free: something has already been built there."],["It's right by the river."],["ok"],["It's free and dry, but nobody lives nearby."],["It isn't free land."]];$("laD").innerHTML=LN.map((l,i)=>`<label class="sw"><input type="checkbox" id="la${i}"> ${l}</label>`).join("");let lp=-1;function la(){const o=[0,1,2].map(i=>$("la"+i).checked);let s='<rect x="0" y="0" width="340" height="300" rx="8" fill="var(--pale)"/>';if(o[1])s+=[[20,20,90,80],[245,145,85,85],[25,200,90,85],[120,115,60,60]].map(r=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="var(--g)" stroke="currentColor" stroke-dasharray="4 4"/>`).join("");if(o[0])s+='<path d="M40 0C50 90 130 100 160 170S190 250 160 300" fill="none" stroke="var(--blue)" stroke-width="20"/>';if(o[2])s+=[[215,20],[300,30],[225,110],[290,110],[215,190],[230,215],[310,245],[265,250],[90,20],[190,60],[110,60]].map(([x,y])=>`<path d="M${x} ${y+9}v-9l9-8 9 8v9z" fill="var(--ink)"/>`).join("");s+=SP.map(([x,y],i)=>`<g data-i="${i}" role="button" tabindex="0" aria-label="Place ${i+1}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="22" fill="transparent"/><circle cx="${x}" cy="${y}" r="15" fill="${i==lp?(SPO[i][0]=="ok"?"var(--good)":"var(--bad)"):"var(--card)"}" stroke="currentColor" stroke-width="2"/><text x="${x}" y="${y+5}" font-size="15" text-anchor="middle" ${i==lp?'style="fill:var(--card)"':""}>${i+1}</text></g>`).join("");$("laX").innerHTML=s;[...$("laX").querySelectorAll("g")].forEach(g=>{const f=()=>{lp=+g.dataset.i;la();$("laX").querySelector(`g[data-i="${lp}"]`).focus()};g.addEventListener("click",f);g.addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();f()}})});$("laM").innerHTML=lp<0?"Switch the layers on, then tap a place on the map.":SPO[lp][0]=="ok"?'<span class="ok">Place 4 is right.</span> Free, dry, and homes are close by. No single layer could have told you.':`<b>Place ${lp+1}: not quite.</b> ${SPO[lp][0]}`}[0,1,2].forEach(i=>$("la"+i).addEventListener("change",()=>{lp=-1;la()}));
+cases("ki",[["The height of the land above the sea",["Raster","Vector"],0,"There's a value everywhere, and it changes bit by bit. So one number for each square."],["Bus stops with names and schedules",["Raster","Vector"],1,"Single points with facts."],["A satellite picture of a forest",["Raster","Vector"],0,"A picture made of dots."],["Borders between countries",["Raster","Vector"],1,"Clear lines, which should stay sharp when you zoom in."]],"Data","Is there a value at every place, or are there single things with edges?");
+function ti(){const z=+$("tiR").value,n=4**z,m=40075/2**z;$("tiV").textContent=z;$("tiM").innerHTML=`<b>${n>=1e12?(n/1e12).toFixed(1)+" trillion":n>=1e9?(n/1e9).toFixed(0)+" billion":n>=1e6?(n/1e6).toFixed(0)+" million":n.toLocaleString("en-US")}</b> tile${n>1?"s":""} for the whole world. At the equator, one is ${m>=10?Math.round(m).toLocaleString("en-US")+" km":m>=1?m.toFixed(1)+" km":Math.round(m*1000)+" m"} wide. ${z==0?"The whole world on one tile.":z==10?"A large city.":z==15?"A few streets.":z==20?"A house. That's why nobody draws all of them in advance.":""}`}$("tiR").addEventListener("input",ti);
+const ST=[[60,60],[290,80],[150,285]],ME=[185,165];let gn=1;function gp(){on("gpB",gn-1);const e=+$("gpR").value,o=ST.slice(0,gn).map(([x,y])=>[x,y,Math.hypot(x-ME[0],y-ME[1])+e*3]);$("gpV").textContent=e?(e>0?"+":"−")+Math.abs(e)*10+" billionths of a second":"nothing";$("gpD").innerHTML=o.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="var(--blue)" stroke-width="3"/>`).join("")+o.map(([x,y])=>`<rect x="${x-9}" y="${y-9}" width="18" height="18" fill="var(--hi)" stroke="currentColor" stroke-width="2"/><path d="M${x-22} ${y}h12M${x+10} ${y}h12" stroke="currentColor" stroke-width="6"/>`).join("")+`<circle cx="${ME[0]}" cy="${ME[1]}" r="7" fill="var(--bad)" stroke="var(--card)" stroke-width="2"/>`;$("gpD").setAttribute("aria-label",`${gn} satellite${gn>1?"s":""}, clock error ${e*10}`);$("gpM").innerHTML=gn==1?"<b>One satellite:</b> you could be anywhere on the circle.":gn==2?"<b>Two satellites:</b> only the two places where the circles cross are left.":e==0?'<span class="ok"><b>Three satellites:</b> one single point. There you are!</span>':`<span class="no">The three circles don't meet in one point any more.</span> ${Math.abs(e)*10} billionths of a second are already about ${Math.abs(e)*3} meters. But this very gap shows the phone that its clock is wrong. It shifts the clock until everything fits.`}btns("gpB",["1 satellite","2 satellites","3 satellites"],i=>{gn=i+1;gp()});$("gpR").addEventListener("input",()=>{if(gn<3)gn=3;gp()});
+const EI=[[1,"1 minute"],[10,"10 minutes"],[60,"1 hour"],[360,"6 hours"],[1440,"1 day"],[4320,"3 days"],[10080,"1 week"],[43200,"30 days"]];function ei(){const[m,t]=EI[+$("eiR").value],d=38e-6*m/1440*299792.458;$("eiV").textContent=t;$("eiM").innerHTML=`The distances would be wrong by about <b>${d<1?Math.round(d*1000)+" meters":d.toFixed(d<100?1:0)+" km"}</b>. ${m==1440?"So the clocks are set a tiny bit slower before the launch.":""}`}$("eiR").addEventListener("input",ei);
+const CF=(()=>{let s=21;const r=()=>(s=s*16807%2147483647)/2147483647;return[...Array(400)].map(()=>{const c=r()<.5;return c?[170+(r()+r()-1)*120,170+(r()+r()-1)*120]:[8+r()*324,8+r()*324]})})();let np=[105,262];function ne(){const g=+$("neR").value,s=340/g,cx=Math.min(g-1,Math.floor(np[0]/s)),cy=Math.min(g-1,Math.floor(np[1]/s)),D=p=>Math.hypot(p[0]-np[0],p[1]-np[1]);let k=0,inb;do{k++;inb=CF.filter(p=>Math.abs(Math.min(g-1,Math.floor(p[0]/s))-cx)<=k&&Math.abs(Math.min(g-1,Math.floor(p[1]/s))-cy)<=k)}while(!inb.length&&k<g);const near=[...inb].sort((a,b)=>D(a)-D(b))[0],real=[...CF].sort((a,b)=>D(a)-D(b))[0],x0=Math.max(0,cx-k)*s,y0=Math.max(0,cy-k)*s,x1=Math.min(g,cx+k+1)*s,y1=Math.min(g,cy+k+1)*s;$("neV").textContent=g;$("neD").innerHTML=`<rect width="340" height="340" fill="var(--pale)"/><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}" fill="var(--g)"/>`+[...Array(g+1)].map((_,i)=>`<path d="M${i*s} 0V340M0 ${i*s}H340" stroke="var(--line)" stroke-width="1.5"/>`).join("")+CF.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${p==near?7:3}" fill="${p==near?"var(--good)":"var(--ink)"}"/>`).join("")+`<circle cx="${np[0]}" cy="${np[1]}" r="8" fill="var(--bad)" stroke="var(--card)" stroke-width="2"/>`;$("neD").setAttribute("aria-label",`${inb.length} of 400 cafés checked`);$("neM").innerHTML=`Checked: <b>${inb.length} of 400</b> cafés. The nearest is green. `+(near!=real?'<span class="no">But there\'s a nearer one just outside the boxes!</span> With such small boxes, you\'d have to look one ring further.':g==1?"Without boxes, you have to look at all of them.":g>14?"Finer still doesn't help much: most boxes are empty.":"")}$("neR").addEventListener("input",ne);$("neD").addEventListener("click",e=>{const b=$("neD").getBoundingClientRect();np=[(e.clientX-b.left)/b.width*340,(e.clientY-b.top)/b.height*340];ne()});
+const TR=[["At night, every night","The home. This alone is often enough to find the name on the doorbell."],["Mon to Fri, 9 to 5","The place of work. Home and work together fit almost nobody else."],["Tuesday, 2 p.m., a clinic","Something about their health. The kind of clinic is on the map."],["Sunday, 10 a.m.","Perhaps a church, perhaps a soccer field: beliefs or hobbies."],["Friday to Saturday, a strange address","A friend, or more? And the home was empty that night, which would interest burglars too."]];btns("trB",TR.map(t=>t[0]),i=>{on("trB",i);$("trM").textContent=TR[i][1]});
+PY.mount($("pyM"),{rows:16,code:`import math
+
+def distance(lat1, lon1, lat2, lon2):
+    r = 6371    # radius of the earth in km
+    a = math.radians(lat2 - lat1)
+    b = math.radians(lon2 - lon1)
+    h = math.sin(a / 2) ** 2 + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(b / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(h))
+
+london = [51.5, -0.13]
+new_york = [40.7, -74.0]
+km = distance(london[0], london[1], new_york[0], new_york[1])
+print("London to New York:", round(km), "km")`});
+SITE.boot(()=>{$("coR").value=4;co();$("flR").value=72;fl();la();$("tiR").value=10;ti();$("gpR").value=0;gn=1;gp();$("eiR").value=4;ei();$("neR").value=8;ne();$("trB").children[0].click()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

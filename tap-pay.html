@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -35,7 +35,7 @@
 <div>
 <div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>What happens when you tap Pay</h1>
-<p>You tap <b>Pay £24</b> for a pizza, and a few seconds later it says "Thank you". In that short time, the tap goes through almost everything in this course: switches, the operating system, encryption, the network, servers, databases and banks.</p>
+<p>You tap <b>Pay $24</b> for a pizza, and a few seconds later it says "Thank you". In that short time, the tap goes through almost everything in this course: switches, the operating system, encryption, the network, servers, databases and banks.</p>
 <p>This page follows that one tap all the way there and back. If you can tell this story, you understand how a computer system fits together. First, look at the same tap through four different pairs of eyes.</p>
 </div>
 <div class="stage">
@@ -75,7 +75,7 @@
 <li><b>The <a class="term" href="#words" data-g="netw">card network</a></b>, such as Visa or Mastercard, carries messages between banks.</li>
 <li><b><a class="term" href="#words" data-g="issuer">Your bank</a></b> gave you the card. Only your bank can say yes or no.</li>
 </ul>
-<p>"Approved" doesn't mean that the money has moved. The bank has <a class="term" href="#words" data-g="auth">authorised</a> the payment and put a <a class="term" href="#words" data-g="hold">hold</a> on the amount. The money itself moves later, in a step called <a class="term" href="#words" data-g="settle">settlement</a>.</p>
+<p>"Approved" doesn't mean that the money has moved. The bank has <a class="term" href="#words" data-g="auth">authorized</a> the payment and put a <a class="term" href="#words" data-g="hold">hold</a> on the amount. The money itself moves later, in a step called <a class="term" href="#words" data-g="settle">settlement</a>.</p>
 </div>
 <div class="panel">
 <div class="row" id="moB"></div>
@@ -128,8 +128,8 @@
 <div class="cards">
 <div class="card"><h3>Booking a doctor</h3><p>The app asks for 10:30. The server checks that it's free, saves it all-or-nothing, tells the clinic, and replies.</p><p class="eg">The fault to plan for: two people choose 10:30 at once.</p></div>
 <div class="card"><h3>A health insurance claim</h3><p>The clinic sends a claim. The insurer checks it, records it, and sends back what it will pay.</p><p class="eg">The fault to plan for: the same claim arrives twice.</p></div>
-<div class="card"><h3>Sending a message</h3><p>Your phone encrypts it, a server stores it until the other phone is online, and then the ticks change.</p><p class="eg">The fault to plan for: the other phone is off for a week.</p></div>
-<div class="card"><h3>Unlocking a hired bike</h3><p>The app asks, the server checks your account, and the bike's lock gets a message over the mobile network.</p><p class="eg">The fault to plan for: you're charged, but the lock never opens.</p></div>
+<div class="card"><h3>Sending a message</h3><p>Your phone encrypts it, a server stores it until the other phone is online, and then the check marks change.</p><p class="eg">The fault to plan for: the other phone is off for a week.</p></div>
+<div class="card"><h3>Unlocking a rented bike</h3><p>The app asks, the server checks your account, and the bike's lock gets a message over the mobile network.</p><p class="eg">The fault to plan for: you're charged, but the lock never opens.</p></div>
 </div>
 </div></section>
 
@@ -139,7 +139,7 @@
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-<p class="src">Sources: <a href="https://stripe.com/en-pt/resources/more/card-authorization-explained">Stripe, card authorisation</a>; <a href="https://stripe.com/resources/more/payment-settlement-explained-how-it-works-and-how-long-it-takes">Stripe, settlement</a>; <a href="https://support.apple.com/en-us/101554">Apple, Apple Pay security and privacy</a>; <a href="https://support.apple.com/guide/security/payment-authorization-with-apple-pay-secc1f57e189/web">Apple, payment authorisation</a>; <a href="https://docs.stripe.com/api/idempotent_requests">Stripe, idempotent requests</a>. The pizza shop is made up, and its steps are a typical design, not a record of one real app.</p>
+<p class="src">Sources: <a href="https://stripe.com/en-pt/resources/more/card-authorization-explained">Stripe, card authorization</a>; <a href="https://stripe.com/resources/more/payment-settlement-explained-how-it-works-and-how-long-it-takes">Stripe, settlement</a>; <a href="https://support.apple.com/en-us/101554">Apple, Apple Pay security and privacy</a>; <a href="https://support.apple.com/guide/security/payment-authorization-with-apple-pay-secc1f57e189/web">Apple, payment authorization</a>; <a href="https://docs.stripe.com/api/idempotent_requests">Stripe, idempotent requests</a>. The pizza shop is made up, and its steps are a typical design, not a record of one real app.</p>
 </div></section>
 
 <footer class="band" id="siteFooter"></footer>
@@ -149,25 +149,25 @@ window.PAGE={file:"tap-pay.html",
 gl:[
  ["front","Front end and back end","The front end is the part you see and touch. The back end is the shop's servers and database.","A restaurant's dining room and its kitchen.","The pizza app is the front end."],
  ["proc","Payment company","A company that takes card payments for shops. Also called a payment processor.","A courier who carries the request to the banks.","Stripe, Adyen, Worldpay."],
- ["netw","Card network","The company that carries messages between the shop's bank and yours.","A postal sorting office between banks.","Visa, Mastercard."],
+ ["netw","Card network","The company that carries messages between the shop's bank and yours.","A mail sorting center between banks.","Visa, Mastercard."],
  ["issuer","Issuer","The bank that gave you your card. It decides yes or no.","The person holding your wallet.","The bank whose name is on your card."],
- ["auth","Authorisation","The bank's answer that a payment is allowed.","A nod from the bank.","\"Approved\" on the card machine."],
- ["hold","Hold","Money set aside for a payment that hasn't moved yet.","A \"reserved\" sign on a table.","A hotel holds £100 on your card when you arrive."],
- ["settle","Settlement","The step when the money really moves between the banks. It often takes one to three working days.","Paying off the bar tab at the end of the night.","\"Pending\" turns into a normal line on your statement."],
+ ["auth","Authorization","The bank's answer that a payment is allowed.","A nod from the bank.","\"Approved\" on the card machine."],
+ ["hold","Hold","Money set aside for a payment that hasn't moved yet.","A \"reserved\" sign on a table.","A hotel holds $100 on your card when you arrive."],
+ ["settle","Settlement","The step when the money really moves between the banks. It often takes one to three business days.","Paying off the bar tab at the end of the night.","\"Pending\" turns into a normal line on your statement."],
  ["dan","Device number","A stand-in for your card number that belongs to one phone or watch. Apple calls it a Device Account Number.","A coat-check ticket, not the coat.","Used by Apple Pay."],
  ["once","One-time code","A code made for a single payment. It's no use for the next one.","A train ticket that's punched as you board.","Sent with each phone payment."],
  ["trans","Transaction","A group of database changes that all happen, or none do.","A swap: both hands let go together, or neither does.","\"Order 7 paid\" and \"stock down by one\" saved together."],
  ["idem","Idempotency key","A label that lets a server spot a repeated request and do it only once.","A numbered cloakroom ticket.","Stops a double tap from charging you twice."]
 ],
 quiz:[
-["What does your bank do in the few seconds after you tap Pay?",["Sends cash to the shop","Prints a receipt","Checks the card and the money, then says yes or no","Changes your PIN"],2,"This is authorisation. The money moves later."],
-["Your bank app shows the payment as \"pending\". What does that mean?",["The amount is held, but hasn't moved yet","It failed","You paid twice","The shop closed"],0,"Settlement often takes one to three working days."],
+["What does your bank do in the few seconds after you tap Pay?",["Sends cash to the shop","Prints a receipt","Checks the card and the money, then says yes or no","Changes your PIN"],2,"This is authorization. The money moves later."],
+["Your bank app shows the payment as \"pending\". What does that mean?",["The amount is held, but hasn't moved yet","It failed","You paid twice","The shop closed"],0,"Settlement often takes one to three business days."],
 ["Why does the server look up the price itself, when the app already sent one?",["Phones can't store numbers","Someone could change what the app sends","It's faster","To use more electricity"],1,"Never trust data from the user's device. This is one of the most important rules in security."],
-["You double-tap Pay. What stops you being charged twice in a well-built app?",["Luck","The screen is too slow","The bank always guesses","Both requests carry the same label, so the second is recognised"],3,"That label is the idempotency key from the How apps talk lesson. Switching the button off after the first tap helps too."],
+["You double-tap Pay. What stops you being charged twice in a well-built app?",["Luck","The screen is too slow","The bank always guesses","Both requests carry the same label, so the second is recognized"],3,"That label is the idempotency key from the How apps talk lesson. Switching the button off after the first tap helps too."],
 ["What does a shop get when you pay with Apple Pay?",["Your real card number and PIN","A device number and a one-time code","Your fingerprint","Your bank password"],1,"The real card number isn't sent to the shop."],
 ["The reply from the server gets lost on its way back. What should the app say?",["\"Payment failed, please pay again\"","Nothing at all","\"We're checking your payment\", and then ask the server","\"Thank you\", without checking"],2,"The payment may well have worked. Asking the server is the only honest way to find out."],
-["Which step uses a database transaction?",["Saving \"paid\" and reducing the stock together","Feeling your finger on the glass","Choosing a Wi-Fi channel","Drawing the tick on the screen"],0,"Both changes happen, or neither does (see the Databases lesson)."],
-["Why can you see \"Thank you\" before the receipt email arrives?",["Email is always broken","The email job waits in a queue, and the shop doesn't make you wait for it","The bank writes the email","The email goes by post"],1,"Slow jobs that you don't need at once go in a queue."],
+["Which step uses a database transaction?",["Saving \"paid\" and reducing the stock together","Feeling your finger on the glass","Choosing a Wi-Fi channel","Drawing the check mark on the screen"],0,"Both changes happen, or neither does (see the Databases lesson)."],
+["Why can you see \"Thank you\" before the receipt email arrives?",["Email is always broken","The email job waits in a queue, and the shop doesn't make you wait for it","The bank writes the email","The email goes by mail"],1,"Slow jobs that you don't need at once go in a queue."],
 ["Someone on the café Wi-Fi records your traffic as you pay. What can they read?",["Your card number","Your order","Your face","Scrambled data, because of HTTPS"],3,"They may see which site you're talking to, but not what is said (see the Networks and Security lessons)."],
 ["Who decides whether your card payment is approved?",["The pizza shop","The card network's website","Your bank","Your phone"],2,"The others pass the question along. The bank that gave you the card answers it."]
 ]};
@@ -182,10 +182,10 @@ const PL=["Your phone","Network","Shop server","Payment company","Your bank"];
 const where=(id,on,bad)=>{$(id).innerHTML=PL.map((p,i)=>`<div class="${i===bad?"bad":on.includes(i)?"on":""}">${p}${i===bad?"<br>Fault":""}</div>`).join("")};
 
 /* hero: four views of one tap */
-const HV=[["You",[["You tap Pay £24","One button"],["You look at the phone","To prove it's you"],["A spinner turns","A few seconds"],["\"Thank you\"","Done"]]],
-["Your phone",[["A touch at one spot on the screen","Numbers from a sensor"],["The app's pay function runs","Code"],["A scrambled message goes out","Encryption"],["New pixels are drawn","A tick and some text"]]],
-["The shop's server",[["A request arrives","One of many this second"],["It looks up the basket and the price","Database"],["It asks the payment company","API call"],["It saves \"paid\" and replies","Transaction"]]],
-["Your bank",[["A question arrives","\"£24 for a pizza shop?\""],["Is the card valid? Is there enough money?","Checks"],["Does this look like you?","Fraud check"],["Yes. Hold £24","The answer goes back"]]]];
+const HV=[["You",[["You tap Pay $24","One button"],["You look at the phone","To prove it's you"],["A spinner turns","A few seconds"],["\"Thank you\"","Done"]]],
+["Your phone",[["A touch at one spot on the screen","Numbers from a sensor"],["The app's pay function runs","Code"],["A scrambled message goes out","Encryption"],["New pixels are drawn","A check mark and some text"]]],
+["The shop's server",[["A request arrives","One of many this second"],["It looks up the cart and the price","Database"],["It asks the payment company","API call"],["It saves \"paid\" and replies","Transaction"]]],
+["Your bank",[["A question arrives","\"$24 for a pizza shop?\""],["Is the card valid? Is there enough money?","Checks"],["Does this look like you?","Fraud check"],["Yes. Hold $24","The answer goes back"]]]];
 function hero(i){P.h=i;pick("hBtns",i);$("hL").innerHTML=HV[i][1].map((r,j)=>`<div><b>${j+1}. ${r[0]}</b>${r[1]}</div>`).join("")}
 btns("hBtns",HV.map(h=>h[0]),hero);
 
@@ -193,30 +193,30 @@ btns("hBtns",HV.map(h=>h[0]),hero);
 const J=[
 ["<b>Your finger touches the glass.</b> Skin changes the tiny electric field at that spot. A chip measures it and works out the position.",[0],"x = 540, y = 1890","Covered in: sensors, numbers and chips"],
 ["<b>The operating system is interrupted.</b> It works out which app is under your finger, and hands the touch to it.",[0],"Touch event for: Pizza app","Covered in: operating systems"],
-["<b>The app's code runs.</b> It switches the button off so you can't press twice, and builds the request with a random label for this payment.",[0],'{ "basket": 88, "label": "7f3a" }',"Covered in: functions and JSON"],
+["<b>The app's code runs.</b> It switches the button off so you can't press twice, and builds the request with a random label for this payment.",[0],'{ "cart": 88, "label": "7f3a" }',"Covered in: functions and JSON"],
 ["<b>You prove it's you.</b> The phone checks your face, fingerprint or passcode. Its protected chip then makes a one-time code for this payment.",[0],"device number + one-time code","Covered in: proving who you are"],
 ["<b>Everything is encrypted.</b> The app checks that it's really talking to the shop, then scrambles the message so nobody on the way can read it.",[0],"9c 41 e0 7b 22 …","Covered in: encryption and HTTPS"],
-["<b>The message crosses the network.</b> It's cut into packets that hop from your Wi-Fi or mobile mast through many routers.",[1],"packet 1, packet 2, packet 3","Covered in: networks"],
+["<b>The message crosses the network.</b> It's cut into packets that hop from your Wi-Fi or mobile tower through many routers.",[1],"packet 1, packet 2, packet 3","Covered in: networks"],
 ["<b>The shop's servers receive it.</b> A load balancer picks a server that isn't too busy. That server unscrambles the message.",[2],"POST /payments","Covered in: cloud computing"],
-["<b>The server checks everything itself.</b> It reads your basket from its own database and adds up the price again. It doesn't trust a price sent by a phone.",[2],"SELECT price … → £24","Covered in: databases, and never trusting input"],
-["<b>The server asks the payment company.</b> The question travels on through the card network to your bank.",[2,3],"Take £24. Label 7f3a","Covered in: APIs and safe retries"],
-["<b>Your bank decides.</b> Is the card valid? Is there enough money? Does this look like fraud? It says yes, and holds £24.",[4],"approved","Covered in: spotting unusual patterns in data"],
+["<b>The server checks everything itself.</b> It reads your cart from its own database and adds up the price again. It doesn't trust a price sent by a phone.",[2],"SELECT price … → $24","Covered in: databases, and never trusting input"],
+["<b>The server asks the payment company.</b> The question travels on through the card network to your bank.",[2,3],"Take $24. Label 7f3a","Covered in: APIs and safe retries"],
+["<b>Your bank decides.</b> Is the card valid? Is there enough money? Does this look like fraud? It says yes, and holds $24.",[4],"approved","Covered in: spotting unusual patterns in data"],
 ["<b>The server records it.</b> It saves \"paid\" in one transaction. It also tells the kitchen, and puts the receipt email in a queue.",[2],'event: "order 7 paid"',"Covered in: transactions, events and queues"],
-["<b>The reply comes back.</b> It crosses the network again, and the app draws a tick and \"Thank you\". The tap is finished.",[1,0],"200 OK","Covered in: pixels, and drawing a page"]];
+["<b>The reply comes back.</b> It crosses the network again, and the app draws a check mark and \"Thank you\". The tap is finished.",[1,0],"200 OK","Covered in: pixels, and drawing a page"]];
 stepper("trStep",J.map(j=>({t:j[0],d:j})),k=>{where("trW",k.d[1]);$("trC").innerHTML=`<b>What's being passed along:</b> <code>${esc(k.d[2])}</code>`;$("trT").textContent=k.d[3]},{auto:true});
 
 /* when money moves */
-const MO=[["Before","£100","£0","£0","You have £100 in this sample account."],["Seconds after you tap","£100","£24","£0","The bank said yes. You can now spend only £76, but the shop hasn't been paid. Your bank app says \"pending\"."],["That night","£100","£24","£0","The shop sends in its list of the day's approved payments, so that it can collect the money."],["One to three working days later","£76","£0","£23.50","The banks settle up. The shop gets a little less than £24, because the companies in the middle each take a fee. The 50p here is a sample figure."]];
+const MO=[["Before","$100","$0","$0","You have $100 in this sample account."],["Seconds after you tap","$100","$24","$0","The bank said yes. You can now spend only $76, but the shop hasn't been paid. Your bank app says \"pending\"."],["That night","$100","$24","$0","The shop sends in its list of the day's approved payments, so that it can collect the money."],["One to three business days later","$76","$0","$23.50","The banks settle up. The shop gets a little less than $24, because the companies in the middle each take a fee. The 50p here is a sample figure."]];
 function mo(i){P.mo=i;pick("moB",i);const m=MO[i];$("moA").textContent=m[1];$("moH").textContent=m[2];$("moS").textContent=m[3];$("moM").textContent=m[4]}
 btns("moB",MO.map(m=>m[0]),mo);
 
 /* faults: name, place, what happened, careless, careful */
-const FA=[["Wi-Fi drops as you tap",1,"The request never leaves your phone.","The spinner turns for ever. You don't know whether you've paid, so you close the app and order again.","After a few seconds, the app says \"No connection. You haven't been charged yet\", keeps your basket, and offers to try again. It can say this because it knows nothing was sent."],
+const FA=[["Wi-Fi drops as you tap",1,"The request never leaves your phone.","The spinner turns forever. You don't know whether you've paid, so you close the app and order again.","After a few seconds, the app says \"No connection. You haven't been charged yet\", keeps your cart, and offers to try again. It can say this because it knows nothing was sent."],
 ["The reply gets lost",1,"The bank said yes and the shop saved it, but the answer never reaches your phone.","The app says \"Payment failed\". You pay again, and get two pizzas and two charges.","The app says \"We're checking your payment\". It asks again with the same label, and the server answers with the first result: paid, once."],
-["The card is refused",4,"Your bank says no.","\"Error 51.\" The basket is emptied. You don't know what to do.","\"Your bank didn't approve this payment. Nothing was taken. Try another card, or contact your bank.\" The basket is still there. The shop often isn't told the exact reason."],
-["You tap twice",0,"Two requests leave your phone, half a second apart.","The server treats them as two orders. You pay £48.","The button switches off after the first tap. If a second request slips through, it has the same label, so the server doesn't charge again."],
+["The card is refused",4,"Your bank says no.","\"Error 51.\" The cart is emptied. You don't know what to do.","\"Your bank didn't approve this payment. Nothing was taken. Try another card, or contact your bank.\" The cart is still there. The shop often isn't told the exact reason."],
+["You tap twice",0,"Two requests leave your phone, half a second apart.","The server treats them as two orders. You pay $48.","The button switches off after the first tap. If a second request slips through, it has the same label, so the server doesn't charge again."],
 ["The email service is down",2,"The payment worked, but the receipt can't be sent.","The server waits for the email service, gives up, and shows an error for an order that was paid.","The receipt waits in a queue and goes out later. You see \"Thank you\" straight away."],
-["Someone changes the price",0,"A dishonest customer edits the app's message to say the pizza costs £1.","The server believes the phone, and sells a £24 pizza for £1.","The server ignores any price from the phone and looks it up in its own database. The bank is asked for £24."]];
+["Someone changes the price",0,"A dishonest customer edits the app's message to say the pizza costs $1.","The server believes the phone, and sells a $24 pizza for $1.","The server ignores any price from the phone and looks it up in its own database. The bank is asked for $24."]];
 function fa(){const i=P.fa||0,m=P.fm||0,f=FA[i];pick("faB",i);pick("faM",m);where("faW",[],f[1]);$("faD").textContent=f[2];$("faT").innerHTML=`<b class="${m?"ok":"no"}">${m?"Careful app:":"Careless app:"}</b> ${f[3+m]}`}
 btns("faB",FA.map(f=>f[0]),i=>{P.fa=i;P.fm=0;fa()});btns("faM",["The careless app","The careful app"],i=>{P.fm=i;fa()});
 

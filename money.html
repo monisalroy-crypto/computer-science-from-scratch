@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computers in money</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how banks, stock markets and blockchains work. You keep the books, stop a fraud, trade in an order book, try to falsify a blockchain, find a bug in a smart contract and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.chain{display:grid;gap:12px}.blk{border:2px solid var(--line);border-radius:10px;padding:12px 14px}.blk.bad{border-color:var(--bad)}.blk p{margin:0 0 8px}.blk .h{font:14px/1.6 var(--mono);overflow-wrap:anywhere;margin:8px 0 0}
+.scr{font:15px/1.7 var(--mono);font-variant-ligatures:none;background:#15161c;color:#f2f2ee;padding:14px 16px;border-radius:10px;margin:0;overflow-x:auto;white-space:pre-wrap}.scr mark{background:var(--hi);color:#15161c}
+.log{font-size:15px;margin:12px 0 0;padding-left:24px}.log li{padding:2px 0}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="world">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Computers in money</h1>
+<p>Most money is neither paper nor metal. It's a number in a computer. When you pay, nothing is carried anywhere: one number gets smaller, another one gets larger.</p>
+<p>So everything depends on these numbers being right, and on nobody being able to cheat. Here you'll see how banks do this, and how a blockchain tries to do it <b>without</b> a bank.</p>
+<p><b>This lesson explains the technology. It isn't advice on investing.</b></p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#ledger">Keeping the books</a><a href="#cents">Count in pennies</a><a href="#fraud">Is this really you?</a><a href="#book">The stock market</a><a href="#chain">A chain of blocks</a><a href="#agree">Who decides?</a><a href="#smart">Programs with money</a><a href="#need">Do you need one?</a><a href="#safe">Stay safe</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="ledger"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Nothing gets lost</h2>
+<div class="two">
+<div>
+<p>Banks have used the same trick for over 500 years: every payment is written down <b>twice</b>, once where it leaves and once where it arrives. This is a <a class="term" href="#words" data-g="ledger">ledger</a> with double entries. All of them together always add up to zero.</p>
+<div class="row" id="leB"></div>
+<p class="msg" id="leM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><table class="stack"><thead><tr><th>What</th><th>Ana</th><th>Ben</th><th>Shop</th><th>Bank's cash</th></tr></thead><tbody id="leT"></tbody></table></div>
+</div>
+<p style="margin-top:16px">Nothing is ever rubbed out. If something's wrong, a new entry corrects it. So you can still see years later what happened.</p>
+</div></section>
+
+<section class="band" id="cents"><div class="in">
+<h2>Why computers must count money in pennies</h2>
+<div class="two">
+<div>
+<p>Computers store decimal numbers in twos, and $0.10 can't be written exactly that way. Add ten cents again and again, and look at what comes out.</p>
+<div class="ctl"><label>How many times $0.10? <span id="ceV"></span><input type="range" id="ceR" min="1" max="6"></label></div>
+</div>
+<div class="panel"><div id="ceX" style="font:16px/1.9 var(--mono);overflow-wrap:anywhere" aria-live="polite"></div></div>
+</div>
+<p style="margin-top:16px">So programs count whole pennies, or use a special type for decimal numbers (in Python: <code>Decimal</code>). In many large banks, the core program is still written in COBOL, a language from 1959.</p>
+</div></section>
+
+<section class="band pale" id="fraud"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>In a fraction of a second: genuine or fraud?</h2>
+<div class="two">
+<div>
+<p>With each card payment, a program works out how unusual it is. Above a limit, it's stopped. Where would you put the limit?</p>
+<div class="ctl"><label>Stop from: <span id="frV"></span><input type="range" id="frR" min="10" max="100" step="5"></label></div>
+<p class="msg" id="frM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><table class="stack"><thead><tr><th>Payment</th><th>Points</th><th>Decision</th></tr></thead><tbody id="frT"></tbody></table></div>
+</div>
+<p style="margin-top:16px">Real systems learn from millions of payments. Their mistakes fall on real people, so there has to be somebody you can call.</p>
+</div></section>
+
+<section class="band" id="book"><div class="in">
+<h2>A market made of two lists</h2>
+<div class="two">
+<div>
+<p>A stock exchange is, at its heart, a program with two lists: who wants to buy, and who wants to sell. This is the <a class="term" href="#words" data-g="book">order book</a>. If the prices meet, there's a trade. The best price goes first, and at the same price, whoever came first.</p>
+<div class="ctl"><label>Your price: <span id="boAV"></span><input type="range" id="boA" min="96" max="106"></label><label>How many: <span id="boBV"></span><input type="range" id="boB" min="1" max="30"></label></div>
+<div class="row"><button type="button" class="primary" id="boG">Buy</button><button type="button" id="boS">Sell</button><button type="button" id="boR">Start again</button></div>
+<p class="msg" id="boM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="boD" viewBox="0 0 340 290" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">Much of the trading is done by programs, in millionths of a second. In 2012, a faulty update at the firm Knight Capital sent out wrong orders for about 45 minutes. It cost over 400 million dollars. Programs that trade by themselves therefore need limits, and an emergency stop.</p>
+</div></section>
+
+<section class="band pale" id="chain"><div class="in">
+<h2>Try to cheat a blockchain</h2>
+<div class="two">
+<div>
+<p>Can you do without a bank? In a <a class="term" href="#words" data-g="chain">blockchain</a>, thousands of computers all keep the same ledger. The payments are bundled into blocks. Each block contains the <a class="term" href="#words" data-g="hash">fingerprint</a> of the one before.</p>
+<p><b>Change an amount</b> and see what happens. Then repair the fingerprints, one after the other.</p>
+<p class="msg" id="chM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" id="chR">Start again</button></div>
+</div>
+<div class="chain" id="chX"></div>
+</div>
+<p style="margin-top:16px">Repairing means trying out numbers (<a class="term" href="#words" data-g="mine">mining</a>) until the fingerprint happens to begin with <code>000</code>. Here, that takes about 4,000 attempts. With Bitcoin, it takes unimaginably many more. Meanwhile, all the others are already building on the honest chain.</p>
+</div></section>
+
+<section class="band" id="agree"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Agreeing without a boss</h2>
+<div class="two">
+<div>
+<p>Who may add the next block? You can't simply vote, because anybody could pretend to be a million computers. So a vote has to <b>cost</b> something.</p>
+<div class="row" id="agB"></div>
+<p class="msg" id="agM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Can a cheat overtake the honest chain?</b></p><div class="ctl"><label>The cheat's share of the power: <span id="atAV"></span><input type="range" id="atA" min="5" max="60" step="5"></label><label>Blocks you wait for: <span id="atBV"></span><input type="range" id="atB" min="1" max="12"></label></div><p class="msg" id="atM" aria-live="polite" style="margin-bottom:0"></p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="smart"><div class="in">
+<h2>A contract that carries itself out</h2>
+<div class="two">
+<div>
+<p>On some blockchains, such as Ethereum, you can also store programs: <a class="term" href="#words" data-g="smart">smart contracts</a>. "If the money has come by Friday, the ticket is yours." Nobody can stop them, and usually nobody can repair them either. Here's a piggy bank for many people. <b>Mallory</b> has put in 10. All in all, there are 60 in it.</p>
+<div class="row" id="smB"></div>
+<div class="row"><button type="button" class="primary" id="smG">Mallory withdraws, with a trick</button></div>
+<ol class="log" id="smL" aria-live="polite"></ol>
+</div>
+<div class="scr" id="smC"></div>
+</div>
+<p style="margin-top:16px">This really happened. In June 2016, somebody used this mistake to take 3.6 million ether, then worth about 50 million dollars, out of a project called The DAO. The community was divided over whether to undo it. Since then, there have been two chains: Ethereum and Ethereum Classic.</p>
+</div></section>
+
+<section class="band" id="need"><div class="in">
+<h2>Do you need a blockchain for this?</h2>
+<div class="two">
+<div><p class="stepno" id="neN"></p><p id="neQ" style="font-weight:700"></p><div class="opts2" id="neO"></div><p class="msg" id="neM" aria-live="polite" style="margin-top:14px"></p><div class="row"><button type="button" class="primary" id="neX" hidden>Next one</button></div></div>
+<div class="panel"><p style="margin-top:0"><b>The price of doing without a boss</b></p><ul style="margin-bottom:0"><li><b>Slow:</b> Bitcoin manages about 7 payments a second. Card networks handle thousands.</li><li><b>Final:</b> if you make a typing mistake or get tricked, nobody can bring the money back.</li><li><b>Your key is everything:</b> if you lose it, the money is gone.</li><li><b>Electricity:</b> a Cambridge study in 2025 put Bitcoin at about 138 terawatt-hours a year, or 0.5% of the world's electricity. Ethereum changed its method in 2022, and since then it has used over 99.9% less.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band pale" id="safe"><div class="in">
+<h2>Before you send money</h2>
+<div class="cards">
+<div class="card"><h3>"Guaranteed profit"</h3><p>That doesn't exist. Whoever promises it is lying.</p></div>
+<div class="card"><h3>"It has to be right now"</h3><p>Pressure is the oldest trick. Hang up, and call your bank on the number that's on your card.</p></div>
+<div class="card"><h3>"Give me your secret words"</h3><p>Nobody honest ever asks for your PIN, a code or the secret words of a wallet.</p></div>
+<div class="card"><h3>"I'll get your money back"</h3><p>People who have been robbed are often approached a second time, by the same criminals.</p></div>
+</div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: Cambridge Judge Business School on Bitcoin (2025) and Ethereum (2026); US Securities and Exchange Commission on Knight Capital (2013). The fingerprint on this page is a small stand-in for SHA-256, and isn't secure. People, prices and points are invented.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"money.html",
+gl:[
+["ledger","Ledger","The list of all entries, from which every balance can be worked out.","The household account book.","−20 for Ana, +20 for the shop"],
+["book","Order book","The two lists of who wants to buy and to sell, and at what price.","A flea market where everybody calls out their price.","Buy 99, sell 101"],
+["chain","Blockchain","A ledger that many computers keep together, in linked blocks.","A diary that everyone has a copy of, and that nobody can secretly change.","Bitcoin, Ethereum"],
+["hash","Fingerprint (hash)","A short number calculated from any text. The smallest change makes it completely different.","A fingerprint: small, but it belongs to one person only.","SHA-256"],
+["mine","Mining","Trying out numbers until the fingerprint fits a rule.","Throwing dice until you get ten sixes in a row.","Bitcoin, about every 10 minutes"],
+["cons","Consensus","A way for many computers to agree on one version.","Agreeing on a restaurant in a large group.","Proof of work, proof of stake"],
+["smart","Smart contract","A program on a blockchain that carries itself out.","A drinks machine: coin in, can out, no salesperson.","\"Pay out if...\""],
+["key","Private key","The secret number that you sign payments with.","A signature stamp. Whoever has it is you.","12 or 24 secret words"]
+],
+quiz:[
+["Why is every payment written down twice?",["In case one gets lost","So that everything adds up to zero, and mistakes show up","For the tax office","Out of habit"],1,"What leaves one place has to arrive at another."],
+["Why don't programs count money in ordinary decimal numbers?",["They're too slow","Amounts like 0.10 can't be stored exactly","It's forbidden","They use too much memory"],1,"Whole pennies are always exact."],
+["When is there a trade in an order book?",["Every hour","When a buyer's price reaches a seller's","When the boss agrees","At random"],1,"The best price goes first."],
+["You change an old block. Why is it noticed?",["The police are watching","Its fingerprint changes, and no longer fits the next block","The computer beeps","It isn't noticed"],1,"You'd have to calculate that block and all later ones again, faster than everybody else."],
+["Why does mining have to be laborious?",["To warm the room","So that a cheat can't simply outvote everyone","It's a mistake","It doesn't"],1,"A vote has to cost something, or else you could pretend to be a million people."],
+["What's special about a smart contract?",["It's written by lawyers","It carries itself out, and can hardly be changed later","It's always free of errors","It's secret"],1,"So a bug in it can be extremely expensive."],
+["You're running a club with one trusted treasurer. Do you need a blockchain?",["Yes, of course","No, a table or a database is enough","Yes, two of them","Only with Bitcoin"],1,"It's only worth it if nobody can agree on someone to trust."],
+["Someone promises you 5% profit a day, guaranteed. What is it?",["A good offer","Fraud","A smart contract","A savings account"],1,"Guaranteed high profits don't exist."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const LE=[["Ana pays $20 in the shop",[-20,0,20,0]],["Ben sends Ana $35",[35,-35,0,0]],["Ana pays in $50 in notes",[50,0,0,-50]],["Mistake: Ben pays $99 instead of $9",[0,-99,99,0]],["Correct the mistake",[0,90,-90,0]]];let le=[];const mn=v=>(v<0?"−":"")+"$"+Math.abs(v);function led(){const s=[0,0,0,0];$("leT").innerHTML=le.map(([t,a])=>`<tr><td data-label="What">${t}</td>${a.map((v,i)=>{s[i]+=v;return`<td data-label="${["Ana","Ben","Shop","Bank's cash"][i]}">${v?mn(v):"·"}</td>`}).join("")}</tr>`).join("")+`<tr><td data-label="What"><b>Balance</b></td>${s.map((v,i)=>`<td data-label="${["Ana","Ben","Shop","Bank's cash"][i]}"><b>${mn(v)}</b></td>`).join("")}</tr>`;const t=s.reduce((a,b)=>a+b,0);$("leM").innerHTML=le.length?`All the balances together: <b>${mn(t)}</b>. Always. If it's ever anything else, there's a mistake.`:"Everybody starts at 0. Choose a payment."}btns("leB",LE.map(l=>l[0]),i=>{if(le.length>6)le=[];le.push(LE[i]);led();on("leB",-1)});
+function ce(){const n=10**+$("ceR").value;let t=0;for(let i=0;i<n;i++)t+=.1;const r=n/10,ex=t===r;$("ceV").textContent=n.toLocaleString("en-US");$("ceX").innerHTML=`as decimal numbers:<br><b class="${ex?"ok":"no"}">$${t}</b><br>in pennies:<br><b class="ok">${(n*10).toLocaleString("en-US")}¢ = $${r.toLocaleString("en-US",{minimumFractionDigits:2})}</b>`}$("ceR").addEventListener("input",ce);
+const FR=[["Bread, $3, your bakery",5,0],["Gas, $60, next town",20,0],["Hotel, $180, on vacation",45,0],["New laptop, $1,200, online",55,0],["Voucher, $200, at 3 a.m.",70,1],["Third voucher in 5 minutes",85,1],["Two countries within an hour",95,1],["$1, unknown shop (a test by thieves)",40,1]];function frd(){const l=+$("frR").value;let a=0,b=0;$("frV").textContent=l+" points";$("frT").innerHTML=FR.map(([t,p,f])=>{const st=p>=l,w=st!=!!f;if(w)f?a++:b++;return`<tr><td data-label="Payment">${t}</td><td data-label="Points">${p}</td><td data-label="Decision"><b class="${w?"no":"ok"}">${st?(f?"fraud stopped":"customer annoyed"):(f?"fraud got through":"paid")}</b></td></tr>`}).join("");$("frM").innerHTML=`Fraud that got through: <b>${a}</b>. Honest customers stopped: <b>${b}</b>. `+(a==1&&!b?"The best you can do with this limit. The small test payment looks too harmless.":a&&b?"":a?"Cheap for the customers, expensive for the bank.":"No fraud, but plenty of angry calls.")}$("frR").addEventListener("input",frd);
+let bk;function bkr(){bk={b:[[99,12],[98,20],[97,8]],s:[[101,10],[102,15],[104,25]]};bod("The best offer to sell is 101, and the best to buy is 99. In between, nothing happens.")}function bod(m){const all=[...bk.s].sort((a,b)=>b[0]-a[0]).map(x=>[...x,1]).concat([...bk.b].sort((a,b)=>b[0]-a[0]).map(x=>[...x,0]));$("boD").innerHTML='<text x="10" y="18" font-size="14">$ price</text><text x="76" y="18" font-size="14">how many</text>'+all.slice(0,10).map(([p,n,s],i)=>`<text x="14" y="${44+i*26}" font-size="16">${p}</text><rect x="76" y="${29+i*26}" width="${Math.min(170,n*5)}" height="20" rx="3" fill="${s?"var(--bad)":"var(--good)"}"/><text x="${84+Math.min(170,n*5)}" y="${44+i*26}" font-size="14">${n} ${s?"to sell":"to buy"}</text>`).join("");$("boD").setAttribute("aria-label",`${bk.s.length} selling prices and ${bk.b.length} buying prices`);$("boM").innerHTML=m}function bov(){$("boAV").textContent="$"+$("boA").value;$("boBV").textContent=$("boB").value}["boA","boB"].forEach(i=>$(i).addEventListener("input",bov));function ord(sell){const p=+$("boA").value;let n=+$("boB").value,o=sell?bk.b:bk.s,own=sell?bk.s:bk.b,T=[],sum=0;o.sort((a,b)=>sell?b[0]-a[0]:a[0]-b[0]);while(n&&o.length&&(sell?o[0][0]>=p:o[0][0]<=p)){const k=Math.min(n,o[0][1]);T.push(`${k} at $${o[0][0]}`);sum+=k*o[0][0];n-=k;o[0][1]-=k;if(!o[0][1])o.shift()}const d=T.length?+$("boB").value-n:0;if(n){const e=own.find(x=>x[0]==p);e?e[1]+=n:own.push([p,n])}bod((T.length?`<b>${sell?"Sold":"Bought"}:</b> ${T.join(", ")}. On average $${(sum/d).toFixed(2)}. `:"No trade. ")+(n?`${n} ${T.length?"are left and ":""}now wait in the list at $${p}.`:"")+(T.length>1?" The more you want at once, the worse the price gets.":""))}$("boG").addEventListener("click",()=>ord(0));$("boS").addEventListener("click",()=>ord(1));$("boR").addEventListener("click",bkr);
+const H=s=>{let a=0x811c9dc5,b=0x1b873593;for(let i=0;i<s.length;i++){a=Math.imul(a^s.charCodeAt(i),16777619);b=Math.imul(b^a,0x85ebca6b);b^=b>>>13}a^=b>>>16;a=Math.imul(a,0xc2b2ae35);a^=a>>>15;b=Math.imul(b^a,0x27d4eb2f);b^=b>>>14;return(a>>>0).toString(16).padStart(8,"0")+(b>>>0).toString(16).padStart(8,"0")};let cb,tries=0;const CT=[["Ana","Ben",20],["Ben","shop",15],["Cem","Ana",40]],hb=(i,pv)=>H(`${i}|${CT[i][0]}>${CT[i][1]}:${cb[i].a}|${pv}|${cb[i].n}`),mineB=i=>{const pv=i?hb(i-1,cb[i-1].p):"0".repeat(16);cb[i].p=pv;cb[i].n=0;while(!hb(i,pv).startsWith("000"))cb[i].n++;return cb[i].n+1};function chd(m){let ok=1,h="";const st=[];for(let i=0;i<3;i++){const me=hb(i,cb[i].p),pr=i?hb(i-1,cb[i-1].p):"0".repeat(16);st.push([me,cb[i].p==pr,me.startsWith("000")])}const good=st.every(s=>s[1]&&s[2]);st.forEach(([me,l,z],i)=>{const e=$("bk"+i);e.className="blk"+(l&&z?"":" bad");$("bp"+i).innerHTML=`before: ${cb[i].p}${l?"":' <b class="no">doesn\'t fit any more</b>'}<br>number tried out: ${cb[i].n}<br>fingerprint: <b class="${z?"ok":"no"}">${me}</b>`;$("bm"+i).hidden=l&&z});$("chM").innerHTML=m||(good?(tries?`<b>Everything fits again</b>, after ${tries.toLocaleString("en-US")} attempts. But only on your computer! All the others still have the old chain, and theirs has grown longer in the meantime.`:"All three blocks fit together."):'<span class="no">The chain is broken.</span> Anybody can see it at once.')}$("chX").innerHTML=CT.map((c,i)=>`<div class="blk" id="bk${i}"><p><b>Block ${i+1}</b></p><label>${c[0]} pays ${c[1]}: $ <input class="tin" id="ba${i}" inputmode="numeric" maxlength="6" style="width:100px"></label><p class="h" id="bp${i}"></p><button type="button" id="bm${i}" style="margin-top:8px" hidden>Repair this block</button></div>`).join("");CT.forEach((_,i)=>{$("ba"+i).addEventListener("input",()=>{cb[i].a=$("ba"+i).value;chd()});$("bm"+i).addEventListener("click",()=>{tries+=mineB(i);chd()})});const chr=()=>{cb=CT.map(c=>({a:String(c[2]),p:"",n:0}));CT.forEach((_,i)=>{mineB(i);$("ba"+i).value=CT[i][2]});tries=0;chd()};$("chR").addEventListener("click",chr);
+const AG=[["Proof of work","Whoever wants to add a block has to solve a riddle that needs a lot of computing. So a vote costs electricity. Bitcoin works like this."],["Proof of stake","Whoever wants to take part leaves a deposit of their own money. One of them is drawn by lot. Those who cheat lose part of their deposit. Ethereum has worked like this since September 2022."],["Known members","A few companies who know each other take turns. This is fast and economical, but you have to trust the group. The methods from the lesson Distributed systems are often enough."]];btns("agB",AG.map(a=>a[0]),i=>{on("agB",i);$("agM").textContent=AG[i][1]});
+function att(){const q=+$("atA").value/100,z=+$("atB").value,p=1-q;let r=1;if(q<p){const l=z*q/p;let s=1,po=Math.exp(-l);for(let k=0;k<=z;k++){if(k)po*=l/k;s-=po*(1-(q/p)**(z-k))}r=s}$("atAV").textContent=Math.round(q*100)+"%";$("atBV").textContent=z;$("atM").innerHTML=`Chance of success: <b>${r>.9995?"100%":r<.0001?"under 0.01%":(r*100).toFixed(r<.01?2:1)+"%"}</b>. `+(q>=.5?'<span class="no">With half or more, the cheat always wins in the end.</span> That\'s the famous 51% attack. Small chains have already been hit by it.':z<6?"The longer you wait, the safer it gets. That's why with Bitcoin, people often wait for 6 blocks, about an hour.":"")}["atA","atB"].forEach(i=>$(i).addEventListener("input",att));
+let sf=0;const SMC=[["send the amount to the person","set their balance to 0"],["set their balance to 0","send the amount to the person"]];function smd(){on("smB",sf);$("smC").innerHTML="withdraw(person):\n    amount = balance of the person\n    if amount is 0: stop\n"+SMC[sf].map(l=>`    ${l.startsWith("send")?`<mark>${l}</mark>`:l}`).join("\n")+"\n\n# Mallory's own program:\nwhen money arrives:\n    call withdraw(Mallory) again";$("smL").innerHTML=""}btns("smB",["Pay first, then note it","Note it first, then pay"],i=>{sf=i;smd()});$("smG").addEventListener("click",()=>{let pot=60,bal=10,o=[],d=0;const w=()=>{d++;const a=bal;if(!a){o.push("Balance is 0: stop.");return}if(sf)bal=0;if(pot<a){o.push("The pot is empty.");return}pot-=a;o.push(`${a} are paid out. In the pot: <b>${pot}</b>. Noted for Mallory: <b>${bal}</b>.`);w();bal=0};w();$("smL").innerHTML=o.map(x=>`<li>${x}</li>`).join("")+`<li style="list-style:none">${sf?'<b class="ok">Mallory got only the 10.</b> At the second call, the balance is already 0.':'<b class="no">Mallory took all 60!</b> The balance was only going to be set to 0 after the payment, and the payment called the program again before that.'}</li>`});
+cases("ne",[["A school wants to store its grades.",["Blockchain","Ordinary database"],1,"There's somebody in charge whom everybody trusts. And grades sometimes have to be corrected or deleted."],["People all over the world who don't know each other want to send digital money, without any company in between.",["Blockchain","Ordinary database"],0,"This is exactly what it was invented for. Whether it's worth the costs is another question."],["A chain of shops wants to know where its goods are.",["Blockchain","Ordinary database"],1,"Even a blockchain can't know if someone types in something wrong. If the partners know each other, a shared database is usually enough."],["An app promises: \"Unhackable, because blockchain!\"",["I believe it","I'm suspicious"],1,"The chain itself is seldom broken. But apps, exchanges, contracts and people are attacked all the time."]],"Case","Ask: is there somebody that everyone trusts? Then you don't need it.");
+SITE.boot(()=>{on("leB",-1);led();$("ceR").value=1;ce();$("frR").value=60;frd();$("boA").value=102;$("boB").value=14;bov();bkr();chr();$("agB").children[0].click();$("atA").value=20;$("atB").value=3;att();smd()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

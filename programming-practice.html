@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -121,17 +121,17 @@
 window.PAGE={file:"programming-practice.html",
 gl:[
 ["run","Run","To tell the computer to carry out your program.","Pressing Start on a washing machine.","The Run button; typing python hello.py"],
-["out","Output","What a program shows or sends out.","The receipt from a till.","Text from print(); a picture; a sound."],
+["out","Output","What a program shows or sends out.","The receipt from a register.","Text from print(); a picture; a sound."],
 ["in","Input","What a program is given to work with.","What you tell the waiter.","Something typed; a file; a tap."],
 ["debug","Debugging","Finding out why a program goes wrong, and fixing it.","Finding which bulb broke the string of lights.","Printing a variable to see what it holds."],
 ["err","Error message","Python's note about what went wrong and on which line.","A warning light that says which door is open.","NameError: name 'scroe' is not defined"],
 ["test","Test","A check, written in code, that a piece of a program gives the right answer.","Weighing a known 1 kg bag to check the scales.","assert add(2, 3) == 5"],
 ["refactor","Refactoring","Tidying code without changing what it does.","Rearranging a kitchen so that cooking is easier.","Renaming x to total_price."],
-["ret","Return","To hand a result back from a function to whoever called it.","A shop assistant fetching your shoes, not only shouting the size.","return price * 1.2"],
+["ret","Return","To hand a result back from a function to whoever called it.","A store clerk fetching your shoes, not only shouting the size.","return price * 1.2"],
 ["ver","Version","One saved, working stage of a program.","A draft of a letter.","Version 1 asks one question. Version 2 keeps score."]
 ],
 quiz:[
-["You face an empty screen. What's a good first step?",["Write the whole program, then run it","Say in plain words what goes in and what comes out","Copy a long program from the internet","Choose a colour for the editor"],1,"If you can't say what it should do, you can't tell whether it works."],
+["You face an empty screen. What's a good first step?",["Write the whole program, then run it","Say in plain words what goes in and what comes out","Copy a long program from the internet","Choose a color for the editor"],1,"If you can't say what it should do, you can't tell whether it works."],
 ["How much should you write before running your code?",["All of it","About a hundred lines","A line or two","Nothing. Never run it"],2,"Small steps mean that a new mistake must be in the lines you just wrote."],
 ["What does print do?",["Shows a value on the screen","Hands a value back to the code that called the function","Saves a file","Uses the office printer"],0,"print shows a value to a person. return hands it back to the program."],
 ["What does return do?",["Starts the program again","Shows text on the screen","Repeats a loop","Hands a result back to the code that called the function"],3,"You can then store that result, add to it, or print it."],
@@ -140,7 +140,7 @@ quiz:[
 ["A program runs without errors but gives the wrong total. What helps most?",["Printing the values on the way, or stepping through it","Restarting the computer","Deleting it and starting again","Making the text bigger"],0,"Python can't tell you about a logic mistake. You have to look at the values."],
 ["What is an assert line for?",["Making code run faster","Adding a comment","Stopping the program if something that should be true isn't","Asking the user a question"],2,"It turns \"I think this works\" into a check that runs every time."],
 ["What is refactoring?",["Adding a new feature","Tidying code without changing what it does","Deleting the tests","Turning Python into another language"],1,"Good names and small functions make the next change easier."],
-["You looked at an answer. What helps you learn from it?",["Move on straight away","Copy and paste it","Close it and write it again yourself","Memorise every symbol"],2,"Writing it from memory shows you which part you hadn't understood."]
+["You looked at an answer. What helps you learn from it?",["Move on straight away","Copy and paste it","Close it and write it again yourself","Memorize every symbol"],2,"Writing it from memory shows you which part you hadn't understood."]
 ]};
 </script>
 <script src="assets/site.js"></script>
@@ -152,7 +152,7 @@ const saved=SAVE.read("cs-prac"),mark=k=>{saved[k]=1;SAVE.write("cs-prac",saved)
 PY.mount($("heroEd"),{label:"Change the name, then press Run",rows:4,code:'name = "Sam"\nprint("Hello,", name)\nprint("Your name has", len(name), "letters")'}).run();
 
 /* how to start */
-const SQ=[["Say it in one sentence. <b>What goes in? What comes out?</b> Here: a list of prices goes in, and the total with a £3 delivery charge comes out.","# in: prices   out: total with delivery"],
+const SQ=[["Say it in one sentence. <b>What goes in? What comes out?</b> Here: a list of prices goes in, and the total with a $3 delivery charge comes out.","# in: prices   out: total with delivery"],
 ["Do <b>one example by hand</b>. Prices of 5 and 7 make 12. With delivery, that's 15. Now you know what right looks like.","# in: prices   out: total with delivery\n# example: 5 and 7 should give 15\nprices = [5, 7]\nprint(prices)"],
 ["Write the <b>smallest part</b> that does something, and run it. Leave delivery for later.","# example: 5 and 7 should give 15\nprices = [5, 7]\ntotal = 0\nfor price in prices:\n    total = total + price\nprint(total)"],
 ["Add the <b>next part</b>, run it again, and compare it with your example. 15. It matches.","# example: 5 and 7 should give 15\nprices = [5, 7]\ntotal = 0\nfor price in prices:\n    total = total + price\ntotal = total + 3\nprint(total)"]];
@@ -160,7 +160,7 @@ stepper("stStep",SQ.map(s=>({t:s[0],c:s[1]})),k=>{$("stCode").textContent=k.c;$(
 
 /* exercises. Each has a task, starting code, checks, hints and one answer. A check is [what to run after the code, or null, input, expected output]. */
 const EXS=[
-{n:"Say hello",t:"Print exactly this: <code>Hello, world!</code>",c:"# write your code under this line\n",k:[[null,"","Hello, world!"]],h:["The word is print, followed by brackets.","Text needs quotes around it."],a:'print("Hello, world!")'},
+{n:"Say hello",t:"Print exactly this: <code>Hello, world!</code>",c:"# write your code under this line\n",k:[[null,"","Hello, world!"]],h:["The word is print, followed by parentheses.","Text needs quotes around it."],a:'print("Hello, world!")'},
 {n:"Two boxes",t:"Print the area of the room, using the two variables. Don't type 20 yourself.",c:"width = 4\nlength = 5\n",k:[[null,"","20"]],pre:s=>s.replace(/^width *= *4 *$/m,"width = 6").replace(/^length *= *5 *$/m,"length = 7"),k2:[[null,"","42"]],h:["Area is width times length.","In Python, times is *."],a:"width = 4\nlength = 5\nprint(width * length)"},
 {n:"Join text",t:"Print <code>Ana is 30</code>, using the variables.",c:'name = "Ana"\nage = 30\n',k:[[null,"","Ana is 30"]],pre:s=>s.replace(/"Ana"/,'"Bo"').replace(/^age *= *30 *$/m,"age = 41"),k2:[[null,"","Bo is 41"]],h:["print can take several things, with commas between them. It puts a space between each.","print(name, \"is\", age)"],a:'name = "Ana"\nage = 30\nprint(name, "is", age)'},
 {n:"Double it",t:"Read a number with <code>input()</code> and print it doubled. The checks type the number for you.",c:"number = input()\n",k:[[null,"7","14"],[null,"50","100"]],i:"7",h:["input() gives you text. \"7\" * 2 is \"77\".","int(...) turns text into a whole number."],a:"number = int(input())\nprint(number * 2)"},

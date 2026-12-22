@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -60,7 +60,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <h2>Words become places on a map</h2>
 <div class="two">
 <div>
-<p>A computer can't compare "cat" and "kitten" by their letters. So each token becomes a list of numbers, an <a class="term" href="#words" data-g="emb">embedding</a>. Think of it as an address on a map, where <b>close means similar</b>. Tap a word to see its nearest neighbour.</p>
+<p>A computer can't compare "cat" and "kitten" by their letters. So each token becomes a list of numbers, an <a class="term" href="#words" data-g="emb">embedding</a>. Think of it as an address on a map, where <b>close means similar</b>. Tap a word to see its nearest neighbor.</p>
 <p class="msg" id="mpM" aria-live="polite"></p>
 <div class="row"><button type="button" class="primary" id="mpK">Show "king − man + woman"</button></div>
 </div>
@@ -95,8 +95,8 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <h2>From parrot to assistant</h2>
 <table class="stack"><thead><tr><th>Stage</th><th>What it does</th><th>What you'd get if you stopped here</th></tr></thead><tbody>
 <tr><td>1. <a class="term" href="#words" data-g="pre">Pre-training</a></td><td>Guess the next token in a huge amount of text, again and again. By far the longest stage.</td><td>Ask "What's the capital of France?", and it may add another quiz question, because that's what often follows.</td></tr>
-<tr><td>2. <a class="term" href="#words" data-g="ft">Fine-tuning</a></td><td>Learn from many examples of good answers.</td><td>It answers, but tone and judgement are uneven.</td></tr>
-<tr><td>3. Feedback</td><td>People, and sometimes other models, compare answers. The model is moved towards the better ones.</td><td>A helpful assistant, though it may try too hard to please.</td></tr>
+<tr><td>2. <a class="term" href="#words" data-g="ft">Fine-tuning</a></td><td>Learn from many examples of good answers.</td><td>It answers, but tone and judgment are uneven.</td></tr>
+<tr><td>3. Feedback</td><td>People, and sometimes other models, compare answers. The model is moved toward the better ones.</td><td>A helpful assistant, though it may try too hard to please.</td></tr>
 </tbody></table>
 </div></section>
 
@@ -212,7 +212,7 @@ function win(){const n=+$("cwR").value;$("cwV").textContent=n+" words";let k=0,c
 /* picture out of noise: 48 by 48, mixes a finished picture with fixed noise */
 const N=48;let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647,NZ=Array.from({length:N*N*3},()=>rn()*255);
 const scene=(x,y)=>{const h=30+3*Math.sin(x/6);if(Math.hypot(x-35,y-12)<6)return[255,204,60];if(x>9&&x<21&&y>22&&y<36)return x>13&&x<17&&y>28?[92,58,40]:[214,84,62];if(y<=22&&y>12&&Math.abs(x-15)<(y-12)*.85)return[90,50,60];return y>h?[84,158,92]:[142,196,240]};
-function diff(){const k=+$("dfR").value,a=k/20,m=a*a*(3-2*a),c=$("dfC").getContext("2d"),q=5;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const s=scene(x,y),i=(y*N+x)*3;c.fillStyle=`rgb(${s.map((v,j)=>Math.round(v*m+NZ[i+j]*(1-m))).join()})`;c.fillRect(x*q,y*q,q,q)}$("dfV").textContent=`${k} of 20`;$("dfC").setAttribute("aria-label",k<6?"Coloured noise":k<14?"Faint shapes in noise":"A house on a green hill under a yellow sun");$("dfM").innerHTML=k==0?'Pure noise. The request is "a house on a hill, sunny day".':k<8?"Large areas come first: something light above, something green below.":k<15?"Now shapes appear. Different starting noise would give a different house.":k<20?"Last come the small details.":'<span class="ok">Finished.</span>'}$("dfR").addEventListener("input",diff);
+function diff(){const k=+$("dfR").value,a=k/20,m=a*a*(3-2*a),c=$("dfC").getContext("2d"),q=5;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const s=scene(x,y),i=(y*N+x)*3;c.fillStyle=`rgb(${s.map((v,j)=>Math.round(v*m+NZ[i+j]*(1-m))).join()})`;c.fillRect(x*q,y*q,q,q)}$("dfV").textContent=`${k} of 20`;$("dfC").setAttribute("aria-label",k<6?"Colored noise":k<14?"Faint shapes in noise":"A house on a green hill under a yellow sun");$("dfM").innerHTML=k==0?'Pure noise. The request is "a house on a hill, sunny day".':k<8?"Large areas come first: something light above, something green below.":k<15?"Now shapes appear. Different starting noise would give a different house.":k<20?"Last come the small details.":'<span class="ok">Finished.</span>'}$("dfR").addEventListener("input",diff);
 SITE.boot(()=>{temp();mdraw();adraw();astep();win();diff()});
 }
 </script>

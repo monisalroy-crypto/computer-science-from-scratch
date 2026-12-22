@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pixels, sound and compression</title>
-<meta name="claude:search" content="Part of a beginner computer science course on how text, pictures and sound become numbers, with a plain-language glossary. You type text and see its Unicode code points and UTF-8 bytes, paint a pixel grid and change colour depth, sample a sound wave at different rates, work out file sizes, squeeze text with run-length encoding, and watch lossy compression make a picture blocky, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course on how text, pictures and sound become numbers, with a plain-language glossary. You type text and see its Unicode code points and UTF-8 bytes, paint a pixel grid and change color depth, sample a sound wave at different rates, work out file sizes, squeeze text with run-length encoding, and watch lossy compression make a picture blocky, then take a quiz. A flat field of the course part's color on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -85,18 +85,18 @@ canvas{width:100%;max-width:360px;height:auto;image-rendering:pixelated;border:1
 </div></section>
 
 <section class="band pale" id="images"><div class="in">
-<h2>Images: a grid of coloured dots</h2>
+<h2>Images: a grid of colored dots</h2>
 <div class="two">
 <div>
-<p>A digital picture is a grid of tiny squares called <a class="term" href="#words" data-g="pixel">pixels</a>. Each pixel stores a colour as numbers. Most screens mix <b>red, green and blue</b> light (RGB), each from 0 to 255: (255, 0, 0) is bright red, (0, 0, 0) is black, (255, 255, 255) is white. In hexadecimal (see the Binary and logic lesson) that's how web colours like <code>#FF0000</code> are written.</p>
+<p>A digital picture is a grid of tiny squares called <a class="term" href="#words" data-g="pixel">pixels</a>. Each pixel stores a color as numbers. Most screens mix <b>red, green and blue</b> light (RGB), each from 0 to 255: (255, 0, 0) is bright red, (0, 0, 0) is black, (255, 255, 255) is white. In hexadecimal (see the Binary and logic lesson) that's how web colors like <code>#FF0000</code> are written.</p>
 <ul>
 <li><a class="term" href="#words" data-g="res">Resolution</a> is how many pixels: a 12-megapixel photo is about 4,000 × 3,000.</li>
-<li><a class="term" href="#words" data-g="depth">Colour depth</a> is how many bits each pixel uses. 1 bit gives 2 colours, 8 bits gives 256, and 24 bits (8 each for R, G, B) gives about 16.7 million.</li>
+<li><a class="term" href="#words" data-g="depth">Color depth</a> is how many bits each pixel uses. 1 bit gives 2 colors, 8 bits gives 256, and 24 bits (8 each for R, G, B) gives about 16.7 million.</li>
 </ul>
 <p>Paint on the grid. Each square is one pixel. The panel shows the numbers that would be stored.</p>
 </div>
 <div class="panel">
-<div class="row"><label for="depthSel" class="muted">Colour depth</label><select id="depthSel"><option value="1">1 bit (2 colours)</option><option value="2">2 bits (4 colours)</option><option value="24" selected>24 bits (millions)</option></select><button id="gClear">Clear</button></div>
+<div class="row"><label for="depthSel" class="muted">Color depth</label><select id="depthSel"><option value="1">1 bit (2 colors)</option><option value="2">2 bits (4 colors)</option><option value="24" selected>24 bits (millions)</option></select><button id="gClear">Clear</button></div>
 <div class="pal" id="pal"></div>
 <div class="grid" id="grid" role="group" aria-label="8 by 8 pixel grid"></div>
 <p class="msg" id="gInfo"></p>
@@ -107,7 +107,7 @@ canvas{width:100%;max-width:360px;height:auto;image-rendering:pixelated;border:1
 <div class="calc">
 <label>Width (pixels)<input id="iw" type="number" value="4000" min="1"></label>
 <label>Height (pixels)<input id="ih" type="number" value="3000" min="1"></label>
-<label>Colour depth (bits)<select id="ib"><option>1</option><option>8</option><option selected>24</option><option>32</option></select></label>
+<label>Color depth (bits)<select id="ib"><option>1</option><option>8</option><option selected>24</option><option>32</option></select></label>
 </div>
 <p class="msg" id="iOut" style="margin-top:10px"></p>
 </div></section>
@@ -169,9 +169,9 @@ canvas{width:100%;max-width:360px;height:auto;image-rendering:pixelated;border:1
 <h2>Lossy: throw away what you won't miss</h2>
 <div class="two">
 <div>
-<p><b>JPEG</b> splits a photo into 8 × 8 blocks and keeps the broad shading of each block while dropping fine detail and some colour information. Your eyes notice brightness changes more than colour changes, so a lot can go unnoticed. Push the quality too low and you see the blocks.</p>
+<p><b>JPEG</b> splits a photo into 8 × 8 blocks and keeps the broad shading of each block while dropping fine detail and some color information. Your eyes notice brightness changes more than color changes, so a lot can go unnoticed. Push the quality too low and you see the blocks.</p>
 <p><b>MP3 and AAC</b> use a model of human hearing: quiet sounds right next to loud ones are masked, so they're dropped.</p>
-<p>This demo imitates the effect on a drawn picture: fewer colours and bigger blocks mean less data, and a worse picture. (Real JPEG maths is cleverer, but the trade-off is the same.)</p>
+<p>This demo imitates the effect on a drawn picture: fewer colors and bigger blocks mean less data, and a worse picture. (Real JPEG math is cleverer, but the trade-off is the same.)</p>
 </div>
 <div class="panel">
 <canvas id="cv" width="96" height="64" aria-label="Picture getting blockier as quality drops"></canvas>
@@ -186,7 +186,7 @@ canvas{width:100%;max-width:360px;height:auto;image-rendering:pixelated;border:1
 <h2>Video: pictures plus a clever trick</h2>
 <div class="two">
 <div>
-<p>Video is a series of pictures shown fast, often 24 to 60 per second. Uncompressed 1080p video at 30 frames a second with 24-bit colour would be 1920 × 1080 × 24 × 30 ≈ 1.5 billion bits per second. Nobody could stream that.</p>
+<p>Video is a series of pictures shown fast, often 24 to 60 per second. Uncompressed 1080p video at 30 frames a second with 24-bit color would be 1920 × 1080 × 24 × 30 ≈ 1.5 billion bits per second. Nobody could stream that.</p>
 <p>Video formats such as H.264 and AV1 use lossy compression on each picture, and also notice that <b>most of a frame is the same as the one before</b>. So they mostly store what changed and which way things moved. A newsreader talking against a still background compresses very well; confetti and fast sport don't.</p>
 </div>
 <div class="big">
@@ -214,14 +214,14 @@ gl:[
  ["ascii","ASCII","An early code giving numbers 0 to 127 to English letters, digits and symbols.","A secret-code wheel with 128 slots.","A = 65, a = 97, space = 32."],
  ["unicode","Unicode","A worldwide list giving a number (code point) to characters from almost every language, plus symbols and emoji.","One huge dictionary for every alphabet.","é = U+00E9, 😀 = U+1F600."],
  ["utf8","UTF-8 (encoding)","A way of storing Unicode numbers as bytes, using 1 to 4 bytes per character.","Packing small items in small boxes, big ones in big boxes.","A takes 1 byte; many emoji take 4, and some are several characters joined together and take more."],
- ["pixel","Pixel","One tiny square of colour in a digital image.","One tile in a mosaic.","A phone screen has millions."],
+ ["pixel","Pixel","One tiny square of color in a digital image.","One tile in a mosaic.","A phone screen has millions."],
  ["res","Resolution","How many pixels an image has, wide by high.","How many tiles in the mosaic.","1920 × 1080."],
- ["depth","Colour depth","How many bits are used for each pixel's colour.","How many paint pots you're allowed.","24-bit colour: about 16.7 million colours."],
- ["rgb","RGB","Making colours by mixing red, green and blue light, each 0 to 255.","Three dimmer switches for three coloured lamps.","(255, 165, 0) is orange."],
+ ["depth","Color depth","How many bits are used for each pixel's color.","How many paint pots you're allowed.","24-bit color: about 16.7 million colors."],
+ ["rgb","RGB","Making colors by mixing red, green and blue light, each 0 to 255.","Three dimmer switches for three colored lamps.","(255, 165, 0) is orange."],
  ["sample","Sample and sample rate","A sample is one measurement of a sound wave. The sample rate is how many per second.","Taking snapshots of a wave at the beach.","44,100 samples per second on a CD."],
  ["compress","Compression","Storing data in fewer bits.","Vacuum-packing clothes for a suitcase.","ZIP, JPEG, MP3."],
  ["lossless","Lossless","Compression that can be undone perfectly.","Folding a shirt: unfold it and it's the same shirt.","ZIP, PNG, FLAC."],
- ["lossy","Lossy","Compression that throws some detail away for good.","Summarising a book: shorter, but some lines are gone.","JPEG, MP3, streaming video."],
+ ["lossy","Lossy","Compression that throws some detail away for good.","Summarizing a book: shorter, but some lines are gone.","JPEG, MP3, streaming video."],
  ["rle","Run-length encoding","Writing repeated items as a count and the item.","\"Five eggs\" instead of \"egg egg egg egg egg\".","WWWWBB → 4W2B"],
  ["metadata","Metadata","Data about data.","The label on a jam jar, not the jam.","A photo's date, camera model and location."]
 ],
@@ -230,8 +230,8 @@ quiz:[
 ["What number is capital A in ASCII and Unicode?",["1","65","97","255"],1,"Lowercase a is 97."],
 ["Why was Unicode needed?",["ASCII was too fast","ASCII only covered English characters","To make files bigger","For sound"],1,"Unicode covers almost every writing system, plus emoji."],
 ["In UTF-8, how many bytes does a typical emoji take?",["1","2","4","16"],2,"English letters take 1; emoji take 4."],
-["A 1-bit image can show how many colours?",["1","2","256","16.7 million"],1,"1 bit: 0 or 1, usually black or white."],
-["Uncompressed, a 1000 × 1000 image with 24-bit colour is about...",["3 KB","3 MB","3 GB","24 bytes"],1,"1,000,000 pixels × 3 bytes = 3,000,000 bytes."],
+["A 1-bit image can show how many colors?",["1","2","256","16.7 million"],1,"1 bit: 0 or 1, usually black or white."],
+["Uncompressed, a 1000 × 1000 image with 24-bit color is about...",["3 KB","3 MB","3 GB","24 bytes"],1,"1,000,000 pixels × 3 bytes = 3,000,000 bytes."],
 ["What does a higher sample rate give you?",["Louder sound","A more accurate copy of the sound wave","Smaller files","Fewer channels"],1,"More measurements per second, but a bigger file."],
 ["Which is lossless?",["JPEG","MP3","ZIP","Streaming video"],2,"Unzip and you get back exactly the original."],
 ["Run-length encode \"AAAABB\".",["4A2B","A4B2","6AB","AB"],0,"Count, then the letter."],
@@ -263,8 +263,8 @@ const PALS={1:["#000000","#ffffff"],2:["#000000","#555555","#aaaaaa","#ffffff"],
 let cur=1,down=false;
 function grid(){P.px=P.px||Array(64).fill(1);const d=+$("depthSel").value;P.depth=d;const pal=PALS[d];
  P.px=P.px.map(v=>v<pal.length?v:(v%pal.length));if(cur>=pal.length)cur=0;
- $("pal").innerHTML=pal.map((c,i)=>`<button data-c="${i}" class="${i==cur?"on":""}" style="background:${c}" aria-label="Colour ${c}"></button>`).join("");
- $("grid").innerHTML=P.px.map((v,i)=>`<button type="button" data-i="${i}" aria-label="Row ${(i>>3)+1}, column ${i%8+1}, colour ${v+1}" style="background:${pal[v]}"></button>`).join("");
+ $("pal").innerHTML=pal.map((c,i)=>`<button data-c="${i}" class="${i==cur?"on":""}" style="background:${c}" aria-label="Color ${c}"></button>`).join("");
+ $("grid").innerHTML=P.px.map((v,i)=>`<button type="button" data-i="${i}" aria-label="Row ${(i>>3)+1}, column ${i%8+1}, color ${v+1}" style="background:${pal[v]}"></button>`).join("");
  const bits=64*d;$("gInfo").innerHTML=`64 pixels × ${d} bit${d>1?"s":""} = <b>${bits} bits</b> (${bits/8} bytes).`;
  const cells=d==24?P.px.map(v=>pal[v].slice(1).toUpperCase()):P.px.map(v=>v.toString(2).padStart(d,"0"));$("gHex").textContent=Array.from({length:8},(_,r)=>cells.slice(r*8,r*8+8).join(" ")).join("\n")}
 $("pal").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=+b.dataset.c;grid()});
@@ -306,12 +306,12 @@ const cv=$("cv"),cx=cv.getContext("2d");
 function scene(){const g=cx.createLinearGradient(0,0,0,64);g.addColorStop(0,"#5b9bff");g.addColorStop(1,"#dfefff");cx.fillStyle=g;cx.fillRect(0,0,96,64);
  cx.fillStyle="#ffcc00";cx.beginPath();cx.arc(74,16,9,0,7);cx.fill();cx.fillStyle="#2e8b57";cx.beginPath();cx.moveTo(0,64);cx.lineTo(28,30);cx.lineTo(52,52);cx.lineTo(70,38);cx.lineTo(96,64);cx.fill();
  cx.fillStyle="#c2261b";cx.fillRect(18,48,16,12);cx.fillStyle="#fff";cx.fillRect(23,52,5,8)}
-function lossy(){const q=+$("q").value;P.q=q;$("qShow").textContent=["","very low","low","medium","high","original"][q];scene();if(q==5){$("qMsg").textContent="Full detail: 96 × 64 pixels, millions of possible colours.";return}
+function lossy(){const q=+$("q").value;P.q=q;$("qShow").textContent=["","very low","low","medium","high","original"][q];scene();if(q==5){$("qMsg").textContent="Full detail: 96 × 64 pixels, millions of possible colors.";return}
  const blk=[0,8,4,2,1][q],levels=[0,3,5,8,16][q];const img=cx.getImageData(0,0,96,64),d=img.data;
  for(let by=0;by<64;by+=blk)for(let bx=0;bx<96;bx+=blk){let r=0,g=0,b=0,n=0;for(let y=by;y<by+blk&&y<64;y++)for(let x=bx;x<bx+blk&&x<96;x++){const i=(y*96+x)*4;r+=d[i];g+=d[i+1];b+=d[i+2];n++}
   const qz=v=>Math.round(v/n/255*(levels-1))/(levels-1)*255;r=qz(r);g=qz(g);b=qz(b);
   for(let y=by;y<by+blk&&y<64;y++)for(let x=bx;x<bx+blk&&x<96;x++){const i=(y*96+x)*4;d[i]=r;d[i+1]=g;d[i+2]=b}}
- cx.putImageData(img,0,0);const blocks=Math.ceil(96/blk)*Math.ceil(64/blk);$("qMsg").textContent=`Kept ${blocks.toLocaleString()} blocks instead of 6,144 pixels, with ${levels} shades per colour channel. Roughly ${Math.round(blocks*Math.log2(levels)*3/(6144*24)*100)}% of the original data.`}
+ cx.putImageData(img,0,0);const blocks=Math.ceil(96/blk)*Math.ceil(64/blk);$("qMsg").textContent=`Kept ${blocks.toLocaleString()} blocks instead of 6,144 pixels, with ${levels} shades per color channel. Roughly ${Math.round(blocks*Math.log2(levels)*3/(6144*24)*100)}% of the original data.`}
 $("q").addEventListener("input",lossy);
 
 SITE.boot(()=>{$("heroIn").value=P.ht??"Hi 👋";hero();$("cpIn").value=P.cp||"é";cp();if(P.depth)$("depthSel").value=P.depth;grid();if(P.isz){[$("iw").value,$("ih").value,$("ib").value]=P.isz}isz();$("sr").value=P.sr||16;$("bd").value=P.bd||3;wave();$("rleIn").value=P.rle??PRE["Icon row"];rle();$("q").value=P.q||5;lossy()});

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -79,7 +79,7 @@ svg.fc,svg.map{width:100%;height:auto;display:block;background:var(--card);borde
 <div class="two">
 <div>
 <p>A delivery firm sends messages like these all day:</p>
-<ul><li>Hi Ana, your parcel arrives on Monday.</li><li>Hi Omar, your parcel arrives on Friday.</li><li>Hi Li, your parcel arrives on Tuesday.</li></ul>
+<ul><li>Hi Ana, your package arrives on Monday.</li><li>Hi Omar, your package arrives on Friday.</li><li>Hi Li, your package arrives on Tuesday.</li></ul>
 <p>Nobody wants to type them one by one. Tap the words that <b>change</b> from message to message. They become blanks that a computer can fill in.</p>
 </div>
 <div class="panel">
@@ -184,7 +184,7 @@ gl:[
 ["flow","Flowchart","A picture of steps, with arrows showing the order and diamonds for questions.","A board game path with choices.","\"Is it plugged in? No: plug it in.\""],
 ["pseudo","Pseudocode","Steps written in short, plain lines that look a bit like code. No computer runs it.","Notes for a recipe before you write it out neatly.","IF it is raining THEN take an umbrella"],
 ["loop","Loop","Steps that repeat until something is true.","Stir until the sauce is thick.","Ask for the PIN again until it's right."],
-["edge","Edge case","An unusual input at the limit of what's allowed. Plans often break there.","Checking a door opens for the tallest and the shortest person.","Zero items in a basket; two prices that are equal."]
+["edge","Edge case","An unusual input at the limit of what's allowed. Plans often break there.","Checking a door opens for the tallest and the shortest person.","Zero items in a cart; two prices that are equal."]
 ],
 quiz:[
 ["What is computational thinking?",["Working out clear steps that solve a problem","Typing code very quickly","Thinking about how computers look inside","Doing sums in your head"],0,"It comes before the code. You can do it with pen and paper."],
@@ -194,7 +194,7 @@ quiz:[
 ["In a flowchart, what does a diamond show?",["The start","A yes-or-no question","Something to print","The end"],1,"Two arrows leave it: one for yes and one for no."],
 ["An arrow in a flowchart goes back up to an earlier box. What does it make?",["A loop","An error","The end","A new program"],0,"The steps between the two points repeat."],
 ["What is pseudocode for?",["Making programs run faster","Hiding code from other people","Planning the steps in plain words before choosing a language","Fixing broken computers"],2,"No computer runs it. It's for people."],
-["A plan finds the lowest of three prices. Which test is most likely to break it?",["5, 8 and 9","Two prices that are equal","1, 2 and 3","Prices in pounds"],1,"Equal values are a classic edge case. \"Lower than\" is false when two numbers are the same."],
+["A plan finds the lowest of three prices. Which test is most likely to break it?",["5, 8 and 9","Two prices that are equal","1, 2 and 3","Prices in dollars"],1,"Equal values are a classic edge case. \"Lower than\" is false when two numbers are the same."],
 ["The robot drove into a wall because the steps told it to. Whose job is it to fix that?",["The robot should have known","Nobody's, it's random","The wall's","The person who wrote the steps"],3,"Computers do exactly what they're told. The plan has to change."],
 ["Two plans both give the right answer. Why might you still choose one over the other?",["One may take far fewer steps","Right answers come in different sizes","Longer plans are always better","There's never a reason"],0,"With 1,000 people, counting handshakes takes 499,500 steps. The formula takes three."]
 ]};
@@ -226,18 +226,18 @@ home();draw();say("One way: go up to the top, then turn right.")}
 /* decomposition */
 const J=[["Plan a birthday party",[["Guests",["Write the list","Send the invitations","Count the replies"]],["Food",["Ask about allergies","Order the cake","Buy drinks for the number who said yes"]],["The room",["Book it","Put up decorations","Clean up after"]]],"Food needs the number of guests. Splitting a job also shows you <b>which pieces must come first</b>."],
 ["Build a photo-sharing app",[["Sign in",["Make an account","Check the password","Reset a forgotten password"]],["Photos",["Choose a photo","Shrink it","Save it on the server"]],["The feed",["Find photos from friends","Put the newest first","Show ten at a time"]]],"Three people could build these at the same time. That's how real teams work."],
-["Run a school library",[["Books",["Add a new book","Mark a lost book","Search by title"]],["Members",["Add a pupil","Limit how many books each can have"]],["Loans",["Lend a book","Take it back","Send a reminder when it's late"]]],"Loans need books and members to exist first. Each piece will become a part of the program."]];
+["Run a school library",[["Books",["Add a new book","Mark a lost book","Search by title"]],["Members",["Add a student","Limit how many books each can have"]],["Loans",["Lend a book","Take it back","Send a reminder when it's late"]]],"Loans need books and members to exist first. Each piece will become a part of the program."]];
 let jb=0,op=new Set();
 function split(i){if(i!==jb){op=new Set();jb=i}on("spB",i);st.p.sp=i;$("spT").innerHTML=J[i][1].map(([n,l],k)=>`<div><button type="button" data-k="${k}" aria-expanded="${op.has(k)}">${n}${op.has(k)?"":" (tap to split)"}</button>${op.has(k)?`<ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div>`).join("");
  $("spM").innerHTML=op.size==3?`<span class="ok">All split.</span> ${J[i][2]}`:`${op.size} of 3 pieces opened.`}
 btns("spB",J.map(j=>j[0]),split);$("spT").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=+b.dataset.k;op.has(k)?op.delete(k):op.add(k);split(jb)});
 
 /* pattern */
-const PW="Hi|Ana,|your|parcel|arrives|on|Monday.".split("|"),blank=new Set();
+const PW="Hi|Ana,|your|package|arrives|on|Monday.".split("|"),blank=new Set();
 function pat(){$("paW").innerHTML=PW.map((w,i)=>`<button type="button" data-w="${i}" class="${blank.has(i)?"on":""}" aria-pressed="${blank.has(i)}">${blank.has(i)?"____":w}</button>`).join("");
  const good=blank.has(1)&&blank.has(6),extra=[...blank].filter(i=>i!=1&&i!=6).length;
  $("paM").innerHTML=!blank.size?"Tap a word to turn it into a blank.":extra?`"${PW[[...blank].find(i=>i!=1&&i!=6)]}" is the same in every message, so it can stay. Tap it again.`:good?'<span class="ok">That\'s the pattern.</span> One sentence with two blanks covers every customer. In Python, it looks like this:':"Good. One more thing changes. Compare the three messages.";
- $("paC").hidden=!(good&&!extra);$("paC").innerHTML='<span class="k">def</span> message(name, day):\n    <span class="k">return</span> <span class="s">f"Hi {name}, your parcel arrives on {day}."</span>'}
+ $("paC").hidden=!(good&&!extra);$("paC").innerHTML='<span class="k">def</span> message(name, day):\n    <span class="k">return</span> <span class="s">f"Hi {name}, your package arrives on {day}."</span>'}
 $("paW").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.w;blank.has(i)?blank.delete(i):blank.add(i);pat()});
 
 /* abstraction map */
@@ -257,7 +257,7 @@ const FL=[{name:"Ticket price",lab:"Your age",def:9,min:0,max:120,
  nodes:{s:nd("r",220,30,110,38,"Start"),i:nd("p",220,95,170,42,"Read age"),q:nd("d",220,180,180,76,"Age under 12?"),y:nd("b",105,270,150,44,"price = 5"),n:nd("b",335,270,150,44,"price = 9"),o:nd("p",220,330,170,42,"Show price"),e:nd("r",220,382,110,32,"End")},
  arrows:[["M220 49V74"],["M220 116V142"],["M130 180H105V248",105,170,"Yes"],["M310 180H335V248",335,170,"No"],["M105 292V330H129"],["M335 292V330H311"],["M220 351V366"]],
  ps:["READ age","IF age is under 12","    SET price to 5","OTHERWISE","    SET price to 9","SHOW price"],py:["age = int(input())","if age < 12:","    price = 5","else:","    price = 9","print(price)"],
- steps:v=>[{t:"Start here.",n:"s"},{t:`Read the age. It's <b>${v}</b>.`,n:"i",l:0},{t:`Is ${v} under 12? <b>${v<12?"Yes":"No"}</b>.`,n:"q",l:1},v<12?{t:"Follow the Yes arrow. The price is <b>5</b>.",n:"y",l:2}:{t:"Follow the No arrow. The price is <b>9</b>.",n:"n",l:4},{t:`Show the price: <b>£${v<12?5:9}</b>.`,n:"o",l:5},{t:v==12?"Done. Notice that 12 pays full price, because 12 is not <b>under</b> 12. That's an edge case.":"Done. Try the age 12. What should happen?",n:"e"}]},
+ steps:v=>[{t:"Start here.",n:"s"},{t:`Read the age. It's <b>${v}</b>.`,n:"i",l:0},{t:`Is ${v} under 12? <b>${v<12?"Yes":"No"}</b>.`,n:"q",l:1},v<12?{t:"Follow the Yes arrow. The price is <b>5</b>.",n:"y",l:2}:{t:"Follow the No arrow. The price is <b>9</b>.",n:"n",l:4},{t:`Show the price: <b>$${v<12?5:9}</b>.`,n:"o",l:5},{t:v==12?"Done. Notice that 12 pays full price, because 12 is not <b>under</b> 12. That's an edge case.":"Done. Try the age 12. What should happen?",n:"e"}]},
 {name:"Countdown",lab:"Start from",def:3,min:0,max:5,
  nodes:{s:nd("r",220,30,110,38,"Start"),i:nd("p",220,95,170,42,"Read n"),q:nd("d",220,180,170,76,"n above 0?"),o:nd("p",220,268,150,42,"Show n"),y:nd("b",220,340,150,42,"Take 1 from n"),g:nd("p",372,268,112,42,"Show Go!"),e:nd("r",372,340,90,34,"End")},
  arrows:[["M220 49V74"],["M220 116V142"],["M220 218V247",242,238,"Yes"],["M305 180H372V247",340,170,"No"],["M220 289V319"],["M145 340H50V180H135"],["M372 289V323"]],
@@ -276,12 +276,12 @@ btns("flB",FL.map(f=>f.name),i=>flowSet(i));$("flN").addEventListener("input",()
 /* tests */
 const TC=[[4,7,9],[8,3,5],[6,9,2],[5,5,9],[0,4,6]],tried=new Set();
 const plan=(a,b,c)=>a<b&&a<c?a:b<a&&b<c?b:c;
-function tests(){[...$("teB").children].forEach((b,i)=>b.classList.toggle("on",tried.has(i)));$("teT").innerHTML=[...tried].map(i=>{const t=TC[i],g=plan(...t),w=Math.min(...t);return `<div><span>${t.map(x=>"£"+x).join(", ")}</span><span>should be £${w}</span><span class="${g==w?"ok":"no"}">plan says £${g}</span></div>`}).join("");
- $("teM").innerHTML=tried.has(3)?'<b>Found it.</b> With £5, £5 and £9, neither 5 is <b>lower than</b> the other, so both checks fail and the plan answers £9. Changing "lower than" to "lower than or equal to" fixes it.':tried.size>=3?"All fine so far. What's special about the ones you haven't tried?":"Pick a test case."}
+function tests(){[...$("teB").children].forEach((b,i)=>b.classList.toggle("on",tried.has(i)));$("teT").innerHTML=[...tried].map(i=>{const t=TC[i],g=plan(...t),w=Math.min(...t);return `<div><span>${t.map(x=>"$"+x).join(", ")}</span><span>should be $${w}</span><span class="${g==w?"ok":"no"}">plan says $${g}</span></div>`}).join("");
+ $("teM").innerHTML=tried.has(3)?'<b>Found it.</b> With $5, $5 and $9, neither 5 is <b>lower than</b> the other, so both checks fail and the plan answers $9. Changing "lower than" to "lower than or equal to" fixes it.':tried.size>=3?"All fine so far. What's special about the ones you haven't tried?":"Pick a test case."}
 btns("teB",TC.map(t=>t.join(", ")),i=>{tried.add(i);tests()});
 
 /* cost */
-function cost(){const n=+$("coN").value,h=n*(n-1)/2,f=x=>x.toLocaleString("en-GB");st.p.co=n;$("coV").textContent=n;$("coO").innerHTML=`<div><b>${f(h)}</b><span>handshakes</span></div><div><b>${f(h)}</b><span>steps for plan A</span></div><div><b>3</b><span>steps for plan B</span></div>`;$("coM").textContent=n<5?"For a tiny party, either plan is fine.":n<200?"Double the people and plan A takes about four times as long.":"Plan B still takes one subtraction, one multiplication and one division. Spotting the pattern saved nearly all the work."}
+function cost(){const n=+$("coN").value,h=n*(n-1)/2,f=x=>x.toLocaleString("en-US");st.p.co=n;$("coV").textContent=n;$("coO").innerHTML=`<div><b>${f(h)}</b><span>handshakes</span></div><div><b>${f(h)}</b><span>steps for plan A</span></div><div><b>3</b><span>steps for plan B</span></div>`;$("coM").textContent=n<5?"For a tiny party, either plan is fine.":n<200?"Double the people and plan A takes about four times as long.":"Plan B still takes one subtraction, one multiplication and one division. Spotting the pattern saved nearly all the work."}
 $("coN").addEventListener("input",cost);
 
 SITE.boot(p=>{split(p.sp||0);pat();amap();flowSet(0);tests();$("coN").value=p.co||10;cost()});

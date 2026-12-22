@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Data structures</title>
-<meta name="claude:search" content="Part of a beginner computer science course on data structures, with a plain-language glossary. You pick items from a numbered list, push and pop plates on a stack, serve a queue, look up a phone book dictionary, grow a binary search tree, explore a graph of friends, and play a pick-the-right-structure game before a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course on data structures, with a plain-language glossary. You pick items from a numbered list, push and pop plates on a stack, serve a queue, look up a phone book dictionary, grow a binary search tree, explore a graph of friends, and play a pick-the-right-structure game before a quiz. A flat field of the course part's color on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -43,7 +43,7 @@ svg.tree,svg.graph{width:100%;height:auto;display:block;max-width:640px}
 <div>
 <div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Data structures</h1>
-<p>A <a class="term" href="#words" data-g="ds">data structure</a> is a way of organising data in memory so a program can use it well. Same data, different shape, very different speed.</p>
+<p>A <a class="term" href="#words" data-g="ds">data structure</a> is a way of organizing data in memory so a program can use it well. Same data, different shape, very different speed.</p>
 <p>You already use them every day without the names. Your browser's <b>Back</b> button is a <b>stack</b>. A printer's waiting jobs are a <b>queue</b>. Your contacts app is a <b>dictionary</b>. Your folders are a <b>tree</b>. A map app's roads are a <b>graph</b>.</p>
 </div>
 <div class="stage" aria-label="The same five items shown in different structures">
@@ -86,7 +86,7 @@ svg.tree,svg.graph{width:100%;height:auto;display:block;max-width:640px}
 <p><b>Counting starts at 0.</b> The first item is at index 0, the second at index 1. This feels odd, but it's because the index means "how many steps from the start".</p>
 <ul>
 <li><b>Great at:</b> jumping straight to item number 1,000. The computer works out its address with one sum.</li>
-<li><b>Bad at:</b> inserting at the front. Everything else must shuffle along one place, like a whole cinema row standing up to let someone in.</li>
+<li><b>Bad at:</b> inserting at the front. Everything else must shuffle along one place, like a whole movie theater row standing up to let someone in.</li>
 </ul>
 <pre>songs = [<span class="s">"Intro"</span>, <span class="s">"Rain"</span>, <span class="s">"Gold"</span>, <span class="s">"Home"</span>]
 <span class="k">print</span>(songs[<span class="n">2</span>])     <span class="c"># Gold</span></pre>
@@ -151,9 +151,9 @@ svg.tree,svg.graph{width:100%;height:auto;display:block;max-width:640px}
 <div class="two">
 <div>
 <p>A <a class="term" href="#words" data-g="dict">dictionary</a> (also called a map, hash map or object) stores pairs: a <a class="term" href="#words" data-g="key">key</a> and its <b>value</b>. You look up the key and get the value, just like a word and its meaning.</p>
-<p>Inside, it's usually the <b>hash table</b> from the Algorithms lesson: a rule turns the key into a drawer number, so finding "Mum" doesn't mean checking every contact. It takes about the same time whether you have 10 contacts or 10 million.</p>
-<p>Keys must be unique. You can't have two different entries both called "Mum".</p>
-<pre>phone = {<span class="s">"Mum"</span>: <span class="s">"555-0101"</span>, <span class="s">"Ali"</span>: <span class="s">"555-0199"</span>}
+<p>Inside, it's usually the <b>hash table</b> from the Algorithms lesson: a rule turns the key into a drawer number, so finding "Mom" doesn't mean checking every contact. It takes about the same time whether you have 10 contacts or 10 million.</p>
+<p>Keys must be unique. You can't have two different entries both called "Mom".</p>
+<pre>phone = {<span class="s">"Mom"</span>: <span class="s">"555-0101"</span>, <span class="s">"Ali"</span>: <span class="s">"555-0199"</span>}
 <span class="k">print</span>(phone[<span class="s">"Ali"</span>])   <span class="c"># 555-0199</span></pre>
 <p>In the JSON lesson you'll see that <b>JSON</b>, the most common way apps send data, is built from dictionaries and lists.</p>
 </div>
@@ -247,8 +247,8 @@ gl:[
  ["stack","Stack","A pile where you only add or take from the top. Last in, first out (LIFO).","A stack of plates.","Undo history, the browser back button."],
  ["push","Push and pop","Push puts an item on top of a stack. Pop removes the top item.","Putting a plate on, taking one off.","Typing a word pushes it; Undo pops it."],
  ["queue","Queue","A line where items join at the back and leave from the front. First in, first out (FIFO).","A line at the bus stop.","Printer jobs, messages waiting to send."],
- ["dict","Dictionary / map","A collection of key and value pairs. You look up a value by its key.","A real dictionary: word, then meaning.","{\"Mum\": \"555-0101\"}"],
- ["key","Key","The unique label you use to look something up in a dictionary.","The word you look up.","\"Mum\" is the key; the number is the value."],
+ ["dict","Dictionary / map","A collection of key and value pairs. You look up a value by its key.","A real dictionary: word, then meaning.","{\"Mom\": \"555-0101\"}"],
+ ["key","Key","The unique label you use to look something up in a dictionary.","The word you look up.","\"Mom\" is the key; the number is the value."],
  ["set","Set","A collection with no duplicates and no particular order.","A guest list: each name once.","{\"red\", \"green\", \"blue\"}"],
  ["tree","Tree","Nodes arranged in levels, starting from one root, where each node can have children.","A family tree, drawn upside down.","Folders on your computer."],
  ["node","Node","One item in a tree or graph.","One person in a family tree.","A folder; a person in a social network."],
@@ -258,8 +258,8 @@ gl:[
 quiz:[
 ["What's the index of the first item in most programming languages' lists?",["1","0","-1","A"],1,"The index means \"steps from the start\", so the first item is 0 steps away."],
 ["Which structure does Undo use?",["Queue","Stack","Graph","Set"],1,"The newest change is undone first: last in, first out."],
-["People waiting to buy tickets are best modelled as a...",["Stack","Queue","Tree","Dictionary"],1,"First come, first served: FIFO."],
-["Why is inserting at the front of an array slow?",["Arrays can't hold text","Every other item must shift along one place","The computer must restart","It isn't slow"],1,"Like a whole cinema row shuffling over."],
+["People waiting to buy tickets are best modeled as a...",["Stack","Queue","Tree","Dictionary"],1,"First come, first served: FIFO."],
+["Why is inserting at the front of an array slow?",["Arrays can't hold text","Every other item must shift along one place","The computer must restart","It isn't slow"],1,"Like a whole movie theater row shuffling over."],
 ["A dictionary stores...",["Only numbers","Pairs of keys and values","Items in a strict line","Pictures"],1,"Look up the key, get the value."],
 ["Can a dictionary have two entries with the same key?",["Yes, as many as you like","No, keys must be unique","Only on Tuesdays","Only for numbers"],1,"Adding the same key again replaces the old value."],
 ["In a binary search tree, where does a number smaller than the root go?",["Right","Left","Anywhere","It's thrown away"],1,"Smaller left, bigger right, at every level."],
@@ -305,9 +305,9 @@ $("qJoin").addEventListener("click",()=>{if(P.q.length>=7)return queue("The shop
 $("qServe").addEventListener("click",()=>{if(!P.q.length)return queue("Nobody to serve.");const n=P.q.shift();queue(`${n} was first in line, so ${n} is served first.`)});
 
 /* dictionary */
-const D={Mum:"555-0101",Dad:"555-0102",Ali:"555-0199",Bea:"555-0142",Sam:"555-0177",Zoe:"555-0123"};
+const D={Mom:"555-0101",Dad:"555-0102",Ali:"555-0199",Bea:"555-0142",Sam:"555-0177",Zoe:"555-0123"};
 function dict(k){$("dGrid").innerHTML=Object.entries(D).map(([n,v])=>`<div class="${n===k?"h":""}"><b>${n}</b>${v}</div>`).join("")}
-$("dGo").addEventListener("click",()=>{const raw=$("dIn").value.trim();const k=Object.keys(D).find(x=>x.toLowerCase()==raw.toLowerCase());P.dk=k||"";dict(k);$("dMsg").innerHTML=k?`<span class="ok">Found.</span> <code>phone["${k}"]</code> → ${D[k]}. The key went straight to its drawer, with no checking one by one.`:`<span class="no">No key "${esc(raw)}".</span> Real code would raise a "key not found" error. Try Mum, Dad, Ali, Bea, Sam or Zoe.`});
+$("dGo").addEventListener("click",()=>{const raw=$("dIn").value.trim();const k=Object.keys(D).find(x=>x.toLowerCase()==raw.toLowerCase());P.dk=k||"";dict(k);$("dMsg").innerHTML=k?`<span class="ok">Found.</span> <code>phone["${k}"]</code> → ${D[k]}. The key went straight to its drawer, with no checking one by one.`:`<span class="no">No key "${esc(raw)}".</span> Real code would raise a "key not found" error. Try Mom, Dad, Ali, Bea, Sam or Zoe.`});
 
 /* on phones, squeeze the drawings sideways so their labels stay readable */
 const PH=matchMedia("(max-width:600px)").matches;const SX=PH?.625:1;if(PH){$("treeSvg").setAttribute("viewBox","0 0 400 330");$("gSvg").setAttribute("viewBox","0 0 400 340")}

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The terminal, scripts, SSH and cron</title>
-<meta name="claude:search" content="Part of a beginner computer science course: control a computer by typing. You practise in a safe terminal on the page, join small commands together with pipes, save results to files, use variables, write a small script, control a computer far away with SSH, set jobs to run by themselves with cron, and take a quiz.">
+<meta name="claude:search" content="Part of a beginner computer science course: control a computer by typing. You practice in a safe terminal on the page, join small commands together with pipes, save results to files, use variables, write a small script, control a computer far away with SSH, set jobs to run by themselves with cron, and take a quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -60,7 +60,7 @@
 </div></section>
 
 <section class="band" id="try"><div class="in">
-<h2>Your turn: a safe place to practise</h2>
+<h2>Your turn: a safe place to practice</h2>
 <p>Type a command and press Enter. You're in the home folder of a small online shop. Work through the jobs, or just explore.</p>
 <div class="two">
 <div class="tty"><div class="log" id="tLog" tabindex="0" role="log" aria-label="Terminal output"></div><form id="tForm"><label for="tIn" id="tCwd">~ $</label><input id="tIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type a command"></form></div>
@@ -129,14 +129,14 @@
 <h2>Run it while you sleep: cron</h2>
 <div class="two">
 <div>
-<p>Now that the job is a script, a computer can start it for you. On Linux and Mac, a program called <a class="term" href="#words" data-g="cron">cron</a> checks once a minute whether anything is due. You give it a timetable, one line per job.</p>
+<p>Now that the job is a script, a computer can start it for you. On Linux and Mac, a program called <a class="term" href="#words" data-g="cron">cron</a> checks once a minute whether anything is due. You give it a schedule, one line per job.</p>
 <p>Each line has <b>five time slots</b>, and then the command. A star means "every". Pick an example, or change the slots yourself.</p>
 <div class="row" id="crB"></div>
 <pre style="margin-top:14px" id="crL"></pre>
 </div>
 <div class="panel"><div class="slots" id="crF"></div><p class="msg" id="crM" aria-live="polite" style="margin-top:12px"></p><p class="muted" style="margin:10px 0 4px">The next five runs, by your clock</p><ol id="crN" style="margin:0"></ol></div>
 </div>
-<p style="margin-top:16px">Type <code>crontab -e</code> to edit your timetable and <code>crontab -l</code> to see it. The same five slots turn up in many cloud services.</p>
+<p style="margin-top:16px">Type <code>crontab -e</code> to edit your schedule and <code>crontab -l</code> to see it. The same five slots turn up in many cloud services.</p>
 <table class="stack"><thead><tr><th>Why didn't my job run?</th><th>What to do</th></tr></thead><tbody>
 <tr><td>The computer was off or asleep. Cron doesn't catch up on what it missed</td><td>Put important jobs on a server that's always on</td></tr>
 <tr><td>It works when you type it, but not in cron. Cron starts with fewer settings, so it may not find your programs</td><td>Write the full path, such as <code>/home/you/report.sh</code></td></tr>
@@ -195,7 +195,7 @@ quiz:[
 ["What does the | symbol do?",["Stops a command","Sends one command's output into the next","Deletes a line","Saves to a file"],1,"It's called a pipe."],
 ["You type echo hello > diary.txt and diary.txt already had 10 pages in it. What's in it now?",["10 pages and then hello","Only hello","Nothing","An error"],1,"One > replaces the file. Use >> to add to the end."],
 ["Which command finds the lines that contain ERROR?",["ls ERROR","cd ERROR log.txt","grep ERROR log.txt","cat ERROR"],2,"grep prints the lines that match."],
-["You see \"pithon: command not found\". What's the most likely cause?",["A virus","The internet is down","It's spelt wrong","The disk is full"],2,"The shell looked for a program with that exact name and found none."],
+["You see \"pithon: command not found\". What's the most likely cause?",["A virus","The internet is down","It's spelled wrong","The disk is full"],2,"The shell looked for a program with that exact name and found none."],
 ["Which line sets a variable properly?",["NAME = Sam","NAME=Sam","$NAME=Sam","set NAME to Sam"],1,"There are no spaces around the equals sign, and no dollar sign when you set it."],
 ["Why sort before uniq -c?",["To make it look nice","uniq only counts repeats that are next to each other","sort is faster","You don't need to"],1,"Sorting puts the same words side by side, so they can be counted."],
 ["What's the danger with rm?",["It's slow","It only works at night","There's no recycle bin, so the file is gone","It needs the internet"],2,"Check with ls first."],

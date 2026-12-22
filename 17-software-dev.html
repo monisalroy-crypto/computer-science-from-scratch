@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Building software</title>
-<meta name="claude:search" content="Part of a beginner computer science course on how software is built, with a plain-language glossary. You move tasks across a sprint board, make commits and branches in a Git simulator and merge them, run unit tests that catch a bug, watch a CI/CD pipeline go from code to release, and compare waterfall with agile, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course on how software is built, with a plain-language glossary. You move tasks across a sprint board, make commits and branches in a Git simulator and merge them, run unit tests that catch a bug, watch a CI/CD pipeline go from code to release, and compare waterfall with agile, then take a quiz. A flat field of the course part's color on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -130,7 +130,7 @@ svg.git{width:100%;height:auto;display:block}
 <li><b>End-to-end tests</b> act like a user: open the app, click, type, check the screen.</li>
 </ul>
 <p>Thousands of tests can run in minutes after every change. If one fails, you know right away, before customers do. Some teams write the test <b>first</b>, then the code to pass it (test-driven development).</p>
-<p>Try it: the function below is supposed to give a 10% discount on orders of £50 or more. Choose a version of the code and run the tests.</p>
+<p>Try it: the function below is supposed to give a 10% discount on orders of $50 or more. Choose a version of the code and run the tests.</p>
 </div>
 <div class="panel">
 <div class="row" id="vBtns"></div>
@@ -154,7 +154,7 @@ svg.git{width:100%;height:auto;display:block}
 <pre style="font-size:13px"><span class="c">  discount.py, line 3</span>
 <span class="n">- if</span> total &gt; <span class="n">50</span>:
 <span class="s">+ if</span> total &gt;= <span class="n">50</span>:</pre>
-<p><b>Reviewer:</b> The spec says "£50 or more", so an order of exactly £50 should get the discount. Could we use <code>&gt;=</code> and add a test for exactly 50?</p>
+<p><b>Reviewer:</b> The spec says "$50 or more", so an order of exactly $50 should get the discount. Could we use <code>&gt;=</code> and add a test for exactly 50?</p>
 </div>
 </div>
 </div></section>
@@ -196,7 +196,7 @@ svg.git{width:100%;height:auto;display:block}
 <h2>Open source: software anyone can read</h2>
 <div class="two">
 <div>
-<p><a class="term" href="#words" data-g="oss">Open source</a> software publishes its code for anyone to read, use, change and share, under a licence that sets the rules. Volunteers and companies around the world fix bugs and add features through pull requests.</p>
+<p><a class="term" href="#words" data-g="oss">Open source</a> software publishes its code for anyone to read, use, change and share, under a license that sets the rules. Volunteers and companies around the world fix bugs and add features through pull requests.</p>
 <p>Much of the world runs on it: Linux (see the Operating systems lesson), the Python language, the Firefox browser, most web servers, and many of the libraries inside nearly every app. The Android operating system is built on Linux.</p>
 </div>
 <div>
@@ -204,7 +204,7 @@ svg.git{width:100%;height:auto;display:block}
 <ol>
 <li>Pick one language. Python and JavaScript are friendly first choices.</li>
 <li>Build tiny projects you care about: a to-do list, a quiz, a budget tracker.</li>
-<li>Put them on GitHub with Git, so you practise commits and branches.</li>
+<li>Put them on GitHub with Git, so you practice commits and branches.</li>
 <li>Read other people's code, and write tests for your own.</li>
 </ol>
 </div>
@@ -233,25 +233,25 @@ gl:[
  ["commit","Commit","A saved snapshot of changes, with a message describing them.","Saving a game at a checkpoint, with a label.","\"Add login page\""],
  ["branch","Branch","A separate line of development, so work can happen without disturbing the main code.","Trying a new recipe on the side before adding it to the menu.","main, feature/login"],
  ["pr","Pull request","A request to merge a branch's changes, where teammates review and discuss them.","Handing in a draft for a colleague to check.","\"PR #42: Fix checkout rounding\""],
- ["test","Automated test","Code that runs other code and checks the result is right.","A checklist a robot ticks off.","assert discount(60) == 54"],
+ ["test","Automated test","Code that runs other code and checks the result is right.","A checklist a robot checks off.","assert discount(60) == 54"],
  ["ci","CI/CD","Continuous Integration / Continuous Delivery: automatically building, testing and releasing every change.","A factory line with quality checks at each step.","Push code → tests run → app updates."],
  ["deploy","Deploy / release","Putting a new version where users can use it.","Opening the doors of a renovated shop.","Releasing version 2.3 of an app."],
- ["debt","Technical debt","Shortcuts in code that make future changes slower until they're cleaned up.","Stuffing things in a cupboard to tidy fast.","Copy-pasted code in five places."],
- ["oss","Open source","Software whose code is published for anyone to read, use and improve under a licence.","A recipe shared freely for anyone to cook and tweak.","Linux, Python, Firefox."],
+ ["debt","Technical debt","Shortcuts in code that make future changes slower until they're cleaned up.","Stuffing things in a closet to tidy fast.","Copy-pasted code in five places."],
+ ["oss","Open source","Software whose code is published for anyone to read, use and improve under a license.","A recipe shared freely for anyone to cook and tweak.","Linux, Python, Firefox."],
  ["crm","CRM","Customer relationship management: a system that keeps everything about customers in one place.","A shopkeeper's notebook about every regular, shared with all the staff.","Salesforce, HubSpot."],
  ["erp","ERP","Enterprise resource planning: one system for a company's money, stock, buying and staff.","The control room of a factory.","SAP, Oracle, Microsoft Dynamics 365."]
 ],
 quiz:[
 ["What does version control like Git record?",["Only the final version","Every change, who made it and when","Only passwords","The screen brightness"],1,"So you can compare, undo, and work together."],
-["What is a commit?",["A saved snapshot of changes with a message","A meeting","A type of bug","A server"],0,"Like a labelled save point."],
+["What is a commit?",["A saved snapshot of changes with a message","A meeting","A type of bug","A server"],0,"Like a labeled save point."],
 ["Why work on a branch?",["To slow things down","To build a change without disturbing the main code until it's ready","Branches delete code","It's required for tests"],1,"Then merge it in, usually via a reviewed pull request."],
 ["Which method delivers work in short cycles with frequent feedback?",["Waterfall","Agile","Random","None"],1,"Scrum and Kanban are agile methods."],
 ["What does a unit test check?",["A whole building","One small piece of code, such as a single function","The internet speed","A user's password"],1,"Integration and end-to-end tests check bigger pieces."],
-["The discount should apply to £50 or more, but the code uses total > 50. Which test catches it?",["A test with £20","A test with exactly £50","A test with £100","No test can"],1,"Edge cases, right on the boundary, are where bugs hide."],
+["The discount should apply to $50 or more, but the code uses total > 50. Which test catches it?",["A test with $20","A test with exactly $50","A test with $100","No test can"],1,"Edge cases, right on the boundary, are where bugs hide."],
 ["What is CI (continuous integration)?",["Automatically building and testing every change as soon as it's pushed","Hiring more developers","Writing code on paper","Deleting old code"],0,"Problems are found within minutes."],
 ["What is a pull request?",["A way to download the internet","A request to merge changes, where teammates review them","An error message","A type of server"],1,"Reviews catch bugs and share knowledge."],
 ["Technical debt is...",["Money owed for software","Shortcuts that make future changes harder","A bank app","A type of test"],1,"Like borrowing: quick now, costly later."],
-["Open source software means...",["It's always free of bugs","Its code is published for anyone to read, use and improve under a licence","Nobody owns it","It only runs on Linux"],1,"Linux and Python are famous examples."],
+["Open source software means...",["It's always free of bugs","Its code is published for anyone to read, use and improve under a license","Nobody owns it","It only runs on Linux"],1,"Linux and Python are famous examples."],
 ["A company wants one system for its stock, buying and accounts. What is that called?",["A CDN","A CRM","A compiler","An ERP"],3,"A CRM is about customers. An ERP runs the company's own resources."]
 ]};
 </script>
@@ -261,7 +261,7 @@ quiz:[
 const {$,RM,esc,st,stepper}=SITE;const P=st.p;
 /* hero board */
 const COLS=["To do","Doing","Done"];
-const T0=[["Design menu page",0],["Add card payments",0],["Fix price rounding",1],["Write tests for basket",0],["Set up login",2]];
+const T0=[["Design menu page",0],["Add card payments",0],["Fix price rounding",1],["Write tests for cart",0],["Set up login",2]];
 function board(){P.bd=P.bd||T0.map(t=>t.slice());$("heroBoard").innerHTML=COLS.map((c,ci)=>`<div class="colm"><h3>${c}</h3>${P.bd.map((t,i)=>t[1]==ci?`<div class="tk"><span>${esc(t[0])}</span>${ci<2?`<button data-t="${i}" aria-label="Move ${esc(t[0])} on">→</button>`:""}</div>`:"").join("")}</div>`).join("");
  const d=P.bd.filter(t=>t[1]==2).length;$("heroMsg").textContent=d==P.bd.length?"Sprint complete. Time for the demo and a review of what went well.":`${d} of ${P.bd.length} tasks done this sprint. Tap → to move a card.`}
 $("heroBoard").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;P.bd[b.dataset.t][1]++;board()});
@@ -272,7 +272,7 @@ const CS=[
  {t:"<b>Plan.</b> Talk to restaurants and diners. Write requirements as <a class='term' href='#words' data-g='story'>user stories</a>: \"As a diner, I want to see my order's status, so I know when to expect it.\""},
  {t:"<b>Design.</b> Sketch screens. Decide the parts: phone app, server, database of orders (see the Databases lesson), and the JSON messages between them (see the JSON lesson)."},
  {t:"<b>Build.</b> Developers write the code in small pieces, each on its own Git branch, using the ideas from the Programming basics and Data structures lessons."},
- {t:"<b>Test.</b> Automated tests run on every change. Testers try odd cases: an empty basket, a 200-pizza order, no internet."},
+ {t:"<b>Test.</b> Automated tests run on every change. Testers try odd cases: an empty cart, a 200-pizza order, no internet."},
  {t:"<b>Release.</b> The new version goes to the app stores and cloud servers (see the Cloud lesson), often to a small group first."},
  {t:"<b>Maintain.</b> Watch for crashes, fix bugs, patch security holes (see the Security lesson), and plan the next features. Then the cycle starts again."}];
 stepper("cycStep",CS,(k,i)=>{$("cycFlow").innerHTML=CY.map((c,j)=>`<div class="box${j==i?" h":j<i?" d":""}"><b>${c[0]}</b><span>${c[1]}</span></div>`).join("")});
@@ -301,12 +301,12 @@ const V={
  "Version A":["def discount(total):\n    if total > 50:\n        return total * 0.9\n    return total",t=>t>50?t*0.9:t],
  "Version B":["def discount(total):\n    if total >= 50:\n        return total * 0.1\n    return total",t=>t>=50?t*0.1:t],
  "Version C":["def discount(total):\n    if total >= 50:\n        return total * 0.9\n    return total",t=>t>=50?t*0.9:t]};
-const TESTS=[[20,20,"small order, no discount"],[50,45,"exactly £50 gets 10% off"],[100,90,"big order gets 10% off"],[0,0,"empty basket"]];
+const TESTS=[[20,20,"small order, no discount"],[50,45,"exactly $50 gets 10% off"],[100,90,"big order gets 10% off"],[0,0,"empty cart"]];
 function ver(k){P.ver=k;document.querySelectorAll("#vBtns button").forEach(b=>b.classList.toggle("on",b.dataset.k==k));$("vCode").textContent=V[k][0];$("tOut").innerHTML="";$("tMsg").textContent="Press Run tests."}
 $("vBtns").innerHTML=Object.keys(V).map(k=>`<button data-k="${k}">${k}</button>`).join("");
 $("vBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(b)ver(b.dataset.k)});
 $("runTests").addEventListener("click",()=>{const f=V[P.ver][1];let fails=0;$("tOut").innerHTML=TESTS.map(([i,exp,d])=>{const got=Math.round(f(i)*100)/100;const ok=got===exp;if(!ok)fails++;return `<div class="${ok?"pass":"fail"}">${ok?"PASS":"FAIL"}: discount(${i}) should be ${exp} (${d})${ok?"":`, got ${got}`}</div>`}).join("");
- $("tMsg").innerHTML=fails?`<span class="no">${fails} test${fails>1?"s":""} failed.</span> ${P.ver=="Version A"?"The £50 edge case: > means \"more than\", so exactly 50 is left out.":"It charges 10% of the price instead of taking 10% off."} The tests caught it before any customer did.`:'<span class="ok">All tests pass.</span> This version is safe to merge.'});
+ $("tMsg").innerHTML=fails?`<span class="no">${fails} test${fails>1?"s":""} failed.</span> ${P.ver=="Version A"?"The $50 edge case: > means \"more than\", so exactly 50 is left out.":"It charges 10% of the price instead of taking 10% off."} The tests caught it before any customer did.`:'<span class="ok">All tests pass.</span> This version is safe to merge.'});
 
 /* CI/CD */
 const ST=["Push code","Build","Run tests","Security scan","Deploy to 1% of users","Deploy to everyone"];

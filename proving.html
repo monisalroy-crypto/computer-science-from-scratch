@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proving software correct</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how to be certain that a program is right. You find a bug that hides from a million tests, let the computer visit every possible state, calculate with nothing but functions, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.lam{font:18px/1.8 var(--mono);font-variant-ligatures:none;overflow-wrap:anywhere}.lam div{padding:4px 0}.lam mark{background:var(--hi);color:#15161c;border-radius:4px;padding:0 3px}
+.con{display:grid;gap:10px}.con div{border:2px solid var(--line);border-radius:10px;padding:12px 14px}.con code{font:15px/1.6 var(--mono);font-variant-ligatures:none;display:block;margin-top:4px;overflow-wrap:anywhere}.trace{margin:0;padding-left:26px}.trace li{padding:3px 0}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="advanced">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Proving software correct</h1>
+<p>"We tested it, and it works." For a game, that's enough. But what about the brakes of a train, a pacemaker, or the chip in a billion phones?</p>
+<p>A test shows that <b>one</b> case works. A proof shows that <b>all</b> of them do. This lesson is about programs with a mathematical guarantee, and about what even such a guarantee can't promise you.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#test">The hidden bug</a><a href="#contract">A contract</a><a href="#inv">What never changes</a><a href="#model">Visit every state</a><a href="#lambda">Nothing but functions</a><a href="#how">How it's done</a><a href="#real">Really done</a><a href="#limits">What's still open</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="test"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>A bug that hid for years</h2>
+<div class="two">
+<div>
+<p>To find the middle of two positions, you add them and halve the sum. What could go wrong? This line was in a standard library of the language Java for about nine years, until 2006.</p>
+<p><code>middle = (low + high) / 2</code></p>
+<p>The catch: whole numbers there go up to 2,147,483,647 only. After that, they jump round into the negative.</p>
+<div class="ctl"><label>Size of the list: <span id="teV"></span><input type="range" id="teR" min="1" max="21"></label></div>
+<div class="row"><button type="button" class="primary" id="teG">Run a million random tests</button></div>
+<p class="msg" id="teM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>The largest search in this list</b></p><div id="teX" style="font:16px/1.9 var(--mono);overflow-wrap:anywhere"></div><p style="margin-bottom:0"><b>The repair:</b> <code>middle = low + (high - low) / 2</code></p></div>
+</div>
+<p style="margin-top:16px">The computer scientist Edsger Dijkstra put it like this: testing can show that there are bugs, but never that there are none.</p>
+</div></section>
+
+<section class="band" id="contract"><div class="in">
+<h2>Say exactly what you mean</h2>
+<div class="two">
+<div>
+<p>Before you can prove something, you have to say what "correct" means. That's the <a class="term" href="#words" data-g="spec">specification</a>. It's like a contract: "If you give me this, then I promise you that." Is the contract below good enough?</p>
+<p class="stepno" id="coN"></p><p id="coQ" style="font-weight:700"></p><div class="opts2" id="coO"></div><p class="msg" id="coM" aria-live="polite" style="margin-top:14px"></p><div class="row"><button type="button" class="primary" id="coX" hidden>Next one</button></div>
+</div>
+<div class="panel con"><div><b>Before</b> (you make sure of this)<code>the amount is above 0, and not more than the balance</code></div><div><b>The program</b><code>balance = balance - amount</code></div><div><b>After</b> (that's promised)<code>new balance = old balance - amount, and it isn't below 0</code></div></div>
+</div>
+</div></section>
+
+<section class="band pale" id="inv"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>The trick with the loop</h2>
+<div class="two">
+<div>
+<p>A loop can run a million times. Nobody can check every round. Instead, you look for a sentence that's true <b>before</b> the loop, and that <b>each</b> round keeps true. This is an <a class="term" href="#words" data-g="inv">invariant</a>. Then it's still true at the end.</p>
+<p>This program adds 1 + 2 + 3 + ... Which sentence is always true at the marked place?</p>
+<div class="row" id="inB"></div>
+<div class="row"><button type="button" class="primary" id="inS">Next round</button><button type="button" id="inR">From the beginning</button></div>
+<p class="msg" id="inM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><pre style="font:16px/1.7 var(--mono);font-variant-ligatures:none;margin:0 0 12px;overflow-x:auto">total = 0
+i = 0
+while i &lt; n:
+    # here!
+    i = i + 1
+    total = total + i</pre><table class="stack"><thead><tr><th>i</th><th>total</th><th>your sentence</th></tr></thead><tbody id="inT"></tbody></table></div>
+</div>
+</div></section>
+
+<section class="band" id="model"><div class="in">
+<h2>Let the computer look at everything</h2>
+<div class="two">
+<div>
+<p>Two trains share a single piece of track. Each follows a small program. A crash happens only if both are on it at the same time. A <a class="term" href="#words" data-g="mc">model checker</a> tries out <b>every</b> order in which the steps can happen. Choose the rules, and let it search.</p>
+<div class="row" id="moB"></div>
+<div class="scr" id="moC" style="font:15px/1.7 var(--mono);font-variant-ligatures:none;background:#15161c;color:#f2f2ee;padding:14px 16px;border-radius:10px;margin:14px 0;white-space:pre-wrap"></div>
+<div class="row"><button type="button" class="primary" id="moG">Check every order</button></div>
+</div>
+<div class="panel"><div id="moX" aria-live="polite"></div></div>
+</div>
+<p style="margin-top:16px">Amazon has used such a tool (TLA+) for its cloud. In one database, it found an error that could have lost data. It took <b>35 steps in exactly the right order</b>. All the tests and reviews had missed it.</p>
+</div></section>
+
+<section class="band pale" id="lambda"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Calculating with nothing but functions</h2>
+<div class="two">
+<div>
+<p>In the 1930s, before there were computers, Alonzo Church looked for the smallest language that can calculate everything. His <a class="term" href="#words" data-g="lam">lambda calculus</a> has only functions, no numbers and no "if". <code>λx. x</code> means "take x, and give x back". There's one single rule: <b>put in what's given</b>.</p>
+<div class="row" id="laB"></div>
+<div class="row"><button type="button" class="primary" id="laS">One step</button><button type="button" id="laR">From the beginning</button></div>
+<p class="msg" id="laM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><div class="lam" id="laX" aria-live="polite"></div></div>
+</div>
+<p style="margin-top:16px">It can do exactly as much as a Turing machine. Python's <code>lambda</code> got its name from it. And because it's so small, you can prove things about it. Many proof tools are built on it.</p>
+</div></section>
+
+<section class="band" id="how"><div class="in">
+<h2>From a little to a lot of certainty</h2>
+<div class="two">
+<div>
+<div class="ctl"><label>Choose a level<input type="range" id="hoR" min="0" max="5"></label></div>
+<p class="msg" id="hoM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="hoD" viewBox="0 0 340 230" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="real"><div class="in">
+<h2>Where it's really used</h2>
+<div class="cards">
+<div class="card"><h3>Computer chips</h3><p>In 1994, a processor from Intel divided some numbers wrongly. The recall cost 475 million dollars. Since then, chip makers have proved the calculating parts of their chips.</p></div>
+<div class="card"><h3>An operating system core</h3><p>seL4 has about 8,700 lines of C. The proof has 200,000 lines, and the whole project took about 25 years of one person's work. 160 bugs were found on the way, 144 of them by the proof and not by tests.</p></div>
+<div class="card"><h3>Compilers</h3><p>CompCert translates C into machine code, and it's proved that the meaning doesn't change on the way.</p></div>
+<div class="card"><h3>Trains</h3><p>In Paris, the safety software for the driverless metro line 14 was developed with a formal method in the 1990s.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="limits"><div class="in">
+<h2>What even a proof can't promise</h2>
+<div class="two">
+<div><p class="stepno" id="liN"></p><p id="liQ" style="font-weight:700"></p><div class="opts2" id="liO"></div><p class="msg" id="liM" aria-live="polite" style="margin-top:14px"></p><div class="row"><button type="button" class="primary" id="liX" hidden>Next one</button></div></div>
+<div class="panel"><p style="margin-top:0"><b>For your own programs</b></p><ul style="margin-bottom:0"><li>Write down what goes in, and what must come out.</li><li>Test the edges: empty, zero, one, very large.</li><li>Let the computer make up random tests, and check a <b>rule</b>. For example: "sorting twice gives the same as sorting once".</li><li>Use types. They're a small proof that you get for free.</li></ul></div>
+</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: Joshua Bloch on the middle of two numbers (2006); seL4 project, Trustworthy Systems; Newcombe and others, how Amazon Web Services uses formal methods (2015). The search through every order really runs in your browser.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"proving.html",
+gl:[
+["spec","Specification","An exact description of what a program should do.","A contract.","\"The list is sorted afterwards, and nothing is missing\""],
+["inv","Invariant","A sentence that stays true all the time.","\"There are always 52 cards, however you shuffle.\"","total = 1 + 2 + ... + i"],
+["proof","Proof","A chain of steps that leaves no doubt, for every case.","Not \"I've never seen a black swan\", but a reason why there can't be one.","See: Proof and discrete math"],
+["mc","Model checker","A program that tries out every possible order of steps.","Walking through every corridor of a maze.","TLA+, SPIN"],
+["pa","Proof assistant","A program that checks every step of a proof.","A very strict teacher.","Lean, Rocq (formerly Coq), Isabelle"],
+["state","State","Everything that the program knows at one moment.","A photo of a chessboard.","A waits, B is on the track"],
+["lam","Lambda calculus","A tiny language in which there are only functions.","Building everything from one single kind of brick.","λx. x"],
+["fv","Formal verification","Proving with mathematics that a system fits its specification.","The structural calculation for a bridge.","seL4, chips, trains"]
+],
+quiz:[
+["What does a successful test show?",["That there are no bugs","That this one case works","That the program is fast","Nothing at all"],1,"For all cases, you need a proof."],
+["Why is (low + high) / 2 dangerous in some languages?",["It's too slow","The sum can get too large and jump into the negative","Division is forbidden","It isn't"],1,"It only happens with huge lists, so nobody noticed."],
+["What's an invariant?",["A variable","A sentence that every round keeps true","A bug","A type of loop"],1,"It lets you say something about a million rounds at once."],
+["What does a model checker do?",["It draws models","It goes through every state that can be reached","It checks the spelling","It tests at random"],1,"And if it finds an error, it shows you the exact way there."],
+["What does the lambda calculus consist of?",["Numbers and tables","Only functions, and putting things into them","Ones and zeros","Pictures"],1,"You can even build numbers from functions."],
+["A program is proved correct, but the specification forgot a case. What then?",["That can't happen","The program can still do the wrong thing","The proof repairs it","The computer reports it"],1,"The proof only covers what was written down."],
+["Why isn't all software proved?",["It's forbidden","It's a great deal of work","It makes programs slow","Nobody has thought of it"],1,"For seL4, there were about 23 lines of proof for each line of C."],
+["What's a good, cheap first step?",["Nothing","Write down rules, and let the computer test them with random values","Prove everything","Buy a new computer"],1,"It finds many cases that you'd never have thought of."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const HI=["var(--hi)","#15161c"],box=(x,y,w,h,t,f,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f||"var(--card)"}" stroke="currentColor" stroke-width="2"/>${String(t).split("|").map((s,i,a)=>`<text x="${x+w/2}" y="${y+h/2+5+(i-(a.length-1)/2)*17}" font-size="14" text-anchor="middle"${c?` style="fill:${c}"`:""}>${s}</text>`).join("")}`,ar=(x1,y1,x2,y2,c,w,d)=>{const l=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/l,v=(y2-y1)/l;return`<path d="M${x1} ${y1}L${x2} ${y2}M${x2-u*10-v*6} ${y2-v*10+u*6}L${x2} ${y2}L${x2-u*10+v*6} ${y2-v*10-u*6}" fill="none" stroke="${c||"currentColor"}" stroke-width="${w||2.5}"${d?` stroke-dasharray="${d}"`:""}/>`};
+const MX=2147483647,TS=k=>k>20?MX:k>10?Math.round(1e9+(MX-1e9)*(k-10)/11):Math.round(10**(k*.9)),wrap=n=>n>MX?n-4294967296:n;function te(){const n=TS(+$("teR").value),lo=Math.floor(n/2),hi=n-1,s=lo+hi,w=wrap(s);$("teV").textContent=n.toLocaleString("en-US");$("teX").innerHTML=`low = ${lo.toLocaleString("en-US")}<br>high = ${hi.toLocaleString("en-US")}<br>low + high = <b class="${w<0?"no":"ok"}">${w.toLocaleString("en-US")}</b><br>middle = <b class="${w<0?"no":"ok"}">${Math.trunc(w/2).toLocaleString("en-US")}</b>`;$("teM").innerHTML=w<0?'<span class="no">There it is.</span> A negative position. The program crashes.':"Everything's right here. Will it always be?"}$("teR").addEventListener("input",te);$("teG").addEventListener("click",()=>{const n=TS(+$("teR").value);let b=0;for(let i=0;i<1e6;i++){const h=Math.floor(Math.random()*n),l=Math.floor(Math.random()*(h+1));if(l+h>MX)b++}$("teM").innerHTML=b?`<span class="no">${b.toLocaleString("en-US")} of a million tests went wrong.</span> With a list of more than a billion entries, you notice it.`:"<b>A million tests, all green.</b> With lists of this size, you could test for a hundred years and never see it."});
+cases("co",[["\"After sorting, the list is in order.\" Is that enough as a specification?",["Yes","No"],1,"A program that always returns an empty list would fit. An empty list is in order! It has to say as well: \"and it contains exactly the same things as before\"."],["\"The elevator never moves with an open door.\" Is that enough?",["Yes","No"],1,"An elevator that never moves at all would be perfect. You need two kinds of sentence: something bad never happens, and something good happens in the end."],["\"For every whole number from 0 upwards, it returns the largest whole number whose square isn't more than it.\"",["Clear enough","Too vague"],0,"It says what goes in, what comes out, and leaves no choice. For 10, it's 3."]],"Contract","Imagine a lazy programmer who wants to do as little as possible. Could they cheat?");
+const IV=[["total is an even number",(i,t)=>t%2==0],["total = 1 + 2 + ... + i",(i,t)=>t==i*(i+1)/2],["total is larger than i",(i,t)=>t>i]];let ik=1,ii=0;function inv(){on("inB",ik);const n=6;let h="",t=0,bad=-1;for(let i=0;i<=ii;i++){t+=i;const o=IV[ik][1](i,t);if(!o&&bad<0)bad=i;h+=`<tr><td data-label="i">${i}</td><td data-label="total">${t}</td><td data-label="your sentence"><b class="${o?"ok":"no"}">${o?"true":"false"}</b></td></tr>`}$("inT").innerHTML=h;$("inM").innerHTML=bad>=0?`<span class="no">Not an invariant.</span> It's false when i is ${bad}. One single round is enough to rule it out.`:ik==1?(ii<2?"True so far. Go on.":"<b>It holds, and here's the reason:</b> if total was the sum up to i, and you make i one larger and add it, then total is the sum up to the new i. So it's true for every n. At the end, i = n, and the total is right."):"True so far. Go on."}btns("inB",IV.map(v=>v[0]),i=>{ik=i;ii=0;inv()});$("inS").addEventListener("click",()=>{if(ii<6)ii++;inv()});$("inR").addEventListener("click",()=>{ii=0;inv()});
+/* model checker: state [pcA,pcB,flagA,flagB,turn] */
+const MO=[["Look, then go",["if the track is free:","    say \"I'm on it\", and go","leave, and say \"free\""],["waits","has seen that the track is free","is on the track"],(s,p)=>{const o=1-p,n=s.slice();if(s[p]==0){if(s[2+o])return null;n[p]=1}else if(s[p]==1){n[p]=2;n[2+p]=1}else{n[p]=0;n[2+p]=0}return n},2,["sees that the track is free","says \"I'm on it\", and goes","leaves the track"]],
+["Say it first",["say \"I want to go\"","wait until the other doesn't want to","go","leave, and take back the wish"],["is elsewhere","wants to go","is on the track"],(s,p)=>{const o=1-p,n=s.slice();if(s[p]==0){n[p]=1;n[2+p]=1}else if(s[p]==1){if(s[2+o])return null;n[p]=2}else{n[p]=0;n[2+p]=0}return n},2,["says \"I want to go\"","goes onto the track","leaves the track"]],
+["Say it, and be polite",["say \"I want to go\"","say \"after you\"","wait while the other wants to, and it's their turn","go","leave, and take back the wish"],["is elsewhere","wants to go","is waiting politely","is on the track"],(s,p)=>{const o=1-p,n=s.slice();if(s[p]==0){n[p]=1;n[2+p]=1}else if(s[p]==1){n[p]=2;n[4]=o}else if(s[p]==2){if(s[2+o]&&s[4]==o)return null;n[p]=3}else{n[p]=0;n[2+p]=0}return n},3,["says \"I want to go\"","says \"after you\"","goes onto the track","leaves the track"]]];let mk=0;function mcheck(m){const step=m[3],on2=m[4],S0=[0,0,0,0,0],seen=new Map([[S0+"",null]]),q=[S0];let crash=null,dead=null;while(q.length){const s=q.shift();if(s[0]==on2&&s[1]==on2){crash=crash||s;continue}let mv=0;for(const p of[0,1]){const n=step(s,p);if(!n)continue;mv=1;if(!seen.has(n+"")){seen.set(n+"",[s,p]);q.push(n)}}if(!mv&&!dead)dead=s}const tr=e=>{const o=[];while(seen.get(e+"")){const[s,p]=seen.get(e+"");o.unshift([p,m[5][s[p]]]);e=s}return o};return{n:seen.size,crash:crash&&tr(crash),dead:dead&&tr(dead)}}function mo(){on("moB",mk);$("moC").textContent="Each train, again and again:\n"+MO[mk][1].join("\n");$("moX").innerHTML='<p style="margin:0">Not checked yet. What do you think: is it safe?</p>'}btns("moB",MO.map(m=>m[0]),i=>{mk=i;mo()});$("moG").addEventListener("click",()=>{const r=mcheck(MO[mk]),t=r.crash||r.dead,L=x=>`<ol class="trace">${x.map(([p,a])=>`<li><b>Train ${p?"B":"A"}</b> ${esc(a)}</li>`).join("")}</ol>`;$("moX").innerHTML=`<p style="margin-top:0">${r.n} different states can be reached.</p>`+(r.crash?`<p><b class="no">Crash!</b> The shortest way there:</p>${L(t)}<p style="margin-bottom:0">Both looked before one of them had gone.</p>`:r.dead?`<p><b class="no">No crash, but they get stuck forever.</b></p>${L(t)}<p style="margin-bottom:0">Now each one is waiting for the other.</p>`:'<p style="margin-bottom:0"><b class="ok">No crash, and nobody gets stuck. In any order at all.</b> This isn\'t a test. Every possible state was looked at. The idea is known as Peterson\'s algorithm (1981).</p>')});
+/* lambda: ["v",n] ["l",n,b] ["a",f,x] */
+const Vv=n=>["v",n],Ll=(n,b)=>["l",n,b],Aa=(f,...x)=>x.reduce((a,b)=>["a",a,b],f);let fr=0;const free=(t,n)=>t[0]=="v"?t[1]==n:t[0]=="l"?t[1]!=n&&free(t[2],n):free(t[1],n)||free(t[2],n),sub=(t,n,x)=>{if(t[0]=="v")return t[1]==n?x:t;if(t[0]=="a")return["a",sub(t[1],n,x),sub(t[2],n,x)];if(t[1]==n)return t;if(free(x,t[1])){const m=t[1][0]+"'".repeat(++fr);return["l",m,sub(sub(t[2],t[1],Vv(m)),n,x)]}return["l",t[1],sub(t[2],n,x)]},red=t=>{if(t[0]=="v")return null;if(t[0]=="l"){const b=red(t[2]);return b&&["l",t[1],b]}if(t[1][0]=="l")return sub(t[1][2],t[1][1],t[2]);const f=red(t[1]);if(f)return["a",f,t[2]];const x=red(t[2]);return x&&["a",t[1],x]},hasR=t=>!!red(t),show=(t,m)=>{if(t[0]=="v")return t[1];if(t[0]=="l")return`λ${t[1]}. ${show(t[2],m)}`;if(t[1][0]=="l"&&m){return`(λ<mark>${t[1][1]}</mark>. ${show(t[1][2],0)}) <mark>${wrapT(t[2],0)}</mark>`}const f=t[1][0]=="l"?`(${show(t[1],m)})`:show(t[1],m),fr=m&&hasR(t[1]);return f+" "+wrapT(t[2],m&&!fr)},wrapT=(t,m)=>t[0]=="v"?t[1]:`(${show(t,m)})`;
+const v=Vv,T2=()=>Ll("f",Ll("x",Aa(v("f"),Aa(v("f"),v("x"))))),T1=()=>Ll("f",Ll("x",Aa(v("f"),v("x")))),LA=[["Give it back",()=>Aa(Ll("x",v("x")),v("tea")),"The simplest function. Out comes exactly what goes in: tea."],["Yes or no",()=>Aa(Ll("a",Ll("b",v("a"))),v("tea"),v("coffee")),"\"True\" is a function that takes two things and keeps the first one. \"False\" would keep the second. With that, you have \"if\"."],["Plus one",()=>Aa(Ll("n",Ll("f",Ll("x",Aa(v("f"),Aa(v("n"),v("f"),v("x")))))),T1()),"The number 2 is \"do f twice\". So numbers are functions as well: 1 is λf. λx. f x, and out comes 2."],["For ever",()=>Aa(Ll("x",Aa(v("x"),v("x"))),Ll("x",Aa(v("x"),v("x")))),"It becomes itself again, and again. So even this tiny language can run forever."]];let lk2=0,ls;function la(){on("laB",lk2);const r=red(ls[ls.length-1]);$("laX").innerHTML=ls.map((t,i)=>`<div>${i?"= ":""}${show(t,i==ls.length-1?1:0)}</div>`).join("");$("laS").disabled=!r||ls.length>6;$("laM").innerHTML=!r||ls.length>6?"<b>"+(r?"No end in sight.":"Finished.")+"</b> "+LA[lk2][2]:"Next, the right yellow part is put in wherever the left yellow letter stands."}const lar=()=>{fr=0;ls=[LA[lk2][1]()];la()};btns("laB",LA.map(l=>l[0]),i=>{lk2=i;lar()});$("laS").addEventListener("click",()=>{const r=red(ls[ls.length-1]);if(r)ls.push(r);la()});$("laR").addEventListener("click",lar);
+const HO=[["Tried it once","\"It works on my computer.\"","nothing"],["Tests","Chosen cases are checked again after each change.","little"],["Random tests with rules","The computer makes up thousands of cases and checks a rule.","a bit more"],["Types","The compiler proves that text and numbers never get mixed up, for every run.","little, with a modern language"],["Model checker","All orders of a simplified model are visited. Finds errors in the plan, not in the finished code.","days to weeks"],["Full proof","A proof assistant checks every step, right down to the code.","years"]];function ho(){const k=+$("hoR").value;$("hoD").innerHTML=HO.map((h,i)=>{const y=190-i*34;return box(10+i*0,y,140+i*36,28,"",i==k?"var(--blue)":"var(--g)")+`<text x="18" y="${y+19}" font-size="14" style="fill:${i==k?"var(--card)":"var(--ink)"}">${h[0]}</text>`}).join("");$("hoD").setAttribute("aria-label",HO[k][0]);$("hoM").innerHTML=`<b>${HO[k][0]}.</b> ${HO[k][1]} Effort: ${HO[k][2]}.`}$("hoR").addEventListener("input",ho);
+cases("li",[["The program was proved to fit its specification. The specification says \"speed in km/h\", but the sensor delivers miles.",["The proof protects you","It goes wrong all the same"],1,"The proof can't know what's true in the real world outside. That's always an assumption."],["The program is proved, but a cosmic ray flips a bit in the memory.",["Also covered","Not covered"],1,"The proof assumes that the hardware works. For that, you need spare parts and checks."],["Can there be a program that decides for EVERY other program whether it's correct?",["Yes, one day","No, never"],1,"This follows from the halting problem, in the lesson Machines and languages. Tools can handle many programs, but never all of them."],["An AI writes code and also a proof, and a proof assistant has accepted the proof.",["You have to believe the AI","You only have to trust the checker and the specification"],1,"That's the charm of it: it doesn't matter who found the proof. But read the specification yourself!"]],"Case","Ask: did the proof know about this?");
+SITE.boot(()=>{$("teR").value=6;te();inv();mo();lar();$("hoR").value=2;ho()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

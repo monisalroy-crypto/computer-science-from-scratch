@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Operating systems</title>
-<meta name="claude:search" content="Part of a beginner computer science course, explaining what an operating system like Windows, macOS, Android or iOS actually does, with a plain-language glossary, a section on the kernel, and sections on the command line, user accounts, updates, virtual memory, interrupts, battery, networking and virtual machines. You step through everyday tasks on a layered diagram of you, apps, the operating system and hardware, watch apps take turns on the processor, fill up memory, see how files are stored, step through a computer starting up, and take a short quiz. Bold flat colour for each part of the course.">
+<meta name="claude:search" content="Part of a beginner computer science course, explaining what an operating system like Windows, macOS, Android or iOS actually does, with a plain-language glossary, a section on the kernel, and sections on the command line, user accounts, updates, virtual memory, interrupts, battery, networking and virtual machines. You step through everyday tasks on a layered diagram of you, apps, the operating system and hardware, watch apps take turns on the processor, fill up memory, see how files are stored, step through a computer starting up, and take a short quiz. Bold flat color for each part of the course.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -222,10 +222,10 @@ nav.jump .scroll{overflow-x:auto}
 <section class="band pale" id="kernel"><div class="in">
 <h2>What is a kernel?</h2>
 <p>The <b>kernel</b> is the core of the operating system. It is the one piece of software that is allowed to give orders straight to the hardware: the processor, memory, storage, screen, camera and so on. Everything else, including the rest of the operating system and every app, has to ask the kernel to do things for it.</p>
-<p><b>Think of a car.</b> The kernel is the engine and gearbox, hidden under the bonnet doing the real work. The rest of the operating system is the dashboard, the steering wheel and the pedals: the parts you see and touch. Apps are the trips you take. You never reach into the engine yourself. You press the pedal, and the car does the rest.</p>
+<p><b>Think of a car.</b> The kernel is the engine and gearbox, hidden under the hood doing the real work. The rest of the operating system is the dashboard, the steering wheel and the pedals: the parts you see and touch. Apps are the trips you take. You never reach into the engine yourself. You press the pedal, and the car does the rest.</p>
 <div class="two" style="margin-top:18px">
 <div>
-<svg id="rings" viewBox="0 0 320 320" role="img" aria-label="Rings diagram: apps on the outside, then the rest of the operating system, then the kernel, with hardware at the centre"></svg>
+<svg id="rings" viewBox="0 0 320 320" role="img" aria-label="Rings diagram: apps on the outside, then the rest of the operating system, then the kernel, with hardware at the center"></svg>
 <p class="muted" style="text-align:center;margin-top:6px">Tap a ring to see what that layer does. The further in, the closer to the hardware.</p>
 </div>
 <div class="panel" aria-live="polite"><div class="stepno" id="ringNo"></div><div id="ringText" style="font-size:17px"></div></div>
@@ -422,7 +422,7 @@ nav.jump .scroll{overflow-x:auto}
 <div>
 <h2>Virtual machines: a computer inside a computer</h2>
 <p>A <a class="term" href="#words" data-g="vm2">virtual machine</a> is a pretend computer made entirely of software. A program called a <a class="term" href="#words" data-g="hyper">hypervisor</a> splits one real computer's processor, memory and storage into several pretend ones. Each pretend computer runs its own operating system, which believes it has real hardware all to itself.</p>
-<p><b>Think of a big house split into flats.</b> One building, but each flat has its own front door, kitchen and residents, and doesn't see the others.</p>
+<p><b>Think of a big house split into apartments.</b> One building, but each apartment has its own front door, kitchen and residents, and doesn't see the others.</p>
 <p>Why bother? To run Windows apps on a Mac, to test software safely (if it breaks, only the pretend computer breaks), and to run the internet: cloud companies rent out virtual machines, so one powerful server can host dozens of customers.</p>
 </div>
 <div>
@@ -472,7 +472,7 @@ nav.jump .scroll{overflow-x:auto}
 {
 const $=i=>document.getElementById(i);
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const FS0={"":["Documents","Photos","Music","notes.txt"],"Documents":["shopping.txt","report.docx"],"Photos":["holiday.jpg","cat.jpg","Birthday"],"Photos/Birthday":["cake.jpg"],"Music":["song.mp3"]};
+const FS0={"":["Documents","Photos","Music","notes.txt"],"Documents":["shopping.txt","report.docx"],"Photos":["vacation.jpg","cat.jpg","Birthday"],"Photos/Birthday":["cake.jpg"],"Music":["song.mp3"]};
 let st={fs:JSON.parse(JSON.stringify(FS0)),cwd:"",tlog:["Welcome. Type help to see the commands you can try."],user:"a",uact:null,ins:"app",istep:0,nstep:0,ir:{mode:"int",t:0,work:0,waste:0,pending:null,lastWait:null,log:[]},lpm:false,vm:"mac",g:"kernel",ring:"kern",kern:true,sc:"photo",step:0,open:["Music","Messages"],slow:true,mode:"phone",mem:[],file:null,boot:0,quiz:{}};
 
 /* ---------- layered stack ---------- */
@@ -538,7 +538,7 @@ $("back").addEventListener("click",()=>{if(st.step>0){st.step--;paintStep()}});
 const J=[
  ["Run apps and share the processor","Decides which app gets the processor and for how long, so everything feels smooth.","Restaurant: deciding which order the kitchen cooks next.","A running program is called a process. Your phone may have hundreds of processes at once, most of them small background jobs you never see, like checking for messages. The part of the kernel that hands out turns is the scheduler. It gives more turns to what you're using right now, so the app on screen feels quick."],
  ["Share out memory","Gives each app its own space in RAM and takes it back when the app closes.","Restaurant: seating guests at tables, and clearing tables when they leave.","Each app only sees its own space, as if it had the memory to itself. This is a big safety feature: a game can't read your banking app's memory. When memory runs out, the kernel decides what to close or move to storage."],
- ["Organise files","Keeps folders and file names, and the map of where each file is stored.","Restaurant: keeping the stockroom labelled so things can be found.","This part is called the file system. It also records extra details for each file, like its size, when it was changed, and who is allowed to open it. Windows mostly uses a file system called NTFS, and Apple devices use one called APFS."],
+ ["Organize files","Keeps folders and file names, and the map of where each file is stored.","Restaurant: keeping the stockroom labeled so things can be found.","This part is called the file system. It also records extra details for each file, like its size, when it was changed, and who is allowed to open it. Windows mostly uses a file system called NTFS, and Apple devices use one called APFS."],
  ["Talk to devices","Uses drivers to work with keyboards, printers, cameras, Wi-Fi and more.","Restaurant: knowing how to work each oven and machine.","There are thousands of models of printer, mouse and graphics chip. Instead of every app learning every model, the device maker writes one driver, and the kernel uses it for all apps. That's why plugging in a new printer sometimes means installing a driver first."],
  ["Keep things secure","Handles passwords, user accounts and app permissions, and keeps apps from snooping on each other.","Restaurant: only staff in the kitchen, and nobody eats off another table.","A permission is a yes or no rule about what an app may use, like your camera, microphone, location or contacts. On phones, the OS asks you the first time an app wants one. You can change these later in Settings. The OS also installs security updates to fix weaknesses."],
  ["Give you a way to use it","Draws the home screen, windows, menus and taskbar, and turns your taps and clicks into actions.","Restaurant: the front of house, menus and waiters.","This is the part most people think of as the operating system, because it's what you see. It's called the user interface. Underneath, it's built on the kernel just like any app is. Two devices can share a kernel but look completely different: Android phones from different makers all use the Linux kernel."]
@@ -603,7 +603,7 @@ $("mPc").addEventListener("click",()=>{st.mode="pc";st.mem=[];paintMem("Computer
 $("memReset").addEventListener("click",()=>{st.mem=[];paintMem("Everything closed. Only the OS itself is still using memory.")});
 
 /* ---------- files ---------- */
-const F=[["holiday.jpg","Photos","#c4401b",[3,4,5,17,18,30]],["shopping.txt","Documents","#0d7d74",[9]],["song.mp3","Music","#7a4cc2",[12,13,25,26,27,40,41]],["report.docx","Documents","#2b8a3e",[21,22,34,46]]];
+const F=[["vacation.jpg","Photos","#c4401b",[3,4,5,17,18,30]],["shopping.txt","Documents","#0d7d74",[9]],["song.mp3","Music","#7a4cc2",[12,13,25,26,27,40,41]],["report.docx","Documents","#2b8a3e",[21,22,34,46]]];
 function paintFiles(){
  $("files").innerHTML=F.map((f,i)=>`<button data-f="${i}" class="${st.file===i?"on":""}"><i style="background:${f[2]}"></i>${f[1]} / ${f[0]}</button>`).join("");
  document.querySelectorAll("#files button").forEach(b=>b.addEventListener("click",()=>{st.file=+b.dataset.f;paintFiles()}));
@@ -615,7 +615,7 @@ function paintFiles(){
 /* ---------- boot ---------- */
 const B=[
  ["Power on","Power reaches the processor. Memory is empty, because RAM forgets everything when switched off. So no operating system is running yet, and the processor needs to be told what to do first.",""],
- ["Firmware wakes up","Firmware is a small program stored in a chip on the main board, so it's there even with nothing in memory. It can be updated, but it doesn't disappear when the power is off. On PCs it's called BIOS or, on newer ones, UEFI. It runs a quick health check of memory, storage and other parts. Think of a caretaker unlocking the building and switching on the lights each morning.","Checking hardware…"],
+ ["Firmware wakes up","Firmware is a small program stored in a chip on the main board, so it's there even with nothing in memory. It can be updated, but it doesn't disappear when the power is off. On PCs it's called BIOS or, on newer ones, UEFI. It runs a quick health check of memory, storage and other parts. Think of a janitor unlocking the building and switching on the lights each morning.","Checking hardware…"],
  ["Find the operating system","The firmware looks in storage for a boot loader: a tiny program whose only job is to start the operating system. If you have two operating systems installed, this is where you pick one.","Loading…"],
  ["Load the kernel into memory","The boot loader copies the kernel, the core of the operating system, from storage into memory, then hands control of the processor to it. From this moment, the kernel is in charge.","Logo appears"],
  ["Start drivers and services","The kernel loads a driver for each device it finds, like Wi-Fi, sound and touchscreen. Then it starts services: programs that run quietly in the background, such as the one that checks for updates or connects to Wi-Fi.","Starting…"],
@@ -729,7 +729,7 @@ $("iOs").addEventListener("click",()=>{st.ins="os";st.istep=0;$("iOs").classList
 const NET=[
  ["App asks","You type a web address. The browser makes a system call: \"open a connection to this website\"."],
  ["Find the address","The operating system looks up the website's numeric address, a bit like looking up a phone number from a name."],
- ["Cut into packets","The request is cut into small pieces called packets, each labelled with where it's going and where it came from."],
+ ["Cut into packets","The request is cut into small pieces called packets, each labeled with where it's going and where it came from."],
  ["Driver sends it","The Wi-Fi driver hands the packets to the Wi-Fi chip, which sends them out as radio waves."],
  ["Replies come back","Reply packets arrive. The Wi-Fi chip raises an interrupt, the kernel puts the pieces back in order, and hands the web page to the browser, the right app among all the ones running."]];
 const paintN=stepper("nstep",()=>NET,"n");
@@ -776,7 +776,7 @@ function paintV(){
  $("vMac").classList.toggle("on",st.vm=="mac");$("vCloud").classList.toggle("on",st.vm=="cloud");
  $("vDia").innerHTML=st.vm=="mac"
  ?`<div class="n0">Real hardware: a Mac's processor, memory, storage<span>The only physical computer here</span><div class="n2">macOS (the real operating system)<span>Its kernel controls the real hardware</span><div class="n1">Hypervisor app, such as Parallels or VMware Fusion<span>Pretends to be a whole computer</span><div class="n3">Virtual machine running Windows<span>Windows thinks this is real hardware</span><div class="n4">Windows apps<span>Run normally, in a window on your Mac</span></div></div></div></div></div>`
- :`<div class="n0">One real server in a data centre<span>Lots of processor cores and memory</span><div class="n2">Hypervisor<span>Shares the server out and keeps each customer separate</span><div class="sib">${["Shop's website (Linux)","Bank app's database (Linux)","Company email (Windows)"].map(x=>`<div class="n3">Virtual machine<span>${x}</span></div>`).join("")}</div></div></div>`;
+ :`<div class="n0">One real server in a data center<span>Lots of processor cores and memory</span><div class="n2">Hypervisor<span>Shares the server out and keeps each customer separate</span><div class="sib">${["Shop's website (Linux)","Bank app's database (Linux)","Company email (Windows)"].map(x=>`<div class="n3">Virtual machine<span>${x}</span></div>`).join("")}</div></div></div>`;
 }
 $("vMac").addEventListener("click",()=>{st.vm="mac";paintV()});
 $("vCloud").addEventListener("click",()=>{st.vm="cloud";paintV()});
@@ -795,10 +795,10 @@ const GL=[
  ["process","Process","A program that is running right now. The same app can be stored on your phone without being a process; it becomes one when you open it.","A recipe written in the book versus the dish actually being cooked.","Each open app, and many small background jobs."],
  ["scheduler","Scheduler","The part of the kernel that decides which process gets to use the processor next, and for how long.","The head waiter deciding which order the chefs cook next.","Switching between Music and Messages many times a second."],
  ["driver","Driver","A small piece of software that lets the kernel talk to one particular device. Device makers usually write them.","An interpreter who speaks one machine's language.","A printer driver, a graphics card driver."],
- ["fs","File system","The operating system's method of naming, organising and finding files in storage, and keeping track of where each one is.","A library catalogue that tells you which shelf each book is on.","NTFS on Windows, APFS on Apple devices."],
+ ["fs","File system","The operating system's method of naming, organizing and finding files in storage, and keeping track of where each one is.","A library catalog that tells you which shelf each book is on.","NTFS on Windows, APFS on Apple devices."],
  ["perm","Permission","A yes or no rule about what an app is allowed to use or see.","A hotel key card that opens your room but not anyone else's.","Allowing an app to use your camera or location."],
  ["syscall","System call","A request an app sends to the kernel when it needs something only the kernel can do, like reading a file or using the camera.","Passing an order slip through the hatch into a staff-only kitchen.","Open this file. Save this photo. Play this sound."],
- ["firmware","Firmware","A small program stored in a chip on the main board, which runs first when you switch on. On PCs it's called BIOS or UEFI.","The caretaker who unlocks the building each morning, before anyone else arrives.","The screen you see for a moment when a PC starts."],
+ ["firmware","Firmware","A small program stored in a chip on the main board, which runs first when you switch on. On PCs it's called BIOS or UEFI.","The janitor who unlocks the building each morning, before anyone else arrives.","The screen you see for a moment when a PC starts."],
  ["boot","Booting and boot loader","Booting means starting up. The boot loader is a tiny program whose only job is to load the operating system.","Opening the restaurant: lights on, then the manager arrives.","Pressing the power button and waiting for the lock screen."],
  ["gui","Graphical user interface (GUI)","The picture-based way of using a device: icons, windows, menus and buttons you click or tap.","Ordering from a menu with photos by pointing at what you want.","The Windows desktop, the iPhone home screen."],
  ["cli","Command line","A text-only way to use a computer: you type a command and press Enter, and the computer types back.","Ordering by saying exactly what you want, in a few precise words.","Terminal on Mac, Command Prompt or PowerShell on Windows."],
@@ -806,9 +806,9 @@ const GL=[
  ["sig","Digital signature","A tamper-proof seal that proves software really came from its maker and hasn't been changed.","A wax seal on a letter: if it's broken, someone opened it.","App stores and OS updates are checked for one before installing."],
  ["virtmem","Virtual memory","The kernel's trick of giving each app its own pretend memory, and moving parts it isn't using out to storage when real RAM is full.","Moving things off the countertop to a nearby shelf when the counter is full.","The page file on Windows, swap on Mac and Linux."],
  ["interrupt","Interrupt","A signal from a device telling the processor \"I need attention now\". The processor pauses, deals with it, then carries on.","A doorbell, instead of checking the door every minute.","Key presses, mouse clicks, data arriving over Wi-Fi."],
- ["netstack","Network stack","The part of the kernel that handles internet connections: it cuts data into packets, sends them, and puts replies back together.","The post room of a company: it packs, labels, sends and sorts mail.","Every app going online uses it."],
- ["vm2","Virtual machine","A pretend computer made entirely of software, running its own operating system inside a real computer.","A flat inside a big house: its own front door and kitchen, but one building.","Running Windows in a window on a Mac. Cloud servers."],
- ["hyper","Hypervisor","The program that creates virtual machines and shares out the real computer's hardware between them.","The landlord who divides the house into flats and keeps them separate.","VMware, Parallels, Hyper-V."],
+ ["netstack","Network stack","The part of the kernel that handles internet connections: it cuts data into packets, sends them, and puts replies back together.","The mail room of a company: it packs, labels, sends and sorts mail.","Every app going online uses it."],
+ ["vm2","Virtual machine","A pretend computer made entirely of software, running its own operating system inside a real computer.","An apartment inside a big house: its own front door and kitchen, but one building.","Running Windows in a window on a Mac. Cloud servers."],
+ ["hyper","Hypervisor","The program that creates virtual machines and shares out the real computer's hardware between them.","The landlord who divides the house into apartments and keeps them separate.","VMware, Parallels, Hyper-V."],
  ["open","Open source","Software whose instructions anyone can read, change and share for free.","A recipe printed publicly that any cook may adapt.","Linux, the Firefox browser."]
 ];
 function showG(id){
@@ -824,7 +824,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("a.term");if(!a)r
 const R=[
  ["apps",152,"var(--card)","var(--ink)",28,"Apps","Camera, WhatsApp, games, the web browser. They run fenced in, in user mode. To use any hardware they must ask the kernel with a system call."],
  ["rest",114,"light-dark(#b9c7f7,#2a3a80)","var(--ink)",66,"Rest of the OS","The home screen, settings, file browser, app store and notifications. This is the part of the operating system you see and use. It also has to ask the kernel for anything involving hardware."],
- ["kern",78,"#1240e0","#fff",102,"Kernel","The hidden core. Its main parts are the scheduler (shares the processor), the memory manager (shares RAM), the file system (organises storage), drivers (talk to each device) and security checks. It is the only layer allowed to give orders to the hardware."],
+ ["kern",78,"#1240e0","#fff",102,"Kernel","The hidden core. Its main parts are the scheduler (shares the processor), the memory manager (shares RAM), the file system (organizes storage), drivers (talk to each device) and security checks. It is the only layer allowed to give orders to the hardware."],
  ["hw",42,"light-dark(#3a3f55,#c9cee0)","light-dark(#fff,#0b0d14)",165,"Hardware","The processor, RAM, storage, screen, camera, speaker and Wi-Fi chip. Hardware does exactly what it is told, and only the kernel tells it."]
 ];
 $("rings").innerHTML=R.map(r=>`<circle class="ring" data-r="${r[0]}" tabindex="0" role="button" aria-label="${r[5]}" cx="160" cy="160" r="${r[1]}" style="fill:${r[2]}"/>`).join("")+R.map(r=>`<text class="rl" x="160" y="${r[4]}" style="fill:${r[3]}">${r[5]}</text>`).join("");

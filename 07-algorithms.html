@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Algorithms</title>
-<meta name="claude:search" content="Part of a beginner computer science course, explaining algorithms as step-by-step recipes, with a plain-language glossary. You step through five sorting methods (insertion, selection, bubble, merge and quicksort) on the same five numbers, race one-by-one search against binary search, play a guess-my-number game, drop names into hash table drawers, watch a map search spread like ripples, compare how work grows with Big O bars, and take a short quiz. Bold flat colour for each part of the course.">
+<meta name="claude:search" content="Part of a beginner computer science course, explaining algorithms as step-by-step recipes, with a plain-language glossary. You step through five sorting methods (insertion, selection, bubble, merge and quicksort) on the same five numbers, race one-by-one search against binary search, play a guess-my-number game, drop names into hash table drawers, watch a map search spread like ripples, compare how work grows with Big O bars, and take a short quiz. Bold flat color for each part of the course.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -177,7 +177,7 @@ nav.jump .scroll{overflow-x:auto}
 </div>
 <div class="recipe" aria-label="A sorting recipe running on five numbers">
 <ol id="heroSteps">
-<li>Look at two neighbours.</li>
+<li>Look at two neighbors.</li>
 <li>If the left one is bigger, swap them.</li>
 <li>Move one place right and repeat.</li>
 <li>Do another pass until nothing swaps.</li>
@@ -233,7 +233,7 @@ END</pre>
 <div class="two">
 <div>
 <p>To compare methods, computer scientists use <a class="term" href="#words" data-g="bigo">Big O</a>. It does <b>not</b> measure seconds. It answers one question: <b>as the number of items grows, how fast does the work grow?</b> The letter <a class="term" href="#words" data-g="n">n</a> means "how many items". Big O usually describes the <a class="term" href="#words" data-g="worst">worst case</a>.</p>
-<p>You need one maths idea. A <a class="term" href="#words" data-g="log">logarithm</a> ("log") is how many times you can cut something in half until one item is left. You can halve 1,000 about 10 times.</p>
+<p>You need one math idea. A <a class="term" href="#words" data-g="log">logarithm</a> ("log") is how many times you can cut something in half until one item is left. You can halve 1,000 about 10 times.</p>
 <h3>The "double it" test</h3>
 <div class="scroll"><table><thead><tr><th>Pattern</th><th>When the list doubles, the work...</th></tr></thead><tbody>
 <tr><td>O(1)</td><td>stays the same</td></tr>
@@ -312,7 +312,7 @@ END</pre>
 <div class="msg" id="binM" aria-live="polite"></div>
 </div>
 <div class="row"><button id="rNext" class="primary">Next check</button><button id="rAll">Finish both</button><button id="rReset">Start again</button></div>
-<p class="muted" style="margin-top:10px">Binary search rule: when an even number of items is left, pick the middle that's left of centre (round down). Try 2: linear search wins that one.</p>
+<p class="muted" style="margin-top:10px">Binary search rule: when an even number of items is left, pick the middle that's left of center (round down). Try 2: linear search wins that one.</p>
 </div>
 <div class="two" style="margin-top:24px">
 <div>
@@ -382,7 +382,7 @@ END</pre>
 <p class="muted">The pond and maze pictures are teaching aids.</p>
 </div>
 <div class="panel">
-<svg id="map" viewBox="0 0 520 300" role="img" aria-label="Six towns joined by roads, coloured by how many steps from town A"></svg>
+<svg id="map" viewBox="0 0 520 300" role="img" aria-label="Six towns joined by roads, colored by how many steps from town A"></svg>
 <div class="msg" id="mMsg" aria-live="polite"></div>
 <div class="row"><button id="mNext" class="primary">Next ripple</button><button id="mReset">Start again</button></div>
 </div>
@@ -561,7 +561,7 @@ const SORTS={
  [[1,2,4,5,3],[1],[0,1],"Pass 2. The smallest of 2, 4, 5, 3 is 2. It's already in place, so nothing moves."],
  [[1,2,3,5,4],[2,4],[0,1,2],"Pass 3. The smallest of 4, 5, 3 is 3. Swap it with 4."],
  [[1,2,3,4,5],[3,4],[0,1,2,3,4],"Pass 4. The smallest of 5, 4 is 4. Swap it with 5. The last item is now in place too. Sorted!"]]},
- bub:{name:"Bubble sort",tab:"Bubble",idea:"Walk along the list comparing neighbours. Swap any pair in the wrong order. Big numbers \"bubble\" to the end, like bubbles in a fizzy drink.",rule:"Rule: each pass goes left to right. Stop after a pass with no swaps.",dl:"In its final place",
+ bub:{name:"Bubble sort",tab:"Bubble",idea:"Walk along the list comparing neighbors. Swap any pair in the wrong order. Big numbers \"bubble\" to the end, like bubbles in a fizzy drink.",rule:"Rule: each pass goes left to right. Stop after a pass with no swaps.",dl:"In its final place",
  about:"<h3>Big numbers float to the end</h3><p>Total for our five numbers: <b>10 comparisons and 7 swaps</b> over 4 passes. The list was already sorted after pass 3. Pass 4 was needed only to confirm nothing was left to swap.</p><p>Speed: n² usually. Only n on an already sorted list, thanks to the \"stop when no swaps\" rule. Mainly used for teaching.</p>",
  f:[[[5,2,4,1,3],[],[],"Start."],
  [[2,5,4,1,3],[0,1],[],"Pass 1. Compare 5 and 2: 5 is bigger, so swap."],
@@ -695,7 +695,7 @@ $("mReset").addEventListener("click",()=>{st.ripple=0;paintMap()});
 const Q=[
 ["What is an algorithm?",["A type of computer chip","A clear, step-by-step set of instructions for solving a problem","A website","A very fast computer"],1,"Like a recipe, but exact enough for a computer to follow."],
 ["Does an algorithm always need an input?",["Yes, always","No, it can have zero or more inputs","Only on phones","Only if it sorts"],1,"Knuth says zero or more inputs. It must have at least one output, though."],
-["What's the difference between an algorithm and a program?",["There is none","The algorithm is the idea; a program is that idea written in a language a computer can run","A program is always slower","Algorithms only exist in maths books"],1,"Two different programs can carry out the same algorithm."],
+["What's the difference between an algorithm and a program?",["There is none","The algorithm is the idea; a program is that idea written in a language a computer can run","A program is always slower","Algorithms only exist in math books"],1,"Two different programs can carry out the same algorithm."],
 ["In Big O, what does n stand for?",["Nothing","The number of items","The number of seconds","The name of the method"],1,"n is how many items there are, like pages in a phone book."],
 ["A list doubles in size. Roughly what happens to the work for an O(n²) method?",["It stays the same","It goes up by one step","It doubles","It roughly quadruples"],3,"Twice the data, four times the work. Ten times the data, a hundred times the work."],
 ["Insertion sort on 5, 2, 4, 1, 3. What does the list look like after the first step?",["2, 5, 4, 1, 3","1, 2, 4, 5, 3","2, 4, 1, 3, 5","5, 2, 4, 1, 3"],0,"2 slides left past 5 into its place in the sorted pile."],

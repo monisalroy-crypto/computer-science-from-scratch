@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -53,8 +53,8 @@ pre{margin:0}
 <h2>A question inside a question</h2>
 <div class="two">
 <div>
-<p>Who sold more than the average? You need <b>two</b> steps: find the average, then compare. Put the first question in brackets inside the second. That's a <a class="term" href="#words" data-g="sub">subquery</a>.</p>
-<p>When questions get longer, brackets inside brackets become hard to read. <code>WITH</code> lets you <b>name</b> a step and use it below, like a line of working in maths. That's a <a class="term" href="#words" data-g="cte">common table expression</a>, or CTE.</p>
+<p>Who sold more than the average? You need <b>two</b> steps: find the average, then compare. Put the first question in parentheses inside the second. That's a <a class="term" href="#words" data-g="sub">subquery</a>.</p>
+<p>When questions get longer, parentheses inside parentheses become hard to read. <code>WITH</code> lets you <b>name</b> a step and use it below, like a line of working in math. That's a <a class="term" href="#words" data-g="cte">common table expression</a>, or CTE.</p>
 <div class="row" id="sbB"></div>
 <p class="msg" id="sbM" aria-live="polite" style="margin-top:14px"></p>
 </div>
@@ -178,7 +178,7 @@ const table=(cols,rows,o={})=>`<table>${o.cap?`<caption>${o.cap}</caption>`:""}<
 const ST=[["Ann","North",9],["Bea","North",7],["Cal","North",7],["Dev","North",4],["Eve","South",8],["Fay","South",6],["Gus","South",1]],SC=["name","shop","sales"];
 $("dtT").innerHTML=table(SC,ST,{cap:"staff"});
 
-const SB=[["Inside brackets","SELECT name, sales\nFROM staff\nWHERE sales > (\n  SELECT AVG(sales) FROM staff\n)\nORDER BY sales DESC, name;",["name","sales"],[["Ann",9],["Eve",8],["Bea",7],["Cal",7]],"The inner query gives 6. The outer one then keeps everyone above 6. Fay sold exactly 6, so Fay isn't on the list."],["Named with WITH","WITH usual AS (\n  SELECT AVG(sales) AS mean FROM staff\n)\nSELECT name, sales\nFROM staff, usual\nWHERE sales > mean\nORDER BY sales DESC, name;",["name","sales"],[["Ann",9],["Eve",8],["Bea",7],["Cal",7]],"The same answer. The step now has a name, so you can read the query from top to bottom."],["Above their own shop's average","SELECT name, shop, sales\nFROM staff AS s\nWHERE sales > (\n  SELECT AVG(sales) FROM staff\n  WHERE shop = s.shop\n)\nORDER BY shop, sales DESC, name;",["name","shop","sales"],[["Ann","North",9],["Bea","North",7],["Cal","North",7],["Eve","South",8],["Fay","South",6]],"The inner query mentions <code>s.shop</code> from the outer one, so its answer changes with the shop. North's average is 6.75 and South's is 5. Now Fay counts."]];
+const SB=[["Inside parentheses","SELECT name, sales\nFROM staff\nWHERE sales > (\n  SELECT AVG(sales) FROM staff\n)\nORDER BY sales DESC, name;",["name","sales"],[["Ann",9],["Eve",8],["Bea",7],["Cal",7]],"The inner query gives 6. The outer one then keeps everyone above 6. Fay sold exactly 6, so Fay isn't on the list."],["Named with WITH","WITH usual AS (\n  SELECT AVG(sales) AS mean FROM staff\n)\nSELECT name, sales\nFROM staff, usual\nWHERE sales > mean\nORDER BY sales DESC, name;",["name","sales"],[["Ann",9],["Eve",8],["Bea",7],["Cal",7]],"The same answer. The step now has a name, so you can read the query from top to bottom."],["Above their own shop's average","SELECT name, shop, sales\nFROM staff AS s\nWHERE sales > (\n  SELECT AVG(sales) FROM staff\n  WHERE shop = s.shop\n)\nORDER BY shop, sales DESC, name;",["name","shop","sales"],[["Ann","North",9],["Bea","North",7],["Cal","North",7],["Eve","South",8],["Fay","South",6]],"The inner query mentions <code>s.shop</code> from the outer one, so its answer changes with the shop. North's average is 6.75 and South's is 5. Now Fay counts."]];
 function sub(i){on("sbB",i);const q=SB[i];$("sbP").textContent=q[1];$("sbT").innerHTML=table(q[2],q[3]);$("sbM").innerHTML=q[4]}btns("sbB",SB.map(s=>s[0]),sub);
 
 /* windows, worked out here for every setting */

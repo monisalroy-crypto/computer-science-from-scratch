@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,7 +26,7 @@
 <div>
 <div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Email, messaging and live apps</h1>
-<p>Email works like the post: you hand over a letter, and it's passed along until it reaches the right letterbox. A chat app works more like a <b>phone line that stays open</b>.</p>
+<p>Email works like the mail: you hand over a letter, and it's passed along until it reaches the right mailbox. A chat app works more like a <b>phone line that stays open</b>.</p>
 <p>This lesson follows both. You'll see why scammers can pretend to be your bank, and how two people can type in the same document at once.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#journey">An email's journey</a><a href="#fake">Who really sent it?</a><a href="#live">Keeping up to date</a><a href="#together">Typing together</a><a href="#pgp">Sealing it yourself: PGP</a><a href="#limits">Privacy and trade-offs</a><a href="#quiz-sec">Quiz</a></div></nav>
@@ -113,7 +113,7 @@
 <div class="panel"><ul class="chk" id="pgC" style="margin-top:0"></ul><p class="msg" id="pgM" aria-live="polite" style="margin-top:12px"></p></div>
 </div>
 <h3 style="margin-top:26px">What really happens to a long message</h3>
-<p>Public-key maths is slow. So PGP makes up a fresh random key, locks the <b>message</b> with that, and then locks only the <b>small random key</b> with Ben's public key. Ben's private key opens the small key, and the small key opens the message. Secure web pages use the same kind of mix.</p>
+<p>Public-key math is slow. So PGP makes up a fresh random key, locks the <b>message</b> with that, and then locks only the <b>small random key</b> with Ben's public key. Ben's private key opens the small key, and the small key opens the message. Secure web pages use the same kind of mix.</p>
 <div class="cards">
 <div class="card"><h3>Where it's used today</h3><p>Companies use it to send each other files, such as payments and health records. Linux systems use it to check that software downloads are genuine. Journalists use it with their sources.</p></div>
 <div class="card"><h3>Why most people don't</h3><p>You have to look after your keys for years. Lose the private key and your old messages stay locked for good. The subject line and the addresses usually aren't hidden either.</p></div>
@@ -148,8 +148,8 @@
 window.PAGE={file:"email-live.html",
 gl:[
 ["server","Mail server","A computer that sends, receives and stores email.","A post office.","The one your email provider runs"],
-["smtp","SMTP","The language that computers use to send email and pass it along.","The postal van.","Your app hands your message to a server with it"],
-["imap","IMAP","The language an email app uses to read mail that's kept on the server.","Looking into a letterbox without emptying it.","Your phone and laptop show the same inbox"],
+["smtp","SMTP","The language that computers use to send email and pass it along.","The mail truck.","Your app hands your message to a server with it"],
+["imap","IMAP","The language an email app uses to read mail that's kept on the server.","Looking into a mailbox without emptying it.","Your phone and laptop show the same inbox"],
 ["mx","MX record","A note in the internet's address book saying which server takes mail for a name.","The address of the right post office.","mail.example is handled by in.mail.example"],
 ["spf","SPF","A public list of the servers allowed to send mail for a name.","A list of approved delivery drivers.","shop.example allows two servers"],
 ["dkim","DKIM","A digital seal added by the sender's server. It breaks if someone changes what was sealed.","A wax seal on a letter.","Checked with a public key"],
@@ -167,7 +167,7 @@ quiz:[
 ["An app asks the server for news every 5 seconds. How many times is that in a minute?",["5","12","60","1"],1,"60 divided by 5 is 12, even if there's nothing new."],
 ["What's special about a WebSocket?",["It works without the internet","The connection stays open, so either side can send at any time","It's always free","It only carries pictures"],1,"The server doesn't have to wait to be asked."],
 ["Which job suits asking now and then, not an open line?",["A chat","A shared document","Tomorrow's weather","A live auction"],2,"It changes slowly."],
-["Two people edit the same word at once. What has to be handled?",["The position of each change may have moved","The colour of the text","The size of the screen","Nothing, it always works"],0,"If Ben adds letters at the start, \"position 3\" isn't where Amy meant any more."],
+["Two people edit the same word at once. What has to be handled?",["The position of each change may have moved","The color of the text","The size of the screen","Nothing, it always works"],0,"If Ben adds letters at the start, \"position 3\" isn't where Amy meant any more."],
 ["Amy wants only Ben to read her message. Which key locks it?",["Amy's private key","Amy's public key","Ben's public key","Ben's private key"],2,"Anyone can lock with Ben's public key, but only his private key opens it."],
 ["Amy wants to prove that she wrote it. Which key does she sign with?",["Her own private key","Her own public key","Ben's public key","Ben's private key"],0,"Only she has it. Anyone can check the signature with her public key."],
 ["With end-to-end encryption, who can read the message?",["The app's company","The internet provider","Only the people in the chat","Anyone on the same Wi-Fi"],2,"It's locked on one phone and unlocked on the other."]

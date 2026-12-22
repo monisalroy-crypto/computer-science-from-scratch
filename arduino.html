@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -136,7 +136,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <li><b>Add one sensor</b> and print its number. Breathe on it, or hold it, and watch the number move.</li>
 <li><b>Only then join them</b> with an <code>if</code>. Test each part alone first, because wires come loose more often than code breaks.</li>
 </ol>
-<div class="note" style="margin-top:20px"><b>Stay with batteries and USB power.</b> Don't build an oven controller at home. Anything on mains electricity needs a trained person and a separate safety switch that works even when the program doesn't.</div>
+<div class="note" style="margin-top:20px"><b>Stay with batteries and USB power.</b> Don't build an oven controller at home. Anything on household electricity needs a trained person and a separate safety switch that works even when the program doesn't.</div>
 <p style="margin-top:16px">Next, the same loop moves things: <a href="robots.html">Robots and drones</a>.</p>
 </div></section>
 
@@ -163,19 +163,19 @@ gl:[
 ["flash","Upload (flash)","To copy your program into the board's memory. It stays there without power.","Writing a recipe into the cook's head.","The arrow button in the Arduino program"],
 ["serial","Serial monitor","A window that shows the text sent by the board.","A phone line to the board.","The print() of hardware"],
 ["iot","Internet of Things (IoT)","Everyday objects with sensors that send data over a network.","Things that can phone home.","A fridge that reports its temperature"],
-["edge","Edge computing","Doing the work on or near the device, not in a faraway data centre.","Pulling your hand off a hot stove without asking anyone.","A camera that spots faults itself"],
+["edge","Edge computing","Doing the work on or near the device, not in a faraway data center.","Pulling your hand off a hot stove without asking anyone.","A camera that spots faults itself"],
 ["fail","Fail-safe","Built so that when something breaks, it ends up in the safest state.","A train that brakes if the driver lets go.","Sensor broken? Heater off."]
 ],
 quiz:[
-["What's the main difference between an Arduino Uno and a Raspberry Pi?",["The colour","The Uno runs one small program, and the Pi is a whole computer with an operating system","The Pi has no pins","There's none"],1,"Each is better for different jobs."],
+["What's the main difference between an Arduino Uno and a Raspberry Pi?",["The color","The Uno runs one small program, and the Pi is a whole computer with an operating system","The Pi has no pins","There's none"],1,"Each is better for different jobs."],
 ["Why put a thermocouple, not a chip, inside an oven?",["It's prettier","It's only two joined wires, so it survives the heat","It has Wi-Fi","It's heavier"],1,"The electronics stay outside, where it's cool."],
-["Why does a thermocouple need a helper chip?",["Its voltage is tiny, and it only shows a difference in temperature","It's too loud","To give it colour","It doesn't"],0,"The chip enlarges the signal and adds the temperature at the board."],
+["Why does a thermocouple need a helper chip?",["Its voltage is tiny, and it only shows a difference in temperature","It's too loud","To give it color","It doesn't"],0,"The chip enlarges the signal and adds the temperature at the board."],
 ["What does the heater do if your program crashes while it's on?",["Switches off by itself","Stays on","Explodes at once","Asks for help"],1,"A pin keeps its last state. That's why a separate safety switch matters."],
 ["read_temperature() gives None. What should the program do?",["Carry on","Switch the heater off and sound the alarm","Guess","Turn the heater up"],1,"If you can't measure, you can't control. Go to the safe state."],
 ["You put 5 volts on a Raspberry Pi's pin. What may happen?",["It runs faster","It may be destroyed","Nothing at all","It turns into an Arduino"],1,"Its pins are made for 3.3 volts."],
 ["Why use a gap between switching on and off?",["To save code","So the heater doesn't click on and off all the time","It looks nice","The law"],1,"The Electronics lesson calls this hysteresis."],
 ["Where should an emergency stop be decided?",["In the cloud","On the device itself","By email","In a spreadsheet"],1,"It must work without a network."],
-["What's a good first real project?",["An oven controller","A blinking light","A self-driving car","A lift"],1,"It proves that your board, cable and software work."],
+["What's a good first real project?",["An oven controller","A blinking light","A self-driving car","An elevator"],1,"It proves that your board, cable and software work."],
 ["A vaccine fridge logs 9 °C at night. Why does the log matter?",["It doesn't","Staff can see that the doses may be spoiled, and act","It keeps the fridge cold","It's decoration"],1,"The code protects people it will never meet."]
 ]};
 </script>
@@ -191,7 +191,7 @@ function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=
  $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
  $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
 const BA=["Arduino","Raspberry Pi"];
-cases("bd",[["A battery-powered sensor that must wake up, measure and sleep again for a year.",BA,0,"Very little power, one simple job."],["A bird box with a camera that puts videos on a web page.",BA,1,"Camera, storage and a web page need a whole computer."],["A machine that must switch a valve at exactly the right thousandth of a second.",BA,0,"Nothing else runs on it, so nothing gets in the way. On a Pi, the operating system may be busy for a moment."],["A robot that recognises faces and also controls six motors.",["Only one of them will do","Both can work together"],1,"It's a common design: the Pi thinks, and the Arduino handles the motors."]],"Case","");
+cases("bd",[["A battery-powered sensor that must wake up, measure and sleep again for a year.",BA,0,"Very little power, one simple job."],["A bird box with a camera that puts videos on a web page.",BA,1,"Camera, storage and a web page need a whole computer."],["A machine that must switch a valve at exactly the right thousandth of a second.",BA,0,"Nothing else runs on it, so nothing gets in the way. On a Pi, the operating system may be busy for a moment."],["A robot that recognizes faces and also controls six motors.",["Only one of them will do","Both can work together"],1,"It's a common design: the Pi thinks, and the Arduino handles the motors."]],"Case","");
 
 function tcd(){const h=+$("tcH").value,c=+$("tcC").value,uv=41*(h-c);$("tcA").textContent=h+" °C";$("tcB").textContent=c+" °C";const n=Math.max(0,Math.min(1,h/1000));$("tcD").innerHTML=`<rect x="8" y="50" width="96" height="120" rx="10" fill="color-mix(in srgb,var(--bad) ${Math.round(n*70)}%,var(--card))" stroke="currentColor" stroke-width="2"/><text x="56" y="40" font-size="15" text-anchor="middle">oven</text><path d="M64 110C130 60 170 80 236 92" fill="none" stroke="var(--blue)" stroke-width="5"/><path d="M64 110C130 160 170 140 236 128" fill="none" stroke="var(--hi)" stroke-width="5"/><circle cx="64" cy="110" r="9" fill="currentColor"/><text x="160" y="58" font-size="14" text-anchor="middle">metal 1</text><text x="160" y="172" font-size="14" text-anchor="middle">metal 2</text><rect x="236" y="74" width="96" height="72" rx="10" fill="var(--g)" stroke="currentColor" stroke-width="2"/><text x="284" y="106" font-size="19" text-anchor="middle">${(uv/1000).toFixed(2)}</text><text x="284" y="128" font-size="14" text-anchor="middle">millivolts</text><text x="284" y="64" font-size="15" text-anchor="middle">board</text>`;$("tcD").setAttribute("aria-label",`${(uv/1000).toFixed(2)} millivolts`);$("tcM").innerHTML=`Difference: ${h} − ${c} = <b>${h-c} degrees</b>. Each degree gives about 41 millionths of a volt, so the signal is <b>${(uv/1000).toFixed(2)} thousandths of a volt</b>. `+(h==c?"Both ends are equally warm, so there's no signal at all.":h<c?"The far end is colder, so the voltage is negative.":"A small battery gives 1,500 thousandths.")}["tcH","tcC"].forEach(i=>$(i).addEventListener("input",tcd));
 
@@ -298,7 +298,7 @@ void setup() {                   // runs once
   pinMode(BUZZER, OUTPUT);
 }
 
-void loop() {                    // runs for ever
+void loop() {                    // runs forever
   float t = sensor.readCelsius();
   if (isnan(t)) {                // "not a number": wire broken
     digitalWrite(HEATER, LOW);
@@ -309,13 +309,13 @@ void loop() {                    // runs for ever
     digitalWrite(HEATER, LOW);
   }
   delay(1000);                   // thousandths of a second
-}`,"There's no <code>while True</code>, because <code>loop()</code> already repeats for ever. You need curly brackets and semicolons, but you can still read it."]];
+}`,"There's no <code>while True</code>, because <code>loop()</code> already repeats forever. You need curly brackets and semicolons, but you can still read it."]];
 function real(i){on("rlB",i);$("rlC").textContent=RL[i][1];$("rlM").innerHTML=RL[i][2]}btns("rlB",RL.map(r=>r[0]),real);
 
 const JB=[["Vaccine fridge","Temperature, day and night","Above 8 °C? Send an alarm and write it down.","Doses are thrown away in time. Without it, people get a vaccine that doesn't work."],["Bakery oven","A thermocouple in each zone","Hold the recipe's temperature. Cut the gas if a sensor fails.","Every loaf is baked through, and the building doesn't burn down."],["Greenhouse","Wetness of the soil, light, warmth","Dry? Open the water valve for two minutes.","Less water, more food, and nobody has to get up at night."],["Factory motor","Heat and shaking","Shaking more than last month? Order a repair now.","The line stops for a planned hour, not for a surprise week."],["Lift","Door sensors, position, speed","Something in the door? Open again.","Nobody thinks about the program. That's the best praise it can get."],["Baby warmer","Skin temperature","Too warm, too cold, or sensor loose? Alarm.","A nurse can look after several babies at once."]];
 function job(i){on("jbB",i);const j=JB[i];$("jbC").innerHTML=`<h3 style="margin-top:0">${j[0]}</h3><p><b>Sense:</b> ${j[1]}</p><p><b>Decide and act:</b> ${j[2]}</p><p style="margin-bottom:0"><b>Why it matters:</b> ${j[3]}</p>`}btns("jbB",JB.map(j=>j[0]),job);
 
-const EA=[1,10,100,1000,10000],EB=[1,10,100,1000];function edge(){const a=EA[$("egX").value],b=EB[$("egY").value],s=$("egC").checked,n=s?a*1440:a*b*86400,y=n*20,f=v=>v>=1e12?(v/1e12).toFixed(1)+" TB":v>=1e9?(v/1e9).toFixed(1)+" GB":v>=1e6?(v/1e6).toFixed(1)+" MB":(v/1e3).toFixed(0)+" KB";$("egA").textContent=a.toLocaleString("en-GB");$("egB").textContent=b.toLocaleString("en-GB");$("egV").textContent=f(y);$("egM").innerHTML=`${n.toLocaleString("en-GB")} messages of about 20 bytes. `+(s?"The device works out the average, the highest and the lowest by itself, and sends only that.":y>1e9?"Expensive to send, and most of it says \"nothing changed\".":"That's easy to send.")}["egX","egY","egC"].forEach(i=>$(i).addEventListener("input",edge));
+const EA=[1,10,100,1000,10000],EB=[1,10,100,1000];function edge(){const a=EA[$("egX").value],b=EB[$("egY").value],s=$("egC").checked,n=s?a*1440:a*b*86400,y=n*20,f=v=>v>=1e12?(v/1e12).toFixed(1)+" TB":v>=1e9?(v/1e9).toFixed(1)+" GB":v>=1e6?(v/1e6).toFixed(1)+" MB":(v/1e3).toFixed(0)+" KB";$("egA").textContent=a.toLocaleString("en-US");$("egB").textContent=b.toLocaleString("en-US");$("egV").textContent=f(y);$("egM").innerHTML=`${n.toLocaleString("en-US")} messages of about 20 bytes. `+(s?"The device works out the average, the highest and the lowest by itself, and sends only that.":y>1e9?"Expensive to send, and most of it says \"nothing changed\".":"That's easy to send.")}["egX","egY","egC"].forEach(i=>$(i).addEventListener("input",edge));
 SITE.boot(()=>{tcd();otask(0);real(0);job(0);edge()});
 }
 </script>

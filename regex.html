@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,7 +26,7 @@
 <div>
 <div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Finding text with patterns</h1>
-<p>You can search a document for "07700 900123". But how do you search for <b>any phone number</b>? You need a way to say "five digits, a space, then six digits".</p>
+<p>You can search a document for "312-555-0142". But how do you search for <b>any phone number</b>? You need a way to say "three digits, a dash, three digits, a dash, four digits".</p>
 <p>That's a <a class="term" href="#words" data-g="regex">regular expression</a>, or <b>regex</b> for short. It looks like a cat walked over the keyboard, but it's built from a few small pieces. You'll learn them one at a time.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#first">Your first patterns</a><a href="#play">Six challenges</a><a href="#code">Use it in Python</a><a href="#greedy">Why it grabs too much</a><a href="#limits">When not to use one</a><a href="#quiz-sec">Quiz</a></div></nav>
@@ -58,9 +58,9 @@
 <tr><td><code>+</code></td><td>One or more of the thing before it</td><td><code>\d+</code> matches 7 and 2026</td></tr>
 <tr><td><code>*</code></td><td>None, one or more</td><td><code>go*al</code> matches gal and goooal</td></tr>
 <tr><td><code>?</code></td><td>One or none, so it's optional</td><td><code>colou?r</code> matches color and colour</td></tr>
-<tr><td><code>{5}</code></td><td>Exactly that many</td><td><code>\d{5}</code> matches 07700</td></tr>
+<tr><td><code>{4}</code></td><td>Exactly that many</td><td><code>\d{4}</code> matches 2026</td></tr>
 <tr><td><code>^ $</code></td><td>The start and the end</td><td><code>^\d+$</code> means digits and nothing else</td></tr>
-<tr><td><code>\</code></td><td>Takes away a special meaning</td><td><code>\.</code> matches a real full stop</td></tr>
+<tr><td><code>\</code></td><td>Takes away a special meaning</td><td><code>\.</code> matches a real period</td></tr>
 </tbody></table>
 </div></section>
 
@@ -90,17 +90,17 @@
 </div>
 <div class="panel"><pre style="margin:0">import re
 
-rows = ["07700 900123", "(07700) 900-456",
-        "07700.900789", "call me"]
+rows = ["312-555-0142", "(312) 555-0156",
+        "312.555.0178", "call me"]
 
 for row in rows:
     digits = re.sub(r"\D", "", row)
-    if re.fullmatch(r"\d{11}", digits):
+    if re.fullmatch(r"\d{10}", digits):
         print(digits)
     else:
-        print("Check this one:", row)</pre><p class="muted" style="margin:12px 0 6px">What it prints</p><pre style="margin:0">07700900123
-07700900456
-07700900789
+        print("Check this one:", row)</pre><p class="muted" style="margin:12px 0 6px">What it prints</p><pre style="margin:0">3125550142
+3125550156
+3125550178
 Check this one: call me</pre><p class="muted" style="margin:10px 0 0"><code>\D</code> with a capital means "not a digit". These numbers come from a range kept for films and examples.</p></div>
 </div>
 <div class="cards">
@@ -147,7 +147,7 @@ Check this one: call me</pre><p class="muted" style="margin:10px 0 0"><code>\D</
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-<p class="src">Sources: <a href="https://docs.python.org/3/howto/regex.html">Python, regular expression how-to</a>; <a href="https://developer.mozilla.org/docs/Web/JavaScript/Guide/Regular_expressions">MDN, regular expressions</a>; <a href="https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/">Cloudflare, details of the July 2019 outage</a>; <a href="https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama">Ofcom, phone numbers for drama</a>.</p>
+<p class="src">Sources: <a href="https://docs.python.org/3/howto/regex.html">Python, regular expression how-to</a>; <a href="https://developer.mozilla.org/docs/Web/JavaScript/Guide/Regular_expressions">MDN, regular expressions</a>; <a href="https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/">Cloudflare, details of the July 2019 outage</a>; the phone numbers use 555-01xx, a range kept for fiction.</p>
 </div></section>
 
 <footer class="band" id="siteFooter"></footer>
@@ -158,7 +158,7 @@ gl:[
 ["regex","Regular expression (regex)","A short description of a pattern in text.","\"A word that starts with B and has five letters\", as in a crossword.","\\d+ means one or more digits"],
 ["match","Match","A piece of text that fits the pattern.","A key that fits the lock.","2026 matches \\d+"],
 ["char","Character","One letter, digit, space or symbol.","One bead on a string.","a, 7, @, space"],
-["escape","Escape","Putting a backslash in front of a special character so that it means itself.","Saying \"the word 'stop'\", not telling someone to stop.","\\. is a real full stop"],
+["escape","Escape","Putting a backslash in front of a special character so that it means itself.","Saying \"the word 'stop'\", not telling someone to stop.","\\. is a real period"],
 ["greedy","Greedy","Taking as much text as possible while still matching.","Someone who fills their plate at a buffet.","\".+\" runs to the last quote"],
 ["backtrack","Backtracking","Going back to try another way when a match fails.","Trying another turning in a maze.","Can be very slow with a repeat inside a repeat"]
 ],
@@ -166,7 +166,7 @@ quiz:[
 ["What does \\d match?",["The letter d","Any one digit","A whole number of any length","A dot"],1,"One digit. Use \\d+ for one or more."],
 ["Which text does colou?r match?",["Only colour","Only color","Both color and colour","colouur"],2,"The ? makes the u optional."],
 ["What does the + mean in \\d+?",["Add the numbers","One or more digits","Exactly one digit","A plus sign"],1,"It repeats the thing just before it."],
-["You want to match a real full stop. What do you write?",[".","\\.","[^.]","dot"],1,"On its own, a dot means any character. The backslash takes away that meaning."],
+["You want to match a real period. What do you write?",[".","\\.","[^.]","dot"],1,"On its own, a dot means any character. The backslash takes away that meaning."],
 ["What does ^\\d{4}$ match?",["Any text with four digits in it somewhere","Exactly four digits and nothing else","Four letters","The number 4"],1,"^ is the start and $ is the end, so nothing else fits."],
 ["Which does gr[ae]y NOT match?",["gray","grey","graey","All of them match"],2,"Square brackets stand for one character, not two."],
 ["Why does \".+\" grab too much?",["It's broken","+ takes as much as it can, so it runs to the last quote","Quotes are special","It only works in Python"],1,"It's greedy. Use \".+?\" or \"[^\"]+\"."],
@@ -187,8 +187,8 @@ function build(p,fl){if(!p)return{e:"Type a pattern."};if(p.length>80)return{e:"
 function paint(p,t){const b=build(p,"gm");if(b.e)return{h:esc(t),n:-1,e:b.e};let h="",at=0,n=0,m;while((m=b.r.exec(t))){if(m[0]===""){b.r.lastIndex++;if(b.r.lastIndex>t.length)break;continue}h+=esc(t.slice(at,m.index))+`<mark>${esc(m[0])}</mark>`;at=m.index+m[0].length;n++}return{h:h+esc(t.slice(at)),n}}
 
 /* tester */
-const TXT="Order 1042 for Sam, 3 mugs, 07700 900123\nOrder 1043 for Bea, 12 cats, 07700 900456\nA grey cat, a gray cat, and a cot. Colour or color?";
-const EX=[["cat","Plain letters match themselves. Notice that it also finds the \"cat\" inside \"cats\"."],["\\d","One digit at a time. Each digit is its own match."],["\\d+","One or more digits together. Now whole numbers light up."],["\\d{5} \\d{6}","Five digits, a space, six digits. That's a phone number, and the order numbers are left alone."],["c.t","The dot stands for any one character, so it finds both cat and cot."],["gr[ae]y","Either letter in the brackets will do."],["[Cc]olou?r","A big or small C, and the u is optional."]];
+const TXT="Order 1042 for Sam, 3 mugs, 312-555-0142\nOrder 1043 for Bea, 12 cats, 312-555-0156\nA grey cat, a gray cat, and a cot. Colour or color?";
+const EX=[["cat","Plain letters match themselves. Notice that it also finds the \"cat\" inside \"cats\"."],["\\d","One digit at a time. Each digit is its own match."],["\\d+","One or more digits together. Now whole numbers light up."],["\\d{3}-\\d{3}-\\d{4}","Three digits, a dash, three digits, a dash, four digits. That's a phone number, and the order numbers are left alone."],["c.t","The dot stands for any one character, so it finds both cat and cot."],["gr[ae]y","Either letter in the brackets will do."],["[Cc]olou?r","A big or small C, and the u is optional."]];
 let note="";function test(){const r=paint($("rxP").value,$("rxT").value);$("rxH").innerHTML=r.h||"&nbsp;";$("rxM").innerHTML=r.n<0?`<span class="no">${esc(r.e)}</span>`:`<b>${r.n} match${r.n==1?"":"es"}.</b> ${note}`}
 btns("rxB",EX.map(e=>e[0]),i=>{on("rxB",i);$("rxP").value=EX[i][0];note=EX[i][1];test()});["rxP","rxT"].forEach(i=>$(i).addEventListener("input",()=>{on("rxB",-1);note="";test()}));
 
@@ -197,7 +197,7 @@ const CH=[["Match a three-digit number.",["123","007","940"],["12","1234","12a"]
 ["Match \"file\" followed by a number of any length.",["file1","file27","file2026"],["file","files","myfile1"],"Write the word file, then one or more digits.","file\\d+"],
 ["Match both spellings: \"organise\" and \"organize\".",["organise","organize"],["organice","organie","organisze"],"Square brackets hold the choices for one letter.","organi[sz]e"],
 ["Match a time such as 09:30.",["09:30","23:59","00:00"],["9:30","09.30","09:3"],"Two digits, a colon, two digits.","\\d\\d:\\d\\d"],
-["Match a price in pounds. The pence are optional.",["£5","£12.50","£100"],["5","£","£5.5","£5.500"],"Put the full stop and two digits in round brackets, with a ? after them. The stop needs a backslash.","£\\d+(\\.\\d{2})?"],
+["Match a price in dollars. The cents are optional.",["$5","$12.50","$100"],["5","$","$5.5","$5.500"],"Put the period and two digits in parentheses, with a ? after them. The period needs a backslash, and so does the dollar sign.","\\$\\d+(\\.\\d{2})?"],
 ["Match a username: 3 to 10 characters, letters, digits or underscores.",["sam","bea_99","x1y2z3"],["me","much_too_long","sam smith","a-b-c"],"\\w covers letters, digits and underscores. {3,10} means from 3 to 10.","\\w{3,10}"]];
 let ci=0;const cdone=new Set(),mine={};
 function chal(){const c=CH[ci],p=$("chP").value,b=p?build(p,""):{e:""};let okN=0;const R=b.r?build("^(?:"+p+")$",""):b,row=(t,want)=>{const g=R.r?R.r.test(t):null,ok=g===want;if(ok)okN++;return `<li>${esc(t)}<span class="${g===null?"muted":ok?"ok":"no"}">${want?"should match":"should not match"}${g===null?"":ok?": right":": wrong"}</span></li>`};
@@ -211,7 +211,7 @@ const GT='She said "hello" and he said "goodbye" to them.',GR=[['".+"',"Greedy. 
 const gr=i=>{on("grB",i);const r=paint(GR[i][0],GT);$("grH").innerHTML=r.h;$("grM").innerHTML=GR[i][1]};btns("grB",GR.map(g=>g[0]),gr);
 
 /* backtracking: 2^(n-1) ways to cut n letters into groups */
-function bt(){const n=+$("btN").value,w=2**(n-1),s=w/1e7;$("btV").textContent=n;$("btM").innerHTML=`There are <b>${w.toLocaleString("en-GB")}</b> ways to cut ${n} letters into groups. A simple tool may try them all before it gives up.<br><br>At 10 million tries a second, that's <b>${s<1?"under a second":s<120?Math.round(s)+" seconds":s<7200?Math.round(s/60)+" minutes":s<172800?Math.round(s/3600)+" hours":Math.round(s/86400)+" days"}</b>.`}
+function bt(){const n=+$("btN").value,w=2**(n-1),s=w/1e7;$("btV").textContent=n;$("btM").innerHTML=`There are <b>${w.toLocaleString("en-US")}</b> ways to cut ${n} letters into groups. A simple tool may try them all before it gives up.<br><br>At 10 million tries a second, that's <b>${s<1?"under a second":s<120?Math.round(s)+" seconds":s<7200?Math.round(s/60)+" minutes":s<172800?Math.round(s/3600)+" hours":Math.round(s/86400)+" days"}</b>.`}
 $("btN").addEventListener("input",bt);
 SITE.boot(()=>{$("rxT").value=TXT;on("rxB",2);$("rxP").value=EX[2][0];note=EX[2][1];test();go(0);gr(0);bt()});
 }

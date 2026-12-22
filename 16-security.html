@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Security</title>
-<meta name="claude:search" content="Part of a beginner computer science course on computer security, with a plain-language glossary. You test how long a password would take to guess, scramble messages with a Caesar cipher, watch a tiny change transform a SHA-256 hash, follow how public and private keys lock messages, hunt for red flags in a sample phishing email, and see how two-step login stops a stolen password, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course on computer security, with a plain-language glossary. You test how long a password would take to guess, scramble messages with a Caesar cipher, watch a tiny change transform a SHA-256 hash, follow how public and private keys lock messages, hunt for red flags in a sample phishing email, and see how two-step login stops a stolen password, then take a quiz. A flat field of the course part's color on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -71,7 +71,7 @@
 <p class="muted" style="color:#c4d1ff">A rough estimate, assuming an attacker with a stolen password file who can try 10 billion guesses a second. Don't type a password you really use.</p>
 </div>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#threats">Threats</a><a href="#malware-types">Malware</a><a href="#chain">Attack chain</a><a href="#passwords">Passwords</a><a href="#mfa">Two-step login</a><a href="#hashing">Hashing</a><a href="#crypto">Encryption</a><a href="#keys">Public keys</a><a href="#network-sec">Network</a><a href="#phish">Spot the scam</a><a href="#coders">For coders</a><a href="#web-attacks">Web attacks</a><a href="#defence">Defence in depth</a><a href="#soc">Defenders</a><a href="#cases">Real attacks</a><a href="#careers">Careers</a><a href="#habits">Safe habits</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#threats">Threats</a><a href="#malware-types">Malware</a><a href="#chain">Attack chain</a><a href="#passwords">Passwords</a><a href="#mfa">Two-step login</a><a href="#hashing">Hashing</a><a href="#crypto">Encryption</a><a href="#keys">Public keys</a><a href="#network-sec">Network</a><a href="#phish">Spot the scam</a><a href="#coders">For coders</a><a href="#web-attacks">Web attacks</a><a href="#defense">Defense in depth</a><a href="#soc">Defenders</a><a href="#cases">Real attacks</a><a href="#careers">Careers</a><a href="#habits">Safe habits</a><a href="#quiz-sec">Quiz</a></div></nav>
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -111,7 +111,7 @@
 <h2>How an attack unfolds, step by step</h2>
 <div class="two">
 <div>
-<p>Big attacks are rarely one clever trick. They're a chain of small steps. Security teams use models like the <b>Cyber Kill Chain</b> (from Lockheed Martin) and <b>MITRE ATT&amp;CK</b> (a huge public catalogue of real attacker techniques) to describe them.</p>
+<p>Big attacks are rarely one clever trick. They're a chain of small steps. Security teams use models like the <b>Cyber Kill Chain</b> (from Lockheed Martin) and <b>MITRE ATT&amp;CK</b> (a huge public catalog of real attacker techniques) to describe them.</p>
 <p>The good news: defenders only need to break <b>one link</b> to stop the attack. Step through a typical ransomware attack on a company, and see where it could have been stopped.</p>
 </div>
 <div class="panel">
@@ -169,7 +169,7 @@
 <h2>Hashing: how sites store your password without knowing it</h2>
 <div class="two">
 <div>
-<p>A well-built website never stores your actual password. It stores a <a class="term" href="#words" data-g="hash">hash</a>: the output of a one-way maths function. The same input always gives the same hash, but you can't run it backwards.</p>
+<p>A well-built website never stores your actual password. It stores a <a class="term" href="#words" data-g="hash">hash</a>: the output of a one-way math function. The same input always gives the same hash, but you can't run it backwards.</p>
 <p>When you log in, the site hashes what you typed and compares the two hashes. If the database is stolen, attackers get hashes, not passwords. Sites also add a random <b>salt</b> to each password before hashing, and use deliberately slow hash functions (like bcrypt or Argon2) so guessing takes far longer.</p>
 <p>Try it with SHA-256, a real hash function. Change just one letter and the whole hash changes.</p>
 </div>
@@ -202,7 +202,7 @@
 <div id="cBrute" style="font:14px/1.6 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;margin-top:8px;max-height:260px;overflow:auto"></div>
 </div>
 </div>
-<details class="hood"><summary>Under the hood: the maths of scrambling</summary><div><p>The Caesar cipher is clock maths: move each letter along, and wrap round from Z to A.</p><p>Modern encryption such as AES is much more than that. It repeats several steps many times: swapping bytes using a fixed table, moving them around, mixing them together, and combining them with the key using XOR. XOR is handy because doing it twice with the same key brings the original back.</p><p>Public and private keys rely on sums that are easy forwards and hard to undo. Try one in <a href="maths-you-use.html#oneway">Maths you actually use</a>, and see XOR in <a href="gates-to-cpu.html#r5">Gates to CPU</a>.</p></div></details>
+<details class="hood"><summary>Under the hood: the math of scrambling</summary><div><p>The Caesar cipher is clock math: move each letter along, and wrap round from Z to A.</p><p>Modern encryption such as AES is much more than that. It repeats several steps many times: swapping bytes using a fixed table, moving them around, mixing them together, and combining them with the key using XOR. XOR is handy because doing it twice with the same key brings the original back.</p><p>Public and private keys rely on sums that are easy forwards and hard to undo. Try one in <a href="maths-you-use.html#oneway">Math you actually use</a>, and see XOR in <a href="gates-to-cpu.html#r5">Gates to CPU</a>.</p></div></details>
 </div></section>
 
 <section class="band" id="keys"><div class="in">
@@ -214,7 +214,7 @@
 <li>A <b>public key</b> you can give to anyone. It's like an open padlock: anyone can snap it shut.</li>
 <li>A <b>private key</b> you never share. It's the only key that opens that padlock.</li>
 </ul>
-<p>This solves the sharing problem. Every time you visit an HTTPS site (see the Networks lesson), your browser uses public-key maths to agree a fresh secret key with the server, then both switch to fast symmetric encryption for the rest of the visit. A <b>certificate</b> proves the public key really belongs to that website.</p>
+<p>This solves the sharing problem. Every time you visit an HTTPS site (see the Networks lesson), your browser uses public-key math to agree a fresh secret key with the server, then both switch to fast symmetric encryption for the rest of the visit. A <b>certificate</b> proves the public key really belongs to that website.</p>
 <p>Private keys can also make <b>digital signatures</b>: proof a message or app update truly came from its author and wasn't changed. To try locking and signing a message yourself, see <a href="email-live.html#pgp">PGP in the Email lesson</a>.</p>
 </div>
 <div class="panel">
@@ -228,7 +228,7 @@
 <h2>Guarding the network</h2>
 <div class="two">
 <div>
-<p>Every service on a computer listens on a numbered <b>port</b>, like flats in a building: websites on 443 (HTTPS) and 80 (HTTP), remote login (SSH) on 22, Windows Remote Desktop on 3389, databases on ports like 5432.</p>
+<p>Every service on a computer listens on a numbered <b>port</b>, like apartments in a building: websites on 443 (HTTPS) and 80 (HTTP), remote login (SSH) on 22, Windows Remote Desktop on 3389, databases on ports like 5432.</p>
 <p>A <a class="term" data-g="firewall">firewall</a> decides which ports the outside world can reach. The safe default is <b>deny everything, then allow only what's needed</b>. Each open port is part of the <a class="term" data-g="surface">attack surface</a>.</p>
 <p><b>Try it:</b> you run a public website. Choose which ports to open to the internet, then let the traffic in.</p>
 </div>
@@ -272,12 +272,12 @@
 <h2>Security for people who build software</h2>
 <div class="cards">
 <div class="card"><h3>Never trust input</h3><p>Anything typed by a user or sent by another program could be an attack. Check it (see the Programming, part 2 lesson: validation).</p></div>
-<div class="card"><h3>SQL injection</h3><p>If an app glues user text straight into a SQL query (see the Databases lesson), a typed <code>' OR '1'='1</code> can change the query's meaning. The fix is <b>parameterised queries</b>, which keep data and commands separate.</p></div>
+<div class="card"><h3>SQL injection</h3><p>If an app glues user text straight into a SQL query (see the Databases lesson), a typed <code>' OR '1'='1</code> can change the query's meaning. The fix is <b>parameterized queries</b>, which keep data and commands separate.</p></div>
 <div class="card"><h3>Least privilege</h3><p>Give each person and program only the access it needs, nothing more. A leaked low-level account then does little harm.</p></div>
 <div class="card"><h3>Keep secrets out of code</h3><p>Passwords and API keys pasted into code end up shared by accident. Store them in a secrets manager.</p></div>
 <div class="card"><h3>Patch quickly</h3><p>Libraries you use (see the Programming basics lesson) get security fixes. Update them, or you inherit their holes.</p></div>
 <div class="card"><h3>Backups</h3><p>Keep copies, including one offline, and test that you can restore them. This is how you recover from ransomware, though it can't stop thieves publishing what they copied.</p></div>
-<div class="card"><h3>Buffer overflow</h3><p>In languages like C, a program sets aside a fixed-size space in memory. If it copies in more data than fits without checking, the extra spills into neighbouring memory and can overwrite other data or even instructions. Attackers craft input to take control this way. Checking lengths, and memory-safe languages like Rust, Java and Python, prevent it.</p></div>
+<div class="card"><h3>Buffer overflow</h3><p>In languages like C, a program sets aside a fixed-size space in memory. If it copies in more data than fits without checking, the extra spills into neighboring memory and can overwrite other data or even instructions. Attackers craft input to take control this way. Checking lengths, and memory-safe languages like Rust, Java and Python, prevent it.</p></div>
 <div class="card"><h3>Denial of service (DoS)</h3><p>Flooding a website with so much traffic that real users can't get through. Done from thousands of hijacked devices at once, it's a <b>DDoS</b>. CDNs and filtering services (see the Cloud lesson) absorb and block the flood.</p></div>
 </div>
 <h3 style="margin-top:24px">Try it: SQL injection</h3>
@@ -286,11 +286,11 @@
 <p>A careless login check builds its SQL (see the Databases lesson) by gluing in whatever the user typed:</p>
 <pre>query = <span class="s">"SELECT * FROM users WHERE name = '"</span> + name + <span class="s">"' AND password = '"</span> + pw + <span class="s">"'"</span></pre>
 <p>Type an ordinary name and password, then try the password <code>' OR '1'='1</code> and see what query the database actually receives. Then switch to the safe version.</p>
-<p>The safe version uses a <b>parameterised query</b>: the SQL and the user's text are sent separately, so the text can never become part of the command.</p>
+<p>The safe version uses a <b>parameterized query</b>: the SQL and the user's text are sent separately, so the text can never become part of the command.</p>
 </div>
 <div class="panel">
 <div class="row"><input id="sqName" value="ana" aria-label="Username" style="width:8em" autocomplete="off"><input id="sqPw" value="' OR '1'='1" aria-label="Password field (demo)" style="width:11em" autocomplete="off"></div>
-<label style="display:flex;gap:10px;align-items:center;font-weight:600;margin-top:10px"><input type="checkbox" id="sqSafe" style="width:24px;min-height:24px"> Use a parameterised query (safe)</label>
+<label style="display:flex;gap:10px;align-items:center;font-weight:600;margin-top:10px"><input type="checkbox" id="sqSafe" style="width:24px;min-height:24px"> Use a parameterized query (safe)</label>
 <div class="row" style="margin-top:10px"><button class="primary" id="sqGo">Log in</button></div>
 <pre id="sqQuery" style="margin-top:10px;white-space:pre-wrap"></pre>
 <p class="msg" id="sqMsg" aria-live="polite"></p>
@@ -326,12 +326,12 @@
 </div>
 </div></section>
 
-<section class="band pale" id="defence"><div class="in">
-<h2>Defence in depth: layers, not walls</h2>
+<section class="band pale" id="defense"><div class="in">
+<h2>Defense in depth: layers, not walls</h2>
 <div class="two">
 <div>
-<p>No single protection is perfect. <a class="term" data-g="did">Defence in depth</a> stacks several, so an attack that slips past one layer is caught by the next, like a castle with a moat, walls, guards and a locked keep.</p>
-<p>Two big ideas guide modern defence:</p>
+<p>No single protection is perfect. <a class="term" data-g="did">Defense in depth</a> stacks several, so an attack that slips past one layer is caught by the next, like a castle with a moat, walls, guards and a locked keep.</p>
+<p>Two big ideas guide modern defense:</p>
 <ul>
 <li><b><a class="term" data-g="least">Least privilege</a>:</b> every person and program gets only the access it needs.</li>
 <li><b><a class="term" data-g="zt">Zero trust</a>:</b> "never trust, always verify". Being inside the office network no longer counts as proof. Every request is checked: who, which device, is it allowed?</li>
@@ -350,7 +350,7 @@
 <h2>The defenders: catching attacks in the logs</h2>
 <div class="two">
 <div>
-<p>Big organisations run a <a class="term" data-g="soc">Security Operations Centre (SOC)</a>: a team that watches alerts around the clock. Their raw material is <a class="term" data-g="log">logs</a>, the diary every server keeps of logins, errors and file transfers. Tools called <b>SIEMs</b> collect millions of log lines and flag odd patterns.</p>
+<p>Big organizations run a <a class="term" data-g="soc">Security Operations Center (SOC)</a>: a team that watches alerts around the clock. Their raw material is <a class="term" data-g="log">logs</a>, the diary every server keeps of logins, errors and file transfers. Tools called <b>SIEMs</b> collect millions of log lines and flag odd patterns.</p>
 <p><b>Try it:</b> you're the analyst on the night shift. Tap the log lines you think are suspicious, then check your answers. (Hint: look for 4. Also notice the antivirus found nothing: attackers often use normal admin tools that antivirus ignores.)</p>
 </div>
 <div class="panel">
@@ -363,7 +363,7 @@
 <p>Teams follow a plan, so nobody panics. For years, the US standard guide (NIST SP 800-61) described four phases:</p>
 <div class="cards">
 <div class="card"><h3>1. Prepare</h3><p>Plans, contacts, backups, logging and practice drills, all before anything happens.</p></div>
-<div class="card"><h3>2. Detect and analyse</h3><p>Spot the alert, work out what happened, how far it spread and what was touched.</p></div>
+<div class="card"><h3>2. Detect and analyze</h3><p>Spot the alert, work out what happened, how far it spread and what was touched.</p></div>
 <div class="card"><h3>3. Contain, remove, recover</h3><p>Cut off infected machines, remove the attacker, reset passwords, restore from clean backups.</p></div>
 <div class="card"><h3>4. Learn</h3><p>A "lessons learned" review: what broke, and what changes so it can't happen the same way again.</p></div>
 </div>
@@ -373,34 +373,34 @@
 <section class="band pale" id="cases"><div class="in">
 <h2>Real attacks, and the simple thing that would have stopped them</h2>
 <div class="cards">
-<div class="card"><h3>WannaCry, 2017</h3><p>A ransomware <b>worm</b> spread worldwide in May 2017 through a Windows flaw. Microsoft had released the fix two months earlier. In England, at least 81 NHS trusts were disrupted and thousands of appointments cancelled.</p><p class="eg">Lesson: patch. <a href="https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/" target="_blank" rel="noopener">UK National Audit Office report</a></p></div>
+<div class="card"><h3>WannaCry, 2017</h3><p>A ransomware <b>worm</b> spread worldwide in May 2017 through a Windows flaw. Microsoft had released the fix two months earlier. In England, at least 81 NHS trusts were disrupted and thousands of appointments canceled.</p><p class="eg">Lesson: patch. <a href="https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/" target="_blank" rel="noopener">UK National Audit Office report</a></p></div>
 <div class="card"><h3>Equifax, 2017</h3><p>Attackers used a known hole in web software (Apache Struts) that hadn't been patched, and stole personal data on about 147 million people.</p><p class="eg">Lesson: patch, and know what software you run. <a href="https://www.hsgac.senate.gov/imo/media/doc/FINAL%20Equifax%20Report.pdf" target="_blank" rel="noopener">US Senate report (PDF)</a></p></div>
 <div class="card"><h3>SolarWinds, 2020</h3><p>Attackers slipped hidden code into updates for a network-management product. About 18,000 customers installed the poisoned update, including US government agencies.</p><p class="eg">Lesson: supply chains are targets too. <a href="https://www.cisecurity.org/solarwinds" target="_blank" rel="noopener">Center for Internet Security</a></p></div>
 <div class="card"><h3>Colonial Pipeline, 2021</h3><p>A ransomware gang got in through one old VPN account that had a leaked password and no two-step login. The largest fuel pipeline on the US East Coast shut down for days, and the company paid about $4.4 million.</p><p class="eg">Lesson: MFA everywhere, and remove unused accounts. <a href="https://www.cybersecuritydive.com/news/colonial-Joseph-Blount-ransomware-legacy-vpn/601523/" target="_blank" rel="noopener">CEO's testimony, reported</a></p></div>
 </div>
-<p>Notice the pattern: none of these needed genius-level defences. Patching, two-step login and good backups stop a huge share of real attacks.</p>
+<p>Notice the pattern: none of these needed genius-level defenses. Patching, two-step login and good backups stop a huge share of real attacks.</p>
 </div></section>
 
 <section class="band" id="careers"><div class="in">
-<h2>Cyber security as a career, and practising legally</h2>
+<h2>Cyber security as a career, and practicing legally</h2>
 <div class="cards">
 <div class="card"><h3>SOC analyst</h3><p>Watches alerts and investigates them. A common first job in the field.</p></div>
 <div class="card"><h3>Penetration tester</h3><p>An "ethical hacker" paid to break into systems, with written permission, and report the holes. Also called the <b>red team</b>.</p></div>
-<div class="card"><h3>Security engineer</h3><p>Builds the defences: firewalls, logging, identity systems, secure cloud setups. Part of the <b>blue team</b>.</p></div>
-<div class="card"><h3>Governance, risk and compliance</h3><p>Writes policies, assesses risks and checks the organisation meets laws and standards like ISO 27001.</p></div>
+<div class="card"><h3>Security engineer</h3><p>Builds the defenses: firewalls, logging, identity systems, secure cloud setups. Part of the <b>blue team</b>.</p></div>
+<div class="card"><h3>Governance, risk and compliance</h3><p>Writes policies, assesses risks and checks the organization meets laws and standards like ISO 27001.</p></div>
 </div>
 <div class="note" style="margin-top:16px"><b>The golden rule: only test systems you own or have written permission to test.</b> Breaking into other people's computers is a crime, even "just to look", under laws like the UK Computer Misuse Act 1990 and the US Computer Fraud and Abuse Act.</div>
-<p style="margin-top:14px">Safe, legal places to practise:</p>
+<p style="margin-top:14px">Safe, legal places to practice:</p>
 <ul>
 <li><b><a class="term" data-g="ctf">Capture the Flag (CTF)</a> games</b> such as picoCTF (free, from Carnegie Mellon University, aimed at beginners) and OverTheWire's Bandit levels, which also teach the command line.</li>
 <li><b>Practice platforms</b> such as TryHackMe and Hack The Box, which give you deliberately vulnerable machines to attack.</li>
-<li><b>Beginner certificates</b> such as CompTIA Security+ are a common first step employers recognise.</li>
+<li><b>Beginner certificates</b> such as CompTIA Security+ are a common first step employers recognize.</li>
 </ul>
 </div></section>
 
 <section class="band pale" id="habits"><div class="in">
 <h2>Your safe-habits checklist</h2>
-<p>Tick what you already do. Your ticks stay on this device only.</p>
+<p>Check what you already do. Your checks stay on this device only.</p>
 <div id="habitList" class="cards"></div>
 <p class="msg" id="habitMsg"></p>
 </div></section>
@@ -418,7 +418,7 @@
 window.PAGE={file:"16-security.html",
 gl:[
  ["cia","CIA triad","The three goals of security: Confidentiality, Integrity, Availability.","A safe: only you can open it, nobody swaps the contents, and it opens when you need it.","Encryption helps C; hashes help I; backups help A."],
- ["phishing","Phishing","Fake messages that trick people into giving away passwords, money or access.","A con artist in a fake uniform.","\"Your parcel is held, pay £1.99 here.\""],
+ ["phishing","Phishing","Fake messages that trick people into giving away passwords, money or access.","A con artist in a fake uniform.","\"Your package is held, pay $1.99 here.\""],
  ["malware","Malware","Any software designed to cause harm.","A burglar hiding in a delivery box.","Viruses, spyware, ransomware."],
  ["ransom","Ransomware","Malware that encrypts your files and demands payment to unlock them.","Someone padlocks your house and sells you the key.","Attacks on hospitals and councils."],
  ["vuln","Vulnerability","A weakness or bug that an attacker can use.","A broken window latch.","An unpatched bug in a web browser."],
@@ -435,15 +435,15 @@ gl:[
  ["surface","Attack surface","All the places an attacker could try to get in: open ports, logins, apps, people.","Every door and window of a house.","Fewer open ports and unused accounts = smaller surface."],
  ["zeroday","Zero-day","A vulnerability the maker doesn't know about yet, so no fix exists.","A secret broken lock nobody has noticed.","Sold for large sums; used in targeted attacks."],
  ["botnet","Botnet","A network of infected devices controlled together by an attacker.","A zombie army.","Hacked cameras and routers flooding a website."],
- ["xss","Cross-site scripting (XSS)","Sneaking script into a web page so it runs in other visitors' browsers.","Graffiti that hypnotises everyone who reads it.","A comment box that doesn't escape &lt; and &gt;."],
- ["did","Defence in depth","Using several layers of protection, so one failure isn't fatal.","A castle: moat, walls, guards, locked keep.","Patching + MFA + firewall + backups."],
+ ["xss","Cross-site scripting (XSS)","Sneaking script into a web page so it runs in other visitors' browsers.","Graffiti that hypnotizes everyone who reads it.","A comment box that doesn't escape &lt; and &gt;."],
+ ["did","Defense in depth","Using several layers of protection, so one failure isn't fatal.","A castle: moat, walls, guards, locked keep.","Patching + MFA + firewall + backups."],
  ["least","Least privilege","Giving each person or program only the access it needs.","A hotel key card that opens only your room.","An intern can't open payroll."],
  ["zt","Zero trust","Never trusting a request just because it comes from inside the network; checking every one.","Showing your badge at every door, not just the front.","Checking user, device and permission on each login."],
  ["vpn","VPN","An encrypted tunnel from your device to another network or server.","A private tube through a crowded street.","Staff reaching office systems from home."],
  ["cert","Certificate","A signed file proving a public key belongs to a website.","A passport for a website.","What the browser checks before showing the padlock."],
  ["log","Log","A timestamped record of what a system did.","A building's visitor book.","Logins, errors, file transfers."],
- ["soc","Security Operations Centre (SOC)","A team that watches for and responds to attacks, often 24/7.","A control room of security guards watching cameras.","Analysts triaging alerts at night."],
- ["pentest","Penetration test","An authorised, simulated attack to find holes before criminals do.","Hiring a locksmith to try to break in.","A red team report."],
+ ["soc","Security Operations Center (SOC)","A team that watches for and responds to attacks, often 24/7.","A control room of security guards watching cameras.","Analysts triaging alerts at night."],
+ ["pentest","Penetration test","An authorized, simulated attack to find holes before criminals do.","Hiring a locksmith to try to break in.","A red team report."],
  ["ctf","Capture the Flag (CTF)","A legal hacking game where you solve security puzzles to find hidden \"flags\".","An escape room for hackers.","picoCTF, OverTheWire."]
 ],
 quiz:[
@@ -563,13 +563,13 @@ function xss(){const v=$("xsIn").value,safe=$("xsSafe").checked;const body=safe?
 $("xsGo").addEventListener("click",()=>{P.xs=[$("xsIn").value,$("xsSafe").checked];xss()});
 $("xsSafe").addEventListener("change",()=>{P.xs=[$("xsIn").value,$("xsSafe").checked];xss()});
 
-/* defence in depth */
+/* defense in depth */
 const DL=[["patch","Patching (updates installed fast)"],["mfa","Two-step login (MFA)"],["fw","Firewall (deny by default)"],["least","Least privilege"],["backup","Offline backups"]];
 const DA=[["Phished password used to log in",["mfa"]],["Old bug in the web server exploited",["patch"]],["Internet scan finds open Remote Desktop",["fw"]],["Intern's hacked account used to open payroll",["least"]],["Ransomware encrypts every file",["backup"]]];
 function dd(){P.dd=P.dd||{};$("ddLayers").innerHTML=DL.map(([k,n])=>`<label class="chk"><input type="checkbox" data-k="${k}" ${P.dd[k]?"checked":""}> ${n}</label>`).join("");
  let got=0;$("ddAtk").innerHTML=DA.map(([a,ks])=>{const s=ks.some(k=>P.dd[k]);if(!s)got++;return `<div class="atk"><span>${a}</span><span class="${s?"ok":"no"}">${s?"Stopped":"Gets through"}</span></div>`}).join("");
  const n=Object.values(P.dd).filter(Boolean).length;
- $("ddMsg").innerHTML=got==0?'<span class="ok">All five stopped.</span> Each layer covered a different gap. Real defences overlap even more, so one mistake isn\'t fatal.':`${got} of 5 attacks get through. ${n?"Each layer only stops certain attacks.":"Switch on some layers."}`}
+ $("ddMsg").innerHTML=got==0?'<span class="ok">All five stopped.</span> Each layer covered a different gap. Real defenses overlap even more, so one mistake isn\'t fatal.':`${got} of 5 attacks get through. ${n?"Each layer only stops certain attacks.":"Switch on some layers."}`}
 $("ddLayers").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;P.dd[k]=e.target.checked;dd()});
 
 /* log hunt */

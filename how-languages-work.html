@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -65,7 +65,7 @@
 <section class="band pale" id="make"><div class="in">
 <span class="lv">Intermediate: how it works</span>
 <h2>Watch one work</h2>
-<p>Type a sum. You can use whole numbers, <code>+ - * /</code>, brackets, and the names <code>price</code> (which is 5) and <code>count</code> (which is 3).</p>
+<p>Type a sum. You can use whole numbers, <code>+ - * /</code>, parentheses, and the names <code>price</code> (which is 5) and <code>count</code> (which is 3).</p>
 <div class="row" style="margin-bottom:10px" id="mkB"></div>
 <label for="mkI" class="muted" style="font-weight:600">Your code</label><input class="srcin" id="mkI" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="40">
 <p class="msg" id="mkE" aria-live="polite" style="margin:10px 0"></p>
@@ -76,7 +76,7 @@
 <div>
 <h3>Step 2: build a tree</h3>
 <p>The <a class="term" href="#words" data-g="parser">parser</a> works out what belongs to what, using the language's <a class="term" href="#words" data-g="gram">grammar</a>. Times and divide hold on more tightly than plus and minus, so they sit <b>lower</b> in the tree. The lowest parts are worked out first.</p>
-<p>Try <code>(2 + 3) * 4</code> and see how brackets change the shape.</p>
+<p>Try <code>(2 + 3) * 4</code> and see how parentheses change the shape.</p>
 </div>
 <div class="panel"><svg id="mkP" viewBox="0 0 340 220" role="img"></svg></div>
 </div>
@@ -111,7 +111,7 @@
 <h2>Making the result faster</h2>
 <div class="two">
 <div>
-<p>A good compiler doesn't translate word for word. It looks for work it can skip while keeping the same answer. This is called <a class="term" href="#words" data-g="opt">optimisation</a>. Pick a trick and compare.</p>
+<p>A good compiler doesn't translate word for word. It looks for work it can skip while keeping the same answer. This is called <a class="term" href="#words" data-g="opt">optimization</a>. Pick a trick and compare.</p>
 <div class="row" id="opB"></div>
 <p class="msg" id="opM" aria-live="polite" style="margin-top:14px"></p>
 </div>
@@ -158,14 +158,14 @@ gl:[
 ["gram","Grammar","The rules for what counts as correct code.","The rules for a proper sentence.","\"2 + * 3\" breaks them"],
 ["byte","Bytecode","Simple instructions for a pretend computer, which a program carries out.","Shorthand notes for a cook.","PUSH 2, PUSH 3, ADD"],
 ["type","Type","What kind of thing a value is.","A label on a jar.","Number, text, list"],
-["opt","Optimisation","Changing code so that it does less work for the same answer.","Going to the shop once, not three times.","Working out 60 * 60 in advance"],
-["jit","JIT compiler","A compiler that works while the program is running. JIT means \"just in time\".","Memorising the steps you repeat most.","JavaScript in web browsers"]
+["opt","Optimization","Changing code so that it does less work for the same answer.","Going to the shop once, not three times.","Working out 60 * 60 in advance"],
+["jit","JIT compiler","A compiler that works while the program is running. JIT means \"just in time\".","Memorizing the steps you repeat most.","JavaScript in web browsers"]
 ],
 quiz:[
 ["What does a compiler do?",["Runs your code line by line","Translates your code before it runs","Fixes your bugs","Makes your computer faster"],1,"An interpreter is the one that carries out code as it goes."],
 ["What does the lexer produce?",["A tree","Machine code","Tokens","An error"],2,"It cuts the text into its smallest meaningful pieces."],
 ["In 2 + 3 * 4, which part is lowest in the tree?",["2 + 3","3 * 4","The 2","They're all level"],1,"Multiplying holds on more tightly, so it's worked out first."],
-["Which step notices that \"2 + * 3\" is wrong?",["The parser","The stack","The optimiser","The processor"],0,"All its tokens are fine, but they don't fit the grammar."],
+["Which step notices that \"2 + * 3\" is wrong?",["The parser","The stack","The optimizer","The processor"],0,"All its tokens are fine, but they don't fit the grammar."],
 ["The stack holds 2, then 12 on top. What does ADD do?",["Puts another 12 on","Takes both off and puts back 14","Removes the 2","Stops the program"],1,"It takes the top two and leaves the answer."],
 ["When does Python notice that you tried to add a number to text?",["As you type it","Before the program starts","When it reaches that line","Never"],2,"Python checks types while the program runs."],
 ["A compiler replaces 60 * 60 * 24 with 86400. Why?",["To hide the sum","So the program doesn't work it out every time","To save paper","Because the sum was wrong"],1,"Same answer, less work."],
@@ -185,14 +185,14 @@ const PF=[["Text","2 + 3 * 4"],["Tokens","2, +, 3, *, 4"],["Tree","3 * 4 goes un
 stepper("ptS",[{t:"You write <b>text</b>. To the computer it's only a row of characters."},{t:"The lexer finds the <b>pieces</b>: numbers and signs."},{t:"The parser finds the <b>structure</b>: which part goes with which."},{t:"The structure becomes simple <b>instructions</b>, in the right order."},{t:"The instructions <b>run</b>, and you get your answer."}],(k,i)=>{$("ptF").innerHTML=PF.map((f,j)=>`<div class="box${j==i?" h":j<i?" d":""}"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("")});
 
 /* translate first or as you go: 400 ms to compile, then 1 against 20 for each lap */
-function race(){const n=10**+$("twN").value,c=400+n*.01,q=20+n*.5,m=Math.max(c,q),t=x=>x<1000?Math.round(x)+" ms":(x/1000).toFixed(1)+" s";$("twV").textContent=n.toLocaleString("en-GB");$("twB").innerHTML=[["Compiler",c],["Interpreter",q]].map(([a,x])=>`<div class="bar"><b>${a}</b><div class="track"><div class="fill" style="width:${Math.max(2,x/m*100)}%"></div><em>${t(x)}</em></div></div>`).join("");$("twM").innerHTML=c>q?"The interpreter has finished while the compiler is still translating. For a quick script, that's what you want.":"The translation has paid for itself. The more the code repeats, the bigger the gap."}
+function race(){const n=10**+$("twN").value,c=400+n*.01,q=20+n*.5,m=Math.max(c,q),t=x=>x<1000?Math.round(x)+" ms":(x/1000).toFixed(1)+" s";$("twV").textContent=n.toLocaleString("en-US");$("twB").innerHTML=[["Compiler",c],["Interpreter",q]].map(([a,x])=>`<div class="bar"><b>${a}</b><div class="track"><div class="fill" style="width:${Math.max(2,x/m*100)}%"></div><em>${t(x)}</em></div></div>`).join("");$("twM").innerHTML=c>q?"The interpreter has finished while the compiler is still translating. For a quick script, that's what you want.":"The translation has paid for itself. The more the code repeats, the bigger the gap."}
 $("twN").addEventListener("input",race);
 
 /* a tiny language: lexer, parser, code generator, stack machine */
 const VARS={price:5,count:3},NAME={"+":"ADD","-":"SUB","*":"MUL","/":"DIV"};
 function lex(s){const o=[];let i=0;while(i<s.length){const r=s.slice(i);let m;if(m=/^\s+/.exec(r));else if(m=/^\d+/.exec(r))o.push(["number",m[0]]);else if(m=/^[A-Za-z_]\w*/.exec(r))o.push(["name",m[0]]);else if(m=/^[-+*\/]/.exec(r))o.push(["sign",m[0]]);else if(m=/^[()]/.exec(r))o.push(["bracket",m[0]]);else throw{at:"lexer",m:`The lexer doesn't know the character "${r[0]}".`};i+=m[0].length}return o}
 function parse(T){let i=0;const see=v=>T[i]&&T[i][1]==v,bad=()=>{throw{at:"parser",m:T[i]?`The parser didn't expect "${T[i][1]}" there.`:"The parser ran out of code. Something is missing at the end."}};
- const atom=()=>{const t=T[i];if(!t)bad();if(t[0]=="number"){i++;return{v:+t[1],s:t[1]}}if(t[0]=="name"){if(!(t[1]in VARS))throw{at:"names",m:`Nothing is called "${t[1]}". This page only knows price and count.`};i++;return{n:t[1],s:t[1]}}if(see("(")){i++;const e=sum();if(!see(")"))throw{at:"parser",m:"The parser is still waiting for a closing bracket."};i++;return e}bad()};
+ const atom=()=>{const t=T[i];if(!t)bad();if(t[0]=="number"){i++;return{v:+t[1],s:t[1]}}if(t[0]=="name"){if(!(t[1]in VARS))throw{at:"names",m:`Nothing is called "${t[1]}". This page only knows price and count.`};i++;return{n:t[1],s:t[1]}}if(see("(")){i++;const e=sum();if(!see(")"))throw{at:"parser",m:"The parser is still waiting for a closing parenthesis."};i++;return e}bad()};
  const lvl=(next,ops)=>()=>{let a=next();while(T[i]&&ops.includes(T[i][1])){const o=T[i++][1];a={o,a,b:next(),s:o}}return a},prod=lvl(atom,["*","/"]),sum=lvl(prod,["+","-"]);const e=sum();if(i<T.length)bad();return e}
 const gen=t=>t.o?[...gen(t.a),...gen(t.b),[NAME[t.o],t.o]]:t.n?[["LOAD",t.n]]:[["PUSH",t.v]];
 let code=[],pc=0,stack=[],done="";
@@ -205,11 +205,11 @@ function make(){const s=$("mkI").value;code=[];pc=0;stack=[];done="";let T=[];$(
 const MX=["2 + 3 * 4","(2 + 3) * 4","price * count + 2","2 + * 3","20 - 8 - 5"];btns("mkB",MX,i=>{on("mkB",i);$("mkI").value=MX[i];make()});$("mkI").addEventListener("input",()=>{on("mkB",-1);make()});
 
 /* types */
-const TY=[["Checked before it runs","// Java\nint price = 5;\nString colour = \"red\";\nint total = price - colour;\n\n// The compiler says:\n// bad operand types for binary operator '-'","This is <b>static typing</b>. The program is never even built, so nobody ever sees this mistake. In return, you usually have to say more about your values, or let the compiler work them out."],["Checked while it runs","# Python\nprice = 5\ncolour = \"red\"\nprint(\"Starting\")\ntotal = price - colour\n\n# It prints Starting, then:\n# TypeError: unsupported operand\n# type(s) for -: 'int' and 'str'","This is <b>dynamic typing</b>. The first lines run perfectly, and the mistake appears only when that line is reached. If the line is inside a rare <code>if</code>, it might hide for months."],["Quietly carries on","// JavaScript\nlet price = 5;\nlet colour = \"red\";\nlet total = price - colour;\n\n// No error. total is now NaN,\n// which means \"not a number\"","JavaScript is dynamic too, but here it <b>converts</b> the value and carries on. Nothing stops, and the wrong value travels through the program."]];
+const TY=[["Checked before it runs","// Java\nint price = 5;\nString color = \"red\";\nint total = price - color;\n\n// The compiler says:\n// bad operand types for binary operator '-'","This is <b>static typing</b>. The program is never even built, so nobody ever sees this mistake. In return, you usually have to say more about your values, or let the compiler work them out."],["Checked while it runs","# Python\nprice = 5\ncolour = \"red\"\nprint(\"Starting\")\ntotal = price - color\n\n# It prints Starting, then:\n# TypeError: unsupported operand\n# type(s) for -: 'int' and 'str'","This is <b>dynamic typing</b>. The first lines run perfectly, and the mistake appears only when that line is reached. If the line is inside a rare <code>if</code>, it might hide for months."],["Quietly carries on","// JavaScript\nlet price = 5;\nlet color = \"red\";\nlet total = price - color;\n\n// No error. total is now NaN,\n// which means \"not a number\"","JavaScript is dynamic too, but here it <b>converts</b> the value and carries on. Nothing stops, and the wrong value travels through the program."]];
 btns("tyB",TY.map(t=>t[0]),i=>{on("tyB",i);$("tyP").textContent=TY[i][1];$("tyM").innerHTML=TY[i][2]});
 
-/* optimiser */
-const OP=[["Work it out early","seconds = 60 * 60 * 24","seconds = 86400","The answer never changes, so the compiler does the sum once. Python's own compiler does this one too."],["Drop dead code","if False:\n    print(\"never\")\nprint(\"hello\")","print(\"hello\")","That line could never run, so it's left out."],["Move work out of the loop","for item in basket:\n    rate = base * 1.2\n    total += item * rate","rate = base * 1.2\nfor item in basket:\n    total += item * rate","The rate is the same on every lap, so work it out once. Compilers for C and Rust often do this. Standard Python doesn't, so there it's up to you."]];
+/* optimizer */
+const OP=[["Work it out early","seconds = 60 * 60 * 24","seconds = 86400","The answer never changes, so the compiler does the sum once. Python's own compiler does this one too."],["Drop dead code","if False:\n    print(\"never\")\nprint(\"hello\")","print(\"hello\")","That line could never run, so it's left out."],["Move work out of the loop","for item in cart:\n    rate = base * 1.2\n    total += item * rate","rate = base * 1.2\nfor item in cart:\n    total += item * rate","The rate is the same on every lap, so work it out once. Compilers for C and Rust often do this. Standard Python doesn't, so there it's up to you."]];
 btns("opB",OP.map(o=>o[0]),i=>{on("opB",i);$("opA").textContent=OP[i][1];$("opZ").textContent=OP[i][2];$("opM").textContent=OP[i][3]});
 SITE.boot(()=>{race();$("mkB").children[0].click();$("tyB").children[0].click();$("opB").children[0].click()});
 }

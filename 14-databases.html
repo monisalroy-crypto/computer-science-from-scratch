@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Databases</title>
-<meta name="claude:search" content="Part of a beginner computer science course on databases, with a plain-language glossary. You build SQL queries with dropdowns and see the matching rows light up, join two tables, compare searching with and without an index, try a bank transfer that crashes halfway with and without a transaction, and compare SQL tables with NoSQL documents, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course on databases, with a plain-language glossary. You build SQL queries with dropdowns and see the matching rows light up, join two tables, compare searching with and without an index, try a bank transfer that crashes halfway with and without a transaction, and compare SQL tables with NoSQL documents, then take a quiz. A flat field of the course part's color on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -34,7 +34,7 @@
 <div>
 <div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Databases</h1>
-<p>A <a class="term" href="#words" data-g="db">database</a> is an organised store of data that many people and programs can search and change at once, safely, without losing anything.</p>
+<p>A <a class="term" href="#words" data-g="db">database</a> is an organized store of data that many people and programs can search and change at once, safely, without losing anything.</p>
 <p>Every app you use sits on one. Your bank balance, your online orders, your messages, your followers: all rows in a database somewhere. Apps ask questions using a language called <a class="term" href="#words" data-g="sql">SQL</a>. Try one: pick a question and watch the matching rows light up.</p>
 </div>
 <div class="stage">
@@ -178,15 +178,15 @@
 <h2>Transactions: all or nothing</h2>
 <div class="two">
 <div>
-<p>Moving £100 from Ana to Ben takes two steps: take 100 from Ana, add 100 to Ben. What if the server crashes between them? Ana loses £100 and Ben never gets it.</p>
+<p>Moving $100 from Ana to Ben takes two steps: take 100 from Ana, add 100 to Ben. What if the server crashes between them? Ana loses $100 and Ben never gets it.</p>
 <p>A <a class="term" href="#words" data-g="tx">transaction</a> groups steps so they <b>all</b> happen, or <b>none</b> do. If anything fails, the database rolls back to how it was. Banks, shops and booking systems depend on this.</p>
-<p>Databases promise four things, known as <b>ACID</b>: <b>A</b>tomic (all or nothing), <b>C</b>onsistent (rules always hold), <b>I</b>solated (two transactions at once don't mix each other up), <b>D</b>urable (once saved, it survives a power cut).</p>
+<p>Databases promise four things, known as <b>ACID</b>: <b>A</b>tomic (all or nothing), <b>C</b>onsistent (rules always hold), <b>I</b>solated (two transactions at once don't mix each other up), <b>D</b>urable (once saved, it survives a power outage).</p>
 <p><b>Isolation</b> stops race conditions (see the Operating systems lesson): if two people try to buy the last concert ticket at the same instant, the database locks that row so one purchase finishes before the other starts. Only one of them gets the ticket.</p>
 </div>
 <div class="panel">
 <label class="chk"><input type="checkbox" id="txOn" checked> Use a transaction</label>
 <label class="chk"><input type="checkbox" id="txCrash" checked> Server crashes between the two steps</label>
-<div class="row" style="margin-top:10px"><button class="primary" id="txGo">Transfer £100</button><button id="txReset">Reset balances</button></div>
+<div class="row" style="margin-top:10px"><button class="primary" id="txGo">Transfer $100</button><button id="txReset">Reset balances</button></div>
 <div class="acct" id="accts"></div>
 <p class="msg" id="txMsg" aria-live="polite"></p>
 </div>
@@ -231,7 +231,7 @@
 <script>
 window.PAGE={file:"14-databases.html",
 gl:[
- ["db","Database","An organised store of data that programs can search and change safely, even with many users at once.","A library with a catalogue and librarians.","Your bank's accounts; a shop's orders."],
+ ["db","Database","An organized store of data that programs can search and change safely, even with many users at once.","A library with a catalog and librarians.","Your bank's accounts; a shop's orders."],
  ["dbms","DBMS","Database Management System: the software that runs a database.","The librarians who fetch and file books.","PostgreSQL, MySQL, SQLite, MongoDB."],
  ["rel","Relational database","A database that stores data in tables that link to each other.","Separate binders for customers and orders, cross-referenced by number.","PostgreSQL, MySQL."],
  ["table","Table","Data in rows and columns. Each row is one thing; each column one fact about it.","A spreadsheet tab.","customers, orders"],
@@ -255,7 +255,7 @@ quiz:[
 ["What happens with DELETE FROM orders; (no WHERE)?",["Nothing","Only the first row is deleted","Every row in orders is deleted","It asks for confirmation"],2,"The classic disaster. Always double-check the WHERE."],
 ["What does a JOIN do?",["Combines rows from two tables where a column matches","Joins two databases into one forever","Adds a new column","Sorts a table"],0,"Each order is matched to its customer by ID."],
 ["Why add an index?",["To make searches on that column much faster","To make the table prettier","To delete duplicates","To encrypt data"],0,"Like a book's index. It costs some space and slows writes a little."],
-["A transfer crashes halfway inside a transaction. What happens?",["Half the money moves","Everything is rolled back, as if it never started","The database is deleted","Both accounts get £100"],1,"All or nothing: the A in ACID."],
+["A transfer crashes halfway inside a transaction. What happens?",["Half the money moves","Everything is rolled back, as if it never started","The database is deleted","Both accounts get $100"],1,"All or nothing: the A in ACID."],
 ["A document database like MongoDB stores records as...",["Spreadsheets","JSON-like documents","Pictures","Only numbers"],1,"Which ties straight back to the JSON lesson."],
 ["Which kind of database fits a bank's account balances best?",["A relational (SQL) database with transactions","A plain text file","A photo album","Any spreadsheet"],0,"Money must always add up, so strong rules and transactions matter."]
 ]};
@@ -301,11 +301,11 @@ function ix(){const n=RS[+$("rows").value];P.rows=+$("rows").value;$("rowsShow")
 $("rows").addEventListener("input",ix);
 
 /* transaction */
-function accts(){P.acc=P.acc||{Ana:500,Ben:200};const total=P.acc.Ana+P.acc.Ben;$("accts").innerHTML=Object.entries(P.acc).map(([k,v])=>`<div><span>${k}</span><b>£${v}</b></div>`).join("")+`<div class="${total!=700?"bad":""}" style="grid-column:1/-1"><span>Total money in the bank (should always be £700)</span><b>£${total}</b></div>`}
-$("txGo").addEventListener("click",()=>{const on=$("txOn").checked,crash=$("txCrash").checked;if(P.acc.Ana<100){$("txMsg").textContent="Ana doesn't have £100 left. Reset balances.";return}
- if(!crash){P.acc.Ana-=100;P.acc.Ben+=100;$("txMsg").innerHTML='<span class="ok">Both steps finished.</span> Ana −£100, Ben +£100. Total still £700.'}
+function accts(){P.acc=P.acc||{Ana:500,Ben:200};const total=P.acc.Ana+P.acc.Ben;$("accts").innerHTML=Object.entries(P.acc).map(([k,v])=>`<div><span>${k}</span><b>$${v}</b></div>`).join("")+`<div class="${total!=700?"bad":""}" style="grid-column:1/-1"><span>Total money in the bank (should always be $700)</span><b>$${total}</b></div>`}
+$("txGo").addEventListener("click",()=>{const on=$("txOn").checked,crash=$("txCrash").checked;if(P.acc.Ana<100){$("txMsg").textContent="Ana doesn't have $100 left. Reset balances.";return}
+ if(!crash){P.acc.Ana-=100;P.acc.Ben+=100;$("txMsg").innerHTML='<span class="ok">Both steps finished.</span> Ana −$100, Ben +$100. Total still $700.'}
  else if(on){$("txMsg").innerHTML='<span class="ok">Crash, but safe.</span> Step 1 ran, then the server crashed. Because it was inside a transaction, the database rolled step 1 back on restart. No money moved, nothing lost. You can try again.'}
- else{P.acc.Ana-=100;$("txMsg").innerHTML='<span class="no">Money vanished.</span> £100 left Ana, then the crash stopped step 2. Ben got nothing. The total no longer adds up.'}
+ else{P.acc.Ana-=100;$("txMsg").innerHTML='<span class="no">Money vanished.</span> $100 left Ana, then the crash stopped step 2. Ben got nothing. The total no longer adds up.'}
  accts()});
 $("txReset").addEventListener("click",()=>{P.acc={Ana:500,Ben:200};$("txMsg").textContent="";accts()});
 

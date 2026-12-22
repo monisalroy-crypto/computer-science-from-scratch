@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -40,10 +40,10 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 
 <section class="band pale" id="two"><div class="in">
 <span class="lv">Beginner: what it is and why</span>
-<h2>Houses and flats</h2>
+<h2>Houses and apartments</h2>
 <div class="two">
 <div>
-<p>A <a class="term" href="#words" data-g="vm">virtual machine</a> is a whole pretend computer with its own operating system, like a <b>house</b> with its own heating and pipes. A <a class="term" href="#words" data-g="ct">container</a> is like a <b>flat</b>: your own door and your own rooms, but the pipes are shared by the whole building.</p>
+<p>A <a class="term" href="#words" data-g="vm">virtual machine</a> is a whole pretend computer with its own operating system, like a <b>house</b> with its own heating and pipes. A <a class="term" href="#words" data-g="ct">container</a> is like an <b>apartment</b>: your own door and your own rooms, but the pipes are shared by the whole building.</p>
 <div class="row" id="twB"></div>
 <p class="msg" id="twM" aria-live="polite" style="margin-top:14px"></p>
 </div>
@@ -67,7 +67,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <span class="lv">Intermediate: how it works</span>
 <h2>Who shares out the hardware?</h2>
 <div class="cards">
-<div class="card"><h3>Directly on the machine</h3><p>The <a class="term" href="#words" data-g="hyper">hypervisor</a> runs on the bare computer, with nothing below it. That's called type 1. Data centres do it this way.</p></div>
+<div class="card"><h3>Directly on the machine</h3><p>The <a class="term" href="#words" data-g="hyper">hypervisor</a> runs on the bare computer, with nothing below it. That's called type 1. Data centers do it this way.</p></div>
 <div class="card"><h3>As a program</h3><p>It runs like any other app on your Windows, Mac or Linux. That's type 2, and it's handy for trying things out.</p></div>
 <div class="card"><h3>With help from the chip</h3><p>Modern processors have special instructions for this, so a virtual machine is nearly as fast as a real one.</p></div>
 <div class="card"><h3>Snapshots</h3><p>You can freeze a virtual machine and return to that moment later. That's useful before a risky update.</p></div>
@@ -140,7 +140,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p class="msg" id="whM" aria-live="polite" style="margin-top:14px"></p>
 <div class="row"><button type="button" class="primary" id="whX" hidden>Next one</button></div>
 </div>
-<div class="panel"><p style="margin-top:0"><b>Good to know</b></p><ul style="margin-bottom:0"><li>All containers on a machine share one kernel. A hole in it can open every flat. Between strangers, a virtual machine is the stronger wall.</li><li>Often it's both: containers inside virtual machines.</li><li>Take images only from sources you trust, and rebuild them regularly. Old images have old holes.</li><li>Never bake a password into an image. Everybody who has the image has the password.</li></ul></div>
+<div class="panel"><p style="margin-top:0"><b>Good to know</b></p><ul style="margin-bottom:0"><li>All containers on a machine share one kernel. A hole in it can open every apartment. Between strangers, a virtual machine is the stronger wall.</li><li>Often it's both: containers inside virtual machines.</li><li>Take images only from sources you trust, and rebuild them regularly. Old images have old holes.</li><li>Never bake a password into an image. Everybody who has the image has the password.</li></ul></div>
 </div>
 </div></section>
 
@@ -159,9 +159,9 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 window.PAGE={file:"containers.html",
 gl:[
 ["vm","Virtual machine","A pretend computer made of software, with its own operating system.","A house with its own heating.","A Linux inside your Windows"],
-["ct","Container","A program with everything it needs, shut off from the others.","A flat in a large building.","A web shop, a database"],
+["ct","Container","A program with everything it needs, shut off from the others.","An apartment in a large building.","A web shop, a database"],
 ["hyper","Hypervisor","Shares the real hardware between virtual machines.","The landlord of an estate.","KVM, Hyper-V, VMware"],
-["image","Image","A frozen package from which containers are started.","A cake tin: one tin, many cakes.","shop:1.4"],
+["image","Image","A frozen package from which containers are started.","A cake pan: one pan, many cakes.","shop:1.4"],
 ["layer","Layer","One step of an image. Unchanged ones are used again.","The layers of a cake.","\"Install Python\""],
 ["reg","Registry","A library where images are stored and fetched.","A lending library.","Docker Hub"],
 ["vol","Volume","Storage outside the container that survives it.","A storage room in the cellar.","The files of a database"],
@@ -169,9 +169,9 @@ gl:[
 ["k8s","Kubernetes","The best-known orchestrator, first made at Google. Short form: K8s.","A captain who compares the list with the deck all day long.","\"I want five copies\""]
 ],
 quiz:[
-["What do all containers on one machine share?",["Their files","The kernel of the operating system","Their passwords","Nothing"],1,"Like the pipes in a block of flats."],
+["What do all containers on one machine share?",["Their files","The kernel of the operating system","Their passwords","Nothing"],1,"Like the pipes in a apartment building."],
 ["Why do more containers than virtual machines fit on a server?",["They're older","They don't each bring a whole operating system","They're made of paper","They have no data"],1,"Only the app and what it needs."],
-["What's the difference between an image and a container?",["None","The image is the frozen package, the container is a running copy of it","The image is a photo","The container is older"],1,"One tin, many cakes."],
+["What's the difference between an image and a container?",["None","The image is the frozen package, the container is a running copy of it","The image is a photo","The container is older"],1,"One pan, many cakes."],
 ["In a recipe, why do you install the libraries before you copy your code?",["It looks nicer","Your code changes daily, and then only the last layers are made again","The law says so","Code is heavier"],1,"What changes often goes to the bottom."],
 ["A database container is replaced, and all orders are gone. What was missing?",["A volume","A bigger screen","A faster processor","A password"],0,"Data that must stay belongs outside."],
 ["You tell Kubernetes: \"five copies\". One crashes. What happens?",["Nothing","It notices that there are only four, and starts a new one","It deletes the others","It sends a letter"],1,"It compares wish and reality."],
@@ -200,7 +200,7 @@ const RA=[["FROM python","the base",40],["COPY requirements.txt .","the shopping
 function img(){on("imB",ir);on("imC",ic);const R=ir?RA:RB,from=ic==2?9:ir?(ic?1:3):1;let t=0;$("imL").innerHTML=R.map((l,i)=>{const r=i>=from;if(r)t+=l[2];return`<li class="${r?"re":""}">${l[0]}<span>${l[1]} · ${r?`made again, ${l[2]} seconds`:"taken from last time"}</span></li>`}).join("");$("imM").innerHTML=`<b>Time to build: ${t?t+" seconds":"almost none"}.</b> `+(ic==0?ir?'<span class="ok">Only your code is copied again.</span>':"You changed one line, and all the libraries are fetched again. Every time. Try the other order.":ic==1?"New libraries have to be fetched. That's fair.":"Everything is taken from last time.")}
 btns("imB",["Code first","Libraries first"],i=>{ir=i;img()});btns("imC",CH,i=>{ic=i;img()});
 
-const WA=[["Processes",["Only itself, as number 1","All 214, and the shop is number 48,213"],"Inside, the shop believes it's alone in the world."],["Files",["Its own small folder tree, from the image","Everything, including that small tree in some subfolder"],"A break-in stays in the small tree, as long as the walls hold."],["Network",["Its own address and its own ports","Many addresses. Port 8080 of the server leads to port 80 of the shop"],"So ten containers can all use port 80 inside, without getting in each other's way."],["Memory",["A limit: at most 512 MB","64 GB, shared by all"],"If the shop wants more than its ration, it's stopped, not its neighbours."]];function wall(i){on("waB",i);const w=WA[i];$("waT").innerHTML=`<tr><td data-label="Seen from"><b>Inside</b></td><td data-label="What's there">${w[1][0]}</td></tr><tr><td data-label="Seen from"><b>Outside</b></td><td data-label="What's there">${w[1][1]}</td></tr>`;$("waM").textContent=w[2]}btns("waB",WA.map(w=>w[0]),wall);
+const WA=[["Processes",["Only itself, as number 1","All 214, and the shop is number 48,213"],"Inside, the shop believes it's alone in the world."],["Files",["Its own small folder tree, from the image","Everything, including that small tree in some subfolder"],"A break-in stays in the small tree, as long as the walls hold."],["Network",["Its own address and its own ports","Many addresses. Port 8080 of the server leads to port 80 of the shop"],"So ten containers can all use port 80 inside, without getting in each other's way."],["Memory",["A limit: at most 512 MB","64 GB, shared by all"],"If the shop wants more than its ration, it's stopped, not its neighbors."]];function wall(i){on("waB",i);const w=WA[i];$("waT").innerHTML=`<tr><td data-label="Seen from"><b>Inside</b></td><td data-label="What's there">${w[1][0]}</td></tr><tr><td data-label="Seen from"><b>Outside</b></td><td data-label="What's there">${w[1][1]}</td></tr>`;$("waM").textContent=w[2]}btns("waB",WA.map(w=>w[0]),wall);
 
 let dd={in:0,out:0,v:1,up:1};function dat(m){const vo=$("daV").checked;$("daD").innerHTML=(dd.up?box(20,16,300,90,"","var(--pale)")+`<text x="34" y="40" font-size="15">container, version ${dd.v}</text>`+box(34,52,130,42,"the shop",...HI)+(vo?"":box(176,52,130,42,dd.in+" orders")):`<rect x="20" y="16" width="300" height="90" rx="8" fill="none" stroke="currentColor" stroke-dasharray="6 6" stroke-width="2"/><text x="170" y="66" font-size="15" text-anchor="middle">no container</text>`)+(vo?(dd.up?ar(99,98,150,146,"var(--blue)",4):"")+box(100,150,140,46,"volume|"+dd.out+" orders","var(--g)"):`<text x="170" y="170" font-size="15" text-anchor="middle">nothing outside</text>`);$("daD").setAttribute("aria-label",vo?`${dd.out} orders in the volume`:`${dd.in} orders inside the container`);if(m!=null)$("daM").innerHTML=m}
 btns("daB",["Take 3 orders","Update the shop"],i=>{const vo=$("daV").checked;if(i==0){if(vo)dd.out+=3;else dd.in+=3;dat("Three new orders, stored "+(vo?"in the volume, outside.":"inside the container."))}else{const lost=dd.in;dd.v++;dd.in=0;dat(vo?`<span class="ok">New container, same orders.</span> The ${dd.out} orders in the volume never moved.`:lost?`<span class="no">${lost} orders are gone.</span> The old container was thrown away, with everything in it.`:"A fresh container. Nothing was in it yet, so nothing is lost.")}});

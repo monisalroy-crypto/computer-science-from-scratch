@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -127,7 +127,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <h2>Planning for the worst day</h2>
 <div class="two">
 <div>
-<p>The data centre has burnt down. Two questions decide how bad it gets: <b>how much work is lost</b>, and <b>how long until we're back?</b> In companies, these limits are called <a class="term" href="#words" data-g="rpo">RPO and RTO</a>.</p>
+<p>The data center has burned down. Two questions decide how bad it gets: <b>how much work is lost</b>, and <b>how long until we're back?</b> In companies, these limits are called <a class="term" href="#words" data-g="rpo">RPO and RTO</a>.</p>
 <div class="ctl"><label>We make a backup every <span id="woBV"></span><input type="range" id="woB" min="0" max="4"></label></div>
 <div class="row" id="woS"></div>
 <p class="msg" id="woM" aria-live="polite" style="margin-top:14px"></p>
@@ -140,10 +140,10 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <h2>A true story: safety nets with holes</h2>
 <div class="two">
 <div>
-<p>On 31 January 2017, GitLab, a website where programmers keep their code, lost data. They wrote about it openly, so that others could learn from it.</p>
+<p>On January 31, 2017, GitLab, a website where programmers keep their code, lost data. They wrote about it openly, so that others could learn from it.</p>
 <div id="stS"></div>
 </div>
-<div class="panel"><p style="margin-top:0"><b>What the world learned</b></p><ul style="margin-bottom:0"><li>A backup that nobody has ever restored is only a hope. <b>Practise it.</b></li><li>An alarm that can fail silently needs an alarm of its own.</li><li>Make it obvious which machine you're on.</li><li>Ask "how could the system let this happen?", not "whose fault is it?" That's a <a class="term" href="#words" data-g="pm">blameless review</a>. Where people are punished, they hide mistakes.</li></ul></div>
+<div class="panel"><p style="margin-top:0"><b>What the world learned</b></p><ul style="margin-bottom:0"><li>A backup that nobody has ever restored is only a hope. <b>Practice it.</b></li><li>An alarm that can fail silently needs an alarm of its own.</li><li>Make it obvious which machine you're on.</li><li>Ask "how could the system let this happen?", not "whose fault is it?" That's a <a class="term" href="#words" data-g="pm">blameless review</a>. Where people are punished, they hide mistakes.</li></ul></div>
 </div>
 </div></section>
 
@@ -151,7 +151,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <h2>Servers from a text file</h2>
 <div class="two">
 <div>
-<p>If the data centre really is gone, could you build it again? Not if it was clicked together by hand over five years. With <a class="term" href="#words" data-g="iac">infrastructure as code</a>, the whole setup is written in a file, and a tool builds what the file says.</p>
+<p>If the data center really is gone, could you build it again? Not if it was clicked together by hand over five years. With <a class="term" href="#words" data-g="iac">infrastructure as code</a>, the whole setup is written in a file, and a tool builds what the file says.</p>
 <div class="row" id="wrB"></div>
 <p class="msg" id="wrM" aria-live="polite" style="margin-top:14px"></p>
 </div>
@@ -178,7 +178,7 @@ gl:[
 ["signals","The four signals","Slow, busy, errors, full. In English books: latency, traffic, errors, saturation.","Pulse, temperature and so on.","The first picture on a dashboard"],
 ["metric","Metric","A number measured again and again.","A thermometer.","Orders per minute"],
 ["log","Log","Lines of text about single events.","A diary.","\"Payment 8812 refused\""],
-["trace","Trace","The path of one request through all the parts, with times.","Tracking a parcel.","Shop, then stock, then bank"],
+["trace","Trace","The path of one request through all the parts, with times.","Tracking a package.","Shop, then stock, then bank"],
 ["obs","Observability","Being able to see from outside what's going on inside.","A car with good instruments.","Metrics, traces and logs together"],
 ["pct","Percentile","The value that a certain share of all cases stays below.","\"Taller than 95 of 100 children.\"","p95 = 0.8 seconds"],
 ["oncall","On call","Being the person who's called when something breaks.","A doctor with a pager.","One week each, in turns"],
@@ -191,13 +191,13 @@ gl:[
 quiz:[
 ["A goal of 99.9% in a month of 30 days: roughly how long may the service be down?",["4 seconds","43 minutes","7 hours","3 days"],1,"0.1% of 43,200 minutes."],
 ["The error budget is used up. What does a sensible team do?",["Release more features","Pause new things and repair what breaks","Raise the prices","Switch off the measuring"],1,"The number decides, not the mood."],
-["Which of these is one of the four signals?",["The colour of the page","How many requests fail","The number of employees","The weather"],1,"Slow, busy, errors, full."],
+["Which of these is one of the four signals?",["The color of the page","How many requests fail","The number of employees","The weather"],1,"Slow, busy, errors, full."],
 ["Which clue shows in WHICH part a request got stuck?",["A trace","The average","The logo","A backup"],0,"It follows one request through all the parts."],
 ["What does \"p95 is 2 seconds\" mean?",["95 people waited 2 seconds","95 of 100 visits took at most 2 seconds","Everything takes 2 seconds","95% of visits failed"],1,"And 5 of 100 took even longer."],
 ["What should wake somebody at night?",["One slow visit","Customers can't pay","A disk that will be full in three weeks","A new version of a library"],1,"People are affected, and someone can act."],
 ["A part takes 5% of the time. What's the most you can save by speeding it up?",["5%","50%","95%","Everything"],0,"Amdahl's law. So measure first."],
 ["You make a backup every 24 hours. How much work can you lose at worst?",["Nothing","Almost a whole day","A minute","A year"],1,"Everything since the last backup."],
-["How do you know that a backup works?",["It has a green tick","You've restored it as a test","It's large","The seller says so"],1,"Everything else is hope."]
+["How do you know that a backup works?",["It has a green check mark","You've restored it as a test","It's large","The seller says so"],1,"Everything else is hope."]
 ]};
 </script>
 <script src="assets/site.js"></script>
@@ -213,7 +213,7 @@ function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=
 const HI=["var(--hi)","#15161c"],box=(x,y,w,h,t,f,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f||"var(--card)"}" stroke="currentColor" stroke-width="2"/>${String(t).split("|").map((s,i,a)=>`<text x="${x+w/2}" y="${y+h/2+5+(i-(a.length-1)/2)*17}" font-size="14" text-anchor="middle"${c?` style="fill:${c}"`:""}>${s}</text>`).join("")}`,ar=(x1,y1,x2,y2,c,w,d)=>{const l=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/l,v=(y2-y1)/l;return`<path d="M${x1} ${y1}L${x2} ${y2}M${x2-u*10-v*6} ${y2-v*10+u*6}L${x2} ${y2}L${x2-u*10+v*6} ${y2-v*10-u*6}" fill="none" stroke="${c||"currentColor"}" stroke-width="${w||2.5}"${d?` stroke-dasharray="${d}"`:""}/>`};
 const PR=[[90,"3 days","That's about as reliable as an old bicycle. It's fine for a hobby project."],[99,"7 hours 12 minutes","One bad evening a month. It's enough for many tools inside a company."],[99.9,"43 minutes","A common goal for a shop. A person has just enough time to get up, look and repair."],[99.99,"4 minutes 19 seconds","No person is that quick. The system has to help itself."],[99.999,"26 seconds","Very expensive. It's for things like emergency calls. Your visitors' own Wi-Fi fails more often than that."]];function pr(){const p=PR[+$("prR").value];$("prV").textContent=p[0]+"%";$("prM").innerHTML=`<b>It may be down for ${p[1]} in 30 days.</b> ${p[2]}`}$("prR").addEventListener("input",pr);
 
-const SG=["Slow: time for a page","Busy: visits per second","Errors","Full: database"],SI=[["Friday, 6 pm",["0.3 s","120","0.1%","45%"],[],["All is well","The database is full to the brim","A new version has a bug"],0,"Every number is in its usual range. It's good to know what normal looks like."],["Monday, 10 am",["4.8 s","640","0.9%","99%"],[0,1,3],["A thief is in the system","Too many visitors for the database","The cable is cut"],1,"There's five times the usual rush, the database is at its limit, and everyone queues for it."],["Tuesday, 2:05 pm. A new version came out at 2 pm",["0.1 s","118","31%","20%"],[2],["The shop has become faster!","The new version has a bug","It's a public holiday"],1,"Errors often come back very quickly, so the time looks great. That's why you never look at the time alone. Go back to the old version.",{0:"It fails quickly. Look at the errors."}],["Wednesday, 11 am",["0.2 s","0","0%","3%"],[1],["Perfect, no errors!","Nobody gets through to the shop","The database is too small"],1,"No visits, no errors. The fault is in front of the shop: the address, the network, or the front door.",{0:"No errors, but no visitors either."}]];
+const SG=["Slow: time for a page","Busy: visits per second","Errors","Full: database"],SI=[["Friday, 6 pm",["0.3 s","120","0.1%","45%"],[],["All is well","The database is full to the brim","A new version has a bug"],0,"Every number is in its usual range. It's good to know what normal looks like."],["Monday, 10 am",["4.8 s","640","0.9%","99%"],[0,1,3],["A thief is in the system","Too many visitors for the database","The cable is cut"],1,"There's five times the usual rush, the database is at its limit, and everyone waits in line for it."],["Tuesday, 2:05 pm. A new version came out at 2 pm",["0.1 s","118","31%","20%"],[2],["The shop has become faster!","The new version has a bug","It's a public holiday"],1,"Errors often come back very quickly, so the time looks great. That's why you never look at the time alone. Go back to the old version.",{0:"It fails quickly. Look at the errors."}],["Wednesday, 11 am",["0.2 s","0","0%","3%"],[1],["Perfect, no errors!","Nobody gets through to the shop","The database is too small"],1,"No visits, no errors. The fault is in front of the shop: the address, the network, or the front door.",{0:"No errors, but no visitors either."}]];
 let sg=0;function dash(i){sg=i;const s=SI[i];$("siD").innerHTML=SG.map((g,k)=>`<div style="${s[2].includes(k)?"border-color:var(--bad);border-width:3px":""}"><b>${g}</b><span>${s[1][k]}</span></div>`).join("")}
 cases("si",SI.map(s=>[s[0],s[3],s[4],s[5],s[6]]),"Moment","");new MutationObserver(()=>{const n=+$("siN").textContent.split(" ")[1]-1;if(n!=sg)dash(n)}).observe($("siN"),{childList:true});
 
@@ -221,7 +221,7 @@ const wf=[["shop page",0,1000],["who are you?",20,60],["stock",90,140],["recomme
 const fall=`<svg class="tl" viewBox="0 0 340 214" role="img" aria-label="Recommendations take 690 of 1000 milliseconds">`+wf.map((w,i)=>`<text x="6" y="${18+i*42}" font-size="14">${w[0]}: ${w[2]} ms</text><rect x="${6+w[1]*.328}" y="${24+i*42}" width="${w[2]*.328}" height="12" rx="3" fill="${i==3?"var(--bad)":"var(--blue)"}"/>`).join("")+"</svg>";
 const TH=[["Metric","<b>That.</b> Since 2:00 pm, pages take three times as long. The picture is cheap to keep, so you can compare it with last year. But it doesn't say who or why.",()=>{let d="M10 150";for(let i=0;i<=40;i++)d+=`L${10+i*8} ${(i<24?150:62)+Math.sin(i*1.7)*7}`;return`<svg class="tl" viewBox="0 0 340 200" role="img" aria-label="The time jumps up at 2 pm"><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="4"/><path d="M202 30V170" stroke="var(--bad)" stroke-width="2" stroke-dasharray="6 5"/><text x="202" y="20" font-size="14" text-anchor="middle">2 pm</text><text x="10" y="192" font-size="14">time for a page</text></svg>`}],["Trace","<b>Where.</b> One visit, step by step. Nearly all of the time goes into the recommendations. The shop itself is innocent.",()=>fall],["Log","<b>Why.</b> The diary of that one part says it: it's waiting for a service that no longer answers.",()=>'<pre class="pre">14:00:03 recommendations 2.8 started\n14:00:09 WARN no answer from\n         old-prices.example, try 1\n14:00:10 WARN no answer from\n         old-prices.example, try 2\n14:00:10 INFO go on without prices</pre>']];function th(i){on("thB",i);$("thP").innerHTML=TH[i][2]();$("thM").innerHTML=TH[i][1]}btns("thB",TH.map(t=>t[0]),th);
 
-function avg(){const n=+$("avR").value,v=[];for(let i=0;i<100;i++)v.push(i<100-n?.15+.002*i:5);const a=v.reduce((x,y)=>x+y)/100,p50=v[49],p95=v[94],p99=v[98];$("avV").textContent=n;const R=[["average",a],["p50 (the middle)",p50],["p95",p95],["p99",p99]];$("avD").innerHTML=R.map((r,i)=>`<text x="8" y="${20+i*48}" font-size="15">${r[0]}: ${r[1].toFixed(2)} s</text><rect x="8" y="${28+i*48}" width="${Math.max(3,r[1]*64)}" height="14" rx="3" fill="${r[1]>2?"var(--bad)":"var(--blue)"}"/>`).join("");$("avD").setAttribute("aria-label",R.map(r=>r[0]+" "+r[1].toFixed(2)).join(", "));$("avM").innerHTML=n==0?"Everybody is quick. All four numbers are close together.":n<2?"One in a hundred waits five seconds. Not even p99 shows it. There's always a blind spot, so look at the slowest one, too.":n<6?`<b>p99 rings the alarm. The average still says ${a.toFixed(2)} s.</b> With 10,000 visits a day, that's ${(n*100).toLocaleString("en-GB")} annoyed people.`:`Now p95 shows it, too. The average is ${a.toFixed(2)} s, a time that <b>not a single visitor</b> has actually had.`}$("avR").addEventListener("input",avg);
+function avg(){const n=+$("avR").value,v=[];for(let i=0;i<100;i++)v.push(i<100-n?.15+.002*i:5);const a=v.reduce((x,y)=>x+y)/100,p50=v[49],p95=v[94],p99=v[98];$("avV").textContent=n;const R=[["average",a],["p50 (the middle)",p50],["p95",p95],["p99",p99]];$("avD").innerHTML=R.map((r,i)=>`<text x="8" y="${20+i*48}" font-size="15">${r[0]}: ${r[1].toFixed(2)} s</text><rect x="8" y="${28+i*48}" width="${Math.max(3,r[1]*64)}" height="14" rx="3" fill="${r[1]>2?"var(--bad)":"var(--blue)"}"/>`).join("");$("avD").setAttribute("aria-label",R.map(r=>r[0]+" "+r[1].toFixed(2)).join(", "));$("avM").innerHTML=n==0?"Everybody is quick. All four numbers are close together.":n<2?"One in a hundred waits five seconds. Not even p99 shows it. There's always a blind spot, so look at the slowest one, too.":n<6?`<b>p99 rings the alarm. The average still says ${a.toFixed(2)} s.</b> With 10,000 visits a day, that's ${(n*100).toLocaleString("en-US")} annoyed people.`:`Now p95 shows it, too. The average is ${a.toFixed(2)} s, a time that <b>not a single visitor</b> has actually had.`}$("avR").addEventListener("input",avg);
 
 const WK=["Ring now","Look at it tomorrow","No alarm at all"];cases("wk",[["For five minutes, 20% of all payments have failed.",WK,0,"Customers are affected, right now."],["One of six servers has crashed. A new one is already starting.",WK,1,"The system has helped itself. But if it happens every night, find out why."],["The disk will be full in about 20 days.",WK,1,"Important, but not at 3 am."],["The disk will be full in 40 minutes.",WK,0,"Nobody has noticed yet, but they will. Very soon counts as well."],["The processor was at 90% for a minute. All pages are quick.",WK,2,"It's working hard. That's what you paid for."]],"Message","");
 

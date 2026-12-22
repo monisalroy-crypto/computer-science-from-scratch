@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -195,7 +195,7 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 <div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Binary and logic</h1>
 <p>Inside a computer there are no letters, pictures or songs. There are only switches that are <b>off</b> or <b>on</b>. This lesson shows how two simple ideas turn those switches into something useful: counting with 0 and 1, and rules about true and false.</p>
-<p>You need no maths beyond adding. The next steps up are in two later lessons, Electricity and switches and Gates to CPU. Together, the three climb this ladder. The highlighted rungs are the ones in this lesson.</p>
+<p>You need no math beyond adding. The next steps up are in two later lessons, Electricity and switches and Gates to CPU. Together, the three climb this ladder. The highlighted rungs are the ones in this lesson.</p>
 <div class="lvs"><a href="#r1">Beginner</a><a href="#code">Intermediate</a><a href="#alg">Advanced</a></div>
 </div>
 <nav class="ladder" id="ladder" aria-label="The ladder of fourteen rungs"></nav>
@@ -211,15 +211,15 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 
 <section class="band pale" id="r1"><div class="in">
 <span class="lv">Beginner: what it is and why</span>
-<h2>Two digits are enough to write any number, letter, colour or sound</h2>
+<h2>Two digits are enough to write any number, letter, color or sound</h2>
 <div class="check"><div class="no"><small>Rung</small>1</div><div><b>Built from ▼</b>Nothing. This is the foundation: a way of writing numbers.</div><div><b>Used by ▲</b>Rung 2 (logic reads 1 as true, 0 as false) and Rung 3 (electricity makes 0 and 1 physical as low and high voltage).</div></div>
 <div class="two">
 <div>
 <p>Computers only use 0 (off) and 1 (on). The reason is physical: telling "low" from "high" is easy even when electrical noise jiggles the signal. Telling "lights on" from "lights off" in a dim room is easy. Judging one of ten brightness levels is not.</p>
 <p>In normal numbers, each column is worth 10 times the one to its right (ones, tens, hundreds). In <a class="term" href="#words" data-g="binary">binary</a>, each column is worth <b>2 times</b>: 1, 2, 4, 8, 16, 32, 64, 128. Eight of these switches make a <a class="term" href="#words" data-g="byte">byte</a>, which can hold 0 to 255.</p>
 <p><b>Try it:</b> tap the bulbs. Add up the numbers under the lit ones.</p>
-<p>A short way to write binary is <a class="term" href="#words" data-g="hex">hexadecimal</a>: one hex digit (0–9, then A–F) stands for exactly 4 bits. Web colours use it: <code>#FF0000</code> is pure red.</p>
-<p><b>Everything becomes numbers by agreement.</b> Text uses a code where 'A' = 65. A picture is a grid of pixels, each three numbers for red, green and blue. Sound is measured 44,100 times a second on a CD, each measurement stored as a number. <b>Meaning comes from the agreed format, not from the bits.</b> The same byte can be a number, a letter or a colour.</p>
+<p>A short way to write binary is <a class="term" href="#words" data-g="hex">hexadecimal</a>: one hex digit (0–9, then A–F) stands for exactly 4 bits. Web colors use it: <code>#FF0000</code> is pure red.</p>
+<p><b>Everything becomes numbers by agreement.</b> Text uses a code where 'A' = 65. A picture is a grid of pixels, each three numbers for red, green and blue. Sound is measured 44,100 times a second on a CD, each measurement stored as a number. <b>Meaning comes from the agreed format, not from the bits.</b> The same byte can be a number, a letter or a color.</p>
 </div>
 <div class="panel">
 <h3>Eight bulbs, one byte</h3>
@@ -243,7 +243,7 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 <div>
 <p><a class="term" href="#words" data-g="bool">Boolean logic</a> has three basic moves. <b>AND</b> gives 1 only if both inputs are 1. <b>OR</b> gives 1 if at least one is 1. <b>NOT</b> flips a bit. A <a class="term" href="#words" data-g="truth">truth table</a> lists every possible input and its output.</p>
 <p>George Boole (1815–1864) turned logic into algebra in books from 1847 and 1854. (Historians note his own system differs from the modern "Boolean algebra", which others shaped later.)</p>
-<p>In <b>1937</b>, Claude Shannon's MIT master's thesis showed that this algebra describes circuits of switches. Two switches <b>in a row</b> (series) light a lamp only if both are closed: that's <b>AND</b>. Two switches <b>side by side</b> (parallel) light it if either is closed: that's <b>OR</b>. Maths could now become wiring.</p>
+<p>In <b>1937</b>, Claude Shannon's MIT master's thesis showed that this algebra describes circuits of switches. Two switches <b>in a row</b> (series) light a lamp only if both are closed: that's <b>AND</b>. Two switches <b>side by side</b> (parallel) light it if either is closed: that's <b>OR</b>. Math could now become wiring.</p>
 <p><b>Try it:</b> pick a wiring, then predict the lamp before you flip each switch. The truth table fills in as you go.</p>
 </div>
 <div class="panel">
@@ -286,7 +286,7 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 <div class="two">
 <div>
 <p>Two rules can look different and mean exactly the same thing. To find out, try <b>every possible input</b>. With three inputs that's only eight rows, so a computer can check it at once.</p>
-<p>Use the words <code>and</code>, <code>or</code> and <code>not</code>, brackets, and the letters A, B and C.</p>
+<p>Use the words <code>and</code>, <code>or</code> and <code>not</code>, parentheses, and the letters A, B and C.</p>
 <div class="row" id="eqB"></div>
 <p class="msg" id="eqM" aria-live="polite" style="margin-top:14px"></p>
 </div>
@@ -320,7 +320,7 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 </div>
 <div class="panel"><p>Numbers with a decimal point have a different limit. They're stored in <a class="term" href="#words" data-g="float">floating point</a>, which keeps about 15 to 17 significant digits. Run this, then try the fix.</p><div id="flEd"></div></div>
 </div>
-<p style="margin-top:16px">Because of this, programs that handle money count in pence or cents, as whole numbers, or use a special decimal type.</p>
+<p style="margin-top:16px">Because of this, programs that handle money count in cents, as whole numbers, or use a special decimal type.</p>
 </div></section>
 
 
@@ -378,7 +378,7 @@ let st={g:"bit",bits:0,target:null,wire:"ser",A:0,B:0,noise:0,gv:0,gate:"AND",gA
 const LAD=[[14,"Apps","a text editor","sw"],[13,"Operating system","Windows, macOS","sw"],[12,"Programming languages","x = a + b","sw"],[11,"Machine code","01 d0 = add","sw"],[10,"The whole machine","keyboard to screen","r10"],[9,"CPU","fetch, decode, execute","r9"],[8,"Memory and clock","registers, RAM","r8"],[7,"ALU","add, compare","r7"],[6,"Adders","half and full adders","r6"],[5,"Logic gates","NAND = 4 transistors","r5"],[4,"Transistors","switch flipped by voltage","r4"],[3,"Electricity","0–0.8 V reads as 0","r3"],[2,"Boolean logic","AND, OR, NOT","r2"],[1,"Binary numbers","156 = 10011100","r1"]],HOME={r1:"binary-and-logic.html",r2:"binary-and-logic.html",r3:"electricity.html",r4:"electricity.html"},MINE="binary-and-logic.html";
 const rl=(r,c="")=>{const f=HOME[r[3]]||"gates-to-cpu.html";return `<a href="${f==MINE?"":f}#${r[3]}" class="${c}${f==MINE?" now":""}"><b>${r[0]}</b>${r[1]}<span>${r[2]}</span></a>`};
 const L=n=>LAD.find(r=>r[0]==n);
-$("ladder").innerHTML=LAD.filter(r=>r[0]>=5).map(r=>rl(r,r[0]==5?"meet":"")).join("")+`<div class="legs"><div>${rl(L(2),"math")}${rl(L(1),"math")}<h4>Maths leg (ideas)</h4></div><div>${rl(L(4),"phys")}${rl(L(3),"phys")}<h4>Physics leg (stuff)</h4></div></div>`;
+$("ladder").innerHTML=LAD.filter(r=>r[0]>=5).map(r=>rl(r,r[0]==5?"meet":"")).join("")+`<div class="legs"><div>${rl(L(2),"math")}${rl(L(1),"math")}<h4>Math leg (ideas)</h4></div><div>${rl(L(4),"phys")}${rl(L(3),"phys")}<h4>Physics leg (stuff)</h4></div></div>`;
 
 /* ---------- rung 1: bulbs ---------- */
 const VAL=[128,64,32,16,8,4,2,1];
@@ -449,18 +449,18 @@ const EQ=[["De Morgan","not (A and B)","not A or not B"],["A common slip","not (
 function same(){const v=[$("eq1").value,$("eq2").value],bad=v.map(x=>!/\S/.test(x)?"is empty":(x.match(/[A-Za-z]+/g)||[]).find(w=>!["A","B","C","and","or","not","True","False"].includes(w))?`has a word I don't know: ${(x.match(/[A-Za-z]+/g)||[]).find(w=>!["A","B","C","and","or","not","True","False"].includes(w))}`:/[^A-Za-z() ]/.test(x)?"has a symbol that isn't allowed here":""),k=bad.findIndex(x=>x);
  const stop=t=>{$("eqM").innerHTML=t;$("eqT").innerHTML=""};if(k>=0){stop(esc(`The ${k?"second":"first"} rule ${bad[k]}.`));return}
  const use=["A","B","C"].filter(l=>v.some(x=>new RegExp(`\\b${l}\\b`).test(x)));if(!use.length)use.push("A");const rows=[];
- for(let i=0;i<2**use.length;i++){const val=use.map((l,j)=>i>>(use.length-1-j)&1),set=use.map((l,j)=>`${l} = ${val[j]?"True":"False"}`).join("\n");const o=v.map(x=>PY.run(`${set}\nprint(1 if (${x}) else 0)`));const e=o.findIndex(r=>r.err);if(e>=0){stop(`The ${e?"second":"first"} rule isn't finished. Check the brackets and the words between the letters.`);return}rows.push([val,...o.map(r=>r.out.trim())])}
+ for(let i=0;i<2**use.length;i++){const val=use.map((l,j)=>i>>(use.length-1-j)&1),set=use.map((l,j)=>`${l} = ${val[j]?"True":"False"}`).join("\n");const o=v.map(x=>PY.run(`${set}\nprint(1 if (${x}) else 0)`));const e=o.findIndex(r=>r.err);if(e>=0){stop(`The ${e?"second":"first"} rule isn't finished. Check the parentheses and the words between the letters.`);return}rows.push([val,...o.map(r=>r.out.trim())])}
  const d=rows.filter(r=>r[1]!=r[2]).length;$("eqT").innerHTML=`<tr>${use.map(u=>`<th>${u}</th>`).join("")}<th>First</th><th>Second</th></tr>`+rows.map(r=>`<tr class="${r[1]!=r[2]?"dif":""}">${r[0].map(x=>`<td>${x}</td>`).join("")}<td>${r[1]}</td><td>${r[2]}${r[1]!=r[2]?" (differs)":""}</td></tr>`).join("");
  $("eqM").innerHTML=d?`<span class="no">Not the same.</span> They differ in ${d} of ${rows.length} rows. One different row is enough.`:`<span class="ok">The same rule.</span> All ${rows.length} rows match, and there are no other cases to check. That makes it a proof.`}
 const eqSet=i=>{on("eqB",i);$("eq1").value=EQ[i][1];$("eq2").value=EQ[i][2];same()};btns("eqB",EQ.map(e=>e[0]),eqSet);["eq1","eq2"].forEach(i=>$(i).addEventListener("input",()=>{on("eqB",-1);same()}));
 
 /* algebra */
-stepper("algStep",[["A cinema's rule: let someone in if they have a ticket and are a member, or have a ticket and are not a member.","(ticket and member)\nor (ticket and not member)"],["<b>Share out.</b> Both halves need a ticket, so take it outside the brackets.","ticket and (member or not member)"],["<b>Opposites.</b> Everyone is either a member or not, so that part is always true.","ticket and True"],["<b>Nothing added.</b> \"And True\" changes nothing. Membership never mattered.","ticket"]].map(x=>({t:x[0],r:x[1]})),k=>$("algR").textContent=k.r);
+stepper("algStep",[["A movie theater's rule: let someone in if they have a ticket and are a member, or have a ticket and are not a member.","(ticket and member)\nor (ticket and not member)"],["<b>Share out.</b> Both halves need a ticket, so take it outside the parentheses.","ticket and (member or not member)"],["<b>Opposites.</b> Everyone is either a member or not, so that part is always true.","ticket and True"],["<b>Nothing added.</b> \"And True\" changes nothing. Membership never mattered.","ticket"]].map(x=>({t:x[0],r:x[1]})),k=>$("algR").textContent=k.r);
 
 /* overflow */
 function over(){const n=+$("ovN").value,t=250+n,w=t%256;$("ovV").textContent=n;$("ovM").innerHTML=t>255?`<span class="no">250 + ${n} gives ${w}.</span> The true answer, ${t}, needs nine bits: ${bin(t,9)}. The ninth has nowhere to go, so ${b8(w)} is left.`:`<span class="ok">250 + ${n} = ${t}.</span> In 8 bits: ${b8(t)}.`}
 $("ovN").addEventListener("input",over);
-PY.mount($("flEd"),{rows:6,code:'print(0.1 + 0.2)\nprint(0.1 + 0.2 == 0.3)\n\n# the fix: count in pence\nprint(10 + 20 == 30)'}).run();
+PY.mount($("flEd"),{rows:6,code:'print(0.1 + 0.2)\nprint(0.1 + 0.2 == 0.3)\n\n# the fix: count in cents\nprint(10 + 20 == 30)'}).run();
 
 SITE.boot(()=>{paintBits();checkChal();paintCirc();rules();eqSet(0);over()});
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -206,7 +206,7 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 <span class="lv">Beginner: what it is and why</span>
 <h2>Four transistors make a NAND gate, and NAND gates can make everything</h2>
 <div class="check"><div class="no"><small>Rung</small>5</div><div><b>Built from ▼</b>Rung 4 (transistors) wired to follow Rung 2 (logic). <b>The two legs of the ladder meet here.</b></div><div><b>Used by ▲</b>Rung 6 (adders) and Rung 8 (memory), which are both just gates arranged in patterns.</div></div>
-<p>Here is the same idea, AND, shown four ways, from the most concrete to the most abstract. This is the jump from maths to hardware.</p>
+<p>Here is the same idea, AND, shown four ways, from the most concrete to the most abstract. This is the jump from math to hardware.</p>
 <div class="fade" id="fade"></div>
 <div class="two" style="margin-top:22px">
 <div class="panel">
@@ -303,7 +303,7 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 </div>
 <div class="panel">
 <h3>Finding one cell by its address</h3>
-<p style="font-size:15px">Memory cells sit in a grid. Part of the <a class="term" href="#words" data-g="address">address</a> picks the row (a <b>decoder</b> lights exactly one row), the rest picks the column. Like "Row C, Seat 7" in a theatre.</p>
+<p style="font-size:15px">Memory cells sit in a grid. Part of the <a class="term" href="#words" data-g="address">address</a> picks the row (a <b>decoder</b> lights exactly one row), the rest picks the column. Like "Row C, Seat 7" in a theater.</p>
 <div class="row" id="addrBits"></div>
 <div class="grid4" id="grid4"></div>
 </div>
@@ -322,7 +322,7 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 <h2>A CPU repeats one loop: fetch, decode, execute, one clock tick at a time</h2>
 <div class="check"><div class="no"><small>Rung</small>9</div><div><b>Built from ▼</b>Rung 7 (the ALU) and Rung 8 (registers, program counter, RAM, clock), joined by a shared bus and run by a control unit.</div><div><b>Used by ▲</b>Rung 10, which adds fast memory, graphics and devices, and Rung 11, which defines the instructions it understands.</div></div>
 <p>A <a class="term" href="#words" data-g="cpu">CPU</a> is blocks you already know, plus one new part: the <b>control unit</b>, the boss. Each tick it switches on a few <b>control signals</b> so that exactly one block puts a number on the shared <a class="term" href="#words" data-g="bus">bus</a> (yellow) and one or more blocks copy it in (blue outline).</p>
-<p>This is modelled on the Ben Eater 8-bit breadboard computer: an 8-wire bus, registers A and B, an ALU that adds or subtracts, and only 16 bytes of RAM. Each instruction is 8 bits: the top 4 say which operation, the bottom 4 give an address. <b>The program and its data sit side by side in the same RAM</b>; a byte only "means" an instruction because the program counter pointed at it.</p>
+<p>This is modeled on the Ben Eater 8-bit breadboard computer: an 8-wire bus, registers A and B, an ALU that adds or subtracts, and only 16 bytes of RAM. Each instruction is 8 bits: the top 4 say which operation, the bottom 4 give an address. <b>The program and its data sit side by side in the same RAM</b>; a byte only "means" an instruction because the program counter pointed at it.</p>
 <div class="row"><button class="primary" id="cNext">Next tick</button><button id="cBack">Back</button><button id="cReset">Start over</button><span class="muted" id="cCount"></span></div>
 <p class="say" id="cSay" aria-live="polite"></p>
 <div class="two">
@@ -357,8 +357,8 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 </div>
 </div>
 <div class="cards">
-<div class="card"><h3>GPU: a stadium of line cooks</h3><p>A <a class="term" href="#words" data-g="gpu">GPU</a> is built from the same gates, organized differently. NVIDIA says GPUs spend more transistors on doing maths and CPUs more on caches and control. A CPU handles a few tens of tasks at once; a GPU runs thousands. A video frame is 10,000 burgers to flip.</p></div>
-<div class="card"><h3>Motherboard or SoC</h3><p>A desktop joins its parts across a motherboard, like separate buildings joined by roads. Phones and Macs use a <a class="term" href="#words" data-g="soc">system on a chip</a>: Apple's M5 puts CPU, GPU and an AI engine on one chip sharing one pool of memory, like one skyscraper with fast lifts.</p></div>
+<div class="card"><h3>GPU: a stadium of line cooks</h3><p>A <a class="term" href="#words" data-g="gpu">GPU</a> is built from the same gates, organized differently. NVIDIA says GPUs spend more transistors on doing math and CPUs more on caches and control. A CPU handles a few tens of tasks at once; a GPU runs thousands. A video frame is 10,000 burgers to flip.</p></div>
+<div class="card"><h3>Motherboard or SoC</h3><p>A desktop joins its parts across a motherboard, like separate buildings joined by roads. Phones and Macs use a <a class="term" href="#words" data-g="soc">system on a chip</a>: Apple's M5 puts CPU, GPU and an AI engine on one chip sharing one pool of memory, like one skyscraper with fast elevators.</p></div>
 </div>
 </div></section>
 
@@ -369,7 +369,7 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 <div>
 <p><b>Rung 11, machine code.</b> An <a class="term" href="#words" data-g="isa">instruction set (ISA)</a> is the list of instructions a CPU understands and their bit patterns. It's a contract: software uses only these, hardware promises to run them. Intel and AMD both "speak" x86-64; phones and Macs speak Arm; RISC-V is an open design used mostly in small chips so far. A program built for one can't run on another without a translator.</p>
 <p><b>Rung 12, languages.</b> People write in languages like C or Python. A <a class="term" href="#words" data-g="compiler">compiler</a> translates a whole program ahead of time; an interpreter runs it step by step. Standard Python first turns code into "bytecode" and a program written in C runs that.</p>
-<p><b>A surprise:</b> write <code>x = 2 + 3</code> and the translator does the maths itself, storing 5. No addition ever reaches the CPU. You need variables, like <code>a + b</code>, to see a real add.</p>
+<p><b>A surprise:</b> write <code>x = 2 + 3</code> and the translator does the math itself, storing 5. No addition ever reaches the CPU. You need variables, like <code>a + b</code>, to see a real add.</p>
 </div>
 <div class="panel">
 <h3>One addition, four views</h3>
@@ -399,7 +399,7 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 
 <section class="band" id="tools"><div class="in">
 <h2>Free tools to try next</h2>
-<p><b>There are only two physical tricks in this whole lesson.</b> A switch that another switch can flip gives you gates, and so all arithmetic and logic. A loop of gates that holds its own output gives you memory. A clock keeps them in step, and the rest is organisation.</p>
+<p><b>There are only two physical tricks in this whole lesson.</b> A switch that another switch can flip gives you gates, and so all arithmetic and logic. A loop of gates that holds its own output gives you memory. A clock keeps them in step, and the rest is organization.</p>
 <p>These are roughly in the order a beginner might try them. You learn more by building and predicting than by watching.</p>
 <div class="cards" id="toolList"></div>
 </div></section>
@@ -428,7 +428,7 @@ gl:[
 ["flag", "Flag", "A single bit that reports a fact about a result.", "A warning light on a car dashboard.", "Zero flag: the answer was 0."],
 ["latch", "Latch / flip-flop", "A tiny circuit that remembers one bit.", "A light switch that stays where you left it.", "An SR latch made of two NOR gates."],
 ["clock", "Clock", "A signal that ticks on and off steadily to keep every part in step.", "A metronome, or a conductor's baton.", "4 GHz = 4 billion ticks a second."],
-["register", "Register", "A small group of flip-flops holding one number inside the CPU.", "A labelled slot on a whiteboard.", "Register A holds 28."],
+["register", "Register", "A small group of flip-flops holding one number inside the CPU.", "A labeled slot on a whiteboard.", "Register A holds 28."],
 ["ram", "Memory (RAM)", "The main working storage where programs and data sit while in use.", "The countertop where you cook.", "16 GB of RAM in a laptop."],
 ["address", "Address", "The number that says which memory slot you mean.", "A house number on a street.", "RAM[14] holds 28."],
 ["cache", "Cache", "Small, very fast memory near the CPU holding copies of recent data.", "The small chopping board right beside the chef.", "L1, L2 and L3 caches."],
@@ -471,7 +471,7 @@ let st={g:"bit",bits:0,target:null,wire:"ser",A:0,B:0,noise:0,gv:0,gate:"AND",gA
 const LAD=[[14,"Apps","a text editor","sw"],[13,"Operating system","Windows, macOS","sw"],[12,"Programming languages","x = a + b","sw"],[11,"Machine code","01 d0 = add","sw"],[10,"The whole machine","keyboard to screen","r10"],[9,"CPU","fetch, decode, execute","r9"],[8,"Memory and clock","registers, RAM","r8"],[7,"ALU","add, compare","r7"],[6,"Adders","half and full adders","r6"],[5,"Logic gates","NAND = 4 transistors","r5"],[4,"Transistors","switch flipped by voltage","r4"],[3,"Electricity","0–0.8 V reads as 0","r3"],[2,"Boolean logic","AND, OR, NOT","r2"],[1,"Binary numbers","156 = 10011100","r1"]],HOME={r1:"binary-and-logic.html",r2:"binary-and-logic.html",r3:"electricity.html",r4:"electricity.html"},MINE="gates-to-cpu.html";
 const rl=(r,c="")=>{const f=HOME[r[3]]||"gates-to-cpu.html";return `<a href="${f==MINE?"":f}#${r[3]}" class="${c}${f==MINE?" now":""}"><b>${r[0]}</b>${r[1]}<span>${r[2]}</span></a>`};
 const L=n=>LAD.find(r=>r[0]==n);
-$("ladder").innerHTML=LAD.filter(r=>r[0]>=5).map(r=>rl(r,r[0]==5?"meet":"")).join("")+`<div class="legs"><div>${rl(L(2),"math")}${rl(L(1),"math")}<h4>Maths leg (ideas)</h4></div><div>${rl(L(4),"phys")}${rl(L(3),"phys")}<h4>Physics leg (stuff)</h4></div></div>`;
+$("ladder").innerHTML=LAD.filter(r=>r[0]>=5).map(r=>rl(r,r[0]==5?"meet":"")).join("")+`<div class="legs"><div>${rl(L(2),"math")}${rl(L(1),"math")}<h4>Math leg (ideas)</h4></div><div>${rl(L(4),"phys")}${rl(L(3),"phys")}<h4>Physics leg (stuff)</h4></div></div>`;
 
 /* ---------- rung 5: gates ---------- */
 const GT={NOT:{f:(a)=>1-a,t:2,n:1,one:1,d:"Flips the input."},AND:{f:(a,b)=>a&b,t:6,n:2,d:"1 only if both are 1."},OR:{f:(a,b)=>a|b,t:6,n:3,d:"1 if at least one is 1."},NAND:{f:(a,b)=>1-(a&b),t:4,n:1,d:"0 only if both are 1."},NOR:{f:(a,b)=>1-(a|b),t:4,n:4,d:"1 only if neither is 1."},XOR:{f:(a,b)=>a^b,t:"10 in one common design (8 or 12 in others)",n:4,d:"1 if exactly one is 1."},XNOR:{f:(a,b)=>1-(a^b),t:"varies by design",n:5,d:"1 if the inputs match."}};
@@ -663,7 +663,7 @@ function paintPanels(){
 $("pnNext").addEventListener("click",()=>{if(st.pn<3)st.pn++;paintPanels()});$("pnReset").addEventListener("click",()=>{st.pn=0;paintPanels()});
 /* ---------- traces ---------- */
 const T1=[[14,"App","A program needs the sum of two numbers.","x = a + b"],[12,"Language","The compiler reads the line and picks an instruction.","add %edx,%eax"],[11,"Machine code","The assembler encodes it as bytes in the program file.","01 d0 = 00000001 11010000"],[13,"Operating system","The OS loader copies the program's bytes into RAM and points the program counter at them.","bytes now in DRAM cells"],[10,"Whole machine","The bytes travel up the memory pyramid, from RAM through the caches, toward the core.","about 100 ns from RAM, 0.5 ns once in L1"],[9,"CPU: fetch","The program counter's address selects the instruction; it goes into the instruction register; the counter adds 1.","PC moves on"],[9,"CPU: decode","The decoder turns the bit pattern into control signals: send these two registers to the ALU, choose ADD.","a few control wires go high"],[8,"Memory","The two registers holding 28 and 14 put their stored bits onto wires.","00011100 and 00001110"],[7,"ALU","The control bits set the selector to let the adder's result out.","ADD chosen"],[6,"Adder","Eight full adders ripple the carries from right to left.","00011100 + 00001110 = 00101010"],[5,"Gates","Inside each full adder, XOR, AND and OR gates settle.","1 XOR 1 = 0, 1 AND 1 = 1"],[4,"Transistors","Inside each gate, PMOS and NMOS pairs switch on or off.","4 transistors per NAND"],[3,"Electricity","Each 1 is a high voltage and each 0 a low one, cleaned up at every gate.","voltages in the safe bands"],[1,"Math","It all obeys binary arithmetic and Boolean logic.","28 + 14 = 42"],[8,"Memory, back up","On the next clock edge, the destination register's flip-flops capture the result.","register holds 00101010"],[14,"App, back up","The program carries on with x = 42.","x = 42"]];
-const T2=[[3,"Key switch closes","Pressing A closes a contact in the keyboard's grid of switches, changing the voltage on one row and column wire.","row and column wires"],[9,"Keyboard's own tiny computer","The keyboard's small chip scans the grid, finds the key, and builds an 8-byte report. A is key code 0x04.","00 00 04 00 00 00 00 00"],[10,"Over the USB cable","The report travels as voltage pulses. The computer's USB controller asks for news at a fixed interval (for example every 8 ms) and copies the report into RAM.","report now in RAM"],[9,"Interrupt","The controller raises an interrupt. The CPU finishes its current instruction, saves its place and jumps to OS code. A doorbell, not checking the door every minute.","CPU jumps to OS code"],[13,"Driver","The keyboard driver turns code 0x04 into the letter a (or A if Shift's bit is set), using your keyboard layout, and passes it to your app.","0x04 → 'a'"],[14,"App stores a number","The text editor adds the letter to its text in RAM, as a number: 'A' is 65.","65 = 01000001 = 0x41"],[10,"Drawing it","A font program turns the letter's outline into pixels. The GPU's many cores work out pixel colours in parallel and write them into a framebuffer, the memory holding the screen's picture.","pixels in the framebuffer"],[3,"Light on the screen","The display hardware reads the framebuffer row by row, many times a second. Transistors in the screen set each pixel's red, green and blue.","the letter appears"]];
+const T2=[[3,"Key switch closes","Pressing A closes a contact in the keyboard's grid of switches, changing the voltage on one row and column wire.","row and column wires"],[9,"Keyboard's own tiny computer","The keyboard's small chip scans the grid, finds the key, and builds an 8-byte report. A is key code 0x04.","00 00 04 00 00 00 00 00"],[10,"Over the USB cable","The report travels as voltage pulses. The computer's USB controller asks for news at a fixed interval (for example every 8 ms) and copies the report into RAM.","report now in RAM"],[9,"Interrupt","The controller raises an interrupt. The CPU finishes its current instruction, saves its place and jumps to OS code. A doorbell, not checking the door every minute.","CPU jumps to OS code"],[13,"Driver","The keyboard driver turns code 0x04 into the letter a (or A if Shift's bit is set), using your keyboard layout, and passes it to your app.","0x04 → 'a'"],[14,"App stores a number","The text editor adds the letter to its text in RAM, as a number: 'A' is 65.","65 = 01000001 = 0x41"],[10,"Drawing it","A font program turns the letter's outline into pixels. The GPU's many cores work out pixel colors in parallel and write them into a framebuffer, the memory holding the screen's picture.","pixels in the framebuffer"],[3,"Light on the screen","The display hardware reads the framebuffer row by row, many times a second. Transistors in the screen set each pixel's red, green and blue.","the letter appears"]];
 function paintTrace(key,data,mid,box){
  const k=st[key],d=data[k];
  $(mid).innerHTML=LAD.map(r=>`<span class="${r[0]==d[0]?"on":""}">${r[0]}<em> ${r[1]}</em></span>`).join("");

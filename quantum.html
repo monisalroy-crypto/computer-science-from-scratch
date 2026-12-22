@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum computing</title>
+<meta name="claude:search" content="Part of a beginner computer science course: what a quantum computer is, and what it isn't. You turn a qubit, build a small circuit, link two qubits, search faster, sort promises from facts and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.gates{display:flex;flex-wrap:wrap;gap:8px}.wire{font:700 16px/1 var(--mono);display:grid;gap:10px;margin:14px 0}.wire div{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:40px}.wire b{display:inline-grid;place-items:center;min-width:40px;height:40px;border:2px solid var(--ink);border-radius:6px;background:var(--card)}.wire b.l{background:var(--hi);color:#15161c}.wire b.e{border-style:dashed;border-color:var(--line)}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="advanced">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Quantum computing</h1>
+<p>"A quantum computer tries all the answers at the same time." You'll read this everywhere, and it's <b>misleading</b>. If it were true, quantum computers could solve almost anything.</p>
+<p>What they really do is stranger, and more beautiful: they let wrong answers cancel each other out, like waves. This works only for a few kinds of problem. For those, it could change a lot.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#bit">A new kind of bit</a><a href="#wave">The real trick</a><a href="#circuit">Your own circuit</a><a href="#link">Linked together</a><a href="#search">Search faster</a><a href="#noise">The catch</a><a href="#truth">Fact or hype?</a><a href="#code">A look at the code</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="bit"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>A coin that hasn't landed yet</h2>
+<div class="two">
+<div>
+<p>An ordinary bit is 0 or 1. A <a class="term" href="#words" data-g="qubit">qubit</a> can be a mixture of both, called <a class="term" href="#words" data-g="super">superposition</a>. As soon as you <b>look</b> (measure), it decides: 0 or 1, by chance. And afterwards, it stays that way.</p>
+<div class="ctl"><label>Turn the qubit: <span id="biV"></span><input type="range" id="biR" min="0" max="12"></label></div>
+<div class="row"><button type="button" class="primary" id="biG">Prepare and measure 100 times</button></div>
+<p class="msg" id="biM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="biD" viewBox="0 0 340 260" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">Important: from one qubit, you only ever get <b>one ordinary bit</b> out. You can't see the mixture itself.</p>
+</div></section>
+
+<section class="band" id="wave"><div class="in">
+<h2>Waves can cancel each other out</h2>
+<div class="two">
+<div>
+<p>A spinning coin that you flip again is still random. A qubit isn't like that. The gate H turns a certain 0 into a 50:50 mixture. If you use H a <b>second</b> time, you get... Try it.</p>
+<div class="row" id="waB"></div>
+<p class="msg" id="waM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="waD" viewBox="0 0 340 220" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">This is <a class="term" href="#words" data-g="inter">interference</a>. The numbers behind the chances ("amplitudes") can also be <b>negative</b>. So two ways to the same result can cancel each other out. Every quantum algorithm lives on this: wrong answers fade, right ones grow.</p>
+</div></section>
+
+<section class="band pale" id="circuit"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Build your own quantum circuit</h2>
+<div class="two">
+<div>
+<p>Two qubits, both at 0. Add <a class="term" href="#words" data-g="gate">gates</a>. The bars show how likely each result is. This is really calculated here, in your browser. For two qubits, that's easy.</p>
+<div class="gates" id="ciB"></div>
+<div class="wire" id="ciW"></div>
+<div class="row"><button type="button" id="ciU">Remove the last one</button><button type="button" id="ciZ">Clear</button></div>
+<p class="msg" id="ciM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="ciD" viewBox="0 0 340 230" role="img"></svg><div class="row" style="margin-top:14px"><button type="button" class="primary" id="ciG">Measure 1,000 times</button></div><p class="msg" id="ciX" aria-live="polite" style="margin-top:14px"></p></div>
+</div>
+</div></section>
+
+<section class="band" id="link"><div class="in">
+<h2>Entangled, but no telephone</h2>
+<div class="two">
+<div>
+<p>With H and then CNOT, you get the results 00 and 11 only. The two qubits are <a class="term" href="#words" data-g="ent">entangled</a>: each one alone is pure chance, but they always match. Even when they're far apart.</p>
+<p class="stepno" id="enN"></p><p id="enQ" style="font-weight:700"></p><div class="opts2" id="enO"></div><p class="msg" id="enM" aria-live="polite" style="margin-top:14px"></p><div class="row"><button type="button" class="primary" id="enX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Why not simulate everything?</b></p><p>For each extra qubit, an ordinary computer has to keep twice as many numbers in mind.</p><div class="ctl"><label>Qubits: <span id="enV"></span><input type="range" id="enR" min="1" max="60"></label></div><p class="msg" id="enY" aria-live="polite" style="margin-bottom:0"></p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="search"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Find the marked box</h2>
+<div class="two">
+<div>
+<p>One of 16 boxes is marked. Normally, you'd open 8 on average. <a class="term" href="#words" data-g="grover">Grover's method</a> starts with all of them equally likely. Then each round makes the marked one a little more likely. But if you go on for too long, it gets worse again!</p>
+<div class="ctl"><label>Rounds: <span id="grV"></span><input type="range" id="grR" min="0" max="8"></label></div>
+<p class="msg" id="grM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="grD" viewBox="0 0 340 230" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">For a million boxes, about 800 rounds would be enough. That's a good gain, but not a miracle. <b>Shor's method</b> from 1994 is a much larger one: it can take apart large numbers, which much of today's encryption relies on.</p>
+</div></section>
+
+<section class="band" id="noise"><div class="in">
+<h2>Extremely sensitive</h2>
+<div class="two">
+<div>
+<p>A tiny bit of warmth or a passing vibration, and the mixture is gone. Today's machines make a mistake roughly once in every few hundred to few thousand steps. How long a program can you run?</p>
+<div class="ctl"><label>One mistake in: <span id="noAV"></span><input type="range" id="noA" min="0" max="5"></label><label>Steps in the program: <span id="noBV"></span><input type="range" id="noB" min="0" max="6"></label></div>
+<p class="msg" id="noM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="noD" viewBox="0 0 340 120" role="img"></svg><p style="margin:14px 0 0"><b>The way out:</b> many shaky qubits together form a single reliable one, a <a class="term" href="#words" data-g="logical">logical qubit</a>. In December 2024, Google showed with its Willow chip (105 qubits) that the errors really do halve each time the group gets a size larger. Before that, larger groups had often made more errors.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="truth"><div class="in">
+<h2>Which of these headlines are right?</h2>
+<div class="two">
+<div><p class="stepno" id="trN"></p><p id="trQ" style="font-weight:700"></p><div class="opts2" id="trO"></div><p class="msg" id="trM" aria-live="polite" style="margin-top:14px"></p><div class="row"><button type="button" class="primary" id="trX" hidden>Next one</button></div></div>
+<div class="panel"><p style="margin-top:0"><b>What could it be good for?</b></p><ul><li><b>Chemistry and materials:</b> nature itself follows quantum rules. This is regarded as the best prospect.</li><li><b>Breaking today's encryption:</b> that's why the world is already changing over.</li><li><b>Searching and planning:</b> perhaps, with a smaller gain.</li></ul><p style="margin-bottom:0"><b>Not good for:</b> e-mail, films, spreadsheets, databases, or websites.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="code"><div class="in">
+<h2>What it looks like in Python</h2>
+<div class="two">
+<div>
+<p>Several companies let you try real machines over the internet. The program is written in ordinary Python, for example with the library Qiskit. This one makes the entangled pair from above.</p>
+<p>It isn't run on this page. The lines describe a circuit, and only then is it sent to a simulator or to a real machine.</p>
+</div>
+<pre class="scr" style="font:15px/1.7 var(--mono);font-variant-ligatures:none;background:#15161c;color:#f2f2ee;padding:16px;border-radius:10px;margin:0;overflow-x:auto">from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(2, 2)
+qc.h(0)         # a mixture
+qc.cx(0, 1)     # link the two
+qc.measure([0, 1], [0, 1])
+print(qc)       # draws the circuit</pre>
+</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: Google, Willow (December 2024); Gidney, estimate for breaking RSA-2048 (2025); NIST, post-quantum cryptography. As of December 2026. The circuits on this page are calculated exactly, without the errors of a real machine.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"quantum.html",
+gl:[
+["qubit","Qubit","The smallest unit of a quantum computer. When measured, it gives 0 or 1.","A coin that's still spinning. (But it can do more than that.)","A tiny loop of superconducting metal, or a single atom"],
+["super","Superposition","A mixture of 0 and 1, until you measure.","A note that sounds together with another.","Half 0, half 1"],
+["inter","Interference","Ways to the same result strengthen each other or cancel each other out.","Noise-canceling headphones.","H used twice gives 0 again"],
+["ent","Entanglement","The results of several qubits belong together, although each alone is random.","A pair of gloves in two suitcases. (Only stronger than that.)","Only ever 00 or 11"],
+["gate","Quantum gate","One step that changes qubits.","A turn on a dance floor.","H, X, Z, CNOT"],
+["grover","Grover's method","Searches with roughly the square root of the usual number of attempts.","A crowd that points more and more clearly at one person.","1,000,000 boxes, about 800 rounds"],
+["logical","Logical qubit","One reliable qubit made of many shaky ones.","A choir: one wrong voice doesn't matter.","Error correction"],
+["shor","Shor's method","Finds the factors of large numbers quickly, on a quantum computer.","Taking a cake apart into its ingredients.","A danger to RSA"]
+],
+quiz:[
+["What do you get when you measure one qubit?",["A mixture","0 or 1","All answers at once","A decimal number"],1,"Exactly one ordinary bit."],
+["\"A quantum computer tries all the answers and picks the right one.\" Is that right?",["Yes","No, it has to make wrong answers cancel each other out","Only on Sundays","Yes, but slowly"],1,"If you simply looked, you'd get a random answer."],
+["You use H twice, one after the other, on a 0. What comes out?",["Pure chance","Always 0","Always 1","Nothing"],1,"The ways to 1 cancel each other out. A coin couldn't do that."],
+["Two entangled qubits always match. Can you send a message with that?",["Yes, faster than light","No, each side sees only random values","Only by e-mail","Yes, but only short ones"],1,"You only notice the match when you compare in the ordinary way."],
+["Why is it hard to simulate 50 qubits?",["The software is expensive","The number of values doubles with each qubit","It's forbidden","Qubits are too small"],1,"2 to the power of 50 is about a million billion."],
+["What's today's greatest problem?",["Too few colors","Errors: qubits are extremely sensitive","The price of electricity","Too many users"],1,"That's why error correction is so important."],
+["Can a quantum computer break RSA-2048 today (December 2026)?",["Yes, in minutes","No machine that could do it has been shown","Yes, but it's secret for certain","RSA has been abolished"],1,"But recorded data could be opened later. So people are changing over now."],
+["Will your next laptop be a quantum computer?",["Certainly","No: for everyday tasks it brings nothing","Yes, for games","Only the expensive ones"],1,"It's a specialist, used over the internet."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const HI=["var(--hi)","#15161c"],box=(x,y,w,h,t,f,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f||"var(--card)"}" stroke="currentColor" stroke-width="2"/>${String(t).split("|").map((s,i,a)=>`<text x="${x+w/2}" y="${y+h/2+5+(i-(a.length-1)/2)*17}" font-size="14" text-anchor="middle"${c?` style="fill:${c}"`:""}>${s}</text>`).join("")}`,ar=(x1,y1,x2,y2,c,w,d)=>{const l=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/l,v=(y2-y1)/l;return`<path d="M${x1} ${y1}L${x2} ${y2}M${x2-u*10-v*6} ${y2-v*10+u*6}L${x2} ${y2}L${x2-u*10+v*6} ${y2-v*10-u*6}" fill="none" stroke="${c||"currentColor"}" stroke-width="${w||2.5}"${d?` stroke-dasharray="${d}"`:""}/>`};
+function bi(){const k=+$("biR").value,a=k*15,r=a*Math.PI/360,p=Math.sin(r)**2,x=170+90*Math.sin(2*r),y=130-90*Math.cos(2*r);$("biV").textContent=k==0?"certainly 0":k==12?"certainly 1":Math.round(p*100)+"% chance of 1";$("biD").innerHTML=`<circle cx="170" cy="130" r="90" fill="var(--g)" stroke="currentColor" stroke-width="2"/><text x="170" y="28" font-size="18" text-anchor="middle">0</text><text x="170" y="246" font-size="18" text-anchor="middle">1</text><path d="M80 130H260" stroke="currentColor" stroke-dasharray="5 5" opacity=".6"/><text x="272" y="126" font-size="14">50:50</text>`+ar(170,130,x,y,"var(--blue)",5);$("biD").setAttribute("aria-label",$("biV").textContent);$("biM").textContent="The further down the arrow points, the more often you'll measure a 1."}$("biR").addEventListener("input",bi);$("biG").addEventListener("click",()=>{const p=Math.sin(+$("biR").value*15*Math.PI/360)**2;let n=0;for(let i=0;i<100;i++)n+=Math.random()<p;$("biM").innerHTML=`<b>${100-n} times 0, and ${n} times 1.</b> ${n>0&&n<100?"Each time by chance, but the share fits the arrow.":"No chance involved here."}`});
+const WA=[["Nothing",[1,0],"The qubit is at 0. If you measure it, you always get 0."],["H once",[.7071,.7071],"0 and 1 are equally likely. It looks like a coin toss."],["H twice",[1,0],"<b>Always 0 again!</b> There are two ways to 1, one with a plus and one with a minus. They cancel each other out. A coin tossed twice would still be random."],["H, Z, H",[0,1],"Z turns the sign of the 1 around, from plus to minus. You couldn't see that by measuring. But after the second H, now the ways to <b>0</b> cancel each other out, and you always get 1."]];function wa(i){on("waB",i);const[a,b]=WA[i][1];$("waD").innerHTML=[["0",a],["1",b]].map(([t,v],k)=>{const h=v*v*150,x=70+k*120;return`<rect x="${x}" y="${180-h}" width="80" height="${h}" rx="3" fill="var(--blue)"/><path d="M${x-10} 180h100" stroke="currentColor" stroke-width="2"/><text x="${x+40}" y="206" font-size="18" text-anchor="middle">${t}</text><text x="${x+40}" y="${170-h}" font-size="15" text-anchor="middle">${Math.round(v*v*100)}%</text>`}).join("");$("waD").setAttribute("aria-label",`0: ${Math.round(a*a*100)}%, 1: ${Math.round(b*b*100)}%`);$("waM").innerHTML=WA[i][2]}btns("waB",WA.map(w=>w[0]),wa);
+const GT=[["H on A","H",0],["H on B","H",1],["X on A","X",0],["X on B","X",1],["Z on A","Z",0],["Z on B","Z",1],["CNOT","C",0]],GX={H:"H makes a mixture, or turns one back.",X:"X swaps 0 and 1, like an ordinary NOT.",Z:"Z turns the sign of the 1 around. You don't see anything at first, only after another H.",C:"CNOT: if A is 1, B is turned over. After an H on A, this links the two."};let cg=[],lk=.7071067811865476;function csim(){let v=[1,0,0,0];cg.forEach(([g,q])=>{const w=v.slice(),m=q?1:2;if(g=="C"){v=[w[0],w[1],w[3],w[2]];return}for(let i=0;i<4;i++){if(i&m)continue;const j=i|m;if(g=="H"){v[i]=(w[i]+w[j])*lk;v[j]=(w[i]-w[j])*lk}else if(g=="X"){v[i]=w[j];v[j]=w[i]}else v[j]=-w[j]}});return v}
+function ci(){const v=csim(),p=v.map(x=>x*x),e=Math.abs(v[0]*v[3]-v[1]*v[2])>.01;$("ciW").innerHTML=[0,1].map(q=>`<div>${q?"B":"A"}: 0 `+(cg.length?cg.map(([g,k])=>g=="C"?`<b class="l">${q?"⊕":"●"}</b>`:k==q?`<b>${g}</b>`:'<b class="e"></b>').join(""):"")+"</div>").join("");$("ciD").innerHTML=p.map((x,i)=>{const h=x*150,X=18+i*80;return`<rect x="${X}" y="${185-h}" width="62" height="${h}" rx="3" fill="${v[i]<-.01?"var(--bad)":"var(--blue)"}"/><path d="M${X-6} 185h74" stroke="currentColor" stroke-width="2"/><text x="${X+31}" y="208" font-size="17" text-anchor="middle">${(i>>1)+""+(i&1)}</text><text x="${X+31}" y="${176-h}" font-size="14" text-anchor="middle">${Math.round(x*100)}%</text>`}).join("")+'<text x="170" y="228" font-size="13" text-anchor="middle">red: this one has a minus sign</text>';$("ciD").setAttribute("aria-label",p.map((x,i)=>(i>>1)+""+(i&1)+": "+Math.round(x*100)+"%").join(", "));$("ciM").innerHTML=(cg.length?GX[cg[cg.length-1][0]]+" ":"Start with H on A, and then CNOT. ")+(e?"<b>A and B are now entangled.</b>":"");$("ciX").textContent=""}btns("ciB",GT.map(g=>g[0]),i=>{if(cg.length<8)cg.push([GT[i][1],GT[i][2]]);ci();on("ciB",-1);if(cg.length==8)$("ciM").insertAdjacentHTML("beforeend"," (There's room for 8 gates.)")});$("ciU").addEventListener("click",()=>{cg.pop();ci()});$("ciZ").addEventListener("click",()=>{cg=[];ci()});$("ciG").addEventListener("click",()=>{const p=csim().map(x=>x*x),n=[0,0,0,0];for(let k=0;k<1000;k++){let r=Math.random(),i=0;while(i<3&&r>=p[i])r-=p[i++];n[i]++}$("ciX").innerHTML=n.map((c,i)=>`${i>>1}${i&1}: <b>${c}</b>`).join(" · ")});
+cases("en",[["You measure your half of the pair and get 1. What will the other one show?",["1 for certain","Nobody can know"],0,"In this pair, they always match."],["Can you decide that you get a 1, and so send a 1 to your friend?",["Yes","No, what you get is pure chance"],1,"Your friend also sees nothing but random values. Only when you phone each other do you notice that they match. So nothing travels faster than light."],["Is it like a pair of gloves, where it was fixed from the start which one is in which suitcase?",["Yes, exactly","No, experiments rule out this simple explanation"],1,"The tests go back to an idea of John Bell. For such experiments, there was a Nobel Prize in 2022. (Alain Aspect, John Clauser and Anton Zeilinger.)"]],"Question","Think of what each side really sees: a random 0 or 1.");
+function en(){const n=+$("enR").value,b=2**n*16,U=[["bytes",1],["KB",1e3],["MB",1e6],["GB",1e9],["TB",1e12],["PB",1e15],["EB",1e18]].filter(u=>b>=u[1]).pop(),q=b/U[1];$("enV").textContent=n;$("enY").innerHTML=`${n>49?"About "+Math.round(2**n/1e15).toLocaleString("en-US")+" million billion":(2**n).toLocaleString("en-US")} numbers, or about <b>${q<10?q.toFixed(1).replace(".0",""):Math.round(q).toLocaleString("en-US")} ${U[0]}</b> of memory. ${n<=29?"Your laptop can do that.":n<=33?"A strong computer can still do that.":n<=48?"That needs a supercomputer.":"Too much for this method, even for the largest supercomputer. (Special shortcuts exist for some circuits.)"}`}$("enR").addEventListener("input",en);
+function gr(){const k=+$("grR").value,t=Math.asin(.25),s=Math.sin((2*k+1)*t)**2,o=(1-s)/15,w=6;$("grV").textContent=k;$("grD").innerHTML=[...Array(16)].map((_,i)=>{const p=i==w?s:o,h=Math.max(1,p*170);return`<rect x="${12+i*20}" y="${195-h}" width="15" height="${h}" fill="${i==w?"var(--good)":"var(--blue)"}"/>`}).join("")+`<path d="M8 195H334" stroke="currentColor" stroke-width="2"/><text x="${19+w*20}" y="216" font-size="14" text-anchor="middle">marked</text>`;$("grD").setAttribute("aria-label",`Marked box: ${Math.round(s*100)}%`);$("grM").innerHTML=`The marked box comes up with <b>${(s*100).toFixed(0)}%</b> chance, each other one with ${(o*100).toFixed(1)}%. `+(k==0?"Pure guessing.":k==3?'<span class="ok">Stop now and measure!</span>':k<3?"Carry on.":"<b>Too far.</b> The wave swings back again.")}$("grR").addEventListener("input",gr);
+const NA=[100,300,1000,10000,1e6,1e9],NB=[10,100,1000,10000,1e5,1e6,1e9];function no(){const a=NA[+$("noA").value],b=NB[+$("noB").value],p=Math.exp(b*Math.log1p(-1/a));$("noAV").textContent=a.toLocaleString("en-US")+" steps";$("noBV").textContent=b.toLocaleString("en-US");$("noD").innerHTML=`<text x="10" y="28" font-size="15">Runs without a mistake</text><rect x="10" y="40" width="320" height="40" rx="4" fill="var(--pale)" stroke="currentColor"/><rect x="10" y="40" width="${320*p}" height="40" rx="4" fill="var(--good)"/><text x="10" y="106" font-size="15">${p>.995?"over 99":p<.01?"under 1":Math.round(p*100)}%</text>`;$("noD").setAttribute("aria-label",Math.round(p*100)+"%");$("noM").innerHTML=(p>.5?"More than half of the runs are clean.":p>.01?"Many runs fail. You'd have to repeat it often.":"<b>Practically every run goes wrong.</b>")+(b>=1e9?" Breaking RSA-2048 would take billions of steps. This can't be done without error correction.":"")}["noA","noB"].forEach(i=>$(i).addEventListener("input",no));
+cases("tr",[["\"Quantum computer solves in 5 minutes what would take 10 septillion years.\"",["Made up","True, but for a test without any practical use"],1,"Google wrote that itself about Willow: the test has no known real-world application. The comparison also rests on assumptions about the ordinary computer."],["\"Quantum computers will soon replace ordinary ones.\"",["True","False"],1,"They're specialists for a few kinds of problem. Besides, each one needs ordinary computers to control it."],["\"Experts now think that breaking RSA-2048 needs far fewer qubits than they used to.\"",["True","False"],0,"In 2021, the estimate was 20 million shaky qubits. In 2025, the same researcher came down to under one million. Such a machine doesn't exist yet."],["\"More qubits means a better computer.\"",["True","Only half the story"],1,"1,000 shaky qubits can be worth less than 50 good ones. Ask how often they make mistakes, too."]],"Headline","Ask: for which task, compared with what, and with how many errors?");
+SITE.boot(()=>{$("biR").value=4;bi();wa(0);on("ciB",-1);ci();$("enR").value=30;en();$("grR").value=1;gr();$("noA").value=2;$("noB").value=2;no()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,7 +26,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div>
 <div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Private networks and proxies</h1>
-<p>"Protect yourself with a VPN!" The adverts are everywhere. At work, you may also hear: "Turn on the VPN", "It's behind a proxy", "The gateway blocked it."</p>
+<p>"Protect yourself with a VPN!" The ads are everywhere. At work, you may also hear: "Turn on the VPN", "It's behind a proxy", "The gateway blocked it."</p>
 <p>All of these are the same simple idea: somebody stands <b>in the middle</b> and passes your messages on. What matters is who that is, whom they work for, and what they can see.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#see">Who can see what?</a><a href="#tunnel">How a tunnel works</a><a href="#work">A VPN at work</a><a href="#proxy">Two kinds of proxy</a><a href="#door">The front door</a><a href="#onion">Through three strangers</a><a href="#zero">No more "inside"</a><a href="#pick">What helps here?</a><a href="#quiz-sec">Quiz</a></div></nav>
@@ -69,7 +69,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="cards">
 <div class="card"><h3>From home to the office</h3><p>Your laptop acts as if it were in the building. You reach the internal pages and printers that the internet can't see.</p></div>
 <div class="card"><h3>From office to office</h3><p>Two routers keep a tunnel open all the time. The staff in both places don't notice it. This is called site to site.</p></div>
-<div class="card"><h3>To the cloud</h3><p>The company's servers in a data centre belong to its private network, though they're far away.</p></div>
+<div class="card"><h3>To the cloud</h3><p>The company's servers in a data center belong to its private network, though they're far away.</p></div>
 </div>
 <div class="two" style="margin-top:26px">
 <div>
@@ -143,7 +143,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p class="msg" id="pkM" aria-live="polite" style="margin-top:14px"></p>
 <div class="row"><button type="button" class="primary" id="pkX" hidden>Next one</button></div>
 </div>
-<div class="panel"><p style="margin-top:0"><b>A VPN doesn't protect you from</b></p><ul style="margin-bottom:0"><li>a fake website that you type your password into</li><li>a virus in a download</li><li>a website that recognises you by cookies or your account</li><li>the VPN company itself</li></ul></div>
+<div class="panel"><p style="margin-top:0"><b>A VPN doesn't protect you from</b></p><ul style="margin-bottom:0"><li>a fake website that you type your password into</li><li>a virus in a download</li><li>a website that recognizes you by cookies or your account</li><li>the VPN company itself</li></ul></div>
 </div>
 </div></section>
 
@@ -204,12 +204,12 @@ function px(i){on("pxB",i);const R=[24,82,140];$("pxD").innerHTML=(i==0?R.map(y=
 
 const GW=[["A normal visitor",[1,1,1,1,1],"Lock, limit, answer from memory if possible, choose a healthy server, note it down."],["Someone with 1,000 requests a second",[1,0],"Stopped at the limit. The servers behind never notice."],["Somebody asks for the logo again",[1,1,2],"The door has a copy and answers at once. No server is needed."],["Server 2 has just died",[1,1,1,3,1],"The door asks each server every few seconds: \"Are you well?\" Server 2 didn't answer, so visitors go to 1 and 3."]],GT=["Open the lock (HTTPS)","Is this visitor asking too often?","Do I have a fresh copy?","Choose a healthy server","Write it in the log"];function gw(i){on("gwB",i);const s=GW[i][1];$("gwL").innerHTML=GT.map((t,k)=>`<li style="${k<s.length?"font-weight:700":"opacity:.55"}">${t}${s[k]===0?' <span class="no">refused</span>':s[k]==2?' <span class="ok">yes, done</span>':s[k]==3?" (not number 2)":k>=s.length?" (not reached)":""}</li>`).join("");$("gwM").innerHTML=GW[i][2]}btns("gwB",GW.map(g=>g[0]),gw);
 
-const ON=["Your computer picks three stops and locks the message three times.","The <b>first stop</b> knows who you are. It peels its layer and sees only: pass it on to the second.","The <b>second stop</b> knows neither you nor the website. It only knows its two neighbours.","The <b>third stop</b> sees which website is wanted, but not who's asking. With HTTPS, it can't read the content either."];
+const ON=["Your computer picks three stops and locks the message three times.","The <b>first stop</b> knows who you are. It peels its layer and sees only: pass it on to the second.","The <b>second stop</b> knows neither you nor the website. It only knows its two neighbors.","The <b>third stop</b> sees which website is wanted, but not who's asking. With HTTPS, it can't read the content either."];
 stepper("onS",ON.map(t=>({t})),(_,i)=>{const N=["you","first","second","third","site"],X=[34,102,170,238,306],y=150;let h="";for(let k=0;k<4;k++)h+=ar(X[k]+27,y,X[k+1]-29,y,k==i?"var(--blue)":"currentColor",k==i?4:2);h+=N.map((n,k)=>`<circle cx="${X[k]}" cy="${y}" r="26" fill="${k==i?"var(--hi)":"var(--card)"}" stroke="currentColor" stroke-width="2"/><text x="${X[k]}" y="${y+5}" font-size="13" text-anchor="middle"${k==i?' style="fill:#15161c"':""}>${n}</text>`).join("");const c=Math.min(290,Math.max(50,X[i]));for(let r=3-i;r>0;r--)h+=`<circle cx="${c}" cy="60" r="${12+r*11}" fill="${["","var(--g)","var(--pale)","var(--card)"][r]}" stroke="currentColor" stroke-width="2"/>`;h+=`<circle cx="${c}" cy="60" r="12" fill="var(--blue)" stroke="currentColor" stroke-width="2"/>`;$("onD").innerHTML=h;$("onD").setAttribute("aria-label",`${3-i} layers left at: ${N[i]}`)});
 
 function zt(i){on("ztB",i);const A=["accounts","wages","designs","email","servers"],P=[[80,40],[170,40],[260,40],[125,96],[215,96]],r=i?[]:[0,1,2,3,4];$("ztD").innerHTML=`<rect x="22" y="10" width="296" height="118" rx="12" fill="none" stroke="currentColor" stroke-width="${i?2:5}"${i?' stroke-dasharray="6 6"':""}/>`+A.map((a,k)=>box(P[k][0]-40,P[k][1]-18,80,36,a,r.includes(k)?"var(--bad)":"var(--card)",r.includes(k)?"#fff":"")).join("")+box(130,150,80,34,"thief",...HI)+ar(170,148,170,i?132:118,"var(--bad)",4);$("ztD").setAttribute("aria-label",i?"Nothing reached":"Everything reached");$("ztM").innerHTML=i?'<span class="ok">Nothing.</span> The password is right, but the second step is missing and the laptop is unknown. Even with both, they\'d get only the apps that accounts needs.':'<span class="no">Everything that answers inside the wall.</span> From there, the thief looks for old servers and weak passwords.'}btns("ztB",["Wall around the company","Zero trust"],zt);
 
-const PK=["VPN","Forward proxy","Reverse proxy","Tor","None of these"];cases("pk",[["Staff at home need the internal holiday planner.",PK,0,"Or a zero trust gateway, just for this one app."],["Your shop has three servers and must look like one.",PK,2,"It shares out the visitors, and also takes care of HTTPS."],["A school wants to block gambling sites.",PK,1,"It stands between the pupils and the web."],["A witness wants to send documents to a newspaper without being traced.",PK,3,"Several newspapers offer special addresses for exactly this."],["You got an email with a strange attachment.",PK,4,"Don't open it. A tunnel carries bad things just as safely as good ones."]],"Situation","");
+const PK=["VPN","Forward proxy","Reverse proxy","Tor","None of these"];cases("pk",[["Staff at home need the internal vacation planner.",PK,0,"Or a zero trust gateway, just for this one app."],["Your shop has three servers and must look like one.",PK,2,"It shares out the visitors, and also takes care of HTTPS."],["A school wants to block gambling sites.",PK,1,"It stands between the students and the web."],["A witness wants to send documents to a newspaper without being traced.",PK,3,"Several newspapers offer special addresses for exactly this."],["You got an email with a strange attachment.",PK,4,"Don't open it. A tunnel carries bad things just as safely as good ones."]],"Situation","");
 SITE.boot(()=>{see(1);split(0);px(0);gw(0);zt(0)});
 }
 </script>

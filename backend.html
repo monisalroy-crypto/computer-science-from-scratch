@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -50,7 +50,7 @@
 <p>Why not do everything on your phone? Because a phone belongs to its owner, who could change anything on it. Prices, seats and passwords need one trusted place that everyone shares.</p>
 <div class="cards">
 <div class="card"><h3>Keeps shared data</h3><p>One true copy, usually in a <a class="term" href="#words" data-g="db">database</a>.</p><p class="eg">Two people can't both buy seat 14A.</p></div>
-<div class="card"><h3>Applies the rules</h3><p>It decides, even if the app on the phone says something else.</p><p class="eg">The price is £24, whatever the phone claims.</p></div>
+<div class="card"><h3>Applies the rules</h3><p>It decides, even if the app on the phone says something else.</p><p class="eg">The price is $24, whatever the phone claims.</p></div>
 <div class="card"><h3>Checks who you are</h3><p>It lets you see your orders and nobody else's.</p><p class="eg">Logging in to your bank.</p></div>
 <div class="card"><h3>Talks to other systems</h3><p>It asks the bank, sends the email and tells the warehouse.</p><p class="eg">Your ticket arrives by email.</p></div>
 </div>
@@ -105,7 +105,7 @@
 <h2>Two questions: who are you, and may you?</h2>
 <div class="two">
 <div>
-<p><b><a class="term" href="#words" data-g="authn">Authentication</a></b> asks who you are. <b><a class="term" href="#words" data-g="authz">Authorisation</a></b> asks what you're allowed to do. They sound alike, but they fail in different ways. A hotel key card proves you're a guest. It still doesn't open someone else's room.</p>
+<p><b><a class="term" href="#words" data-g="authn">Authentication</a></b> asks who you are. <b><a class="term" href="#words" data-g="authz">Authorization</a></b> asks what you're allowed to do. They sound alike, but they fail in different ways. A hotel key card proves you're a guest. It still doesn't open someone else's room.</p>
 <p>After you log in, the server gives your app a hard-to-guess <a class="term" href="#words" data-g="token">token</a>. The app sends it with every request, so you don't have to type your password each time.</p>
 <p>Choose who's asking, and see what the server answers.</p>
 <div class="row" id="auB"></div>
@@ -178,16 +178,16 @@ window.PAGE={file:"backend.html",
 gl:[
 ["fe","Front end","The part of an app you see and tap.","The dining room of a restaurant.","A web page; the screens of a phone app."],
 ["be","Backend","The hidden part that stores data, applies the rules and answers requests.","The kitchen.","The computers behind a bank's app."],
-["server","Server","A computer, or a program on it, that waits for requests and answers them.","A shop assistant at a counter.","A web server; a mail server."],
+["server","Server","A computer, or a program on it, that waits for requests and answers them.","A store clerk at a counter.","A web server; a mail server."],
 ["api","API","The list of requests that a program accepts from other programs, and what it answers.","A menu and a waiter.","GET /books gives you the list of books."],
 ["req","Request and response","A message asking for something, and the answer that comes back.","An order slip and a plate of food.","GET /books/1 and the book's details."],
 ["method","HTTP method","The word at the start of a request that says what to do.","The verb in a sentence.","GET, POST, PATCH, PUT, DELETE"],
-["rest","REST","A popular style for web APIs: paths name things, and methods act on them.","A library where every shelf is labelled the same way.","DELETE /books/3"],
+["rest","REST","A popular style for web APIs: paths name things, and methods act on them.","A library where every shelf is labeled the same way.","DELETE /books/3"],
 ["code","Status code","A three-digit number in every reply that says how it went.","A traffic light.","200 worked; 404 not found; 500 server failed"],
-["db","Database","An organised store for data that lasts after the program stops.","A filing cabinet with an excellent clerk.","PostgreSQL; MySQL; SQLite"],
+["db","Database","An organized store for data that lasts after the program stops.","A filing cabinet with an excellent clerk.","PostgreSQL; MySQL; SQLite"],
 ["val","Validation","Checking that data is complete and sensible before using it.","A guard checking tickets at the gate.","The quantity must be a whole number from 1 to 10."],
 ["authn","Authentication","Checking who someone is.","Showing your passport.","A password and a code from your phone."],
-["authz","Authorisation","Checking what someone is allowed to do.","Your ticket says which seat is yours.","Only staff can change prices."],
+["authz","Authorization","Checking what someone is allowed to do.","Your ticket says which seat is yours.","Only staff can change prices."],
 ["token","Token","A long random text that shows you've already logged in.","A wristband at a festival.","Kept in a cookie or in the app, and it expires."],
 ["hash","Hash","A scrambled result that can't be turned back into the original.","A smoothie. You can't get the fruit back.","Argon2id turns a password into a hash."],
 ["salt","Salt","Random text added to a password before hashing, different for each person.","A secret pinch of something in every smoothie.","Stops one lookup list from cracking everyone."],
@@ -200,7 +200,7 @@ quiz:[
 ["What does GET /books/2 ask for?",["Two new books","To delete book 2","The details of book number 2","The second page of the website"],2,"GET reads. The path says what to read."],
 ["You press Pay twice, and a plain POST is sent twice. What might happen?",["Two orders","Nothing, ever","The first order is deleted","The server turns into a client"],0,"POST adds something new each time. The How apps talk lesson shows how a label on the request prevents this."],
 ["Your phone app already checks the form. Why check again on the server?",["Servers get bored","It makes the page prettier","To slow down fast users","Someone can send a request without using your app"],3,"Checks on the phone help honest users. Checks on the server protect the data."],
-["You're logged in as Ana and you ask for Omar's order. What should the server do?",["Show it, because you're logged in","Refuse, because you may not see it","Ask for a photo","Log Omar out"],1,"You passed authentication. This is authorisation, and the answer is no."],
+["You're logged in as Ana and you ask for Omar's order. What should the server do?",["Show it, because you're logged in","Refuse, because you may not see it","Ask for a photo","Log Omar out"],1,"You passed authentication. This is authorization, and the answer is no."],
 ["Which status code means \"you need to log in first\"?",["200","401","404","500"],1,"Its official name is Unauthorized, but it means that the server doesn't know who you are. 403 is for \"I know you, and no\"."],
 ["How should a server keep passwords?",["As plain text, so support can help","Hashed with a slow password method and a salt","Written backwards","In the log"],1,"Then a stolen database doesn't hand over the passwords."],
 ["The database stops answering. What should the customer see?",["The full error, with the database address","Nothing at all","A clear apology, what to do next, and a reference","A 200, so that they don't worry"],2,"The technical details go in the log, where only the team can read them."],
@@ -268,7 +268,7 @@ btns("coB",CP2.map(c=>c[0]),code);function code(i){st.p.co=i;on("coB",i);const [
 
 /* load */
 function load(){const r=+$("loR").value,s=+$("loS").value,cap=s*10;st.p.lo=[r,s];$("loRV").textContent=r;$("loSV").textContent=s;$("loO").innerHTML=`<div><b>${cap}</b><span>it can answer each second</span></div><div><b>${Math.max(0,r-cap)}</b><span>more waiting after each second</span></div>`;
- $("loM").innerHTML=r>cap?`<span class="no">Falling behind.</span> After a minute, ${((r-cap)*60).toLocaleString("en-GB")} people are waiting. The line keeps growing until you add copies or requests slow down.`:r>cap*.8?"It copes, but only just. One busy moment, or one copy failing, and a line starts to form.":'<span class="ok">Comfortable.</span> There\'s room for a busy moment. Too many spare copies cost money for nothing.'}
+ $("loM").innerHTML=r>cap?`<span class="no">Falling behind.</span> After a minute, ${((r-cap)*60).toLocaleString("en-US")} people are waiting. The line keeps growing until you add copies or requests slow down.`:r>cap*.8?"It copes, but only just. One busy moment, or one copy failing, and a line starts to form.":'<span class="ok">Comfortable.</span> There\'s room for a busy moment. Too many spare copies cost money for nothing.'}
 $("loR").addEventListener("input",load);$("loS").addEventListener("input",load);
 
 SITE.boot(p=>{ask(0);trip(p.tr||0);auth(p.au??1);sit();code(p.co||0);const l=p.lo||[24,2];$("loR").value=l[0];$("loS").value=l[1];load()});

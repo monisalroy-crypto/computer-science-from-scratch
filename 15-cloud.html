@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cloud computing</title>
-<meta name="claude:search" content="Part of a beginner computer science course on cloud computing, with a plain-language glossary. You switch between running your own servers, IaaS, PaaS and SaaS to see who manages each layer, drag website traffic and watch autoscaling add servers behind a load balancer, stack virtual machines and containers, see how a content delivery network cuts delay, and sort everyday apps into service types, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course on cloud computing, with a plain-language glossary. You switch between running your own servers, IaaS, PaaS and SaaS to see who manages each layer, drag website traffic and watch autoscaling add servers behind a load balancer, stack virtual machines and containers, see how a content delivery network cuts delay, and sort everyday apps into service types, then take a quiz. A flat field of the course part's color on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -50,7 +50,7 @@ svg.world{width:100%;height:auto;display:block}
 <p class="muted" style="color:#c4d1ff">Yellow: you manage it. White: the provider does.</p>
 </div>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What it is</a><a href="#where">Data centres</a><a href="#models">IaaS, PaaS, SaaS</a><a href="#virt">VMs and containers</a><a href="#scale">Scaling</a><a href="#serverless">Serverless</a><a href="#auto">Automation</a><a href="#cdn">CDNs</a><a href="#cost">Costs and risks</a><a href="#sort">Sort them</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What it is</a><a href="#where">Data centers</a><a href="#models">IaaS, PaaS, SaaS</a><a href="#virt">VMs and containers</a><a href="#scale">Scaling</a><a href="#serverless">Serverless</a><a href="#auto">Automation</a><a href="#cdn">CDNs</a><a href="#cost">Costs and risks</a><a href="#sort">Sort them</a><a href="#quiz-sec">Quiz</a></div></nav>
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -75,9 +75,9 @@ svg.world{width:100%;height:auto;display:block}
 </div>
 <div class="cards" style="margin-top:0">
 <div class="card"><h3>Public cloud</h3><p>Shared provider hardware, open to anyone with a credit card.</p><p class="eg">AWS, Azure, Google Cloud.</p></div>
-<div class="card"><h3>Private cloud</h3><p>The same self-service style, but on hardware used by one organisation only.</p><p class="eg">Banks, governments.</p></div>
+<div class="card"><h3>Private cloud</h3><p>The same self-service style, but on hardware used by one organization only.</p><p class="eg">Banks, governments.</p></div>
 <div class="card"><h3>Hybrid cloud</h3><p>A mix: sensitive systems in-house, the rest in a public cloud.</p><p class="eg">Common in hospitals and large firms.</p></div>
-<div class="card"><h3>You already use it</h3><p>Email in a browser, photo backup, streaming, shared documents.</p><p class="eg">Your files live in a data centre, not just your phone.</p></div>
+<div class="card"><h3>You already use it</h3><p>Email in a browser, photo backup, streaming, shared documents.</p><p class="eg">Your files live in a data center, not just your phone.</p></div>
 </div>
 </div>
 </div></section>
@@ -86,8 +86,8 @@ svg.world{width:100%;height:auto;display:block}
 <h2>Where the cloud physically is</h2>
 <div class="two">
 <div>
-<p>The cloud lives in <a class="term" href="#words" data-g="dc">data centres</a>: warehouse-sized buildings filled with racks of servers, huge cooling systems, backup generators and fast fibre connections. They're the same kind of computers you met in the Gates to CPU and Operating systems lessons, just tens of thousands of them.</p>
-<p>Providers group data centres into <a class="term" href="#words" data-g="region">regions</a> (a city or area, such as "Frankfurt") and, inside each region, separate <b>availability zones</b>: data centres with their own power and cooling, kept well apart, up to about 100 km. Run your app in two zones, and a fire or power cut in one doesn't take you offline.</p>
+<p>The cloud lives in <a class="term" href="#words" data-g="dc">data centers</a>: warehouse-sized buildings filled with racks of servers, huge cooling systems, backup generators and fast fiber connections. They're the same kind of computers you met in the Gates to CPU and Operating systems lessons, just tens of thousands of them.</p>
+<p>Providers group data centers into <a class="term" href="#words" data-g="region">regions</a> (a city or area, such as "Frankfurt") and, inside each region, separate <b>availability zones</b>: data centers with their own power and cooling, kept well apart, up to about 100 km. Run your app in two zones, and a fire or power outage in one doesn't take you offline.</p>
 <p>You choose regions to be close to your users (less delay, the Networks lesson) and to follow laws about where certain data, like health records, may be stored.</p>
 </div>
 <div class="flow">
@@ -107,7 +107,7 @@ svg.world{width:100%;height:auto;display:block}
 <ul>
 <li><b>On-premises</b> (your own servers): make it at home. You buy everything and do everything.</li>
 <li><a class="term" href="#words" data-g="iaas">IaaS</a>, Infrastructure as a Service: rent a kitchen with an oven. You still cook. You get raw virtual servers and install your own operating system and software. Example: Amazon EC2.</li>
-<li><a class="term" href="#words" data-g="paas">PaaS</a>, Platform as a Service: takeaway. You choose the pizza; they make it. You upload your code and the platform runs it. Example: Google App Engine, Heroku.</li>
+<li><a class="term" href="#words" data-g="paas">PaaS</a>, Platform as a Service: takeout. You choose the pizza; they make it. You upload your code and the platform runs it. Example: Google App Engine, Heroku.</li>
 <li><a class="term" href="#words" data-g="saas">SaaS</a>, Software as a Service: dine out. You just use finished software through a browser or app. Example: Gmail, Microsoft 365, Zoom.</li>
 </ul>
 <p>The further down this list, the less you manage, and the less control you have.</p>
@@ -176,7 +176,7 @@ svg.world{width:100%;height:auto;display:block}
 <div class="two">
 <div>
 <h3>Scheduled jobs</h3>
-<p>Plenty of work should happen without anyone pressing a button: nightly backups, a sales report at 6, or a weekly clean-up. A <a class="term" href="#words" data-g="cron">scheduled job</a> runs a program at set times. The timetable is often written in a short code called <b>cron</b>, with five parts: minute, hour, day of the month, month, day of the week. A star means "every". Build a timetable yourself in <a href="terminal.html#cron">the Terminal lesson</a>.</p>
+<p>Plenty of work should happen without anyone pressing a button: nightly backups, a sales report at 6, or a weekly clean-up. A <a class="term" href="#words" data-g="cron">scheduled job</a> runs a program at set times. The schedule is often written in a short code called <b>cron</b>, with five parts: minute, hour, day of the month, month, day of the week. A star means "every". Build a schedule yourself in <a href="terminal.html#cron">the Terminal lesson</a>.</p>
 <p>Someone still has to check that it worked. A job that fails silently for a month is a classic problem, so good teams get an alert if it doesn't finish.</p>
 <h3>Infrastructure as code</h3>
 <p>You could build your servers by clicking around a website. But could you do it again, exactly the same, after a disaster? With <a class="term" href="#words" data-g="iac">infrastructure as code</a>, you describe what you want in a text file, and a tool such as Terraform builds it. The file is kept in Git (see the Building software lesson), so you can see who changed what, and go back.</p>
@@ -211,7 +211,7 @@ svg.world{width:100%;height:auto;display:block}
 <svg class="world" id="world" viewBox="0 0 600 300" role="img" aria-label="Map showing origin server and nearby CDN edge servers"></svg>
 <div class="row" id="cities"></div>
 <p class="msg" id="cdnMsg"></p>
-<p class="muted">Rough straight-line distances and minimum fibre delays; the map is a sketch, not to scale.</p>
+<p class="muted">Rough straight-line distances and minimum fiber delays; the map is a sketch, not to scale.</p>
 </div>
 </div>
 </div></section>
@@ -259,12 +259,12 @@ svg.world{width:100%;height:auto;display:block}
 window.PAGE={file:"15-cloud.html",
 gl:[
  ["cloud","Cloud computing","Renting computing power, storage and software over the internet, paying for what you use.","Getting electricity from the grid instead of owning a generator.","AWS, Microsoft Azure, Google Cloud."],
- ["dc","Data centre","A building full of servers, with power, cooling and fast network links.","A warehouse of computers.","Where your photo backups physically live."],
- ["region","Region and availability zone","A region is a geographic area with several data centres. Zones are separate data centres inside it, so one failing doesn't stop the others.","A city with several separate fire stations.","Running your app in two zones for safety."],
+ ["dc","Data center","A building full of servers, with power, cooling and fast network links.","A warehouse of computers.","Where your photo backups physically live."],
+ ["region","Region and availability zone","A region is a geographic area with several data centers. Zones are separate data centers inside it, so one failing doesn't stop the others.","A city with several separate fire stations.","Running your app in two zones for safety."],
  ["iaas","IaaS","Infrastructure as a Service: rent virtual servers, storage and networks; you manage the rest.","Renting a kitchen.","Amazon EC2, Azure Virtual Machines."],
- ["paas","PaaS","Platform as a Service: upload your code; the provider runs the servers and system software.","Ordering takeaway.","Google App Engine, Heroku."],
+ ["paas","PaaS","Platform as a Service: upload your code; the provider runs the servers and system software.","Ordering takeout.","Google App Engine, Heroku."],
  ["saas","SaaS","Software as a Service: finished software you use over the internet.","Eating at a restaurant.","Gmail, Microsoft 365, Zoom."],
- ["vm","Virtual machine","A pretend computer made by software, running on a real one, with its own operating system.","A flat inside an apartment block.","Many VMs share one physical server."],
+ ["vm","Virtual machine","A pretend computer made by software, running on a real one, with its own operating system.","An apartment inside an apartment building.","Many VMs share one physical server."],
  ["container","Container","A lightweight package holding an app and what it needs, sharing the host's operating system.","A shipping container: same box shape, any contents.","Docker containers, run by Kubernetes."],
  ["scale","Scaling","Changing how much computing power you use to match demand.","Opening more checkouts when the shop gets busy.","Going from 2 servers to 20."],
  ["lb","Load balancer","A system that spreads incoming requests across several servers.","A host seating diners across tables.","Sends each visitor to the least busy server."],
@@ -276,7 +276,7 @@ gl:[
  ["iac","Infrastructure as code","Describing servers and networks in a text file, so that a tool can build them the same way every time.","A recipe, not a memory of how you cooked it once.","Terraform files kept in Git."]
 ],
 quiz:[
-["What is the cloud, really?",["Weather data","Computers in data centres that you rent over the internet","Wi-Fi","Software on your own laptop only"],1,"Other people's computers, rented as a service."],
+["What is the cloud, really?",["Weather data","Computers in data centers that you rent over the internet","Wi-Fi","Software on your own laptop only"],1,"Other people's computers, rented as a service."],
 ["Gmail is an example of...",["IaaS","PaaS","SaaS","On-premises"],2,"Finished software you just use."],
 ["You rent a virtual server and install your own OS and database. That's...",["IaaS","PaaS","SaaS","A CDN"],0,"Infrastructure: you manage everything above the hardware."],
 ["What does a load balancer do?",["Spreads visitors across several servers","Weighs servers","Stores files","Encrypts passwords"],0,"Like a host seating diners at different tables."],
@@ -284,7 +284,7 @@ quiz:[
 ["Why are containers lighter than virtual machines?",["They share the host's operating system instead of each having their own","They have no apps","They run only on phones","They're not lighter"],0,"So they start in seconds and many more fit on one machine."],
 ["Serverless means...",["There are no servers anywhere","You don't manage servers; the provider runs your code when triggered","It's free","It only works offline"],1,"The servers exist; they're just not your problem."],
 ["Why use a CDN?",["To serve content from somewhere near the user, so it arrives faster","To write code","To replace DNS","To store passwords"],0,"Shorter distance, lower latency."],
-["Why run an app in two availability zones?",["It's cheaper","If one data centre fails, the other keeps it running","It's required by law","To use more Wi-Fi"],1,"Zones have separate power and cooling."],
+["Why run an app in two availability zones?",["It's cheaper","If one data center fails, the other keeps it running","It's required by law","To use more Wi-Fi"],1,"Zones have separate power and cooling."],
 ["Under shared responsibility, who must protect your cloud storage settings?",["The provider","You, the customer","Nobody","Your internet provider"],1,"The provider secures the cloud; you secure what's in it."],
 ["Why describe your servers in a file rather than clicking to create them?",["Files are free","You can rebuild the same setup, and see every change","Clicking is not allowed","It makes the servers faster"],1,"The file can be checked, shared, and used again after a disaster."]
 ]};

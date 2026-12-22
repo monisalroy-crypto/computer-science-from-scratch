@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -83,7 +83,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="two">
 <div>
 <p>A jump needs only two lines, repeated again and again. Gravity changes the <b>speed</b>, and the speed changes the <b>place</b>:</p>
-<p><code>speed = speed + gravity × time</code><br><code>height = height − speed × time</code></p>
+<p><code>speed = speed − gravity × time</code><br><code>height = height + speed × time</code></p>
 <div class="ctl"><label>Push at the start: <span id="juAV"></span><input type="range" id="juA" min="200" max="700" step="20"></label><label>Gravity: <span id="juBV"></span><input type="range" id="juB" min="300" max="2500" step="100"></label></div>
 <div class="row"><button type="button" class="primary" id="juG">Jump</button></div>
 <p class="msg" id="juM" aria-live="polite" style="margin-top:14px"></p>
@@ -122,7 +122,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <h2>The bullet that flew through the wall</h2>
 <div class="two">
 <div>
-<p>Between two pictures, a fast bullet jumps a long way. If it's in front of the wall now and behind it a moment later, it never touched it. This is called <a class="term" href="#words" data-g="tunnel">tunnelling</a>.</p>
+<p>Between two pictures, a fast bullet jumps a long way. If it's in front of the wall now and behind it a moment later, it never touched it. This is called <a class="term" href="#words" data-g="tunnel">tunneling</a>.</p>
 <div class="ctl"><label>Speed: <span id="buV"></span><input type="range" id="buR" min="10" max="120" step="5"></label></div>
 <div class="row" id="buB"></div>
 <p class="msg" id="buM" aria-live="polite" style="margin-top:14px"></p>
@@ -135,7 +135,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <h2>A thousand things, half a million pairs</h2>
 <div class="two">
 <div>
-<p>Checking everything against everything gets expensive quickly. So a grid is laid over the world, and each thing is compared only with its neighbours.</p>
+<p>Checking everything against everything gets expensive quickly. So a grid is laid over the world, and each thing is compared only with its neighbors.</p>
 <div class="ctl"><label>Things in the world: <span id="maV"></span><input type="range" id="maR" min="0" max="5"></label></div>
 <div class="row" id="maB"></div>
 <p class="msg" id="maM" aria-live="polite" style="margin-top:14px"></p>
@@ -193,17 +193,17 @@ gl:[
 ["dt","Delta time","The time since the last frame.","\"How long have you been walking?\"","0.016 seconds"],
 ["coll","Collision detection","Working out whether two things touch.","Two squares on squared paper.","Ball and wall"],
 ["fsm","State machine","A few states, and rules for changing between them.","A traffic light.","Patrol, search, chase, return"],
-["tunnel","Tunnelling","Something fast jumps through something thin, because nobody looked in between.","You blink, and the ball is behind you.","Bullets"],
+["tunnel","Tunneling","Something fast jumps through something thin, because nobody looked in between.","You blink, and the ball is behind you.","Bullets"],
 ["engine","Game engine","A program with everything that many games need.","A kitchen with all the equipment.","Godot, Unity, Unreal"],
 ["pred","Prediction","Your computer moves your figure at once, before the server has answered.","You start walking before the light turns green, and stop if it doesn't.","Online games"]
 ],
 quiz:[
 ["What are the three parts of a game loop?",["Buy, install, start","Input, update, draw","Left, right, jump","Start, pause, end"],1,"Again and again, often 60 times a second."],
 ["A game runs twice as fast on a new computer. What was forgotten?",["The sound","Delta time","A better picture","A password"],1,"Movement has to depend on time, not on the number of pictures."],
-["What does gravity change directly in the program?",["The colour","The speed","The keyboard","The number of coins"],1,"And the speed then changes the height."],
+["What does gravity change directly in the program?",["The color","The speed","The keyboard","The number of coins"],1,"And the speed then changes the height."],
 ["Two boxes: they overlap from left to right, but not from top to bottom. Do they touch?",["Yes","No","Only if they're red","By chance"],1,"All the conditions must be met."],
 ["Why did the fast bullet fly through the thin wall?",["The wall was painted","At no single picture was it inside the wall","The bullet was invisible","The computer was off"],1,"Check the whole path, not only the end."],
-["Why does a grid help with many things?",["It looks tidy","Each thing is compared only with its neighbours","It makes them smaller","It deletes some"],1,"Whatever is far away can't touch you."],
+["Why does a grid help with many things?",["It looks tidy","Each thing is compared only with its neighbors","It makes them smaller","It deletes some"],1,"Whatever is far away can't touch you."],
 ["Why does the server have the last word in an online game?",["It's faster","So that nobody can cheat by claiming things","It's cheaper","It has a better screen"],1,"Your own computer may be changed by you."],
 ["How does a guard in a game usually \"think\"?",["With a huge AI model","With a few states and clear rules","A person controls it","Not at all"],1,"It's simple, quick, and the designer knows what will happen."],
 ["What's a good first game?",["An open world for 100 players","Something tiny that you finish","A copy of the most expensive game","None"],1,"Finishing is a skill of its own."]
@@ -244,7 +244,7 @@ const FS=[["patrol",20,30],["search",210,30],["chase",210,170],["go back",20,170
 
 let bu=0;function bul(){on("buB",bu);const v=+$("buR").value,p=[];for(let x=14;x<330;x+=v)p.push(x);const W=[196,206],inn=p.findIndex(x=>x>=W[0]&&x<=W[1]),beh=p.findIndex(x=>x>W[1]),hitAt=bu?beh>=0||inn>=0:inn>=0,last=hitAt?(inn>=0?inn:beh):p.length-1;$("buV").textContent=v+" dots per picture";const sh=p.slice(0,last+1);$("buD").innerHTML=`<rect x="${W[0]}" y="14" width="${W[1]-W[0]}" height="80" fill="${hitAt?"var(--bad)":"currentColor"}"/>`+(bu?`<path d="M14 54H${hitAt?W[0]:sh[sh.length-1]}" stroke="var(--blue)" stroke-width="4"/>`:"")+sh.map((x,i)=>{const X=bu&&hitAt&&i==sh.length-1&&inn<0?W[0]:x;return`<circle cx="${X}" cy="54" r="6" fill="var(--hi)" stroke="currentColor" stroke-width="2"/>`}).join("")+`<text x="170" y="120" font-size="14" text-anchor="middle">each circle: one picture</text>`;$("buD").setAttribute("aria-label",hitAt?"The wall is hit":"The bullet passes through");$("buM").innerHTML=hitAt?`<span class="ok">Hit.</span> ${bu?"The whole line between two pictures is checked. No wall is too thin.":"By luck, one of the circles lies exactly in the wall. Try another speed."}`:'<span class="no">Straight through!</span> No circle lies in the wall. So for the program, they never touched.'}btns("buB",["Check only the circles","Check the whole path"],i=>{bu=i;bul()});$("buR").addEventListener("input",bul);
 
-const mc=$("maC").getContext("2d"),MN=[10,50,100,250,500,1000];let mg=0;const MP=(()=>{let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;return[[290,205],...[...Array(999)].map(()=>[r()*560,r()*400])]})();function ma(){on("maB",mg);const n=MN[+$("maR").value],a=MP.slice(0,n),all=n*(n-1)/2,C=40;let c=0;const g={};a.forEach((p,i)=>{const k=Math.floor(p[0]/C)+","+Math.floor(p[1]/C);(g[k]=g[k]||[]).push(i)});a.forEach((p,i)=>{const x=Math.floor(p[0]/C),y=Math.floor(p[1]/C);for(let dx=-1;dx<2;dx++)for(let dy=-1;dy<2;dy++)(g[(x+dx)+","+(y+dy)]||[]).forEach(j=>{if(j>i)c++})});$("maV").textContent=n.toLocaleString("en-GB");mc.clearRect(0,0,560,400);if(mg){mc.strokeStyle=css("--edge");mc.lineWidth=1;mc.beginPath();for(let x=C;x<560;x+=C){mc.moveTo(x,0);mc.lineTo(x,400)}for(let y=C;y<400;y+=C){mc.moveTo(0,y);mc.lineTo(560,y)}mc.stroke();const p=a[0],x=Math.floor(p[0]/C),y=Math.floor(p[1]/C);mc.fillStyle=css("--g");mc.fillRect((x-1)*C,(y-1)*C,3*C,3*C)}mc.fillStyle=css("--blue");a.forEach((p,i)=>{if(i)mc.fillRect(p[0]-3,p[1]-3,6,6)});mc.fillStyle=css("--bad");mc.beginPath();mc.arc(a[0][0],a[0][1],8,0,7);mc.fill();$("maM").innerHTML=mg?`<b>${c.toLocaleString("en-GB")} comparisons</b> instead of ${all.toLocaleString("en-GB")}. The red dot looks only into the coloured squares.`:`<b>${all.toLocaleString("en-GB")} comparisons</b>, for every single picture. At 60 pictures a second, that's ${(all*60).toLocaleString("en-GB")} a second.`}btns("maB",["Everything with everything","With a grid"],i=>{mg=i;ma()});$("maR").addEventListener("input",ma);
+const mc=$("maC").getContext("2d"),MN=[10,50,100,250,500,1000];let mg=0;const MP=(()=>{let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;return[[290,205],...[...Array(999)].map(()=>[r()*560,r()*400])]})();function ma(){on("maB",mg);const n=MN[+$("maR").value],a=MP.slice(0,n),all=n*(n-1)/2,C=40;let c=0;const g={};a.forEach((p,i)=>{const k=Math.floor(p[0]/C)+","+Math.floor(p[1]/C);(g[k]=g[k]||[]).push(i)});a.forEach((p,i)=>{const x=Math.floor(p[0]/C),y=Math.floor(p[1]/C);for(let dx=-1;dx<2;dx++)for(let dy=-1;dy<2;dy++)(g[(x+dx)+","+(y+dy)]||[]).forEach(j=>{if(j>i)c++})});$("maV").textContent=n.toLocaleString("en-US");mc.clearRect(0,0,560,400);if(mg){mc.strokeStyle=css("--edge");mc.lineWidth=1;mc.beginPath();for(let x=C;x<560;x+=C){mc.moveTo(x,0);mc.lineTo(x,400)}for(let y=C;y<400;y+=C){mc.moveTo(0,y);mc.lineTo(560,y)}mc.stroke();const p=a[0],x=Math.floor(p[0]/C),y=Math.floor(p[1]/C);mc.fillStyle=css("--g");mc.fillRect((x-1)*C,(y-1)*C,3*C,3*C)}mc.fillStyle=css("--blue");a.forEach((p,i)=>{if(i)mc.fillRect(p[0]-3,p[1]-3,6,6)});mc.fillStyle=css("--bad");mc.beginPath();mc.arc(a[0][0],a[0][1],8,0,7);mc.fill();$("maM").innerHTML=mg?`<b>${c.toLocaleString("en-US")} comparisons</b> instead of ${all.toLocaleString("en-US")}. The red dot looks only into the colored squares.`:`<b>${all.toLocaleString("en-US")} comparisons</b>, for every single picture. At 60 pictures a second, that's ${(all*60).toLocaleString("en-US")} a second.`}btns("maB",["Everything with everything","With a grid"],i=>{mg=i;ma()});$("maR").addEventListener("input",ma);
 
 let np=0;function net(){on("neB",np);const r=+$("neR").value,X=ms=>34+ms*.68;$("neV").textContent=r+" thousandths of a second";const y=[40,120,200];$("neD").innerHTML=["you","server","your screen"].map((n,i)=>`<text x="6" y="${y[i]-16}" font-size="14">${n}</text><path d="M30 ${y[i]}H332" stroke="currentColor" stroke-width="2"/>`).join("")+ar(X(0),y[0],X(r/2),y[1]-2,"var(--blue)",3)+ar(X(r/2),y[1],X(r),y[2]-2,"var(--blue)",3)+`<circle cx="${X(0)}" cy="${y[0]}" r="7" fill="var(--hi)" stroke="currentColor" stroke-width="2"/><circle cx="${X(np?0:r)}" cy="${y[2]}" r="9" fill="var(--${np||r<=60?"good":"bad"})" stroke="currentColor" stroke-width="2"/><text x="${Math.min(300,Math.max(70,X(np?0:r)))}" y="${y[2]+24}" font-size="14" text-anchor="middle">figure moves</text>`;$("neD").setAttribute("aria-label",np?"The figure moves at once":"The figure moves after "+r+" thousandths of a second");$("neM").innerHTML=np?`<b>Your figure moves at once.</b> Your computer guesses that the server will agree. ${r>200?"With a line this slow, the guess is often wrong. Then your figure suddenly jumps back. Players call it rubber-banding.":"It's nearly always right. If not, the server corrects it."}`:r<=60?"<b>Hardly noticeable.</b> The server is close by.":r<=140?"<b>It feels sluggish.</b>":"<b>As if you were wading through honey.</b> You press, and nothing happens for a while."}btns("neB",["Wait for the server","Guess straight away"],i=>{np=i;net()});$("neR").addEventListener("input",net);
 SITE.boot(()=>{lor();$("plA").value=4;$("plB").value=80;plv();$("plM").textContent="Press Start.";$("deR").value=20;$("deV").textContent=20;ddraw();$("deM").textContent="Red: a fixed step per picture. Green: with delta time.";$("juA").value=420;$("juB").value=900;juv();$("hiX").value=20;$("hiY").value=40;hit();fsd("Something happens. What?");$("buR").value=70;bul();$("maR").value=2;ma();$("neR").value=140;net()});

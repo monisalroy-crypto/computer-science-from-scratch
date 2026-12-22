@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JSON and data formats</title>
-<meta name="claude:search" content="Part of a beginner computer science course on JSON and data formats, with a plain-language glossary. You fill a form and watch the JSON build itself, check JSON in a live validator that explains errors, click through nested data to see paths, fix broken JSON challenges, and compare the same data as JSON, CSV, XML and YAML, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course on JSON and data formats, with a plain-language glossary. You fill a form and watch the JSON build itself, check JSON in a live validator that explains errors, click through nested data to see paths, fix broken JSON challenges, and compare the same data as JSON, CSV, XML and YAML, then take a quiz. A flat field of the course part's color on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -42,7 +42,7 @@
 <div class="form">
 <label>Name<input id="fName" value="Sam Lee"></label>
 <label>Age<input id="fAge" type="number" value="29"></label>
-<label>Favourite foods (comma separated)<input id="fFood" value="pizza, mango"></label>
+<label>Favorite foods (comma separated)<input id="fFood" value="pizza, mango"></label>
 <label class="chk"><input id="fMember" type="checkbox" checked> Member</label>
 </div>
 <div class="jsonv" id="heroJson" aria-live="polite" style="font-size:14px"></div>
@@ -63,13 +63,13 @@
 <div class="two">
 <div>
 <p>Inside a running program, data lives in memory as variables, lists and dictionaries (see the Programming basics and Data structures lessons). But memory is private to that program, and it's wiped when the program closes.</p>
-<p>To save data to a file, or send it over the internet to another computer, the program must turn it into a plain line of text or bytes. This is called <a class="term" href="#words" data-g="serial">serialising</a>. The program on the other end reads the text and rebuilds the data. That's <a class="term" href="#words" data-g="parse">parsing</a>.</p>
+<p>To save data to a file, or send it over the internet to another computer, the program must turn it into a plain line of text or bytes. This is called <a class="term" href="#words" data-g="serial">serializing</a>. The program on the other end reads the text and rebuilds the data. That's <a class="term" href="#words" data-g="parse">parsing</a>.</p>
 <p>Both sides must agree on the format, just like two people must agree on a language. JSON is the agreement most of the web uses.</p>
 </div>
 <div>
 <div class="flow">
 <div class="box"><b>Program A</b><span>Data in memory: a dictionary</span></div><div class="arrow">→</div>
-<div class="box h"><b>Serialise</b><span>Turn into JSON text</span></div><div class="arrow">→</div>
+<div class="box h"><b>Serialize</b><span>Turn into JSON text</span></div><div class="arrow">→</div>
 <div class="box"><b>Send or save</b><span>Over the internet, or to a file</span></div><div class="arrow">→</div>
 <div class="box h"><b>Parse</b><span>Read the JSON text</span></div><div class="arrow">→</div>
 <div class="box d"><b>Program B</b><span>Same data, rebuilt in its own memory</span></div>
@@ -166,7 +166,7 @@ person = json.loads(text)    <span class="c"># text → dictionary</span>
 back = json.dumps(person)    <span class="c"># dictionary → text</span></pre>
 </div>
 </div>
-<p>Whatever the language, it's the same two moves: <b>parse</b> (text into data) and <b>serialise</b> (data into text). JSON files usually end in <code>.json</code>.</p>
+<p>Whatever the language, it's the same two moves: <b>parse</b> (text into data) and <b>serialize</b> (data into text). JSON files usually end in <code>.json</code>.</p>
 <div class="note"><b>Safety tip.</b> Never trust JSON from outside just because it parsed. It could hold a negative price or a 10,000-character name. Good programs check the values too. This idea is called <b>validation</b>, which you met in the Programming, part 2 lesson, and it comes back in the Security lesson.</div>
 </div></section>
 
@@ -238,14 +238,14 @@ back = json.dumps(person)    <span class="c"># dictionary → text</span></pre>
 <script>
 window.PAGE={file:"11-json.html",
 gl:[
- ["format","Data format","An agreed way of writing data down as text or bytes, so other programs can read it.","Agreeing to write dates as day/month/year so nobody gets confused.","JSON, CSV, XML, YAML."],
- ["json","JSON","JavaScript Object Notation. A text format built from objects { } and arrays [ ]. Despite the name, every language uses it.","A neatly labelled packing list.","{\"name\": \"Sam\", \"age\": 29}"],
- ["object","Object","In JSON, a set of key and value pairs inside curly braces.","A form with labelled boxes filled in.","{\"city\": \"Oslo\"}"],
+ ["format","Data format","An agreed way of writing data down as text or bytes, so other programs can read it.","Agreeing to write dates as month/day/year so nobody gets confused.","JSON, CSV, XML, YAML."],
+ ["json","JSON","JavaScript Object Notation. A text format built from objects { } and arrays [ ]. Despite the name, every language uses it.","A neatly labeled packing list.","{\"name\": \"Sam\", \"age\": 29}"],
+ ["object","Object","In JSON, a set of key and value pairs inside curly braces.","A form with labeled boxes filled in.","{\"city\": \"Oslo\"}"],
  ["array","Array","In JSON, values in order inside square brackets.","A numbered list.","[\"pizza\", \"mango\"]"],
  ["key","Key","The label in a key and value pair. Always a string in double quotes in JSON.","The label on a form box.","\"name\""],
  ["string","String","Text inside double quotes.","Words written on a label.","\"Hello\""],
  ["null","Null","A special value meaning \"nothing here\".","A form box deliberately left blank.","\"middleName\": null"],
- ["serial","Serialise","Turn data in memory into text or bytes to save or send.","Packing furniture flat into a box to ship it.","JSON.stringify(), json.dumps()"],
+ ["serial","Serialize","Turn data in memory into text or bytes to save or send.","Packing furniture flat into a box to ship it.","JSON.stringify(), json.dumps()"],
  ["parse","Parse","Read text and rebuild the data it describes.","Unpacking and assembling the flat-pack furniture.","JSON.parse(), json.loads()"],
  ["nest","Nesting","Putting objects or arrays inside other objects or arrays.","Boxes inside boxes.","An order holding a list of items, each an object."],
  ["path","Path","The chain of keys and indexes that leads to one value.","Directions: building, floor 2, room 5.","order[\"items\"][1][\"price\"]"],
@@ -260,7 +260,7 @@ quiz:[
 ["What do square brackets [ ] mean in JSON?",["An object","An array (ordered list)","A comment","A string"],1,"Curly braces { } are objects; square brackets [ ] are arrays."],
 ["Which is NOT one of JSON's value types?",["Number","Boolean","Date","Null"],2,"JSON has no date type. Dates are usually stored as strings like \"2026-12-21\"."],
 ["Can you put comments in JSON?",["Yes, with //","Yes, with #","No","Only at the top"],2,"Standard JSON has no comments, which is one reason people use YAML for hand-edited settings."],
-["What does parsing mean?",["Deleting data","Reading text and rebuilding the data it describes","Encrypting data","Making text bold"],1,"The opposite, data into text, is serialising."],
+["What does parsing mean?",["Deleting data","Reading text and rebuilding the data it describes","Encrypting data","Making text bold"],1,"The opposite, data into text, is serializing."],
 ["In the sample order, what path gives the price of the second item?",["order[\"items\"][2][\"price\"]","order[\"items\"][1][\"price\"]","order[\"price\"]","order[1]"],1,"Arrays count from 0, so the second item is index 1."],
 ["What is an API?",["A type of cable","Rules for how one program can ask another for data or actions","A JSON error","A spreadsheet"],1,"Like a menu: it lists what you can ask for and how."],
 ["Which format is best for a simple table you'll open in a spreadsheet?",["CSV","XML","JSON","YAML"],0,"CSV is rows and commas, exactly what spreadsheets expect."],
@@ -272,7 +272,7 @@ quiz:[
 <script>
 {
 const {$,RM,esc,st}=SITE;const P=st.p;
-/* colour JSON text */
+/* color JSON text */
 function color(json){return esc(json).replace(/(&quot;(?:[^&]|&(?!quot;))*?&quot;)(\s*:)?|\b(true|false)\b|\bnull\b|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g,(m,s,colon,b)=>{if(s)return colon?`<span class="jk">${s}</span>${colon}`:`<span class="js">${s}</span>`;if(b)return `<span class="jb">${m}</span>`;if(m=="null")return `<span class="jz">${m}</span>`;return `<span class="jn">${m}</span>`})}
 
 /* hero */
@@ -334,8 +334,8 @@ $("fmtBtns").innerHTML=Object.keys(F).map(k=>`<button data-k="${k}">${k}</button
 $("fmtBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(b)fmt(b.dataset.k)});
 
 /* EDI and FHIR, line by line */
-const WK=[["EDI order",[["ST*850*0001~","This starts message 0001. The code <b>850</b> says that it's a purchase order."],["BEG*00*SA*PO1234**20270115~","A new order, number <b>PO1234</b>, dated 15 January 2027. The empty space between two stars means \"nothing here\"."],["PO1*1*10*EA*2.50**VP*PEN-BLUE~","Line 1: <b>10</b> of them, each (EA) at <b>2.50</b>, supplier's product code <b>PEN-BLUE</b>."],["CTT*1~","A check: this order has 1 line. If the count doesn't match, something was lost."],["SE*5*0001~","The end of message 0001, which has 5 segments, counting this one."]]],
-["FHIR patient",[["{ \"resourceType\": \"Patient\",","Says which kind of record this is: a patient."],["  \"id\": \"example-7\",","The record's ID, so that other records can point to it, like a primary key (see the Databases lesson)."],["  \"name\": [ { \"family\": \"Lopez\", \"given\": [\"Ana\"] } ],","The name. It's a list, because a person can have more than one name."],["  \"birthDate\": \"1990-04-12\" }","Year, month, day. The standard fixes the order, so nobody mixes up 4 December and 12 April."]]]];
+const WK=[["EDI order",[["ST*850*0001~","This starts message 0001. The code <b>850</b> says that it's a purchase order."],["BEG*00*SA*PO1234**20270115~","A new order, number <b>PO1234</b>, dated January 15, 2027. The empty space between two stars means \"nothing here\"."],["PO1*1*10*EA*2.50**VP*PEN-BLUE~","Line 1: <b>10</b> of them, each (EA) at <b>2.50</b>, supplier's product code <b>PEN-BLUE</b>."],["CTT*1~","A check: this order has 1 line. If the count doesn't match, something was lost."],["SE*5*0001~","The end of message 0001, which has 5 segments, counting this one."]]],
+["FHIR patient",[["{ \"resourceType\": \"Patient\",","Says which kind of record this is: a patient."],["  \"id\": \"example-7\",","The record's ID, so that other records can point to it, like a primary key (see the Databases lesson)."],["  \"name\": [ { \"family\": \"Lopez\", \"given\": [\"Ana\"] } ],","The name. It's a list, because a person can have more than one name."],["  \"birthDate\": \"1990-04-12\" }","Year, month, day. The standard fixes the order, so nobody mixes up December 4 and April 12."]]]];
 function wk(i,j){P.wk=[i,j];document.querySelectorAll("#wkB button").forEach((b,k)=>b.classList.toggle("on",k==i));$("wkL").innerHTML=WK[i][1].map((l,k)=>`<button data-j="${k}" class="${k==j?"on":""}" style="text-align:left;font:600 14px/1.4 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere">${esc(l[0])}</button>`).join("");$("wkM").innerHTML=WK[i][1][j][1]}
 $("wkB").innerHTML=WK.map((w,i)=>`<button data-i="${i}">${w[0]}</button>`).join("");
 $("wkB").addEventListener("click",e=>{const b=e.target.closest("button");if(b)wk(+b.dataset.i,0)});$("wkL").addEventListener("click",e=>{const b=e.target.closest("button");if(b)wk(P.wk[0],+b.dataset.j)});

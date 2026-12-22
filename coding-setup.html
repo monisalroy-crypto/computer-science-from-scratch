@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Setting up to code</title>
-<meta name="claude:search" content="Part of a beginner computer science course: moving from code in a web page to code on your own computer. You follow install steps for Windows, Mac or Linux, write a first program in VS Code, practise the terminal in a safe copy, read common setup errors, see why projects keep their own packages, sort files for sharing, and take a quiz.">
+<meta name="claude:search" content="Part of a beginner computer science course: moving from code in a web page to code on your own computer. You follow install steps for Windows, Mac or Linux, write a first program in VS Code, practice the terminal in a safe copy, read common setup errors, see why projects keep their own packages, sort files for sharing, and take a quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -54,7 +54,7 @@
 <span class="lv">Beginner: what it is and why</span>
 <h2>What you need, and what each part does</h2>
 <div class="cards">
-<div class="card"><h3>A code editor</h3><p>A program for writing code. It colours the words and points out slips. This lesson uses <a class="term" href="#words" data-g="vsc">VS Code</a>.</p><p class="eg">Word is for letters. An editor is for code.</p></div>
+<div class="card"><h3>A code editor</h3><p>A program for writing code. It colors the words and points out slips. This lesson uses <a class="term" href="#words" data-g="vsc">VS Code</a>.</p><p class="eg">Word is for letters. An editor is for code.</p></div>
 <div class="card"><h3>Python</h3><p>The <a class="term" href="#words" data-g="interp">interpreter</a> that reads your file and carries it out. Your computer can't run Python code without it.</p><p class="eg">You need a player before you can watch a film.</p></div>
 <div class="card"><h3>A terminal</h3><p>A window where you type <a class="term" href="#words" data-g="cmd">commands</a> instead of clicking. VS Code has one built in.</p><p class="eg">Asking for something by name, not pointing at it.</p></div>
 <div class="card"><h3>A folder</h3><p>One folder for each project, so that its files stay together. Programmers call a file's address its <a class="term" href="#words" data-g="path">path</a>.</p><p class="eg">One ring binder for each school subject.</p></div>
@@ -77,7 +77,7 @@
 
 <section class="band" id="term"><div class="in">
 <span class="lv">Intermediate: how it works</span>
-<h2>Practise the terminal safely</h2>
+<h2>Practice the terminal safely</h2>
 <div class="two">
 <div>
 <p>This is a pretend terminal with pretend files, so you can't break anything. These commands work the same way in PowerShell on Windows and in Terminal on a Mac or Linux.</p>
@@ -180,7 +180,7 @@ gl:[
 ["interp","Interpreter","The program that reads your code and carries it out.","A live translator at a meeting.","python.exe on Windows; python3 on a Mac."],
 ["term","Terminal","A window where you type commands and read the answers.","Texting your computer.","PowerShell on Windows; Terminal on a Mac."],
 ["cmd","Command","One typed instruction for the computer.","\"Sit!\" to a well-trained dog.","ls; cd projects; python hello.py"],
-["prompt","Prompt","The short text that shows the terminal is ready for you. It often names the folder you're in.","A shop assistant saying \"Next, please\".","~/projects $"],
+["prompt","Prompt","The short text that shows the terminal is ready for you. It often names the folder you're in.","A store clerk saying \"Next, please\".","~/projects $"],
 ["path","Path","The address of a file or folder on your computer.","House, street, town, country.","C:\\\\Users\\\\Sam\\\\projects\\\\hello.py"],
 ["ext","Extension","An add-on for VS Code. Also the letters after the dot in a file name.","A new attachment for a food mixer.","The Python extension; .py in hello.py"],
 ["pkg","Package","Code that someone else wrote and shared for others to use.","A ready-made sauce.","requests fetches web pages; pandas works with tables."],
@@ -197,9 +197,9 @@ quiz:[
 ["Why give each project its own virtual environment?",["It makes the code shorter","It hides your code","Two projects can use different versions without upsetting each other","Python won't start without one"],2,"Each project gets its own private shelf of packages."],
 ["Python says: ModuleNotFoundError: No module named 'requests'. What should you check first?",["That the package is installed in the environment you're using","That the screen is bright enough","That your file is long enough","That you're using a mouse"],0,"Often the package went into a different environment from the one that's running."],
 ["Which file should never be shared?",["main.py","README.md","requirements.txt","The one that holds your passwords"],3,"Once a password has been in a shared project, treat it as stolen and change it."],
-["What does requirements.txt hold?",["The rules of Python","The list of packages the project needs","Your marks","Error messages"],1,"Someone else can install everything on the list with one command."],
+["What does requirements.txt hold?",["The rules of Python","The list of packages the project needs","Your grades","Error messages"],1,"Someone else can install everything on the list with one command."],
 ["What does a breakpoint do?",["Breaks the program for good","Deletes a line","Pauses the program on a line so that you can look at the variables","Takes a break every hour"],2,"Then you can move on one line at a time and watch the values change."],
-["Where should you get Python from?",["The first advert in a search","The official Python site or your computer's official store","A link in an email","A video's comments"],1,"Fake download pages are a common way to spread harmful software."]
+["Where should you get Python from?",["The first ad in a search","The official Python site or your computer's official store","A link in an email","A video's comments"],1,"Fake download pages are a common way to spread harmful software."]
 ]};
 </script>
 <script src="assets/site.js"></script>
@@ -251,7 +251,7 @@ function run(line){const [c,...a]=line.trim().split(/\s+/),x=a.join(" ");let o="
  else if(c=="python"||c=="python3"||c=="py"){const f=fs[res(x)];if(x=="--version")o="Python 3 (the small practice version)";else if(!x)e("Here, give python a file to run, such as python hello.py");else if(f?.t==null)e(`python: can't open file '${x}': No such file or directory`);else if(!x.endsWith(".py"))e("That's a text file, not a program.");else{const r=PY.run(f.t);o=r.out.trimEnd();if(r.err){log+=esc(o)+"\n";e(`Traceback (most recent call last):\n  File "${x}", line ${r.err.line}\n${r.err.type}: ${r.err.msg}`)}if(x.endsWith("hello.py"))did.add(3);if(x.endsWith("broken.py"))did.add(4)}}
  else if(c=="clear"||c=="cls"){log="";return}
  else if(c=="help")o="Commands here: pwd, ls, cd, mkdir, cat, python, clear";
- else if(c=="rm"||c=="del")e("Deleting is switched off here. In a real terminal there is no bin: a deleted file is gone.");
+ else if(c=="rm"||c=="del")e("Deleting is switched off here. In a real terminal there is no recycle bin: a deleted file is gone.");
  else if(c=="pip"||c=="pip3")e("There's no internet in this practice terminal. The packages section shows this command.");
  else e(`${c}: that command isn't known here. Type help to see the list`);
  if(o)log+=(bad?`<i>${esc(o)}</i>`:esc(o))+"\n"}

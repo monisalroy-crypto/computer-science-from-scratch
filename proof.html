@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proof and discrete maths</title>
+<title>Proof and discrete math</title>
 <meta name="claude:search" content="Part of a beginner computer science course: how to be certain that something is always true. You find a pattern that breaks, solve a famous card puzzle, knock over dominoes, sieve out the prime numbers, and take a quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -23,9 +23,9 @@
 <header class="band"><div class="in hero">
 <div>
 <div class="tag" id="lessonTag">Computer science from scratch</div>
-<h1>Proof and discrete maths</h1>
+<h1>Proof and discrete math</h1>
 <p>You tested your program a thousand times and it worked every time. Will it always work? Testing can't tell you. A <a class="term" href="#words" data-g="proof">proof</a> can.</p>
-<p><a class="term" href="#words" data-g="disc">Discrete maths</a> is the maths of separate things: whole numbers, yes or no, who is linked to whom. Computers are made of separate things, so this is the maths they run on.</p>
+<p><a class="term" href="#words" data-g="disc">Discrete math</a> is the math of separate things: whole numbers, yes or no, who is linked to whom. Computers are made of separate things, so this is the math they run on.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#why">When testing isn't enough</a><a href="#ifthen">If this, then that</a><a href="#direct">Two ways to prove it</a><a href="#induct">Falling dominoes</a><a href="#rel">How things are linked</a><a href="#primes">Sieving for primes</a><a href="#code">Proving code right</a><a href="#quiz-sec">Quiz</a></div></nav>
 
@@ -170,10 +170,10 @@
 window.PAGE={file:"proof.html",
 gl:[
 ["proof","Proof","A chain of steps that shows something must always be true.","Showing your working so that nobody can disagree.","Odd + odd is always even"],
-["disc","Discrete maths","The maths of separate, countable things.","Stairs, not a ramp.","Whole numbers, logic, networks"],
+["disc","Discrete math","The math of separate, countable things.","Stairs, not a ramp.","Whole numbers, logic, networks"],
 ["prime","Prime number","A whole number above 1 that only divides exactly by 1 and itself.","A brick that can't be split.","2, 3, 5, 7, 11, 13"],
 ["counter","Counterexample","One case that shows a claim is false.","One black swan ends \"all swans are white\".","40, in the pattern on this page"],
-["contra","Proof by contradiction","Suppose the claim is false, and show that this can't work.","\"If I'd been at home, I'd have got wet. I'm dry, so I wasn't.\"","There's no biggest number"],
+["contra","Proof by contradiction","Suppose the claim is false, and show that this can't work.","\"If I'd been at home, I'd have gotten wet. I'm dry, so I wasn't.\"","There's no biggest number"],
 ["ind","Induction","Prove the first case, and prove that each case leads to the next.","A line of falling dominoes.","1 + 2 + ... + n"],
 ["rel","Relation","A rule that says which things are linked.","A list of who follows whom.","Is smaller than, is a friend of"],
 ["inv","Loop invariant","A fact that's true before a loop and after every lap.","However you deal the cards, there are still 52.","The answer stays the same in Euclid's method"]
@@ -202,7 +202,7 @@ const T=(x,y,t,a="middle",c="currentColor")=>`<text x="${x}" y="${y}" font-size=
 const div=n=>{for(let d=2;d*d<=n;d++)if(n%d==0)return d;return 0};
 
 /* pattern */
-function why(){const n=+$("whN").value,v=n*n+n+41,d=div(v);$("whV").textContent=n;$("whM").innerHTML=`${n} × ${n} + ${n} + 41 = <b style="font-size:30px">${v.toLocaleString("en-GB")}</b><br>${d?`<span class="no">Not prime.</span> It's ${d} × ${v/d}. The claim is false.`:`<span class="ok">Prime.</span> ${n<40?"The pattern holds so far.":"This one works, but 40 already broke the claim."}`}`}
+function why(){const n=+$("whN").value,v=n*n+n+41,d=div(v);$("whV").textContent=n;$("whM").innerHTML=`${n} × ${n} + ${n} + 41 = <b style="font-size:30px">${v.toLocaleString("en-US")}</b><br>${d?`<span class="no">Not prime.</span> It's ${d} × ${v/d}. The claim is false.`:`<span class="ok">Prime.</span> ${n<40?"The pattern holds so far.":"This one works, but 40 already broke the claim."}`}`}
 $("whN").addEventListener("input",why);
 
 /* four cards */

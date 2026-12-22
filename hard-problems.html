@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -82,7 +82,7 @@
 <h2>Thousands of problems, secretly the same</h2>
 <div class="two">
 <div>
-<p>Exam timetables, seating plans and Sudoku look different. But you can <b>rewrite</b> one as another, and the answer carries over. That's called a <a class="term" href="#words" data-g="red">reduction</a>.</p>
+<p>Exam schedules, seating plans and Sudoku look different. But you can <b>rewrite</b> one as another, and the answer carries over. That's called a <a class="term" href="#words" data-g="red">reduction</a>.</p>
 <div id="rdS"></div>
 </div>
 <div class="panel"><table class="stack" style="margin:0"><thead><tr><th>In the wedding</th><th>In the exams</th><th>In the graph</th></tr></thead><tbody id="rdT"></tbody></table></div>
@@ -94,7 +94,7 @@
 <h2>What people do anyway</h2>
 <div class="two">
 <div>
-<p>Parcels still have to go into vans. A van holds 10. The <a class="term" href="#words" data-g="heur">rule of thumb</a> here is simple: put each parcel into the first van that has room. How many vans do you need?</p>
+<p>Packages still have to go into vans. A van holds 10. The <a class="term" href="#words" data-g="heur">rule of thumb</a> here is simple: put each package into the first van that has room. How many vans do you need?</p>
 <div class="row" id="vnB"></div>
 <p class="msg" id="vnM" aria-live="polite" style="margin-top:14px"></p>
 </div>
@@ -125,11 +125,11 @@
 <section class="band pale" id="what"><div class="in">
 <h2>What if they turn out to be equal?</h2>
 <div class="cards" style="margin-top:0">
-<div class="card"><h3>If P equals NP</h3><p>Perfect timetables and packing might become easy. Much of today's encryption would fall in principle, because it relies on keys that are easy to check and hard to find. (The method could still be too slow to use.)</p></div>
+<div class="card"><h3>If P equals NP</h3><p>Perfect schedules and packing might become easy. Much of today's encryption would fall in principle, because it relies on keys that are easy to check and hard to find. (The method could still be too slow to use.)</p></div>
 <div class="card"><h3>If P doesn't equal NP</h3><p>Then some searches will always be slow in the worst case, and we'd finally know that looking for a perfect fast method is hopeless.</p></div>
 <div class="card"><h3>Beyond NP</h3><p>Some problems are harder still. "Can white always win from here?" on a huge chessboard is one: it has been proved that no fast method exists. And some have no method at all, as the Machines and languages lesson shows.</p></div>
 </div>
-<div class="note" style="margin-top:20px"><b>Why it's worth knowing at work:</b> if somebody asks for the perfect rota for 200 staff, you can say, "The perfect one may take forever to find, but I can give you a very good one in a minute." That's often the right answer.</div>
+<div class="note" style="margin-top:20px"><b>Why it's worth knowing at work:</b> if somebody asks for the perfect schedule for 200 staff, you can say, "The perfect one may take forever to find, but I can give you a very good one in a minute." That's often the right answer.</div>
 </div></section>
 
 
@@ -150,8 +150,8 @@ gl:[
 ["expo","Exponential time","Time that multiplies with every extra item.","Paper folded in half again and again.","Trying every combination"],
 ["p","P","Yes-or-no problems that can be solved fast.","A maze with signposts.","Is there a route shorter than 10 miles?"],
 ["np","NP","Yes-or-no problems where a yes can be checked fast.","A jigsaw: hard to do, easy to see that it's done.","Can these weights make exactly 112?"],
-["npc","NP-complete","The hardest problems in NP. Solve one fast, and you've solved them all.","A master key.","3-colouring, large Sudoku"],
-["red","Reduction","Rewriting one problem as another.","Translating a question into a language you speak.","Seating plan to graph colouring"],
+["npc","NP-complete","The hardest problems in NP. Solve one fast, and you've solved them all.","A master key.","3-coloring, large Sudoku"],
+["red","Reduction","Rewriting one problem as another.","Translating a question into a language you speak.","Seating plan to graph coloring"],
 ["heur","Rule of thumb (heuristic)","A quick method that's usually good but not always best.","Pack the big things first.","First van with room"],
 ["prob","Probabilistic algorithm","A method that uses random choices.","Tasting one spoonful to judge the soup.","Testing whether a number is prime"]
 ],
@@ -165,7 +165,7 @@ quiz:[
 ["Has anyone proved whether P equals NP?",["Yes, they're equal","Yes, they're different","No, it's still open","It was solved in 1976"],2,"There's a $1 million prize."],
 ["What is a rule of thumb good for?",["Always finding the best answer","Finding a good answer quickly","Proving things","Nothing"],1,"Good and quick often beats perfect and never."],
 ["One witness says \"definitely not prime\". Could it be wrong?",["Yes, often","No, that answer is certain","Only for small numbers","Only at night"],1,"The luck is only in the \"probably prime\" answers."],
-["Your manager wants the perfect rota for 200 people. What's a wise reply?",["\"It's impossible\"","\"I can get a very good one quickly, but perfect may take forever\"","\"Buy a faster laptop\"","\"Give me a day\""],1,"You explain the limit and still solve the problem."]
+["Your manager wants the perfect schedule for 200 people. What's a wise reply?",["\"It's impossible\"","\"I can get a very good one quickly, but perfect may take forever\"","\"Buy a faster laptop\"","\"Give me a day\""],1,"You explain the limit and still solve the problem."]
 ]};
 </script>
 <script src="assets/site.js"></script>
@@ -185,27 +185,27 @@ $("wtR").addEventListener("click",()=>{pk.clear();tried=0;wt()});$("wtA").addEve
 /* growth */
 const GN=[5,10,20,30,40,50,60,100,1000],lg=n=>Math.log10(n),fac=n=>{let s=0;for(let i=2;i<=n;i++)s+=lg(i);return s},GW=[["n","Read every item once",n=>lg(n)],["n × log n","Sort a list",n=>lg(n*Math.log2(n))],["n × n","Compare every pair",n=>2*lg(n)],["2 × 2 × 2… (n times)","Try every combination",n=>n*lg(2)],["1 × 2 × 3… up to n","Try every order",fac]];
 /* e = log10 of the number of steps */
-function ago(e){const s=e-9;if(s<0){const p=10**s;return p<.9999e-3?"under a thousandth of a second":p<1?+(p*1000).toPrecision(2)==1?"a thousandth of a second":`${+(p*1000).toPrecision(2)} thousandths of a second`:""}const v=10**s;if(s<1.78)return`${+v.toPrecision(2)} seconds`;if(s<3.556)return`${Math.round(v/60)} minutes`;if(s<4.94)return`${Math.round(v/3600)} hours`;if(s<7.5)return`${Math.round(v/86400)} days`;const y=s-lg(31557600);if(y<4)return`${Math.max(1,Math.round(10**y)).toLocaleString("en-GB")} years`;if(y<10.1)return y<6?`${Math.round(10**(y-3))} thousand years`:y<9?`${+(10**(y-6)).toPrecision(2)} million years`:`${+(10**(y-9)).toPrecision(2)} billion years`;return"longer than the age of the universe"}
-function grow(){const n=GN[$("gwR").value];$("gwV").textContent=n.toLocaleString("en-GB");const r=GW.map(g=>ago(g[2](n)));$("gwT").innerHTML=GW.map((g,i)=>`<tr${/year|universe/.test(r[i])?' style="background:var(--hi);color:#15161c"':""}><td data-label="Growth">${g[0]}</td><td data-label="Example">${g[1]}</td><td data-label="Time"><b>${r[i]}</b></td></tr>`).join("");$("gwM").innerHTML=n<=10?"With so few items, everything is instant. That's why slow methods pass their tests and fail later.":n<=20?"Trying every order has already become hopeless.":n<=40?"Trying every combination is starting to hurt.":n<=60?"Two rows have run away. The other three haven't even noticed.":"The top three still finish in a blink."}$("gwR").addEventListener("input",grow);
+function ago(e){const s=e-9;if(s<0){const p=10**s;return p<.9999e-3?"under a thousandth of a second":p<1?+(p*1000).toPrecision(2)==1?"a thousandth of a second":`${+(p*1000).toPrecision(2)} thousandths of a second`:""}const v=10**s;if(s<1.78)return`${+v.toPrecision(2)} seconds`;if(s<3.556)return`${Math.round(v/60)} minutes`;if(s<4.94)return`${Math.round(v/3600)} hours`;if(s<7.5)return`${Math.round(v/86400)} days`;const y=s-lg(31557600);if(y<4)return`${Math.max(1,Math.round(10**y)).toLocaleString("en-US")} years`;if(y<10.1)return y<6?`${Math.round(10**(y-3))} thousand years`:y<9?`${+(10**(y-6)).toPrecision(2)} million years`:`${+(10**(y-9)).toPrecision(2)} billion years`;return"longer than the age of the universe"}
+function grow(){const n=GN[$("gwR").value];$("gwV").textContent=n.toLocaleString("en-US");const r=GW.map(g=>ago(g[2](n)));$("gwT").innerHTML=GW.map((g,i)=>`<tr${/year|universe/.test(r[i])?' style="background:var(--hi);color:#15161c"':""}><td data-label="Growth">${g[0]}</td><td data-label="Example">${g[1]}</td><td data-label="Time"><b>${r[i]}</b></td></tr>`).join("");$("gwM").innerHTML=n<=10?"With so few items, everything is instant. That's why slow methods pass their tests and fail later.":n<=20?"Trying every order has already become hopeless.":n<=40?"Trying every combination is starting to hurt.":n<=60?"Two rows have run away. The other three haven't even noticed.":"The top three still finish in a blink."}$("gwR").addEventListener("input",grow);
 
 /* where problems belong */
-const PN=[["Sort a list","p",[170,196],"It's in <b>P</b>. (Strictly, P is about yes-or-no questions, such as \"is this list in order?\")"],["Shortest route","p",[170,196],"\"Is there a route from A to B under 10 miles?\" is in <b>P</b>. Dijkstra's method answers it fast, as shown in the Graph theory lesson."],["Is it prime?","p",[170,196],"It's in <b>P</b>. People suspected so for a long time, and it was finally proved in 2002."],["Exact weights","c",[170,62],"It's <b>NP-complete</b>: easy to check, and among the hardest to find."],["Three colours","c",[170,62],"\"Can three colours do it?\" is <b>NP-complete</b>. With two colours, it's in P."],["Big Sudoku","c",[170,62],"The 9 by 9 puzzle is small enough for any phone. On ever larger grids, it's <b>NP-complete</b>."],["Split into primes","n",[62,130],"Finding the factors of a huge number is in NP. <b>Nobody knows</b> whether it's in P. It doesn't seem to be NP-complete either. A lot of encryption relies on it being slow."]];
+const PN=[["Sort a list","p",[170,196],"It's in <b>P</b>. (Strictly, P is about yes-or-no questions, such as \"is this list in order?\")"],["Shortest route","p",[170,196],"\"Is there a route from A to B under 10 miles?\" is in <b>P</b>. Dijkstra's method answers it fast, as shown in the Graph theory lesson."],["Is it prime?","p",[170,196],"It's in <b>P</b>. People suspected so for a long time, and it was finally proved in 2002."],["Exact weights","c",[170,62],"It's <b>NP-complete</b>: easy to check, and among the hardest to find."],["Three colors","c",[170,62],"\"Can three colors do it?\" is <b>NP-complete</b>. With two colors, it's in P."],["Big Sudoku","c",[170,62],"The 9 by 9 puzzle is small enough for any phone. On ever larger grids, it's <b>NP-complete</b>."],["Split into primes","n",[62,130],"Finding the factors of a huge number is in NP. <b>Nobody knows</b> whether it's in P. It doesn't seem to be NP-complete either. A lot of encryption relies on it being slow."]];
 function pnp(i){on("pnB",i);const p=PN[i],F=(k)=>p[1]==k?"var(--hi)":"var(--card)",T=k=>p[1]==k?'style="fill:#15161c"':"";$("pnD").innerHTML=`<rect x="6" y="6" width="328" height="248" rx="24" fill="${F("n")}" stroke="currentColor" stroke-width="2"/><text x="24" y="136" font-size="19" ${T("n")}>NP</text><rect x="80" y="22" width="236" height="78" rx="18" fill="${F("c")}" stroke="currentColor" stroke-width="2"/><text x="198" y="52" font-size="16" text-anchor="middle" ${T("c")}>NP-complete</text><text x="198" y="74" font-size="14" text-anchor="middle" ${T("c")}>the hardest ones</text><rect x="80" y="160" width="236" height="78" rx="18" fill="${F("p")}" stroke="currentColor" stroke-width="2"/><text x="198" y="190" font-size="16" text-anchor="middle" ${T("p")}>P</text><text x="198" y="212" font-size="14" text-anchor="middle" ${T("p")}>solved fast</text><text x="198" y="136" font-size="14" text-anchor="middle" ${T("n")}>in between, or unknown</text>`;$("pnD").setAttribute("aria-label",p[0]+" is in "+({p:"P",c:"the NP-complete group",n:"NP, but not known to be in P or NP-complete"})[p[1]]);$("pnM").innerHTML=p[3]+(p[1]=="p"?" Everything in P is also in NP.":"")}btns("pnB",PN.map(p=>p[0]),pnp);
 
 /* rewriting */
-const RD=[["A wedding has three tables. Some guests don't get on, and mustn't share a table. Can everyone be seated?",[["Guest","",""],["Don't get on","",""],["Table","",""]]],["A school has three exam days. Some exams share a student, and mustn't be on the same day. It's the <b>same puzzle</b> with different words.",[["Guest","Exam",""],["Don't get on","Share a student",""],["Table","Day",""]]],["Both are really graph colouring: dots, lines, and three colours, with no matching neighbours.",[["Guest","Exam","Dot"],["Don't get on","Share a student","Line"],["Table","Day","Colour"]]],["So one good program for colouring graphs solves weddings, exams, and radio channels too. In work life, this is a real skill: <b>recognise the old problem inside the new one</b>, then use a tool that already exists.",[["Guest","Exam","Dot"],["Don't get on","Share a student","Line"],["Table","Day","Colour"]]]];
+const RD=[["A wedding has three tables. Some guests don't get on, and mustn't share a table. Can everyone be seated?",[["Guest","",""],["Don't get on","",""],["Table","",""]]],["A school has three exam days. Some exams share a student, and mustn't be on the same day. It's the <b>same puzzle</b> with different words.",[["Guest","Exam",""],["Don't get on","Share a student",""],["Table","Day",""]]],["Both are really graph coloring: dots, lines, and three colors, with no matching neighbors.",[["Guest","Exam","Dot"],["Don't get on","Share a student","Line"],["Table","Day","Color"]]],["So one good program for coloring graphs solves weddings, exams, and radio channels too. In work life, this is a real skill: <b>recognize the old problem inside the new one</b>, then use a tool that already exists.",[["Guest","Exam","Dot"],["Don't get on","Share a student","Line"],["Table","Day","Color"]]]];
 stepper("rdS",RD.map(r=>({t:r[0]})),(s,i)=>{$("rdT").innerHTML=RD[i][1].map(r=>`<tr>${r.map((c,k)=>`<td data-label="${["In the wedding","In the exams","In the graph"][k]}">${c||"?"}</td>`).join("")}</tr>`).join("")});
 
 /* vans */
 const IT=[5, 2, 2, 3, 4, 7, 6, 6, 5],ff=a=>{const v=[];a.forEach(x=>{const b=v.find(q=>q.reduce((s,y)=>s+y,0)+x<=10);b?b.push(x):v.push([x])});return v};
-function van(i){on("vnB",i);const a=i?[...IT].sort((x,y)=>y-x):IT,v=ff(a);$("vnD").innerHTML=v.map((q,k)=>`<div class="van" role="img" aria-label="Van ${k+1}: ${q.join(", ")}">${q.map(x=>`<span style="width:${x*10}%">${x}</span>`).join("")}</div>`).join("");$("vnM").innerHTML=`Parcels in this order: ${a.join(", ")}. That needs <b>${v.length} vans</b>. `+(i?"Big things first, then fill the gaps with small ones. The parcels add up to 40, so 4 vans is the best possible here. This rule isn't always perfect, but it's never far off.":"There are gaps that nothing fits. Try another order.")}btns("vnB",["As they arrive","Biggest first"],van);
+function van(i){on("vnB",i);const a=i?[...IT].sort((x,y)=>y-x):IT,v=ff(a);$("vnD").innerHTML=v.map((q,k)=>`<div class="van" role="img" aria-label="Van ${k+1}: ${q.join(", ")}">${q.map(x=>`<span style="width:${x*10}%">${x}</span>`).join("")}</div>`).join("");$("vnM").innerHTML=`Packages in this order: ${a.join(", ")}. That needs <b>${v.length} vans</b>. `+(i?"Big things first, then fill the gaps with small ones. The packages add up to 40, so 4 vans is the best possible here. This rule isn't always perfect, but it's never far off.":"There are gaps that nothing fits. Try another order.")}btns("vnB",["As they arrive","Biggest first"],van);
 
 /* Miller-Rabin with whole numbers of any size */
 const pw=(b,e,m)=>{let r=1n;b%=m;while(e>0n){if(e&1n)r=r*b%m;b=b*b%m;e>>=1n}return r};
 function wit(n){let d=n-1n,s=0;while(!(d&1n)){d>>=1n;s++}let a="";for(let i=0;i<32;i++)a+=Math.floor(Math.random()*10);a=BigInt(a)%(n-3n)+2n;let x=pw(a,d,n);if(x==1n||x==n-1n)return[a,true];for(let i=1;i<s;i++){x=x*x%n;if(x==n-1n)return[a,true]}return[a,false]}
 let pc=0,pn="";function prm(k){const t=$("prI").value=$("prI").value.replace(/\D/g,"").replace(/^0+(?=\d)/,"");if(t!=pn){pn=t;pc=0}if(!t){$("prM").textContent="Type a number.";return}const n=BigInt(t);if(n<5n){$("prM").innerHTML=n==2n||n==3n?`<span class="ok">${t} is prime.</span> It's too small to need a test.`:`<span class="no">${t} isn't prime.</span>`;return}if(!(n&1n)){$("prM").innerHTML=`<span class="no">Not prime.</span> It's even, so 2 divides it.`;return}
  if(!k){$("prM").innerHTML="No witnesses asked yet.";return}for(let i=0;i<k;i++){const [a,ok]=wit(n);if(!ok){$("prM").innerHTML=`<span class="no">Definitely not prime.</span> The witness ${a} proves it. Strangely, we still don't know what divides it.`;pc=0;return}pc++}
- $("prM").innerHTML=`<span class="ok">Probably prime.</span> ${pc} ${pc==1?"witness has":"witnesses have"} agreed. If it weren't prime, the chance of that would be at most <b>1 in ${(4n**BigInt(Math.min(pc,30))).toLocaleString("en-GB")}</b>${pc>30?", or less":""}.`}
+ $("prM").innerHTML=`<span class="ok">Probably prime.</span> ${pc} ${pc==1?"witness has":"witnesses have"} agreed. If it weren't prime, the chance of that would be at most <b>1 in ${(4n**BigInt(Math.min(pc,30))).toLocaleString("en-US")}</b>${pc>30?", or less":""}.`}
 $("prT").addEventListener("click",()=>prm(1));$("prE").addEventListener("click",()=>prm(20));$("prI").addEventListener("input",()=>prm(0));const PX=[["A 25-digit prime?","1000000000000000000000007"],["1000000009","1000000009"],["1000000011","1000000011"]];btns("prB",PX.map(p=>p[0]),i=>{$("prI").value=PX[i][1];prm(0)});
 SITE.boot(()=>{wt();grow();pnp(3);van(0);prm(0)});
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -78,9 +78,9 @@ input[type=range]{width:100%}
 <h2>Every app lives in its own box</h2>
 <div class="two">
 <div>
-<p>Your banking app and a free torch app sit on the same phone. What stops the torch from reading your bank details? The phone puts each app in a <a class="term" href="#words" data-g="sandbox">sandbox</a>: a sealed box with its own files. By default, apps can't look into each other's boxes.</p>
+<p>Your banking app and a free flashlight app sit on the same phone. What stops the flashlight from reading your bank details? The phone puts each app in a <a class="term" href="#words" data-g="sandbox">sandbox</a>: a sealed box with its own files. By default, apps can't look into each other's boxes.</p>
 <p>If an app wants something outside its box, such as the camera or your location, it has to ask <b>you</b>. That's a <a class="term" href="#words" data-g="perm">permission</a>.</p>
-<p>Here's a torch app that asks for a lot. Decide what to allow.</p>
+<p>Here's a flashlight app that asks for a lot. Decide what to allow.</p>
 </div>
 <div class="panel"><ul class="perm" id="pmL" style="margin:0"></ul><p class="msg" id="pmM" aria-live="polite" style="margin-top:12px"></p></div>
 </div>
@@ -112,7 +112,7 @@ input[type=range]{width:100%}
 <section class="band" id="hard"><div class="in">
 <h2>What makes phone apps hard</h2>
 <table class="stack"><thead><tr><th>Problem</th><th>Why it happens</th><th>What good apps do</th></tr></thead><tbody>
-<tr><td>No signal</td><td>People go into lifts, trains and basements</td><td>Save changes on the phone first, and send them later. If two phones changed the same thing, there must be a rule for who wins</td></tr>
+<tr><td>No signal</td><td>People go into elevators, trains and basements</td><td>Save changes on the phone first, and send them later. If two phones changed the same thing, there must be a rule for who wins</td></tr>
 <tr><td>Old versions never die</td><td>Some people don't update for years</td><td>The server has to keep understanding old apps, or politely tell them to update</td></tr>
 <tr><td>Thousands of phone types</td><td>Different screens, speeds and Android versions</td><td>Layouts that stretch, and tests on real, cheap phones as well as new ones</td></tr>
 <tr><td>Battery</td><td>The screen, the radio and location use a lot</td><td>Send things in batches, and only ask for the exact location when it's needed</td></tr>
@@ -138,7 +138,7 @@ gl:[
 ["native","Native app","An app written with one kind of phone's own tools.","A suit made to measure.","Swift for iPhone, Kotlin for Android"],
 ["cross","Cross-platform","Written mostly once, for more than one kind of phone.","One recipe that works in two kinds of oven.","Flutter, React Native"],
 ["webapp","Web app","A website that behaves like an app.","A pop-up shop instead of a building.","Some can be added to the home screen"],
-["sandbox","Sandbox","A sealed space that keeps an app away from other apps and their data.","A hotel room: your key only opens yours.","A torch app can't read your banking app"],
+["sandbox","Sandbox","A sealed space that keeps an app away from other apps and their data.","A hotel room: your key only opens yours.","A flashlight app can't read your banking app"],
 ["perm","Permission","Your yes or no when an app wants something outside its box.","A visitor asking \"May I come in?\"","Camera, contacts, location"],
 ["sign","Code signing","A digital seal that shows who made an app, and that nobody has changed it.","The seal on a medicine bottle.","Phones refuse an update with the wrong seal"],
 ["staged","Staged rollout","Giving an update to a few people first, and then to more.","Tasting the soup before serving everyone.","1%, then 10%, then everyone"],
@@ -148,7 +148,7 @@ quiz:[
 ["What does \"native\" mean for an app?",["It was made in your country","It's written with that phone's own tools","It works without a phone","It's free"],1,"For example, Swift for iPhone and Kotlin for Android."],
 ["You leave an app and open another. What may the phone do to the first one?",["Nothing, ever","Pause it, and close it if memory runs short","Delete it","Send it to a friend"],1,"That's why apps should save your work early."],
 ["Why can't a game read your banking app's files?",["Games are too slow","Each app has its own sealed box","Banks use bigger letters","It can"],1,"It's called a sandbox."],
-["A torch app asks for your contacts. What's the sensible answer?",["Yes, always","No, it doesn't need them to make light","Only on Mondays","Restart the phone"],1,"Ask whether it needs that for its job."],
+["A flashlight app asks for your contacts. What's the sensible answer?",["Yes, always","No, it doesn't need them to make light","Only on Mondays","Restart the phone"],1,"Ask whether it needs that for its job."],
 ["What does code signing show?",["The app is beautiful","Who made it, and that it hasn't been changed","The app is free","The app has no bugs"],1,"The phone checks the seal before it installs an update."],
 ["Why give an update to 1% of people first?",["To save paper","A bad bug then hurts few people, and you can stop","The other 99% don't like updates","It's the law"],1,"You can't take a bad update back from phones that already have it."],
 ["Your app needs a secret key for a paid service. Where should it live?",["In the app's code","In the app's name","On your own server","In a comment"],2,"Anyone can take an app apart and look inside."],
@@ -170,20 +170,20 @@ const kd=i=>{on("kdB",i);$("kdM").innerHTML=KD[i][1]};btns("kdB",KD.map(k=>k[0])
 /* life */
 const LF=[["You open the list app and type <b>milk, eggs</b>.",0],["The phone rings. The app is <b>paused</b>, and the call takes the screen.",1],["It's a long call, and you open a game. The phone needs memory, so it <b>closes the list app</b>. You don't see this happen.",2],["You go back to the list. The app starts again from nothing.",3]];
 let good=1;const lfDraw=s=>{const k=s.k,app=(c,t,x)=>`<div class="app ${c}"><b>${t}</b><br>${x}</div>`,note=good&&k>0?"Saved on the phone: milk, eggs":k>0?"Saved on the phone: nothing":"Typing…";
- $("lfV").innerHTML=k==0?app("live","Shopping list","milk<br>eggs")+`<div class="muted">${good?"It saves after every change.":"It saves only when you press Save."}</div>`:k==1?app("live","Phone call","Mum")+app("","Shopping list","Paused")+`<div class="muted">${note}</div>`:k==2?app("live","Game","Level 3")+app("gone","Shopping list","Closed by the phone")+`<div class="muted">${note}</div>`:app("live","Shopping list",good?"milk<br>eggs":"(empty)")+`<div class="${good?"ok":"no"}">${good?"Everything is still here. You never knew it had closed.":"Your list is gone."}</div>`};
+ $("lfV").innerHTML=k==0?app("live","Shopping list","milk<br>eggs")+`<div class="muted">${good?"It saves after every change.":"It saves only when you press Save."}</div>`:k==1?app("live","Phone call","Mom")+app("","Shopping list","Paused")+`<div class="muted">${note}</div>`:k==2?app("live","Game","Level 3")+app("gone","Shopping list","Closed by the phone")+`<div class="muted">${note}</div>`:app("live","Shopping list",good?"milk<br>eggs":"(empty)")+`<div class="${good?"ok":"no"}">${good?"Everything is still here. You never knew it had closed.":"Your list is gone."}</div>`};
 const lfS=stepper("lfStep",LF.map(x=>({t:x[0],k:x[1]})),lfDraw);const lf=i=>{good=1-i;on("lfB",i);lfS.set(0)};btns("lfB",["An app that saves early","An app that doesn't"],lf);
 
 /* permissions */
-const PM=[["Camera light","needed","It needs this one. On many phones, the light belongs to the camera."],["Contacts","no","Now it can copy the names and numbers of everyone you know."],["Location","no","Now it can record where you go, and that information can be sold."],["Microphone","no","A torch has no use for sound."]];const pa=[0,0,0,0];
-function perms(){$("pmL").innerHTML=PM.map((p,i)=>`<li><span>${p[0]}</span><button type="button" data-i="${i}" class="${pa[i]?"on":""}" aria-pressed="${!!pa[i]}" aria-label="${p[0]}: ${pa[i]?"allowed":"not allowed"}">${pa[i]?"Allowed":"Not allowed"}</button></li>`).join("");const x=PM.filter((p,i)=>pa[i]&&p[1]=="no");$("pmM").innerHTML=(pa[0]?'<span class="ok">The torch works.</span> ':"The torch can't switch the light on. ")+(x.length?x.map(p=>`<br><b>${p[0]}:</b> ${p[2]}`).join(""):pa[0]?"It has what it needs and nothing more. Your bank details were never in reach.":PM[0][2])}
+const PM=[["Camera light","needed","It needs this one. On many phones, the light belongs to the camera."],["Contacts","no","Now it can copy the names and numbers of everyone you know."],["Location","no","Now it can record where you go, and that information can be sold."],["Microphone","no","A flashlight has no use for sound."]];const pa=[0,0,0,0];
+function perms(){$("pmL").innerHTML=PM.map((p,i)=>`<li><span>${p[0]}</span><button type="button" data-i="${i}" class="${pa[i]?"on":""}" aria-pressed="${!!pa[i]}" aria-label="${p[0]}: ${pa[i]?"allowed":"not allowed"}">${pa[i]?"Allowed":"Not allowed"}</button></li>`).join("");const x=PM.filter((p,i)=>pa[i]&&p[1]=="no");$("pmM").innerHTML=(pa[0]?'<span class="ok">The flashlight works.</span> ':"The flashlight can't switch the light on. ")+(x.length?x.map(p=>`<br><b>${p[0]}:</b> ${p[2]}`).join(""):pa[0]?"It has what it needs and nothing more. Your bank details were never in reach.":PM[0][2])}
 $("pmL").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;pa[i]^=1;perms();$("pmL").querySelectorAll("button")[i].focus()});
 
-stepper("stStep",[["<b>1. Build it.</b> Your code, pictures and settings are packed into one file."],["<b>2. Sign it.</b> You add a digital seal with your private key. Phones will only accept later updates with a matching seal, so nobody else can slip in a fake one."],["<b>3. Test it.</b> Friends or testers try it on their own phones. They find things you never thought of."],["<b>4. Describe it.</b> You add a name, pictures and an age rating, and you say what data the app collects."],["<b>5. It's reviewed.</b> The store checks it with programs, and people may look at it too. They look for crashes, harmful behaviour and broken rules. They can say no and tell you why."],["<b>6. It's live.</b> People can install it. Now the real work starts: reading reviews, fixing crashes and sending updates."]].map(x=>({t:x[0]})),()=>{});
+stepper("stStep",[["<b>1. Build it.</b> Your code, pictures and settings are packed into one file."],["<b>2. Sign it.</b> You add a digital seal with your private key. Phones will only accept later updates with a matching seal, so nobody else can slip in a fake one."],["<b>3. Test it.</b> Friends or testers try it on their own phones. They find things you never thought of."],["<b>4. Describe it.</b> You add a name, pictures and an age rating, and you say what data the app collects."],["<b>5. It's reviewed.</b> The store checks it with programs, and people may look at it too. They look for crashes, harmful behavior and broken rules. They can say no and tell you why."],["<b>6. It's live.</b> People can install it. Now the real work starts: reading reviews, fixing crashes and sending updates."]].map(x=>({t:x[0]})),()=>{});
 
 /* rollout: 200 dots of 100 people, about 1 in 8 of the phones crash */
 const RP=[0,1,5,20,50,100],BAD=new Set(Array.from({length:200},(_,i)=>i).filter(i=>i%8==1));
 function roll(){const p=RP[+$("rlN").value],n=p*2,b=n*100/8;$("rlV").textContent=p==0?"nobody":p==100?"everyone at once":p+"% of people";$("rlP").innerHTML=Array.from({length:200},(_,i)=>`<i class="${i<n?(BAD.has(i)?"bad":"got"):""}"></i>`).join("");$("rlP").setAttribute("aria-label",`${n*100} people have the update and about ${b} have crashes`);
- $("rlM").innerHTML=!n?"Nobody has the update, so nobody can tell you whether it works.":`<b>${(n*100).toLocaleString("en-GB")}</b> people have it, and it crashes for about <b>${b.toLocaleString("en-GB")}</b>. ${p<=5?"You'd see it in the crash reports and stop here. Most people would never know.":p<100?"You'd still catch it, but more people are annoyed than necessary.":"Everyone got it before you noticed. Now you need a fix, another review, and for all of them to update again."}`}
+ $("rlM").innerHTML=!n?"Nobody has the update, so nobody can tell you whether it works.":`<b>${(n*100).toLocaleString("en-US")}</b> people have it, and it crashes for about <b>${b.toLocaleString("en-US")}</b>. ${p<=5?"You'd see it in the crash reports and stop here. Most people would never know.":p<100?"You'd still catch it, but more people are annoyed than necessary.":"Everyone got it before you noticed. Now you need a fix, another review, and for all of them to update again."}`}
 $("rlN").addEventListener("input",roll);
 SITE.boot(()=>{kd(0);lf(0);perms();roll()});
 }

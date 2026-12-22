@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maths you actually use</title>
-<meta name="claude:search" content="Part of a beginner computer science course: the handful of maths ideas that keep turning up in computing, shown with moving pictures. You turn a clock that explains remainders, chain simple machines together, watch doubling and halving, sort friends into groups, and try a sum that is easy forwards and hard backwards. Ends with a quiz.">
+<title>Math you actually use</title>
+<meta name="claude:search" content="Part of a beginner computer science course: the handful of math ideas that keep turning up in computing, shown with moving pictures. You turn a clock that explains remainders, chain simple machines together, watch doubling and halving, sort friends into groups, and try a sum that is easy forwards and hard backwards. Ends with a quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -30,11 +30,11 @@ input[type=range]{width:100%}
 <header class="band"><div class="in hero">
 <div>
 <div class="tag" id="lessonTag">Computer science from scratch</div>
-<h1>Maths you actually use</h1>
-<p>You don't need to be good at maths to understand computers. A few small ideas do most of the work, and you already use several of them every day.</p>
+<h1>Math you actually use</h1>
+<p>You don't need to be good at math to understand computers. A few small ideas do most of the work, and you already use several of them every day.</p>
 <p>This lesson is about pictures, not exams. If a section feels like too much, skip it. You can come back when another lesson mentions it.</p>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#clock">Clock maths</a><a href="#func">Functions as machines</a><a href="#double">Doubling and halving</a><a href="#sets">Groups and overlaps</a><a href="#logs">What a logarithm is</a><a href="#oneway">Easy one way</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#clock">Clock math</a><a href="#func">Functions as machines</a><a href="#double">Doubling and halving</a><a href="#sets">Groups and overlaps</a><a href="#logs">What a logarithm is</a><a href="#oneway">Easy one way</a><a href="#quiz-sec">Quiz</a></div></nav>
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -45,7 +45,7 @@ input[type=range]{width:100%}
 
 <section class="band pale" id="clock"><div class="in">
 <span class="lv">Beginner: what it is and why</span>
-<h2>Clock maths: what's left over</h2>
+<h2>Clock math: what's left over</h2>
 <div class="two">
 <div>
 <p>It's 10 o'clock. What time is it in 5 hours? You'd say 3, not 15. You went past 12 and started again.</p>
@@ -66,7 +66,7 @@ input[type=range]{width:100%}
 <h2>A function is a machine</h2>
 <div class="two">
 <div>
-<p>Put something in, and get something out. The same thing in always gives the same thing out. In maths, that's a <a class="term" href="#words" data-g="function">function</a>. A program's functions follow the same idea, though they can also do things like save a file.</p>
+<p>Put something in, and get something out. The same thing in always gives the same thing out. In math, that's a <a class="term" href="#words" data-g="function">function</a>. A program's functions follow the same idea, though they can also do things like save a file.</p>
 <p>The useful part is <b>joining machines together</b>. The first one's answer goes into the second. Large programs are built like this, from small pieces.</p>
 <p><b>Try it:</b> swap the order. Does the answer stay the same?</p>
 <label for="fnN"><b>Number in:</b> <span id="fnV"></span></label><input type="range" id="fnN" min="0" max="12" value="4">
@@ -167,7 +167,7 @@ gl:[
 ["set","Set","A group of different things, with no order and no repeats.","The guests at a party. Nobody is on the list twice.","{\"tea\", \"cake\"}"],
 ["factorial","Factorial (!)","A number multiplied by every whole number below it. It counts the ways to put things in order.","The ways to seat people in a row.","4! = 4 × 3 × 2 × 1 = 24"],
 ["prime","Prime number","A number above 1 that only divides evenly by 1 and itself.","A chocolate bar you can't break into equal rows, except one long row.","2, 3, 5, 7, 11, 13, 17"],
-["dh","Diffie–Hellman","A way for two people to agree on a secret while others listen.","Each adds a secret colour to the same shared paint.","Used in many secure web connections"]
+["dh","Diffie–Hellman","A way for two people to agree on a secret while others listen.","Each adds a secret color to the same shared paint.","Used in many secure web connections"]
 ],
 quiz:[
 ["What does 17 % 5 give?",["3","2","3.4","85"],1,"5 goes into 17 three times, which makes 15. There are 2 left over."],
@@ -189,7 +189,7 @@ quiz:[
 const {$,RM,esc,stepper}=SITE;
 const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${n}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
 const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
-const F=n=>n.toLocaleString("en-GB"),big=n=>n<1e15?F(n):"about 1 followed by "+Math.floor(Math.log10(n))+" zeros";
+const F=n=>n.toLocaleString("en-US"),big=n=>n<1e15?F(n):"about 1 followed by "+Math.floor(Math.log10(n))+" zeros";
 const DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 
 /* clock */

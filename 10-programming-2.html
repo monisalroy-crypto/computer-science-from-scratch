@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Programming, part 2</title>
-<meta name="claude:search" content="Part of a beginner computer science course, the second programming lesson, with a plain-language glossary. You build pets from a class and call their methods, slice strings by index, watch local and global variables in a scope stepper, roll thousands of dice in a simulation, break and fix a calculator with error handling, validate a sign-up form, and save and load a pretend file, then take a quiz. A flat field of the course part's colour on top, with a dark demo panel.">
+<meta name="claude:search" content="Part of a beginner computer science course, the second programming lesson, with a plain-language glossary. You build pets from a class and call their methods, slice strings by index, watch local and global variables in a scope stepper, roll thousands of dice in a simulation, break and fix a calculator with error handling, validate a sign-up form, and save and load a pretend file, then take a quiz. A flat field of the course part's color on top, with a dark demo panel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -102,7 +102,7 @@
 biscuit = Dog(<span class="s">"Biscuit"</span>)          <span class="c"># an object</span>
 biscuit.feed()</pre>
 </div>
-<div class="note">Many apps are built this way. In a shopping app, every product, basket and customer is an object; in a game, every player and enemy is one. Python, Java, C#, C++ and JavaScript all support classes.</div>
+<div class="note">Many apps are built this way. In a shopping app, every product, cart and customer is an object; in a game, every player and enemy is one. Python, Java, C#, C++ and JavaScript all support classes.</div>
 </div></section>
 
 <section class="band" id="strings"><div class="in">
@@ -237,7 +237,7 @@ roll = random.randint(<span class="n">1</span>, <span class="n">6</span>)   <spa
 
 <section class="band" id="paradigms"><div class="in">
 <h2>Paradigms: different styles of programming</h2>
-<p>A <a class="term" href="#words" data-g="paradigm">paradigm</a> is a style or way of organising code. Most modern languages let you mix them. Here's the same job, adding up the even numbers in a list, three ways:</p>
+<p>A <a class="term" href="#words" data-g="paradigm">paradigm</a> is a style or way of organizing code. Most modern languages let you mix them. Here's the same job, adding up the even numbers in a list, three ways:</p>
 <div class="paradigm">
 <div class="card"><h3>Procedural</h3><p>Step-by-step instructions that change variables. What you learned in the Programming basics lesson.</p><pre style="font-size:13px">total = <span class="n">0</span>
 <span class="k">for</span> n <span class="k">in</span> nums:
@@ -266,7 +266,7 @@ nums.even_total()</pre></div>
 <script>
 window.PAGE={file:"10-programming-2.html",
 gl:[
- ["oop","Object-oriented programming","Organising code around objects that bundle data with the actions on that data.","Describing a car by its parts and what it can do.","Python, Java, C# classes."],
+ ["oop","Object-oriented programming","Organizing code around objects that bundle data with the actions on that data.","Describing a car by its parts and what it can do.","Python, Java, C# classes."],
  ["class","Class","A blueprint that describes what data and actions a kind of object has.","A cookie cutter.","class Pet"],
  ["object","Object (instance)","One thing made from a class, with its own data.","One cookie from the cutter.","biscuit = Dog(\"Biscuit\")"],
  ["attr","Attribute","A piece of data an object holds.","A pet's name tag and how hungry it is.","self.hunger"],
@@ -281,7 +281,7 @@ gl:[
  ["try","Try and except / catch","Code that attempts something and handles the error if it fails.","Having a plan B.","try: ... except ValueError: ..."],
  ["validate","Validation","Checking that input is sensible before using it.","A bouncer checking IDs.","Age must be a number from 13 to 120."],
  ["file","File handling","Opening, reading, writing and closing files from a program.","Writing in a notebook so you remember tomorrow.","open(\"scores.txt\", \"a\")"],
- ["paradigm","Programming paradigm","A style of organising code.","Different cooking styles: by recipe, by station, by ingredient.","Procedural, object-oriented, functional."]
+ ["paradigm","Programming paradigm","A style of organizing code.","Different cooking styles: by recipe, by station, by ingredient.","Procedural, object-oriented, functional."]
 ],
 quiz:[
 ["What's the difference between a class and an object?",["None","A class is a blueprint; an object is one thing made from it","An object is a blueprint; a class is one thing made from it","Classes are only in games"],1,"Cookie cutter and cookie."],
@@ -330,7 +330,7 @@ stepper("scStep",SS,k=>{$("scCode").innerHTML=SC.map((l,i)=>`<div class="${i==k.
 /* dice */
 function hist(){P.d=P.d||Array(11).fill(0);const n=P.d.reduce((a,b)=>a+b,0),mx=Math.max(1,...P.d);
  $("hist").innerHTML=P.d.map((c,i)=>`<div style="height:${c/mx*100}%" title="${i+2}: ${c}"><span>${i+2}</span></div>`).join("");
- const top=P.d.indexOf(Math.max(...P.d))+2;$("dMsg").textContent=n?`${n.toLocaleString()} rolls. Most common so far: ${top}. ${n>=1000?`7 came up ${(P.d[5]/n*100).toFixed(1)}% of the time; the maths says 6 ÷ 36 ≈ 16.7%.`:"Roll more and the shape settles into a triangle."}`:"Roll some dice."}
+ const top=P.d.indexOf(Math.max(...P.d))+2;$("dMsg").textContent=n?`${n.toLocaleString()} rolls. Most common so far: ${top}. ${n>=1000?`7 came up ${(P.d[5]/n*100).toFixed(1)}% of the time; the math says 6 ÷ 36 ≈ 16.7%.`:"Roll more and the shape settles into a triangle."}`:"Roll some dice."}
 const roll=k=>{for(let i=0;i<k;i++){const s=1+Math.floor(Math.random()*6)+1+Math.floor(Math.random()*6);P.d[s-2]++}hist()};
 $("d1").addEventListener("click",()=>roll(1));$("d100").addEventListener("click",()=>roll(100));$("d10k").addEventListener("click",()=>roll(10000));$("dReset").addEventListener("click",()=>{P.d=Array(11).fill(0);hist()});
 
