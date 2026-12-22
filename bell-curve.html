@@ -150,14 +150,14 @@
 <h2>When the bell is the wrong picture</h2>
 <div class="two">
 <div>
-<p>Heights follow a bell quite well. Nobody is ten times as tall as average. File sizes don't: most are small, and a few are enormous. A shape like that has a <a class="term" href="#words" data-g="tail">heavy tail</a>.</p>
+<p>The heights of women follow a bell quite well, and so do the heights of men. Nobody is ten times as tall as average. File sizes don't: most are small, and a few are enormous. A shape like that has a <a class="term" href="#words" data-g="tail">heavy tail</a>.</p>
 <p>Draw 1,000 of each. Both have the same middle value, 100. See how much of the total comes from the ten largest.</p>
 <div class="row" id="wrB"></div>
 <div class="row"><button type="button" class="primary" id="wrD">Draw 1,000 again</button></div>
 </div>
 <div class="panel"><svg id="wrS" viewBox="0 0 340 200" role="img"></svg><p class="msg" id="wrM" aria-live="polite" style="margin:10px 0 0"></p></div>
 </div>
-<p style="margin-top:18px">With a heavy tail, one new value can move the average a lot, so it settles very slowly or not at all. Someone who assumes a bell will say that a huge value is "impossible", and then it happens.</p>
+<p style="margin-top:18px">With a heavy tail, one new value can move the average a lot, so it settles very slowly or not at all. The steps above need a variance V that's a real number. With some heavy tails, V has no limit, and the steps don't work. Someone who assumes a bell will say that a huge value is "impossible", and then it happens.</p>
 <div class="cards">
 <div class="card"><h3>Computers are full of them</h3><p>File sizes on the web and the time some requests take often have heavy tails. So engineers look at the <a href="statistics.html">slowest 1%</a>, not only at the average.</p></div>
 <div class="card"><h3>Other shapes exist</h3><p>Rare events in a fixed time, such as crashes in a week, often fit a shape called the Poisson distribution. Waiting times have their own shapes, too.</p></div>
@@ -262,7 +262,7 @@ const CE=[["Fair dice",D6,1],["Dice that mostly show 1",[.75,.05,.05,.05,.05,.05
 function bell(){const n=+$("ceN").value,[,p,f]=CE[ce];on("ceB",ce);const q=pow(p,n),[m,v]=stats(q,f*n),s=Math.sqrt(v);let lo=0,hi=q.length-1;while(hi-lo>12&&q[lo]<2e-4)lo++;while(hi-lo>12&&q[hi]<2e-4)hi--;
  let gap=0,a=0;const N=x=>.5*(1+erf(x/Math.SQRT2));q.forEach((c,i)=>{a+=c;gap=Math.max(gap,Math.abs(a-N((f*n+i+.5-m)/s)))});
  $("ceV").textContent=n;bars("ceS",q,f*n,{curve:[m,s],lo,hi,say:`Chances for the total of ${n}. The average is ${num(m)} and the standard deviation is ${num(s)}.`});
- $("ceM").innerHTML=`Average <b>${num(m)}</b>, standard deviation <b>${num(s)}</b>. ${gap>.08?"This doesn't look like a bell yet.":gap>.02?"The bell is starting to show.":"The bars and the bell curve are hard to tell apart."}${ce==1&&gap>.02?" A lopsided start needs more pieces.":""}`}
+ $("ceM").innerHTML=`Average <b>${num(m)}</b>, standard deviation <b>${num(s)}</b>. ${n<2||gap>.08?"This doesn't look like a bell yet.":gap>.02?"The bell is starting to show.":"The bars and the bell curve are hard to tell apart."}${ce==1&&gap>.02?" A lopsided start needs more pieces.":""}`}
 /* error function, good to about 1 part in 10 million */
 function erf(x){const t=1/(1+.5*Math.abs(x)),y=1-t*Math.exp(-x*x-1.26551223+t*(1.00002368+t*(.37409196+t*(.09678418+t*(-.18628806+t*(.27886807+t*(-1.13520398+t*(1.48851587+t*(-.82215223+t*.17087277)))))))));return x<0?-y:y}
 btns("ceB",CE.map(c=>c[0]),i=>{ce=i;bell()});$("ceN").addEventListener("input",bell);
