@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thinking through right and wrong</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how to think through a hard choice about technology. You sort facts from values, find everyone who is affected, look at a choice through five lenses, see where they disagree, follow a method step by step, catch bad arguments, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.lens{display:grid;gap:10px;margin-top:4px}.lens div{border-top:1px solid var(--line);padding-top:10px}.lens div:first-child{border-top:0;padding-top:0}.lens b{display:block}
+.ck{display:flex!important;gap:12px;align-items:center;min-height:44px}.ck input{width:24px;height:24px;margin:0;flex:none}
+.q1{font-size:19px;font-weight:600;margin:0 0 14px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="world">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Thinking through right and wrong</h1>
+<p>An app could do it. The law allows it. Should you build it?</p>
+<p>That third question is about <a class="term" href="#words" data-g="ethics">ethics</a>. Nobody can look up the answer for you, but there are good ways to think about it, and people have worked on them for more than two thousand years. This lesson shows you the main ones, and a method to use on Monday morning.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#facts">Facts and values</a><a href="#who">Who is affected?</a><a href="#lenses">Five lenses</a><a href="#clash">When lenses disagree</a><a href="#method">A method</a><a href="#tricks">Arguments that trick you</a><a href="#culture">Culture</a><a href="#act">When something's wrong</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="facts"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>What is, and what ought to be</h2>
+<div class="two">
+<div>
+<p>"Most users never open the settings" is a <b>fact</b>. You can check it. "We should ask people before we share their photos" is a <a class="term" href="#words" data-g="value">value</a>. It says what ought to happen, and no measurement can prove it.</p>
+<p>A good argument needs <b>both</b>. Facts alone never tell you what to do. "Nobody has complained, so it's fine" jumps from one to the other and hides the value in the middle: "whatever nobody complains about is fine". Do you agree with that?</p>
+</div>
+<div class="panel"><p class="muted" id="faN" style="margin-top:0"></p><p class="q1" id="faQ"></p><div class="row" id="faB"></div><p class="msg" id="faM" aria-live="polite" style="margin-top:14px"></p><button type="button" id="faX">Next sentence</button></div>
+</div>
+<table class="stack" style="margin-top:22px"><thead><tr><th>Question</th><th>Who or what answers it</th><th>Example</th></tr></thead><tbody>
+<tr><td>Can we?</td><td>Engineering</td><td>Yes, the phone can record its location every minute</td></tr>
+<tr><td>May we?</td><td>The law</td><td>It depends on the country, and on what people agreed to</td></tr>
+<tr><td>Should we?</td><td>Ethics</td><td>Who gains, who could be hurt, and did anyone ask them?</td></tr>
+</tbody></table>
+<p class="muted">Law and ethics overlap, but they aren't the same. Some legal things are unkind, laws often arrive years after a new technology, and laws can be unjust. What everybody around you does, a <b>social norm</b>, is a third thing again.</p>
+</div></section>
+
+<section class="band" id="who"><div class="in">
+<h2>Who is affected?</h2>
+<div class="two">
+<div>
+<p>Many bad decisions about technology weren't made by cruel people. Somebody was simply forgotten. So start by listing the <a class="term" href="#words" data-g="stake">stakeholders</a>: everyone the choice touches, including people who never use the product.</p>
+<p>Choose a product. First think for yourself: who could it affect? Then open the list.</p>
+<div class="row" id="whB"></div>
+<div class="row"><button type="button" class="primary" id="whS" aria-expanded="false">Show who's affected</button></div>
+</div>
+<div class="panel"><p class="msg" id="whM" style="margin-top:0"></p><div class="lens" id="whL" aria-live="polite"></div></div>
+</div>
+<div class="note" style="margin-top:20px"><b>Ask, don't guess.</b> People in different positions see different things. A person who uses a wheelchair notices the step that everyone else walks over. The best way to learn what a group needs is to talk with them, early.</div>
+</div></section>
+
+<section class="band pale" id="lenses"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Five ways to look at one choice</h2>
+<div class="two">
+<div>
+<p>Thinkers have built whole theories about what makes an action right. You don't have to pick one. Treat them as <a class="term" href="#words" data-g="lens">lenses</a>: each one shows you something that the others miss.</p>
+<p>Choose a situation, then a lens.</p>
+<div class="row" id="leC"></div>
+<p style="margin:16px 0 0;font-weight:600">Lens</p>
+<div class="row" id="leL"></div>
+</div>
+<div class="panel"><p class="q1" id="leQ"></p><div class="lens" id="leT" aria-live="polite"></div></div>
+</div>
+<table class="stack" style="margin-top:22px"><thead><tr><th>Lens</th><th>It asks</th><th>Its name in books</th><th>Its weak spot</th></tr></thead><tbody>
+<tr><td>Results</td><td>What happens to everyone, good and bad?</td><td><a class="term" href="#words" data-g="conseq">Consequentialism</a>, such as utilitarianism</td><td>It can excuse hurting a few people to help many. And nobody can foresee every result</td></tr>
+<tr><td>Duties and rights</td><td>Is there a line we must not cross, whatever we gain?</td><td><a class="term" href="#words" data-g="deon">Deontology</a></td><td>Two duties can clash. And following a rule can sometimes end in disaster</td></tr>
+<tr><td>Fairness</td><td>Who gets the good part, and who pays for it?</td><td>Justice</td><td>People disagree about what's fair: equal shares, or more for those who need more?</td></tr>
+<tr><td>Character</td><td>What would an honest, brave, kind person do?</td><td><a class="term" href="#words" data-g="virtue">Virtue ethics</a></td><td>Good people can disagree, so it may not settle a hard case</td></tr>
+<tr><td>Care</td><td>Who depends on us, and have we listened to them?</td><td>Care ethics</td><td>It's easy to care for people nearby and forget people far away</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="clash"><div class="in">
+<h2>When the lenses disagree</h2>
+<div class="two">
+<div>
+<p>A city wants an app that shares people's locations, to spot an outbreak of disease early. Change the situation, and watch which lenses object.</p>
+<div class="ctl"><label>People it helps: <span id="clAV"></span><input type="range" id="clA" min="0" max="1000" step="50" value="800"></label><label>People it harms: <span id="clBV"></span><input type="range" id="clB" min="0" max="1000" step="50" value="100"></label>
+<label class="ck"><input type="checkbox" id="clC"> People were asked first, and can say no</label>
+<label class="ck"><input type="checkbox" id="clD" checked> The harm falls mostly on one small group</label></div>
+</div>
+<div class="panel"><div class="lens" id="clT"></div><p class="msg" id="clM" role="status" style="margin-top:14px"></p></div>
+</div>
+<div class="note" style="margin-top:20px"><b>This is a toy.</b> No real decision fits into two sliders and two boxes, and a harm to one person can weigh more than a small gain for a thousand. The demo shows only one thing: a choice can look right through one lens and wrong through another. When that happens, look for a <b>better option</b> before you vote. Here, asking people first removes one objection straight away.</div>
+</div></section>
+
+<section class="band pale" id="method"><div class="in">
+<h2>A method you can use</h2>
+<div class="two">
+<div>
+<p>When a choice feels wrong but you can't say why, go through these steps. Writing the answers down takes about half an hour, and shows others how you got there.</p>
+<p>The example: a reading app for children wants to send this message every evening. <b>"Don't lose your 40-day streak!"</b></p>
+<div id="meS"></div>
+</div>
+<div class="panel"><div class="lens" id="meL"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="tricks"><div class="in">
+<h2>Arguments that sound good, but aren't</h2>
+<div class="two">
+<div>
+<p>In a meeting, people don't only give good reasons. A <a class="term" href="#words" data-g="fallacy">fallacy</a> is an argument that sounds convincing and doesn't hold up. Learn to spot the common ones, in yourself as well.</p>
+<p>What's wrong with each argument?</p>
+</div>
+<div class="panel"><p class="muted" id="trN" style="margin-top:0"></p><p class="q1" id="trQ"></p><div class="row" id="trB"></div><p class="msg" id="trM" aria-live="polite" style="margin-top:14px"></p><button type="button" id="trX">Next argument</button></div>
+</div>
+<table class="stack" style="margin-top:22px"><thead><tr><th>Trick</th><th>What happens</th></tr></thead><tbody>
+<tr><td>Attack the person</td><td>Goes after the speaker, not after what they said</td></tr>
+<tr><td>False choice</td><td>Pretends there are only two options</td></tr>
+<tr><td>Everybody does it</td><td>Treats "common" as if it meant "right"</td></tr>
+<tr><td>Straw man</td><td>Twists what you said into something silly, then attacks that</td></tr>
+<tr><td>Slippery slope</td><td>Says one small step must lead to disaster, without showing why</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Charts can mislead as well. See the misleading graphs in <a href="18-data-analysis.html">Data analysis</a>.</p>
+</div></section>
+
+<section class="band pale" id="culture"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Not everyone starts from the same place</h2>
+<div class="two">
+<div>
+<p>Everyone who builds something carries habits that feel like plain facts. A form with "First name" and "Last name" looks neutral. But in parts of southern India, Malaysia and Indonesia, many people have only one name. In Japan, Korea and Hungary, the family name comes first. Many Spanish speakers have two family names.</p>
+<p>So the form isn't neutral. It fits some people and tells others that they're a mistake.</p>
+</div>
+<div class="cards" style="margin-top:0">
+<div class="card"><h3>In what you build</h3><p>One field, "Full name", fits almost everyone. Ask for less, and assume less.</p></div>
+<div class="card"><h3>In how it's used</h3><p>You may assume that one phone means one person. Where a family shares a phone, a "private" message isn't private.</p></div>
+<div class="card"><h3>In what people value</h3><p>Who should decide about medical data: the patient alone, or the family together? Good people in different places answer differently.</p></div>
+</div>
+</div>
+<div class="note" style="margin-top:20px"><b>Does that mean anything goes?</b> No. "People here do it differently" explains a habit. It doesn't prove that the habit is right, in their place or in yours. It's a reason to listen first and to give your reasons, not a reason to stop thinking.</div>
+</div></section>
+
+<section class="band" id="act"><div class="in">
+<h2>What to do when something is wrong</h2>
+<div class="two">
+<div>
+<p>Volkswagen sold "clean diesel" cars whose software could tell when the car was being tested. It cleaned the exhaust properly in the test, and not on the road. Engineers wrote that code. In 2017, a US court sentenced one of them to 40 months in prison. "I was told to" is not a shield.</p>
+<p>You'll probably never face anything that big. But you may be asked to hide a fee, skip a safety test or keep quiet about a leak. Here's a calm order to do things in.</p>
+</div>
+<div class="panel"><ol style="margin:0;padding-left:22px">
+<li><b>Check your facts.</b> Is it what you think it is? Ask a question before you accuse anyone.</li>
+<li><b>Write it down.</b> Note what you saw, and when. Don't take home data that you may not have.</li>
+<li><b>Say it early, and offer another way.</b> "Can we show the fee on the first page?" works better than "This is evil."</li>
+<li><b>Go one step up.</b> If nothing changes, use the company's own channel for concerns.</li>
+<li><b>Go outside only with care.</b> Telling an authority is called <a class="term" href="#words" data-g="whistle">whistleblowing</a>. It can be necessary, and it can cost you your job. The law differs from place to place, so get advice first.</li>
+</ol></div>
+</div>
+<div class="cards">
+<div class="card"><h3>Codes of ethics</h3><p>The ACM, a large professional group for computing, has a code. It says to avoid harm, be honest about what a system can't do, and report risks. It also says that it's not an algorithm: you still have to think, with the public good first.</p></div>
+<div class="card"><h3>Checklists</h3><p>A short list before each release catches what people forget: Who could misuse this? What if it's wrong? Can people say no? A checklist helps you think. It can't think for you.</p></div>
+<div class="card"><h3>Ethical debt</h3><p>"We'll fix the unfair part later" works like <a href="software-architecture.html">technical debt</a>. The longer you wait, the more it costs, and here other people pay.</p></div>
+</div>
+<h3 style="margin-top:28px">Where you'll need this</h3>
+<p>These questions come up in many lessons: unfair data in <a href="21-society.html">Computers and society</a>, asking for less in <a href="privacy.html">Privacy and data protection</a>, tricks in the design of screens in <a href="designing-for-people.html">Designing for people</a>, letting a model decide in <a href="building-with-ai.html">Building with AI</a>, and speaking up in <a href="working-in-tech.html">Working in a tech company</a>.</p>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>The five lenses and the steps of the method.<span><a href="https://www.scu.edu/ethics/ethics-resources/a-framework-for-ethical-decision-making/">A Framework for Ethical Decision Making</a>, Markkula Center for Applied Ethics, Santa Clara University.</span></li><li>Results and duties: how the two views differ, and their weak spots.<span><a href="https://plato.stanford.edu/Entries/ethics-deontological/">Deontological Ethics</a>, Stanford Encyclopedia of Philosophy.</span></li><li>What the common fallacies are.<span><a href="https://iep.utm.edu/f/fallacy">Fallacies</a>, Internet Encyclopedia of Philosophy.</span></li><li>How names differ around the world.<span><a href="https://w3.org/International/questions/qa-personal-names">Personal names around the world</a>, W3C.</span></li><li>A Volkswagen engineer got 40 months in prison for test-cheating software.<span><a href="https://www.justice.gov/archives/opa/pr/volkswagen-engineer-sentenced-his-role-conspiracy-cheat-us-emissions-tests">Volkswagen Engineer Sentenced for His Role in Conspiracy to Cheat U.S. Emissions Tests</a>, US Department of Justice.</span></li><li>The ACM code: avoid harm, report risks, and think for yourself.<span><a href="https://people.cs.umass.edu/~phaas/INFO150/acm-code-of-ethics-and-professional-conduct.pdf">ACM Code of Ethics and Professional Conduct</a>, ACM, copy at the University of Massachusetts.</span></li></ul>
+<div class="srckeep"><p class="src">The situations in the demos are made up. They don't describe a real company. This lesson is not legal advice.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"right-and-wrong.html",
+gl:[
+["ethics","Ethics","Careful thinking about what's right and wrong, and why.","Asking \"should I?\" after \"can I?\"","Should an app hide its fees?"],
+["value","Value","Something that people think is good or important.","\"Keep your promises.\"","Honesty, privacy, safety, freedom"],
+["stake","Stakeholder","Anyone a choice affects, whether or not they use the product.","A new road affects drivers, and also the people who live beside it.","Users, workers, neighbors"],
+["lens","Lens","In this lesson: one way to look at a choice, which shows some things and hides others.","Looking at a house from the street, and then from the garden.","Results, duties, fairness, character, care"],
+["conseq","Consequentialism","The idea that an action is right if it leads to the best results.","Choosing the route that gets everyone home soonest.","\"It helps more people than it hurts\""],
+["deon","Deontology","The idea that some duties hold whatever the results.","Keeping a secret, even when telling it would be useful.","\"Never use people's data without asking\""],
+["virtue","Virtue ethics","The idea that a right action is what a person of good character would do.","\"What would my grandmother say?\"","Honesty, courage, kindness"],
+["fallacy","Fallacy","An argument that sounds good but doesn't hold up.","A bridge that looks solid and has a plank missing.","\"Everybody does it\""],
+["whistle","Whistleblowing","Reporting something wrong inside an organization to someone who can stop it.","A referee's whistle stops the game.","Telling a regulator about a faked test"]
+],
+quiz:[
+["Which sentence is a value, not a fact?",["The app sends the location every five minutes","People should be asked before we share their location","Most users never open the settings","The server is in Ohio"],1,"The word \"should\" says what ought to happen. The others can be checked."],
+["Something is legal. What does that tell you about whether it's right?",["It's right","It's wrong","It helps, but it doesn't settle the question","Nothing can be known"],2,"Law and ethics overlap, but laws can be late, incomplete or unjust."],
+["A doorbell has a camera. Who is a stakeholder?",["Only the person who bought it","Only the maker","Also the neighbors and the person who delivers the mail","Nobody"],2,"They get filmed, although they never chose the product."],
+["\"Lying to users is wrong, even if it helps sales.\" Which lens is that?",["Results","Duties and rights","Everybody does it","The law"],1,"It names a line that you don't cross, whatever you gain."],
+["What's a weak spot of looking only at results?",["It ignores everything that happens","It can excuse hurting a few people to help many","It only works for computers","It needs no facts"],1,"That's why it helps to use the other lenses, too."],
+["Two lenses give different answers. What's a good first move?",["Flip a coin","Always follow the results lens","Look for a better option that removes an objection","Give up"],2,"Often the first two options aren't the only ones."],
+["\"Either we track everyone, or the company fails.\" What's wrong here?",["It attacks the person","It's a false choice","It's a straw man","Nothing"],1,"There may be many other options, such as asking first or tracking less."],
+["\"You want to test for one more week? So you never want to release anything!\" What's wrong here?",["It's a straw man","Everybody does it","It's a value","It's a fact"],0,"It twists a small request into a silly one, then attacks that."],
+["A form insists on a first name and a last name. What's the problem?",["It's too short","It uses too much memory","Some people have only one name","Names are secret"],2,"The builder's habit was treated as a fact about everyone."],
+["You think a safety test was faked. What comes first?",["Post it online","Check your facts and write down what you saw","Delete the results","Say nothing"],1,"Start calmly and with facts. Then speak up, one step at a time."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* a small run of questions with one right answer each: [sentence, answer, why] */
+function run(k,items,names,what){let i=0;const show=()=>{on(k+"B",-1);$(k+"N").textContent=`${what} ${i+1} of ${items.length}`;$(k+"Q").textContent=items[i][0];$(k+"M").textContent=""};
+ btns(k+"B",names,j=>{on(k+"B",j);const [,a,w]=items[i];$(k+"M").innerHTML=(j==a?'<b class="ok">Yes.</b> ':`<b class="no">Not quite.</b> It's "${esc(names[a])}". `)+w});
+ $(k+"X").addEventListener("click",()=>{i=(i+1)%items.length;show()});show()}
+run("fa",[["The app sends your location every five minutes.",0,"You can check it by watching what the app sends."],["Children shouldn't see ads.",1,"It says what ought to be. Facts about children and ads can support it, but they can't prove it alone."],["Nine out of ten people press \"Accept\" without reading.",0,"You can count it. The number in this example is made up. What you should do about it is another question."],["It's fine to sell the data, because the terms mention it on page 40.",2,"The fact: page 40 mentions it. The hidden value: \"whatever the terms mention is fine\". Say it out loud, and you can discuss it."],["The model is wrong more often for older people.",0,"You can measure it. That it's <b>unfair</b> is a value, and many people would agree with it."],["Nobody has complained, so the design is good.",2,"The fact: no complaints. The hidden value: \"silence means it's good\". Maybe people just left, or didn't know how to complain."]],["Fact","Value","A bit of both"],"Sentence");
+
+const WH=[["A doorbell with a camera",[["The buyer","Feels safer, and sees who was there."],["Neighbors","Get filmed on their own street, without being asked."],["People who deliver things","Are recorded at work, all day."],["Children and visitors","Have friends' visits stored by a company."],["The maker's staff","May be able to watch the videos, if nobody limits it."]]],["An app that ranks job applications",[["The company","Saves time."],["Applicants","May be turned down by a rule that nobody explains."],["People with an unusual path","Took time off, moved countries or learned on their own. The model has seen few people like them."],["The recruiters","Are blamed for choices they didn't make."],["Future coworkers","Get a team in which everyone is alike."]]],["A map app that finds shortcuts",[["Drivers","Get home sooner."],["People on quiet streets","Suddenly have traffic outside their doors."],["Children","Play beside a road that used to be empty."],["Shops on the main road","May lose customers who used to pass by."],["Ambulances","Meet traffic jams in narrow streets."]]]];
+let wh=0,wo=false;function who(){on("whB",wh);const L=WH[wh][1];$("whS").textContent=wo?"Hide the list":"Show who's affected";$("whS").setAttribute("aria-expanded",wo);$("whM").innerHTML=wo?`Did you think of all ${L.length}? You may well have found others.`:`<b>${esc(WH[wh][0])}.</b> Who gains? Who could be hurt? Who was never asked?`;$("whL").innerHTML=wo?L.map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join(""):""}
+btns("whB",WH.map(w=>w[0]),i=>{wh=i;wo=false;who()});$("whS").addEventListener("click",()=>{wo=!wo;who()});
+
+const LN=["Results","Duties and rights","Fairness","Character","Care"];
+const LE=[["Hide the fee","A ticket site could show its fee only on the last page. Tests say that more people would buy.",[["The company earns more. Thousands of people pay more than they planned, and some stop trusting every site.","Would they still buy if they knew? If so, there's no need to hide it."],["People have a right to know the price before they decide. Hiding it uses them.","Is it a lie to stay silent until the last page?"],["Who falls for it most often? People in a hurry, and people who find websites hard to use.","Would you accept it if every shop did this to you?"],["An honest seller names the full price.","Would you be happy to explain this design to a customer, face to face?"],["Some buyers saved up for this ticket. They trusted you.","Has anyone on the team watched a person reach that last page?"]]],["Let a model read exams","A school could let a program grade essays. Teachers would save many hours.",[["Teachers get time for students, and grades come sooner. Some good but unusual essays get bad grades.","How often is it wrong, and what does a wrong grade cost a student?"],["A student has a right to a reason, and to a person who listens.","Can a student ask a human to look again?"],["The program may do worse for people who write in a second language.","Has anyone compared the mistakes between groups?"],["A responsible teacher doesn't hand over a judgment without checking it.","Would the teacher sign the grade with their own name?"],["Learning is a relationship. A comment from someone who knows you isn't the same as a score.","What do the students say they need?"]]],["Read staff messages","A company could scan its staff's chat messages to find out early who wants to quit.",[["The company may keep some people. Everyone else starts to whisper, and trust goes down.","Is there another way to find out, such as asking?"],["People have a right to some privacy, even at work. Were they told?","Would it still work if everyone knew? If it needs a secret, that's a warning."],["The boss watches the staff. Who watches the boss?","Are managers' messages scanned as well?"],["A trustworthy boss talks with people, and doesn't spy on them.","What kind of company do you become if you do this?"],["Someone who wants to quit may be ill, tired or unhappy. A scan finds the wish, not the reason.","Who will talk with them, and how?"]]]];
+let lc=0,ll=0;function lens(){on("leC",lc);on("leL",ll);const [,q,L]=LE[lc];$("leQ").textContent=q;$("leT").innerHTML=`<div><b>Through the lens "${LN[ll]}"</b>${esc(L[ll][0])}</div><div><b>A question to ask</b>${esc(L[ll][1])}</div>`}
+btns("leC",LE.map(l=>l[0]),i=>{lc=i;lens()});btns("leL",LN,i=>{ll=i;lens()});
+
+function clash(){const a=+$("clA").value,b=+$("clB").value,c=$("clC").checked,d=$("clD").checked;$("clAV").textContent=a;$("clBV").textContent=b;
+ const R=[["Results",a>b,a>b?`${a} helped, ${b} harmed. More good than bad.`:a==b?"As much harm as good. Nothing is gained.":`${b} harmed, ${a} helped. More bad than good.`],["Duties and rights",c,c?"People could decide for themselves.":"Nobody was asked. A good result doesn't change that."],["Fairness",!b||!d,!b?"Nobody carries a burden.":d?"One small group pays so that others can gain.":"The burden is spread out."]];
+ const n=R.filter(r=>!r[1]).length;$("clT").innerHTML=R.map(([n,o,t])=>`<div><b>${n}: ${o?'<span class="ok">no objection</span>':'<span class="no">objects</span>'}</b>${t}</div>`).join("");
+ $("clM").innerHTML=n==0?"No lens objects. That doesn't prove it's right, but it's a good sign.":n==3?"All three object. That's a strong reason to stop.":"<b>They disagree.</b> Which objection can you remove by changing the plan?"}
+["clA","clB","clC","clD"].forEach(i=>$(i).addEventListener("input",clash));
+
+const ME=["Name the problem","Get the facts","List who's affected","Find more options","Use the lenses","Choose, and test it","Look back"];
+stepper("meS",[{t:"<b>1. Name the problem.</b> The message makes children read, which is good. It works by making them afraid to lose something. Is that all right?"},{t:"<b>2. Get the facts.</b> How old are the children? Do they read more, or only open the app? What happens when a streak breaks? Write down what you don't know."},{t:"<b>3. List who's affected.</b> The children. Parents, at bedtime. Brothers and sisters. Teachers. The company, which needs people to come back."},{t:"<b>4. Find more options.</b> Not only \"send\" or \"don't send\". Drop the streak. Allow days off. Say \"Your book is waiting\". Let parents switch it on."},{t:"<b>5. Use the lenses.</b> Results: more reading, more worry. Duties: children can't agree to this the way adults can. Fairness: a child who shares a phone loses the streak through no fault of their own. Character: would a kind teacher say it? Care: what do children tell you?"},{t:"<b>6. Choose, and test it.</b> The choice: a friendly reminder, days off that don't count, off unless a parent turns it on. The test: would you be comfortable if a newspaper explained your choice, and your reasons, to every parent?"},{t:"<b>7. Look back.</b> Decide now when you'll check. After three months: do children still read? Do parents complain? Change it if you were wrong."}],(k,i)=>{$("meL").innerHTML=ME.map((m,j)=>`<div><b>${j+1}. ${m}</b><span class="muted">${j<i?"Done":j==i?"You're here":"Still to do"}</span></div>`).join("")});
+
+run("tr",[["\"Don't listen to Kim about privacy. Kim can't even fix the printer.\"",0,"Kim's printer skills have nothing to do with whether Kim is right about privacy."],["\"Every other app collects contacts, so we can, too.\"",2,"Many people can be wrong together. Being common doesn't make it right."],["\"Either we launch today without tests, or we never launch.\"",1,"You could launch next week, or launch a small part today."],["\"You want a cookie banner that's fair? So you want us to earn nothing at all!\"",3,"Nobody said that. The real request was much smaller."],["\"If we let users delete one post, soon they'll delete everything, and the site will be empty.\"",4,"Each step would need a reason. Without one, it's only a scary story."],["\"The person who reported the bug is just angry about their salary.\"",0,"Maybe so. The bug is either there or not. Look at the bug."]],["Attack the person","False choice","Everybody does it","Straw man","Slippery slope"],"Argument");
+SITE.boot(()=>{who();lens();clash()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

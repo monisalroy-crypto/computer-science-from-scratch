@@ -18,10 +18,12 @@ const PARTS=[
 /* file, title, one-line summary, what you do there, part */
 const TOPICS=[
  ["01-what-is-a-computer.html","What a computer is","The big picture: input, processing, memory, output.","Sort everyday things into input, processing, memory and output.","foundations"],
+ ["one-tap.html","One tap, all the way down","The whole course in one journey: from your finger to electricity, and back.","Zoom in through nine layers, then take one away and see what breaks.","foundations"],
  ["computational-thinking.html","Computational thinking","How to turn a messy problem into steps that a computer could follow.","Plan a party in pieces, guide a robot, trace a flowchart.","foundations"],
  ["binary-and-logic.html","Binary and logic","How computers count with 0 and 1, and how true-or-false rules become wiring and code.","Light bulbs to make numbers, and see one rule as a circuit, a gate and an if.","foundations"],
  ["maths-you-use.html","Math you actually use","Clock math, doubling, groups and one-way sums, all in pictures.","Turn a clock, sort friends into groups, and share a secret in public.","foundations"],
  ["counting-and-chance.html","Counting and chance","How to count choices without listing them, and put a number on luck.","Flip coins, meet the birthday surprise, and see what a positive test really means.","foundations"],
+ ["bell-curve.html","Random numbers and the bell curve","How luck adds up to a shape that you can count on.","Roll dice 500 times, buy 1,000 raffle tickets, and watch a bell appear.","foundations"],
  ["proof.html","Proof and discrete math","How to be certain that something is always true, not just usually.","Break a pattern, solve the four-card puzzle, and sieve out the primes.","foundations"],
  ["linear-algebra.html","Linear algebra","Vectors and matrices: the math behind 3D games, recommendations and AI.","Drag arrows, compare film tastes, and turn a house with four numbers.","foundations"],
  ["graph-theory.html","Graph theory","The math of connections: roads, friends, web links and networks.","Try to cross seven bridges, wire up villages cheaply, and fit exams into three days.","foundations"],
@@ -111,6 +113,7 @@ const TOPICS=[
  ["money.html","Computers in money","How banks, stock markets and blockchains work.","Keep the books, and try to falsify a blockchain.","world"],
  ["maps.html","Maps and location","How your phone knows where you are, and how digital maps work.","Find yourself with satellites, and shrink Greenland.","world"],
  ["21-society.html","Computers and society","Privacy, bias, copyright, accessibility and the planet.","Follow a day's data trail, pick cookie settings, see bias in a hiring model.","world"],
+ ["right-and-wrong.html","Thinking through right and wrong","What to do when an app can do something, but maybe shouldn't.","Look at a choice through five lenses, and catch arguments that trick you.","world"],
  ["project-expenses.html","Project: an expense tracker","A small, complete program that knows where the money went.","Write it in seven checked steps, then plan your own version.","projects"],
  ["project-database.html","Project: a tool library database","Design tables, rules and questions for neighbors who share tools.","Write real SQL in eight checked steps, and hand over a drill safely.","projects"],
  ["project-api.html","Project: build and protect an API","The part of a server that decides who gets what.","Write it in seven checked steps, then attack it yourself.","projects"],
@@ -127,7 +130,7 @@ const TOPICS=[
  ["database-theory.html","Database theory","The math that lets a database rearrange your question.","Build a query from three operations, find a key, and pick the cheapest plan.","optional"]
 ];
 /* about how many minutes each lesson takes, made by site-tools/minutes.js */
-const MINUTES={"01-what-is-a-computer.html":10,"05-media.html":25,"06-operating-systems.html":55,"07-algorithms.html":35,"08-programming.html":30,"09-data-structures.html":25,"10-programming-2.html":25,"11-json.html":25,"12-networks.html":25,"13-web.html":20,"14-databases.html":30,"15-cloud.html":25,"16-security.html":50,"17-software-dev.html":25,"18-data-analysis.html":35,"19-ai-ml.html":25,"20-big-ideas.html":25,"21-society.html":25,"advanced-sql.html":20,"analyzing-algorithms.html":20,"apps-talk.html":30,"arduino.html":20,"assembly.html":20,"attacks.html":25,"backend.html":25,"binary-and-logic.html":25,"building-with-ai.html":25,"calculus.html":20,"careful-machine-learning.html":20,"coding-setup.html":25,"computational-thinking.html":20,"containers.html":20,"counting-and-chance.html":25,"cryptography.html":20,"data-engineering.html":20,"data-structures-2.html":15,"database-design.html":15,"database-theory.html":15,"databases-at-scale.html":20,"debugging.html":20,"defending.html":20,"designing-for-people.html":20,"distributed-systems.html":20,"eigenvectors.html":20,"electricity.html":20,"electronics.html":20,"email-live.html":20,"games.html":25,"gates-to-cpu.html":40,"graph-theory.html":20,"graphics.html":20,"hard-problems.html":20,"health.html":25,"how-languages-work.html":20,"information-theory.html":25,"inside-the-box.html":20,"kinds-of-database.html":25,"language-models.html":20,"libraries.html":25,"linear-algebra.html":20,"linux.html":20,"looking-after.html":25,"machines-and-languages.html":15,"maps.html":25,"maths-you-use.html":20,"mobile-apps.html":20,"money.html":25,"more-graph-algorithms.html":15,"networks-in-depth.html":25,"neural-networks.html":15,"privacy.html":20,"problem-patterns.html":20,"processors.html":25,"program-memory.html":20,"programming-practice.html":90,"project-api.html":90,"project-database.html":90,"project-distributed.html":90,"project-expenses.html":90,"project-health-data.html":90,"project-model.html":90,"project-search.html":90,"proof.html":25,"proving.html":20,"quantum.html":20,"regex.html":15,"robots.html":25,"running-ai.html":25,"running-well.html":25,"search-engines.html":15,"secure-code.html":25,"signals.html":20,"simulation.html":20,"software-architecture.html":20,"statistics.html":20,"supercomputers.html":20,"system-design.html":20,"tap-pay.html":20,"tech-at-work.html":25,"terminal.html":25,"threads-and-locks.html":15,"training-models.html":20,"types-compilers-memory.html":20,"vpn-and-proxies.html":20,"ways-to-program.html":25,"who-can-do-what.html":20,"wireless.html":20,"working-in-tech.html":30};
+const MINUTES={"01-what-is-a-computer.html":10,"05-media.html":25,"06-operating-systems.html":55,"07-algorithms.html":35,"08-programming.html":30,"09-data-structures.html":25,"10-programming-2.html":25,"11-json.html":25,"12-networks.html":25,"13-web.html":20,"14-databases.html":30,"15-cloud.html":25,"16-security.html":50,"17-software-dev.html":25,"18-data-analysis.html":35,"19-ai-ml.html":25,"20-big-ideas.html":25,"21-society.html":25,"advanced-sql.html":20,"analyzing-algorithms.html":20,"apps-talk.html":30,"arduino.html":20,"assembly.html":20,"attacks.html":25,"backend.html":25,"bell-curve.html":25,"binary-and-logic.html":25,"building-with-ai.html":25,"calculus.html":20,"careful-machine-learning.html":20,"coding-setup.html":25,"computational-thinking.html":20,"containers.html":20,"counting-and-chance.html":25,"cryptography.html":20,"data-engineering.html":20,"data-structures-2.html":15,"database-design.html":15,"database-theory.html":15,"databases-at-scale.html":20,"debugging.html":20,"defending.html":20,"designing-for-people.html":20,"distributed-systems.html":20,"eigenvectors.html":20,"electricity.html":20,"electronics.html":20,"email-live.html":20,"games.html":25,"gates-to-cpu.html":40,"graph-theory.html":20,"graphics.html":20,"hard-problems.html":20,"health.html":25,"how-languages-work.html":20,"information-theory.html":25,"inside-the-box.html":20,"kinds-of-database.html":25,"language-models.html":20,"libraries.html":25,"linear-algebra.html":20,"linux.html":20,"looking-after.html":25,"machines-and-languages.html":15,"maps.html":25,"maths-you-use.html":20,"mobile-apps.html":20,"money.html":25,"more-graph-algorithms.html":15,"networks-in-depth.html":25,"neural-networks.html":15,"one-tap.html":10,"privacy.html":20,"problem-patterns.html":20,"processors.html":25,"program-memory.html":20,"programming-practice.html":90,"project-api.html":90,"project-database.html":90,"project-distributed.html":90,"project-expenses.html":90,"project-health-data.html":90,"project-model.html":90,"project-search.html":90,"proof.html":25,"proving.html":20,"quantum.html":20,"regex.html":15,"right-and-wrong.html":25,"robots.html":25,"running-ai.html":25,"running-well.html":25,"search-engines.html":15,"secure-code.html":25,"signals.html":20,"simulation.html":20,"software-architecture.html":20,"statistics.html":20,"supercomputers.html":20,"system-design.html":20,"tap-pay.html":20,"tech-at-work.html":25,"terminal.html":25,"threads-and-locks.html":15,"training-models.html":20,"types-compilers-memory.html":20,"vpn-and-proxies.html":20,"ways-to-program.html":25,"who-can-do-what.html":20,"wireless.html":20,"working-in-tech.html":30};
 /* Suggestions on the home page. Nothing depends on them: every lesson can be opened at any time. */
 const ROUTES=[
  {key:"start",name:"The basics",why:"Five short lessons with ideas that many other lessons use.",files:["01-what-is-a-computer.html","binary-and-logic.html","computational-thinking.html","08-programming.html","12-networks.html"]},
@@ -153,7 +156,7 @@ const PRINTS={"01-what-is-a-computer.html":["1805438186"],
  "11-json.html":["2044697323","-2128549159"],
  "12-networks.html":["-2103124502","1969809940"],
  "13-web.html":["1432921259","759329055"],
- "14-databases.html":["-1188593466"],
+ "14-databases.html":["-1573528350"],
  "15-cloud.html":["-1522916541"],
  "16-security.html":["1187208452","-1956877759"],
  "17-software-dev.html":["180414675","846807897"],
@@ -168,6 +171,7 @@ const PRINTS={"01-what-is-a-computer.html":["1805438186"],
  "assembly.html":["1689210722"],
  "attacks.html":["1840996877","-142411207"],
  "backend.html":["-770743233","1646537409"],
+ "bell-curve.html":["-231580146"],
  "binary-and-logic.html":["385394131","1785416425"],
  "building-with-ai.html":["-1685731173","55472310"],
  "calculus.html":["-464730753"],
@@ -213,6 +217,7 @@ const PRINTS={"01-what-is-a-computer.html":["1805438186"],
  "more-graph-algorithms.html":["1676945952"],
  "networks-in-depth.html":["-677090572","-163358925"],
  "neural-networks.html":["-1053158408","-826883976"],
+ "one-tap.html":["-404867199"],
  "privacy.html":["-921832123","-593490082"],
  "problem-patterns.html":["289091961","254436970"],
  "processors.html":["1066500265","-2123610950"],
@@ -229,6 +234,7 @@ const PRINTS={"01-what-is-a-computer.html":["1805438186"],
  "proving.html":["1700599111","-51395417"],
  "quantum.html":["1428067015"],
  "regex.html":["1783545401","24406964"],
+ "right-and-wrong.html":["-1554723414"],
  "robots.html":["100631084","1504444020"],
  "running-ai.html":["1765744869","1076945865"],
  "running-well.html":["-1495714509","109619517"],

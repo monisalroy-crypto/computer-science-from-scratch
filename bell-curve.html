@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random numbers and the bell curve</title>
+<meta name="claude:search" content="Part of a beginner computer science course: numbers that depend on luck, what they come to in the long run, and how much they jump around. You add up dice until a bell curve appears, read one with sliders, find out why averages settle down, see when the bell is wrong, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.panel svg{width:100%;height:auto;display:block}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin-top:10px}.key i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:1px solid var(--edge)}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="foundations">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Random numbers and the bell curve</h1>
+<p>Nobody can tell you what the next die will show. But add up ten dice, a thousand times, and anyone can draw the picture you'll get.</p>
+<p>That's the surprising thing about luck: one result is a mystery, and many results together follow a shape. This lesson builds on <a class="term" href="#words" data-g="prob">probability</a> from <a href="counting-and-chance.html">Counting and chance</a>.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#rv">A number from luck</a><a href="#ev">The long-run average</a><a href="#spread">How much it jumps around</a><a href="#add">Adding luck to luck</a><a href="#bell">Where the bell comes from</a><a href="#read">Reading a bell curve</a><a href="#settle">Why averages settle</a><a href="#wrong">When the bell is wrong</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="rv"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>A number that depends on luck</h2>
+<div class="two">
+<div>
+<p>Roll two dice and add them up. The total is a number, but you don't know it until the dice stop. A number like that is called a <a class="term" href="#words" data-g="rv">random variable</a>.</p>
+<p>You can't know the next total. You <b>can</b> list every total that's possible, with the chance of each. That list is the <a class="term" href="#words" data-g="dist">distribution</a>. Drawn as bars, it shows you the whole situation at once.</p>
+<div class="row" id="rvB"></div>
+<div class="row"><button type="button" class="primary" id="rvD">Try it 500 times</button></div>
+</div>
+<div class="panel"><svg id="rvS" viewBox="0 0 340 200" role="img"></svg><div class="key"><span><i style="background:var(--fill)"></i>What theory says</span><span><i style="background:var(--hi)"></i>What happened</span></div><p class="msg" id="rvM" aria-live="polite" style="margin:10px 0 0"></p></div>
+</div>
+<div class="note" style="margin-top:20px"><b>The bars always add up to 100%.</b> Something has to happen, and the list holds everything that can.</div>
+</div></section>
+
+<section class="band" id="ev"><div class="in">
+<h2>What it comes to in the long run</h2>
+<div class="two">
+<div>
+<p>A raffle ticket costs $2. Is it a good deal? One ticket can't tell you, because you either win or you don't. Ask what a ticket brings in <b>on average, over a great many tickets</b>. That's the <a class="term" href="#words" data-g="ev">expected value</a>.</p>
+<p>To find it, multiply each result by its chance, and add everything up.</p>
+<div class="ctl"><label>Prize: <span id="evAV"></span><input type="range" id="evA" min="5" max="100" step="5" value="20"></label><label>Chance of winning: <span id="evBV"></span><input type="range" id="evB" min="1" max="30" value="5"></label></div>
+<div class="row" style="margin-top:12px"><button type="button" class="primary" id="evR">Buy 1,000 tickets</button></div>
+</div>
+<div class="panel"><p class="msg" id="evM" aria-live="polite" style="margin-top:0"></p><p class="msg" id="evT" role="status"></p></div>
+</div>
+<div class="note" style="margin-top:20px"><b>"Expected" doesn't mean "likely".</b> The expected value of one die is 3.5, and no die ever shows 3.5. It's the average of many rolls, not a guess about the next one.</div>
+</div></section>
+
+<section class="band pale" id="spread"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Same average, very different ride</h2>
+<div class="two">
+<div>
+<p>Three games all have an expected value of $0. Would you be happy to play any of them?</p>
+<div class="row" id="vaB"></div>
+<p>The average hides the risk. So we also measure how far the results usually land from the average. Square each distance, multiply by its chance, and add up. That's the <a class="term" href="#words" data-g="var">variance</a>. Its square root is the <a class="term" href="#words" data-g="sd">standard deviation</a>, which is back in dollars and easier to picture.</p>
+<p class="muted">Why square? Without it, the wins and the losses would cancel out to 0.</p>
+</div>
+<div class="panel"><div id="vaT"></div><p class="msg" id="vaM" aria-live="polite" style="margin:12px 0 0"></p></div>
+</div>
+</div></section>
+
+<section class="band" id="add"><div class="in">
+<h2>What happens when you add two of them</h2>
+<div class="two">
+<div>
+<p>Averages are easy. One die averages 3.5, so two dice average 7. <b>Averages always add up</b>, whatever the dice do to each other.</p>
+<p>The spread is different. It depends on whether the two are <a class="term" href="#words" data-g="indep">independent</a>, which means that one tells you nothing about the other. Choose how the second die behaves.</p>
+<div class="row" id="adB"></div>
+</div>
+<div class="panel"><svg id="adS" viewBox="0 0 340 200" role="img"></svg><p class="msg" id="adM" aria-live="polite" style="margin:10px 0 0"></p></div>
+</div>
+<div class="note" style="margin-top:20px"><b>This matters for real computers.</b> Two servers in different buildings mostly fail at different times. Two servers on the same power cable fail together, so the second one is little help. See <a href="system-design.html">System design</a>.</div>
+</div></section>
+
+<section class="band pale" id="bell"><div class="in">
+<h2>Where the bell comes from</h2>
+<div class="two">
+<div>
+<p>Add up one thing after another, each with its own bit of luck. Middle totals can be made in many ways, and extreme totals in only a few. So the results pile up in the middle.</p>
+<p>Choose what to add up, then move the slider.</p>
+<div class="row" id="ceB"></div>
+<div class="ctl"><label>How many to add: <span id="ceV"></span><input type="range" id="ceN" min="1" max="40" value="1"></label></div>
+</div>
+<div class="panel"><svg id="ceS" viewBox="0 0 340 200" role="img"></svg><div class="key"><span><i style="background:var(--fill)"></i>Exact chances</span><span><i style="background:var(--hi)"></i>Bell curve</span></div><p class="msg" id="ceM" aria-live="polite" style="margin:10px 0 0"></p></div>
+</div>
+<p style="margin-top:18px">The smooth shape is called the <a class="term" href="#words" data-g="norm">normal distribution</a>, or the bell curve. The rule that sums turn into it is the <a class="term" href="#words" data-g="clt">central limit theorem</a>. It works for almost any starting shape, as long as you add <b>enough</b> pieces, the pieces are <b>independent</b>, and no single piece can be so huge that it decides the total.</p>
+<p>That's why the bell turns up in measuring errors, in noise in electronics, and in the results of <a href="statistics.html">polls and A/B tests</a>. Each one is many small effects added together.</p>
+</div></section>
+
+<section class="band" id="read"><div class="in">
+<h2>How to read a bell curve</h2>
+<div class="two">
+<div>
+<p>Two numbers describe the whole curve. The <b>average</b> says where the middle is. The <b>standard deviation</b> says how wide it is.</p>
+<p>Say a phone's battery lasts 10 hours on average, and the results follow a bell curve. Move the sliders to see what share of phones runs out before a certain hour.</p>
+<div class="ctl"><label>Standard deviation: <span id="reAV"></span><input type="range" id="reA" min="5" max="25" value="10"></label><label>Runs out before: <span id="reBV"></span><input type="range" id="reB" min="50" max="150" step="5" value="90"></label></div>
+</div>
+<div class="panel"><svg id="reS" viewBox="0 0 340 200" role="img"></svg><p class="msg" id="reM" aria-live="polite" style="margin:10px 0 0"></p></div>
+</div>
+<table class="stack" style="margin-top:22px"><thead><tr><th>Distance from the average</th><th>Share of results inside</th><th>For a battery of 10 hours, give or take 1</th></tr></thead><tbody>
+<tr><td>1 standard deviation</td><td>About 68%</td><td>9 to 11 hours</td></tr>
+<tr><td>2 standard deviations</td><td>About 95%</td><td>8 to 12 hours</td></tr>
+<tr><td>3 standard deviations</td><td>About 99.7%</td><td>7 to 13 hours</td></tr>
+</tbody></table>
+<p style="margin-top:18px"><b>Check it in Python.</b> <code>random.gauss(10, 1)</code> gives one number from a bell curve with average 10 and standard deviation 1. Change the numbers and run it again.</p>
+<div id="pyE"></div>
+<div class="note" style="margin-top:20px"><b>One exact value has a chance of 0.</b> A battery can last 10 hours, 10.01 or 10.0137. There's no end to the possible values, so no single one gets a share. That's why you ask about a <b>range</b>, such as "between 9 and 11". The chance is the area under that part of the curve.</div>
+</div></section>
+
+<section class="band pale" id="settle"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Why averages settle down</h2>
+<div class="two">
+<div>
+<p>Flip a coin many times, and the share of heads closes in on 50%. That's the <a class="term" href="#words" data-g="lln">law of large numbers</a>. Now you have the pieces to see why it's true.</p>
+<ol>
+<li>Call the variance of one result <b>V</b>.</li>
+<li>Add up <b>n</b> independent results. Their variances add up, so the total has variance n × V.</li>
+<li>Divide by n to get the average. The variance is made of squares, so it shrinks by n × n. That leaves <b>V ÷ n</b>.</li>
+<li>Take the square root: the standard deviation of the average is the old one divided by <b>√n</b>.</li>
+</ol>
+<p>As n grows, that spread closes in on 0. There's no room left for the average to be far away.</p>
+<div class="ctl"><label>Dice in each average: <span id="seV"></span><input type="range" id="seN" min="0" max="6" value="0"></label></div>
+</div>
+<div class="panel"><svg id="seS" viewBox="0 0 340 200" role="img"></svg><p class="msg" id="seM" aria-live="polite" style="margin:10px 0 0"></p></div>
+</div>
+<div class="note" style="margin-top:20px"><b>Four times the work for half the error.</b> Because of the square root, 4 times as many samples only halve the spread, and 100 times as many make it 10 times smaller. That's the price of every poll, every A/B test and every <a href="simulation.html">simulation</a> that uses random numbers.</div>
+</div></section>
+
+<section class="band" id="wrong"><div class="in">
+<h2>When the bell is the wrong picture</h2>
+<div class="two">
+<div>
+<p>Heights follow a bell quite well. Nobody is ten times as tall as average. File sizes don't: most are small, and a few are enormous. A shape like that has a <a class="term" href="#words" data-g="tail">heavy tail</a>.</p>
+<p>Draw 1,000 of each. Both have the same middle value, 100. See how much of the total comes from the ten largest.</p>
+<div class="row" id="wrB"></div>
+<div class="row"><button type="button" class="primary" id="wrD">Draw 1,000 again</button></div>
+</div>
+<div class="panel"><svg id="wrS" viewBox="0 0 340 200" role="img"></svg><p class="msg" id="wrM" aria-live="polite" style="margin:10px 0 0"></p></div>
+</div>
+<p style="margin-top:18px">With a heavy tail, one new value can move the average a lot, so it settles very slowly or not at all. Someone who assumes a bell will say that a huge value is "impossible", and then it happens.</p>
+<div class="cards">
+<div class="card"><h3>Computers are full of them</h3><p>File sizes on the web and the time some requests take often have heavy tails. So engineers look at the <a href="statistics.html">slowest 1%</a>, not only at the average.</p></div>
+<div class="card"><h3>Other shapes exist</h3><p>Rare events in a fixed time, such as crashes in a week, often fit a shape called the Poisson distribution. Waiting times have their own shapes, too.</p></div>
+<div class="card"><h3>Look before you assume</h3><p>Draw the data first. If it leans to one side or has a long tail, the 68% rule doesn't hold.</p></div>
+</div>
+<h3 style="margin-top:28px">Where you'll meet these ideas again</h3>
+<div class="cards">
+<div class="card"><h3>Hashing</h3><p>The expected number of items in each drawer tells you how fast a lookup is. See <a href="09-data-structures.html">Data structures</a>.</p></div>
+<div class="card"><h3>AI</h3><p>A language model gives a distribution over the next piece of text, then picks from it. See <a href="language-models.html">How chatbots work</a>.</p></div>
+<div class="card"><h3>Noise</h3><p>Averaging many measurements removes noise at the rate of √n. See <a href="signals.html">Signal processing</a>.</p></div>
+</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>68%, 95% and 99.7% lie within 1, 2 and 3 standard deviations.<span><a href="https://itl.nist.gov/div898/handbook/pmc/section5/pmc51.htm">Critical values and p values</a>, NIST/SEMATECH e-Handbook of Statistical Methods.</span></li><li>Sums of many independent draws are close to a bell curve, and averages settle down.<span><a href="https://rafalab.dfci.harvard.edu/dsbook-part-2/prob/random-variables-sampling-models-clt.html">Foundations of statistical inference</a>, Rafael Irizarry, Introduction to Data Science.</span></li><li>Variances add up when the random variables are independent.<span><a href="https://stats.libretexts.org/Bookshelves/Introductory_Statistics/OpenIntro_Statistics_(Diez_et_al)./02:_Probability/2.05:_Random_Variables">Random Variables</a>, OpenIntro Statistics.</span></li><li>File sizes on the web have a heavy tail.<span><a href="https://www.cs.bu.edu/fac/crovella/paper-archive/self-sim/paper.html">Explaining World Wide Web Traffic Self-Similarity</a>, Mark Crovella and Azer Bestavros, Boston University.</span></li><li>random.gauss takes an average and a standard deviation.<span><a href="https://docs.python.org/3/library/random.html">random: Generate pseudo-random numbers</a>, Python documentation.</span></li></ul>
+<div class="srckeep"><p class="src">The demos on this page work out their numbers as you use them. The prices, prizes and battery times are made up.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"bell-curve.html",
+gl:[
+["prob","Probability","A number from 0 to 1 that says how likely something is.","A 70% chance of rain.","Heads on a fair coin is 0.5"],
+["rv","Random variable","A number that depends on luck. You know what it could be, but not what it will be.","How many people will be in line at the store.","The total of two dice"],
+["dist","Distribution","Every possible value, with the chance of each.","A menu that also says how often each dish is ordered.","One die: six values, 1 in 6 each"],
+["ev","Expected value","The average over a great many tries.","What a raffle ticket brings in, if you bought thousands.","3.5 for one die"],
+["var","Variance","The average squared distance from the expected value.","How wild the ride is, measured in squares.","For one die, about 2.9"],
+["sd","Standard deviation","The square root of the variance: a typical distance from the average.","How far off a friend's \"I'll be there at 8\" usually is.","For one die, about 1.7"],
+["indep","Independent","One result tells you nothing about the other.","Two coins flipped in different rooms.","Two fair dice"],
+["norm","Normal distribution","The bell curve: most results near the middle, fewer and fewer far away, the same on both sides.","A pile of sand poured on one spot.","Measuring errors, heights of adults of one sex"],
+["clt","Central limit theorem","The rule that the sum of many independent pieces looks like a bell curve.","Many small pushes, left and right, mostly cancel out.","The total of 40 dice"],
+["lln","Law of large numbers","The average of many independent tries closes in on the expected value.","One spoonful can fool you. A whole pot can't.","The share of heads after 10,000 flips"],
+["tail","Heavy tail","A shape where rare values can be enormous.","One bestseller that sells more than a thousand other books.","File sizes"]
+],
+quiz:[
+["What is a random variable?",["A number that a programmer forgot to set","A number that depends on luck","Any number that changes during a program","A number that nobody can describe"],1,"You don't know its value in advance, but you can list the possible values and their chances."],
+["A ticket wins $10 with a chance of 1 in 5, and otherwise nothing. What is it worth on average?",["$10","$5","$2","$0"],2,"10 × 1/5 + 0 × 4/5 = 2."],
+["The expected value of a die is 3.5. What does that mean?",["The next roll is probably 3 or 4","The average of many rolls is close to 3.5","3.5 is the most common result","The die is unfair"],1,"It describes many rolls together. All six sides stay equally likely each time."],
+["Two games have the same expected value. Game B has a larger standard deviation. What's different?",["B pays more in the long run","B's results are further apart","B is unfair","Nothing"],1,"The standard deviation measures how far results usually land from the average."],
+["When can you simply add up the variances of two random variables?",["Always","When they're independent","When both are dice","Never"],1,"If they move together, the spread grows more. If they move against each other, it grows less. Averages always add up."],
+["What does the central limit theorem say?",["Every set of data is a bell curve","The sum of many independent pieces looks like a bell curve","Luck evens out on the next try","The middle value is always right"],1,"It's about sums and averages of many pieces, not about every list of numbers."],
+["Batteries follow a bell curve: 10 hours on average, with a standard deviation of 1 hour. About how many last between 8 and 12 hours?",["50%","68%","95%","100%"],2,"8 and 12 are two standard deviations away from the average."],
+["You want half as much error in a poll. How many people do you ask?",["The same number, more carefully","Twice as many","Four times as many","Half as many"],2,"The spread of an average shrinks with the square root of the number asked."],
+["Why is a bell curve a bad picture of file sizes?",["Files have no average size","A few files are enormous","File sizes are secret","All files have the same size"],1,"File sizes have a heavy tail, so giants turn up far more often than a bell curve would allow."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,esc}=SITE,F=n=>n.toLocaleString("en-US"),pc=(x,d=1)=>(x*100).toFixed(d)+"%",mny=x=>(x<0?"−":"")+"$"+Math.abs(x).toFixed(2);
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+const T=(x,y,t,a="middle")=>`<text x="${x}" y="${y}" font-size="14" text-anchor="${a}" fill="currentColor">${t}</text>`;
+const num=x=>String(Math.round(x*100)/100);
+/* a distribution is a list of [value, chance] with values one step apart */
+const conv=(p,q)=>{const o=Array(p.length+q.length-1).fill(0);p.forEach((a,i)=>q.forEach((b,j)=>o[i+j]+=a*b));return o};
+const stats=(p,from)=>{let m=0,v=0;p.forEach((a,i)=>m+=a*(from+i));p.forEach((a,i)=>v+=a*(from+i-m)**2);return [m,v]};
+/* bars: p = chances, from = first value, seen = shares that happened, curve = [mean, sd] */
+function bars(id,p,from,{seen,curve,lo=0,hi=p.length-1,say}={}){const n=hi-lo+1,w=316/n,top=Math.max(...p,...(seen||[0]),curve?1/(curve[1]*Math.sqrt(2*Math.PI)):0),H=v=>v/top*150;let h="";
+ for(let i=lo;i<=hi;i++){const x=12+(i-lo)*w;h+=`<rect x="${(x+w*.08).toFixed(1)}" y="${(170-H(p[i])).toFixed(1)}" width="${(w*.84).toFixed(1)}" height="${H(p[i]).toFixed(1)}" fill="var(--fill)"/>`;if(seen)h+=`<rect x="${(x+w*.32).toFixed(1)}" y="${(170-H(seen[i])).toFixed(1)}" width="${(w*.36).toFixed(1)}" height="${H(seen[i]).toFixed(1)}" fill="var(--hi)" stroke="#15161c"/>`}
+ if(curve){let d="";for(let k=0;k<=120;k++){const x=lo+from-.5+k/120*n,y=Math.exp(-((x-curve[0])**2)/(2*curve[1]**2))/(curve[1]*Math.sqrt(2*Math.PI));d+=(k?"L":"M")+(12+k/120*316).toFixed(1)+" "+(170-H(y)).toFixed(1)}h+=`<path d="${d}" fill="none" stroke="#15161c" stroke-width="6"/><path d="${d}" fill="none" stroke="var(--hi)" stroke-width="3"/>`}
+ h+=`<path d="M12 170H328" stroke="currentColor"/>`;const step=Math.max(1,Math.ceil(n/11));for(let i=lo;i<=hi;i+=step)h+=T((12+(i-lo+.5)*w).toFixed(1),190,from+i);
+ $(id).innerHTML=h;$(id).setAttribute("aria-label",say)}
+
+/* random variables */
+const D6=Array(6).fill(1/6),C1=[.5,.5],pow=(p,n)=>{let o=[1];for(let i=0;i<n;i++)o=conv(o,p);return o};
+const RV=[["One die",D6,1,()=>1+Math.floor(Math.random()*6),"All six bars are the same height, because each side is equally likely."],["Total of two dice",conv(D6,D6),2,()=>2+Math.floor(Math.random()*6)+Math.floor(Math.random()*6),"7 has the tallest bar. It can be made in six ways, and 2 or 12 in only one."],["Heads in 10 flips",pow(C1,10),0,()=>{let c=0;for(let i=0;i<10;i++)c+=Math.random()<.5;return c},"5 heads is the most likely result, but it still happens only about 1 time in 4."]];
+let rv=1,seen=null;
+function rvShow(){const [n,p,f,,t]=RV[rv];on("rvB",rv);bars("rvS",p,f,{seen,say:`${n}: chances from ${f} to ${f+p.length-1}. The most likely has a chance of ${pc(Math.max(...p))}.`});$("rvM").innerHTML=seen?`After 500 tries, the yellow bars are close to the blue ones, but not the same. ${rv==1?`A total of 7 came up <b>${Math.round(seen[5]*500)}</b> times. Theory says about 83.`:"Try again, and they'll differ in another way."}`:t}
+btns("rvB",RV.map(r=>r[0]),i=>{rv=i;seen=null;rvShow()});
+$("rvD").addEventListener("click",()=>{const [,p,f,go]=RV[rv];seen=p.map(()=>0);for(let i=0;i<500;i++)seen[go()-f]+=1/500;rvShow()});
+
+/* raffle */
+function raffle(){const a=+$("evA").value,b=+$("evB").value/100,e=a*b;$("evAV").textContent="$"+a;$("evBV").textContent=Math.round(b*100)+"%";$("evT").textContent="";
+ $("evM").innerHTML=`$${a} × ${b.toFixed(2)} + $0 × ${(1-b).toFixed(2)} = <b>${mny(e)}</b><br>A ticket brings in ${mny(e)} on average, and it costs $2. ${Math.abs(e-2)<.005?"In the long run, you come out even.":e<2?`In the long run, you lose <b>${mny(2-e)}</b> on each ticket.`:`In the long run, you gain <b>${mny(e-2)}</b> on each ticket. The organizer won't do this for long.`}`}
+["evA","evB"].forEach(i=>$(i).addEventListener("input",raffle));
+$("evR").addEventListener("click",()=>{const a=+$("evA").value,b=+$("evB").value/100;let w=0;for(let i=0;i<1000;i++)w+=Math.random()<b;const r=w*a;$("evT").innerHTML=`You won <b>${F(w)}</b> times and got $${F(r)}. That's <b>${mny(r/1000)}</b> for each ticket. The sum above says ${mny(a*b)}.`});
+
+/* three games */
+const GA=[["Win or lose $1",[[1,.5],[-1,.5]]],["Win or lose $100",[[100,.5],[-100,.5]]],["Win $99, but rarely",[[99,.01],[-1,.99]]]];
+function game(i){on("vaB",i);const g=GA[i][1];let v=0;$("vaT").innerHTML=`<table class="stack"><thead><tr><th>Result</th><th>Chance</th><th>Distance from $0, squared</th><th>Squared × chance</th></tr></thead><tbody>`+g.map(([x,p])=>{v+=x*x*p;return `<tr><td data-l="Result">${x<0?"−":"+"}$${Math.abs(x)}</td><td data-l="Chance">${pc(p,0)}</td><td data-l="Distance from $0, squared">${F(x*x)}</td><td data-l="Squared × chance">${num(x*x*p)}</td></tr>`}).join("")+`</tbody></table>`;
+ $("vaM").innerHTML=`Variance: <b>${num(v)}</b>. Standard deviation: √${num(v)} = <b>$${Math.sqrt(v).toFixed(2)}</b>. ${["Calm. You win or lose a dollar each time.","The same average, with a hundred times the risk.","You lose a dollar 99 times out of 100. The one big win pays for all of it, on average."][i]}`}
+btns("vaB",GA.map(g=>g[0]),game);
+
+/* two dice together */
+const AD=[["Rolls on its own",conv(D6,D6),"The two are independent, so the variances add up: 2.92 + 2.92 = <b>5.83</b>. High and low often cancel out."],["Copies the first die",Array.from({length:11},(_,i)=>i%2?0:1/6),"The average is still 7, but nothing cancels out any more. The variance is <b>11.67</b>, twice as much."],["Shows the opposite side",Array.from({length:11},(_,i)=>i==5?1:0),"Opposite sides of a die add up to 7, so the total is always 7. The average hasn't changed, and the variance is <b>0</b>."]];
+function addup(i){on("adB",i);bars("adS",AD[i][1],2,{say:`Totals from 2 to 12 when the second die ${AD[i][0].toLowerCase()}. The average is 7.`});$("adM").innerHTML=`Average: <b>7</b>. ${AD[i][2]}`}
+btns("adB",AD.map(a=>a[0]),addup);
+
+/* sums turn into a bell */
+const CE=[["Fair dice",D6,1],["Dice that mostly show 1",[.75,.05,.05,.05,.05,.05],1],["Coins (heads = 1)",C1,0]];let ce=0;
+function bell(){const n=+$("ceN").value,[,p,f]=CE[ce];on("ceB",ce);const q=pow(p,n),[m,v]=stats(q,f*n),s=Math.sqrt(v);let lo=0,hi=q.length-1;while(hi-lo>12&&q[lo]<2e-4)lo++;while(hi-lo>12&&q[hi]<2e-4)hi--;
+ let gap=0,a=0;const N=x=>.5*(1+erf(x/Math.SQRT2));q.forEach((c,i)=>{a+=c;gap=Math.max(gap,Math.abs(a-N((f*n+i+.5-m)/s)))});
+ $("ceV").textContent=n;bars("ceS",q,f*n,{curve:[m,s],lo,hi,say:`Chances for the total of ${n}. The average is ${num(m)} and the standard deviation is ${num(s)}.`});
+ $("ceM").innerHTML=`Average <b>${num(m)}</b>, standard deviation <b>${num(s)}</b>. ${gap>.08?"This doesn't look like a bell yet.":gap>.02?"The bell is starting to show.":"The bars and the bell curve are hard to tell apart."}${ce==1&&gap>.02?" A lopsided start needs more pieces.":""}`}
+/* error function, good to about 1 part in 10 million */
+function erf(x){const t=1/(1+.5*Math.abs(x)),y=1-t*Math.exp(-x*x-1.26551223+t*(1.00002368+t*(.37409196+t*(.09678418+t*(-.18628806+t*(.27886807+t*(-1.13520398+t*(1.48851587+t*(-.82215223+t*.17087277)))))))));return x<0?-y:y}
+btns("ceB",CE.map(c=>c[0]),i=>{ce=i;bell()});$("ceN").addEventListener("input",bell);
+
+/* reading a bell curve: hours from 4 to 16 */
+function read(){const s=+$("reA").value/10,c=+$("reB").value/10,X=h=>12+(h-4)/12*316,Y=h=>170-150*Math.exp(-((h-10)**2)/(2*s*s));let d="",a="";for(let k=0;k<=160;k++){const h=4+k/160*12;d+=(k?"L":"M")+X(h).toFixed(1)+" "+Y(h).toFixed(1);if(h<=c)a+="L"+X(h).toFixed(1)+" "+Y(h).toFixed(1)}
+ const z=(c-10)/s,p=.5*(1+erf(z/Math.SQRT2)),say=p<.0005?"fewer than 0.1%":p>.9995?"more than 99.9%":pc(p);$("reAV").textContent=s.toFixed(1)+" hours";$("reBV").textContent=c+" hours";
+ $("reS").innerHTML=`<path d="M12 170${a}L${X(c).toFixed(1)} 170Z" fill="var(--hi)"/><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="3"/><path d="M12 170H328M${X(c).toFixed(1)} 170V20" stroke="currentColor"/>`+[4,6,8,10,12,14,16].map(h=>T(X(h),190,h)).join("");$("reS").setAttribute("aria-label",`Bell curve around 10 hours. ${say} of it lies before ${c} hours.`);
+ $("reM").innerHTML=`<b>${say[0].toUpperCase()+say.slice(1)}</b> of the phones run out before ${c} hours. ${z==0?"That's the average, so half are on each side.":`${c} hours is <b>${num(Math.abs(z))}</b> standard deviation${Math.abs(z)==1?"":"s"} ${z<0?"below":"above"} the average.`}`}
+["reA","reB"].forEach(i=>$(i).addEventListener("input",read));
+PY.mount($("pyE"),{rows:12,code:`import random
+
+average = 10
+spread = 1
+inside = 0
+
+for i in range(2000):
+    hours = random.gauss(average, spread)
+    if average - spread < hours < average + spread:
+        inside = inside + 1
+
+print(inside / 2000 * 100, "% are within 1 standard deviation")`});
+
+/* averages of n dice */
+function settle(){const n=4**+$("seN").value,s=Math.sqrt(35/12/n),X=v=>12+(v-1)/5*316;$("seV").textContent=F(n);let h="";
+ if(n<=16){const q=pow(D6,n),top=Math.max(...q),w=316/(5*n+1);q.forEach((p,i)=>{const H=p/top*150;h+=`<rect x="${(12+i*w).toFixed(2)}" y="${(170-H).toFixed(1)}" width="${(w*.9).toFixed(2)}" height="${H.toFixed(1)}" fill="var(--fill)"/>`})}
+ else{let d="M12 170";for(let k=0;k<=1000;k++){const v=1+k/200;d+="L"+X(v).toFixed(1)+" "+(170-150*Math.exp(-((v-3.5)**2)/(2*s*s))).toFixed(1)}h+=`<path d="${d}L328 170Z" fill="var(--fill)"/>`}
+ $("seS").innerHTML=h+`<path d="M12 170H328" stroke="currentColor"/>`+[1,2,3,4,5,6].map(v=>T(n<=16?12+(v-1)*n*316/(5*n+1)+158/(5*n+1):X(v),190,v)).join("");$("seS").setAttribute("aria-label",`The average of ${n} dice. Its standard deviation is ${s.toFixed(3)}.`);
+ $("seM").innerHTML=`1.71 ÷ √${F(n)} = <b>${s.toFixed(3)}</b>. ${n==1?"One die can be anything from 1 to 6.":`The average of ${F(n)} dice lands within ${s.toFixed(2)} of 3.5 about two times out of three.`}`}
+$("seN").addEventListener("input",settle);
+
+/* bell against heavy tail, both with middle value 100 */
+let wr=1,W=[];const WR=[["Bell curve",()=>{const u=1-Math.random();return Math.max(1,100+15*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*Math.random()))}],["Heavy tail",()=>50/(1-Math.random())]];
+function draw(){W=Array.from({length:1000},WR[wr][1]).sort((a,b)=>b-a);tail()}
+function tail(){on("wrB",wr);const sum=W.reduce((a,b)=>a+b,0),ten=W.slice(0,10).reduce((a,b)=>a+b,0),av=sum/1000,b=Array(16).fill(0);W.forEach(x=>b[Math.min(15,Math.floor(x/20))]++);const top=Math.max(...b);let h="";b.forEach((c,i)=>{const H=c/top*140;h+=`<rect x="${12+i*19.7+1}" y="${170-H}" width="17.7" height="${H}" fill="${i==15?"var(--hi)":"var(--fill)"}"${i==15?' stroke="currentColor"':""}/>`});
+ $("wrS").innerHTML=h+`<path d="M12 170H328" stroke="currentColor"/>`+T(12,190,"0","start")+T(110.5,190,"100")+T(209,190,"200")+T(328,190,"300 or more","end");$("wrS").setAttribute("aria-label",`1,000 values. ${b[15]} of them are 300 or more. The largest is ${F(Math.round(W[0]))}.`);
+ $("wrM").innerHTML=`The largest is <b>${F(Math.round(W[0]))}</b>, and the average is ${F(Math.round(av))}. The ten largest values make up <b>${pc(ten/sum,0)}</b> of the total. ${wr?`${b[15]} values are 300 or more. Draw again, and the average jumps.`:"No value is far away from the rest. Draw again, and the average hardly moves."}`}
+btns("wrB",WR.map(w=>w[0]),i=>{wr=i;draw()});$("wrD").addEventListener("click",draw);
+SITE.boot(()=>{rvShow();raffle();game(0);addup(0);bell();read();settle();draw()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

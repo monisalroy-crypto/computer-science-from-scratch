@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One tap, all the way down</title>
+<meta name="claude:search" content="Part of a beginner computer science course: the whole course in one journey. You tap Tomorrow in a weather app and follow the question down through the app, the internet, a server, a database, the operating system, the processor, a transistor and electricity, then follow the answer back up to the screen. Every stop opens the lesson that explains it. You can also take one layer away and see what would happen, then take a short quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* the journey: a list of stops, a picture, and what happens there */
+.trip{margin-top:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 210px;gap:16px clamp(16px,2.4vw,32px);align-items:start}
+.stops{display:grid;gap:4px;justify-items:center;margin:0;padding:0;list-style:none}
+.stops li{margin:0;width:var(--w)}
+.stops button{width:100%;min-height:44px;padding:8px 12px;display:flex;gap:10px;align-items:center;text-align:left;font-size:15px}
+.stops button i{font-style:normal;flex:none;width:14px;height:14px;border-radius:4px;background:var(--dot)}
+.stage .stops button.on,.stage .stops button.on:hover:not(:disabled){color-scheme:light;background:var(--g);color:#15161c}
+.stops button.on i{background:#15161c}
+.view{position:relative;overflow:hidden;border-radius:16px;aspect-ratio:4/3;color-scheme:light}
+.view .lay{position:absolute;inset:0;background:var(--g)}
+.view .lay svg{width:100%;height:100%;display:block}
+.view .lay.inn{animation:tapIn .5s ease-out both}
+.view .lay.out{animation:tapOut .5s ease-in both}
+@keyframes tapIn{from{transform:scale(var(--a));opacity:0}}
+@keyframes tapOut{to{transform:scale(var(--b));opacity:0}}
+.view text{fill:#15161c;font:600 17px var(--body)}
+.view .m{font:600 15px var(--mono)}
+.view .h{font:700 24px var(--display)}
+.view .b{font:700 60px var(--display)}
+.view .c{text-anchor:middle}
+.view .w{fill:#fff;stroke:#15161c;stroke-width:2}
+.view .l{fill:none;stroke:#15161c;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.view .y{fill:#ffcc00;stroke:#15161c;stroke-width:2.5}
+.view .k{fill:#15161c}
+.view .kt{fill:#fff}
+.view .move{animation:tapMove 1s .35s ease-out both}
+@keyframes tapMove{from{transform:translate(var(--x,0),var(--y,0))}}
+#zoom{position:absolute;left:var(--l);top:var(--t);width:40px;height:40px;min-height:0;margin:-20px 0 0 -20px;padding:0;border-radius:50%;border:3px solid #fff;background:#15161c;transition:none}
+#zoom:hover:not(:disabled){background:#1240e0}
+#zoom:focus-visible{outline-color:#1240e0}
+#zoom svg{display:block;width:100%;height:100%}
+.trip .row{margin-top:12px}
+.trip .row .primary{flex:1 1 auto}
+.what h2{font-size:clamp(26px,3vw,34px);margin:0 0 10px}
+.what p{font-size:17px;margin:0 0 14px}
+.shape{border-radius:12px;background:var(--card);padding:12px 14px;margin-bottom:14px}
+.shape b{display:block;font-size:14px;font-weight:600;color:var(--soft)}
+.shape span{font:600 16px/1.45 var(--mono);overflow-wrap:anywhere}
+.what a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+header .what a{color:var(--blue)}
+@media(max-width:1080px){.trip{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.trip .side{grid-column:1/-1}.stops{grid-template-columns:repeat(3,minmax(0,1fr))}.stops li{width:100%}}
+@media(max-width:700px){.trip{grid-template-columns:minmax(0,1fr)}.trip .side{grid-column:auto}.stops{grid-template-columns:minmax(0,1fr)}.stops li{width:var(--w)}}
+
+/* take a layer away */
+.gone{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:18px 24px;align-items:center;margin-top:18px}
+.mini{border:3px solid var(--ink);border-radius:22px;min-height:230px;padding:16px;display:grid;place-content:center;text-align:center;background:var(--pale);font-weight:600}
+.mini.dark{background:#15161c;color:#f2f2ee}
+@media(max-width:600px){.gone{grid-template-columns:minmax(0,1fr)}.mini{min-height:130px}}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="foundations">
+
+<header class="band"><div class="in">
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>One tap, all the way down</h1>
+<p>You tap <b>Tomorrow</b> in a weather app, and a moment later you see 54°. Follow that one tap down, layer by layer, until only electricity is left. Then follow the answer back up. You don't need to know anything first.</p>
+<div class="stage trip" id="trip">
+<div>
+<div class="view" id="view"><div id="lays"></div><button type="button" id="zoom"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 9v12M9 15h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+<div class="row"><button type="button" id="back">Back</button><button type="button" class="primary" id="next"></button></div>
+</div>
+<div class="what" id="what" aria-live="polite"></div>
+<div class="side"><ol class="stops" id="stops" aria-label="The nine stops"></ol></div>
+</div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#trip">The journey</a><a href="#without">Take a layer away</a><a href="#all">The whole journey</a><a href="#left-out">What's left out</a><a href="#words">Words</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="without"><div class="in">
+<h2>Take one layer away</h2>
+<p>Each layer leans on the others. Pick one to remove, and see what would be left on your phone.</p>
+<div class="row" id="goB"></div>
+<div class="gone"><div class="mini" id="goP"></div><p id="goT" aria-live="polite" style="font-size:19px;margin:0"></p></div>
+</div></section>
+
+<section class="band pale" id="all"><div class="in">
+<h2>Nobody has to know all of it</h2>
+<p>Each layer asks the next one for help, and doesn't need to know how that help is given. The person who wrote the weather app never had to think about transistors. That's how people can build something this complicated: one layer at a time.</p>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Layer</th><th>Its job in this journey</th><th>The lesson</th></tr></thead><tbody id="allT"></tbody></table>
+</div></section>
+
+<section class="band" id="left-out"><div class="in">
+<h2>What this story leaves out</h2>
+<p>The journey is simplified, so that you can see its shape. In real life:</p>
+<ul>
+<li><b>Your phone has the lower layers too.</b> So does every machine on the way. Each has its own processor, transistors and electricity, and all of them are at work during the trip.</li>
+<li><b>The server and the database are often separate computers.</b> A busy service uses many of each.</li>
+<li><b>Your Wi-Fi box stands in for your phone.</b> At home, replies come to the box's address, and it passes them on. See <a href="networks-in-depth.html">Networks in depth</a>.</li>
+<li><b>There are shortcuts.</b> Apps and servers keep recent answers close by, so many taps never get as far as a database. The <a href="system-design.html">System design</a> lesson shows how.</li>
+<li><b>The message is usually scrambled on the way,</b> so that nobody in between can read it. See <a href="16-security.html">Security</a>.</li>
+<li><b>Real databases skip most rows.</b> They use an index, like the one at the back of a book. See <a href="14-databases.html#index">Databases</a>.</li>
+</ul>
+<p>Want more journeys like this? <a href="tap-pay.html">What happens when you tap Pay</a> adds money, and shows what can go wrong. <a href="gates-to-cpu.html#t2">Follow a key press</a> stays inside one computer and shows more of the hardware.</p>
+</div></section>
+
+<section class="band pale" id="words"><div class="in">
+<h2>Words from the journey</h2>
+<p>Tap a word to see what it means.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>The letter D is stored as 68.<span><a href="https://rfc-editor.org/rfc/rfc20">RFC 20: ASCII format for Network Interchange</a>, IETF.</span></li><li>Packets can arrive out of order, and the receiving end copes.<span><a href="https://datatracker.ietf.org/doc/html/draft-ietf-intarea-reordering">Reordering at the link layer (draft)</a>, IETF. This can change. Next check due: December 2027.</span></li><li>Programs ask the system to read a file into memory.<span><a href="https://www.man7.org/linux/man-pages/man2/read.2.html">read(2)</a>, Linux manual page.</span></li><li>Each dot of a phone screen has its own transistor.<span><a href="https://en.wikipedia.org/wiki/Active_matrix">Active matrix</a>, Wikipedia.</span></li><li>ENIAC filled a room and had about 18,000 tubes.<span><a href="https://www.computerhistory.org/revolution/birth-of-the-computer/4/78">ENIAC</a>, Computer History Museum.</span></li><li>Apple&#x27;s M4 chip has 28 billion transistors.<span><a href="https://apple.com/newsroom/2024/05/apple-introduces-m4-chip">Apple introduces M4 chip</a>, Apple.</span></li></ul>
+<div class="srckeep"></div></div><!--/sources--></div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"one-tap.html",
+gl:[
+ ["app","App","A program made for one kind of job, such as showing the weather.","A tool in a toolbox.","Weather, maps, a calculator."],
+ ["packet","Packet","A small piece of a message, with an address on it.","A numbered postcard. A long letter needs several.","A photo travels as many packets."],
+ ["server","Server","A computer that waits for requests and answers them. The program that does this is called a server too.","A waiter who takes orders all day.","The computer that sends you a web page."],
+ ["db","Database","An organized store of facts that programs can search quickly.","A filing cabinet with a very fast clerk.","Tomorrow's temperature for each city."],
+ ["os","Operating system","The software that runs the computer itself and shares it out among programs.","The manager of a busy building.","Android, iOS, Windows, macOS, Linux."],
+ ["cpu","Processor","The chip that carries out a program's instructions, one tiny step after another. Also called a CPU.","A cook who follows a recipe exactly, and very fast.","The main chip in a phone or a laptop."],
+ ["transistor","Transistor","A tiny switch that is turned on and off by electricity, not by a finger.","A light switch that another light switch can flip.","A modern processor has billions of them."],
+ ["bit","Bit","One 0 or one 1. The smallest piece of information.","One light bulb: off or on.","Eight bits can hold the number 54: 00110110."],
+ ["volt","Voltage","How hard electricity is being pushed.","The pressure of water in a pipe.","In a chip, a higher voltage can stand for 1, and one near zero for 0."]
+],
+quiz:[
+["You tap Tomorrow in the app. Where is tomorrow's temperature looked up in this journey?",["In the glass of your screen","In a database that a server asks","In the cable under the street","In the Tomorrow button"],1,"The app doesn't know the answer. It asks a server, and the server asks a database."],
+["What does the internet do in this story?",["Works out the weather","Stores the list of cities","Carries the message there and back","Runs the app"],2,"It moves messages. The computers at each end do the thinking."],
+["The database needs something from the drive. Who gets it?",["The operating system","The weather app on your phone","The screen","The internet"],0,"Programs ask the operating system to read the drive for them."],
+["How does the processor check whether a letter is a D?",["It looks at the letter's shape","It asks a person","It says the letter out loud","It compares two numbers"],3,"Letters are stored as numbers. D is 68, so the check is \"is this 68?\""],
+["What is a transistor?",["A kind of app","A message on the internet","A tiny switch worked by electricity","A small battery"],2,"A voltage on one wire decides whether current can pass."],
+["What are 0 and 1 at the very bottom?",["Two voltages, one near zero and one higher","Tiny printed digits","Two colors of light on the screen","Two different apps"],0,"The digits are our way of naming two levels of electricity."],
+["Someone writes a weather app. How much must they know about transistors?",["They must design their own","They must count them","They must know the voltage of each one","Nothing, because the layers in between take care of it"],3,"Each layer uses the next one without needing to know how it works inside."],
+["Which of these has a processor, transistors and electricity at work during the trip?",["Only the server","The phone, the server and the machines in between","Only the phone","Only the database"],1,"The journey zooms in on one computer, but every machine on the way has the same lower layers."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,st}=SITE;const P=st.p;
+const T=(x,y,s,c="")=>`<text x="${x}" y="${y}" class="${c}">${esc(s)}</text>`;
+const R=(x,y,w,h,c="w",r=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" class="${c}"/>`;
+const L=(d,c="l")=>`<path d="${d}" class="${c}"/>`;
+/* the yellow dot is the message. It slides in from (x,y) */
+const dot=(cx,cy,x=0,y=0)=>`<circle cx="${cx}" cy="${cy}" r="11" class="y move" style="--x:${x}px;--y:${y}px"/>`;
+const arrow=(x1,x2,y)=>{const s=x2>x1?-9:9;return L(`M${x1} ${y}H${x2}M${x2+s} ${y-7}L${x2} ${y}L${x2+s} ${y+7}`)};
+const vert=(x,y1,y2)=>{const s=y2>y1?-9:9;return L(`M${x} ${y1}V${y2}M${x-7} ${y2+s}L${x} ${y2}L${x+7} ${y2+s}`)};
+const BITS=[0,0,1,1,0,1,1,0];
+
+/* one stop: name, part of the course, lesson, its job, place to zoom in (of 400 by 300), and for the way down and the way up: heading, text, what the message looks like, picture in words. draw(up) makes the picture */
+const S=[
+{n:"Screen",g:"physical",f:"electronics.html",h:"sense",job:"Feels your finger, and shows the answer.",z:[270,190],
+ d:["Your finger touches the glass","The screen can sense where your finger is. A small chip turns that spot into two numbers: how far across and how far down. The phone sees that this is the Tomorrow button, and tells the app.","across 200, down 214","A phone showing the weather in Denver. A finger is on the Tomorrow button."],
+ u:["You see 54°","Tiny dots on the screen change color, and together they look like 54°. Each dot is lit by electricity and set by transistors. So the bottom layers were in your hand all along.","54°","The phone now shows Tomorrow, 54 degrees, with a sun."],
+ draw:up=>R(100,-20,200,350,"k",28)+R(110,14,180,320,"w",14)+T(200,50,"Denver","h c")+(up?T(200,84,"Tomorrow","c")+`<text x="200" y="160" class="c b">54°</text><circle cx="200" cy="216" r="20" class="y"/>`+L("M200 184v-8M200 248v8M168 216h-8M232 216h8M177 193l-6-6M223 193l6-6M177 239l-6 6M223 239l6 6"):T(200,84,"Today","c")+`<text x="200" y="146" class="c b">61°</text>`+R(130,190,140,48,"y",12)+T(200,220,"Tomorrow","c")+`<path d="M212 312V236a13 13 0 0 1 26 0v32l30 8q12 4 12 16v20z" class="w"/>`)},
+{n:"App",g:"thinking",f:"08-programming.html",h:"",job:"Knows what each button should do.",z:[340,140],
+ d:["The app follows its instructions","An app is a list of instructions that somebody wrote. One of them says what to do when Tomorrow is tapped. The app doesn't know the weather itself, so it has to ask another computer.","\"Ask for tomorrow's weather in Denver\"","Three lines of instructions: when Tomorrow is tapped, ask for the weather, show the answer. The second line is marked."],
+ u:["The app reads the answer","The app finds the number 54 in the reply. Its next instruction says what to do with it: write 54° in large numbers, and draw a sun.","show \"54°\"","The same three lines of instructions. Now the third one, show the answer, is marked."],
+ draw:up=>R(24,44,352,212)+L("M24 84H376")+[44,62,80].map(x=>`<circle cx="${x}" cy="64" r="5" class="k"/>`).join("")+T(108,70,"Weather app")+`<rect x="34" y="${up?166:118}" width="332" height="44" rx="8" class="y"/>`+T(46,108,"when Tomorrow is tapped:","m")+T(70,145,"ask for the weather","m")+T(70,193,"show the answer","m")+(up?dot(340,188,40,-120):dot(280,140,-160,-60))},
+{n:"Internet",g:"connected",f:"12-networks.html",h:"",job:"Carries messages between computers.",z:[338,157],
+ d:["The question leaves your phone","It goes by radio to your Wi-Fi box or a phone tower, and then mostly through cables. It travels in small pieces called packets. Machines called routers read the address and pass each packet on, until it reaches the right computer.","packet, to: the weather server","A phone on the left, five routers joined by lines, and a building with a server on the right. A yellow dot has gone from the phone toward the server."],
+ u:["The answer travels home","The reply is addressed to your phone. Its packets may take a different way back. If some arrive in the wrong order, your phone sorts them out.","packet, to: your phone","The same network. The yellow dot is on its way back to the phone, along a different path."],
+ draw:up=>{const N=[[120,150],[180,80],[186,214],[250,120],[262,220]],on=up?"M298 150L262 220L186 214L120 150L76 150":"M76 150L120 150L180 80L250 120L298 130";
+  return L("M76 150L120 150L180 80L250 120L298 130M120 150L186 214L262 220L298 150M180 80L186 214M250 120L262 220")+`<path d="${on}" class="l" style="stroke-width:7"/>`+N.map(n=>`<circle cx="${n[0]}" cy="${n[1]}" r="15" class="w"/>`).join("")+R(32,112,44,78,"w",9)+T(54,216,"Phone","c")+R(298,76,80,114,"w",4)+[92,114].map(y=>[312,336,360].map(x=>`<rect x="${x-6}" y="${y}" width="12" height="12" class="k"/>`).join("")).join("")+T(338,216,"Server","c")+T(200,276,"Routers pass it along","c")+(up?dot(186,214,76,6):dot(250,120,-130,30))}},
+{n:"Server",g:"building",f:"backend.html",h:"",job:"Takes requests, and sends back answers.",z:[316,158],
+ d:["A server takes the question","A server is a computer whose job is to answer requests. This one gets many at once. Its program reads yours, checks that it makes sense, and sees which facts it needs. They're kept in a database.","GET /weather?city=Denver&day=tomorrow","A server program receives the question and turns to a database for help."],
+ u:["The server packs the answer","The server puts the answer into a tidy form that any app can read. Then it sends it to the phone that asked.","{ \"city\": \"Denver\", \"high\": 54 }","The database hands the answer to the server program, which sends it out."],
+ draw:up=>R(76,50,304,200,"w",12)+T(228,80,"One computer: the server","c")+R(98,106,122,90,"w",10)+T(159,146,"Server","c")+T(159,168,"program","c")+`<path d="M270 118v64c0 9 20 16 46 16s46-7 46-16v-64" class="w"/><ellipse cx="316" cy="118" rx="46" ry="16" class="w"/>`+T(316,226,"Database","c")+(up?arrow(270,226,150)+arrow(98,22,150)+dot(56,150,190):arrow(20,92,150)+arrow(226,264,150)+dot(56,150,-60))},
+{n:"Database",g:"data",f:"14-databases.html",h:"",job:"Keeps the facts, and finds the one you need.",z:[196,175],
+ d:["The database looks for Denver","The facts are kept in tables, with one row for each city. The server asks for a single fact: tomorrow's high for Denver. So the database has to find the right row.","SELECT high FROM tomorrow WHERE city = 'Denver'","A table of cities and temperatures: Boston 48, Denver 54, Miami 81. The word Denver is marked."],
+ u:["Found: 54","The database has the right row. It hands back only what was asked for, not the whole table.","high: 54","The same table. In the Denver row, the number 54 is marked."],
+ draw:up=>R(40,50,320,200,"w",10)+(up?R(224,150,136,50,"y",0):R(40,150,184,50,"y",0))+L("M40 100H360M40 150H360M40 200H360M224 50V250")+T(60,82,"City","h")+T(244,82,"High","h")+[["Boston","48"],["Denver","54"],["Miami","81"]].map((r,i)=>T(60,132+i*50,r[0])+T(244,132+i*50,r[1]+"°")).join("")+(up?dot(330,175,-150):dot(146,175,0,-100))},
+{n:"Operating system",g:"system",f:"06-operating-systems.html",h:"",job:"Shares the computer out among programs.",z:[310,264],
+ d:["The operating system fetches the data","The database is a program too, and programs don't work the drive themselves. It asks the operating system, which copies the right part of the file from the drive into memory. It also gives the program its turn on the processor.","please read: weather file, part 812","Programs at the top, the operating system in the middle, and hardware at the bottom: a drive, memory and a processor. The question goes down."],
+ u:["The operating system passes it on","Many programs are running at once. The operating system gives each one its turns, and keeps their data apart. It carries the answer from one program to the next.","54, from the database to the server program","The same three layers. The answer comes up from the hardware to the programs."],
+ draw:up=>[["Server",24],["Database",146],["Others",268]].map(b=>R(b[1],24,108,48)+T(b[1]+54,54,b[0],"c")).join("")+R(24,112,352,56,"k",10)+`<text x="200" y="147" class="c kt">Operating system</text>`+[["Drive",24],["Memory",134],["Processor",244]].map((b,i)=>R(b[1],212,i==2?132:98,i==2?78:60)+T(b[1]+(i==2?66:49),i==2?235:248,b[0],"c")).join("")+(up?vert(200,212,172)+vert(200,112,76)+dot(200,94,0,100):vert(200,72,108)+vert(73,168,208)+arrow(122,133,242)+vert(310,168,208)+dot(200,90,0,-46))},
+{n:"Processor",g:"physical",f:"gates-to-cpu.html",h:"r9",job:"Carries out every instruction.",z:[265,224],
+ d:["The processor compares two numbers","Every program so far is really a long list of tiny instructions, and a processor carries them out. Here's one: is this letter a D? Computers store letters as numbers, and D is 68. So it checks whether two numbers are the same.","68 = 68 ?","A chip. Inside, the number from the table, 68, and the number wanted, 68, go into a box that asks: the same?"],
+ u:["The processor picks up the 54","The first letter matches, and so do the others, so this is the right row. The next instructions copy the number beside it, 54, and hand it on. A processor can do billions of small steps like this in a second.","54","The same chip. The box now says yes, and the number 54 comes out."],
+ draw:up=>[80,120,160,200,240,280,320].map(x=>L(`M${x} 16V34M${x} 266V284`)).join("")+[70,110,150,190,230].map(y=>L(`M22 ${y}H40M360 ${y}H378`)).join("")+R(40,34,320,232,"w",14)+T(125,66,"In the table","c")+T(275,66,"Wanted","c")+R(80,78,90,48,up?"w":"y",8)+R(230,78,90,48,"w",8)+T(125,110,"68","h c")+T(275,110,"68","h c")+L("M125 126L172 160M275 126L228 160")+R(135,160,130,52,"k",10)+`<text x="200" y="192" class="c kt">${up?"Yes, the same":"The same?"}</text>`+(up?vert(200,212,228)+R(165,228,70,36,"y",8)+T(200,254,"54","h c"):dot(148,143,-23,-20))},
+{n:"Transistor",g:"physical",f:"electricity.html",h:"r4",job:"Switches a tiny current on or off.",z:[200,196],
+ d:["One switch inside the processor","A processor is built from billions of transistors. Each is a tiny switch with no moving parts. A small voltage on top opens a path underneath. A few of them together can check whether one 0 or 1 matches another. It takes many to compare two whole numbers.","1 and 1: the same","A transistor drawn as a switch: a wire on top holds a 1, so the path between the left and right wires is open."],
+ u:["Switches hold the number","Transistors can also be joined so that they remember a 0 or a 1. Here, eight little groups of them hold the answer, one digit each.","0 0 1 1 0 1 1 0","Eight boxes in a row holding 0, 0, 1, 1, 0, 1, 1, 0."],
+ draw:up=>up?T(200,80,"Eight little memories","h c")+BITS.map((b,i)=>R(24+i*45,118,37,62,b?"y":"w",8)+T(42.5+i*45,157,b,"h c")).join("")+T(200,222,"Together they mean 54","c"):R(40,160,320,96,"w",8)+R(56,172,92,48,"k",8)+R(252,172,92,48,"k",8)+`<text x="102" y="202" class="c kt">In</text><text x="298" y="202" class="c kt">Out</text>`+R(148,180,104,32,"y",0)+T(200,242,"Path open","c")+R(148,120,104,32,"k",6)+`<text x="200" y="142" class="c kt">Switch</text>`+L("M200 120V72M102 172V120M298 172V120")+R(150,28,100,44,"y",10)+T(200,57,"1: on","c")},
+{n:"Electricity",g:"physical",f:"electricity.html",h:"ohm",job:"Makes the 0s and 1s real.",z:null,
+ d:["At the bottom, only electricity","The 0s and 1s are really two levels of voltage, the push behind electricity. Near zero means 0. Higher means 1. When a switch opens a path, tiny particles called electrons move, and the level changes. Inside every chip on this journey, this is what's really happening.","low voltage, high voltage","A line that starts low, marked 0, and steps up high, marked 1. Below it, electrons move along a wire."],
+ u:["Read the levels, and there's the answer","Eight wires, eight levels: low, low, high, high, low, high, high, low. Write them as 0s and 1s and you get 00110110. That's how a computer writes 54. Now the answer can climb back up.","00110110 = 54","A line that goes low, low, high, high, low, high, high, low, with the digits 0 0 1 1 0 1 1 0 below it."],
+ draw:up=>up?`<path d="M24 ${170}${BITS.map((b,i)=>`V${b?70:170}H${24+(i+1)*44}`).join("")}" class="l" style="stroke-width:6"/>`+BITS.map((b,i)=>T(46+i*44,212,b,"h c")).join("")+T(200,258,"Eight levels make one number","c"):T(24,68,"High = 1")+T(24,158,"Low = 0")+L("M120 62H376M120 152H376")+`<path d="M120 152H236V62H376" class="l" style="stroke-width:7"/>`+R(24,206,352,50,"w",25)+[60,116,172,228,284,340].map(x=>`<g class="move" style="--x:-28px"><circle cx="${x}" cy="231" r="12" class="y"/><path d="M${x-5} 231h10" class="l"/></g>`).join("")+T(200,284,"Electrons in a wire","c")}
+];
+const N=S.length;
+const url=s=>s.f+(s.h?"#"+s.h:"");
+const lesson=s=>COURSE.TOPICS.find(t=>t[0]==s.f)[1];
+
+/* where we are: 0 to 8 going down, 9 to 17 coming back up */
+let k=0,timer=0;
+const at=i=>i<N?i:2*N-1-i;
+$("stops").innerHTML=S.map((s,i)=>`<li data-group="${s.g}" style="--w:${68+i*4}%"><button type="button" data-i="${i}"><i style="--dot:var(--g);color-scheme:light"></i>${s.n}</button></li>`).join("");
+function layer(i,up){const s=S[i],e=document.createElement("div");e.className="lay";e.dataset.group=s.g;e.innerHTML=`<svg viewBox="0 0 400 300" role="img" aria-label="${esc(s[up?"u":"d"][3])}">${s.draw(up)}</svg>`;return e}
+const origin=i=>{const z=S[i].z||[200,150];return `${z[0]/4}% ${z[1]/3}%`};
+function paint(from){
+ const i=at(k),up=k>=N,s=S[i],w=s[up?"u":"d"],box=$("lays"),old=box.lastElementChild,neu=layer(i,up);
+ P.k=k;clearTimeout(timer);[...box.children].forEach(e=>e!==old&&e.remove());
+ if(old&&from!=null&&at(from)!=i&&!RM){const deeper=i>at(from),o=origin(deeper?at(from):i);
+  old.className="lay out";old.setAttribute("aria-hidden","true");neu.classList.add("inn");
+  old.style.cssText=`transform-origin:${o};--b:${deeper?5:.25}`;neu.style.cssText=`transform-origin:${o};--a:${deeper?.25:5}`;
+  if(deeper)box.append(neu);else box.prepend(neu);
+  timer=setTimeout(()=>{old.remove();neu.classList.remove("inn")},520);
+ }else{old?.remove();box.append(neu)}
+ document.querySelectorAll("#stops button").forEach(b=>{const on=+b.dataset.i==i;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ $("what").innerHTML=`<p class="stepno" style="margin:0 0 6px">${up?`Coming up with the answer: ${N-i} of ${N}`:`Going down with the question: ${i+1} of ${N}`}</p><h2>${w[0]}</h2><p>${w[1]}</p><div class="shape"><b>${up?"The answer looks like this here":"Your tap looks like this here"}</b><span>${esc(w[2])}</span></div><a href="${url(s)}">Open the lesson: ${esc(lesson(s))}</a>`;
+ $("next").textContent=k==2*N-1?"Start again":k==N-1?"Follow the answer back up":`${up?"Up to: ":"Zoom in to: "}${S[at(k+1)].n}`;
+ $("back").disabled=k==0;
+ const z=$("zoom"),show=!up&&s.z;if(!show&&document.activeElement===z)$("next").focus({preventScroll:true});
+ z.hidden=!show;if(show){z.style.cssText=`--l:${s.z[0]/4}%;--t:${s.z[1]/3}%`;z.setAttribute("aria-label",`Zoom in to: ${S[i+1].n}`)}
+}
+const go=n=>{const f=k;k=n;paint(f)};
+$("next").addEventListener("click",()=>go(k==2*N-1?0:k+1));
+$("back").addEventListener("click",()=>go(Math.max(0,k-1)));
+$("zoom").addEventListener("click",()=>go(k+1));
+$("stops").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;if(i!=at(k))go(k>=N?2*N-1-i:i)});
+
+/* take a layer away: what the phone shows, whether it's dark, what happens */
+const G=[
+["(nothing to see)",1,"The app may be working perfectly, but you can't see it, and you can't tap it."],
+["No weather app here",0,"Your phone works, and the weather server is waiting. But there's no Tomorrow button to tap, so nobody asks."],
+["No connection",0,"The app opens, and the button works. The question just can't leave your phone."],
+["Can't reach the weather service",0,"Your question arrives, but there's no one there to answer it. After a while, the app gives up waiting."],
+["Something went wrong. Try again later.",0,"The server gets your question and wants to help, but it has nowhere to look up the answer. All it can send back is an apology."],
+["(won't start)",1,"Without an operating system on your phone, no app can open. Without one on the server, its programs can't start either."],
+["(won't start)",1,"Apps are lists of instructions. Without a processor, nothing carries them out."],
+["(won't start)",1,"There's no processor or memory without its switches. Before transistors, some computers used glass tubes as switches, and one computer could fill a room."],
+["(off)",1,"Everything stops: your phone, the internet and the server. Every layer above rests on this one."]];
+$("goB").innerHTML=S.map((s,i)=>`<button type="button" data-k="${i}">${s.n}</button>`).join("");
+function gone(i){P.gone=i;document.querySelectorAll("#goB button").forEach(b=>{const on=b.dataset.k==i;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+ $("goP").textContent=G[i][0];$("goP").classList.toggle("dark",!!G[i][1]);$("goT").innerHTML=`<b>Without the ${S[i].n.toLowerCase()}:</b> ${G[i][2]}`}
+$("goB").addEventListener("click",e=>{const b=e.target.closest("button");if(b)gone(+b.dataset.k)});
+
+$("allT").innerHTML=S.map(s=>`<tr><td><b>${s.n}</b></td><td>${s.job}</td><td><a href="${url(s)}">${esc(lesson(s))}</a></td></tr>`).join("");
+
+SITE.boot(()=>{k=Math.max(0,Math.min(2*N-1,P.k|0));paint();gone(P.gone??2)});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>
