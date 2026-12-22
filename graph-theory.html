@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph theory</title>
+<meta name="claude:search" content="Part of a beginner computer science course: the maths of things that are connected. You try to cross seven bridges, count routes with a grid, find the shortest road, build the cheapest network, plan exams with colours, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.panel svg [role=button]{cursor:pointer}.panel svg [role=button]:focus-visible .rim{stroke:var(--blue);stroke-width:4}
+.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.mx{border-collapse:collapse;margin:14px auto 0}.mx th,.mx td{width:44px;height:38px;text-align:center;padding:0;font-size:16px;border:1px solid var(--line)}.mx .hl{background:var(--hi);color:#15161c;font-weight:700}
+.dt{width:100%;margin-top:12px}.dt th,.dt td{text-align:center;padding:7px 4px;font-size:15px}.dt .hl{background:var(--hi);color:#15161c;font-weight:700}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="foundations">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Graph theory</h1>
+<p>In the 1700s, people in the city of Königsberg had a puzzle. Seven bridges joined four pieces of land. Could you go for a walk and cross every bridge exactly once?</p>
+<p>In 1736 the mathematician Leonhard Euler showed how to answer it, by ignoring the streets, the distances and the buildings. Only the <b>connections</b> mattered. That idea is now called <a class="term" href="#words" data-g="graph">graph</a> theory, and it's behind maps, social networks and search engines.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What a graph is</a><a href="#walk">The bridge puzzle</a><a href="#grid">A graph as numbers</a><a href="#short">The shortest route</a><a href="#cheap">The cheapest network</a><a href="#colour">Colours that solve timetables</a><a href="#hard">Easy and very hard</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="what"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Dots and lines</h2>
+<div class="two">
+<div>
+<p>A graph here isn't a chart. It's a set of dots joined by lines. Each dot is a <a class="term" href="#words" data-g="vertex">node</a>, and each line is an <a class="term" href="#words" data-g="edge">edge</a>. You choose what they stand for.</p>
+<div class="row" id="knB"></div>
+<p class="msg" id="knM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="knD" viewBox="0 0 340 230" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">Where you draw the dots doesn't matter. Move them around, and it's still the same graph as long as the same dots are joined.</p>
+</div></section>
+
+<section class="band" id="walk"><div class="in">
+<h2>The bridge puzzle</h2>
+<div class="two">
+<div>
+<p>Tap a dot to start. Then tap a joined dot to walk there. Each line can be used <b>once</b>. Can you use them all?</p>
+<div class="row" id="wkB"></div>
+<p class="msg" id="wkM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" id="wkR">Start again</button><button type="button" id="wkH">Show the secret</button></div>
+<p class="msg" id="wkS" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="wkD" viewBox="0 0 340 280" role="group" aria-label="The puzzle"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="grid"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>A graph as a grid of numbers</h2>
+<div class="two">
+<div>
+<p>A computer can't see a drawing. One way to store a graph is a grid: put 1 where two dots are joined and 0 where they aren't. It's called an <a class="term" href="#words" data-g="matrix">adjacency matrix</a>.</p>
+<p>Now something lovely happens. <b>Multiply the grid by itself</b>, as in the Linear algebra lesson, and it counts the routes with exactly two steps. Do it again for three.</p>
+<div class="row" id="mxB"></div>
+<p class="msg" id="mxM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="mxD" viewBox="0 0 340 170" role="img" aria-label="A joined to B and C. B joined to C and D."></svg><div id="mxT"></div></div>
+</div>
+<p style="margin-top:16px"><b>The other way</b> is to keep a list of neighbours for each dot. Most big networks have very few lines compared with the number of possible ones. A grid for a million people would have a million million squares, nearly all of them 0. So real systems usually keep lists.</p>
+</div></section>
+
+<section class="band" id="short"><div class="in">
+<h2>The shortest route</h2>
+<div class="two">
+<div>
+<p>Give each road a length, and it's a <a class="term" href="#words" data-g="weight">weighted graph</a>. To find the shortest way from A to F, a sat nav doesn't try every route. Dijkstra's algorithm always settles the <b>nearest unfinished place</b> next.</p>
+<div id="djS"></div>
+</div>
+<div class="panel"><svg id="djD" viewBox="0 0 340 220" role="img"></svg><div id="djT"></div></div>
+</div>
+</div></section>
+
+<section class="band pale" id="cheap"><div class="in">
+<h2>The cheapest network</h2>
+<div class="two">
+<div>
+<p>Six villages need internet. The numbers show what each cable would cost, in thousands of pounds. Tap cables to lay them. Connect every village for as little as you can.</p>
+<p class="msg" id="mtM" aria-live="polite"></p>
+<div class="row"><button type="button" id="mtA">Show the cheapest</button><button type="button" id="mtR">Start again</button></div>
+<p style="margin-top:14px">The answer never has a loop, because you could remove one cable from a loop and still be connected. A connected graph with no loops is a <a class="term" href="#words" data-g="tree">tree</a>.</p>
+</div>
+<div class="panel"><svg id="mtD" viewBox="0 0 340 260" role="group" aria-label="Villages and possible cables"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="colour"><div class="in">
+<h2>Colours that solve timetables</h2>
+<div class="two">
+<div>
+<p>A line here means that <b>some student takes both subjects</b>, so those two exams can't be on the same day. Tap a subject to change its day. Can you fit all six into three days?</p>
+<p class="msg" id="clM" aria-live="polite"></p>
+<div class="row"><button type="button" id="clR">Start again</button></div>
+<p style="margin-top:14px">This is called <a class="term" href="#words" data-g="colour">graph colouring</a>, because people first asked it about maps: how many colours do you need so that no neighbours match? For any flat map, four are enough. That was proved in 1976 with the help of a computer.</p>
+</div>
+<div class="panel"><svg id="clD" viewBox="0 0 340 270" role="group" aria-label="Exams and clashes"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="hard"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Two questions that look the same</h2>
+<table class="stack"><thead><tr><th>Easy for a computer</th><th>Very hard for a computer</th></tr></thead><tbody>
+<tr><td>Can I use every <b>line</b> exactly once? Just count the lines at each dot</td><td>Can I visit every <b>dot</b> exactly once? No fast method is known that always works</td></tr>
+<tr><td>What's the shortest route from A to B?</td><td>What's the shortest trip that visits all of 50 towns and comes home?</td></tr>
+<tr><td>Can I colour it with 2 colours?</td><td>Can I colour it with 3 colours?</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Nobody has proved that a fast method for the right-hand column is impossible. In practice, programs use clever shortcuts, or accept an answer that's good but maybe not the best.</p>
+<div class="cards">
+<div class="card"><h3>What to do first</h3><p>If an arrow means "must come before", you can line everything up in a safe order, as long as the arrows never go round in a circle. Installing software and recalculating a spreadsheet both work this way.</p></div>
+<div class="card"><h3>What matters most</h3><p>In a graph of web pages, a link counts as a vote, and votes from important pages count more. The lesson on search engines shows how this helps with ranking.</p></div>
+<div class="card"><h3>Weak points</h3><p>If removing one dot splits a network in two, that dot is a danger. Engineers look for these in power grids and computer networks, then add a second route.</p></div>
+</div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://www.scientificamerican.com/article/how-the-seven-bridges-of-koenigsberg-spawned-new-math">Scientific American, the bridges of Königsberg</a>; <a href="https://mathshistory.st-andrews.ac.uk/HistTopics/The_four_colour_theorem/">University of St Andrews, the four colour theorem</a>. Graphs also appear in the Data structures, Algorithms and How search engines work lessons.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"graph-theory.html",
+gl:[
+["graph","Graph","Dots joined by lines. It shows what's connected to what.","A map of train stations and tracks.","Friends, roads, web pages"],
+["vertex","Node","One dot in a graph. It's also called a vertex.","One station.","A person, a town, a web page"],
+["edge","Edge","One line that joins two nodes.","The track between two stations.","A friendship, a road, a link"],
+["degree","Degree","How many edges touch a node.","How many tracks leave a station.","Someone with 3 friends has degree 3"],
+["weight","Weighted graph","A graph where each edge has a number.","A road map with distances written on it.","Miles, minutes or cost"],
+["matrix","Adjacency matrix","A grid that says which nodes are joined.","The distance chart at the back of a road atlas.","1 for joined, 0 for not"],
+["tree","Tree","A connected graph with no loops.","A family tree, or a river with its branches.","6 nodes joined by exactly 5 edges"],
+["colour","Graph colouring","Giving each node a colour so that joined nodes never match.","Seating people so that rivals never share a table.","Exam timetables, radio channels"]
+],
+quiz:[
+["What is a graph in this lesson?",["A bar chart","Dots joined by lines","A picture of numbers","A drawing of a curve"],1,"It shows connections, not amounts."],
+["What did Euler ignore in the bridge puzzle?",["The number of bridges","Which land each bridge joined","Distances and street layout","Everything"],2,"Only the connections mattered."],
+["Three lines meet at a dot. What is its degree?",["1","2","3","6"],2,"Degree is the number of lines that touch it."],
+["You can walk every line once only if the number of odd dots is...",["0 or 2","1","Any number","More than 4"],0,"The graph must be in one piece too."],
+["Following someone who doesn't follow you back is best drawn as...",["A plain line","An arrow","A loop","Two dots with nothing between"],1,"The link goes one way."],
+["Why do huge social networks store lists of neighbours, not a grid?",["Lists look nicer","Nearly every square of the grid would be 0","Grids can't hold numbers","Grids are illegal"],1,"Each person knows only a tiny share of everyone."],
+["What does Dijkstra's algorithm settle next?",["The place with the longest name","The nearest unfinished place","A random place","The final place"],1,"Nothing else could give a shorter way there, as long as no road has a negative length."],
+["How many cables join 10 villages with no loops?",["9","10","20","45"],0,"A tree always has one line fewer than it has dots."],
+["In the exam timetable, what does a line mean?",["Same room","A student takes both, so they need different days","Same teacher","Same day"],1,"Joined dots must have different colours."],
+["Which question is very hard for large graphs?",["Using every line once","Visiting every dot exactly once","Finding the shortest route from A to B","Counting the dots"],1,"It sounds like the bridge puzzle, but no fast method is known."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one dot; tap = its spoken label if it can be tapped */
+const dot=(x,y,t,fill="var(--card)",o={})=>`<g ${o.tap?`role="button" tabindex="0" data-n="${o.n??t}" aria-label="${o.tap}"`:""}><circle cx="${x}" cy="${y}" r="26" fill="transparent"/><circle class="rim" cx="${x}" cy="${y}" r="${o.r||18}" fill="${fill}" stroke="currentColor" stroke-width="2"/><text x="${x}" y="${y+5}" font-size="${o.fs||15}" text-anchor="middle" ${fill=="var(--hi)"?'style="fill:#15161c"':""}>${t}</text></g>`;
+const line=(a,b,o={})=>`<path d="M${a[0]} ${a[1]}L${b[0]} ${b[1]}" stroke="${o.c||"currentColor"}" stroke-width="${o.w||2}" ${o.d?`stroke-dasharray="${o.d}"`:""} fill="none"/>`;
+const tag=(a,b,t,hit)=>{const x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;return`<rect x="${x-13}" y="${y-11}" width="26" height="22" rx="6" fill="${hit?"var(--hi)":"var(--card)"}"/><text x="${x}" y="${y+5}" font-size="15" text-anchor="middle" ${hit?'style="fill:#15161c"':""}>${t}</text>`};
+/* taps and the Enter or Space key; keeps the focus after a redraw */
+const tap=(id,fn)=>{const go=(e,k)=>{const g=e.target.closest("[data-n]");if(!g)return;if(k)e.preventDefault();const n=g.dataset.n;fn(n);if(k){const t=$(id).querySelector(`[data-n="${n}"]`);t&&t.focus()}};$(id).addEventListener("click",e=>go(e));$(id).addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" ")go(e,1)})};
+
+/* kinds of graph */
+const KN=[["Friends",["Ann","Bob","Cat","Dan"],[[0,1],[0,2],[1,2],[2,3]],0,"Friendship goes both ways, so a plain line will do. Cat has the most friends here, with 3. The number of lines at a dot is its {degree|degree}."],["Followers",["Ann","Bob","Cat","Dan"],[[0,1],[1,2],[2,0],[3,2]],1,"You can follow someone who doesn't follow you back. So the lines need <b>arrows</b>. This is a directed graph."],["Roads",["Town","Farm","Port","Mill"],[[0,1,4],[0,2,7],[1,2,2],[2,3,5]],0,"Each road has a length, so each line gets a <b>number</b>. From Town to Port, going through the Farm is 6 miles. The direct road is 7."],["Web pages",["Home","News","Shop","Help"],[[0,1],[0,2],[1,0],[2,3],[3,0]],1,"A link goes from one page to another. A search engine's crawler follows these arrows to discover pages."]],KP=[[70,45],[70,185],[190,115],[295,115]];
+function kind(i){on("knB",i);const k=KN[i];let h="";k[2].forEach(([a,b,w])=>{const A=KP[a],B=KP[b],L=Math.hypot(B[0]-A[0],B[1]-A[1]),u=[(B[0]-A[0])/L,(B[1]-A[1])/L];if(k[3]){const two=k[2].some(e=>e[0]==b&&e[1]==a)?9:0,s=[A[0]+u[0]*30-u[1]*two,A[1]+u[1]*30+u[0]*two],t=[B[0]-u[0]*32-u[1]*two,B[1]-u[1]*32+u[0]*two];h+=line(s,t)+`<path d="M${t[0]+u[0]*4} ${t[1]+u[1]*4}L${t[0]-u[0]*9-u[1]*6} ${t[1]-u[1]*9+u[0]*6}L${t[0]-u[0]*9+u[1]*6} ${t[1]-u[1]*9-u[0]*6}Z" fill="currentColor"/>`}else h+=line(A,B)+(w?tag(A,B,w):"")});
+ $("knD").innerHTML=h+k[1].map((n,j)=>dot(...KP[j],n,"var(--g)",{r:27,fs:14})).join("");$("knD").setAttribute("aria-label",k[2].map(([a,b,w])=>k[1][a]+(k[3]?" to ":" and ")+k[1][b]+(w?" "+w:"")).join(", "));$("knM").innerHTML=k[4].replace(/\{degree\|degree\}/,"<b>degree</b>")}btns("knB",KN.map(k=>k[0]),kind);
+
+/* walk every line once. A line is [from, to, bend] */
+const WK=[["The envelope",{A:[170,34],B:[70,110],C:[270,110],D:[70,240],E:[270,240]},[["A","B"],["A","C"],["B","C"],["B","D"],["C","E"],["D","E"],["B","E"],["C","D"]]],["The kite",{A:[170,36],B:[60,130],C:[280,130],D:[170,130],E:[170,246]},[["A","B"],["B","D"],["D","A"],["A","C"],["C","E"],["E","B"]]],["The seven bridges",{N:[150,40],S:[150,240],I:[80,140],E:[285,140]},[["N","I",22],["N","I",-22],["S","I",22],["S","I",-22],["N","E"],["S","E"],["I","E"]]]];
+let wk=0,at=null,used=[],secret=0,wt=[];const odd=()=>{const [,n,e]=WK[wk];return Object.keys(n).filter(k=>e.filter(x=>x[0]==k||x[1]==k).length%2)};
+function wdraw(){const [,n,e]=WK[wk];$("wkD").innerHTML=e.map(([a,b,c=0],i)=>{const A=n[a],B=n[b],L=Math.hypot(B[0]-A[0],B[1]-A[1]),mx=(A[0]+B[0])/2-(B[1]-A[1])/L*c*1.6,my=(A[1]+B[1])/2+(B[0]-A[0])/L*c*1.6,u=used.includes(i);return`<path d="M${A}Q${mx} ${my} ${B}" fill="none" stroke="${u?"var(--blue)":"currentColor"}" stroke-width="${u?6:2}"/>`}).join("")+Object.entries(n).map(([k,p])=>{const d=e.filter(x=>x[0]==k||x[1]==k).length;return dot(...p,secret?d:k,k==at?"var(--hi)":secret&&d%2?"var(--g)":"var(--card)",{tap:`${k}, ${d} lines`,n:k})}).join("")}
+function wtap(k){const e=WK[wk][2];if(at===null){at=k;wt=[k];wsay()}else if(k!=at){const i=e.findIndex((x,j)=>!used.includes(j)&&(x[0]==at&&x[1]==k||x[1]==at&&x[0]==k));if(i<0)$("wkM").innerHTML=`There's no unused line from ${at} to ${k}.`;else{used.push(i);at=k;wt.push(k);wsay()}}wdraw()}
+function wsay(){const e=WK[wk][2],left=e.length-used.length,stuck=at!==null&&!e.some((x,j)=>!used.includes(j)&&(x[0]==at||x[1]==at));$("wkM").innerHTML=at===null?`${e.length} lines to use. Pick a dot to start.`:!left?`<span class="ok">You did it.</span> Every line, once each: ${wt.join(", ")}.`:stuck?`<span class="no">Stuck at ${at}</span> with ${left} left. Start again and try another way.`:`You're at ${at}. ${left} ${left==1?"line":"lines"} left.`}
+function wshow(){const o=odd();$("wkS").innerHTML=secret?`The dots now show how many lines they have. Each time you pass <b>through</b> a dot, you use two lines: one in, one out. So a dot with an <b>odd</b> number must be where you start or finish. ${o.length==0?"Here none are odd, so you can start anywhere, and you'll end where you began.":o.length==2?`Here exactly two are odd, so start at <b>${o[0]}</b> and you'll finish at <b>${o[1]}</b>, or the other way round.`:`Here <b>${o.length}</b> are odd, but a walk has only two ends. So it's <b>impossible</b>, and no amount of trying will change that. That was Euler's answer.`}`:"";$("wkH").textContent=secret?"Hide the secret":"Show the secret"}
+function wset(i){wk=i;at=null;used=[];wt=[];secret=0;on("wkB",i);wsay();wshow();wdraw()}
+btns("wkB",WK.map(w=>w[0]),wset);tap("wkD",wtap);$("wkR").addEventListener("click",()=>{at=null;used=[];wt=[];wsay();wdraw()});$("wkH").addEventListener("click",()=>{secret^=1;wshow();wdraw()});
+
+/* the grid and its powers */
+const MN="ABCD",M1=[[0,1,1,0],[1,0,1,1],[1,1,0,0],[0,1,0,0]],mul=(a,b)=>a.map(r=>b[0].map((_,j)=>r.reduce((s,v,k)=>s+v*b[k][j],0))),MP=[[60,85],[150,35],[150,135],[280,35]];
+$("mxD").innerHTML=[[0,1],[0,2],[1,2],[1,3]].map(([a,b])=>line(MP[a],MP[b])).join("")+MP.map((p,i)=>dot(...p,MN[i],"var(--g)")).join("");
+const MT=["Row A, column D is 0, because A and D aren't joined. Notice that the grid is the same if you swap rows and columns: if A is joined to B, then B is joined to A.","Now row A, column D is <b>1</b>. There's one way in two steps: A, B, D. And row A, column A is <b>2</b>, because you can go to B and back, or to C and back.","Row A, column D is <b>1</b> again: A, C, B, D is the only way in three steps. Routes may use the same line twice."];
+function grid(i){on("mxB",i);let m=M1;for(let k=0;k<i;k++)m=mul(m,M1);$("mxT").innerHTML=`<table class="mx"><caption class="muted">${["Joined?","Routes with 2 steps","Routes with 3 steps"][i]}</caption><tr><td></td>${[...MN].map(c=>`<th scope="col">${c}</th>`).join("")}</tr>${m.map((r,a)=>`<tr><th scope="row">${MN[a]}</th>${r.map((v,b)=>`<td class="${a==0&&b==3||i==1&&a==0&&b==0?"hl":""}">${v}</td>`).join("")}</tr>`).join("")}</table>`;$("mxM").innerHTML=MT[i]}btns("mxB",["1 step","2 steps","3 steps"],grid);
+
+/* Dijkstra, worked out by the real method */
+const DP={A:[35,110],B:[120,40],C:[120,180],D:[215,40],E:[215,180],F:[305,110]},DE=[["A","B",4],["A","C",2],["B","C",1],["B","D",5],["C","D",8],["C","E",10],["D","E",2],["D","F",6],["E","F",3]];
+const DS=(()=>{const D={A:0},from={},done=[],out=[{t:"We start at <b>A</b>, so A is 0 away. We don't know how far anything else is yet.",D:{...D},done:[],cur:"",from:{}}];while(done.length<6){const c=Object.keys(D).filter(k=>!done.includes(k)).sort((a,b)=>D[a]-D[b])[0];done.push(c);const ch=[];DE.forEach(([a,b,w])=>{const n=a==c?b:b==c?a:0;if(!n||done.includes(n))return;const d=D[c]+w;if(!(n in D)){D[n]=d;from[n]=c;ch.push(`${n} is ${d}`)}else if(d<D[n]){ch.push(`${n} improves from ${D[n]} to <b>${d}</b>`);D[n]=d;from[n]=c}});let r="";if(c=="F"){const p=["F"];while(from[p[0]])p.unshift(from[p[0]]);r=`We've reached F. The shortest route is <b>${p.join(", ")}</b>: ${D.F} miles. Each place remembers where it was reached from, so we follow that trail back.`;out.path=p}out.push({t:r||`The nearest unfinished place is <b>${c}</b>, at ${D[c]}. Settle it, then look at its roads: ${ch.length?ch.join(", and ")+".":"nothing gets shorter."}`,D:{...D},done:[...done],cur:c,from:{...from}})}return out})();
+stepper("djS",DS,(s,i)=>{const pth=s.cur=="F"?DS.path:[];$("djD").innerHTML=DE.map(([a,b])=>{const p=pth.length&&Math.abs(pth.indexOf(a)-pth.indexOf(b))==1&&pth.includes(a)&&pth.includes(b);return line(DP[a],DP[b],p?{c:"var(--blue)",w:6}:{})}).join("")+DE.map(([a,b,w])=>tag(DP[a],DP[b],w)).join("")+Object.entries(DP).map(([k,p])=>dot(...p,k,k==s.cur?"var(--hi)":s.done.includes(k)?"var(--g)":"var(--card)")).join("");$("djD").setAttribute("aria-label","Settled: "+(s.done.join(", ")||"none"));$("djT").innerHTML=`<table class="dt"><tr>${Object.keys(DP).map(k=>`<th scope="col">${k}</th>`).join("")}</tr><tr>${Object.keys(DP).map(k=>`<td class="${k==s.cur?"hl":""}">${s.D[k]??"?"}</td>`).join("")}</tr></table><p class="muted" style="margin:8px 0 0">Shortest distance from A found so far. Filled dots are settled.</p>`});
+
+/* cheapest network */
+const TP={A:[40,60],B:[165,30],C:[300,70],D:[45,205],E:[175,150],F:[300,215]},TE=[["A","B",7],["B","C",5],["A","D",6],["A","E",8],["B","E",3],["C","E",6],["C","F",4],["D","E",9],["E","F",7],["D","F",11]];
+const join=set=>{const g={};Object.keys(TP).forEach(k=>g[k]=k);let loop=0;set.forEach(i=>{const [a,b]=TE[i];if(g[a]==g[b])loop=1;else{const o=g[a];Object.keys(g).forEach(k=>{if(g[k]==o)g[k]=g[b]})}});return{parts:new Set(Object.values(g)).size,loop}},best=(()=>{let s=[];[...TE.keys()].sort((a,b)=>TE[a][2]-TE[b][2]).forEach(i=>{if(!join([...s,i]).loop)s.push(i)});return s})(),cost=s=>s.reduce((t,i)=>t+TE[i][2],0);
+let lay=[];function mst(say){const c=cost(lay),j=join(lay),B=cost(best);$("mtD").innerHTML=TE.map(([a,b,w],i)=>{const u=lay.includes(i),A=TP[a],C=TP[b];return`<g role="button" tabindex="0" data-n="${i}" aria-pressed="${u}" aria-label="Cable ${a} to ${b}, cost ${w}">${line(A,C,{c:"transparent",w:30})}${line(A,C,u?{c:"var(--blue)",w:6}:{d:"5 6"})}<circle class="rim" cx="${(A[0]+C[0])/2}" cy="${(A[1]+C[1])/2}" r="15" fill="${u?"var(--hi)":"var(--card)"}" stroke="currentColor"/><text x="${(A[0]+C[0])/2}" y="${(A[1]+C[1])/2+5}" font-size="15" text-anchor="middle" ${u?'style="fill:#15161c"':""}>${w}</text></g>`}).join("")+Object.entries(TP).map(([k,p])=>dot(...p,k,"var(--g)")).join("");
+ $("mtM").innerHTML=`<b>Cost: £${c?c+",000":0}.</b> `+(say||(!lay.length?"No cables yet.":j.parts>1?`The villages are still in ${j.parts} separate groups.${j.loop?" You also have a loop, which wastes money.":""}`:c==B?'<span class="ok">Everyone is connected, and nothing cheaper is possible.</span>':j.loop?"Everyone is connected, but there's a loop. Remove one of its cables to save money.":`Everyone is connected. But it can be done for less. Can you swap a dear cable for a cheap one?`))}
+tap("mtD",n=>{n=+n;lay=lay.includes(n)?lay.filter(x=>x!=n):[...lay,n];mst()});$("mtA").addEventListener("click",()=>{lay=[...best];mst("The method is surprisingly simple. Take cables from cheapest to dearest, and skip any that would make a loop. Being greedy usually fails, but here it's proven to give the cheapest answer.")});$("mtR").addEventListener("click",()=>{lay=[];mst()});
+
+/* timetable */
+const CP={Maths:[170,40],Art:[55,100],Music:[285,100],French:[55,215],Biology:[285,215],History:[170,150]},CE=[["Maths","Art"],["Maths","Music"],["Maths","History"],["Art","French"],["Art","History"],["Music","Biology"],["Music","History"],["French","Biology"],["French","History"]],DY=["","Mon","Tue","Wed"],DC=["var(--card)","var(--hi)","var(--g)","var(--pale)"];let day={};
+function col(){const bad=CE.filter(([a,b])=>day[a]&&day[a]==day[b]),n=Object.keys(CP).filter(k=>day[k]).length;$("clD").innerHTML=CE.map(([a,b])=>{const x=bad.some(z=>z[0]==a&&z[1]==b);return line(CP[a],CP[b],x?{c:"var(--bad)",w:6}:{})}).join("")+Object.entries(CP).map(([k,p])=>{const d=day[k]||0;return`<g role="button" tabindex="0" data-n="${k}" aria-label="${k}: ${DY[d]||"no day"}"><rect class="rim" x="${p[0]-46}" y="${p[1]-26}" width="92" height="52" rx="10" fill="${DC[d]}" stroke="currentColor" stroke-width="2"/><text x="${p[0]}" y="${p[1]-3}" font-size="15" text-anchor="middle" ${d==1?'style="fill:#15161c"':""}>${k}</text><text x="${p[0]}" y="${p[1]+16}" font-size="14" text-anchor="middle" ${d==1?'style="fill:#15161c"':""}>${DY[d]||"tap"}</text></g>`}).join("");
+ $("clM").innerHTML=bad.length?`<span class="no">Clash:</span> ${bad.map(b=>b.join(" and ")).join("; ")} on the same day.`:n<6?`${n} of 6 exams placed. No clashes so far.`:'<span class="ok">All six fit into three days with no clashes.</span> Two days could never work: Maths, Art and History are all joined to each other, so they need a day each.'}
+tap("clD",k=>{day[k]=((day[k]||0)+1)%4;col()});$("clR").addEventListener("click",()=>{day={};col()});
+SITE.boot(()=>{kind(0);wset(0);grid(0);mst();col()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

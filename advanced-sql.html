@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced SQL</title>
+<meta name="claude:search" content="Part of a beginner computer science course: asking harder questions of a database. You compare rows with the average, name your steps, rank people without losing any rows, see what each kind of join keeps, climb a company tree, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}
+.tw{overflow-x:auto}.tw table{font-size:15px;width:100%;border-collapse:collapse;margin:0}.tw th,.tw td{padding:7px 9px;text-align:left}.tw caption{text-align:left;font-weight:700;padding:4px 0}.tw .hl{background:var(--hi);color:#15161c;font-weight:700}.tw .nul{color:var(--soft);font-style:italic}.tw .off td{color:var(--soft);text-decoration:line-through}.tw .g2 td{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){#rcT .pair,#jnA{grid-template-columns:minmax(0,1fr)}}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px}
+pre{margin:0}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="data">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Advanced SQL</h1>
+<p>"Who sold more than the average?" "Who came second in each shop?" "Which customers have never bought anything?" People ask questions like these at work every day.</p>
+<p>The Databases lesson covered SELECT, WHERE, GROUP BY and a first join. A few more tools let you answer almost anything. The results on this page were checked in a real database.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#data">The data</a><a href="#sub">A question inside a question</a><a href="#win">Window functions</a><a href="#join">Every kind of join</a><a href="#order">The order it really runs in</a><a href="#rec">Climbing a tree</a><a href="#traps">Three traps</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="data"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>The data for this page</h2>
+<div class="two">
+<div>
+<p>Seven people work in two shops. The table <code>staff</code> says how many sales each one made this week. Notice that Bea and Cal have the same number. That will matter later.</p>
+<p>Keep this table in mind. Every query up to the joins uses it.</p>
+</div>
+<div class="panel tw" id="dtT"></div>
+</div>
+</div></section>
+
+<section class="band" id="sub"><div class="in">
+<h2>A question inside a question</h2>
+<div class="two">
+<div>
+<p>Who sold more than the average? You need <b>two</b> steps: find the average, then compare. Put the first question in brackets inside the second. That's a <a class="term" href="#words" data-g="sub">subquery</a>.</p>
+<p>When questions get longer, brackets inside brackets become hard to read. <code>WITH</code> lets you <b>name</b> a step and use it below, like a line of working in maths. That's a <a class="term" href="#words" data-g="cte">common table expression</a>, or CTE.</p>
+<div class="row" id="sbB"></div>
+<p class="msg" id="sbM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><pre id="sbP"></pre><div class="tw" id="sbT" style="margin-top:14px"></div></div>
+</div>
+</div></section>
+
+<section class="band pale" id="win"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Window functions: add it up without losing rows</h2>
+<div class="two">
+<div>
+<p><code>GROUP BY</code> squashes many rows into one. Sometimes you want the total <b>and</b> every row. A <a class="term" href="#words" data-g="win">window function</a> looks at the rows around each row and writes its answer in a new column. No rows disappear.</p>
+<p><code>PARTITION BY</code> starts again for each shop. Switch it on and off, and watch the last column.</p>
+<div class="row" id="wnB"></div>
+<label class="sw"><input type="checkbox" id="wnC" checked> Do it separately for each shop</label>
+<p class="msg" id="wnM" aria-live="polite" style="margin-top:8px"></p>
+</div>
+<div class="panel"><pre id="wnP"></pre><div class="tw" id="wnT" style="margin-top:14px"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="join"><div class="in">
+<h2>Every kind of join</h2>
+<div class="two">
+<div>
+<p>A join matches rows from two tables. The kinds differ in one thing only: <b>what happens to rows with no partner</b>. Here, Cal has never ordered, and order 13 was placed by a guest.</p>
+<div class="row" id="jnB"></div>
+<p class="msg" id="jnM" aria-live="polite" style="margin-top:14px"></p>
+<div class="pair tw" id="jnA" style="margin-top:14px"></div>
+</div>
+<div class="panel"><pre id="jnP"></pre><div class="tw" id="jnT" style="margin-top:14px"></div></div>
+</div>
+</div></section>
+
+<section class="band pale" id="order"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>The order it really runs in</h2>
+<div class="two">
+<div>
+<p>You write SELECT first, but the database gets to it late. That explains some odd rules. For example, you can't use a window function in <code>WHERE</code>, because windows haven't been worked out yet.</p>
+<div id="orS"></div>
+</div>
+<div class="panel"><pre id="orP"></pre><div class="tw" id="orT" style="margin-top:14px"></div></div>
+</div>
+<p class="muted" style="margin-top:12px">This is the order you can rely on for the meaning. A database may do things differently inside, as long as the answer is the same.</p>
+</div></section>
+
+<section class="band" id="rec"><div class="in">
+<h2>Climbing a tree: a query that repeats</h2>
+<div class="two">
+<div>
+<p>Each person has a manager, who has a manager. How do you find everyone below Ada, however deep it goes? One join goes down only one level.</p>
+<p>A <a class="term" href="#words" data-g="rec">recursive CTE</a> starts with one row, then uses what it just found to find more, until nothing new turns up. The same trick works for folders inside folders, or parts inside parts.</p>
+<div id="rcS"></div>
+</div>
+<div class="panel"><pre>WITH RECURSIVE team AS (
+  SELECT id, name, 0 AS level
+  FROM people WHERE name = 'Ada'
+  UNION ALL
+  SELECT p.id, p.name, t.level + 1
+  FROM people p
+  JOIN team t ON p.manager_id = t.id
+)
+SELECT name, level FROM team;</pre><div class="tw" id="rcT" style="margin-top:14px"></div></div>
+</div>
+</div></section>
+
+<section class="band pale" id="traps"><div class="in">
+<h2>Three traps</h2>
+<div class="cards" style="margin-top:0">
+<div class="card"><h3>NULL isn't equal to anything</h3><p>NULL means "unknown", so <code>= NULL</code> is never true. Write <code>IS NULL</code>. And if a list contains a NULL, <code>NOT IN</code> can return no rows at all. <code>NOT EXISTS</code> is safer.</p></div>
+<div class="card"><h3>A join can multiply rows</h3><p>If a customer has two orders and three addresses, joining all of them gives six rows. Add up the totals now, and they're three times too big.</p></div>
+<div class="card"><h3>Ties need a rule</h3><p>Bea and Cal both sold 7. If you ask for "the top 2", which one is dropped? Add a second column to ORDER BY so that the answer is the same every time.</p></div>
+</div>
+<div class="note" style="margin-top:20px"><b>Is a clever query always faster?</b> No. A CTE is mainly there to make it readable. If a query is slow, look at its plan, as shown in the Database design lesson.</div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://www.postgresql.org/docs/current/tutorial-window.html">PostgreSQL, window functions</a>; <a href="https://www.postgresql.org/docs/current/queries-with.html">PostgreSQL, WITH queries</a>; <a href="https://www.sqlite.org/lang_select.html">SQLite, SELECT</a>. Small details of SQL differ between databases.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"advanced-sql.html",
+gl:[
+["sub","Subquery","A query inside another query.","\"Buy the cake that the baker recommends.\" First you must ask the baker.","WHERE sales > (SELECT AVG(sales) ...)"],
+["cte","Common table expression (CTE)","A named step at the top of a query. It starts with WITH.","Showing your working, line by line.","WITH best AS (...)"],
+["win","Window function","A sum or rank that looks at nearby rows but keeps them all.","Writing each runner's position beside their name.","RANK() OVER (...)"],
+["part","Partition","A group of rows that a window function treats on its own.","Separate races on the same day.","PARTITION BY shop"],
+["outer","Outer join","A join that keeps rows with no partner.","A guest list that includes people who came alone.","LEFT JOIN, FULL JOIN"],
+["rec","Recursive CTE","A query that keeps using its own results to find more.","Asking each person \"who works for you?\", again and again.","Everyone below a manager"]
+],
+quiz:[
+["What is a subquery?",["A slow query","A query inside another query","A query with no answer","Part of a table"],1,"The inner one is answered for the outer one to use."],
+["What does WITH do?",["Joins two tables","Gives a step a name, so you can use it below","Deletes rows","Sorts the answer"],1,"It makes long queries easier to read."],
+["How does a window function differ from GROUP BY?",["It's shorter","It keeps every row","It only counts","It needs two tables"],1,"GROUP BY gives one row for each group."],
+["What does PARTITION BY shop do?",["Deletes a shop","Starts the calculation again for each shop","Sorts by shop","Splits the database"],1,"Each shop gets its own first place."],
+["Two people tie for 2nd with RANK(). What rank comes next?",["2","3","4","5"],2,"RANK leaves a gap: 1, 2, 2, 4. DENSE_RANK would give 3."],
+["Which join keeps customers who have no orders?",["INNER JOIN","LEFT JOIN from customers","None of them","CROSS JOIN only"],1,"Their order columns are filled with NULL."],
+["How do you find customers who never ordered?",["INNER JOIN","LEFT JOIN, then WHERE orders.id IS NULL","ORDER BY id","COUNT(*)"],1,"Keep everyone, then keep only those without a partner."],
+["Why can't you put RANK() in WHERE?",["It's a spelling mistake","WHERE runs before windows are worked out","RANK is only for text","You can"],1,"Put it in a CTE first, then filter that."],
+["What is a recursive CTE good for?",["Adding two numbers","Following links to any depth, such as managers of managers","Making backups","Changing passwords"],1,"It repeats until it finds nothing new."],
+["What is true about NULL = NULL in SQL?",["It's true","It isn't true, because both are unknown","It's an error","It's zero"],1,"Use IS NULL to test for it."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* o: cap = title, hl = column to highlight, row = class for a row */
+const table=(cols,rows,o={})=>`<table>${o.cap?`<caption>${o.cap}</caption>`:""}<thead><tr>${cols.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr class="${o.row?o.row(r,i):""}">${r.map((v,j)=>`<td class="${v===null?"nul":j===o.hl?"hl":""}">${v===null?"NULL":v}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+const ST=[["Ann","North",9],["Bea","North",7],["Cal","North",7],["Dev","North",4],["Eve","South",8],["Fay","South",6],["Gus","South",1]],SC=["name","shop","sales"];
+$("dtT").innerHTML=table(SC,ST,{cap:"staff"});
+
+const SB=[["Inside brackets","SELECT name, sales\nFROM staff\nWHERE sales > (\n  SELECT AVG(sales) FROM staff\n)\nORDER BY sales DESC, name;",["name","sales"],[["Ann",9],["Eve",8],["Bea",7],["Cal",7]],"The inner query gives 6. The outer one then keeps everyone above 6. Fay sold exactly 6, so Fay isn't on the list."],["Named with WITH","WITH usual AS (\n  SELECT AVG(sales) AS mean FROM staff\n)\nSELECT name, sales\nFROM staff, usual\nWHERE sales > mean\nORDER BY sales DESC, name;",["name","sales"],[["Ann",9],["Eve",8],["Bea",7],["Cal",7]],"The same answer. The step now has a name, so you can read the query from top to bottom."],["Above their own shop's average","SELECT name, shop, sales\nFROM staff AS s\nWHERE sales > (\n  SELECT AVG(sales) FROM staff\n  WHERE shop = s.shop\n)\nORDER BY shop, sales DESC, name;",["name","shop","sales"],[["Ann","North",9],["Bea","North",7],["Cal","North",7],["Eve","South",8],["Fay","South",6]],"The inner query mentions <code>s.shop</code> from the outer one, so its answer changes with the shop. North's average is 6.75 and South's is 5. Now Fay counts."]];
+function sub(i){on("sbB",i);const q=SB[i];$("sbP").textContent=q[1];$("sbT").innerHTML=table(q[2],q[3]);$("sbM").innerHTML=q[4]}btns("sbB",SB.map(s=>s[0]),sub);
+
+/* windows, worked out here for every setting */
+const WN=[["Rank","RANK() OVER (@ORDER BY sales DESC)","place","sales DESC",(g,i)=>1+g.filter(r=>r[2]>g[i][2]).length,"Bea and Cal tie, so they share a place and the next one is skipped. <code>ROW_NUMBER()</code> would give them different numbers. <code>DENSE_RANK()</code> wouldn't skip."],["Running total","SUM(sales) OVER (@ORDER BY name)","so_far","name",(g,i)=>g.slice(0,i+1).reduce((s,r)=>s+r[2],0),"Each row adds its own sales to everything above it."],["Compare with the average","sales - AVG(sales) OVER (@)","vs_avg","sales DESC",(g,i)=>g[i][2]-g.reduce((s,r)=>s+r[2],0)/g.length,"Every row can see the average and still keep its own name. GROUP BY can't do that on its own."],["Look at the row before","LAG(sales) OVER (@ORDER BY name)","before","name",(g,i)=>i?g[i-1][2]:null,"<code>LAG</code> fetches a value from the row before. It's handy for \"compared with last month\". The first row has nothing before it, so it gets NULL."]];
+let wi=0;function win(){const p=$("wnC").checked,w=WN[wi],srt=(a,b)=>(w[3]=="name"?0:b[2]-a[2])||(a[0]<b[0]?-1:1),gs=p?["North","South"].map(s=>ST.filter(r=>r[1]==s)):[ST.slice()],rows=[];gs.forEach(g=>{g.sort(srt);g.forEach((r,i)=>rows.push([...r,w[4](g,i)]))});on("wnB",wi);
+ $("wnP").textContent=`SELECT name, shop, sales,\n  ${w[1].replace("@",p?"\n    PARTITION BY shop ":"").replace(/ \)/,")").replace("shop ORDER","shop\n    ORDER")} AS ${w[2]}\nFROM staff\nORDER BY ${p?"shop, ":""}${w[3]=="name"?"name":"sales DESC, name"};`;
+ $("wnT").innerHTML=table([...SC,w[2]],rows.map(r=>[r[0],r[1],r[2],typeof r[3]=="number"?Math.round(r[3]*100)/100:r[3]]),{hl:3,row:r=>p&&r[1]=="South"?"g2":""});$("wnM").innerHTML=w[5]}
+btns("wnB",WN.map(w=>w[0]),i=>{wi=i;win()});$("wnC").addEventListener("change",win);
+
+/* joins */
+const CU=[[1,"Sam"],[2,"Bea"],[3,"Cal"]],OD=[[10,"Mug",1],[11,"Pen",1],[12,"Hat",2],[13,"Bag",null]];
+$("jnA").innerHTML=table(["id","name"],CU,{cap:"customers"})+table(["id","item","customer_id"],OD,{cap:"orders"});
+const JH=(k)=>`SELECT c.name, o.item\nFROM customers AS c\n${k} JOIN orders AS o\n  ON o.customer_id = c.id\nORDER BY o.id;`,JN=[["INNER",JH("INNER"),[["Sam","Mug"],["Sam","Pen"],["Bea","Hat"]],"Only rows with a partner on both sides. Cal and the guest's bag both vanish."],["LEFT",JH("LEFT"),[["Cal",null],["Sam","Mug"],["Sam","Pen"],["Bea","Hat"]],"Every row from the <b>first</b> table, partner or not. Cal is kept, with NULL for the item. RIGHT JOIN does the same for the second table."],["FULL",JH("FULL"),[["Cal",null],["Sam","Mug"],["Sam","Pen"],["Bea","Hat"],[null,"Bag"]],"Everything from both sides. It's good for finding mismatches between two lists."],["Never ordered","SELECT c.name\nFROM customers AS c\nLEFT JOIN orders AS o\n  ON o.customer_id = c.id\nWHERE o.id IS NULL;",[["Cal"]],"Keep everyone with a LEFT JOIN, then keep only the rows with no partner. This is often called an anti-join."],["With itself","SELECT a.name, b.name AS same_sales\nFROM staff AS a\nJOIN staff AS b\n  ON a.sales = b.sales\n AND a.name < b.name;",[["Bea","Cal"]],"One table, used twice under two names. The last line stops people from being matched with themselves, and stops each pair from appearing twice."]];
+function join(i){on("jnB",i);const j=JN[i];$("jnP").textContent=j[1];$("jnT").innerHTML=table(i==3?["name"]:i==4?["name","same_sales"]:["name","item"],j[2]);$("jnM").innerHTML=j[3]+(i==1||i==2?" <span class=\"muted\">Some databases put NULLs last when sorting, so the order may differ.</span>":"")}btns("jnB",JN.map(j=>j[0]),join);
+
+/* logical order */
+const OQ=["SELECT shop, SUM(sales) AS total","FROM staff","WHERE sales > 1","GROUP BY shop","HAVING SUM(sales) > 10","ORDER BY total DESC","LIMIT 1;"],OS=[[1,"<b>FROM</b> comes first: fetch the table. Seven rows.",()=>table(SC,ST)],[2,"<b>WHERE</b> drops rows one at a time. Gus sold 1, so that row goes. Six are left.",()=>table(SC,ST,{row:r=>r[2]>1?"":"off"})],[3,"<b>GROUP BY</b> puts the rest into groups. Six rows become two.",()=>table(["shop","rows in group"],[["North","Ann, Bea, Cal, Dev"],["South","Eve, Fay"]])],[4,"<b>HAVING</b> drops whole groups. It's like WHERE, but it runs after grouping, so it can use totals. Both shops pass.",()=>table(["shop","SUM(sales)"],[["North",27],["South",14]])],[0,"<b>SELECT</b> now picks the columns and gives them names. Window functions are worked out here too.",()=>table(["shop","total"],[["North",27],["South",14]])],[5,"<b>ORDER BY</b> sorts. It runs after SELECT, so it can use the name <code>total</code>.",()=>table(["shop","total"],[["North",27],["South",14]])],[6,"<b>LIMIT</b> cuts the list short. That's the answer: North, with 27.",()=>table(["shop","total"],[["North",27]])]];
+stepper("orS",OS.map(o=>({t:o[1]})),(k,i)=>{$("orP").innerHTML=OQ.map((l,j)=>j==OS[i][0]?`<mark style="background:var(--hi);color:#15161c">${esc(l)}</mark>`:esc(l)).join("\n");$("orT").innerHTML=OS[i][2]()});
+
+/* recursion */
+const PP=[[1,"Ada",null],[2,"Ben",1],[3,"Cat",1],[4,"Dan",2],[5,"Eli",4],[6,"Zoe",null]],LV=[["Ada"],["Ben","Cat"],["Dan"],["Eli"]];
+stepper("rcS",[{t:"This is the table. Zoe runs a different company. <b>Start:</b> the first part of the query finds Ada, at level 0."},{t:"<b>Round 1.</b> Who has Ada as their manager? Ben and Cat, at level 1."},{t:"<b>Round 2.</b> Who has Ben or Cat as their manager? Dan, at level 2."},{t:"<b>Round 3.</b> Who works for Dan? Eli, at level 3."},{t:"<b>Round 4.</b> Nobody works for Eli. Nothing new was found, so it stops. Zoe was never reached. (If the data had a circle, such as Ada working for Eli, it would never stop, so real queries often add a limit.)"}],(k,i)=>{const f=LV.slice(0,i+1).flatMap((l,d)=>l.map(n=>[n,d]));$("rcT").innerHTML='<div class="pair">'+table(["id","name","manager_id"],PP,{cap:"people"})+table(["name","level"],f,{cap:"team so far",row:r=>""})+"</div>"});
+SITE.boot(()=>{sub(0);win();join(0)});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

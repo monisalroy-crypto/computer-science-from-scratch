@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How programs use memory</title>
+<meta name="claude:search" content="Part of a beginner computer science course: where a program keeps its values, and who tidies up afterwards. You follow names that point at the same list, watch function calls pile up, clean up lost objects, read past the end of a box in C, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}
+.panel svg{width:100%;height:auto;display:block}
+.cells{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;font:600 16px var(--mono);text-align:center}.cells div{border:1px solid var(--edge);border-radius:6px;padding:12px 0;background:var(--card)}.cells small{display:block;font:500 12px var(--mono);color:var(--soft)}.cells .hit{background:var(--hi);color:#15161c;border-color:#15161c}.cells .hit small{color:#15161c}.cells .own{border-width:2px;border-color:var(--blue)}
+@media(max-width:600px){.cells{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="system">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>How programs use memory</h1>
+<p>You change one list, and another list changes too. An app gets slower the longer it's open. A message that's too long lets a stranger into a computer.</p>
+<p>All three come from the same place: how a program uses its working <a class="term" href="#words" data-g="mem">memory</a>. Once you can picture it, these stop being mysteries.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#two">The stack and the heap</a><a href="#names">Names are labels</a><a href="#calls">How calls pile up</a><a href="#count">Counting the labels</a><a href="#sweep">Marking and sweeping</a><a href="#ptr">Pointers in C</a><a href="#ways">Who does the tidying?</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="two"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Two places to keep things</h2>
+<div class="two">
+<div>
+<p>A running program has two main areas for its values.</p>
+<p>The <a class="term" href="#words" data-g="stack">stack</a> is like a pile of trays. Each function that starts gets a tray for its own small things. When it ends, the top tray goes, and everything on it goes too. It's quick and tidy.</p>
+<p>The <a class="term" href="#words" data-g="heap">heap</a> is like a big storeroom. You can put something of any size there, at any time, and it can stay after the function ends. But someone has to clear out what's no longer needed.</p>
+</div>
+<div class="panel"><svg viewBox="0 0 340 210" role="img" aria-label="A stack of two trays on the left, with names that point to a list and some text in the heap on the right"><g font-size="14" fill="currentColor"><text x="70" y="16" text-anchor="middle" font-weight="700">Stack</text><text x="255" y="16" text-anchor="middle" font-weight="700">Heap</text><rect x="180" y="26" width="152" height="176" rx="12" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/><rect x="8" y="30" width="126" height="76" rx="8" fill="var(--g)" stroke="currentColor" stroke-width="2"/><text x="18" y="48" font-weight="700">add_up()</text><text x="18" y="70">total: 12</text><text x="18" y="92">prices</text><rect x="8" y="118" width="126" height="76" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><text x="18" y="136" font-weight="700">main program</text><text x="18" y="158">basket</text><text x="18" y="180">name</text><rect x="204" y="50" width="106" height="40" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><text x="257" y="75" text-anchor="middle">[3, 4, 5]</text><rect x="204" y="140" width="106" height="40" rx="8" fill="var(--card)" stroke="currentColor" stroke-width="2"/><text x="257" y="165" text-anchor="middle">"Sam"</text><g fill="none" stroke="currentColor" stroke-width="2"><path d="M68 87H160L200 74M72 153H150L200 82M62 175H160L200 162"/></g><g><circle cx="201" cy="73" r="4"/><circle cx="201" cy="82" r="4"/><circle cx="201" cy="162" r="4"/></g></g></svg></div>
+</div>
+<p class="muted">This picture fits languages such as C. In Python every value lives in the heap, even small numbers, and the trays hold only names that point to them.</p>
+</div></section>
+
+<section class="band" id="names"><div class="in">
+<h2>A name is a label, not a box</h2>
+<div class="two">
+<div>
+<p>In Python, a variable doesn't <b>contain</b> a list. It <b>points</b> to one. That's a <a class="term" href="#words" data-g="ref">reference</a>. Two names can point to the same list, like two luggage labels on one suitcase.</p>
+<div id="nmS"></div>
+</div>
+<div class="panel"><pre id="nmP" style="margin:0 0 14px"></pre><svg id="nmD" viewBox="0 0 340 130" role="img"></svg></div>
+</div>
+<div class="note" style="margin-top:20px"><b>The bug to watch for.</b> <code>b = a</code> doesn't copy a list. Write <code>b = a.copy()</code> when you want a separate one. And that copy is only one level deep: lists inside the list are still shared.</div>
+</div></section>
+
+<section class="band pale" id="calls"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>How function calls pile up</h2>
+<div class="two">
+<div>
+<p>This function multiplies a number by every smaller one, down to 1. To do it, it <b>calls itself</b> with a smaller number. Each call gets its own tray, called a <a class="term" href="#words" data-g="frame">stack frame</a>, with its own <code>n</code>.</p>
+<div id="clS"></div>
+<p style="margin-top:14px"><b>If it never stops,</b> the pile grows until there's no room. That's a stack overflow. Python stops you first, with a RecursionError, usually after about 1,000 calls.</p>
+</div>
+<div class="panel"><pre style="margin:0 0 14px">def fact(n):
+    if n == 1:
+        return 1
+    return n * fact(n - 1)
+
+print(fact(4))</pre><svg id="clD" viewBox="0 0 340 210" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="count"><div class="in">
+<h2>Tidying up by counting labels</h2>
+<div class="two">
+<div>
+<p>When can the storeroom throw something out? When nothing points to it any more. Standard Python keeps a count of references on every object. When the count reaches 0, the object goes straight away. This is <a class="term" href="#words" data-g="rc">reference counting</a>.</p>
+<p>Tap a name to make it let go.</p>
+<div class="row" id="ctB"></div>
+<p class="msg" id="ctM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="ctD" viewBox="0 0 340 190" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="sweep"><div class="in">
+<h2>Tidying up by marking and sweeping</h2>
+<div class="two">
+<div>
+<p>Counting has a blind spot. If two objects point at <b>each other</b>, their counts never reach 0, even when nobody else can reach them.</p>
+<p>So another method starts from the names your program can still use, follows every arrow, and <b>marks</b> what it finds. Then it <b>sweeps</b> away the rest. This is <a class="term" href="#words" data-g="gc">garbage collection</a>. JavaScript works this way. Python counts references and also runs a check for these loops.</p>
+<div id="swS"></div>
+</div>
+<div class="panel"><svg id="swD" viewBox="0 0 340 220" role="img"></svg></div>
+</div>
+<p style="margin-top:16px"><b>The price.</b> Finding garbage takes time, and the program may pause for a moment. Collectors are designed to keep those pauses short, often by checking new objects more often than old ones, because most objects are thrown away young.</p>
+</div></section>
+
+<section class="band" id="ptr"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Pointers: holding the address yourself</h2>
+<div class="two">
+<div>
+<p>Memory is a long row of numbered boxes. The number is the <a class="term" href="#words" data-g="addr">address</a>. In C you can hold an address yourself, and it's called a <a class="term" href="#words" data-g="ptr">pointer</a>. <code>&amp;x</code> means "the address of x". <code>*p</code> means "whatever is at the address in p".</p>
+<p>Here, <code>scores</code> owns four boxes. Something else, <code>is_admin</code>, happens to live right after it.</p>
+<div class="row" id="ptB"></div>
+<p class="msg" id="ptM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><pre id="ptP" style="margin:0 0 14px"></pre><div class="cells" id="ptC"></div></div>
+</div>
+<p class="muted" style="margin-top:12px">Simplified: a real whole number usually takes four boxes, and nothing promises what comes after the list.</p>
+</div></section>
+
+<section class="band pale" id="ways"><div class="in">
+<h2>Who does the tidying?</h2>
+<table class="stack"><thead><tr><th>Way</th><th>Languages</th><th>Good</th><th>Costs</th></tr></thead><tbody>
+<tr><td>You do it by hand</td><td>C</td><td>Full control, no pauses</td><td>Forget once and you have a leak. Free too early and you have a security hole</td></tr>
+<tr><td>A collector does it</td><td>Java, JavaScript, Go, C#</td><td>You can mostly ignore it</td><td>More memory, and small pauses</td></tr>
+<tr><td>Count the references</td><td>Swift, and standard Python with a loop check</td><td>Things go as soon as they're unused</td><td>Updating the counts takes work</td></tr>
+<tr><td>Every value has one owner</td><td>Rust</td><td>The compiler checks it, so there's no collector</td><td>The rules take time to learn</td></tr>
+</tbody></table>
+<h3 style="margin-top:26px">Three famous mistakes</h3>
+<div class="cards">
+<div class="card"><h3>Memory leak</h3><p>You keep things you'll never use again. The program grows until the computer slows down. It can happen in Python too, if a list keeps everything forever.</p></div>
+<div class="card"><h3>Use after free</h3><p>You give a box back but keep its address. Later, something else lives there, and you read or change it by mistake.</p></div>
+<div class="card"><h3>Buffer overflow</h3><p>You write past the end of your boxes, onto someone else's. Attackers have used this for decades.</p></div>
+</div>
+<p style="margin-top:16px">In 2019 Microsoft said that about 70% of the security holes it recorded each year were memory mistakes like these. That's a big reason why Rust and other memory-safe languages are being used for more system software.</p>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://docs.python.org/3/library/gc.html">Python, the garbage collector</a>; <a href="https://developer.mozilla.org/docs/Web/JavaScript/Guide/Memory_management">MDN, memory management</a>; <a href="https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html">The Rust book, ownership</a>; <a href="https://www.microsoft.com/en-us/msrc/blog/2019/07/a-proactive-approach-to-more-secure-code">Microsoft, a proactive approach to more secure code (2019)</a>.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"program-memory.html",
+gl:[
+["mem","Memory","Where a running program keeps the values it's using. Also called RAM.","The worktop, not the cupboard.","8 GB in a laptop"],
+["stack","Stack","The area where each running function keeps its own small values.","A pile of trays: last on, first off.","The n in each call"],
+["heap","Heap","The area for things of any size that can outlive a function.","A storeroom.","A long list, a picture"],
+["ref","Reference","A link from a name to a value.","A luggage label on a suitcase.","b = a gives one list two names"],
+["frame","Stack frame","One function call's part of the stack.","One tray in the pile.","fact(3) has its own n"],
+["rc","Reference counting","Keeping a count of how many things point to each object.","A library book with a list of who still needs it.","Count 0: remove it"],
+["gc","Garbage collection","Automatically finding and clearing out what can't be reached any more.","A cleaner who only takes what nobody can get to.","Mark and sweep"],
+["addr","Address","The number of a place in memory.","A house number.","Box 104"],
+["ptr","Pointer","A value that holds an address.","A note that says \"look in locker 104\".","int *p in C"]
+],
+quiz:[
+["What happens to a function's stack frame when the function ends?",["It stays forever","It's removed","It moves to the disk","It's copied"],1,"The top tray comes off the pile."],
+["In Python, a = [1, 2] and then b = a. You add 3 to b. What is a?",["[1, 2]","[1, 2, 3]","[3]","An error"],1,"Both names point to the same list."],
+["How do you get a separate list?",["b = a","b = a.copy()","b == a","copy b"],1,"Then changes to one don't touch the other."],
+["What causes a stack overflow?",["A file that's too big","A function that keeps calling itself without stopping","Too many windows","A virus"],1,"Every call adds a frame, until there's no room."],
+["With reference counting, when is an object removed?",["Every hour","When its count reaches 0","When you close the program","When it's big"],1,"Nothing points to it, so nobody can miss it."],
+["Why isn't counting enough on its own?",["Numbers can be wrong","Two objects that point at each other keep each other's count above 0","It's too fast","It only works for text"],1,"That's why Python also checks for loops."],
+["What does mark and sweep keep?",["The newest objects","Everything it can reach from the program's names","The biggest objects","Everything"],1,"Whatever it can't reach is swept away."],
+["What does a pointer hold?",["A picture","An address in memory","A password","A function's name"],1,"Follow it to find the value."],
+["A program writes a tenth item into a list with room for eight. In C, what might happen?",["Nothing ever","It changes something else in memory","The list grows","The compiler always stops it"],1,"C doesn't check, which is why this can be a security hole."],
+["How does Rust manage without a collector?",["It never frees memory","The compiler checks who owns each value","You restart it often","It uses the disk"],1,"When the owner goes, the value goes."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+const T=(x,y,t,o="")=>`<text x="${x}" y="${y}" font-size="15" fill="currentColor" ${o}>${t}</text>`,MID='text-anchor="middle"';
+const box=(x,y,w,h,t,f="var(--card)",c="currentColor",ex="")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f}" stroke="currentColor" stroke-width="2" ${ex}/><text x="${x+w/2}" y="${y+h/2+5}" font-size="15" font-weight="600" text-anchor="middle" fill="${c}">${t}</text>`;
+const arr=(x1,y1,x2,y2,ex="")=>{const L=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/L,v=(y2-y1)/L;return `<path d="M${x1} ${y1}L${x2-u*8} ${y2-v*8}" stroke="currentColor" stroke-width="2" ${ex}/><path d="M${x2} ${y2}L${x2-u*11-v*5} ${y2-v*11+u*5}L${x2-u*11+v*5} ${y2-v*11-u*5}Z" fill="currentColor"/>`};
+
+/* names */
+const NM=[["a = [1, 2]",["[1, 2]"],{a:0},"The list goes into the heap. The name <b>a</b> points to it."],["b = a",["[1, 2]"],{a:0,b:0},"No new list is made. <b>b</b> is a second label on the same one."],["b.append(3)",["[1, 2, 3]"],{a:0,b:0},"You changed the list through b. Print a, and you get [1, 2, 3] as well."],["b = a.copy()",["[1, 2, 3]","[1, 2, 3]"],{a:0,b:1},"Now there are <b>two</b> lists. They look the same, but they're separate."],["b.append(4)",["[1, 2, 3]","[1, 2, 3, 4]"],{a:0,b:1},"Only b's list changes this time."]];
+stepper("nmS",NM.map(n=>({t:n[3]})),(k,i)=>{$("nmP").textContent=NM.slice(0,i+1).map((n,j)=>(j==i?"> ":"  ")+n[0]).join("\n");const [,h,n]=NM[i];$("nmD").innerHTML=Object.entries(n).map(([s,o],j)=>box(12,14+j*60,50,40,s,"var(--g)")+arr(62,34+j*60,170,34+o*60)).join("")+h.map((v,j)=>box(172,14+j*60,150,40,v)).join("");$("nmD").setAttribute("aria-label",Object.entries(n).map(([s,o])=>`${s} points to ${h[o]}`).join(", "))});
+
+/* calls */
+const CL=[[[4]],[[4],[3]],[[4],[3],[2]],[[4],[3],[2],[1]],[[4],[3],[2],[1,1]],[[4],[3],[2,2]],[[4],[3,6]],[[4,24]],[]],CT=["The program calls fact(4). One tray goes on the pile.","It needs fact(3) before it can finish, so another tray goes on top. fact(4) waits.","Then fact(2). Each tray has <b>its own n</b>.","Then fact(1). The pile is at its highest.","n is 1, so this call can answer at once: <b>1</b>.","Its tray is gone. fact(2) can now finish: 2 × 1 = <b>2</b>.","fact(3) finishes: 3 × 2 = <b>6</b>.","fact(4) finishes: 4 × 6 = <b>24</b>.","The pile is empty, and 24 is printed."];
+stepper("clS",CT.map(t=>({t})),(k,i)=>{$("clD").innerHTML=`<path d="M40 206H300" stroke="currentColor" stroke-width="3"/>`+CL[i].map((f,j)=>box(60,158-j*48,220,42,`fact(${f[0]})   n = ${f[0]}${f[1]?`   gives ${f[1]}`:""}`,j==CL[i].length-1?"var(--hi)":"var(--card)",j==CL[i].length-1?"#15161c":"currentColor")).join("")+(CL[i].length?"":T(170,110,"Output: 24",MID));$("clD").setAttribute("aria-label",CL[i].length?"Pile from the bottom: "+CL[i].map(f=>`fact(${f[0]})`).join(", "):"Empty pile")});
+
+/* reference counts */
+const CN=["photo","cover","shared"],CO=[0,0,1];let ct=[1,1,1];
+function cnt(m){const c=[0,1].map(o=>ct.filter((v,i)=>v&&CO[i]==o).length);$("ctB").innerHTML=CN.map((n,i)=>`<button type="button" data-i="${i}" ${ct[i]?"":"disabled"}>${ct[i]?`del ${n}`:`${n} is gone`}</button>`).join("")+'<button type="button" data-i="r">Start again</button>';
+ $("ctD").innerHTML=CN.map((n,i)=>ct[i]?box(8,12+i*60,90,40,n,"var(--g)")+arr(98,32+i*60,196,CO[i]?140:62):"").join("")+["cat.jpg","list.txt"].map((n,o)=>c[o]?box(198,34+o*80,134,46,`${n} (${c[o]})`):T(265,62+o*80,"removed",MID)).join("");$("ctD").setAttribute("aria-label",`cat.jpg has ${c[0]} references, list.txt has ${c[1]}`);$("ctM").innerHTML=m||"The number in brackets is the count."}
+$("ctB").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.i=="r"){ct=[1,1,1];return cnt()}const i=+b.dataset.i;ct[i]=0;const o=CO[i],n=ct.filter((v,k)=>v&&CO[k]==o).length,f=["cat.jpg","list.txt"][o];cnt(n?`The label is gone, but ${f} still has ${n} reference, so it stays.`:`<b>${f} has 0 references.</b> Nobody can use it any more, so its memory is freed at once.`)});
+
+/* mark and sweep */
+const SW={A:[110,30],B:[210,30],C:[110,100],D:[210,170],E:[290,170],F:[290,60]},SL=[["A","B"],["A","C"],["D","E"],["E","D"]],SM=[[],["A"],["A","B","C"],["A","B","C"]],ST=["Your program can use one name, <b>page</b>. Boxes are objects, and arrows are references. Which boxes are rubbish?","<b>Mark.</b> Start at the name and mark what it points to: A.","Follow every arrow from there: B and C are marked too. Nothing leads to D, E or F.","<b>Sweep.</b> Everything without a mark goes. D and E pointed at each other, but that didn't save them."];
+stepper("swS",ST.map(t=>({t})),(k,i)=>{const live=i<3?Object.keys(SW):SM[3],P=n=>[SW[n][0],SW[n][1]];let h=box(4,30,62,36,"page","var(--g)")+arr(66,48,92,48);
+ if(live.includes("B"))h+=arr(144,48,192,48);if(live.includes("C"))h+=arr(118,66,118,98);if(live.includes("D"))h+=arr(244,182,272,182)+arr(272,196,244,196);
+ h+=live.map(n=>box(SW[n][0]-18,SW[n][1],52,36,n,SM[i].includes(n)?"var(--hi)":"var(--card)",SM[i].includes(n)?"#15161c":"currentColor")).join("");$("swD").innerHTML=h;$("swD").setAttribute("aria-label",`Objects ${live.join(", ")}. Marked: ${SM[i].join(", ")||"none"}`)});
+
+/* pointers */
+const PC=[["Point at the first score","int *p = &scores[0];",0,0,"p holds the number <b>100</b>, which is the address of the first box. It doesn't hold the score."],["Read through it","int *p = &scores[0];\nint x = *p;      // x is 7",0,0,"Follow the address in p, and you find <b>7</b>."],["Write through it","int *p = &scores[0];\n*p = 9;",0,9,"The first score is now <b>9</b>, although the code never says <code>scores</code> on that line."],["Move along","int *p = &scores[0];\np = p + 2;\nint x = *p;      // x is 5",2,0,"Adding 2 moves two boxes along, to address 102."],["Go too far","int *p = &scores[0];\np = p + 4;       // past the end\n*p = 1;          // whose box is this?",4,1,"scores ends at 103. Address 104 belongs to <b>is_admin</b>, and you've just set it to 1. C doesn't check. If a stranger controls the value, this is how break-ins happen."]];
+function ptr(i){on("ptB",i);const [,c,at,w,m]=PC[i],v=[7,3,5,8,0,"","",""];if(w)v[at]=w;$("ptP").textContent="int scores[4] = {7, 3, 5, 8};\nint is_admin = 0;\n\n"+c;$("ptC").innerHTML=v.map((x,k)=>`<div class="${k==at?"hit":""} ${k<4?"own":""}">${x===""?"&nbsp;":x}<small>${100+k}</small></div>`).join("");$("ptM").innerHTML=(i==4?'<span class="no">Out of bounds.</span> ':"")+m+" <span class=\"muted\">Blue edges mark the boxes that belong to scores.</span>"}
+btns("ptB",PC.map(p=>p[0]),ptr);
+SITE.boot(()=>{cnt();ptr(0)});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

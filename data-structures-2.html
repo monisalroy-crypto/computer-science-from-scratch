@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced data structures</title>
+<meta name="claude:search" content="Part of a beginner computer science course: clever ways to arrange data. You run a hospital waiting list on a heap, complete words with a trie, keep a tree from turning into a long line, fool a Bloom filter, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}
+.panel svg{width:100%;height:auto;display:block}
+.inp{display:flex;gap:8px;flex-wrap:wrap}.inp input{flex:1 1 140px;font:600 18px var(--mono);min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font:600 16px var(--mono);border:1px solid var(--line);border-radius:8px;padding:5px 9px;background:var(--card)}.chips .hit{background:var(--hi);color:#15161c;border-color:#15161c}
+.bloom{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;font:700 18px var(--mono);text-align:center}.bloom div{border:1px solid var(--edge);border-radius:6px;padding:8px 0;background:var(--card)}.bloom small{display:block;font:500 12px var(--mono);color:var(--soft)}.bloom .one{background:var(--fill);color:#fff}.bloom .one small{color:#fff}.bloom .ask{outline:3px solid var(--hi);outline-offset:-1px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="thinking">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Advanced data structures</h1>
+<p>A hospital sees the most urgent person first. Your phone finishes a word after two letters. A browser checks a web address against a huge list of dangerous ones in an instant.</p>
+<p>Each one depends on choosing the right shape for the data. The Data structures lesson covered lists, stacks, queues, dictionaries and trees. These five go further.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#set">Sets and multisets</a><a href="#heap">The heap</a><a href="#trie">The trie</a><a href="#bal">Balanced trees</a><a href="#bloom">The Bloom filter</a><a href="#pick">Which one should I use?</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="set"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Sets: is it in or out?</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="set">set</a> holds each thing <b>once</b>, in no special order. It answers "have I seen this before?" almost instantly, however big it gets, because it uses the same trick as a dictionary.</p>
+<p>A <a class="term" href="#words" data-g="multi">multiset</a> also remembers <b>how many</b>. In Python it's called a <code>Counter</code>. Type some words and compare.</p>
+<div class="ctl"><label for="stI" style="font-weight:600">Words, with spaces between them</label><input id="stI" value="tea cake tea bun tea cake" maxlength="80" autocapitalize="off" autocomplete="off" spellcheck="false"></div>
+</div>
+<div class="panel"><p class="muted" style="margin:0 0 6px">Set</p><div class="chips" id="stA"></div><p class="muted" style="margin:16px 0 6px">Multiset</p><div class="chips" id="stB"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="heap"><div class="in">
+<h2>A heap: always know what's most urgent</h2>
+<div class="two">
+<div>
+<p>In an emergency department, the most urgent patient goes next, not the first to arrive. That's a <a class="term" href="#words" data-g="pq">priority queue</a>. Here 1 is the most urgent.</p>
+<p>A <a class="term" href="#words" data-g="heap">heap</a> is a clever way to build one. It follows a single rule: <b>a parent is never less urgent than its children</b>. So the most urgent is always at the top. The rest is only roughly in order, and that saves a lot of work.</p>
+<div class="row"><button type="button" class="primary" id="hpA">New patient</button><button type="button" id="hpP">See the next patient</button><button type="button" id="hpR">Start again</button></div>
+<p class="msg" id="hpM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="hpS" viewBox="0 0 340 220" role="img"></svg><p class="muted" style="margin:10px 0 6px">The same heap, stored as a plain list</p><div class="chips" id="hpL"></div></div>
+</div>
+<p class="muted">This heap is a data structure. It has nothing to do with the part of memory that's also called the heap.</p>
+</div></section>
+
+<section class="band pale" id="trie"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>A trie: finish my word</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="trie">trie</a> (most people say "try") stores words letter by letter. Words that start the same way share the same path. To find every word starting with "ca", walk two steps and look at what hangs below.</p>
+<p>It takes one step for each letter you type, whether there are ten words or ten million.</p>
+<div class="ctl"><label for="trI" style="font-weight:600">Start typing: try c, ca, car or do</label><input id="trI" value="ca" maxlength="8" autocapitalize="off" autocomplete="off" spellcheck="false"></div>
+<p class="msg" id="trM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="trS" viewBox="0 0 340 300" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="bal"><div class="in">
+<h2>Balanced trees: stop the tree from becoming a line</h2>
+<div class="two">
+<div>
+<p>In a search tree, smaller things go left and bigger things go right. Each step down skips about half of what's left. That only works if the tree is bushy.</p>
+<p>Add 1, 2, 3, 4 in order to a plain tree and it becomes a long line, no better than a list. A <a class="term" href="#words" data-g="bal">balanced tree</a> notices when one side gets too deep and <b>rotates</b> a few links to fix it.</p>
+<div class="row" id="blM"></div>
+<div class="row" style="margin-top:8px"><button type="button" class="primary" id="blA">Add the next number</button><button type="button" id="blS">Add in a mixed order</button><button type="button" id="blR">Start again</button></div>
+<p class="msg" id="blT" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="blD" viewBox="0 0 340 260" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">Databases use a cousin called a <b>B-tree</b>. Each point holds hundreds of keys instead of one, so even a table with millions of rows is only a few steps deep. That matters because each step may mean reading from the disk.</p>
+</div></section>
+
+<section class="band pale" id="bloom"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>A Bloom filter: a tiny memory that says "maybe"</h2>
+<div class="two">
+<div>
+<p>Suppose you have a billion items and little memory. A <a class="term" href="#words" data-g="bloom">Bloom filter</a> doesn't store the items at all. It has a row of bits. To add a word, turn it into three numbers and switch on those three bits.</p>
+<p>To check a word, look at its three bits. If any is off, the word was <b>definitely never added</b>. If all are on, it was <b>probably</b> added, but other words may have switched them on.</p>
+<div class="inp ctl" style="display:flex"><input id="bfI" aria-label="A word" value="owl" maxlength="12" autocapitalize="off" autocomplete="off" spellcheck="false"><button type="button" id="bfA">Add it</button><button type="button" class="primary" id="bfC">Check it</button></div>
+<div class="row" style="margin-top:10px"><button type="button" id="bfF">Find a false alarm</button><button type="button" id="bfR">Empty it</button></div>
+<p class="msg" id="bfM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><div class="bloom" id="bfB"></div><p class="muted" style="margin:14px 0 6px">Added so far (the filter itself doesn't keep this list)</p><div class="chips" id="bfL"></div></div>
+</div>
+<p style="margin-top:16px"><b>Where it helps.</b> Some databases use one to skip files that can't contain what you want. A "no" saves a slow look at the disk. A wrong "maybe" only costs one wasted look. <b>The limit:</b> you can't remove a word from a basic one, because its bits may belong to others too.</p>
+</div></section>
+
+<section class="band" id="pick"><div class="in">
+<h2>Which one should I use?</h2>
+<p>The Algorithms lesson explains Big O. Here, <code>n</code> is how many things you have, and <code>log n</code> is about how many times you can halve n.</p>
+<table class="stack"><thead><tr><th>Structure</th><th>Best at</th><th>Usual cost of one step</th><th>Not good at</th></tr></thead><tbody>
+<tr><td>Set</td><td>"Is it in there?"</td><td>O(1)</td><td>Keeping things in order</td></tr>
+<tr><td>Heap</td><td>Getting the smallest or most urgent</td><td>Look: O(1). Add or remove: O(log n)</td><td>Finding any other item</td></tr>
+<tr><td>Trie</td><td>Everything that starts with these letters</td><td>One step for each letter</td><td>Saving memory</td></tr>
+<tr><td>Balanced tree</td><td>Staying sorted, and finding a range</td><td>O(log n)</td><td>Beating a set at simple look-ups</td></tr>
+<tr><td>Bloom filter</td><td>A quick "definitely not" in little memory</td><td>A fixed number of bits</td><td>Being certain about "yes"</td></tr>
+</tbody></table>
+<div class="note" style="margin-top:20px"><b>In Python:</b> <code>set</code>, <code>collections.Counter</code> and <code>heapq</code> come built in. For the others, look for a well-tested library before you write your own.</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://docs.python.org/3/library/heapq.html">Python, heapq</a>; <a href="https://docs.python.org/3/library/collections.html#collections.Counter">Python, Counter</a>; <a href="https://www.postgresql.org/docs/current/btree.html">PostgreSQL, B-tree indexes</a>; <a href="https://github.com/facebook/rocksdb/wiki/RocksDB-Bloom-Filter">RocksDB, Bloom filter</a>. Burton Bloom described the filter in 1970.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"data-structures-2.html",
+gl:[
+["set","Set","A group where each thing appears once.","A guest list: you're on it or you're not.","{\"tea\", \"cake\"}"],
+["multi","Multiset","A set that also counts how many of each.","A shopping basket.","tea × 3, cake × 2"],
+["pq","Priority queue","A queue where the most important goes first.","A hospital waiting room.","Urgent jobs before routine ones"],
+["heap","Heap","A tree where every parent comes before its children.","A company where every boss outranks their own team.","Python's heapq"],
+["trie","Trie","A tree of letters, where words with the same start share a path.","A branching road where each turn is a letter.","Word suggestions on a phone"],
+["bal","Balanced tree","A search tree that keeps its sides about equally deep.","A mobile hanging level.","AVL trees, red-black trees"],
+["bloom","Bloom filter","A row of bits that says \"definitely not\" or \"maybe\".","Someone on the door who never forgets a face, but sometimes thinks they know a stranger.","Skipping files on a disk"]
+],
+quiz:[
+["You put tea, cake and tea into a set. How many things does it hold?",["1","2","3","0"],1,"A set keeps each thing once."],
+["What's always at the top of this lesson's heap?",["The newest patient","The most urgent patient","The oldest patient","A random patient"],1,"Every parent is at least as urgent as its children."],
+["Is a heap fully sorted from top to bottom?",["Yes, always","No, only each parent and its children are in order","Only on Mondays","Only if it's small"],1,"That's why it's cheaper than sorting everything."],
+["What is a trie best for?",["Finding the biggest number","Finding every word that starts with some letters","Storing pictures","Undoing a mistake"],1,"Walk down the letters, and the answers hang below."],
+["A trie holds a million words. About how many steps to look up \"cat\"?",["3","20","1,000","A million"],0,"One for each letter."],
+["You add 1, 2, 3, 4, 5 in order to a plain search tree. What shape do you get?",["A bushy tree","A long line","A circle","A square"],1,"Each new number is bigger, so it always goes right."],
+["How does a balanced tree fix itself?",["It deletes items","It rotates a few links","It sorts everything again","It asks you"],1,"Only a small part of the tree changes."],
+["A Bloom filter says \"no\". What does that mean?",["Probably not there","Definitely never added","It's broken","Try again"],1,"If the word had been added, all its bits would be on."],
+["A Bloom filter says \"maybe\". Why isn't it sure?",["It's too slow","Other words may have switched on the same bits","It forgets words","The word is too long"],1,"That's called a false positive."],
+["You need to keep names sorted and find everyone from D to F. What fits best?",["A set","A Bloom filter","A balanced tree","A stack"],2,"It keeps things in order, so a range sits together."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+const node=(x,y,t,hit,r=16)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${hit?"var(--hi)":"var(--card)"}" stroke="currentColor" stroke-width="2"/><text x="${x}" y="${y+5}" font-size="15" font-weight="700" text-anchor="middle" fill="${hit?"#15161c":"currentColor"}">${t}</text>`;
+const link=(a,b,c,d,w=2)=>`<path d="M${a} ${b}L${c} ${d}" stroke="currentColor" stroke-width="${w}"/>`;
+
+/* sets */
+function sets(){const w=$("stI").value.toLowerCase().split(/\s+/).filter(Boolean),m=new Map();w.forEach(x=>m.set(x,(m.get(x)||0)+1));$("stA").innerHTML=[...m.keys()].map(k=>`<span>${esc(k)}</span>`).join("")||"Empty";$("stB").innerHTML=[...m].map(([k,n])=>`<span>${esc(k)} × ${n}</span>`).join("")||"Empty"}
+$("stI").addEventListener("input",sets);
+
+/* heap */
+const PN=["Ann","Ben","Cat","Dan","Eve","Fay","Gus","Hal","Ivy","Jo","Kit","Lee","Mia","Ned","Oli"];let hp=[],hn=0;
+function hdraw(m,hits=[]){const X=i=>{const d=Math.floor(Math.log2(i+1)),k=i+1-2**d;return (k+.5)*340/2**d},Y=i=>28+Math.floor(Math.log2(i+1))*54;$("hpS").innerHTML=hp.map((_,i)=>i?link(X(i),Y(i),X((i-1)>>1),Y((i-1)>>1)):"").join("")+hp.map((p,i)=>node(X(i),Y(i),p[0],hits.includes(p))).join("");$("hpS").setAttribute("aria-label","Heap: "+(hp.map(p=>p[0]).join(", ")||"empty"));$("hpL").innerHTML=hp.map(p=>`<span class="${hits.includes(p)?"hit":""}">${p[0]} ${p[1]}</span>`).join("")||"Empty";$("hpM").innerHTML=m;$("hpA").disabled=hp.length>=15;$("hpP").disabled=!hp.length}
+function hadd(u){const p=[u??1+Math.floor(Math.random()*9),PN[hn++%15]];hp.push(p);let i=hp.length-1,s=0;while(i&&hp[(i-1)>>1][0]>hp[i][0]){const j=(i-1)>>1;[hp[i],hp[j]]=[hp[j],hp[i]];i=j;s++}return[p,s]}
+function hpop(){const top=hp[0],l=hp.pop();let s=0;if(hp.length){hp[0]=l;let i=0;for(;;){let j=2*i+1;if(j>=hp.length)break;if(j+1<hp.length&&hp[j+1][0]<hp[j][0])j++;if(hp[j][0]>=hp[i][0])break;[hp[i],hp[j]]=[hp[j],hp[i]];i=j;s++}}return[top,s]}
+$("hpA").addEventListener("click",()=>{if(hp.length>=15)return;const[p,s]=hadd();hdraw(`<b>${p[1]}</b> arrives with urgency ${p[0]}. They join at the bottom and swap upwards <b>${s} time${s==1?"":"s"}</b>, until nobody above is less urgent.`,[p])});
+$("hpP").addEventListener("click",()=>{const[t,s]=hpop();hdraw(`<b>${t[1]}</b> (urgency ${t[0]}) is seen now. The last person moved to the top and sank down <b>${s} level${s==1?"":"s"}</b>.${hp.length?"":" Nobody is waiting."}`)});
+const hreset=()=>{hp=[];hn=0;[5,3,8,2,7,4].forEach(hadd);hdraw("Six people are waiting. The top one is the most urgent.")};$("hpR").addEventListener("click",hreset);
+
+/* trie */
+const WD=["car","card","care","cat","cup","dog","door","dot"],TR={};WD.forEach(w=>{let n=TR;for(const c of w){n[c]=n[c]||{};n=n[c]}n.$=1});
+function trie(){const q=$("trI").value.toLowerCase().trim();let leaf=0;const all=[],place=(n,path,d)=>{const ks=Object.keys(n).filter(k=>k!="$"),kids=ks.map(k=>place(n[k],path+k,d+1)),x=kids.length?(kids[0].x+kids.at(-1).x)/2:leaf++,o={x,d,path,end:n.$,kids};all.push(o);return o};place(TR,"",0);const X=n=>(n.x+.5)*340/leaf,Y=n=>24+n.d*62,ok=all.some(n=>n.path==q),hit=n=>ok&&q.startsWith(n.path);
+ $("trS").innerHTML=all.map(n=>n.kids.map(k=>link(X(n),Y(n),X(k),Y(k),hit(k)?5:2)).join("")).join("")+all.map(n=>node(X(n),Y(n),n.path?n.path.at(-1):"•",hit(n),16)+(n.end?`<circle cx="${X(n)}" cy="${Y(n)}" r="20" fill="none" stroke="currentColor" stroke-width="2"/>`:"")).join("");
+ const r=ok?WD.filter(w=>w.startsWith(q)):[];$("trS").setAttribute("aria-label",`Tree of letters. Words found: ${r.join(", ")||"none"}`);$("trM").innerHTML=!q?`Nothing typed yet, so all ${WD.length} words are possible.`:ok?`${q.length} step${q.length>1?"s":""} down. Words below: <b>${r.join(", ")}</b>. A double ring marks the end of a word.`:`No path spells "${esc(q)}", so no word starts that way.`}
+$("trI").addEventListener("input",trie);
+
+/* search tree: plain or AVL */
+let bt=null,bq=[],bi=0,avl=false,rot=0;const H=n=>n?n.h:0,fix=n=>{n.h=1+Math.max(H(n.l),H(n.r));return n};
+const rr=n=>{const l=n.l;n.l=l.r;l.r=fix(n);rot++;return fix(l)},rl=n=>{const r=n.r;n.r=r.l;r.l=fix(n);rot++;return fix(r)};
+function ins(n,v){if(!n)return{v,h:1,l:null,r:null};if(v<n.v)n.l=ins(n.l,v);else n.r=ins(n.r,v);fix(n);if(avl){const b=H(n.l)-H(n.r);if(b>1){if(v>n.l.v)n.l=rl(n.l);return rr(n)}if(b<-1){if(v<n.r.v)n.r=rr(n.r);return rl(n)}}return n}
+function bdraw(m,last){let k=0;const P=new Map(),go=(n,d)=>{if(!n)return;go(n.l,d+1);P.set(n,[k++,d]);go(n.r,d+1)};go(bt,0);const h=H(bt),X=n=>(P.get(n)[0]+.5)*340/Math.max(1,k),Y=n=>24+P.get(n)[1]*Math.min(50,212/Math.max(1,h-1));$("blD").innerHTML=[...P.keys()].map(n=>[n.l,n.r].filter(Boolean).map(c=>link(X(n),Y(n),X(c),Y(c))).join("")).join("")+[...P.keys()].map(n=>node(X(n),Y(n),n.v,n.v==last,14)).join("");$("blD").setAttribute("aria-label",`${k} numbers, ${h} levels deep`);$("blT").innerHTML=(m||"")+(k?` <b>${k} number${k>1?"s":""}, ${h} level${h>1?"s":""} deep.</b> The best possible is ${Math.ceil(Math.log2(k+1))}.`:"Press a button to add numbers.");$("blA").disabled=bi>=9}
+const breset=()=>{bt=null;bi=0;bdraw()};btns("blM",["Plain tree","Balanced tree"],i=>{avl=!!i;on("blM",i);breset()});
+$("blA").addEventListener("click",()=>{if(bi>=9)return;rot=0;bt=ins(bt,++bi);bdraw(rot?`Added ${bi}. One side got too deep, so it rotated.`:`Added ${bi}.`,bi)});$("blS").addEventListener("click",()=>{bt=null;bi=9;[5,3,8,1,4,7,9,2,6].forEach(v=>{bt=ins(bt,v)});bdraw(avl?"Added in a mixed order.":"The same nine numbers in a mixed order. Even a plain tree does well when it's lucky.")});$("blR").addEventListener("click",breset);
+
+/* Bloom filter: 24 bits, 3 hashes */
+let bits=Array(24).fill(0),added=[];const hash=(w,s)=>{let h=s;for(const c of w)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;h^=h>>>15;h=Math.imul(h,2246822519)>>>0;return (h^(h>>>13))>>>0},spots=w=>[2166136261,99991,7654321].map(s=>hash(w,s)%24);
+function bf(m,ask=[]){$("bfB").innerHTML=bits.map((b,i)=>`<div class="${b?"one":""} ${ask.includes(i)?"ask":""}">${b}<small>${i}</small></div>`).join("");$("bfL").innerHTML=added.map(w=>`<span>${esc(w)}</span>`).join("")||"Nothing yet";$("bfM").innerHTML=m}
+const word=()=>$("bfI").value.toLowerCase().trim(),list=s=>[...new Set(s)].sort((a,b)=>a-b).join(", ");
+const badd=w=>{spots(w).forEach(i=>bits[i]=1);if(!added.includes(w))added.push(w)};
+const check=w=>{const s=spots(w),y=s.every(i=>bits[i]),o=s.find(i=>!bits[i]);bf(y?added.includes(w)?`Bits ${list(s)} are all on. <b>Maybe.</b> This time it's right.`:`Bits ${list(s)} are all on. <b>Maybe.</b> But "${esc(w)}" was never added. <span class="no">This is a false alarm.</span>`:`Bit ${o} is off, so "${esc(w)}" was <span class="ok">definitely never added</span>.`,s)};
+$("bfA").addEventListener("click",()=>{const w=word();if(!w)return;badd(w);bf(`"${esc(w)}" switches on bits <b>${list(spots(w))}</b>. ${bits.every(Boolean)?"Every bit is on now, so the filter says \"maybe\" to everything. It's too full to be useful.":""}`,spots(w))});$("bfC").addEventListener("click",()=>{const w=word();if(w)check(w)});
+const TRY="ant ape bat bear bee boar bug calf cat clam cod colt cow crab crow deer dodo dove duck eel elk emu ewe fawn flea fly fox frog gnat goat goose grub gull hare hawk hen hog ibis jay kid kite koi lamb lark lion lynx mole moth mouse mule newt ox pig pony pug puma quail ram rat raven rook seal shark sheep shrew slug snail squid stag stoat swan tiger toad trout tuna vole wasp whale wolf worm wren yak zebra".split(" ");
+$("bfF").addEventListener("click",()=>{const w=TRY.find(w=>!added.includes(w)&&w!=word()&&spots(w).every(i=>bits[i]));if(w){$("bfI").value=w;check(w)}else bf("None of the "+TRY.length+" test words causes a false alarm yet. Add a few more words and try again.")});
+const bfreset=()=>{bits.fill(0);added=[];["owl","bird","fish"].forEach(badd);bf("Three words are in. Check one of them, then check a word that isn't.")};$("bfR").addEventListener("click",()=>{bits.fill(0);added=[];bf("Empty. Every check gives \"definitely not\".")});
+SITE.boot(()=>{sets();hreset();trie();on("blM",0);avl=false;for(let i=0;i<5;i++)bt=ins(bt,++bi);bdraw("Five numbers, added in order.",5);bfreset()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working in a tech company</title>
+<meta name="claude:search" content="Part of a beginner computer science course: what to expect in a first job around software. You tour the environments, follow one change from idea to customers, decide who approves it, handle a bad release, learn who to ask, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.facts{margin:0;display:grid;gap:10px}.facts dt{font-size:14px;color:var(--soft);font-weight:600}.facts dd{margin:0}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tk{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}.tk b.id{font-family:var(--mono);font-size:14px}.tk ul{margin:8px 0 0;padding-left:20px}
+.where{display:grid;gap:6px;margin-top:14px}.where div{border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;gap:10px}.where .here{background:var(--g);font-weight:700}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="building">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Working in a tech company</h1>
+<p>On your first day, somebody says: "It's fine in staging, but the PO wants it behind a flag until the change is approved for prod." Everyone nods.</p>
+<p>This lesson explains that sentence. It's about what surrounds the code: the copies of the system, the route a change takes, the people, and the weekly routine. You don't need any experience to follow it, and it helps in any job near software, including tester, analyst, designer, support and project work.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#first">Your first weeks</a><a href="#env">The environments</a><a href="#trip">One change, start to finish</a><a href="#who">Who do you ask?</a><a href="#say">Say it clearly</a><a href="#same">It worked in staging</a><a href="#approve">Who says yes?</a><a href="#ship">Four ways to release</a><a href="#bad">A release goes wrong</a><a href="#week">A normal fortnight</a><a href="#talk">Office words, translated</a><a href="#rules">Six habits</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="first"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Your first weeks</h2>
+<div class="cards" style="margin-top:0">
+<div class="card"><h3>Day 1</h3><p>A laptop, an account, and a second step for signing in. You may not have access to much yet. That's normal, because access is given a piece at a time.</p></div>
+<div class="card"><h3>Week 1</h3><p>Meet the team, read the team's guide, and ask for the access you need. Requests often go through a form and need your manager's yes, so ask early.</p></div>
+<div class="card"><h3>Weeks 2 to 4</h3><p>A small first task, chosen so that you travel the whole route once. The task isn't the point. Learning the route is.</p></div>
+<div class="card"><h3>Months 2 and 3</h3><p>Bigger tasks and fewer questions. You're also useful in a special way: you can still see which instructions are missing. Write them down.</p></div>
+</div>
+<p style="margin-top:18px"><b>Companies differ a lot.</b> A start-up of five people may do all this in one chat. A large company has more steps, and some industries must follow strict laws. The ideas below are the same in both.</p>
+</div></section>
+
+<section class="band" id="env"><div class="in">
+<h2>The environments: rehearsal rooms and a stage</h2>
+<div class="two">
+<div>
+<p>A company runs several copies of the same system. Each copy is an <a class="term" href="#words" data-g="env">environment</a>. A change starts in the safest one and moves towards real customers. Tap each one.</p>
+<div class="row" id="enB"></div>
+<div class="panel" style="margin-top:14px"><dl class="facts" id="enF" aria-live="polite"></dl></div>
+</div>
+<div class="panel"><svg id="enD" viewBox="0 0 340 330" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">Names vary. You may also hear QA, UAT, pre-prod or sandbox, and a small company may have only two. When you join, ask: <b>"Which environments do we have, and which ones can I break?"</b></p>
+</div></section>
+
+<section class="band pale" id="trip"><div class="in">
+<h2>One change, from idea to customers</h2>
+<div class="two">
+<div>
+<p>An online shop wants to let people add a gift message. Follow the <a class="term" href="#words" data-g="ticket">ticket</a>.</p>
+<div id="trS"></div>
+</div>
+<div class="panel"><div class="tk"><b class="id">SHOP-142</b> <span id="trT"></span><h3 style="margin:6px 0 0">Add a gift message at checkout</h3><ul><li>Up to 200 letters</li><li>Printed on the packing slip</li><li>Can be left empty</li></ul></div><div class="where" id="trW"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="who"><div class="in">
+<h2>Who do you ask?</h2>
+<div class="two">
+<div>
+<p>The Building software lesson introduced the roles. Knowing the titles is one thing. Knowing <b>who to go to</b> is what helps in week one.</p>
+<p class="stepno" id="whN"></p>
+<p id="whQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="whO"></div>
+<p class="msg" id="whM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="whX" hidden>Next one</button></div>
+</div>
+<div class="panel"><dl class="facts">
+<div><dt><a class="term" href="#words" data-g="po">Product owner</a> (PO)</dt><dd>Decides <b>what</b> gets built and in which order</dd></div>
+<div><dt>Tech lead</dt><dd>Guides <b>how</b> it's built</dd></div>
+<div><dt>Manager</dt><dd>Looks after <b>people</b>: workload, growth, time off</dd></div>
+<div><dt>Business analyst</dt><dd>Finds out what users really need, and writes it down clearly</dd></div>
+<div><dt>Tester (QA)</dt><dd>Looks for ways it can go wrong</dd></div>
+<div><dt>Operations, SRE or DevOps</dt><dd>Keep production running and releases smooth</dd></div>
+<div><dt>IT support</dt><dd>Laptops, accounts and passwords</dd></div>
+<div><dt>Security</dt><dd>Protects data, and wants to hear about odd things quickly</dd></div>
+</dl></div>
+</div>
+</div></section>
+
+<section class="band pale" id="say"><div class="in">
+<h2>Say it so that people can help you</h2>
+<div class="two">
+<div>
+<p>Good people get noticed for clear messages as much as for good code. Pick a situation, then compare the two versions.</p>
+<div class="row" id="syB"></div>
+<p class="msg" id="syM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p class="muted" style="margin:0 0 4px;font-weight:600">Hard to answer</p><p id="syA" style="margin:0 0 18px"></p><p class="muted" style="margin:0 0 4px;font-weight:600">Easy to answer</p><p id="syG" style="margin:0"></p></div>
+</div>
+</div></section>
+
+<section class="band" id="same"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>"But it worked in staging!"</h2>
+<div class="two">
+<div>
+<p>The code is the same everywhere. What changes is what's <b>around</b> it. These differences are kept outside the code as <a class="term" href="#words" data-g="config">configuration</a>, and passwords are kept in a locked store, never in the code itself.</p>
+<p>So how can something pass every test and still fail in production? Pick a cause.</p>
+<div class="row" id="smB"></div>
+<p class="msg" id="smM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><table class="stack" style="margin:0"><thead><tr><th>Setting</th><th>Staging</th><th>Production</th></tr></thead><tbody id="smT"></tbody></table></div>
+</div>
+</div></section>
+
+<section class="band pale" id="approve"><div class="in">
+<h2>Who says yes?</h2>
+<div class="two">
+<div>
+<p>Many bigger companies put each change to production into one of three groups. Matching the care to the risk is the point: too little is dangerous, and too much makes people batch up large, risky releases.</p>
+<p class="stepno" id="apN"></p>
+<p id="apQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="apO"></div>
+<p class="msg" id="apM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="apX" hidden>Next one</button></div>
+</div>
+<div class="panel"><dl class="facts">
+<div><dt>Standard</dt><dd>Low risk, done often, with known steps. It's <b>approved in advance</b></dd></div>
+<div><dt>Normal</dt><dd>Not an emergency, but not routine. Someone reviews the risk first. In some companies that's a group called a change advisory board, or CAB</dd></div>
+<div><dt>Emergency</dt><dd>Something is broken or under attack. Act fast, with a quick yes, and do the paperwork afterwards</dd></div>
+</dl></div>
+</div>
+<p style="margin-top:16px">Tools can enforce this. A release to production can pause until a named person approves it. In strictly regulated industries, the person who writes a change often isn't allowed to be the one who approves it.</p>
+</div></section>
+
+<section class="band" id="ship"><div class="in">
+<h2>Four ways to release</h2>
+<div class="two">
+<div>
+<p>Production usually runs on many servers. How do you replace the old version while people are using it?</p>
+<div class="row" id="shB"></div>
+<div class="ctl" style="margin-top:14px"><label>Progress<input type="range" id="shR" min="0" max="4" value="1" style="width:100%"></label></div>
+<p class="msg" id="shM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="shD" viewBox="0 0 340 240" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="bad"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>A release goes wrong: what would you do?</h2>
+<div class="two">
+<div>
+<p>It's 14:05. A new version went out at 14:00. You're <a class="term" href="#words" data-g="oncall">on call</a>, and your phone buzzes: one checkout in five is failing.</p>
+<p class="stepno" id="bdN"></p>
+<p id="bdQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="bdO"></div>
+<p class="msg" id="bdM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="bdX" hidden>Next</button></div>
+</div>
+<div class="panel"><h3 style="margin:0 0 10px">What a good review writes down</h3><dl class="facts">
+<div><dt>What happened</dt><dd>One in five checkouts failed for 11 minutes</dd></div>
+<div><dt>Why</dt><dd>The new code expected a database column that existed only in staging</dd></div>
+<div><dt>Why we didn't catch it</dt><dd>The database change was made by hand in staging, so nobody knew it was missing</dd></div>
+<div><dt>What we'll change</dt><dd>All database changes now travel with the code, through every environment</dd></div>
+</dl><p class="muted" style="margin:12px 0 0">Notice that no person is named. If people get blamed, they start hiding mistakes, and you stop learning.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="week"><div class="in">
+<h2>A normal fortnight</h2>
+<table class="stack"><thead><tr><th>Meeting</th><th>What it's for</th><th>What you do as the new person</th></tr></thead><tbody>
+<tr><td>Planning</td><td>The team picks the work for the next <a class="term" href="#words" data-g="sprint">sprint</a></td><td>Ask what "finished" means for each task</td></tr>
+<tr><td>Daily stand-up</td><td>15 minutes to adjust today's plan</td><td>Say what you're on, and <b>say when you're stuck</b></td></tr>
+<tr><td>Refinement</td><td>Making future tickets clear and small</td><td>Your questions help here. If you don't understand it, others may not either</td></tr>
+<tr><td>Review or demo</td><td>Show what was built and hear what people think</td><td>Show your part, however small</td></tr>
+<tr><td>Retrospective</td><td>How could we work better?</td><td>Mention what confused you while it's fresh</td></tr>
+<tr><td>One-to-one</td><td>You and your manager</td><td>Bring your own list: worries, goals, feedback</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Not every team works in sprints. Support and operations teams often take the next most urgent ticket from a board instead.</p>
+</div></section>
+
+<section class="band pale" id="talk"><div class="in">
+<h2>Office words, translated</h2>
+<p>Tap one to see what it means.</p>
+<div class="row" id="tkB"></div>
+<div class="panel" style="margin-top:14px"><p id="tkM" aria-live="polite" style="margin:0"></p></div>
+</div></section>
+
+<section class="band" id="rules"><div class="in">
+<h2>Six habits that keep you out of trouble</h2>
+<div class="cards" style="margin-top:0">
+<div class="card"><h3>Check where you are</h3><p>Before you run anything, read the name of the environment. It's easy to run the right command in the wrong window. Some teams colour the production screen red.</p></div>
+<div class="card"><h3>Keep real data in its place</h3><p>Don't copy customers' details into a test system, a spreadsheet or an AI tool unless the company has approved it. Test with made-up data.</p></div>
+<div class="card"><h3>Never share a login</h3><p>Every action is recorded under a name. If you need access, ask for your own.</p></div>
+<div class="card"><h3>Ask after half an hour</h3><p>Try by yourself first, then say what you tried. Being stuck in silence for two days costs far more than a question.</p></div>
+<div class="card"><h3>Own up quickly</h3><p>"I think I just broke something" is one of the most useful sentences in a company. Minutes matter.</p></div>
+<div class="card"><h3>Write it down</h3><p>If it was agreed in a call, put it in the ticket. In three months, nobody will remember why.</p></div>
+</div>
+<div class="note" style="margin-top:20px"><b>That first sentence again:</b> "It's fine in staging, but the PO wants it behind a flag until the change is approved for prod." It works in the final rehearsal copy. The product owner wants it switched off for customers until someone has agreed that it can go live.</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://www.atlassian.com/itsm/change-management/types">Atlassian, types of change</a>; <a href="https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/control-deployments">GitHub, controlling deployments</a>; <a href="https://www.scrumguides.org/scrum-guide.html">The Scrum Guide</a>. The shop, the ticket and the incident are made up. The habits are common advice, not official rules.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"working-in-tech.html",
+gl:[
+["env","Environment","A separate copy of a system, kept for one purpose.","A rehearsal room and a stage.","Development, test, staging, production"],
+["prod","Production (prod)","The live copy that real customers use.","The stage on opening night.","The shop's real website"],
+["staging","Staging","The last rehearsal copy, as close to production as possible.","A dress rehearsal.","Trying the release the day before"],
+["ticket","Ticket","A written record of one piece of work.","A job card in a garage.","SHOP-142: add a gift message"],
+["po","Product owner (PO)","The person who decides what the team should build next.","The person who writes the shopping list.","\"Gift messages first, then vouchers\""],
+["config","Configuration","Settings that differ between environments and are kept outside the code.","The same radio, tuned to a different station.","Which database to use"],
+["flag","Feature flag","A switch that turns part of the software on or off without a new release.","A light switch for a finished room.","Show gift messages to staff only"],
+["rollback","Rollback","Going back to the version that worked.","Undo.","Version 52 fails, so return to 51"],
+["oncall","On call","Being the person who responds if something breaks, even at night. Teams take turns.","The doctor on duty.","This week it's you"],
+["sprint","Sprint","A fixed period of up to one month in which a team finishes a set of work. Two weeks is common.","A short training block with one goal.","Sprint 7: gift messages"]
+],
+quiz:[
+["What is production?",["The factory floor","The live system that real customers use","The team that writes code","A type of test"],1,"Breaking it affects real people."],
+["What is staging for?",["Storing old versions","A final rehearsal in a copy that's close to production","Letting customers vote","Training new managers"],1,"It's the last chance to find problems safely."],
+["Two tasks both look urgent. Who decides which comes first?",["IT support","The product owner","The newest person","The tester"],1,"The product owner is responsible for the order of the work."],
+["Where should a database password be kept?",["In the code","In a locked store for secrets","In the team chat","On a sticky note"],1,"Code is copied to many places, so a secret there soon leaks."],
+["A routine, low-risk change with known steps is usually...",["Forbidden","A standard change, approved in advance","An emergency","Kept secret"],1,"The approval was done once, for the whole kind of change."],
+["What does a feature flag let you do?",["Write code faster","Put code in production but keep it switched off","Delete the old version","Skip testing"],1,"Releasing the code and showing the feature become two separate steps."],
+["A new release is failing. What usually comes first?",["Find who did it","Go back to the version that worked","Write a report","Wait until Monday"],1,"Help the customers first. Look for the cause afterwards."],
+["Why does a good review after an incident avoid blame?",["It's shorter","People share the truth, so the weak spot can be fixed","The law requires it","Nobody made a mistake"],1,"Blame teaches people to hide problems."],
+["You need realistic data for a test. What should you use?",["A copy of all the customers","Made-up or properly masked data","A friend's details","Data from a competitor"],1,"Test systems are usually less protected, so real details don't belong there."],
+["You've been stuck for an hour in your first week. What's best?",["Say nothing","Ask, and say what you've already tried","Give up","Wait for the retrospective"],1,"It saves time, and shows how you think."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+
+/* environments */
+const EN=[["Your laptop","Local","Only you","A few made-up rows","Nothing happens. Break it as often as you like","You, at any time"],["Development","Dev","The whole team","Made-up data","The team is slowed down a little. Say sorry and fix it","Anyone in the team, automatically after each merge"],["Test","Test","Testers and analysts","Made-up data, chosen to be awkward: long names, odd dates, empty boxes","Testing stops until it's fixed","The team, when a version is ready to check"],["Staging","Staging","Testers, the product owner, sometimes a few real users who try it out","Close to real in shape and size, with names and details masked","The release is delayed, but no customer notices","The release process only"],["Production","Prod","Every customer","Real, private and precious","Customers notice, money may be lost, and someone's phone buzzes","The release process, after approval. Very few people can log in directly"]];
+function env(i){on("enB",i);const e=EN[i];$("enF").innerHTML=[["Who uses it",e[2]],["What data is in it",e[3]],["If you break it",e[4]],["Who can change it",e[5]]].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
+ $("enD").innerHTML=EN.map((x,k)=>{const w=120+k*40,y=8+k*64;return`<rect x="${(340-w)/2}" y="${y}" width="${w}" height="46" rx="10" fill="${k==i?"var(--g)":"var(--card)"}" stroke="currentColor" stroke-width="${k==i?3:1.5}"/><text x="170" y="${y+29}" font-size="16" text-anchor="middle">${x[0]}</text>`+(k<4?`<path d="M170 ${y+49}V${y+60}M165 ${y+55}L170 ${y+61}L175 ${y+55}" stroke="currentColor" stroke-width="2" fill="none"/>`:"")}).join("");$("enD").setAttribute("aria-label","A change moves from "+EN.map(x=>x[0]).join(", to ")+". Selected: "+EN[i][0])}btns("enB",EN.map(e=>e[0]),env);
+
+/* one change */
+const TR=[["To do",-1,"<b>The idea.</b> Customers keep asking for gift messages. The product owner decides it's worth doing now. An analyst asks questions and writes the ticket, with a short list of what must be true when it's finished. Those are called <b>acceptance criteria</b>."],["In progress",0,"<b>Build.</b> A developer takes the ticket, makes a branch, and writes the code and its tests on their own laptop."],["In review",0,"<b>Review.</b> They open a pull request. A teammate reads it and asks, \"What if someone pastes an emoji?\" Good catch. Automatic tests run at the same time."],["In review",1,"<b>Merge.</b> The review is approved and the tests pass. The change goes to the development copy by itself, next to everyone else's work."],["Testing",2,"<b>Test.</b> A tester tries 200 letters, 201 letters, no letters, and Arabic. The message with 201 letters is cut off without a warning, so the ticket goes back. It's fixed, and then it passes."],["Ready",3,"<b>Rehearse.</b> The product owner tries it in staging and prints a packing slip. This check by the business is often called <b>UAT</b>, user acceptance testing. They accept it."],["Approved",3,"<b>Approve.</b> The release gets a time, a named person, and a plan for going back if it fails. Someone who didn't write it says yes."],["Released",4,"<b>Release.</b> The code goes to production behind a <b>feature flag</b>. First only staff see it, then 5% of customers, then everyone."],["Done",4,"<b>Watch.</b> The team checks errors and orders for a day or two. 8% of orders now have a message. The ticket is closed, and the old flag is removed later. From idea to customers: 9 days."]];
+stepper("trS",TR.map(t=>({t:t[2]})),(s,i)=>{$("trT").innerHTML=`<span class="muted">Status: </span><b>${TR[i][0]}</b>`;$("trW").innerHTML=EN.map((e,k)=>`<div class="${TR[i][1]==k?"here":""}"><span>${e[0]}</span><span>${TR[i][1]==k?"the change is here":k<TR[i][1]?"passed":""}</span></div>`).join("")});
+
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+cases("wh",[["Your ticket says \"make search better\". Better how?",["IT support","The product owner or analyst","Security","Your manager"],1,"They know what the customer needs, and can turn a vague wish into something you can check."],["You can't sign in to your laptop.",["IT support","The tech lead","The tester","The product owner"],0,"Accounts and laptops are their job."],["There are two ways to build it, and you can't choose.",["The product owner","Security","The tech lead","IT support"],2,"This is about how, not what. Bring both ideas and say which one you prefer."],["You clicked a strange link in an email.",["Nobody, just delete it","Security, right now","The analyst, tomorrow","The product owner"],1,"Tell them at once. A quick report can stop a small slip from becoming a disaster.",{0:"Deleting the email doesn't undo the click."}],["You have three tasks, all due on Friday, and time for one.",["The tester","Your manager and the product owner","IT support","Nobody, work all night"],1,"The product owner can choose what comes first, and your manager looks after your workload. Say so on Tuesday, not on Friday."]],"Situation","");
+
+/* clear messages */
+const SY=[["Asking for help","Hi, are you there?","Hi! I'm trying to start the shop on my laptop. I expected the home page, but I get \"port 3000 already in use\". I've restarted it and checked the guide. Do you know what else could be using that port?","Say what you want to do, what you expected, what happened, and what you've tried. Then they can answer in one go, even hours later."],["Reporting a bug","Checkout is broken!!","In <b>staging</b>, version 52: 1. Put a mug in the basket. 2. Add a gift message of 201 letters. 3. Press Pay. <b>Expected:</b> a warning. <b>Got:</b> the message was cut off. It happens every time. Screenshot attached.","The steps matter most. If someone else can make it happen, they can usually fix it."],["Stand-up update","Yesterday I did some stuff on the ticket. Today I'll carry on.","The gift message form is finished. Today I'm adding the tests. I'm stuck on the printer format, so could someone who knows it spare ten minutes?","What's finished, what's next, and what's in your way. That's all anyone needs."],["Bad news","(Silence until Friday.)","I said Friday, but I now think it'll be Tuesday. The printing part is harder than I expected. I could release without printing on Friday, if that helps.","Tell people as soon as you know, and bring a choice. Early bad news is useful. Late bad news is a surprise."]];
+function say(i){on("syB",i);$("syA").innerHTML=SY[i][1];$("syG").innerHTML=SY[i][2];$("syM").innerHTML=SY[i][3]}btns("syB",SY.map(s=>s[0]),say);
+
+/* staging and production differ */
+const SM=[["More traffic","It was fast with 5 testers. With 50,000 customers, a slow query blocks everything. Load tests help to find this early."],["A missing setting","A new setting was added in staging but forgotten in production. Keeping settings in files that are reviewed like code helps."],["Messier data","A customer from 2009 has no phone number. No test data had an empty one. Real data is always stranger than you expect."],["Different versions","Staging had a newer database version. Setting both up from the same written instructions stops them from drifting apart."],["A pretend partner","Staging uses a fake payment service that always says yes. The real one sometimes says no, or takes 20 seconds."]],SR=[["Customers","5 testers","50,000 people"],["GIFT_SERVICE_URL","set","missing"],["Oldest record","last month","2009"],["Database","version 17","version 16"],["Payments","practice service","real bank"]];
+function same(i){on("smB",i);$("smM").innerHTML=SM[i][1];$("smT").innerHTML=SR.map((r,k)=>`<tr${k==i?' style="background:var(--hi);color:#15161c;font-weight:700"':""}><td data-label="Setting">${r[0]}</td><td data-label="Staging">${r[1]}</td><td data-label="Production">${r[2]}</td></tr>`).join("")}btns("smB",SM.map(s=>s[0]),same);
+
+/* approvals */
+const AO=["Standard","Normal","Emergency"];
+cases("ap",[["Add one more web server, using the same script as last month.",AO,0,"It's routine, low risk, and the steps are known. It was approved in advance."],["Move all customer records to a new database.",AO,1,"It isn't urgent, but a lot could go wrong. It needs a review, a time and a way back."],["Attackers are using a hole in the login page right now.",AO,2,"Waiting for next week's meeting would be worse than the risk of acting. Fix it, then write it up."],["Change how tax is worked out at checkout.",AO,1,"It affects money and the law, so someone should check it before it goes live."],["Reset a staff member's password.",AO,0,"It happens every day, with fixed steps, including a check of who's asking."]],"Change","");
+
+/* releases: 8 servers */
+const SH=[["All at once",p=>Array(8).fill(p>0?1:0),["Everyone is on version 1.","Everyone is on version 2 at the same moment. It's simple, but if it's broken, it's broken for <b>everyone</b>. There may also be a short gap while it restarts."]],["Rolling",p=>Array.from({length:8},(_,i)=>i<p*2?1:0),["Everyone is on version 1.","A few servers at a time are replaced, so the site stays up. For a while both versions run <b>side by side</b>, so they must be able to share the same data."]],["Blue-green",p=>null,["All customers use the blue set. Green is idle.","The new version is ready on a <b>second full set</b>. Nobody uses it yet, so you can check it calmly.","Then one switch sends everyone to green. If it fails, switch back. You pay for two sets for a while."]],["Canary",p=>Array.from({length:8},(_,i)=>i<[0,1,2,4,8][p]?1:0),["Everyone is on version 1.","A small share of customers get version 2 first. Watch the errors. If they rise, <b>only a few</b> people were affected. The name comes from the canaries that miners took underground to warn them of gas."]]];let sh=3;
+function ship(){const p=+$("shR").value,s=SH[sh];on("shB",sh);let h="";const box=(x,y,v,dim)=>`<rect x="${x}" y="${y}" width="62" height="48" rx="8" fill="${v?"var(--hi)":"var(--card)"}" stroke="currentColor" stroke-width="2" ${dim?'stroke-dasharray="5 5"':""}/><text x="${x+31}" y="${y+30}" font-size="16" text-anchor="middle" ${v?'style="fill:#15161c"':""}>v${v?2:1}</text>`;let n;
+ if(sh==2){const g=p>=2;n=g?100:0;h=`<text x="16" y="24" font-size="15">Blue set${g?" (idle)":": all customers"}</text>`+[0,1,2,3].map(i=>box(16+i*78,34,0,g)).join("")+`<text x="16" y="132" font-size="15">Green set${g?": all customers":p?" (ready, being checked)":" (empty)"}</text>`+(p?[0,1,2,3].map(i=>box(16+i*78,142,1,!g)).join(""):"");$("shM").innerHTML=s[2][Math.min(p,2)]}
+ else{const v=s[1](p);n=v.filter(Boolean).length/8*100;h=v.map((x,i)=>box(16+i%4*78,34+(i>>2)*70,x)).join("");$("shM").innerHTML=s[2][p?1:0]}
+ h+=`<text x="16" y="226" font-size="16">Customers on version 2: ${n}%</text>`;$("shD").innerHTML=h;$("shD").setAttribute("aria-label",`${s[0]}: ${n}% of customers on version 2`)}
+btns("shB",SH.map(s=>s[0]),i=>{sh=i;ship()});$("shR").addEventListener("input",ship);
+
+/* incident */
+cases("bd",[["What do you do first?",["Read all the new code to find the bug","Tell the team in the incident channel, and look at what changed","Restart your own laptop","Wait to see if it stops"],1,"Say it out loud early, so that others can help. And the first question is nearly always: what changed? Here, a release did, five minutes ago.",{0:"That could take hours, and customers are failing now.",3:"Every minute costs orders."}],["The release looks like the cause. Now what?",["Fix the bug and release again","Roll back to the last version","Turn off the whole shop","Email all the customers"],1,"The old version worked at 13:59. Going back is quicker and safer than writing new code under pressure.",{0:"A rushed fix often causes a second problem.",2:"Four checkouts in five still work."}],["It's 14:16. Errors are back to normal. Are you finished?",["Yes, go home","Tell everyone it's over, keep watching, and save the logs","Release the new version again","Delete the logs"],1,"People need to know, problems can return, and you'll need the logs to find the cause.",{2:"You don't know the cause yet, so it would fail again."}],["Next day: how do you stop it from happening again?",["Find out who did it","Hold a review with no blame, and fix the weak spot","Ban releases","Hope"],1,"A person made a slip, but the system let it through. Change the system.",{0:"The next person could make the same slip.",2:"Then changes pile up, and the next release is bigger and riskier."}]],"Decision","");
+
+/* words */
+const TK=[["PR","Pull request: \"please check my change before it joins the main code\". Some tools say merge request, or MR."],["LGTM","\"Looks good to me.\" A reviewer's yes."],["UAT","User acceptance testing: the business tries it and says whether it does the job."],["MVP","Minimum viable product: the smallest version that's useful enough to learn from."],["Blocker","Something that stops you from continuing. Mention it straight away."],["Backlog","The list of work that hasn't been started, in order."],["Tech debt","Shortcuts taken earlier that make today's work slower. Like a messy kitchen, it can be fine for a while."],["Sev 1 or P1","The most serious level of problem. Drop everything."],["RCA","Root cause analysis: finding the real reason behind a problem, not only what you saw."],["Go-live","The moment when customers start using it."],["Hotfix","A small, urgent repair to production."],["Runbook","Step-by-step instructions for a task or an emergency, written so that a tired person can follow them at 3 AM."],["Stakeholder","Anyone who's affected by the work or has a say in it."],["EOD","End of day. It's worth asking, \"In whose time zone?\""]];
+function talk(i){on("tkB",i);$("tkM").innerHTML=`<b>${TK[i][0]}.</b> ${TK[i][1]}`}btns("tkB",TK.map(t=>t[0]),talk);
+SITE.boot(()=>{env(4);say(0);same(0);ship();talk(0)});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>
