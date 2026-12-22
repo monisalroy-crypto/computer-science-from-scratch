@@ -6,7 +6,11 @@ const plain=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").r
 const SKIP=new Set("a an the is are was what whats how do does of to in on for and or with why when who i my me it its can about mean means".split(" "));
 const SAME={maths:"math",colour:"color",colours:"color",centre:"center",behaviour:"behavior",programme:"program",mobile:"phone",cellphone:"phone",authorisation:"authorization",organisation:"organization",optimisation:"optimization",virtualisation:"virtualization",normalisation:"normalization"};
 /* everyday words and short forms, with what the lessons call them */
-const ALSO={virus:["malware"],viruses:["malware"],chatgpt:["chatbot"],llm:["language model"],"2fa":["twostep","mfa","multifactor"],mfa:["twostep"],os:["operating system"],db:["database"],vm:["virtual machine"],ml:["machine learning"],iot:["internet of things"],hacker:["attacker"],hacking:["attack"],excel:["spreadsheet"],login:["sign in","log in"],website:["web page"]};
+const ALSO={virus:["malware"],viruses:["malware"],chatgpt:["chatbot"],llm:["language model"],"2fa":["twostep","mfa","multifactor"],mfa:["twostep"],os:["operating system"],db:["database"],vm:["virtual machine"],ml:["machine learning"],iot:["internet of things"],hacker:["attacker"],hacking:["attack"],excel:["spreadsheet"],login:["sign in","log in"],coding:["code","programming"],website:["web page"]};
+/* For broad words that many lessons mention: the lesson where a beginner should start. It is shown first. */
+const START={};
+for(const [file,words] of Object.entries({"01-what-is-a-computer.html":"computer|pc|laptop|cpu|ram|storage","08-programming.html":"python|coding|code|program|programming|programmer","maths-you-use.html":"math","06-operating-systems.html":"windows|mac|macos|os|operating system","12-networks.html":"internet|network|networking|wifi","13-web.html":"web|website|web page|html|css|javascript","14-databases.html":"database|sql","16-security.html":"security|cybersecurity|hacker|hacking|virus|password","18-data-analysis.html":"data|excel|spreadsheet","19-ai-ml.html":"ai|artificial intelligence|machine learning|ml","language-models.html":"chatgpt|chatbot|llm","mobile-apps.html":"phone|app|android|iphone","07-algorithms.html":"algorithm","apps-talk.html":"api|kafka","17-software-dev.html":"software|git"}))for(const w of words.split("|"))START[w]=file;
+const startFor=ts=>{const q=ts.filter(t=>!/^(learn|start|beginner|beginners|basic|basics|lesson)$/.test(t)).join(" ");return START[q]||START[q.replace(/s$/,"")]};
 const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 const B="(?<![a-z0-9])",E="(?![a-z0-9])";
 let list=null,vocab=null;
@@ -38,6 +42,7 @@ function run(ts,all){const ms=ts.map(matcher),q=ts.join(" ");let r=[];
  for(const e of list){const [s,g]=points(e,ms,q);if(all?g==ms.length:g)r.push({e,s:s+(all?0:g*60)})}
  r.sort((a,b)=>b.s-a.s||a.e.no-b.e.no);
  /* the same word is explained in several lessons: show it once */
+ const go=startFor(ts);if(go){const i=r.findIndex(x=>x.e.kind=="lesson"&&x.e.file==go),x=i<0?{e:list.find(e=>e.kind=="lesson"&&e.file==go),s:0}:r.splice(i,1)[0];r.unshift({...x,first:true})}
  const seen=new Set();return r.filter(({e})=>{if(e.kind!="word")return true;if(seen.has(e.ph))return false;seen.add(e.ph);return true})}
 function near(t){if(t.length<4)return null;
  if(!vocab){vocab=new Map();for(const e of list)for(const w of (e.ph+" "+e.pt).split(/[^a-z0-9]+/))if(w.length>3)vocab.set(w,(vocab.get(w)||0)+1)}
@@ -64,7 +69,7 @@ const KIND={word:"Word",part:"Section",lesson:"Lesson"};
 function draw(){const q=inp.value;if(!list)return;if(!q.trim()){res.innerHTML="";more.hidden=true;msg.textContent="Type a word, such as kernel, password or Python.";last=null;return}
  last=find(q);const n=last.r.length;
  msg.textContent=n?(last.note?last.note+" ":"")+`${n} result${n==1?"":"s"}.`:`Nothing found for "${q.trim()}". Try one word, or a simpler one.`;
- res.innerHTML=last.r.slice(0,shown).map(({e})=>`<li><a href="${esc(e.href)}" data-group="${e.part}"><span class="sk">${KIND[e.kind]}</span><b>${esc(e.head)}</b><span class="sx">${snippet(e,last.ts)}</span>${e.kind=="lesson"?`<span class="sw">Lesson ${e.no}</span>`:`<span class="sw">Lesson ${e.no}: ${esc(e.lesson)}</span>`}</a></li>`).join("");
+ res.innerHTML=last.r.slice(0,shown).map(({e,first})=>`<li><a href="${esc(e.href)}" data-group="${e.part}"><span class="sk">${first?"Start here":KIND[e.kind]}</span><b>${esc(e.head)}</b><span class="sx">${snippet(e,last.ts)}</span>${e.kind=="lesson"?`<span class="sw">Lesson ${e.no}${COURSE.MINUTES[e.file]?`, about ${COURSE.MINUTES[e.file]} minutes`:""}</span>`:`<span class="sw">Lesson ${e.no}: ${esc(e.lesson)}</span>`}</a></li>`).join("");
  more.hidden=n<=shown}
 function build(){
  dlg=document.createElement("dialog");dlg.className="sdlg";dlg.setAttribute("aria-label","Search all lessons");

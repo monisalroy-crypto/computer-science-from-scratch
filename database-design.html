@@ -86,7 +86,7 @@
 </div>
 <table class="stack" style="margin-top:22px"><thead><tr><th>Rule</th><th>What it means</th></tr></thead><tbody>
 <tr><td>PRIMARY KEY</td><td>This column names each row. No repeats, and never empty</td></tr>
-<tr><td>FOREIGN KEY</td><td>This must match a row that exists in another table</td></tr>
+<tr><td>FOREIGN KEY</td><td>If this is filled in, it must match a row that exists in another table. Add NOT NULL if it may never be empty</td></tr>
 <tr><td>NOT NULL</td><td>You can't leave this empty</td></tr>
 <tr><td>UNIQUE</td><td>No two rows may have the same value</td></tr>
 <tr><td>CHECK</td><td>The value must pass a test, such as being above 0</td></tr>
@@ -149,7 +149,7 @@ quiz:[
 ["A cell holds \"mug, pen, hat\". What should you do?",["Leave it","Give each item its own row","Add more commas","Delete it"],1,"One value in each cell makes it possible to search and count."],
 ["One customer can place many orders. Where does the link go?",["A customer_id column in orders","A list of orders in customers","In both tables","Nowhere"],0,"Each order belongs to exactly one customer."],
 ["A student takes many classes, and a class has many students. What do you need?",["One big table","A third table that links the two","Two copies of everything","A longer key"],1,"Each row says \"this student is in this class\"."],
-["What does a foreign key prevent?",["Slow queries","An order for a customer who doesn't exist","Spelling mistakes","Too many rows"],1,"It must match a real row in the other table."],
+["What does a foreign key prevent?",["Slow queries","An order for a customer who doesn't exist","Spelling mistakes","Too many rows"],1,"If it's filled in, it must match a real row in the other table."],
 ["Why put rules in the database as well as in the app?",["It looks tidy","Apps can have bugs, and other programs may write data too","Databases are faster at typing","You shouldn't"],1,"It's the last line of defense."],
 ["What does EXPLAIN show?",["The answer","How the database plans to find the answer","A lesson about SQL","The table's history"],1,"Look for whether it scans or uses an index."],
 ["Why not add an index to every column?",["It's not allowed","Each one takes space and slows down inserts","Indexes delete rows","They only work for numbers"],1,"Every change has to update the indexes too."],

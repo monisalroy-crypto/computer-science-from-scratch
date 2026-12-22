@@ -45,8 +45,16 @@
 .tcard.seen{background:var(--g);border-color:transparent}
 .tcard.seen .num{background:var(--ink);color:var(--bg)}
 .tcard.seen :is(.do,.st){color:var(--ink)}
-.prog{height:12px;background:var(--pale);border-radius:6px;overflow:hidden;margin:8px 0 clamp(24px,4vw,40px)}
+.prog{height:12px;background:var(--pale);border-radius:6px;overflow:hidden;margin:8px 0 20px}
 .prog div{height:100%;background:var(--fill);border-radius:6px}
+.keep{margin:0 0 10px}
+.keeptext{margin:0 0 clamp(24px,4vw,40px)}
+.keeptext summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.keeptext summary::before{content:"+";font-weight:700;width:1.2em}
+.keeptext[open] summary::before{content:"\2212"}
+.keeptext label{display:block;font-weight:600;margin:10px 0 4px}
+.keeptext textarea{width:100%;font:16px/1.4 var(--mono,monospace);margin-bottom:10px}
+#keepMsg{margin:0 0 6px;overflow-wrap:anywhere}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px 40px;margin-top:24px}
 .how b{font:700 23px/1.2 var(--display);display:block;margin-bottom:8px}
 </style>
@@ -71,6 +79,14 @@
 <h2>All lessons</h2>
 <p id="progTxt" class="muted"></p>
 <div class="prog"><div id="progBar"></div></div>
+<div class="row keep"><button type="button" id="keepSave">Save my progress to a file</button><button type="button" id="keepLoad">Load progress from a file</button><input type="file" id="keepFile" accept=".json,application/json" hidden></div>
+<p id="keepMsg" class="muted" role="status">To carry on with another device, save the file here, send it to that device, and load it there. No account needed.</p>
+<details class="keeptext"><summary>Use text instead of a file</summary>
+<p>If no file appears on your device, copy your progress as text, and send it to yourself in a note or a message. On the other device, paste it here and load it.</p>
+<label for="keepBox">Progress as text</label>
+<textarea id="keepBox" rows="4" autocomplete="off" autocapitalize="none" spellcheck="false"></textarea>
+<div class="row"><button type="button" id="keepCopy">Copy my progress</button><button type="button" id="keepPaste">Load the text above</button></div>
+</details>
 <div id="groups"></div>
 </div></section>
 
@@ -82,7 +98,7 @@
 <div><b>Connected</b>Pages point back to earlier lessons, so you see how each layer uses the ones below.</div>
 <div><b>Quiz at the end</b>A short quiz with explanations for every answer. Retake it as often as you like.</div>
 </div>
-<p class="muted" style="margin-top:18px">Works on phones, tablets, laptops and desktops. The pages you've opened and your quiz scores are saved only in this browser on this device.</p>
+<p class="muted" style="margin-top:18px">Works on phones, tablets, laptops and desktops. The pages you've opened and your quiz scores are saved only in this browser on this device, unless you save them to a file yourself. Lesson times are estimates for reading at a careful pace, trying the demos and taking the quiz.</p>
 </div></section>
 
 </main>
@@ -99,19 +115,41 @@
 {
 const {$,esc,TOPICS}=SITE;
 const {PARTS}=COURSE;
+const paint=()=>{
 const quiz=SAVE.quizzes(),last=SAVE.read("cs-last").file;
 const state=f=>{const q=quiz[f];if(q?.best!=null)return `Best quiz score: ${q.best} of ${q.bestOf}`+(SAVE.passed(q)?"":`. You need ${Math.ceil(q.bestOf*SAVE.PASS)} to finish it`);const n=q?.a?Object.keys(q.a).length:0;if(!n&&q?.earlier)return `This quiz has changed. Your earlier best was ${q.earlier.best} of ${q.earlier.of}`;return n?`Quiz started: ${n} of ${q.of} answered`:seen[f]?"Opened, quiz not tried yet":"Not opened yet"};
 {const t=TOPICS.findIndex(t=>t[0]==last);if(t>=0){$("go").href=last;$("go").textContent=`Continue: ${TOPICS[t][1]}`}}
 let seen={};try{seen=JSON.parse(localStorage.getItem("cs-visited")||"{}")}catch(e){}
+const hours=l=>{const h=l.reduce((a,[t])=>a+(COURSE.MINUTES[t[0]]||0),0)/60,r=Math.round(h*2)/2;return `${r} hour${r==1?"":"s"}`};
 const own=k=>TOPICS.map((t,i)=>[t,i]).filter(([t])=>t[4]==k),done=l=>l.filter(([t])=>SAVE.passed(quiz[t[0]])).length;
 $("nL").textContent=TOPICS.length;
 /* strata: most advanced part on top, widening down to the first */
 $("ladder").innerHTML=PARTS.map(([k,name],i)=>{const l=own(k),d=done(l);
  return `<a href="#part-${k}" data-group="${k}" class="${i==PARTS.length-1?"top":i?"":"end"}" style="--w:${100-i*(innerWidth<600?1.6:4)}%"><b>${i+1}</b><span>${esc(name)}</span><small>${d?`${d} of ${l.length} done`:`${l.length} lesson${l.length==1?"":"s"}`}</small></a>`}).reverse().join("");
 $("groups").innerHTML=PARTS.map(([k,name,what],i)=>{const l=own(k);
- return `<section class="grp" id="part-${k}" data-group="${k}"><div><h3>${i+1}. ${esc(name)}</h3><p>${esc(what)}</p><p class="muted">${done(l)} of ${l.length} quizzes finished</p></div><div class="tcards">${l.map(([t,i])=>`<a class="tcard${seen[t[0]]?" seen":""}" href="${t[0]}"><span class="num">${i+1}</span><h4>${esc(t[1])}</h4><p>${esc(t[2])}</p><span class="do">${esc(t[3])}</span><span class="st">${state(t[0])}</span></a>`).join("")}</div></section>`}).join("");
+ return `<section class="grp" id="part-${k}" data-group="${k}"><div><h3>${i+1}. ${esc(name)}</h3><p>${esc(what)}</p><p class="muted">${done(l)} of ${l.length} quizzes finished. About ${hours(l)} in all.</p></div><div class="tcards">${l.map(([t,i])=>`<a class="tcard${seen[t[0]]?" seen":""}" href="${t[0]}"><span class="num">${i+1}</span><h4>${esc(t[1])}</h4><p>${esc(t[2])}</p><span class="do">${esc(t[3])}</span><span class="st">${COURSE.MINUTES[t[0]]?`About ${COURSE.MINUTES[t[0]]} minutes. `:""}${state(t[0])}</span></a>`).join("")}</div></section>`}).join("");
 const n=TOPICS.filter(t=>SAVE.passed(quiz[t[0]])).length;
 $("progTxt").textContent=`You've finished ${n} of ${TOPICS.length} quizzes on this device.`;$("progBar").style.width=(n/TOPICS.length*100)+"%";
+};
+paint();
+/* progress to a file and back */
+const say=t=>{$("keepMsg").textContent=t};
+const load=(text,no)=>{const r=text.length<2e6?SAVE.unpack(text):null;if(!r)return say(no);
+ paint();const n=(k,w)=>`${k} ${w}${k==1?"":"s"}`;say(r.opened||r.scores?`Loaded. Added ${n(r.opened,"opened lesson")} and ${n(r.scores,"better quiz score")}. Nothing you had here was lost.`:"Loaded. This device already had everything in it.")};
+$("keepSave").addEventListener("click",()=>{const d=SAVE.pack(),n=Object.keys(d.visited).length;if(!n)return say("There's no progress to save yet. Open a lesson first.");
+ const a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:"application/json"})),t=new Date();
+ a.href=u;a.download=`computer-science-progress-${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000);
+ say(`Your progress (${n} lesson${n==1?"":"s"} opened) is in the file ${a.download}. Look in your downloads. Send it to your other device and load it there. If there's no file, use the text option below.`)});
+$("keepLoad").addEventListener("click",()=>$("keepFile").click());
+$("keepFile").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ let t="";try{if(f.size<2e6)t=await f.text()}catch(x){}
+ load(t,"That isn't a progress file from this site, so nothing was changed. Its name starts with computer-science-progress.")});
+$("keepCopy").addEventListener("click",async()=>{const d=SAVE.pack();if(!Object.keys(d.visited).length)return say("There's no progress to copy yet. Open a lesson first.");
+ const b=$("keepBox");b.value=JSON.stringify(d);b.select();let ok=false;try{await navigator.clipboard.writeText(b.value);ok=true}catch(x){}
+ say(ok?"Copied. Paste it into a note or message to yourself, then load it on your other device.":"Your progress is in the box and selected. Copy it from there.")});
+$("keepPaste").addEventListener("click",()=>load($("keepBox").value.trim(),"That isn't progress copied from this site, so nothing was changed. Paste all of the text, from the first { to the last }."));
+/* some viewers don't allow a page to save files: offer only the text there */
+if(window.claude){$("keepSave").hidden=true;document.querySelector(".keeptext").open=true}
 }
 </script>
 </body>

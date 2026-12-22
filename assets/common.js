@@ -110,7 +110,9 @@ const TOPICS=[
  ["maps.html","Maps and location","How your phone knows where you are, and how digital maps work.","Find yourself with satellites, and shrink Greenland.","world"],
  ["21-society.html","Computers and society","Privacy, bias, copyright, accessibility and the planet.","Follow a day's data trail, pick cookie settings, see bias in a hiring model.","world"]
 ];
-return {PARTS,TOPICS}})();
+/* about how many minutes each lesson takes, made by site-tools/minutes.js */
+const MINUTES={"01-what-is-a-computer.html":10,"05-media.html":25,"06-operating-systems.html":55,"07-algorithms.html":35,"08-programming.html":30,"09-data-structures.html":25,"10-programming-2.html":25,"11-json.html":25,"12-networks.html":25,"13-web.html":20,"14-databases.html":20,"15-cloud.html":25,"16-security.html":50,"17-software-dev.html":25,"18-data-analysis.html":35,"19-ai-ml.html":25,"20-big-ideas.html":25,"21-society.html":25,"advanced-sql.html":20,"apps-talk.html":30,"arduino.html":20,"assembly.html":20,"attacks.html":25,"backend.html":25,"binary-and-logic.html":25,"building-with-ai.html":25,"coding-setup.html":25,"computational-thinking.html":20,"containers.html":20,"counting-and-chance.html":25,"cryptography.html":20,"data-engineering.html":20,"data-structures-2.html":15,"database-design.html":15,"databases-at-scale.html":20,"debugging.html":20,"defending.html":20,"designing-for-people.html":20,"distributed-systems.html":20,"electricity.html":20,"electronics.html":20,"email-live.html":20,"games.html":25,"gates-to-cpu.html":40,"graph-theory.html":20,"graphics.html":20,"hard-problems.html":20,"health.html":25,"how-languages-work.html":20,"information-theory.html":25,"inside-the-box.html":20,"kinds-of-database.html":25,"language-models.html":20,"libraries.html":25,"linear-algebra.html":20,"linux.html":20,"looking-after.html":25,"machines-and-languages.html":15,"maps.html":25,"maths-you-use.html":20,"mobile-apps.html":20,"money.html":25,"networks-in-depth.html":25,"neural-networks.html":15,"privacy.html":20,"problem-patterns.html":20,"processors.html":25,"program-memory.html":20,"programming-practice.html":90,"proof.html":25,"proving.html":20,"quantum.html":20,"regex.html":15,"robots.html":25,"running-ai.html":25,"running-well.html":25,"search-engines.html":15,"secure-code.html":25,"signals.html":20,"simulation.html":20,"software-architecture.html":20,"statistics.html":20,"supercomputers.html":20,"system-design.html":20,"tap-pay.html":20,"tech-at-work.html":25,"terminal.html":25,"threads-and-locks.html":15,"training-models.html":20,"vpn-and-proxies.html":20,"ways-to-program.html":25,"who-can-do-what.html":20,"wireless.html":20,"working-in-tech.html":30};
+return {PARTS,TOPICS,MINUTES}})();
 {
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"{}")||{}}catch(e){return {}}};
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -118,40 +120,40 @@ const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const PASS=.7,passed=q=>q?.best!=null&&q.best/q.bestOf>=PASS;
 /* A short code for each quiz as it is now, made by site-tools/prints.js. A saved score only counts while its code still matches.
    The second code is the older kind, kept only for quizzes that haven't changed since, so those scores stay. */
-const PRINTS={"01-what-is-a-computer.html":["-1382794252","189751013"],
+const PRINTS={"01-what-is-a-computer.html":["1805438186"],
  "05-media.html":["-1705214862"],
  "06-operating-systems.html":["-1126174538","143809370"],
  "07-algorithms.html":["1226723970","-1794410947"],
- "08-programming.html":["152029594","519231625"],
+ "08-programming.html":["-704299956"],
  "09-data-structures.html":["-1809671501","-501425012"],
  "10-programming-2.html":["82789447","-1271687920"],
  "11-json.html":["2044697323","-2128549159"],
  "12-networks.html":["-2103124502","1969809940"],
  "13-web.html":["1432921259","759329055"],
  "14-databases.html":["1703121440","-551765582"],
- "15-cloud.html":["1084609221","91353211"],
+ "15-cloud.html":["-1522916541"],
  "16-security.html":["1187208452","-1956877759"],
  "17-software-dev.html":["180414675","846807897"],
- "18-data-analysis.html":["-606113075","-411637170"],
+ "18-data-analysis.html":["-1326898563"],
  "19-ai-ml.html":["-2065637991","-1593716669"],
  "20-big-ideas.html":["1395604989","693983697"],
  "21-society.html":["1904279012","-1383455733"],
  "advanced-sql.html":["-2003620634","1124592417"],
  "apps-talk.html":["-1421203853","2017484416"],
  "arduino.html":["1942679608","1916396933"],
- "assembly.html":["-152875731","1867041874"],
+ "assembly.html":["1689210722"],
  "attacks.html":["1840996877","-142411207"],
  "backend.html":["-770743233","1646537409"],
  "binary-and-logic.html":["385394131","1785416425"],
  "building-with-ai.html":["-1685731173","55472310"],
  "coding-setup.html":["1317335200","-1698894477"],
  "computational-thinking.html":["1034491646","714303798"],
- "containers.html":["-1509321664","1491769610"],
+ "containers.html":["-742408564"],
  "counting-and-chance.html":["324138518"],
  "cryptography.html":["75559344"],
  "data-engineering.html":["-436388454","-42208544"],
  "data-structures-2.html":["-1605301690","270800137"],
- "database-design.html":["-1600100915","1408302705"],
+ "database-design.html":["1887358278"],
  "databases-at-scale.html":["515991407","2023230747"],
  "debugging.html":["-2144889906","1542005569"],
  "defending.html":["-1367539706","2037579547"],
@@ -164,7 +166,7 @@ const PRINTS={"01-what-is-a-computer.html":["-1382794252","189751013"],
  "gates-to-cpu.html":["1875296955","46131091"],
  "graph-theory.html":["-400106988","1682740641"],
  "graphics.html":["-754241996","42046343"],
- "hard-problems.html":["352351389","1889285818"],
+ "hard-problems.html":["-1242468562"],
  "health.html":["-1963386287","894486511"],
  "how-languages-work.html":["1540177363","-1104158705"],
  "information-theory.html":["-338494903"],
@@ -186,7 +188,7 @@ const PRINTS={"01-what-is-a-computer.html":["-1382794252","189751013"],
  "problem-patterns.html":["289091961","254436970"],
  "processors.html":["1066500265","-2123610950"],
  "program-memory.html":["577345201","1593835398"],
- "programming-practice.html":["-251945102","-737663845"],
+ "programming-practice.html":["341286214"],
  "proof.html":["1040669753","625215306"],
  "proving.html":["1700599111","-51395417"],
  "quantum.html":["1428067015"],
@@ -199,7 +201,7 @@ const PRINTS={"01-what-is-a-computer.html":["-1382794252","189751013"],
  "signals.html":["354437830"],
  "simulation.html":["-697860258","473890404"],
  "software-architecture.html":["-30932803","2110285584"],
- "statistics.html":["-580011568","-422582831"],
+ "statistics.html":["1306727335"],
  "supercomputers.html":["1373252416","1963865778"],
  "system-design.html":["-1274788102"],
  "tap-pay.html":["-1245196122","1498502184"],
@@ -214,7 +216,30 @@ const PRINTS={"01-what-is-a-computer.html":["-1382794252","189751013"],
  "working-in-tech.html":["1585158111","-1707311442"]};
 const current=(file,q)=>!PRINTS[file]||PRINTS[file].includes(q?.print);
 const quizzes=()=>{const all=read("cs-quiz");for(const [f,q] of Object.entries(all))if(q&&!current(f,q))all[f]={a:{},of:q.of,earlier:q.best!=null?{best:q.best,of:q.bestOf}:q.earlier};return all};
-window.SAVE={read,write,passed,PASS,quizzes};
+/* Progress as a file, to carry to another device. Loading adds to what is here and never lowers a score.
+   The file comes from outside, so only known lessons and plain numbers are taken from it. */
+const APP="computer-science-from-scratch";
+const pack=()=>({app:APP,version:1,saved:new Date().toISOString(),visited:read("cs-visited"),quiz:read("cs-quiz"),last:read("cs-last"),practice:read("cs-prac"),habits:read("cs-security-habits")});
+const unpack=text=>{
+ let d;try{d=JSON.parse(text)}catch(e){return null}
+ if(!d||d.app!==APP||d.version!==1)return null;
+ const obj=x=>x&&typeof x=="object"&&!Array.isArray(x)?x:{},known=new Set(COURSE.TOPICS.map(t=>t[0]));
+ const num=n=>Number.isInteger(n)&&n>=0&&n<1000,share=q=>q&&q.best!=null?q.best/q.bestOf:-1,count=q=>q?Object.keys(q.a).length:-1;
+ const clean=q=>{q=obj(q);if(!num(q.of)||!q.of)return null;const r={print:String(q.print).slice(0,20),a:{},of:q.of};
+  for(const [i,v] of Object.entries(obj(q.a)))if(/^\d{1,3}$/.test(i)&&+i<q.of&&num(v)&&v<10)r.a[i]=v;
+  if(num(q.best)&&num(q.bestOf)&&q.bestOf&&q.best<=q.bestOf){r.best=q.best;r.bestOf=q.bestOf}
+  const e=obj(q.earlier);if(num(e.best)&&num(e.of)&&e.of&&e.best<=e.of)r.earlier={best:e.best,of:e.of};return r};
+ const seen=read("cs-visited"),quiz=read("cs-quiz");let opened=0,scores=0;
+ for(const [f,v] of Object.entries(obj(d.visited)))if(v&&known.has(f)&&!seen[f]){seen[f]=1;opened++}
+ for(const [f,v] of Object.entries(obj(d.quiz))){if(!known.has(f))continue;const n=clean(v);if(!n)continue;
+  const o=quiz[f]?clean(quiz[f]):null,no=current(f,n),oo=!!o&&current(f,o);let r;
+  if(!o||no&&!oo)r=n;else if(oo&&!no)r=o;else{r={...(count(n)>count(o)?n:o)};const b=share(n)>share(o)?n:o;if(b.best!=null){r.best=b.best;r.bestOf=b.bestOf}}
+  if(no&&share(n)>(oo?share(o):-1))scores++;quiz[f]=r}
+ const mix=(key,from,ok)=>{const s=read(key);for(const [k,v] of Object.entries(obj(from)))if(v&&ok.test(k))s[k]=typeof s[k]=="number"||key=="cs-prac"?1:true;write(key,s)};
+ write("cs-visited",seen);write("cs-quiz",quiz);mix("cs-prac",d.practice,/^[\w-]{1,20}$/);mix("cs-security-habits",d.habits,/^\d{1,2}$/);
+ if(known.has(obj(d.last).file))write("cs-last",{file:d.last.file});
+ return{opened,scores}};
+window.SAVE={read,write,passed,PASS,quizzes,pack,unpack};
 const here=location.pathname.split("/").pop();
 
 /* remember the last lesson opened, for "Continue" on the home page */
@@ -225,7 +250,7 @@ addEventListener("DOMContentLoaded",()=>{
  if(window.PAGE?.home)return;const T=COURSE.TOPICS,i=T.findIndex(t=>t[0]==(window.PAGE?.file||here));if(i<0)return;
  const seen=read("cs-visited");seen[T[i][0]]=1;write("cs-visited",seen);
  const esc=s=>s.replace(/&/g,"&amp;"),prev=T[i-1],next=T[i+1],part=COURSE.PARTS.find(p=>p[0]==T[i][4]);
- const tag=document.getElementById("lessonTag");if(tag)tag.textContent=`Lesson ${i+1} of ${T.length} · ${part[1]}`;
+ const tag=document.getElementById("lessonTag");if(tag)tag.textContent=`Lesson ${i+1} of ${T.length} · ${part[1]}`+(COURSE.MINUTES[T[i][0]]?` · about ${COURSE.MINUTES[T[i][0]]} minutes`:"");
  const bar=document.createElement("nav");bar.className="sitebar";bar.setAttribute("aria-label","Site");
  bar.innerHTML=`<div class="in"><a class="home" href="index.html">All lessons<span class="lg"> (home)</span></a><button type="button" class="find" data-find aria-label="Search all lessons"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Search</span></button><span class="pn">${prev?`<a href="${prev[0]}">Back<span class="lg">: ${esc(prev[1])}</span></a>`:""}${next?`<a href="${next[0]}">Next<span class="lg">: ${esc(next[1])}</span></a>`:""}</span></div>`;
  document.body.prepend(bar);
