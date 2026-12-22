@@ -28,7 +28,7 @@
 <p>On your first day, somebody says: "It's fine in staging, but the PO wants it behind a flag until the change is approved for prod." Everyone nods.</p>
 <p>This lesson explains that sentence. It's about what surrounds the code: the copies of the system, the route a change takes, the people, and the weekly routine. You don't need any experience to follow it, and it helps in any job near software, including tester, analyst, designer, support and project work.</p>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#first">Your first weeks</a><a href="#env">The environments</a><a href="#trip">One change, start to finish</a><a href="#who">Who do you ask?</a><a href="#say">Say it clearly</a><a href="#docs">Write instructions</a><a href="#same">It worked in staging</a><a href="#approve">Who says yes?</a><a href="#ship">Four ways to release</a><a href="#bad">A release goes wrong</a><a href="#week">A normal two weeks</a><a href="#talk">Office words, translated</a><a href="#rules">Six habits</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#first">Your first weeks</a><a href="#env">The environments</a><a href="#trip">One change, start to finish</a><a href="#who">Who do you ask?</a><a href="#say">Say it clearly</a><a href="#docs">Write instructions</a><a href="#speak">Talk to different people</a><a href="#disagree">When you disagree</a><a href="#same">It worked in staging</a><a href="#approve">Who says yes?</a><a href="#ship">Four ways to release</a><a href="#bad">A release goes wrong</a><a href="#week">A normal two weeks</a><a href="#talk">Office words, translated</a><a href="#rules">Six habits</a><a href="#quiz-sec">Quiz</a></div></nav>
 <main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
@@ -127,6 +127,32 @@
 <div class="card"><h3>An explanation</h3><p>"Why is it built like this?" The reasons, and the ways you decided against.</p></div>
 </div>
 <p style="margin-top:16px">Test it like software: give it to somebody who has never done it, stay quiet and watch. Put the date and a name on it, because an old guide can be worse than none.</p>
+</div></section>
+
+<section class="band pale" id="speak"><div class="in">
+<h2>The same news for different people</h2>
+<div class="two">
+<div>
+<p>The store's checkout was down for 40 minutes. Three people want to know what happened, and each needs something different. Choose who you're talking to.</p>
+<div class="row" id="skB"></div>
+<p class="msg" id="skM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel" id="skD"></div>
+</div>
+<p style="margin:20px 0 12px">Before you write or speak, ask three questions: What do they know already? What do they have to decide or do? What can I leave out? Leaving things out isn't hiding them. Say where the details are.</p>
+<div class="cards">
+<div class="card"><h3>Giving a talk</h3><ul><li>Decide on one sentence that people should remember.</li><li>Start with the problem, not with your name and the agenda.</li><li>Put little on each slide. People can't read and listen at once.</li><li>Practice aloud, with a clock.</li><li>Have a recording ready in case the live demo fails.</li><li>"I don't know, I'll find out" is a good answer.</li></ul></div>
+<div class="card"><h3>Listening</h3><ul><li>Let the other person finish.</li><li>Say it back in your own words: "So you need it by Friday, but only for the test team?"</li><li>Ask about anything you don't understand. Others are often glad you did.</li><li>End with who does what by when, and write it down.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="disagree"><div class="in">
+<h2>When you don't agree</h2>
+<div class="two">
+<div><p class="stepno" id="dgN"></p><p id="dgQ" style="font-weight:700;font-size:19px"></p><div class="opts2" id="dgO"></div><p class="msg" id="dgM" aria-live="polite" style="margin-top:14px"></p><div class="row"><button type="button" class="primary" id="dgX" hidden>Next one</button></div></div>
+<div class="panel"><p style="margin-top:0"><b>A way through</b></p><ol style="margin-bottom:0"><li>Talk about the thing, not the person.</li><li>Say what the other side wants, until they say "yes, exactly".</li><li>Look for the goal you share.</li><li>Can you test it? A small trial beats a long argument.</li><li>If not, let the person who's responsible decide.</li><li>Then support the decision, even if it wasn't yours.</li></ol></div>
+</div>
+<p style="margin-top:16px">Disagreeing is part of the job. Teams that never do it often find their mistakes only after the release. This is for differences of opinion. If something is dangerous or illegal, don't settle for a compromise: see Thinking through right and wrong. And nobody has to put up with insults or threats. Get help from your manager or HR.</p>
 </div></section>
 
 <section class="band pale" id="same"><div class="in">
@@ -269,7 +295,9 @@ quiz:[
 ["Why does a good review after an incident avoid blame?",["It's shorter","People share the truth, so the weak spot can be fixed","The law requires it","Nobody made a mistake"],1,"Blame teaches people to hide problems."],
 ["You need realistic data for a test. What should you use?",["A copy of all the customers","Made-up or properly masked data","A friend's details","Data from a competitor"],1,"Test systems are usually less protected, so real details don't belong there."],
 ["You've been stuck for an hour in your first week. What's best?",["Say nothing","Ask, and say what you've already tried","Give up","Wait for the retrospective"],1,"It saves time, and shows how you think."],
-["What's the best test for a guide?",["Read it aloud","Give it to someone new, stay quiet and watch","Count the words","Ask the author"],1,"The author knows too much to notice what's missing."]
+["What's the best test for a guide?",["Read it aloud","Give it to someone new, stay quiet and watch","Count the words","Ask the author"],1,"The author knows too much to notice what's missing."],
+["Your manager asks why the checkout was down. What comes first?",["The name of the function that failed","What it meant for customers, and whether it's fixed","The whole log file","Who made the mistake"],1,"Start with what they need for their decisions. Offer the details after that."],
+["Two people argue about which design is faster. What usually helps most?",["Speaking louder","A small test of both","Asking who has been there longest","Building both completely"],1,"Then the numbers decide, and nobody has to lose face."]
 ]};
 </script>
 <script src="assets/site.js"></script>
@@ -323,7 +351,10 @@ function talk(i){on("tkB",i);$("tkM").innerHTML=`<b>${TK[i][0]}.</b> ${TK[i][1]}
 const DC=[["Say who it's for and what they'll have at the end",0],["One action in each step",0],["Exact names and commands",0],["Say what you should see",0],["Say what to do if it goes wrong",0]];$("dcC").className="dcs";$("dcC").innerHTML=DC.map((d,i)=>`<label><input type="checkbox" data-i="${i}">${d[0]}</label>`).join("");
 function dcs(){const [a,b,c,d,e]=DC.map(x=>x[1]),n=a+b+c+d+e,cm=c?"Type <code>npm start</code>.":"Start the program.",op=c?"Open <code>http://localhost:3000</code> in your browser.":"Open it.",fo=c?"Open a terminal in the folder <code>shop</code>.":"Go to the right folder.",li=b?[fo,cm+(d?" You should see \"Ready\".":""),op+(d?" You should see the store's front page.":"")]:[`${fo} ${cm} ${op}`+(d?" You should see \"Ready\", then the store's front page.":"")];$("dcD").innerHTML=`<p style="margin-top:0"><b>${a?"Start the shop on your own computer":"Shop setup"}</b></p>`+(a?"<p>For new developers. It takes about 10 minutes. At the end, you'll have a test copy of the store that only you can see.</p>":"")+(b?`<ol>${li.map(x=>`<li>${x}</li>`).join("")}</ol>`:`<p>${li[0]}</p>`)+(e?"<p style=\"margin-bottom:0\"><b>If you see \"port in use\":</b> the program is already running. Close the other window first.</p>":"");$("dcM").innerHTML=["<b>The author understands it.</b> Nobody else does.","A start. What's still missing for somebody on their first day?","Better. Would you manage it with this?","Getting there.","Nearly. One is left.",'<span class="ok">A new colleague can do this alone.</span> That saves you the same question every month.'][n]}
 $("dcC").addEventListener("change",e=>{DC[+e.target.dataset.i][1]=+e.target.checked;dcs()});
-SITE.boot(()=>{dcs();env(4);say(0);same(0);ship();talk(0)});
+const SK=[["A customer","I'm sorry: you couldn't pay in our store between 2:00 and 2:40 p.m. It's working again. If you tried in that time, please check your orders. You haven't been charged for any order that isn't listed there.","They want to know: does it work now, and is my money safe? No technical words, no excuses."],["Your manager","The checkout was down for 40 minutes, and we lost about 60 orders. It's fixed. The cause was a change that we hadn't tested with many customers at once. I suggest two days of work so that it can't happen again. Is that all right?","They have to decide something: is it over, what did it cost, and what do you need from me?"],["A fellow developer","Since release 214, each checkout opened a new database connection and didn't close it. At 2:00 the limit of 100 was reached. We rolled back. The fix is in the review, and I'd like a second pair of eyes on the test.","They want to understand the cause and help. Here, exact terms save time."]];
+function speak(i){on("skB",i);$("skD").innerHTML=`<p style="margin-top:0"><b>What you'd say</b></p><p style="margin-bottom:0">"${SK[i][1]}"</p>`;$("skM").innerHTML=SK[i][2]}btns("skB",SK.map(s=>s[0]),speak);
+cases("dg",[["A colleague writes in the review: \"This is far too complicated.\" You're proud of it. What do you answer?",["\"Then write it yourself.\"","\"Which part was hard to follow? I'd like to make it clearer.\"","Nothing, and leave it as it is"],1,"You turn a judgment into something you can work on. If one reader stumbles, others will too."],["You think the new design will be slow. The team likes it.",["Say nothing, and be right later","\"I'm worried about the speed. Can we test it with 1,000 orders before we decide?\"","\"This is a stupid idea.\""],1,"A concern and a way to check it. If the test goes well, you've lost nothing."],["Two people have argued in a chat for an hour. It's getting personal.",["Add your own opinion","\"Shall we talk for ten minutes? I'll write down what we agree on.\"","Post a joke about both of them"],1,"Written words sound harsher than they're meant. A short call often settles it."],["The team lead has decided against your idea.",["Build your version in secret","Ask for the reason, then help to make the decision work","Do your part slowly"],1,"You can say \"I see it differently, but I'm in.\" If new facts turn up, bring them up again."]],"Situation","You'll get it wrong sometimes. A short \"sorry, that came out badly\" repairs a lot.");
+SITE.boot(()=>{speak(0);dcs();env(4);say(0);same(0);ship();talk(0)});
 }
 </script>
 <script src="assets/home.js"></script>

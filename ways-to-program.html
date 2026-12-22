@@ -30,7 +30,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>Ask three cooks for tomato soup and you'll get three good soups, made in three different ways. Programs are the same. The computer doesn't care about style. The people who have to read and change the program care very much.</p>
 <p>You already know the building blocks: loops, functions and objects. This lesson is about the <b>ways of thinking</b> behind them, and about the hundreds of languages that grew from them.</p>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#three">Three styles</a><a href="#fit">Which one fits?</a><a href="#say">What, not how</a><a href="#pure">Side effects</a><a href="#pipe">A pipeline</a><a href="#remember">Functions with a memory</a><a href="#same">One order, many answers</a><a href="#types">When you notice</a><a href="#strong">Strict or helpful</a><a href="#inherit">Family or toolbox?</a><a href="#speed">Quick to write or run</a><a href="#choose">Your first language</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#three">Three styles</a><a href="#fit">Which one fits?</a><a href="#say">What, not how</a><a href="#pure">Side effects</a><a href="#pipe">A pipeline</a><a href="#events">Programs that wait</a><a href="#remember">Functions with a memory</a><a href="#same">One order, many answers</a><a href="#types">When you notice</a><a href="#strong">Strict or helpful</a><a href="#inherit">Family or toolbox?</a><a href="#speed">Quick to write or run</a><a href="#choose">Your first language</a><a href="#quiz-sec">Quiz</a></div></nav>
 <main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
@@ -98,7 +98,31 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 </div></section>
 
-<section class="band" id="remember"><div class="in">
+<section class="band" id="events"><div class="in">
+<h2>A program that waits for you</h2>
+<div class="two">
+<div>
+<p>Your first programs ran from top to bottom and then stopped, like a recipe. An app isn't like that. It draws its screen and then <b>waits</b>. It can't know whether you'll tap, type or put the phone away.</p>
+<p>So you write small functions and say when each one is wanted: "if somebody presses the button, call this". That's called <a class="term" href="#words" data-g="evd">event-driven programming</a>, and each of those functions is a <a class="term" href="#words" data-g="hand">handler</a>. Try it with a hallway lamp.</p>
+<div class="row" id="evB"></div>
+<label style="display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;margin-top:10px"><input type="checkbox" id="evC" style="width:22px;height:22px;flex:none"> One handler is taking very long</label>
+<p class="msg" id="evM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0">The lamp is <b id="evS"></b></p><p><b>Waiting in line:</b> <span id="evQ"></span></p>
+<table class="stack"><thead><tr><th>Event</th><th>Lamp is off</th><th>Lamp is dim</th><th>Lamp is on</th></tr></thead><tbody>
+<tr><td data-label="Event"><b>Button pressed</b></td><td data-label="Lamp is off">on</td><td data-label="Lamp is dim">on</td><td data-label="Lamp is on">off</td></tr>
+<tr><td data-label="Event"><b>Somebody walks by</b></td><td data-label="Lamp is off">dim</td><td data-label="Lamp is dim">stays</td><td data-label="Lamp is on">stays</td></tr>
+<tr><td data-label="Event"><b>10 minutes are up</b></td><td data-label="Lamp is off">stays</td><td data-label="Lamp is dim">off</td><td data-label="Lamp is on">stays</td></tr>
+</tbody></table></div>
+</div>
+<p style="margin:16px 0">There are always the same parts. A <b>source</b> makes the event: a finger, a sensor, a clock, a message from the network. A line holds the events until their turn. A loop takes them out one by one and calls the right <b>handler</b>. And the program remembers its <b>state</b>, because the same event can mean different things: the button switches the lamp on or off, depending on how it is now.</p>
+<p style="margin-bottom:12px"><b>Now you.</b> This program has no handler for the timer yet. Write <code>on_timer</code>, so that a dim lamp goes off, and add it to <code>handlers</code>.</p>
+<div id="evE"></div>
+<div id="evR" aria-live="polite" style="margin-top:12px"></div>
+<p style="margin-top:16px">You'll meet this everywhere: buttons on a web page, games, smart homes, a server that waits for requests. In JavaScript, <code>addEventListener</code> adds a handler to such a list, and the browser runs the loop for you.</p>
+</div></section>
+
+<section class="band pale" id="remember"><div class="in">
 <h2>Functions that remember, and work that waits</h2>
 <div class="two">
 <div>
@@ -112,7 +136,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 </div></section>
 
-<section class="band pale" id="same"><div class="in">
+<section class="band" id="same"><div class="in">
 <h2>One order, many answers</h2>
 <div class="two">
 <div>
@@ -124,7 +148,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 </div></section>
 
-<section class="band" id="types"><div class="in">
+<section class="band pale" id="types"><div class="in">
 <h2>When do you notice the mistake?</h2>
 <div class="two">
 <div>
@@ -136,7 +160,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 </div></section>
 
-<section class="band pale" id="strong"><div class="in">
+<section class="band" id="strong"><div class="in">
 <span class="lv">Advanced: how it's built</span>
 <h2>What's 3 plus "4"?</h2>
 <div class="two">
@@ -149,7 +173,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 </div></section>
 
-<section class="band" id="inherit"><div class="in">
+<section class="band pale" id="inherit"><div class="in">
 <h2>A family tree or a toolbox?</h2>
 <div class="two">
 <div>
@@ -161,7 +185,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p style="margin-top:16px">The rule of thumb: use inheritance if something really <b>is</b> a kind of the other. If it only <b>has</b> or <b>can do</b> something, put it in as a part. This is known as "composition over inheritance".</p>
 </div></section>
 
-<section class="band pale" id="speed"><div class="in">
+<section class="band" id="speed"><div class="in">
 <h2>Quick to write, or quick to run?</h2>
 <p>The lesson How programming languages work shows how compilers and interpreters do their job. Here's what that means for your choice.</p>
 <table class="stack"><thead><tr><th>Language</th><th>Types are checked</th><th>Usually</th><th>Often used for</th></tr></thead><tbody>
@@ -175,7 +199,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </tbody></table>
 </div></section>
 
-<section class="band" id="choose"><div class="in">
+<section class="band pale" id="choose"><div class="in">
 <h2>What do you want to do?</h2>
 <div class="two">
 <div>
@@ -188,7 +212,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div></section>
 
 
-<section class="band pale" id="quiz-sec"><div class="in">
+<section class="band" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
@@ -216,7 +240,9 @@ gl:[
 ["static","Static types","The kinds of data are checked before the program runs.","Tickets checked before boarding.","Java, C, Rust, TypeScript"],
 ["dynamic","Dynamic types","The kinds of data are checked while it runs.","Tickets checked during the journey.","Python, JavaScript"],
 ["closure","Closure","A function that keeps the values that were around when it was made.","A waiter who remembers your table.","A counter that knows its own number"],
-["lazy","Lazy evaluation","Working something out only when it's needed.","Toasting the next slice when somebody wants it.","An endless list, read one item at a time"]
+["lazy","Lazy evaluation","Working something out only when it's needed.","Toasting the next slice when somebody wants it.","An endless list, read one item at a time"],
+["evd","Event-driven programming","The program waits, and events from outside decide what runs next.","A waiter who reacts to whichever table waves.","Apps, web pages, games"],
+["hand","Event handler","A function that is called when a certain event happens. Also called a listener or callback.","\"If the doorbell rings, go to the door.\"","on_press()"]
 ],
 quiz:[
 ["What's the main idea of the object-oriented style?",["Everything in one long list","Data and its actions belong together","No functions","Only numbers"],1,"The object looks after its own data."],
@@ -228,7 +254,8 @@ quiz:[
 ["A car has an engine. Should Car inherit from Engine?",["Yes, always","No. A car isn't a kind of engine, so the engine should be a part","Only if it's fast","Only in Java"],1,"\"Has a\" means a part. \"Is a\" can mean inheritance."],
 ["Why are pure functions easy to test?",["They're short","You only have to compare input and output","They're written in Python","They never have bugs"],1,"There's no hidden state that you'd have to prepare."],
 ["Which language must you learn first?",["C, always","The hardest one","None in particular: choose one that fits your goal","Haskell"],2,"The ideas carry over to the next one."],
-["A list of all whole numbers never ends. How can a program use it anyway?",["It can't","With lazy evaluation, it only makes the numbers that are asked for","It needs endless memory","It sorts the list first"],1,"Nothing is worked out until somebody asks."]
+["A list of all whole numbers never ends. How can a program use it anyway?",["It can't","With lazy evaluation, it only makes the numbers that are asked for","It needs endless memory","It sorts the list first"],1,"Nothing is worked out until somebody asks."],
+["Why does an app freeze when one handler takes ten seconds?",["The events are lost at once","Handlers usually take turns, so all the others have to wait","The screen has no power","The app has too many buttons"],1,"Keep handlers short, and move long work to the background."]
 ]};
 </script>
 <script src="assets/site.js"></script>
@@ -255,7 +282,12 @@ const HI=["var(--hi)","#15161c"],box=(x,y,w,h,t,f,c)=>`<rect x="${x}" y="${y}" w
 stepper("ihS",["A small game. Bird has a method fly(). Eagle and Sparrow inherit it. Wonderful, written only once.","Now a penguin joins. It's a bird, so it inherits fly(). Penguins fly through the picture, and the players laugh.","A quick repair: FlyingBird and SwimmingBird. But the duck can do both. Which branch does it belong to?","The other way: a bird simply gets parts. The duck has wings and flippers. The penguin has only flippers. Any mix is possible, without a family tree."].map(t=>({t})),(s,i)=>{let h="";if(i<2){h=box(110,20,120,46,"Bird|fly()",...HI)+box(10,140,96,44,"Eagle")+box(122,140,96,44,"Sparrow")+ar(170,66,58,138)+ar(170,66,170,138);if(i)h+=box(234,140,96,44,"Penguin","var(--bad)","var(--bg)")+ar(170,66,282,138,"var(--bad)",3)}else if(i==2)h=box(120,14,100,40,"Bird")+box(20,96,130,44,"FlyingBird")+box(190,96,140,44,"SwimmingBird")+ar(170,54,85,94)+ar(170,54,260,94)+box(120,184,100,44,"Duck ?","var(--bad)","var(--bg)")+ar(85,140,150,182,"var(--bad)",3)+ar(260,140,190,182,"var(--bad)",3);else h=[["Eagle",1,0],["Penguin",0,1],["Duck",1,1]].map((r,k)=>box(10,16+k*74,100,50,r[0])+(r[1]?box(126,16+k*74,90,50,"Wings",...HI):"")+(r[2]?box(232,16+k*74,98,50,"Flippers",...HI):"")).join("");$("ihD").innerHTML=h;$("ihD").setAttribute("aria-label",s.t)});
 const CH=[["Work with data or AI","<b>Python.</b> Nearly all the tools exist for it. Add SQL soon."],["Build websites","<b>JavaScript</b>, together with HTML and CSS. HTML and CSS describe the page, JavaScript makes it do things. It runs in every browser. Later, TypeScript."],["Make a phone app","<b>Kotlin</b> for Android, <b>Swift</b> for the iPhone. Or one language for both, such as Dart with Flutter."],["Make games","<b>C#</b> with Unity, <b>C++</b> with Unreal, or <b>GDScript</b> with Godot, which resembles Python."],["Program small devices","<b>C or C++</b> on an Arduino, or <b>MicroPython</b> on slightly larger boards."],["Get a job in a large company","Often <b>Java</b> or <b>C#</b>, and always <b>SQL</b>. Look at job ads near you."],["I don't know yet","<b>Python.</b> It's easy to read, and it's useful almost everywhere. You've already begun."]];function ch(i){on("chB",i);$("chM").innerHTML=CH[i][1]}btns("chB",CH.map(c=>c[0]),ch);
 let ree;const RE=[["A function that remembers",'def make_counter():\n    n = 0\n    def press():\n        nonlocal n\n        n = n + 1\n        return n\n    return press\n\ndoor_a = make_counter()\ndoor_b = make_counter()\nprint("door A:", door_a())\nprint("door A:", door_a())\nprint("door B:", door_b())',"<b>Each counter has its own n.</b> The function <code>make_counter</code> finished long ago, but <code>press</code> still remembers its n. The word <code>nonlocal</code> says: change that n, don't make a new one."],["Work that waits",'def number_maker():\n    n = 0\n    def next_number():\n        nonlocal n\n        n = n + 1\n        print("making", n)\n        return n\n    return next_number\n\nask = number_maker()\nx = ask()\nwhile x * x <= 50:\n    x = ask()\nprint("found:", x)',"<b>There's no last number, but the program ends.</b> Each number is made only when somebody calls <code>ask()</code>. After 8, nobody asks for more, so 9 is never made. Real Python has a shorter way to write this, with the word <code>yield</code>."]];function re2(i){on("reB",i);$("reM").innerHTML=RE[i][2];ree.set(RE[i][1]);ree.run()}
-SITE.boot(()=>{ree=PY.mount($("reE"),{rows:14,code:RE[0][1]});btns("reB",RE.map(r=>r[0]),re2);re2(0);ste=PY.mount($("stE"),{rows:13,code:ST[0][1]});btns("stB",ST.map(s=>s[0]),st);st(0);sa(0);pur();pi();ty(0);sr(0);ch(6)});
+const EN=["Button pressed","Somebody walks by","10 minutes are up"],ET=[{off:"on",dim:"on",on:"off"},{off:"dim",dim:"dim",on:"on"},{off:"off",dim:"off",on:"on"}],EV={s:"off",q:[],t:0};
+function evd(m){$("evS").textContent=EV.s+".";$("evQ").textContent=EV.q.length?EV.q.map(i=>EN[i]).join(", "):"nothing";if(m)$("evM").innerHTML=m}
+function evn(){EV.t=0;if($("evC").checked){evd("The program is stuck in one long handler. Your events <b>wait in line</b>, and the lamp doesn't react. That's what a frozen app looks like.");return}if(!EV.q.length)return;const i=EV.q.shift(),o=EV.s;EV.s=ET[i][o];evd(`<b>${EN[i]}.</b> The lamp was ${o}. `+(o==EV.s?"The handler ran, but nothing changes in this state.":`Now it's <b>${EV.s}</b>.`));if(EV.q.length)EV.t=setTimeout(evn,900)}
+btns("evB",EN,i=>{if(EV.q.length>=6){evd("The line is full. Untick the box first.");return}EV.q.push(i);evd();if(!EV.t)EV.t=setTimeout(evn,250)});$("evC").addEventListener("change",()=>{if($("evC").checked)evd("Now press a few buttons.");else{evd("The long job is done. Now the line is worked through, one by one.");if(!EV.t&&EV.q.length)EV.t=setTimeout(evn,900)}});
+PY.mount($("evE"),{rows:26,code:'state = "off"\n\ndef on_press():\n    global state\n    if state == "on":\n        state = "off"\n    else:\n        state = "on"\n\ndef on_motion():\n    global state\n    if state == "off":\n        state = "dim"\n\nhandlers = {"press": on_press, "motion": on_motion}\n\n# In real life, these come from outside at any moment.\nevents = ["press", "press", "motion", "timer"]\n\nfor event in events:\n    if event in handlers:\n        handlers[event]()\n        print(event, "-> lamp is", state)\n    else:\n        print(event, "-> nobody is listening")\n',onRun:r=>{$("evR").innerHTML=r.err?"":/^timer -> lamp is off$/m.test(r.out)?'<span class="ok">Solved.</span> You didn\'t touch the loop. A new event only needs a new handler.':/^timer -> lamp is/m.test(r.out)?"Your handler is called, but the lamp should be off afterward. Did you write <code>global state</code>?":"The timer event arrives, but nobody is listening. Write the handler and add it to the list."}});
+SITE.boot(()=>{evd("Press a button. The program does nothing until you do.");ree=PY.mount($("reE"),{rows:14,code:RE[0][1]});btns("reB",RE.map(r=>r[0]),re2);re2(0);ste=PY.mount($("stE"),{rows:13,code:ST[0][1]});btns("stB",ST.map(s=>s[0]),st);st(0);sa(0);pur();pi();ty(0);sr(0);ch(6)});
 }
 </script>
 <script src="assets/home.js"></script>
