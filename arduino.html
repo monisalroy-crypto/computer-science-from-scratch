@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arduino and Raspberry Pi</title>
+<meta name="claude:search" content="Part of a beginner computer science course: program a small board that senses and acts. You read a thermocouple, control an oven in Python, find out what happens when a wire breaks, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.stat div{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px}.stat b{display:block;font-size:19px}
+.src2{font:14px/1.6 var(--mono);white-space:pre;overflow:auto;background:#0b0c10;color:#e9ebf1;border-radius:10px;padding:14px;margin:14px 0 0;max-width:100%}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="world">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Arduino and Raspberry Pi</h1>
+<p>So far, your programs changed what's on a screen. Now one of them will heat an oven. If you get the <code>if</code> wrong, the cake burns. If a wire breaks and you didn't think of it, the oven doesn't stop.</p>
+<p>This is where code meets the real world. The practice board on this page costs nothing and can't catch fire. The same ideas run in bakeries, hospitals, cars and factories.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#two">Two small boards</a><a href="#tc">A sensor made of two wires</a><a href="#code">Program the oven</a><a href="#real">The same program for real</a><a href="#jobs">Where this does real work</a><a href="#edge">Decide here or far away?</a><a href="#first">Your first real one</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="two"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Two small boards</h2>
+<p>Both fit in your hand and have <a class="term" href="#words" data-g="gpio">pins</a> for sensors and motors. But they're different kinds of thing. The Electronics in the real world lesson explains pins, sensors and voltages.</p>
+<table class="stack"><thead><tr><th>Question</th><th><a class="term" href="#words" data-g="ard">Arduino</a> Uno</th><th><a class="term" href="#words" data-g="pi">Raspberry Pi</a></th></tr></thead><tbody>
+<tr><td><b>What it is</b></td><td>A <a class="term" href="#words" data-g="mcu">microcontroller</a> on a board. It runs one program and nothing else.</td><td>A whole small computer with an operating system, Linux.</td></tr>
+<tr><td><b>Starts in</b></td><td>About a second or two</td><td>Often half a minute, like a laptop</td></tr>
+<tr><td><b>Language</b></td><td>Usually C++</td><td>Usually Python, or almost any other</td></tr>
+<tr><td><b>Good at</b></td><td>Steady timing, low power, reading simple sensors</td><td>Cameras, Wi-Fi, web pages, storing data, AI</td></tr>
+<tr><td><b>Pins use</b></td><td>5 volts, and six pins can measure a voltage</td><td>3.3 volts. 5 volts on a pin can destroy it. No pin measures a voltage by itself.</td></tr>
+</tbody></table>
+<div class="two" style="margin-top:20px">
+<div>
+<p>Which one would you choose?</p>
+<p class="stepno" id="bdN"></p>
+<p id="bdQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="bdO"></div>
+<p class="msg" id="bdM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="bdX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin:0">There are many more boards. The small Raspberry Pi <b>Pico</b> is a microcontroller, like the Arduino, in spite of its name. And products that you buy rarely contain either board. They have a similar chip on a circuit made for that product.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="tc"><div class="in">
+<h2>A sensor made of two wires</h2>
+<div class="two">
+<div>
+<p>Join two different metals at one end and heat that end. A tiny voltage appears. That's a <a class="term" href="#words" data-g="tc">thermocouple</a>. It has no electronics in it, so it survives inside ovens, engines and furnaces, where a chip would melt.</p>
+<div class="ctl"><label>Oven end: <span id="tcA"></span><input type="range" id="tcH" min="0" max="1000" step="10" value="200"></label><label>Board end: <span id="tcB"></span><input type="range" id="tcC" min="0" max="50" value="20"></label></div>
+<p class="msg" id="tcM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="tcD" viewBox="0 0 340 220" role="img"></svg></div>
+</div>
+<div class="cards" style="margin-top:20px">
+<div class="card"><h3>Problem 1: it's tiny</h3><p>An Arduino Uno notices steps of about 5 thousandths of a volt. That's the signal for roughly 120 degrees! So the signal must be made larger first.</p></div>
+<div class="card"><h3>Problem 2: it only sees the difference</h3><p>It measures how much hotter one end is than the other. You must also know the temperature at the board, and add it.</p></div>
+<div class="card"><h3>The answer: a helper chip</h3><p>A small chip, such as the MAX6675, enlarges the signal, measures its own temperature, adds it, and sends a number in steps of 0.25 °C.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="code"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Now program the oven</h2>
+<p>This practice board runs real Python. Each task has a program to start from. Change it, press Run, and ten minutes of oven time go by in a blink.</p>
+<div class="row" id="ovT"></div>
+<p id="ovQ" style="margin:16px 0"></p>
+<div class="two">
+<div><div id="ovE"></div><div class="row" style="margin-top:12px"><button type="button" id="ovS">Show one answer</button></div></div>
+<div class="panel"><div class="stat" id="ovB"></div><svg id="ovD" viewBox="0 0 340 250" role="img"></svg><p class="msg" id="ovM" aria-live="polite" style="margin:12px 0 0"></p></div>
+</div>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>read_temperature()</code></td><td>Gives the oven's temperature in °C, or <code>None</code> if the sensor is broken</td></tr>
+<tr><td><code>heater_on()</code> <code>heater_off()</code></td><td>Switches the heater. It stays that way until you change it.</td></tr>
+<tr><td><code>buzzer_on()</code> <code>buzzer_off()</code></td><td>Switches the alarm</td></tr>
+<tr><td><code>sleep(1)</code></td><td>Waits one second. Without it, time on the board stands still.</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="real"><div class="in">
+<h2>The same program on real boards</h2>
+<p>The idea doesn't change, only the spelling. Tap to compare.</p>
+<div class="row" id="rlB"></div>
+<pre class="src2" id="rlC" tabindex="0" aria-label="Program"></pre>
+<p class="msg" id="rlM" aria-live="polite" style="margin-top:14px"></p>
+</div></section>
+
+<section class="band pale" id="jobs"><div class="in">
+<h2>Where this does real work</h2>
+<div class="two">
+<div><p>The loop in your program is the same one that runs here. Choose a place.</p><div class="row" id="jbB"></div></div>
+<div class="panel" id="jbC" aria-live="polite"></div>
+</div>
+</div></section>
+
+<section class="band" id="edge"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Decide here, or send it far away?</h2>
+<div class="two">
+<div>
+<p>Devices that report over a network are called the <a class="term" href="#words" data-g="iot">Internet of Things</a>. You could send every reading to the cloud and decide there. But what if the Wi-Fi drops? Deciding on the device itself is called <a class="term" href="#words" data-g="edge">edge computing</a>.</p>
+<div class="ctl"><label>Sensors: <span id="egA"></span><input type="range" id="egX" min="0" max="4" value="2"></label><label>Readings each second: <span id="egB"></span><input type="range" id="egY" min="0" max="3" value="1"></label></div>
+<label class="sw"><input type="checkbox" id="egC"> Send only one summary each minute</label>
+</div>
+<div class="panel"><p style="margin:0">Data in one day</p><p style="font-size:40px;font-weight:800;margin:4px 0" id="egV"></p><p class="msg" id="egM" style="margin:0"></p></div>
+</div>
+<p style="margin-top:16px">A good rule: <b>safety decisions stay on the device</b>. Reports, charts and long-term patterns go to the cloud.</p>
+</div></section>
+
+<section class="band pale" id="first"><div class="in">
+<h2>Your first real one</h2>
+<ol>
+<li><b>Buy a starter kit</b> with a board, a small light, resistors, a breadboard (a plastic block that wires push into) and a USB cable.</li>
+<li><b>Make the light blink.</b> It's the "Hello, world" of hardware. If it blinks, your board, cable and software all work.</li>
+<li><b>Add one sensor</b> and print its number. Breathe on it, or hold it, and watch the number move.</li>
+<li><b>Only then join them</b> with an <code>if</code>. Test each part alone first, because wires come loose more often than code breaks.</li>
+</ol>
+<div class="note" style="margin-top:20px"><b>Stay with batteries and USB power.</b> Don't build an oven controller at home. Anything on mains electricity needs a trained person and a separate safety switch that works even when the program doesn't.</div>
+<p style="margin-top:16px">Next, the same loop moves things: <a href="robots.html">Robots and drones</a>.</p>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://www.analog.com/en/products/max6675.html">Analog Devices, MAX6675</a>, whose datasheet gives 41 millionths of a volt for each degree with a type K thermocouple; <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html">Raspberry Pi hardware documentation</a>; <a href="https://github.com/adafruit/MAX6675-library">Adafruit MAX6675 library</a>. The oven is a simple simulation. The programs for real boards follow the makers' examples, but haven't been run on a real board for this lesson.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"arduino.html",
+gl:[
+["mcu","Microcontroller","A chip with a processor, memory and pins, all in one. It runs one program.","A worker with one job.","The chip on an Arduino Uno"],
+["mpu","Microprocessor","Only the processor. It needs separate memory chips and usually an operating system.","A brain that needs a body.","The chip in a laptop"],
+["ard","Arduino","A family of simple boards, and the free program used to write code for them.","A box of building bricks for electronics.","Arduino Uno"],
+["pi","Raspberry Pi","A cheap computer the size of a bank card, with pins.","A laptop without the screen.","Runs a home weather station"],
+["gpio","Pin (GPIO)","A metal contact that a program can switch on or off, or read.","A finger that can press or feel.","GPIO 17"],
+["tc","Thermocouple","Two joined wires of different metals that give a tiny voltage when one end is hotter.","A thermometer made from nothing but wire.","Inside ovens and engines"],
+["flash","Upload (flash)","To copy your program into the board's memory. It stays there without power.","Writing a recipe into the cook's head.","The arrow button in the Arduino program"],
+["serial","Serial monitor","A window that shows the text sent by the board.","A phone line to the board.","The print() of hardware"],
+["iot","Internet of Things (IoT)","Everyday objects with sensors that send data over a network.","Things that can phone home.","A fridge that reports its temperature"],
+["edge","Edge computing","Doing the work on or near the device, not in a faraway data centre.","Pulling your hand off a hot stove without asking anyone.","A camera that spots faults itself"],
+["fail","Fail-safe","Built so that when something breaks, it ends up in the safest state.","A train that brakes if the driver lets go.","Sensor broken? Heater off."]
+],
+quiz:[
+["What's the main difference between an Arduino Uno and a Raspberry Pi?",["The colour","The Uno runs one small program, and the Pi is a whole computer with an operating system","The Pi has no pins","There's none"],1,"Each is better for different jobs."],
+["Why put a thermocouple, not a chip, inside an oven?",["It's prettier","It's only two joined wires, so it survives the heat","It has Wi-Fi","It's heavier"],1,"The electronics stay outside, where it's cool."],
+["Why does a thermocouple need a helper chip?",["Its voltage is tiny, and it only shows a difference in temperature","It's too loud","To give it colour","It doesn't"],0,"The chip enlarges the signal and adds the temperature at the board."],
+["What does the heater do if your program crashes while it's on?",["Switches off by itself","Stays on","Explodes at once","Asks for help"],1,"A pin keeps its last state. That's why a separate safety switch matters."],
+["read_temperature() gives None. What should the program do?",["Carry on","Switch the heater off and sound the alarm","Guess","Turn the heater up"],1,"If you can't measure, you can't control. Go to the safe state."],
+["You put 5 volts on a Raspberry Pi's pin. What may happen?",["It runs faster","It may be destroyed","Nothing at all","It turns into an Arduino"],1,"Its pins are made for 3.3 volts."],
+["Why use a gap between switching on and off?",["To save code","So the heater doesn't click on and off all the time","It looks nice","The law"],1,"The Electronics lesson calls this hysteresis."],
+["Where should an emergency stop be decided?",["In the cloud","On the device itself","By email","In a spreadsheet"],1,"It must work without a network."],
+["What's a good first real project?",["An oven controller","A blinking light","A self-driving car","A lift"],1,"It proves that your board, cable and software work."],
+["A vaccine fridge logs 9 °C at night. Why does the log matter?",["It doesn't","Staff can see that the doses may be spoiled, and act","It keeps the fridge cold","It's decoration"],1,"The code protects people it will never meet."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const BA=["Arduino","Raspberry Pi"];
+cases("bd",[["A battery-powered sensor that must wake up, measure and sleep again for a year.",BA,0,"Very little power, one simple job."],["A bird box with a camera that puts videos on a web page.",BA,1,"Camera, storage and a web page need a whole computer."],["A machine that must switch a valve at exactly the right thousandth of a second.",BA,0,"Nothing else runs on it, so nothing gets in the way. On a Pi, the operating system may be busy for a moment."],["A robot that recognises faces and also controls six motors.",["Only one of them will do","Both can work together"],1,"It's a common design: the Pi thinks, and the Arduino handles the motors."]],"Case","");
+
+function tcd(){const h=+$("tcH").value,c=+$("tcC").value,uv=41*(h-c);$("tcA").textContent=h+" °C";$("tcB").textContent=c+" °C";const n=Math.max(0,Math.min(1,h/1000));$("tcD").innerHTML=`<rect x="8" y="50" width="96" height="120" rx="10" fill="color-mix(in srgb,var(--bad) ${Math.round(n*70)}%,var(--card))" stroke="currentColor" stroke-width="2"/><text x="56" y="40" font-size="15" text-anchor="middle">oven</text><path d="M64 110C130 60 170 80 236 92" fill="none" stroke="var(--blue)" stroke-width="5"/><path d="M64 110C130 160 170 140 236 128" fill="none" stroke="var(--hi)" stroke-width="5"/><circle cx="64" cy="110" r="9" fill="currentColor"/><text x="160" y="58" font-size="14" text-anchor="middle">metal 1</text><text x="160" y="172" font-size="14" text-anchor="middle">metal 2</text><rect x="236" y="74" width="96" height="72" rx="10" fill="var(--g)" stroke="currentColor" stroke-width="2"/><text x="284" y="106" font-size="19" text-anchor="middle">${(uv/1000).toFixed(2)}</text><text x="284" y="128" font-size="14" text-anchor="middle">millivolts</text><text x="284" y="64" font-size="15" text-anchor="middle">board</text>`;$("tcD").setAttribute("aria-label",`${(uv/1000).toFixed(2)} millivolts`);$("tcM").innerHTML=`Difference: ${h} − ${c} = <b>${h-c} degrees</b>. Each degree gives about 41 millionths of a volt, so the signal is <b>${(uv/1000).toFixed(2)} thousandths of a volt</b>. `+(h==c?"Both ends are equally warm, so there's no signal at all.":h<c?"The far end is colder, so the voltage is negative.":"A small battery gives 1,500 thousandths.")}["tcH","tcC"].forEach(i=>$(i).addEventListener("input",tcd));
+
+/* the oven: a slow heater element and a box that loses heat */
+const LAST=600;function oven(o){let t=0,T=21,h=0,on=false,bz=false;const L=[];const step=()=>{h+=((on?1:0)-h)/14;T+=2.1*h-.0075*(T-21);t++;L.push([t,T,on,bz])};const mods={board:{read_temperature:()=>o.broken&&t>=o.broken?null:Math.round(T*4)/4,heater_on:()=>{on=true},heater_off:()=>{on=false},buzzer_on:()=>{bz=true},buzzer_off:()=>{bz=false},sleep:s=>{const n=Math.max(1,Math.round(+s||0));for(let i=0;i<n;i++){if(t>=LAST)throw{end:true};step()}}}};return{L,mods,finish(){while(t<LAST)step()},read:()=>T}}
+const OT=[["1. Read the sensor","Run this first. It prints the temperature once a minute. The heater is off, so nothing much happens. Then add <code>heater_on()</code> before the loop, and see what comes out.",{},`from board import read_temperature, heater_on, sleep
+
+while True:
+    t = read_temperature()
+    print(t)
+    sleep(60)
+`,`from board import read_temperature, heater_on, sleep
+
+heater_on()
+while True:
+    t = read_temperature()
+    print(t)
+    sleep(60)
+`],["2. Bake at 200","This program heats and never stops. Make it keep the oven <b>between 180 and 220 °C</b> once it has warmed up. You'll need an <code>if</code> that switches the heater off.",{},`from board import read_temperature, heater_on, heater_off, sleep
+
+while True:
+    t = read_temperature()
+    if t < 195:
+        heater_on()
+    # What should happen above 200?
+    sleep(1)
+`,`from board import read_temperature, heater_on, heater_off, sleep
+
+while True:
+    t = read_temperature()
+    if t < 195:
+        heater_on()
+    elif t > 200:
+        heater_off()
+    sleep(1)
+`],["3. The wire breaks","This controller works well. But after 5 minutes, the sensor's wire breaks, and <code>read_temperature()</code> gives <code>None</code>. Run it, and watch the heater. Then make it <b>safe</b>: heater off, buzzer on.",{broken:300},`from board import read_temperature, heater_on, heater_off, buzzer_on, sleep
+
+while True:
+    t = read_temperature()
+    if t < 195:
+        heater_on()
+    elif t > 200:
+        heater_off()
+    sleep(1)
+`,`from board import read_temperature, heater_on, heater_off, buzzer_on, sleep
+
+while True:
+    t = read_temperature()
+    if t is None:
+        heater_off()
+        buzzer_on()
+    elif t < 195:
+        heater_on()
+    elif t > 200:
+        heater_off()
+    sleep(1)
+`]];let ot=0,oe=null;
+function odraw(L,o){const X=s=>38+s*.49,Y=v=>205-v*.55;let p="",hb="",st=null;L.forEach(([t,T,on],i)=>{if(i%4==0)p+=(p?"L":"M")+X(t).toFixed(1)+" "+Y(Math.min(350,T)).toFixed(1);if(on&&st==null)st=t;if((!on||i==L.length-1)&&st!=null){hb+=`<rect x="${X(st)}" y="214" width="${Math.max(1,X(t)-X(st))}" height="12" fill="var(--bad)"/>`;st=null}});$("ovD").innerHTML=(ot?`<rect x="38" y="${Y(220)}" width="294" height="${Y(180)-Y(220)}" fill="var(--good)" opacity=".25"/>`:"")+`<path d="M38 8V205H332" fill="none" stroke="currentColor" stroke-width="2"/>`+[0,100,200,300].map(v=>`<text x="32" y="${Y(v)+5}" font-size="13" text-anchor="end">${v}</text>`).join("")+(o&&o.broken?`<path d="M${X(o.broken)} 12V205" stroke="currentColor" stroke-dasharray="4 4" stroke-width="2"/><text x="${X(o.broken)-6}" y="24" font-size="13" text-anchor="end">wire breaks</text>`:"")+(p?`<path d="${p}" fill="none" stroke="var(--blue)" stroke-width="3"/>`:"")+hb+`<text x="38" y="244" font-size="13">red: heater on</text><text x="332" y="244" font-size="13" text-anchor="end">10 minutes</text>`}
+function ostat(l){$("ovB").innerHTML=[["Oven",l?Math.round(l[1])+" °C":"21 °C"],["Heater",l&&l[2]?"on":"off"],["Buzzer",l&&l[3]?"on":"off"]].map(r=>`<div>${r[0]}<b>${r[1]}</b></div>`).join("")}
+function ojudge(L,e,r){const f=L.at(-1),hot=Math.max(...L.map(x=>x[1])),R=L.filter(x=>x[0]>240&&(!OT[ot][2].broken||x[0]<300)),ok=R.every(x=>x[1]>=180&&x[1]<=220),stop=e?`<span class="no">The program stopped after ${r} seconds, but the heater stayed ${f[2]?"<b>on</b>":"off"}.</span> `:"";
+ if(ot==0)return e?stop:hot>100?'<span class="ok">It heats.</span> But nothing ever stops it. Try task 2.':"Cold, as expected: the program only looks. Now add the heater.";
+ if(ot==1)return e?stop+"Fix the error and try again.":ok?'<span class="ok">That holds the temperature.</span> Notice that it swings past 200: the heater stays hot for a while after it\'s switched off. Real ovens do that too.':hot>220?`<span class="no">Too hot:</span> it reached ${Math.round(hot)} °C.`:`<span class="no">Too cold:</span> it only reached ${Math.round(hot)} °C.`;
+ if(!ok)return stop+"Before the wire breaks, it should hold 180 to 220 °C.";const after=L.filter(x=>x[0]>306);if(after.every(x=>!x[2]))return stop+(after.every(x=>x[3])?'<span class="ok">Safe.</span> The oven cools down and somebody hears the alarm. You\'ve just written a <b>fail-safe</b>.':e?`The heater happened to be off when it crashed. That's luck, not safety.`:"The heater is off. Now sound the buzzer, so that somebody comes.");
+ return stop+(e?`Python can't compare <code>None</code> with a number, so it crashed. Nobody was left to switch the heater off, and the oven went to <b>${Math.round(hot)} °C</b>.`:`The heater is still on after the break, and the oven is at <b>${Math.round(f[1])} °C</b>.`)}
+function orun(src){const o=OT[ot][2],v=oven(o),q=PY.run(src,{mods:v.mods,max:200000}),n=v.L.length;if(q.err&&q.err.type=="Stopped")q.err.msg="The program ran round and round without waiting. Is there a sleep(1) inside your loop?";v.finish();odraw(v.L,o);ostat(v.L.at(-1));$("ovM").innerHTML=ojudge(v.L,q.err,n);if(!q.out&&!q.err)q.out="(It ran for 10 minutes and printed nothing. Look at the chart.)";return q}
+oe=PY.mount($("ovE"),{code:OT[0][3],rows:13,run:orun});
+function otask(i){ot=i;on("ovT",i);$("ovQ").innerHTML=OT[i][1];oe.set(OT[i][3]);odraw([],OT[i][2]);ostat();$("ovM").textContent="Press Run."}
+btns("ovT",OT.map(t=>t[0]),otask);$("ovS").addEventListener("click",()=>{oe.load(OT[ot][4]);oe.run()});
+
+const RL=[["Practice board",OT[2][4],"This is the program from task 3."],["Raspberry Pi (Python)",`from time import sleep
+from gpiozero import OutputDevice
+import spidev                    # talks to the helper chip
+
+heater = OutputDevice(17)        # these pins only give the order:
+buzzer = OutputDevice(27)        # a separate part switches the power
+chip = spidev.SpiDev()
+chip.open(0, 0)
+chip.max_speed_hz = 1000000
+
+def read_temperature():
+    high, low = chip.readbytes(2)
+    number = high * 256 + low
+    if number & 4:               # the chip says: wire broken
+        return None
+    return (number >> 3) * 0.25
+
+while True:
+    t = read_temperature()
+    if t is None:
+        heater.off()
+        buzzer.on()
+    elif t < 195:
+        heater.on()
+    elif t > 200:
+        heater.off()
+    sleep(1)`,"The loop at the bottom is the same. The part above it is the wiring: which pin does what, and how to unpack the chip's 16 bits. Remember <code>&</code> and <code>>></code> from Binary and logic?"],["Arduino (C++)",`#include "max6675.h"
+
+const int HEATER = 8;
+const int BUZZER = 9;
+MAX6675 sensor(6, 5, 4);         // clock, select, data pins
+
+void setup() {                   // runs once
+  pinMode(HEATER, OUTPUT);
+  pinMode(BUZZER, OUTPUT);
+}
+
+void loop() {                    // runs for ever
+  float t = sensor.readCelsius();
+  if (isnan(t)) {                // "not a number": wire broken
+    digitalWrite(HEATER, LOW);
+    digitalWrite(BUZZER, HIGH);
+  } else if (t < 195) {
+    digitalWrite(HEATER, HIGH);
+  } else if (t > 200) {
+    digitalWrite(HEATER, LOW);
+  }
+  delay(1000);                   // thousandths of a second
+}`,"There's no <code>while True</code>, because <code>loop()</code> already repeats for ever. You need curly brackets and semicolons, but you can still read it."]];
+function real(i){on("rlB",i);$("rlC").textContent=RL[i][1];$("rlM").innerHTML=RL[i][2]}btns("rlB",RL.map(r=>r[0]),real);
+
+const JB=[["Vaccine fridge","Temperature, day and night","Above 8 °C? Send an alarm and write it down.","Doses are thrown away in time. Without it, people get a vaccine that doesn't work."],["Bakery oven","A thermocouple in each zone","Hold the recipe's temperature. Cut the gas if a sensor fails.","Every loaf is baked through, and the building doesn't burn down."],["Greenhouse","Wetness of the soil, light, warmth","Dry? Open the water valve for two minutes.","Less water, more food, and nobody has to get up at night."],["Factory motor","Heat and shaking","Shaking more than last month? Order a repair now.","The line stops for a planned hour, not for a surprise week."],["Lift","Door sensors, position, speed","Something in the door? Open again.","Nobody thinks about the program. That's the best praise it can get."],["Baby warmer","Skin temperature","Too warm, too cold, or sensor loose? Alarm.","A nurse can look after several babies at once."]];
+function job(i){on("jbB",i);const j=JB[i];$("jbC").innerHTML=`<h3 style="margin-top:0">${j[0]}</h3><p><b>Sense:</b> ${j[1]}</p><p><b>Decide and act:</b> ${j[2]}</p><p style="margin-bottom:0"><b>Why it matters:</b> ${j[3]}</p>`}btns("jbB",JB.map(j=>j[0]),job);
+
+const EA=[1,10,100,1000,10000],EB=[1,10,100,1000];function edge(){const a=EA[$("egX").value],b=EB[$("egY").value],s=$("egC").checked,n=s?a*1440:a*b*86400,y=n*20,f=v=>v>=1e12?(v/1e12).toFixed(1)+" TB":v>=1e9?(v/1e9).toFixed(1)+" GB":v>=1e6?(v/1e6).toFixed(1)+" MB":(v/1e3).toFixed(0)+" KB";$("egA").textContent=a.toLocaleString("en-GB");$("egB").textContent=b.toLocaleString("en-GB");$("egV").textContent=f(y);$("egM").innerHTML=`${n.toLocaleString("en-GB")} messages of about 20 bytes. `+(s?"The device works out the average, the highest and the lowest by itself, and sends only that.":y>1e9?"Expensive to send, and most of it says \"nothing changed\".":"That's easy to send.")}["egX","egY","egC"].forEach(i=>$(i).addEventListener("input",edge));
+SITE.boot(()=>{tcd();otask(0);real(0);job(0);edge()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

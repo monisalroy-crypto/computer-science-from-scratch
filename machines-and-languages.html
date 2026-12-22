@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machines and languages</title>
+<meta name="claude:search" content="Part of a beginner computer science course: the simplest possible machines, and what each one can and can't do. You run a turnstile, step a machine through a word, watch it lose count of brackets, write sentences from rules, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}.panel svg [role=button]{cursor:pointer}.panel svg [role=button]:focus-visible .rim{stroke:var(--blue);stroke-width:4}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.wd{font-family:var(--mono);font-size:24px;letter-spacing:.15em;margin:0 0 10px;min-height:38px;overflow-wrap:anywhere}.wd b{background:var(--hi);color:#15161c;border-radius:5px;padding:2px 4px}.wd .past{color:var(--soft)}
+.tin{width:100%;font:18px var(--mono);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.stk{display:flex;flex-direction:column-reverse;gap:4px;min-height:150px;width:90px}.stk i{display:block;font:600 16px var(--mono);text-align:center;border:1.5px solid currentColor;border-radius:6px;background:var(--g)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="advanced">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Machines and languages</h1>
+<p>What's the simplest machine that can still do something useful? How much more can you do if you give it a little memory? And is there anything that no machine can do, however large?</p>
+<p>Computer scientists answer these questions with tiny imaginary machines, small enough to draw on a napkin. The surprise is how practical they are. One is inside every search box, game character and ticket gate.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#fsm">A machine with moods</a><a href="#accept">Machines that read</a><a href="#count">Where it fails</a><a href="#gram">Rules that make sentences</a><a href="#ladder">The ladder</a><a href="#never">What no machine can do</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="fsm"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>A machine that only knows its mood</h2>
+<div class="two">
+<div>
+<p>A ticket gate is either <b>locked</b> or <b>open</b>. Those are its <a class="term" href="#words" data-g="state">states</a>. What it does next depends on two things only: the state it's in, and what just happened. Try it.</p>
+<div class="row"><button type="button" class="primary" id="gtC">Tap a ticket</button><button type="button" id="gtP">Push the gate</button></div>
+<p class="msg" id="gtM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="gtD" viewBox="0 0 340 200" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">This is a <a class="term" href="#words" data-g="fsm">finite-state machine</a>. It has no other memory. It doesn't know how many people have passed, or what happened a minute ago.</p>
+<div class="cards">
+<div class="card"><h3>Traffic lights</h3><p>Green, amber, red. A timer moves them on.</p></div>
+<div class="card"><h3>A game character</h3><p>Patrol, chase, attack, run away. Seeing you is the event.</p></div>
+<div class="card"><h3>An online order</h3><p>Basket, paid, packed, delivered. "Delivered" can't go back to "basket", and drawing it shows you that.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="accept"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Machines that read words</h2>
+<div class="two">
+<div>
+<p>Give a machine a word, one letter at a time. Each letter moves it along an arrow. If it finishes on a <b>double circle</b>, it says yes. All the words that it says yes to are called its <a class="term" href="#words" data-g="lang">language</a>.</p>
+<div class="row" id="faB"></div>
+<div class="ctl"><label for="faI">Type 0s and 1s</label><input class="tin" id="faI" value="1011" maxlength="14" inputmode="numeric" autocomplete="off" spellcheck="false"></div>
+<div class="row"><button type="button" class="primary" id="faN">Read one letter</button><button type="button" id="faA">Read them all</button><button type="button" id="faR">Start again</button></div>
+<p class="msg" id="faM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p class="wd" id="faW"></p><svg id="faD" viewBox="0 0 340 200" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">Look at the third one. It can tell whether a binary number of <b>any length</b> divides by 3, and it only ever remembers one of three things: the remainder so far.</p>
+<div class="note" style="margin-top:14px"><b>You've used these already.</b> The patterns in the lesson on finding text (regex) can be turned into machines like these, and the machines can be turned back into patterns. The two are equally powerful. Some modern regex tools add extras that go further.</div>
+</div></section>
+
+<section class="band pale" id="count"><div class="in">
+<h2>Where it fails: counting</h2>
+<div class="two">
+<div>
+<p>Do these brackets match? <code>((()))</code> does, and <code>(()</code> doesn't. To check, you must count how many are still open. A machine with three states can count to 3 at most. Give it a hundred states, and I'll type 101 brackets.</p>
+<p>Add a <a class="term" href="#words" data-g="stack">stack</a>, a pile that can grow, and the problem disappears. Type some brackets.</p>
+<label for="pdI" style="font-weight:600">Brackets</label><input class="tin" id="pdI" value="((()))" maxlength="16" autocomplete="off" spellcheck="false">
+<div class="row" id="pdB" style="margin-top:12px"></div>
+</div>
+<div class="panel duo"><div><b>Only 3 levels</b><p class="msg" id="pdF" aria-live="polite"></p></div><div><b>With a stack</b><p class="msg" id="pdS" aria-live="polite"></p><p class="muted" style="margin:0 0 6px">The pile at its highest</p><div class="stk" id="pdP"></div></div></div>
+</div>
+<p style="margin-top:16px">Brackets inside brackets are everywhere in code: a loop inside an <code>if</code> inside a function. That's why simple patterns can't fully check a programming language or a web page, and why the lesson on how programming languages work needs a proper parser.</p>
+</div></section>
+
+<section class="band" id="gram"><div class="in">
+<h2>Rules that make sentences</h2>
+<div class="two">
+<div>
+<p>You can also describe a language by the rules that <b>build</b> it. That's a <a class="term" href="#words" data-g="gram">grammar</a>. Start with "sentence", then keep replacing each name with one of its choices.</p>
+<div class="row"><button type="button" class="primary" id="grN">Replace the next name</button><button type="button" id="grX">New sentence</button></div>
+<p id="grO" aria-live="polite" style="font-size:19px;margin-top:16px;min-height:90px"></p>
+</div>
+<div class="panel"><pre style="margin:0">sentence = person action
+person   = name
+         | name "who" action
+action   = "sees" person
+         | "sleeps"
+name     = "Ann" | "Bob" | "the cat"</pre><p class="muted" style="margin:12px 0 0">The line | means "or". Notice that "person" uses "action", which uses "person". So a few rules can make endlessly many sentences.</p></div>
+</div>
+<p style="margin-top:16px">Every programming language has a grammar like this, a few pages long. The program that reads your code follows it.</p>
+</div></section>
+
+<section class="band pale" id="ladder"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>The ladder of machines</h2>
+<table class="stack"><thead><tr><th>Machine</th><th>Memory</th><th>Can handle</th><th>Can't handle</th></tr></thead><tbody>
+<tr><td>Finite-state machine</td><td>Only its state</td><td>Simple patterns, such as phone numbers</td><td>Matching brackets</td></tr>
+<tr><td>Machine with a stack</td><td>A pile. You can only see the top</td><td>Things inside things, such as code</td><td>The same word twice in a row, of any length</td></tr>
+<tr><td>Turing machine</td><td>An endless tape. You can go back and forth</td><td>Anything that any computer can do</td><td>Some questions, such as "will this program ever stop?"</td></tr>
+</tbody></table>
+<p style="margin-top:16px">The linguist Noam Chomsky set out this ladder of grammars in the 1950s, and it became a foundation of programming languages. (His full version has one more step, between the last two.)</p>
+<p><b>Here's the odd part.</b> Above the Turing machine, there's no next step. Extra tapes, more speed or more memory let it finish sooner, but nobody has found a machine that can work out something a Turing machine can't. Quantum computers don't change this either: they may be faster at some jobs, but they can't answer the impossible ones.</p>
+</div></section>
+
+<section class="band" id="never"><div class="in">
+<h2>What no machine can do</h2>
+<div class="cards" style="margin-top:0">
+<div class="card"><h3>Will it stop?</h3><p>No program can look at every other program and always say correctly whether it will finish. The Big ideas and history lesson walks through the reason.</p></div>
+<div class="card"><h3>Do these two do the same?</h3><p>No program can compare any two programs and always tell whether they behave in the same way. So a perfect automatic marker for coding homework can't exist.</p></div>
+<div class="card"><h3>Is this a virus?</h3><p>No scanner can be right about every possible program. Real ones look for known signs and odd behaviour, and they sometimes get it wrong.</p></div>
+</div>
+<p style="margin-top:18px">This is called being <a class="term" href="#words" data-g="undec">undecidable</a>. It doesn't mean "nobody has managed it yet". It has been <b>proved</b> that nobody ever will. But notice the words "any" and "always": tools can still give right answers for many real programs, and say "I'm not sure" for the rest.</p>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://plato.stanford.edu/entries/turing-machine/">Stanford Encyclopedia of Philosophy, Turing machines</a>. The machines on this page are simplified versions of the usual textbook ones.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"machines-and-languages.html",
+gl:[
+["state","State","The one situation a machine is in right now.","Awake or asleep.","Locked, open"],
+["fsm","Finite-state machine","A machine with a fixed number of states and rules for moving between them. It's also called a finite automaton.","A board game with one piece and a few squares.","A ticket gate, a traffic light"],
+["lang","Language","In this subject, a set of words that follow some rule.","All the valid postcodes.","Every binary number that divides by 3"],
+["stack","Stack","A pile where you add and remove only at the top.","A pile of plates.","Open brackets waiting to be closed"],
+["gram","Grammar","Rules that build every correct sentence of a language.","A recipe with choices.","sentence = person action"],
+["tm","Turing machine","A simple imaginary machine with an endless tape. It can do anything a real computer can.","Someone with a pencil, a rubber and endless paper.","The model behind every computer"],
+["undec","Undecidable","A yes-or-no question that no program can always answer correctly.","A rule book that can't cover its own exceptions.","Will this program ever stop?"]
+],
+quiz:[
+["What decides what a finite-state machine does next?",["Everything that ever happened","Its current state and what just happened","A random choice","The time of day"],1,"It has no other memory."],
+["A gate is locked and someone pushes it. What happens?",["It opens","It stays locked","It breaks","It counts them"],1,"Only a ticket moves it to open."],
+["When does a machine say yes to a word?",["When the word is long","When it ends in an accepting state","When it reads a 1","Always"],1,"It's drawn as a double circle."],
+["Why can't a finite-state machine check any depth of brackets?",["Brackets aren't letters","It would have to count without limit","It's too slow","It can't read"],1,"It has a fixed number of states, so it runs out."],
+["What fixes the bracket problem?",["A faster machine","A stack","A bigger screen","More letters"],1,"Push for each open bracket, and pop for each closing one."],
+["What is a grammar for?",["Correcting essays","Describing every valid sentence with a few rules","Making code faster","Storing words"],1,"Programming languages are defined this way."],
+["What can a powerful PC work out that a Turing machine can't, given enough time?",["Videos","AI","Nothing","Large numbers"],2,"It's faster, but not able to do more in principle."],
+["What does undecidable mean?",["Nobody has tried","It has been proved that no program can always answer it","It takes a long time","People disagree"],1,"It's a proven limit, not a lack of effort."],
+["Which pair is equally powerful?",["Basic regex patterns and finite-state machines","A stack and a clock","A grammar and a printer","A gate and a Turing machine"],0,"Each can be turned into the other."],
+["A virus scanner sometimes gets it wrong. Why can't it be made perfect?",["The makers are lazy","No program can judge every possible program correctly","Viruses are too small","Computers are too slow"],1,"So real scanners use clues and probabilities."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* taps and the Enter or Space key on parts of a drawing; keeps the focus after a redraw */
+const tap=(id,fn)=>{const go=(e,k)=>{const g=e.target.closest("[data-n]");if(!g)return;if(k)e.preventDefault();const n=g.dataset.n;fn(n);if(k){const t=$(id).querySelector(`[data-n="${n}"]`);t&&t.focus()}};$(id).addEventListener("click",e=>go(e));$(id).addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" ")go(e,1)})};
+/* a circle for a state; hit = we're here, acc = accepting */
+const cir=(x,y,t,hit,acc,r=32)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${hit?"var(--hi)":"var(--card)"}" stroke="currentColor" stroke-width="2.5"/>`+(acc?`<circle cx="${x}" cy="${y}" r="${r-5}" fill="none" stroke="currentColor" stroke-width="2"/>`:"")+`<text x="${x}" y="${y+5}" font-size="15" text-anchor="middle" ${hit?'style="fill:#15161c"':""}>${t}</text>`;
+/* an arrow from circle to circle, bent upwards by b, or a loop above when both are the same */
+function arr(p,q,t,b,hit,r=32){const c=hit?"var(--blue)":"currentColor",w=hit?4:2;if(p==q){const [x,y]=p,s=b<0?-1:1;return`<path d="M${x-14} ${y-s*(r-3)}C${x-34} ${y-s*(r+36)} ${x+34} ${y-s*(r+36)} ${x+14} ${y-s*(r-1)}" fill="none" stroke="${c}" stroke-width="${w}"/><path d="M${x+24} ${y-s*(r+7)}L${x+14} ${y-s*(r-1)}L${x+12} ${y-s*(r+12)}Z" fill="${c}"/><text x="${x}" y="${y-s*(r+34)+(s<0?12:0)}" font-size="16" text-anchor="middle">${t}</text>`}
+ const d=q[0]>p[0]?1:-1,x1=p[0]+d*(r-3),x2=q[0]-d*(r+1),y=p[1]-d*b*.35,m=(p[0]+q[0])/2,h=p[1]-d*b;return`<path d="M${x1} ${y}Q${m} ${h} ${x2} ${y}" fill="none" stroke="${c}" stroke-width="${w}"/><path d="M${x2} ${y}L${x2-d*11} ${y-d*9}L${x2-d*9} ${y+d*4}Z" fill="${c}"/><text x="${m}" y="${h+(d>0?2:12)}" font-size="16" text-anchor="middle">${t}</text>`}
+
+/* gate */
+let gate=0,lastG=null;function gd(m){const L=[80,100],O=[260,100];$("gtD").innerHTML=arr(L,O,"ticket",40,lastG=="01")+arr(O,L,"push",40,lastG=="10")+arr(L,L,"push",1,lastG=="00")+arr(O,O,"ticket",1,lastG=="11")+cir(...L,"Locked",!gate,0,36)+cir(...O,"Open",gate,0,36);$("gtD").setAttribute("aria-label","The gate is "+(gate?"open":"locked"));$("gtM").innerHTML=m}
+function gm(e){const was=gate;gate=e?0:1;lastG=""+was+gate;gd(e?was?"They walk through, and the gate <b>locks</b> behind them.":"It's locked. Pushing changes nothing.":was?"It was already open. The second ticket is wasted, because the gate has no memory of how many you tapped.":"The gate is now <b>open</b>.")}
+$("gtC").addEventListener("click",()=>gm(0));$("gtP").addEventListener("click",()=>gm(1));
+
+/* machines that read. go = next state for 0 and for 1 */
+const FA=[["Even number of 1s",["even","odd"],[[0,1],[1,0]],[0],"It says yes if there's an even number of 1s. Computers use this trick, called parity, to notice damaged data.",[[80,110],[260,110]]],["Ends in 01",["start","0","01"],[[1,0],[1,2],[1,0]],[2],"It says yes if the last two letters are 01.",[[50,110],[170,110],[290,110]]],["Divides by 3",["left 0","left 1","left 2"],[[0,1],[2,0],[1,2]],[0],"It reads a binary number and says yes if the number divides by 3. Its state is the remainder so far.",[[50,110],[170,110],[290,110]]]];
+let fa=0,fp=0,fs=0,fl=null;const word=()=>$("faI").value;
+function fdraw(){const [,n,go,ac,,P]=FA[fa],w=word();on("faB",fa);const E={};go.forEach((g,a)=>g.forEach((b,k)=>{(E[a+","+b]=E[a+","+b]||[]).push(k)}));$("faD").innerHTML=Object.entries(E).map(([k,l])=>{const [a,b]=k.split(",").map(Number);return Math.abs(a-b)==2?`<path d="M${P[a][0]} ${P[a][1]+31}C${P[a][0]} 196 ${P[b][0]} 196 ${P[b][0]} ${P[b][1]+34}" fill="none" stroke="${fl==k?"var(--blue)":"currentColor"}" stroke-width="${fl==k?4:2}"/><path d="M${P[b][0]} ${P[b][1]+33}l-6 11h12Z" fill="${fl==k?"var(--blue)":"currentColor"}"/><text x="170" y="194" font-size="16" text-anchor="middle">${l.join(", ")}</text>`:arr(P[a],P[b],l.join(", "),a==b?1:34,fl==k)}).join("")+P.map((p,i)=>cir(...p,n[i],i==fs,ac.includes(i))).join("");
+ $("faW").innerHTML=w?`<span class="past">${w.slice(0,fp)}</span>${fp<w.length?`<b>${w[fp]}</b>${w.slice(fp+1)}`:""}`:'<span class="muted" style="font-size:16px;letter-spacing:0">(an empty word)</span>';$("faD").setAttribute("aria-label","Now in state "+n[fs]);$("faN").disabled=$("faA").disabled=fp>=w.length;
+ const y=ac.includes(fs),num=fa==2&&w?` ${w} is ${parseInt(w,2)} in everyday numbers, and ${parseInt(w,2)} divided by 3 leaves ${parseInt(w,2)%3}.`:"";$("faM").innerHTML=fp<w.length?(fp?`Read ${fp} of ${w.length}. Now in state <b>${n[fs]}</b>.`:FA[fa][4]):(y?'<span class="ok">Yes.</span>':'<span class="no">No.</span>')+` It finished in state <b>${n[fs]}</b>.`+num}
+function fstep(){const w=word();if(fp>=w.length)return;const t=FA[fa][2][fs][+w[fp]];fl=fs+","+t;fs=t;fp++}const fr=()=>{fp=0;fs=0;fl=null;fdraw()};
+btns("faB",FA.map(f=>f[0]),i=>{fa=i;fr()});$("faI").addEventListener("input",()=>{$("faI").value=word().replace(/[^01]/g,"");fr()});$("faN").addEventListener("click",()=>{fstep();fdraw()});$("faA").addEventListener("click",()=>{while(fp<word().length)fstep();fdraw()});$("faR").addEventListener("click",fr);
+
+/* brackets */
+function brk(){const w=$("pdI").value=$("pdI").value.replace(/[^()]/g,"");let d=0,mx=0,bad=-1,lost=-1;for(let i=0;i<w.length;i++){d+=w[i]=="("?1:-1;if(d<0){bad=i;break}if(d>3&&lost<0)lost=i;mx=Math.max(mx,d)}const ok=bad<0&&d==0;
+ $("pdS").innerHTML=!w?"Type some brackets.":ok?'<span class="ok">They match.</span> The pile is empty at the end.':bad>=0?`<span class="no">No match.</span> Bracket ${bad+1} closes something that was never opened.`:`<span class="no">No match.</span> ${d} still open at the end.`;
+ $("pdF").innerHTML=!w?"Type some brackets.":lost>=0?`<span class="no">Lost count</span> at bracket ${lost+1}. It has no state for "4 open", so it can't be sure any more.`:ok?'<span class="ok">They match.</span> It was never more than 3 deep.':'<span class="no">No match.</span>';$("pdP").innerHTML="<i>(</i>".repeat(mx).replace(/<i>/g,`<i style="height:${Math.min(30,Math.floor(150/Math.max(mx,1))-4)}px;line-height:${Math.min(28,Math.floor(150/Math.max(mx,1))-6)}px">`)}
+const BX=["((()))","(()","(((())))","())("];btns("pdB",BX,i=>{$("pdI").value=BX[i];brk()});$("pdI").addEventListener("input",brk);
+
+/* grammar: names are in <> */
+const GR={sentence:["<person> <action>"],person:["<name>","<name> who <action>"],action:["sees <person>","sleeps"],name:["Ann","Bob","the cat"]};let gs,gc;
+function gshow(){let first=true;$("grO").innerHTML=esc(gs).replace(/&lt;(\w+)&gt;/g,(m,n)=>{const s=first?"background:var(--hi);color:#15161c;":"";first=false;return`<span style="${s}border:1.5px solid currentColor;border-radius:6px;padding:1px 7px;font-weight:700">${n}</span>`})+(first?`<br><span class="ok">Finished</span> after ${gc} replacements.`:"");$("grN").disabled=first}
+function gnext(){const m=gs.match(/<(\w+)>/);if(!m)return;const o=GR[m[1]],long=gs.length>70;let c=o[Math.floor(Math.random()*o.length)];if(long&&m[1]=="person")c=o[0];if(long&&m[1]=="action")c=o[1];gs=gs.replace(m[0],c);gc++;gshow()}
+const gnew=()=>{gs="<sentence>";gc=0;gshow()};$("grN").addEventListener("click",gnext);$("grX").addEventListener("click",gnew);
+SITE.boot(()=>{gd("It's locked. What will you do?");fr();brk();gnew()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

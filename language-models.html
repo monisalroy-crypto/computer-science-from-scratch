@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How chatbots work</title>
+<meta name="claude:search" content="Part of a beginner computer science course: what happens inside a chatbot such as ChatGPT or Claude. You pick next words, walk across a map of meanings, watch attention settle what "it" means, clear a picture out of noise, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.bar{display:grid;grid-template-columns:84px 1fr 52px;gap:10px;align-items:center;margin:0 0 8px;font-weight:600}.bar i{display:block;height:20px;border-radius:5px;background:var(--blue);min-width:2px}.bar span:last-child{text-align:right}
+.chat{display:grid;gap:8px}.chat p{margin:0;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line)}.chat p.gone{opacity:.45;text-decoration:line-through}.chat p b{margin-right:6px}
+.pic{max-width:300px;margin:0 auto}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="smart">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>How chatbots work</h1>
+<p>You ask a question in plain words, and a program answers in plain words. It can write a poem, fix code and explain tax. It can also state something false with total confidence.</p>
+<p>Both come from the same machine. This lesson takes you inside a <a class="term" href="#words" data-g="llm">large language model</a>, the engine behind ChatGPT, Claude, Gemini and others.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#next">One word at a time</a><a href="#map">A map of meaning</a><a href="#attn">Attention</a><a href="#stack">The whole machine</a><a href="#school">From parrot to assistant</a><a href="#window">Short memory</a><a href="#pics">Pictures, sound and video</a><a href="#why">Why it makes things up</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="next"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>One word at a time</h2>
+<div class="two">
+<div>
+<p>A language model does one thing: it reads the text so far, and gives every possible next piece a score. Then one is picked, added to the text, and the whole thing runs again. A long answer is that step, repeated hundreds of times.</p>
+<p>The pieces are called <a class="term" href="#words" data-g="token">tokens</a>: a short word, or part of a longer one. How adventurous should the pick be? That setting is called <a class="term" href="#words" data-g="temp">temperature</a>.</p>
+<div class="ctl"><label>Temperature: <span id="tpV"></span><input type="range" id="tpR" min="1" max="20" value="7"></label></div>
+<div class="row"><button type="button" class="primary" id="tpG">Pick 20 times</button></div>
+<p class="msg" id="tpM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0;font-weight:700">For breakfast I had toast and …</p><div id="tpB"></div></div>
+</div>
+<p style="margin-top:16px">This is why the same question can get two different answers. The five scores here are made up, but the sums are the ones that real models use.</p>
+</div></section>
+
+<section class="band" id="map"><div class="in">
+<h2>Words become places on a map</h2>
+<div class="two">
+<div>
+<p>A computer can't compare "cat" and "kitten" by their letters. So each token becomes a list of numbers, an <a class="term" href="#words" data-g="emb">embedding</a>. Think of it as an address on a map, where <b>close means similar</b>. Tap a word to see its nearest neighbour.</p>
+<p class="msg" id="mpM" aria-live="polite"></p>
+<div class="row"><button type="button" class="primary" id="mpK">Show "king − man + woman"</button></div>
+</div>
+<div class="panel"><svg id="mpD" viewBox="0 0 340 280" role="group" aria-label="Map of words"></svg></div>
+</div>
+<p style="margin-top:16px">This little map was drawn by hand, with two directions. A real one has hundreds or thousands, and nobody chooses them: they come from training. Words used in similar sentences end up close together.</p>
+</div></section>
+
+<section class="band pale" id="attn"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Attention: which words matter to this one?</h2>
+<div class="two">
+<div>
+<p>"The trophy didn't fit in the suitcase because it was too …" What does "it" mean? You need the other words to know. <a class="term" href="#words" data-g="attn">Attention</a> lets every word look at all the others and take in more from the ones that matter.</p>
+<div class="row" id="atB"></div>
+<p class="msg" id="atM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="atD" viewBox="0 0 340 250" role="img"></svg></div>
+</div>
+<div id="atS" style="margin-top:20px"></div>
+<p style="margin-top:16px">Each word does this at the same time, many times over, with different questions. The numbers here are tiny and made by hand. In a real model, training finds them.</p>
+</div></section>
+
+<section class="band" id="stack"><div class="in">
+<h2>The whole machine</h2>
+<ol id="stL"></ol>
+<p style="margin-top:16px">This design is the <a class="term" href="#words" data-g="tf">transformer</a>, published in 2017 for translation. The title was "Attention Is All You Need". Because it handles all the words at once and not one after another, it suits graphics chips, and so it could grow. The T in ChatGPT stands for transformer.</p>
+</div></section>
+
+<section class="band pale" id="school"><div class="in">
+<h2>From parrot to assistant</h2>
+<table class="stack"><thead><tr><th>Stage</th><th>What it does</th><th>What you'd get if you stopped here</th></tr></thead><tbody>
+<tr><td>1. <a class="term" href="#words" data-g="pre">Pre-training</a></td><td>Guess the next token in a huge amount of text, again and again. By far the longest stage.</td><td>Ask "What's the capital of France?", and it may add another quiz question, because that's what often follows.</td></tr>
+<tr><td>2. <a class="term" href="#words" data-g="ft">Fine-tuning</a></td><td>Learn from many examples of good answers.</td><td>It answers, but tone and judgement are uneven.</td></tr>
+<tr><td>3. Feedback</td><td>People, and sometimes other models, compare answers. The model is moved towards the better ones.</td><td>A helpful assistant, though it may try too hard to please.</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="window"><div class="in">
+<h2>A short memory</h2>
+<div class="two">
+<div>
+<p>The model doesn't remember you. Each time, the app sends the <b>whole chat</b> again. There's a limit to how much fits: the <a class="term" href="#words" data-g="ctx">context window</a>. Here's a very small one.</p>
+<div class="ctl"><label>Room for: <span id="cwV"></span><input type="range" id="cwR" min="10" max="60" step="5" value="30"></label></div>
+<p class="msg" id="cwM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel chat" id="cwC"></div>
+</div>
+<p style="margin-top:16px">Real windows hold a whole book or more, though things in the middle of a very long text can still be overlooked. When an app "remembers" you between chats, it has saved notes and quietly adds them to the text.</p>
+</div></section>
+
+<section class="band pale" id="pics"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Pictures, sound and video</h2>
+<div class="two">
+<div>
+<p>Many picture makers use <a class="term" href="#words" data-g="diff">diffusion</a>. In training, noise is added to millions of pictures, and the network learns to say <b>which part is noise</b>. To make a new picture, start from pure noise and remove a little, again and again, while your words steer it.</p>
+<div class="ctl"><label>Steps done: <span id="dfV"></span><input type="range" id="dfR" min="0" max="20" value="0"></label></div>
+<p class="msg" id="dfM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><canvas id="dfC" class="pic" width="240" height="240" role="img"></canvas></div>
+</div>
+<div class="cards" style="margin-top:20px">
+<div class="card"><h3>Reading a picture</h3><p>Cut a photo into small squares and turn each square into numbers, just like a word. Then the same attention works on both. A model that handles several kinds is <a class="term" href="#words" data-g="mm">multimodal</a>.</p></div>
+<div class="card"><h3>Sound</h3><p>Sound can be cut into tiny pieces too. Predict the next piece, and you get speech or music.</p></div>
+<div class="card"><h3>Video</h3><p>Video is hardest. A cup must still be the same cup 100 pictures later. So look for things that change shape or vanish.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="why"><div class="in">
+<h2>Why it makes things up</h2>
+<div class="cards" style="margin-top:0">
+<div class="card"><h3>Likely isn't true</h3><p>It's built to continue text in a believable way. Most of the time, the believable answer is also right. When it isn't, the tone doesn't change.</p></div>
+<div class="card"><h3>Facts are blurred</h3><p>It doesn't keep a copy of its reading. What's left is billions of adjusted numbers. Famous facts are sharp. Rare ones are smudged.</p></div>
+<div class="card"><h3>It sees tokens, not letters</h3><p>Counting the letters in a word can go wrong, because the word arrives as one or two pieces.</p></div>
+<div class="card"><h3>Its reading stopped</h3><p>Training ends on a certain date. For later news, it needs to search.</p></div>
+</div>
+<div class="note" style="margin-top:20px"><b>Does it understand?</b> Thoughtful people disagree. It does far more than copy, and it also fails in ways that no person would. You don't need to settle this to use it well: check anything that matters.</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>, 2017. The word map, the attention numbers and the scores are small examples made for this lesson. The noise picture shows the idea by mixing a finished picture with noise, so no picture-making model runs on this page.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"language-models.html",
+gl:[
+["llm","Large language model (LLM)","A very large network trained to predict the next piece of text.","Autocomplete that has read a library.","The engine in ChatGPT, Claude and Gemini"],
+["token","Token","A piece of text that a model handles as one unit.","A syllable-sized building brick.","\"un\" + \"believ\" + \"able\""],
+["temp","Temperature","How much chance is allowed when picking the next token.","Always ordering the usual, or trying something new.","Low for facts, higher for ideas"],
+["emb","Embedding","A list of numbers that stands for meaning. Close lists mean similar things.","An address on a map.","\"cat\" sits near \"kitten\""],
+["attn","Attention","A step where each word takes in information from the words that matter to it.","Listening to the right person in a noisy room.","Linking \"it\" to \"trophy\""],
+["tf","Transformer","A network design built from repeated layers of attention.","A tower with the same floor plan on every floor.","The T in ChatGPT"],
+["pre","Pre-training","The first, longest stage: predicting the next token in huge amounts of text.","Years of reading.","Weeks or months on thousands of chips"],
+["ft","Fine-tuning","More training on a smaller, chosen set of examples.","Job training after school.","Learning to answer politely"],
+["ctx","Context window","How much text a model can take in at once.","The size of your desk.","Measured in tokens"],
+["diff","Diffusion","Making a picture by removing noise step by step.","Seeing shapes in a cloud, and sharpening them.","Many picture makers"],
+["mm","Multimodal","Able to handle more than one kind of input, such as text, pictures and sound.","Someone who can read, look and listen.","Ask about a photo"]
+],
+quiz:[
+["What does a language model do at each step?",["Looks up the answer in a database","Scores the possible next tokens, and one is picked","Asks a person","Copies a website"],1,"Then it repeats with the longer text."],
+["You want ten unusual names for a cat. Which temperature?",["Low","Higher","It makes no difference","Zero"],1,"More chance gives more variety."],
+["What does it mean when two embeddings are close?",["The words have similar meanings","They're spelled alike","They're equally long","They rhyme"],0,"Distance stands for meaning."],
+["What does attention do?",["Keeps you awake","Lets each word take in more from the words that matter to it","Makes text shorter","Checks facts"],1,"That's how \"it\" finds \"trophy\"."],
+["Why did the transformer make big models possible?",["It handles all words at once, which suits graphics chips","It needs no data","It's written in Python","It has no numbers"],0,"Older designs went word by word."],
+["After pre-training only, how might a model reply to a quiz question?",["Always correctly","With more quiz questions","With silence","With a picture"],1,"It continues text. Answering is learned later."],
+["In a very long chat, it forgets your name. Why?",["It's rude","The start no longer fits in its context window","It's broken","You typed too fast"],1,"The app may drop the oldest part."],
+["How does a diffusion model start a picture?",["With a blank page","With pure noise","With your photo","With a circle"],1,"It removes a little noise at each step."],
+["Why can it be wrong and sound certain?",["It's lying","It produces believable text, and believable isn't always true","It's in a hurry","It has no words"],1,"The tone tells you nothing about the truth."],
+["Why might it miscount the letters in a word?",["It can't count to ten","It sees tokens, not letters","The word is too short","It reads backwards"],1,"The word arrives in one or two pieces."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+const soft=(s,t)=>{const m=Math.max(...s),e=s.map(v=>Math.exp((v-m)/t)),k=e.reduce((a,b)=>a+b,0);return e.map(v=>v/k)};
+const TW=["butter","jam","eggs","honey","gravel"],TS=[3,2.6,2.1,1.5,-3];
+function temp(m){const t=$("tpR").value/10,p=soft(TS,t);$("tpV").textContent=t.toFixed(1);$("tpB").innerHTML=TW.map((w,i)=>`<div class="bar"><span>${w}</span><i style="width:${(p[i]*100).toFixed(1)}%"></i><span>${p[i]<.01?"&lt;1":Math.round(p[i]*100)}%</span></div>`).join("");$("tpM").innerHTML=m||(t<.4?"Very safe: nearly always the same word.":t<1.2?"A balance: sensible, with some variety.":"Adventurous. Even strange words get a chance.")}
+$("tpR").addEventListener("input",()=>temp());$("tpG").addEventListener("click",()=>{const p=soft(TS,$("tpR").value/10),c=TW.map(()=>0);for(let i=0;i<20;i++){let r=Math.random(),k=0;while(k<4&&(r-=p[k])>0)k++;c[k]++}temp("In 20 tries: "+TW.map((w,i)=>c[i]?`${w} <b>${c[i]}</b>`:"").filter(Boolean).join(", ")+"."+(c[4]?" Gravel! That's what too much chance does.":""))});
+
+/* map: hand-placed words */
+const MW=[["cat",40,60],["kitten",84,44],["dog",58,112],["puppy",106,100],["apple",40,200],["pear",88,214],["bread",60,256],["car",128,150],["bus",168,166],["man",216,226],["woman",290,226],["king",216,66],["queen",290,66],["prince",206,104],["princess",288,104]];let mw=0,mk=false;
+function mdraw(){const c=MW[mw],near=MW.map((w,i)=>[Math.hypot(w[1]-c[1],w[2]-c[2]),i]).filter(x=>x[1]!=mw).sort((a,b)=>a[0]-b[0]).slice(0,1).map(x=>x[1]);$("mpD").innerHTML=(mk?`<path d="M216 226H282M274 220L284 226L274 232" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M216 66H282M274 60L284 66L274 72" fill="none" stroke="var(--blue)" stroke-width="4"/>`:near.map(i=>`<path d="M${c[1]} ${c[2]}L${MW[i][1]} ${MW[i][2]}" stroke="var(--blue)" stroke-width="3"/>`).join(""))+MW.map((w,i)=>`<g data-n="${i}" tabindex="0" role="button" aria-label="${w[0]}" style="cursor:pointer"><rect x="${w[1]-26}" y="${w[2]-24}" width="52" height="34" fill="transparent"/><circle cx="${w[1]}" cy="${w[2]}" r="6" fill="${!mk&&i==mw?"var(--hi)":"var(--g)"}" stroke="currentColor" stroke-width="2"/><text x="${w[1]}" y="${w[2]-11}" font-size="14" text-anchor="middle">${w[0]}</text></g>`).join("");$("mpM").innerHTML=mk?"The step from <b>man</b> to <b>woman</b> is the same as the step from <b>king</b> to <b>queen</b>. So you can do sums with meaning. In real maps this works roughly, and not always.":`Nearest to <b>${c[0]}</b>: ${near.map(i=>MW[i][0]).join("")}.`}
+const mpick=e=>{const g=e.target.closest("[data-n]");if(!g)return;mw=+g.dataset.n;mk=false;mdraw()};$("mpD").addEventListener("click",mpick);$("mpD").addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" "){const g=e.target.closest("[data-n]");if(g){e.preventDefault();mpick(e);$("mpD").querySelector(`[data-n="${mw}"]`).focus()}}});$("mpK").addEventListener("click",()=>{mk=true;mdraw()});
+
+/* attention: scores are dot products, then softmax */
+const AW=[["trophy",[2,.2]],["fit",[.6,.6]],["suitcase",[.2,2]],["because",[0,0]]],AQ=[[2,.3],[.3,2]];let aq=0;const ascore=()=>AW.map(w=>w[1][0]*AQ[aq][0]+w[1][1]*AQ[aq][1]);
+function adraw(){on("atB",aq);const p=soft(ascore(),1),Y=i=>34+i*58;$("atD").innerHTML=AW.map((w,i)=>`<path d="M106 ${Y(i)}C170 ${Y(i)} 180 121 236 121" fill="none" stroke="var(--blue)" stroke-width="${(1+p[i]*16).toFixed(1)}" opacity="${(.25+p[i]*.75).toFixed(2)}"/><rect x="6" y="${Y(i)-18}" width="100" height="36" rx="8" fill="var(--g)" stroke="currentColor" stroke-width="1.5"/><text x="56" y="${Y(i)+5}" font-size="16" text-anchor="middle">${w[0]}</text><text x="116" y="${Y(i)-7}" font-size="14">${Math.round(p[i]*100)}%</text>`).join("")+`<rect x="236" y="101" width="96" height="40" rx="8" fill="var(--hi)" stroke="currentColor" stroke-width="2"/><text x="284" y="127" font-size="18" text-anchor="middle" style="fill:#15161c">it</text>`;const b=p.indexOf(Math.max(...p));$("atD").setAttribute("aria-label",`it attends mostly to ${AW[b][0]}`);$("atM").innerHTML=`Too <b>${["big","small"][aq]}</b>: "it" now takes most of its meaning from <b>${AW[b][0]}</b>. One word at the end changed the answer.`}
+btns("atB",["… it was too big","… it was too small"],i=>{aq=i;adraw();astep()});
+const f1=v=>(+v.toFixed(2)).toString();function astep(){const s=ascore(),p=soft(s,1),q=AQ[aq];stepper("atS",[{t:`<b>1. The question.</b> "It" sends out a short list of numbers, its <b>query</b>: [${q.join(", ")}]. Think of it as "I'm looking for something too ${["big","small"][aq]}".`},{t:`<b>2. The labels.</b> Each other word shows its <b>key</b>, a label: trophy [2, 0.2], fit [0.6, 0.6], suitcase [0.2, 2].`},{t:`<b>3. Compare.</b> Multiply matching places and add up. Trophy: ${q[0]} × 2 + ${q[1]} × 0.2 = <b>${f1(s[0])}</b>. Suitcase: ${q[0]} × 0.2 + ${q[1]} × 2 = <b>${f1(s[2])}</b>. A high score means a good match.`},{t:`<b>4. Turn the scores into shares</b> that add up to 100%: ${AW.map((w,i)=>`${w[0]} ${Math.round(p[i]*100)}%`).join(", ")}.`},{t:`<b>5. Mix.</b> "It" takes in the meanings of the other words in those shares. From now on, the list of numbers for "it" also means "${AW[p.indexOf(Math.max(...p))][0]}".`}],()=>{})}
+
+const ST=[["Cut","your text into tokens."],["Look up","each token's list of numbers, and add where it stands in the sentence."],["Attention:","every token takes in what it needs from the ones before it."],["Think:","each token goes through a small neural network of its own."],["Repeat","steps 3 and 4 many times, often dozens. Early floors deal with grammar, later ones with meaning, roughly."],["Score","every token in the vocabulary, pick one, add it, and go back to the start."]];$("stL").innerHTML=ST.map(s=>`<li><b>${s[0]}</b> ${s[1]}</li>`).join("");
+
+/* window: counts words as a stand-in for tokens */
+const CH=[["You","Hi, I'm Sam, and I'm allergic to nuts."],["Bot","Hello Sam. I'll keep that in mind."],["You","I have rice, eggs and spinach at home."],["Bot","You could make fried rice in ten minutes."],["You","Nice. Can you suggest a dessert too?"]];
+function win(){const n=+$("cwR").value;$("cwV").textContent=n+" words";let k=0,cut=0;for(let i=CH.length-1;i>=0;i--){k+=CH[i][1].split(" ").length;if(k>n){cut=i+1;break}}$("cwC").innerHTML=CH.map((c,i)=>`<p class="${i<cut?"gone":""}"><b>${c[0]}:</b>${c[1]}</p>`).join("");$("cwM").innerHTML=cut==0?'Everything fits. The bot can suggest a dessert <b>without nuts</b>.':`The model never sees the crossed-out lines. It doesn't know about the <b>allergy</b>, and might suggest walnut cake. So repeat what's important.`}$("cwR").addEventListener("input",win);
+
+/* picture out of noise: 48 by 48, mixes a finished picture with fixed noise */
+const N=48;let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647,NZ=Array.from({length:N*N*3},()=>rn()*255);
+const scene=(x,y)=>{const h=30+3*Math.sin(x/6);if(Math.hypot(x-35,y-12)<6)return[255,204,60];if(x>9&&x<21&&y>22&&y<36)return x>13&&x<17&&y>28?[92,58,40]:[214,84,62];if(y<=22&&y>12&&Math.abs(x-15)<(y-12)*.85)return[90,50,60];return y>h?[84,158,92]:[142,196,240]};
+function diff(){const k=+$("dfR").value,a=k/20,m=a*a*(3-2*a),c=$("dfC").getContext("2d"),q=5;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const s=scene(x,y),i=(y*N+x)*3;c.fillStyle=`rgb(${s.map((v,j)=>Math.round(v*m+NZ[i+j]*(1-m))).join()})`;c.fillRect(x*q,y*q,q,q)}$("dfV").textContent=`${k} of 20`;$("dfC").setAttribute("aria-label",k<6?"Coloured noise":k<14?"Faint shapes in noise":"A house on a green hill under a yellow sun");$("dfM").innerHTML=k==0?'Pure noise. The request is "a house on a hill, sunny day".':k<8?"Large areas come first: something light above, something green below.":k<15?"Now shapes appear. Different starting noise would give a different house.":k<20?"Last come the small details.":'<span class="ok">Finished.</span>'}$("dfR").addEventListener("input",diff);
+SITE.boot(()=>{temp();mdraw();adraw();astep();win();diff()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

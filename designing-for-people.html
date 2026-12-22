@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing for people</title>
+<meta name="claude:search" content="Part of a beginner computer science course: making things that people can actually use. You repair a bad form, time your own taps, test your memory, choose better interview questions, see a page through other eyes, spot tricks, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.form{display:grid;gap:12px}.form .ln{display:grid;gap:4px}.form .fk{border:1.5px solid var(--edge);border-radius:8px;min-height:44px;padding:9px 12px;background:var(--card)}
+.spot{display:block;width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:10px;font:inherit;color:inherit;min-height:44px}.spot.done{outline:3px solid var(--good)}
+.fit{position:relative;height:260px;border:1.5px solid var(--line);border-radius:12px;background:var(--pale);touch-action:manipulation}.fit button{position:absolute;border-radius:10px;background:var(--fill);border:0;padding:0;min-width:0;min-height:0}
+.tin{width:100%;font:20px var(--mono);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.big{font:700 clamp(24px,6vw,34px) var(--mono);min-height:52px;margin:0 0 12px}
+.sam{overflow:hidden;border-radius:10px}.sam .bar{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:8px;margin:8px 0}.sam .bar i{display:block;height:24px;border-radius:4px;border:1px solid transparent}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="building">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Designing for people</h1>
+<p>A door has a big handle, so you pull it. It doesn't move. You were supposed to push. You feel silly, but the mistake isn't yours. The handle gave you the wrong message.</p>
+<p>Software is full of doors like that. Making things that fit people is called <a class="term" href="#words" data-g="hci">human-computer interaction</a>, or UX design in most companies. You don't need to draw well. You need to be curious about people.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#spot">Spot the problems</a><a href="#rules">Six good habits</a><a href="#fitts">Big and near is fast</a><a href="#mem">Don't make me remember</a><a href="#ask">Ask well</a><a href="#test">Five people are enough</a><a href="#eyes">Through other eyes</a><a href="#dark">When design is used against you</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="spot"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Spot the problems</h2>
+<div class="two">
+<div>
+<p>Somebody tried to sign up, got stuck and left. Tap <b>five things</b> in this form that make it hard to use.</p>
+<p class="msg" id="spM" aria-live="polite"></p>
+<div class="row"><button type="button" id="spF">Show the repaired form</button></div>
+</div>
+<div class="panel"><div class="form" id="spD"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="rules"><div class="in">
+<h2>Six habits of good design</h2>
+<div class="cards" style="margin-top:0">
+<div class="card"><h3>Show what's possible</h3><p>A button should look like a button. If people must guess what can be tapped, many won't.</p></div>
+<div class="card"><h3>Answer at once</h3><p>Every tap needs a reply: a colour change, a spinner, a "Saved". Silence makes people tap again.</p></div>
+<div class="card"><h3>Be the same everywhere</h3><p>Same word, same place, same colour, same meaning. Then people learn it once.</p></div>
+<div class="card"><h3>Let people undo</h3><p>"Undo" is kinder than "Are you sure?" People click through warnings without reading them.</p></div>
+<div class="card"><h3>Use their words</h3><p>"Your card was refused. Try another" beats "Error 402". Say what happened and what to do next.</p></div>
+<div class="card"><h3>Ask for less</h3><p>Every extra question loses people. If you don't need a phone number, don't ask for it.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="fitts"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Big and near is fast: test yourself</h2>
+<div class="two">
+<div>
+<p>Tap eight squares as quickly as you can. First they're small, then large. We'll time you.</p>
+<div class="row"><button type="button" class="primary" id="ftS">Start</button></div>
+<p class="msg" id="ftM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><div class="fit" id="ftD" role="group" aria-label="Squares to tap"></div></div>
+</div>
+<p style="margin-top:16px">Paul Fitts measured this in 1954, long before the mouse was common. The time depends on how <b>far</b> the target is and how <b>small</b> it is. <a class="term" href="#words" data-g="fitts">Fitts's law</a> is why main buttons are large, why phone menus sit near your thumb, and why "Delete" shouldn't sit next to "Save". Web guidelines ask for targets of at least 24 by 24 <a class="term" href="#words" data-g="px">pixels</a>, and many designers use about 44.</p>
+</div></section>
+
+<section class="band" id="mem"><div class="in">
+<h2>Don't make me remember</h2>
+<div class="two">
+<div>
+<p>You'll see a 9-digit code for three seconds. Then type it. Try it both ways.</p>
+<div class="row"><button type="button" id="mmA">123456789 style</button><button type="button" id="mmB">123 456 789 style</button></div>
+<p class="msg" id="mmM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p class="big" id="mmC"></p><label for="mmI" style="font-weight:600">Type it here</label><input class="tin" id="mmI" inputmode="numeric" autocomplete="off" maxlength="14" disabled></div>
+</div>
+<p style="margin-top:16px">People can hold only a few things in mind for a moment. Groups help, because "123" can be held as one thing. The effort of keeping track is called <a class="term" href="#words" data-g="load">cognitive load</a>. So show choices instead of asking people to recall them, split long numbers, and don't make anyone carry a code from one screen to another.</p>
+</div></section>
+
+<section class="band pale" id="ask"><div class="in">
+<h2>Ask in a way that gets the truth</h2>
+<div class="two">
+<div>
+<p>Before you design, find out what people do. But people are polite, and they guess badly about the future. Which question would teach you more?</p>
+<p class="stepno" id="iqN"></p>
+<p id="iqQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="iqO"></div>
+<p class="msg" id="iqM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="iqX" hidden>Next one</button></div>
+</div>
+<div class="panel"><table class="stack" style="margin:0"><thead><tr><th>Way to learn</th><th>Good for</th></tr></thead><tbody>
+<tr><td>Watch someone work</td><td>Seeing what they'd never think to mention</td></tr>
+<tr><td>Interview</td><td>Why people do what they do</td></tr>
+<tr><td>Survey</td><td>How many people think something</td></tr>
+<tr><td>Usage numbers</td><td>What people do, but not why</td></tr>
+<tr><td>Usability test</td><td>Where your design fails</td></tr></tbody></table></div>
+</div>
+</div></section>
+
+<section class="band" id="test"><div class="in">
+<h2>Five people are enough to start</h2>
+<div class="two">
+<div>
+<p>In a <a class="term" href="#words" data-g="utest">usability test</a>, you give someone a task and stay quiet while they try. "You'd like to return these shoes. Please think aloud." Every place where they hesitate is a clue.</p>
+<div class="ctl"><label>People tested: <span id="utV"></span><input type="range" id="utR" min="0" max="15" value="1"></label></div>
+<p class="msg" id="utM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="utD" viewBox="0 0 340 220" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">The curve comes from Jakob Nielsen, who found that one person reveals about 31% of the problems on average. Your number may differ. His advice is to test with five, <b>fix what you found</b>, then test again with five new people. And start with a <a class="term" href="#words" data-g="proto">prototype</a>: paper sketches are enough to find the big mistakes, and they cost almost nothing to change.</p>
+</div></section>
+
+<section class="band pale" id="eyes"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Through other eyes</h2>
+<div class="two">
+<div>
+<p>Everyone's needs change: with age, an injury, bright sun, a crying baby in one arm. <a class="term" href="#words" data-g="a11y">Accessibility</a> means that your design still works. Look at this chart in different ways.</p>
+<div class="row" id="eyB"></div>
+<label class="sw"><input type="checkbox" id="eyF"> Use the better design</label>
+<p class="msg" id="eyM" aria-live="polite" style="margin-top:8px"></p>
+</div>
+<div class="panel"><div class="sam" id="eyD"></div></div>
+</div>
+<div class="cards" style="margin-top:20px">
+<div class="card"><h3>Never colour alone</h3><p>About 1 man in 12 with northern European roots sees red and green differently. Add a word, a pattern or a shape.</p></div>
+<div class="card"><h3>Try it without a mouse</h3><p>Put the mouse away and press Tab. Can you reach everything, and see where you are? Many people can't use a mouse.</p></div>
+<div class="card"><h3>Listen to it</h3><p>Phones have a built-in screen reader: VoiceOver on iPhone, TalkBack on Android. Try your page with your eyes closed for two minutes.</p></div>
+</div>
+<p style="margin-top:16px">This isn't charity. Kerbs were lowered for wheelchairs, and now help prams, suitcases and bikes. Captions help on a noisy train. In many countries, accessible services are also the law.</p>
+</div></section>
+
+<section class="band" id="dark"><div class="in">
+<h2>When design is used against you</h2>
+<div class="two">
+<div>
+<p>The same knowledge can trick people. These tricks are called <a class="term" href="#words" data-g="dark">dark patterns</a>, or deceptive patterns. Name each one.</p>
+<p class="stepno" id="dkN"></p>
+<p id="dkQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="dkO"></div>
+<p class="msg" id="dkM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="dkX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>A fair test:</b> would the person still choose this if they fully understood it? If not, you're not helping them. You're using them.</p><p style="margin-bottom:0">These tricks lift this month's numbers and lose next year's trust. Regulators in several countries have also fined companies for them.</p></div>
+</div>
+<div class="note" style="margin-top:20px"><b>If you remember one thing:</b> you aren't the user. You know where everything is, because you built it. Watch someone who doesn't.</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://www.nngroup.com/articles/why-You-only-need-to-test-with-5-users/">Nielsen Norman Group, testing with 5 users</a>; <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">W3C, target size</a>. The filters on this page only hint at how others see. They can't show what it's like.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"designing-for-people.html",
+gl:[
+["hci","Human-computer interaction (HCI)","The study of how people use computers, and how to make that better.","Choosing a door handle that tells you to push.","UX design is the job name for much of it"],
+["ux","User experience (UX)","Everything a person feels while using something.","Not only the meal: the wait, the menu and the bill too.","Was it quick? Clear? Annoying?"],
+["fitts","Fitts's law","Big, near targets are quicker to reach than small, far ones.","Throwing a ball into a bucket or into a cup.","Large main buttons"],
+["px","Pixel (CSS pixel)","The unit web designers measure in. It's about the same size on every device.","A tile on a bathroom wall.","24 by 24 pixels for a small button"],
+["load","Cognitive load","How much someone must hold in mind at once.","Carrying shopping bags: one more, and you drop something.","Remembering a code from another screen"],
+["utest","Usability test","Watching real people try a task.","Watching a guest look for the light switch.","\"Please return these shoes\""],
+["proto","Prototype","A quick, rough version made to learn from.","A cardboard model of a kitchen.","Paper sketches, clickable pictures"],
+["a11y","Accessibility","Making things work for people with different abilities and situations.","A ramp beside the steps.","Captions, large text, keyboard use"],
+["dark","Dark pattern","A design that tricks people into something they wouldn't choose.","A shop with no visible exit.","A hidden \"no thanks\" button"]
+],
+quiz:[
+["Lots of people push a door that must be pulled. What's wrong?",["The people","The design of the door","The building","Nothing"],1,"If many people make the same mistake, look at the design."],
+["You tap \"Pay\" and nothing seems to happen. What's missing?",["Feedback","Colour","A logo","A longer page"],0,"People may tap again, and pay twice."],
+["Which button is the quickest to tap?",["Small and far away","Large and near","Small and near","Large and far away"],1,"That's Fitts's law."],
+["Why write a card number in groups of four?",["It's the law","It's easier to hold in mind and check","It saves space","It's more secure"],1,"It lowers the cognitive load."],
+["Which interview question is best?",["Would you use this app?","Isn't this better than the old one?","Tell me about the last time you booked a trip","Do you like blue?"],2,"It asks about something real that already happened."],
+["In a usability test, someone gets stuck. What should you do?",["Show them the button","Stay quiet, watch and take notes","Tell them they're wrong","End the test"],1,"Where they get stuck is exactly what you came to learn."],
+["What's a sensible plan for 15 testers?",["All 15 at once","Five, fix, five, fix, then five more","One a year","Only your colleagues"],1,"Each round tests the improved version."],
+["A chart uses only red and green to show bad and good. What's the problem?",["It's too bright","Some people can't tell the two apart","Red is unlucky","Nothing"],1,"Add words or shapes too."],
+["\"No thanks, I hate saving money\" is an example of...",["Good humour","Shaming people into saying yes","Accessibility","A prototype"],1,"A fair button would simply say \"No thanks\"."],
+["Why aren't you a good tester of your own design?",["You're too slow","You already know where everything is","You're too polite","You are a good tester"],1,"Watch someone who sees it for the first time."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* the bad form: html, is it a problem, message */
+const SF=[["<b style='font-size:20px'>User registration entity</b>",1,"<b>Strange words.</b> \"Create your account\" says the same thing in plain language."],["<span class='ln'><span>Email address</span><span class='fk'>&nbsp;</span></span>",0,"This one is fine. The label is clear, and it stays visible while you type."],["<span class='fk' style='color:color-mix(in srgb,var(--ink) 28%,var(--card))'>Type your password in here</span>",1,"<b>The label is pale, and it's inside the box.</b> It's hard to read, and it disappears as soon as you start typing."],["<span class='ln'><span>Mother's date of birth *</span><span class='fk'>&nbsp;</span></span>",1,"<b>An unnecessary question.</b> Why would a shop need this? People leave, or lie."],["<span style='color:var(--bad)'>Error 0x80070057</span>",1,"<b>A useless error.</b> It should say what's wrong and how to put it right: \"Your password needs at least 12 letters or numbers\"."],["<span style='display:flex;gap:4px;justify-content:center'><span class='fk' style='min-height:0;padding:2px 9px;font-size:13px'>Clear all</span><span class='fk' style='min-height:0;padding:2px 9px;font-size:13px'>OK</span></span>",1,"<b>Tiny buttons, side by side.</b> One slip deletes everything you typed. Make the main button large, and move or remove the other."]];
+let sp=new Set,spf=0;function spot(m){$("spD").innerHTML=spf?"<b style='font-size:20px'>Create your account</b><span class='ln'><span>Email address</span><span class='fk'>sam@example.com</span></span><span class='ln'><span>Password</span><span class='fk'>••••••••</span><span style='color:var(--bad)'>Add 4 more letters or numbers. You need at least 12.</span></span><span class='fk' style='background:var(--fill);color:#fff;font-weight:700;text-align:center'>Create account</span>":SF.map((f,i)=>`<button type="button" class="spot ${sp.has(i)?"done":""}" data-i="${i}">${f[0]}</button>`).join("");$("spF").textContent=spf?"Back to the bad form":"Show the repaired form";$("spM").innerHTML=m||(spf?"Fewer questions, clear labels, a helpful message and one large button.":`Found: ${sp.size} of 5.`)}
+$("spD").addEventListener("click",e=>{const b=e.target.closest(".spot");if(!b)return;const i=+b.dataset.i,f=SF[i];if(f[1])sp.add(i);spot((f[1]?"":'<span class="no">Not this one.</span> ')+f[2]+` Found: ${sp.size} of 5.`+(sp.size==5?' <span class="ok">You found them all.</span>':""));if(e.isTrusted)$("spD").children[i].focus()});$("spF").addEventListener("click",()=>{spf^=1;spot()});
+
+/* tapping race: four small, then four large; the first of each four isn't counted */
+const FP=[[8,12],[78,70],[14,74],[70,10],[10,20],[62,55],[8,60],[60,8]];let fk=-1,ft=0,fr=[[],[]];
+function fshow(){const z=fk<4?22:88,[x,y]=FP[fk];$("ftD").innerHTML=`<button type="button" aria-label="Square ${fk+1} of 8" style="left:min(${x}%,calc(100% - ${z+4}px));top:min(${y}%,calc(100% - ${z+4}px));width:${z}px;height:${z}px"></button>`}
+$("ftS").addEventListener("click",()=>{fk=0;fr=[[],[]];ft=0;$("ftM").textContent="Small ones first. Go!";fshow()});
+$("ftD").addEventListener("click",e=>{if(fk<0||!e.target.closest("button"))return;const t=performance.now();if(fk%4)fr[fk<4?0:1].push(t-ft);ft=t;fk++;if(fk==8){fk=-1;$("ftD").innerHTML="";const a=fr.map(l=>Math.round(l.reduce((s,v)=>s+v,0)/3));$("ftM").innerHTML=`Small: <b>${a[0].toLocaleString("en-GB")}</b> thousandths of a second each. Large: <b>${a[1].toLocaleString("en-GB")}</b>. `+(a[1]<a[0]?`The large ones were ${Math.round((1-a[1]/a[0])*100)}% quicker. Did you miss any small ones too?`:"The large ones weren't quicker this time. With only a few taps, luck matters. Try again.");$("ftS").textContent="Try again"}else{if(fk==4)$("ftM").textContent="Now large ones.";fshow()}});
+
+/* memory */
+let code="",mt=0;function mem(g){clearTimeout(mt);code="";while(code.length<9){const d=""+Math.floor(Math.random()*10);if(d!=code.at(-1))code+=d}$("mmC").textContent=g?code.replace(/(...)(?=.)/g,"$1 "):code;$("mmI").value="";$("mmI").disabled=true;$("mmM").textContent="Look at it...";mt=setTimeout(()=>{$("mmC").textContent="• • •";$("mmI").disabled=false;$("mmI").focus({preventScroll:true});$("mmM").textContent="Now type it."},3000)}
+$("mmA").addEventListener("click",()=>mem(0));$("mmB").addEventListener("click",()=>mem(1));$("mmI").addEventListener("input",()=>{const v=$("mmI").value.replace(/\D/g,"");if(v.length<9)return;const n=[...code].filter((d,i)=>d==v[i]).length;$("mmC").textContent=code.replace(/(...)(?=.)/g,"$1 ");$("mmI").disabled=true;$("mmM").innerHTML=(n==9?'<span class="ok">All nine.</span> ':`<b>${n} of 9</b> in the right place. `)+"Now try the other style. Most people find the groups easier."});
+
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+cases("iq",[["You're designing a food delivery app.",["Would you use an app that delivers in 20 minutes?","Tell me about the last time you ordered food"],1,"It's about something that really happened. \"Would you\" gets a polite yes that costs nothing."],["You're showing a new menu.",["What do you think this button does?","Isn't this menu clearer?"],0,"The other one tells people the answer you hope for."],["You want to know about prices.",["How much would you pay?","What do you use now, and what does it cost you?"],1,"What people pay today is a fact. What they say they'd pay is a guess."],["They say, \"It's fine, I suppose.\"",["Great, thank you!","What makes you say \"I suppose\"?"],1,"The interesting part is in the hesitation. Ask, then wait. Silence helps people to think."]],"Interview","");
+cases("dk",[["You close a pop-up by choosing \"No thanks, I prefer paying full price\".",["Shaming","Hidden costs","Hard to leave"],0,"It makes the honest choice feel stupid."],["A £12 ticket becomes £19 on the last page.",["Shaming","Hidden costs","Fake hurry"],1,"By then, you've spent ten minutes and feel you should finish."],["You joined with one tap. To cancel, you must phone on a weekday.",["Hard to leave","Fake hurry","Shaming"],0,"Leaving should be as easy as joining."],["\"Only 2 left! 04:59 remaining.\" You reload, and the clock starts again.",["Hidden costs","Fake hurry","Hard to leave"],1,"Real limits are fine. Invented ones stop people from thinking."],["The box \"Send me offers\" is already ticked.",["Chosen for you","Shaming","Fake hurry"],0,"Most people never change a setting, so the person who sets it has great power. In the EU and UK, a box that's already ticked doesn't count as consent."]],"Trick","");
+
+/* people tested */
+function ut(){const n=+$("utR").value,f=k=>1-Math.pow(1-.31,k),X=k=>52+k*18,Y=v=>180-v*160;$("utV").textContent=n;$("utD").innerHTML=`<path d="M52 20V180H330" fill="none" stroke="currentColor" stroke-width="2"/><text x="46" y="26" font-size="13" text-anchor="end">100%</text><text x="46" y="184" font-size="13" text-anchor="end">0%</text><text x="185" y="212" font-size="14" text-anchor="middle">people tested</text><path d="M${Array.from({length:16},(_,k)=>X(k)+" "+Y(f(k))).join("L")}" fill="none" stroke="var(--blue)" stroke-width="4"/><path d="M${X(n)} 180V${Y(f(n))}" stroke="currentColor" stroke-dasharray="4 4"/><circle cx="${X(n)}" cy="${Y(f(n))}" r="8" fill="var(--hi)" stroke="currentColor" stroke-width="2"/>`+[0,5,10,15].map(k=>`<text x="${X(k)}" y="196" font-size="13" text-anchor="middle">${k}</text>`).join("");const p=Math.round(f(n)*100);$("utD").setAttribute("aria-label",`${n} people find about ${p}% of the problems`);$("utM").innerHTML=n==0?"Zero people find <b>zero</b> problems. This is the most common mistake.":`About <b>${p}%</b> of the problems found. `+(n==1?"One person already teaches you a lot.":n<5?"Each new person still shows you something new.":n==5?"This is a good moment to stop and fix things.":"You mostly see the same problems again. It's better to fix them first.")}$("utR").addEventListener("input",ut);
+
+/* other eyes */
+const EY=[["Normal","none","Two teams are late and two are on time. Can you tell which?","You can read it at a glance."],["Without colour","grayscale(1)","The red and green bars are now the same grey. <b>Which teams are late?</b> The chart no longer says.","The words and the stripes do the work, so nothing is lost."],["Blurred","blur(2.2px)","This is a little like reading without your glasses. The small pale text has gone.","Larger, darker text survives better."],["Bright sun","contrast(.35) brightness(1.5)","This is a bit like a phone outdoors. The pale text vanishes first.","Strong contrast helps everyone in the sun."]],EB=[["Sales",80,1],["Design",55,0],["Support",70,0],["Stock",40,1]];let ey=0;
+function eyes(){const f=$("eyF").checked,e=EY[ey];on("eyB",ey);$("eyD").innerHTML=`<div style="filter:${e[1]};padding:12px;background:#fff;color:#15161c"><b style="font-size:${f?18:15}px">Projects this week</b>${EB.map(b=>`<div class="bar"><span style="font-size:${f?16:13}px;color:${f?"#15161c":"#9a9a9a"}">${b[0]}</span><span style="display:flex;align-items:center;gap:8px"><i style="width:${b[1]*.62}%;background:${f?b[2]?"repeating-linear-gradient(45deg,#c2261b 0 7px,#fff 7px 11px)":"#0b7a3e":b[2]?"#d9534f":"#3f9a5b"};border-color:${f?"#15161c":"transparent"}"></i>${f?`<b style="font-size:15px">${b[2]?"Late":"On time"}</b>`:""}</span></div>`).join("")}</div>`;$("eyM").innerHTML=e[f?3:2]}btns("eyB",EY.map(e=>e[0]),i=>{ey=i;eyes()});$("eyF").addEventListener("change",eyes);
+$("mmC").textContent="• • •";
+SITE.boot(()=>{spot();ut();eyes()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Computer science from scratch
 
-A beginner website that teaches computer science from zero: 49 lessons in 11 parts, with plain-language glossaries, interactive demos and quizzes.
+A beginner website that teaches computer science from zero: 60 lessons in 11 parts, with plain-language glossaries, interactive demos and quizzes.
 
 Open the site: https://monisalroy-crypto.github.io/computer-science-from-scratch/
 

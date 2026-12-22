@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training and testing models</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how a model learns, and how to tell whether it's any good. You roll downhill, fit a line to house prices, sort dots into groups, tune a spam filter, spot cheating data, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.cm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cm div{border-radius:10px;padding:10px 12px;border:1.5px solid var(--line)}.cm b{display:block;font-size:26px;line-height:1.1}.cm .y{background:var(--g)}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.nums b{display:block;font-size:22px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="smart">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Training and testing models</h1>
+<p>The AI and machine learning lesson showed what learning from examples means. This one opens the lid. How does a program get less wrong? And when somebody says "our model is 99% accurate", should you be impressed?</p>
+<p>Often the answer is no. By the end, you'll know which question to ask next.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#down">Learning is rolling downhill</a><a href="#fit">Fit a line</a><a href="#group">Finding groups by itself</a><a href="#split">Never mark your own homework</a><a href="#leak">Is it cheating?</a><a href="#four">Four ways to be right or wrong</a><a href="#trap">The 99% trap</a><a href="#after">After launch</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="down"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Learning is rolling downhill</h2>
+<div class="two">
+<div>
+<p>A model has numbers inside that it can change. For each setting, you can measure how wrong it is: the <a class="term" href="#words" data-g="loss">loss</a>. Picture a valley, where height means "how wrong". Learning is walking down, <b>in fog</b>. You can't see the bottom. You can only feel which way slopes down, and take a step.</p>
+<p>That's <a class="term" href="#words" data-g="gd">gradient descent</a>. The size of the step is the <a class="term" href="#words" data-g="lr">learning rate</a>.</p>
+<div class="ctl"><label>Step size: <span id="gdV"></span><input type="range" id="gdR" min="0" max="3" value="0"></label></div>
+<div class="row"><button type="button" class="primary" id="gdS">Take a step</button><button type="button" id="gdT">Take 20 steps</button><button type="button" id="gdX">Start again</button></div>
+<p class="msg" id="gdM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="gdD" viewBox="0 0 340 230" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="fit"><div class="in">
+<h2>Now with real numbers: house prices</h2>
+<div class="two">
+<div>
+<p>Each dot is a house that was sold. The model is a line with two numbers: where it starts, and how steep it is. Try to fit it yourself, then let the computer do it.</p>
+<div class="ctl"><label>Start: <span id="ftA"></span><input type="range" id="ftB" min="0" max="300" value="250"></label><label>Price for each square metre: <span id="ftC"></span><input type="range" id="ftW" min="0" max="50" value="5"></label></div>
+<div class="row"><button type="button" class="primary" id="ftG">Learn 1 step</button><button type="button" id="ftH">Learn 200 steps</button></div>
+<p class="msg" id="ftM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="ftD" viewBox="0 0 340 250" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">A chatbot learns in the same way. It just has billions of numbers instead of two, so its "valley" has billions of directions.</p>
+</div></section>
+
+<section class="band pale" id="group"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Finding groups without being told</h2>
+<div class="two">
+<div>
+<p>Sometimes there are no right answers to learn from. A shop knows how often customers come and how much they spend, but nobody has labelled them. This method, called <a class="term" href="#words" data-g="km">k-means</a>, finds groups by repeating two steps.</p>
+<div class="row"><button type="button" class="primary" id="kmN">Next step</button><button type="button" id="kmX">New starting points</button></div>
+<div class="ctl"><label>Groups to look for: <span id="kmV"></span><input type="range" id="kmK" min="2" max="5" value="3"></label></div>
+<p class="msg" id="kmM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="kmD" viewBox="0 0 340 250" role="img" aria-label="Customers by visits and spending"></svg></div>
+</div>
+<p style="margin-top:16px">The computer finds the groups, but it can't tell you what they mean. "Loyal regulars" and "big gift buyers" are names that a person gives them.</p>
+</div></section>
+
+<section class="band" id="split"><div class="in">
+<h2>Never mark your own homework</h2>
+<table class="stack"><thead><tr><th>Pile</th><th>What it's for</th><th>Like</th></tr></thead><tbody>
+<tr><td><a class="term" href="#words" data-g="train">Training set</a>, most of the data</td><td>The model learns from it</td><td>Practice questions</td></tr>
+<tr><td><a class="term" href="#words" data-g="val">Validation set</a></td><td>You compare versions and choose settings</td><td>A mock exam</td></tr>
+<tr><td><a class="term" href="#words" data-g="test">Test set</a></td><td>Used once, at the end, for an honest score</td><td>The real exam, kept in a sealed envelope</td></tr>
+</tbody></table>
+<p style="margin-top:16px">If you keep peeking at the test set and adjusting, it slowly becomes practice too, and your score stops being honest.</p>
+</div></section>
+
+<section class="band pale" id="leak"><div class="in">
+<h2>Is the model cheating?</h2>
+<div class="two">
+<div>
+<p>The facts you give a model are called <a class="term" href="#words" data-g="feat">features</a>. Choosing good ones often matters more than choosing a clever method. But some features give away the answer. That's <a class="term" href="#words" data-g="leak">data leakage</a>: wonderful in tests, useless in real life. Fair or leak?</p>
+<p class="stepno" id="lkN"></p>
+<p id="lkQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="lkO"></div>
+<p class="msg" id="lkM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="lkX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>The question to ask:</b> at the moment when we need the prediction, would we really know this?</p><p style="margin-bottom:0">And be suspicious of a score that's too good. In real projects, 99.9% usually means a leak, not a genius.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="four"><div class="in">
+<h2>Four ways to be right or wrong</h2>
+<div class="two">
+<div>
+<p>A spam filter gives each email a score from 0 to 100. You decide where to draw the line. Move it, and watch what you gain and lose.</p>
+<div class="ctl"><label>Call it spam from: <span id="cfV"></span><input type="range" id="cfR" min="5" max="95" step="5" value="50"></label></div>
+<svg id="cfD" viewBox="0 0 340 120" role="img" style="width:100%;height:auto;margin-top:12px"></svg>
+<p class="msg" id="cfM" aria-live="polite" style="margin-top:10px"></p>
+</div>
+<div class="panel"><div class="cm" id="cfT"></div><div class="nums" id="cfN"></div></div>
+</div>
+<div class="cards" style="margin-top:20px">
+<div class="card"><h3>Precision</h3><p>"When it says spam, how often is it right?" Matters most when a false alarm is costly, such as binning a job offer.</p></div>
+<div class="card"><h3>Recall</h3><p>"Of all the real spam, how much did it catch?" Matters most when a miss is costly, such as a disease.</p></div>
+<div class="card"><h3>F1</h3><p>One number that is high only when <b>both</b> are high. It's handy for comparing two models.</p></div>
+</div>
+<p style="margin-top:16px">You usually can't have both at 100%. Moving the line trades one for the other. Choosing the trade is a decision for people, not for the model.</p>
+</div></section>
+
+<section class="band pale" id="trap"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>The 99% trap</h2>
+<div class="two">
+<div>
+<p>An illness affects some people in every 1,000. Here's a "model" that costs nothing: it tells everyone "You're healthy".</p>
+<div class="ctl"><label>People who are ill, in 1,000: <span id="trV"></span><input type="range" id="trR" min="1" max="500" value="10"></label></div>
+<p class="msg" id="trM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin:0"><b>So always ask two things.</b> How common is the thing we're looking for? And how well would the laziest possible guess do? That guess is called the <b>baseline</b>. A model is only useful if it beats it.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="after"><div class="in">
+<h2>After launch: the world moves</h2>
+<div class="two">
+<div>
+<p>A model learned from last year's world. Then prices rise, slang changes, a new product appears. The model stays the same, and slowly gets worse. That's <a class="term" href="#words" data-g="drift">drift</a>.</p>
+<div class="ctl"><label>Months after launch: <span id="dfV"></span><input type="range" id="dfR" min="0" max="12" value="0"></label></div>
+<label class="sw"><input type="checkbox" id="dfC"> Retrain every 3 months</label>
+<p class="msg" id="dfM" aria-live="polite" style="margin-top:8px"></p>
+</div>
+<div class="panel"><svg id="dfD" viewBox="0 0 340 210" role="img"></svg></div>
+</div>
+<div class="cards" style="margin-top:20px">
+<div class="card"><h3>Benchmarks help, but</h3><p>A public test lets people compare models. But if the questions were in the training data, a high score may be memory, not skill.</p></div>
+<div class="card"><h3>Averages hide people</h3><p>90% overall could be 95% for one group and 60% for another. Always check the groups separately.</p></div>
+<div class="card"><h3>Test the real job</h3><p>The best test uses your own examples, from your own work, judged by what you need.</p></div>
+</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets">Google, dividing the data</a>. The houses, customers, emails and drift chart are made up for this lesson. The learning on this page is real and runs on your device.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"training-models.html",
+gl:[
+["loss","Loss","A number that says how wrong a model is. Lower is better.","Points lost in a game.","The average squared mistake"],
+["gd","Gradient descent","Changing the numbers a little, always in the direction that lowers the loss.","Walking downhill in fog.","Used to train most modern AI"],
+["lr","Learning rate","How big each step is.","Turning a shower tap a little or a lot.","0.01"],
+["feat","Feature","One fact you give the model about each example.","A clue for a detective.","Size, age, postcode"],
+["km","k-means","A method that sorts things into groups by nearness.","Children gathering round the nearest teacher.","Groups of customers"],
+["train","Training set","The examples that the model learns from.","Practice questions.","Usually most of the data"],
+["val","Validation set","Examples used to compare versions while you're still building.","A mock exam.","Choosing the step size"],
+["test","Test set","Examples kept hidden until the end.","The real exam.","Used once"],
+["leak","Data leakage","When the training data gives away the answer.","A question paper with the answers on the back.","\"Date of refund\" when predicting refunds"],
+["fp","False alarm (false positive)","The model said yes, but the truth was no.","A smoke alarm set off by toast.","A real email in the spam folder"],
+["fn","Miss (false negative)","The model said no, but the truth was yes.","A smoke alarm that sleeps through a fire.","Spam in your inbox"],
+["drift","Drift","The world changes, so an old model gets worse.","An old map of a growing city.","New slang, new prices"]
+],
+quiz:[
+["What does gradient descent do?",["Tries every possible setting","Changes the numbers step by step to be less wrong","Deletes bad data","Draws charts"],1,"Each step goes the way that lowers the loss."],
+["What happens if the steps are far too big?",["It learns perfectly","It jumps over the lowest point and may get worse","It stops at once","Nothing"],1,"You bounce from side to side of the valley."],
+["Why keep a test set hidden until the end?",["It's secret","To get an honest score on examples it has never seen","To save space","To train faster"],1,"Otherwise you're marking your own homework."],
+["You predict who will cancel. One feature is \"reason for cancelling\". What's wrong?",["Nothing","It's a leak: you only know it after they cancel","It's too long","It's a number"],1,"It wouldn't exist when you need the prediction."],
+["A filter marks 10 emails as spam, and 8 really are. What's its precision?",["8%","20%","80%","100%"],2,"8 right out of 10 that it flagged."],
+["There were 16 spam emails, and it caught 8. What's its recall?",["25%","50%","80%","100%"],1,"It found half of the real spam."],
+["For a first check for a serious illness, which matters most?",["High recall, so that few ill people are missed","High precision only","A short name","Low cost only"],0,"A second test can sort out the false alarms."],
+["1 in 100 people has a condition. A model is 99% accurate. Is it good?",["Yes, certainly","You can't tell: saying \"no\" to everyone also gets 99%","No, never","Only on Mondays"],1,"Compare it with the laziest guess."],
+["What does k-means need from you?",["The right answer for each example","How many groups to look for","A password","Nothing at all"],1,"It has no labels. You choose the number, and you name the groups."],
+["A model was great in January and poor in October. What's likely?",["It got tired","The world changed, so it drifted","It was deleted","The computer slowed down"],1,"Watch it after launch, and retrain it."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* downhill: a valley with a small dip on the left and the real bottom on the right */
+const gf=x=>.055*(x-6)**2+.55*Math.sin(1.5*x)+.62,gg=x=>.11*(x-6)+.825*Math.cos(1.5*x),GR=[["tiny",.05],["small",.3],["large",3],["large at first, then smaller and smaller",3.6,.9]];let gx=1.2,gn=0,gt=[];
+function gdraw(m){const X=x=>10+x*32,Y=v=>200-v*62,r=GR[$("gdR").value];$("gdV").textContent=r[0];let p="";for(let x=0;x<=10;x+=.1)p+=(p?"L":"M")+X(x).toFixed(1)+" "+Y(gf(x)).toFixed(1);$("gdD").innerHTML=`<path d="${p}V222H10Z" fill="var(--g)" stroke="none" opacity=".5"/><path d="${p}" fill="none" stroke="currentColor" stroke-width="3"/>`+gt.map(x=>`<circle cx="${X(x)}" cy="${Y(gf(x))}" r="4" fill="var(--blue)"/>`).join("")+`<circle cx="${X(gx)}" cy="${Y(gf(gx))-9}" r="10" fill="var(--hi)" stroke="currentColor" stroke-width="2"/><text x="60" y="16" font-size="14">higher = more wrong</text>`;$("gdD").setAttribute("aria-label",`Loss ${gf(gx).toFixed(2)} after ${gn} steps`);
+ const flat=Math.abs(gg(gx))<.02,best=gf(gx)<.2;$("gdM").innerHTML=m||`Steps: ${gn}. Loss: <b>${gf(gx).toFixed(2)}</b>. `+(gn==0?"Try all four step sizes. Which one gets to the bottom?":flat&&best?'<span class="ok">You reached the lowest point.</span> Starting with large steps and then shrinking them is a trick that real training uses too.':flat?"It has settled, but in a <b>small dip</b>. Every direction goes up, so it thinks it has finished. Try a different step size.":r[2]?"Big jumps explore the valley first. Keep going.":r[1]>2?"It's jumping about and can't settle.":gn>19&&r[1]<.1?"It's going the right way, but very slowly.":"")}
+function gstep(k){const r=GR[$("gdR").value];for(let i=0;i<k;i++){gt.push(gx);gx=Math.max(0,Math.min(10,gx-r[1]*(r[2]||1)**gn*gg(gx)));gn++}gt=gt.slice(-25);gdraw()}const greset=()=>{gx=1.2;gn=0;gt=[];gdraw()};$("gdS").addEventListener("click",()=>gstep(1));$("gdT").addEventListener("click",()=>gstep(20));$("gdX").addEventListener("click",greset);$("gdR").addEventListener("input",greset);
+
+/* houses: size in square metres, price in thousands */
+const HS=[[45,168],[52,205],[60,214],[68,262],[75,255],[82,300],[90,318],[98,325],[105,372],[118,390],[130,452]];let fb=250,fw=.5,fs=0;const fl=(b,w)=>HS.reduce((s,[x,y])=>s+(b+w*x-y)**2,0)/HS.length;
+function fdraw(m){const X=x=>30+(x-30)*2.7,Y=v=>220-v*.4;$("ftA").textContent=`£${Math.round(fb)},000`;$("ftC").textContent=`£${Math.round(fw*1000).toLocaleString("en-GB")}`;$("ftD").innerHTML=`<path d="M30 10V220H330" fill="none" stroke="currentColor" stroke-width="2"/>`+HS.map(([x,y])=>`<path d="M${X(x)} ${Y(y)}V${Math.max(4,Math.min(220,Y(fb+fw*x)))}" stroke="var(--bad)" stroke-width="2"/><circle cx="${X(x)}" cy="${Y(y)}" r="6" fill="var(--g)" stroke="currentColor" stroke-width="2"/>`).join("")+`<path d="M${X(30)} ${Y(fb+fw*30)}L${X(140)} ${Y(fb+fw*140)}" stroke="var(--blue)" stroke-width="4"/><text x="180" y="242" font-size="14" text-anchor="middle">size</text><text x="38" y="20" font-size="14">price</text>`;const a=HS.reduce((s,[x,y])=>s+Math.abs(fb+fw*x-y),0)/HS.length;$("ftD").setAttribute("aria-label",`Average miss ${Math.round(a)} thousand pounds`);$("ftM").innerHTML=`On average, the line misses by <b>£${Math.round(a)},000</b> (the red lines). `+(m||(a<12?'<span class="ok">That\'s about as good as a straight line can do.</span>':"Can you get it under £12,000?"))}
+/* sizes are centred and scaled first, so that both numbers learn at a similar speed */
+function flearn(n){const mx=HS.reduce((s,h)=>s+h[0],0)/HS.length,sd=Math.sqrt(HS.reduce((s,h)=>s+(h[0]-mx)**2,0)/HS.length);let w=fw*sd,b=fb+fw*mx;for(let i=0;i<n;i++){let gw=0,gb=0;HS.forEach(([x,y])=>{const z=(x-mx)/sd,e=b+w*z-y;gw+=2*e*z/HS.length;gb+=2*e/HS.length});w-=.05*gw;b-=.05*gb}fw=w/sd;fb=b-fw*mx;$("ftB").value=fb;$("ftW").value=fw*10;fdraw()}
+$("ftB").addEventListener("input",()=>{fb=+$("ftB").value;fdraw()});$("ftW").addEventListener("input",()=>{fw=$("ftW").value/10;fdraw()});$("ftG").addEventListener("click",()=>flearn(1));$("ftH").addEventListener("click",()=>flearn(200));
+
+/* groups */
+const KP=[[1.2,1.5],[1.8,2.2],[2.2,1.2],[1.5,2.8],[2.7,2.1],[2.4,3],[7,2],[7.6,2.8],[8.2,1.7],[8.6,2.6],[7.9,3.4],[9,3.2],[3.4,8],[4.2,8.7],[4.8,7.8],[3.9,7.2],[5.2,8.6],[4.6,9.2]],KS=["circle","square","diamond","triangle","cross"],KF=["var(--hi)","var(--g)","var(--bad)","var(--good)","var(--blue)"];let kc=[],ka=[],kp=0,kn=0;
+const kshape=(t,x,y,r,f)=>t==0?`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="currentColor" stroke-width="1.5"/>`:t==1?`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="${f}" stroke="currentColor" stroke-width="1.5"/>`:`<path d="M${t==2?`${x} ${y-r*1.3}L${x+r*1.3} ${y}L${x} ${y+r*1.3}L${x-r*1.3} ${y}`:t==3?`${x} ${y-r*1.2}L${x+r*1.2} ${y+r}L${x-r*1.2} ${y+r}`:`${x-r} ${y-r*.4}H${x-r*.4}V${y-r}H${x+r*.4}V${y-r*.4}H${x+r}V${y+r*.4}H${x+r*.4}V${y+r}H${x-r*.4}V${y+r*.4}H${x-r}`}Z" fill="${f}" stroke="currentColor" stroke-width="1.5"/>`;
+function kdraw(m){const X=v=>24+v*31,Y=v=>222-v*21;$("kmD").innerHTML=`<path d="M24 8V222H334" fill="none" stroke="currentColor" stroke-width="2"/><text x="180" y="243" font-size="14" text-anchor="middle">visits</text><text x="32" y="20" font-size="14">spending</text>`+KP.map((p,i)=>(ka[i]==null?"":`<path d="M${X(p[0])} ${Y(p[1])}L${X(kc[ka[i]][0])} ${Y(kc[ka[i]][1])}" stroke="currentColor" opacity=".25"/>`)+(ka[i]==null?`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6" fill="var(--card)" stroke="currentColor" stroke-width="1.5"/>`:kshape(ka[i],X(p[0]),Y(p[1]),6,KF[ka[i]]))).join("")+kc.map((c,i)=>kshape(i,X(c[0]),Y(c[1]),12,KF[i])).join("");$("kmV").textContent=kc.length;$("kmM").innerHTML=m}
+function kinit(){const k=+$("kmK").value;const s=KP.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,k);kc=s.map(i=>[KP[i][0]+.3,KP[i][1]+.3]);ka=[];kp=0;kn=0;kdraw(`The ${k} large shapes are guesses for the middle of each group. They start in random places.`)}
+function knext(){if(kp==0){const o=ka.join();ka=KP.map(p=>kc.map((c,i)=>[Math.hypot(p[0]-c[0],p[1]-c[1]),i]).sort((a,b)=>a[0]-b[0])[0][1]);kn++;if(ka.join()==o){kdraw(`<span class="ok">Finished after ${kn} rounds.</span> Nobody changed group. `+(kc.length==3?"Is it a sensible answer? A bad start can give a poor result, so real programs try several.":"Do that many groups make sense here?"));return}kp=1;kdraw("<b>Step 1:</b> each customer joins the nearest large shape.")}else{kc=kc.map((c,i)=>{const g=KP.filter((_,j)=>ka[j]==i);return g.length?[g.reduce((s,p)=>s+p[0],0)/g.length,g.reduce((s,p)=>s+p[1],0)/g.length]:c});kp=0;kdraw("<b>Step 2:</b> each large shape moves to the middle of its group. Now some customers may be nearer to a different one.")}}
+$("kmN").addEventListener("click",knext);$("kmX").addEventListener("click",kinit);$("kmK").addEventListener("input",kinit);
+
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const FL=["Fair","A leak"];
+cases("lk",[["Predict a house price. Feature: size of the garden.",FL,0,"You know it before the sale."],["Predict whether a patient has an infection. Feature: \"was given antibiotics\".",FL,1,"The doctor prescribed them because of the infection. You wouldn't know this when the patient walks in."],["Predict late deliveries. Feature: the weather forecast that morning.",FL,0,"It's known in time. The <b>actual</b> weather that afternoon would be a leak."],["Spot photos of wolves. All the wolf photos have snow in them.",FL,1,"The model may only be learning \"snow\". A dog in winter becomes a wolf. The clue is in the pictures, but it isn't the thing you wanted."],["The same customer's records are in both the training and test sets.",FL,1,"The model has already met this person, so the test isn't new. Keep each person in one pile only."]],"Case","");
+
+/* spam scores: [score, really spam] */
+const EM=[[4,0],[8,0],[11,0],[14,0],[17,0],[21,0],[24,0],[28,0],[33,0],[38,0],[44,0],[52,0],[58,0],[71,0],[27,1],[36,1],[47,1],[56,1],[62,1],[68,1],[74,1],[79,1],[83,1],[88,1],[91,1],[96,1]];
+function conf(){const t=+$("cfR").value,c=(f,s)=>EM.filter(e=>(e[0]>=t)==f&&e[1]==s).length,tp=c(true,1),fp=c(true,0),fn=c(false,1),tn=c(false,0),P=tp+fp?tp/(tp+fp):0,R=tp/(tp+fn),F=P+R?2*P*R/(P+R):0,pc=v=>Math.round(v*100)+"%";$("cfV").textContent=t;$("cfD").innerHTML=EM.map(([s,y])=>y?`<path d="M${10+s*3.2} ${28}l8 14h-16Z" fill="var(--bad)" stroke="currentColor"/>`:`<circle cx="${10+s*3.2}" cy="78" r="7" fill="var(--g)" stroke="currentColor"/>`).join("")+`<path d="M${10+t*3.2} 6V98" stroke="var(--blue)" stroke-width="3"/><text x="10" y="18" font-size="13" fill="currentColor">spam (triangles)</text><text x="10" y="114" font-size="13" fill="currentColor">real email (circles)</text>`;$("cfD").setAttribute("aria-label",`${tp} spam caught, ${fn} missed, ${fp} false alarms`);$("cfT").innerHTML=[["y",tp,"Caught: spam, called spam"],["",fn,"Missed: spam in your inbox"],["",fp,"False alarm: real email binned"],["y",tn,"Correctly left alone"]].map(r=>`<div class="${r[0]}"><b>${r[1]}</b>${r[2]}</div>`).join("");$("cfN").innerHTML=[["Precision",P],["Recall",R],["F1",F],["Accuracy",(tp+tn)/EM.length]].map(r=>`<div><b>${r[0]=="Precision"&&!(tp+fp)?"none":pc(r[1])}</b>${r[0]}</div>`).join("");$("cfM").innerHTML=t<30?"A low line catches everything, but real emails end up in the bin.":t>70?"A high line never bins a real email, but a lot of spam gets through.":"This is a compromise. Which mistake would annoy you more?"}$("cfR").addEventListener("input",conf);
+
+function trap(){const n=+$("trR").value,a=(1000-n)/10;$("trV").textContent=n;$("trM").innerHTML=`Its accuracy is <b>${a}%</b>. It finds <b>none</b> of the ${n} ill ${n==1?"person":"people"}. `+(a>=95?"It sounds excellent, and it's worthless.":a>70?"It still sounds decent.":"When the two groups are of similar size, accuracy starts to mean something.")}$("trR").addEventListener("input",trap);
+
+/* drift: a made-up but typical shape */
+const dq=(m,r)=>{const a=r?m%3:m;return 92-a*1.5-a*a*.13};
+function drift(){const m=+$("dfR").value,r=$("dfC").checked,X=k=>48+k*23,Y=v=>180-(v-50)*3.2;$("dfV").textContent=m;let p="";for(let k=0;k<=12;k++){if(r&&k&&k%3==0)p+=`L${X(k)} ${Y(92-4.5-1.17)}`;p+=(k?"L":"M")+X(k)+" "+Y(dq(k,r))}$("dfD").innerHTML=`<path d="M48 20V180H330" fill="none" stroke="currentColor" stroke-width="2"/><text x="42" y="${Y(100)+5}" font-size="13" text-anchor="end">100%</text><text x="42" y="184" font-size="13" text-anchor="end">50%</text><text x="188" y="203" font-size="14" text-anchor="middle">months</text><path d="${p}" fill="none" stroke="var(--blue)" stroke-width="4"/><circle cx="${X(m)}" cy="${Y(dq(m,r))}" r="8" fill="var(--hi)" stroke="currentColor" stroke-width="2"/>`;const v=Math.round(dq(m,r));$("dfD").setAttribute("aria-label",`${v}% right after ${m} months`);$("dfM").innerHTML=`Right <b>${v}%</b> of the time. `+(r?"Fresh data brings it back up. Check each new version before you switch to it.":m<3?"All is well, so people stop checking.":m<8?"Nothing crashes, and no error appears. It just gets quietly worse.":"Customers complained before anyone looked. That's why teams measure models after launch too.")}["dfR","dfC"].forEach(i=>$(i).addEventListener("input",drift));
+SITE.boot(()=>{greset();fdraw();kinit();conf();trap();drift()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

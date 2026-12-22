@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distributed systems</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how many computers act as one. You guess whether a silent server is dead, cut a network in two, hold a vote among servers, see why clocks can't be trusted, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}.panel svg [role=button]{cursor:pointer}.panel svg [role=button]:focus-visible .rim{stroke:var(--blue);stroke-width:4}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.lg td,.lg th{font-size:15px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="building">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Distributed systems</h1>
+<p>When you open a big website, you aren't using one computer. Hundreds or thousands may take part, and from outside they look like one.</p>
+<p>That's a <a class="term" href="#words" data-g="ds">distributed system</a>. It can serve far more people, and it keeps going when a machine dies. But it brings problems that a single computer never has. This lesson is about those problems, and the clever answers to them.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#why">Why it's hard</a><a href="#dead">Dead, or just slow?</a><a href="#once">Did it arrive?</a><a href="#cap">When the network splits</a><a href="#vote">Agreeing by vote</a><a href="#clock">Which came first?</a><a href="#guard">Staying up</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="why"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Three things that go wrong</h2>
+<div class="cards" style="margin-top:0">
+<div class="card"><h3>Messages get lost</h3><p>Computers can only talk by sending messages. A message can be late, lost, or arrive twice.</p></div>
+<div class="card"><h3>Part of it breaks</h3><p>One computer either works or it doesn't. With a thousand, something is nearly always broken, while the rest carries on.</p></div>
+<div class="card"><h3>There's no shared "now"</h3><p>Each computer has its own clock, and they never agree exactly. So "which came first?" is a hard question.</p></div>
+</div>
+<p style="margin-top:18px">Think of friends planning a trip by post. No phones, some letters go missing, and nobody knows whether silence means "no", "not yet" or "never got it".</p>
+</div></section>
+
+<section class="band" id="dead"><div class="in">
+<h2>Dead, or just slow?</h2>
+<div class="two">
+<div>
+<p>You send a request and hear nothing. Is the other computer broken, or only busy? <b>From outside, you can't tell.</b> All you can do is choose how long to wait. That's a <a class="term" href="#words" data-g="timeout">timeout</a>.</p>
+<p>Ten requests were sent. Nine servers are fine, though some are slow. One is dead. Choose your timeout.</p>
+<div class="ctl"><label>Give up after <span id="toV"></span><input type="range" id="toR" min="1" max="40" value="5"></label></div>
+<p class="msg" id="toM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="toD" viewBox="0 0 340 270" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="once"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Did it arrive? How many times?</h2>
+<div class="two">
+<div>
+<p>A shop asks a payment system to charge you £20. No answer comes back. Should it ask again? Choose a plan, then choose what goes wrong.</p>
+<p style="margin-bottom:6px"><b>The plan</b></p><div class="row" id="onP"></div>
+<p style="margin:14px 0 6px"><b>What goes wrong</b></p><div class="row" id="onF"></div>
+<p class="msg" id="onM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="onD" viewBox="0 0 340 250" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">These plans have names: <b>at most once</b>, <b>at least once</b>, and at least once with repeats ignored, which has the effect of <b>exactly once</b>. An action that's safe to repeat is called <a class="term" href="#words" data-g="idem">idempotent</a>.</p>
+</div></section>
+
+<section class="band" id="cap"><div class="in">
+<h2>When the network splits: pick one</h2>
+<div class="two">
+<div>
+<p>A cinema has two servers, in Leeds and York. Each keeps a copy of "seats left", and they tell each other about every sale. <b>One seat is left.</b> Now a digger cuts the cable between them.</p>
+<p style="margin-bottom:6px"><b>Your rule</b></p><div class="row" id="cpR"></div>
+<div class="row" style="margin-top:14px"><button type="button" id="cpC"></button><button type="button" id="cpL">Buy in Leeds</button><button type="button" id="cpY">Buy in York</button><button type="button" id="cpX">Start again</button></div>
+<p class="msg" id="cpM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="cpD" viewBox="0 0 340 200" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">This is the <a class="term" href="#words" data-g="cap">CAP theorem</a>. While the network is split, a system can either stay <b>consistent</b> (everyone sees the same truth) or stay <b>available</b> (everyone gets an answer). It can't promise both. When the network is fine, you can have both.</p>
+<table class="stack"><thead><tr><th>Usually better to be correct</th><th>Usually better to answer</th></tr></thead><tbody>
+<tr><td>Bank transfers</td><td>Likes on a post</td></tr><tr><td>The last seat on a plane</td><td>Products in your basket</td></tr><tr><td>Who is allowed to log in</td><td>The number of people watching</td></tr></tbody></table>
+<p style="margin-top:14px">Many systems choose to answer, then fix the differences later. For a moment, two people may see different things. That's <a class="term" href="#words" data-g="event">eventual consistency</a>.</p>
+</div></section>
+
+<section class="band pale" id="vote"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Agreeing by vote</h2>
+<div class="two">
+<div>
+<p>Five servers keep the same list. How can they agree, when any of them may fail? They pick a <a class="term" href="#words" data-g="leader">leader</a>. The leader sends out each change, and the change counts only when <b>more than half</b> have stored it. This is called <a class="term" href="#words" data-g="cons">consensus</a>.</p>
+<p>Tap a server to switch it off or on. Then try to save something.</p>
+<div class="row"><button type="button" class="primary" id="vtW">Save a change</button><button type="button" id="vtS"></button><button type="button" id="vtX">Start again</button></div>
+<p class="msg" id="vtM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="vtD" viewBox="0 0 340 250" role="group" aria-label="Five servers"></svg></div>
+</div>
+<p style="margin-top:16px"><b>Why more than half?</b> Any two groups that are each more than half must share at least one member. So two sides of a split can never both decide, and a new leader's voters always include someone who knows the latest change. It's also why these groups usually have 3, 5 or 7 members: 4 can lose only one, the same as 3.</p>
+</div></section>
+
+<section class="band" id="clock"><div class="in">
+<h2>Which came first?</h2>
+<div class="two">
+<div>
+<p>Ann asks a question, and Bob answers. Bob's phone clock is two minutes slow. Sort by the time on each message, and something silly happens.</p>
+<div id="ckS"></div>
+</div>
+<div class="panel"><table class="lg" style="margin:0"><thead><tr><th>Order shown</th><th>Message</th><th id="ckH">Phone time</th></tr></thead><tbody id="ckT"></tbody></table></div>
+</div>
+<p style="margin-top:16px">Leslie Lamport described this kind of counter, a <a class="term" href="#words" data-g="lamp">logical clock</a>, in 1978. It doesn't tell you the time. It tells you what could have caused what, and that's often what matters.</p>
+</div></section>
+
+<section class="band pale" id="guard"><div class="in">
+<h2>How big systems stay up</h2>
+<div class="two">
+<div>
+<p>When one service is struggling, thousands of retries can finish it off, and then its neighbours fall too. A <a class="term" href="#words" data-g="breaker">circuit breaker</a> stops that, like the one in your home's fuse box.</p>
+<div id="brS"></div>
+</div>
+<div class="panel"><svg id="brD" viewBox="0 0 340 190" role="img"></svg></div>
+</div>
+<div class="cards" style="margin-top:20px">
+<div class="card"><h3>API gateway</h3><p>One front door for many services. It checks who you are, limits how often you may ask, and sends each request to the right place.</p></div>
+<div class="card"><h3>Wait longer each time</h3><p>Retry after 1 second, then 2, then 4, plus a little random time. Without the random part, everyone comes back at the same moment.</p></div>
+<div class="card"><h3>Announce, don't command</h3><p>"An order was placed" goes into a shared log. Stock, email and delivery each react when they're ready. The How apps talk to each other lesson shows this with Kafka.</p></div>
+</div>
+<div class="note" style="margin-top:20px"><b>The most useful advice:</b> don't build a distributed system until you need one. One good computer with a backup is far simpler, and it's enough for a surprising number of businesses.</div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://www.cs.princeton.edu/courses/archive/spring22/cos418/papers/raft.pdf">Ongaro and Ousterhout, Raft</a>; <a href="https://dspace.mit.edu/handle/1721.1/79112">Gilbert and Lynch, Perspectives on the CAP Theorem</a>. The voting demo is simplified: real systems wait a short, random time before electing a new leader.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"distributed-systems.html",
+gl:[
+["ds","Distributed system","Many computers that work together and look like one.","An orchestra that sounds like one instrument.","A search engine, a bank, online games"],
+["timeout","Timeout","How long you wait before giving up.","Leaving the café when a friend is 30 minutes late.","Give up after 2 seconds"],
+["idem","Idempotent","Safe to do more than once, because repeats change nothing.","Pressing a lift button five times.","\"Charge order 142\" with the same id"],
+["cap","CAP theorem","When a network splits, you must choose between correct answers and always answering.","Two shop assistants with one last mug and no phone.","Refuse the sale, or risk selling it twice"],
+["event","Eventual consistency","Copies may differ for a moment, but they end up the same.","News spreading through a village.","A like count that catches up"],
+["cons","Consensus","A way for several computers to agree on one answer, even if some fail.","A committee that needs more than half the votes.","Raft, Paxos"],
+["leader","Leader","The server that's in charge of ordering changes for now.","The person who chairs the meeting.","If it dies, the others elect a new one"],
+["lamp","Logical clock","A counter that keeps track of order, not time.","Page numbers in a shared notebook.","The reply's number is always higher than the question's"],
+["breaker","Circuit breaker","A guard that stops calling a service while it's failing.","The switch that trips in your fuse box.","Show \"reviews unavailable\" instead of waiting"]
+],
+quiz:[
+["A server doesn't answer. What do you know for certain?",["It's dead","Only that you haven't had an answer yet","The cable is cut","It refused you"],1,"Slow, dead and cut off all look the same from outside."],
+["What happens if a timeout is too short?",["Nothing","You give up on servers that are only slow","The network speeds up","Messages arrive twice as fast"],1,"Then you may send even more requests to a busy system."],
+["Why give each payment request its own id?",["It looks official","A repeat can be spotted and ignored","It hides the amount","The law requires it"],1,"Then it's safe to ask again."],
+["The network splits. What does CAP say?",["Everything stops","You must choose between being consistent and being available","The faster side wins","Data is always lost"],1,"You can't promise both during the split."],
+["Five servers vote. How many must agree?",["2","3","4","5"],1,"More than half of 5 is 3."],
+["How many of five servers can fail before voting stops?",["1","2","3","4"],1,"Three must remain."],
+["Why not use 4 servers instead of 3?",["Four is unlucky","You still can lose only one, because 3 of the 4 must agree","Four is too slow to start","You can't have even numbers"],1,"You pay for another machine and gain no extra safety."],
+["Two copies differ for a second, then match. What is that called?",["Eventual consistency","A crash","Consensus","A timeout"],0,"It's fine for likes, and not for the last seat on a plane."],
+["Why not simply sort messages by phone time?",["Phones have no clocks","Clocks on different devices disagree","It takes too long","Time zones are secret"],1,"A reply could appear before its question."],
+["What does a circuit breaker do?",["Repairs the service","Stops calling a failing service for a while","Cuts the power","Deletes the queue"],1,"It gives the service room to recover, and you get a quick answer."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* taps and the Enter or Space key on parts of a drawing; keeps the focus after a redraw */
+const tap=(id,fn)=>{const go=(e,k)=>{const g=e.target.closest("[data-n]");if(!g)return;if(k)e.preventDefault();const n=g.dataset.n;fn(n);if(k){const t=$(id).querySelector(`[data-n="${n}"]`);t&&t.focus()}};$(id).addEventListener("click",e=>go(e));$(id).addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" ")go(e,1)})};
+const box=(x,y,w,h,t,f="var(--card)",o="")=>`<rect class="rim" x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${f}" stroke="currentColor" stroke-width="2" ${o}/><text x="${x+w/2}" y="${y+h/2+5}" font-size="15" text-anchor="middle" ${f=="var(--hi)"?'style="fill:#15161c"':""}>${t}</text>`;
+
+/* timeout: how long ten servers take, in seconds */
+const RT=[.1,.2,.2,.3,.4,.6,.9,1.5,2.8,Infinity];
+function tmo(){const t=$("toR").value/10,wrong=RT.filter(r=>r>t&&r<Infinity).length;$("toV").textContent=t.toFixed(1)+" seconds";$("toD").innerHTML=RT.map((r,i)=>{const y=10+i*22,w=Math.min(r,4)*70,ok=r<=t;return`<rect x="10" y="${y}" width="${w}" height="14" rx="4" fill="${r==Infinity?"var(--bad)":ok?"var(--g)":"var(--hi)"}" stroke="currentColor"/>`}).join("")+`<path d="M${10+t*70} 4V234" stroke="var(--blue)" stroke-width="3"/><text x="10" y="258" font-size="14">0 s</text><text x="290" y="258" font-size="14" text-anchor="middle">4 s</text>`;$("toD").setAttribute("aria-label",`${wrong} slow servers and 1 dead server are past the timeout`);
+ $("toM").innerHTML=(wrong?`<span class="no">${wrong} healthy ${wrong==1?"server was":"servers were"} given up on</span>, though ${wrong==1?"it was":"they were"} only slow (yellow). `:'<span class="ok">No healthy server was given up on.</span> ')+`You waited ${t.toFixed(1)} seconds before giving up on the dead one (red). `+(wrong>2?"Too impatient.":t>=3?"Safe, but users hate waiting.":"There's no perfect value. Teams measure real response times and choose.")}
+$("toR").addEventListener("input",tmo);
+
+/* delivery */
+let pl=0,fl=0;const PL=["Ask once","Keep asking","Keep asking, with an id"],FL=["Nothing","The request is lost","The answer is lost"];
+function once(){on("onP",pl);on("onF",fl);const L=[["£20, please",1,fl!=1]];if(fl!=1)L.push(["Done",0,fl!=2]);const again=pl&&fl;if(again){L.push(["£20, please"+(pl==2?" (same id)":""),1,true]);L.push([pl==2&&fl==2?"Already done":"Done",0,true])}
+ const n=(fl!=1?1:0)+(again&&!(pl==2&&fl==2)?1:0);$("onD").innerHTML=box(6,8,86,38,"Shop","var(--g)")+box(236,8,98,38,"Payments","var(--g)")+`<path d="M49 46V240M285 46V240" stroke="currentColor" stroke-dasharray="4 5"/>`+L.map(([t,r,ok],i)=>{const y=76+i*44,a=r?55:279,b=ok?(r?279:55):(r?185:149);return`<path d="M${a} ${y}H${b}" stroke="${ok?"currentColor":"var(--bad)"}" stroke-width="2.5"/>`+(ok?`<path d="M${b-(r?9:-9)} ${y-6}L${b} ${y}L${b-(r?9:-9)} ${y+6}" fill="none" stroke="currentColor" stroke-width="2.5"/>`:`<path d="M${b-7} ${y-7}L${b+7} ${y+7}M${b+7} ${y-7}L${b-7} ${y+7}" stroke="var(--bad)" stroke-width="3"/>`)+`<text x="167" y="${y-8}" font-size="14" text-anchor="middle">${t}${ok?"":" (lost)"}</text>`}).join("");
+ $("onD").setAttribute("aria-label",`Charged ${n} times`);$("onM").innerHTML=(n==1?'<span class="ok">Charged once.</span> ':`<span class="no">Charged ${n==0?"zero times":"twice"}.</span> `)+(n==2?"The payment worked the first time, but the shop didn't know. This is a real and famous kind of bug.":n==0?"The money never moved, and nobody noticed.":fl==0?"When nothing goes wrong, every plan works. That's why these bugs hide in testing.":pl==0?"It worked, but the shop never heard back. It doesn't know whether to send your parcel.":fl==1?"The second try got through.":"The payment system had seen this id before, so it didn't charge again. It only repeated the answer.")}
+btns("onP",PL,i=>{pl=i;once()});btns("onF",FL,i=>{fl=i;once()});
+
+/* CAP */
+let cp;function creset(){cp={cut:true,s:[1,1],sold:0,rule:cp?cp.rule:0,msg:"The cable is cut. Both servers still think there's 1 seat."};cdraw()}
+function cdraw(){on("cpR",cp.rule);$("cpC").textContent=cp.cut?"Repair the cable":"Cut the cable";const S=(x,n,i)=>`<rect x="${x}" y="30" width="112" height="96" rx="12" fill="var(--g)" stroke="currentColor" stroke-width="2"/><text x="${x+56}" y="56" font-size="16" text-anchor="middle">${n}</text><text x="${x+56}" y="94" font-size="30" text-anchor="middle">${cp.s[i]}</text><text x="${x+56}" y="114" font-size="14" text-anchor="middle">seats left</text>`;$("cpD").innerHTML=S(8,"Leeds",0)+S(220,"York",1)+(cp.cut?`<path d="M120 78H150M190 78H220" stroke="currentColor" stroke-width="3"/><path d="M160 66L180 90M180 66L160 90" stroke="var(--bad)" stroke-width="4"/>`:`<path d="M120 78H220" stroke="currentColor" stroke-width="3"/>`)+`<text x="170" y="166" font-size="16" text-anchor="middle">Tickets sold: ${cp.sold}. Real seats: 1.</text>`;$("cpD").setAttribute("aria-label",`Leeds shows ${cp.s[0]}, York shows ${cp.s[1]}, sold ${cp.sold}`);$("cpM").innerHTML=cp.msg}
+function buy(i){const n=["Leeds","York"][i];if(cp.cut&&cp.rule==0)cp.msg=`${n} says <b>"Sorry, please try later."</b> It can't check with the other server, so it refuses. Nobody gets a wrong answer, but a customer went away, and the seat is still empty.`;else if(!cp.s[i])cp.msg=`${n} says "Sold out."`;else{cp.s[i]--;cp.sold++;if(!cp.cut)cp.s[1-i]=cp.s[i];cp.msg=cp.sold>1?`<span class="no">Two people have the same seat.</span> Each server gave an answer straight away, and one of the answers was wrong. Now someone has to say sorry.`:`${n} sold the seat.`+(cp.cut?" The other server doesn't know. Try buying there too.":" The other server heard about it at once.")}cdraw()}
+btns("cpR",["Refuse if unsure","Always answer"],i=>{cp.rule=i;creset()});$("cpL").addEventListener("click",()=>buy(0));$("cpY").addEventListener("click",()=>buy(1));$("cpX").addEventListener("click",creset);
+$("cpC").addEventListener("click",()=>{cp.cut=!cp.cut;if(!cp.cut){const m=Math.min(...cp.s);cp.s=[m,m];cp.msg="The cable works again, so the servers compare notes. Both now show "+m+"."+(cp.sold>1?" But two tickets exist, and only a person or a rule can sort that out.":"")}else cp.msg="The cable is cut again.";cdraw()});
+
+/* voting: a server is up or down, and the network may be split into 0-1 and 2-3-4 */
+const VP=[[62,62],[62,176],[190,40],[280,120],[190,205]];let v;function vreset(){v={up:[1,1,1,1,1],split:0,lead:0,term:1,n:[0,0,0,0,0],msg:"All five are working. Server 1 is the leader."};vdraw()}
+const side=()=>v.split?[[0,1],[2,3,4]]:[[0,1,2,3,4]],live=()=>side().map(g=>g.filter(i=>v.up[i])).find(g=>g.length>2);
+function elect(){const g=live();if(!g){v.lead=-1;return""}if(g.includes(v.lead)){g.forEach(i=>v.n[i]=Math.max(...g.map(k=>v.n[k])));return""}const top=Math.max(...g.map(i=>v.n[i]));v.lead=g.find(i=>v.n[i]==top);v.term++;g.forEach(i=>v.n[i]=top);return` They vote, and server ${v.lead+1} becomes the leader. This is election number ${v.term}.`}
+function vdraw(){$("vtS").textContent=v.split?"Join the network again":"Split the network";$("vtD").innerHTML=(v.split?`<path d="M124 6V244" stroke="var(--bad)" stroke-width="4" stroke-dasharray="9 7"/>`:"")+VP.map(([x,y],i)=>{const l=i==v.lead&&v.up[i];return`<g role="button" tabindex="0" data-n="${i}" aria-pressed="${!!v.up[i]}" aria-label="Server ${i+1}, ${v.up[i]?"on":"off"}${l?", leader":""}, ${v.n[i]} changes"><rect class="rim" x="${x-46}" y="${y-30}" width="92" height="60" rx="10" fill="${v.up[i]?l?"var(--hi)":"var(--g)":"var(--pale)"}" stroke="currentColor" stroke-width="2" ${v.up[i]?"":'stroke-dasharray="5 5"'}/><text x="${x}" y="${y-6}" font-size="15" text-anchor="middle" ${l?'style="fill:#15161c"':""}>${l?"Leader":v.up[i]?"Server":"Off"} ${i+1}</text><text x="${x}" y="${y+15}" font-size="14" text-anchor="middle" ${l?'style="fill:#15161c"':""}>${v.n[i]} saved</text></g>`}).join("");$("vtM").innerHTML=v.msg}
+const NOPE="No group has 3 working servers, so <b>nobody can lead</b>. Saving stops until more come back. Nothing that was already agreed is lost.";
+tap("vtD",n=>{n=+n;const was=v.lead;v.up[n]^=1;const e=elect();v.msg=v.lead<0?NOPE:`Server ${n+1} is ${v.up[n]?"back, and catches up on what it missed":"off"}.`+(e||(n!=was?" The leader carries on.":""));vdraw()});
+$("vtS").addEventListener("click",()=>{v.split^=1;const e=elect();v.msg=v.lead<0?NOPE:v.split?`The network is cut into 2 and 3. Only the side with 3 can decide anything.${e}`:`Everyone can talk again. The ones that missed something copy it from the leader.${e}`;vdraw()});
+$("vtW").addEventListener("click",()=>{if(v.lead<0)v.msg=`<span class="no">Refused.</span> ${NOPE}`;else{const g=live();g.forEach(i=>v.n[i]++);v.msg=`<span class="ok">Saved.</span> The leader asked everyone, and ${g.length} of 5 stored it. That's more than half, so it counts.`}vdraw()});$("vtX").addEventListener("click",vreset);
+
+/* clocks */
+const CK=[["By phone time",[["Bob: Yes, at eight!","14:01"],["Ann: Dinner tonight?","14:02"]],"By phone time, Bob answers <b>before</b> Ann asks. Bob really replied at 14:03, but the phone said 14:01."],["By phone time",[["Bob: Yes, at eight!","14:01"],["Ann: Dinner tonight?","14:02"]],"Could we set the clocks better? Phones do check the time over the network, but small errors always remain, and big systems handle thousands of events in each millisecond."],["Counter",[["Ann: Dinner tonight?","1"]],"So use a <b>counter</b> instead. Ann's phone adds 1 and stamps the message: 1."],["Counter",[["Ann: Dinner tonight?","1"],["Bob: Yes, at eight!","2"]],"Bob's phone receives a 1. The rule is: take the larger of the two counters, then add 1. So the reply is stamped 2. <b>A reply always gets a higher number than its question.</b>"],["Counter",[["Ann: Dinner tonight?","1"],["Bob: Yes, at eight!","2"],["Cal: Who's at the door?","2"]],"Cal writes without seeing Bob's reply, and also gets a 2. Neither one caused the other, so the order between them doesn't matter. The app picks a fixed rule, such as A to Z by name, so that everyone sees the same list."]];
+stepper("ckS",CK.map(c=>({t:c[2]})),(s,i)=>{$("ckH").textContent=i<2?"Phone time":"Counter";$("ckT").innerHTML=CK[i][1].map((r,k)=>`<tr><td>${k+1}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")});
+
+/* circuit breaker */
+const BR=[["Closed",1,1,"<b>Closed.</b> The word comes from electricity: the circuit is complete, so requests flow. The shop page asks the reviews service, and it answers."],["Closed",1,0,"The reviews service starts failing. Each request waits 5 seconds, then gives up. Pages become slow, and waiting requests pile up."],["Open",0,0,"<b>Open.</b> After 5 failures in a row, the breaker trips. Requests are turned back at once. The shop page loads quickly and says \"Reviews aren't available right now\"."],["Half open",.5,1,"<b>Half open.</b> After 30 seconds, it lets one request through as a test."],["Closed",1,1,"The test worked, so the breaker closes and everything flows again. If it had failed, the breaker would have opened for another 30 seconds."]];
+stepper("brS",BR.map(b=>({t:b[3]})),(s,i)=>{const b=BR[i];$("brD").innerHTML=box(6,56,86,56,"Shop","var(--g)")+box(248,56,86,56,"Reviews",b[2]?"var(--g)":"var(--pale)",b[2]?"":'stroke-dasharray="5 5"')+`<path d="M92 84H140M200 84H248" stroke="currentColor" stroke-width="4"/><circle cx="140" cy="84" r="6" fill="currentColor"/><circle cx="200" cy="84" r="6" fill="currentColor"/><path d="M140 84L${b[1]==1?200:b[1]?196:184} ${b[1]==1?84:b[1]?66:42}" stroke="${b[1]?"currentColor":"var(--bad)"}" stroke-width="6"/><text x="170" y="150" font-size="17" text-anchor="middle">${b[0]}</text>`+(b[2]?"":`<text x="291" y="136" font-size="14" text-anchor="middle">failing</text>`);$("brD").setAttribute("aria-label","Circuit breaker "+b[0])});
+SITE.boot(()=>{tmo();once();creset();vreset()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>
