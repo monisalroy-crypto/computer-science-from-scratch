@@ -44,7 +44,7 @@
 <div class="scroll"><table class="tbl" id="heroTbl"></table></div>
 </div>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#why">Why not a spreadsheet</a><a href="#tables">Tables and keys</a><a href="#sql">SQL builder</a><a href="#groupby">Totals</a><a href="#change">Changing data</a><a href="#join">Joins</a><a href="#index">Indexes</a><a href="#tx">Transactions</a><a href="#nosql">NoSQL</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#why">Why not a spreadsheet</a><a href="#tables">Tables and keys</a><a href="#sql">SQL builder</a><a href="#groupby">Totals</a><a href="#change">Changing data</a><a href="#join">Joins</a><a href="#index">Indexes</a><a href="#tx">Transactions</a><a href="#families">DDL, DML and more</a><a href="#nosql">NoSQL</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
 <main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
@@ -199,7 +199,39 @@
 </div>
 </div></section>
 
-<section class="band pale" id="nosql"><div class="in">
+<section class="band pale" id="families"><div class="in">
+<h2>Five families of SQL commands</h2>
+<p>People at work talk about "DDL" and "DML". You never type these letters. They're names for groups of commands, sorted by the job they do. Think of a library:</p>
+<table class="stack"><thead><tr><th>Family</th><th>In the library</th><th>Main commands</th><th>Where you use it</th></tr></thead><tbody>
+<tr><td><a class="term" href="#words" data-g="ddl">DDL</a>, data <b>definition</b></td><td>Build, change or remove the shelves</td><td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code></td><td><a href="database-design.html">Database design</a></td></tr>
+<tr><td><a class="term" href="#words" data-g="dml">DML</a>, data <b>manipulation</b></td><td>Put books on the shelves, swap them, take them away</td><td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td><td><a href="#change">Changing data</a>, above</td></tr>
+<tr><td><a class="term" href="#words" data-g="dql">DQL</a>, data <b>query</b></td><td>Ask the librarian a question</td><td><code>SELECT</code></td><td><a href="advanced-sql.html">Advanced SQL</a></td></tr>
+<tr><td><a class="term" href="#words" data-g="dcl">DCL</a>, data <b>control</b></td><td>Decide who gets a key</td><td><code>GRANT</code>, <code>REVOKE</code></td><td><a href="who-can-do-what.html">Who can do what</a></td></tr>
+<tr><td><a class="term" href="#words" data-g="tcl">TCL</a>, <b>transaction</b> control</td><td>Say "keep it" or "put it all back"</td><td><code>BEGIN</code>, <code>COMMIT</code>, <code>ROLLBACK</code></td><td><a href="databases-at-scale.html">Databases at scale</a></td></tr>
+</tbody></table>
+<h3 style="margin-top:28px">Try one command from each family</h3>
+<p>Start with CREATE TABLE. Then add some people, let Sam read the table, and see what you can undo.</p>
+<div class="two">
+<div>
+<div id="fmB"></div>
+<div class="row" id="fmK" style="margin-top:14px"></div>
+</div>
+<div class="panel">
+<div id="fmT"></div>
+<p class="msg" id="fmM" role="status"></p>
+<pre id="fmL" style="font-size:14px" aria-label="Commands so far"></pre>
+<button type="button" id="fmR">Start over</button>
+</div>
+</div>
+<div class="cards" style="margin-top:24px">
+<div class="card"><h3>DELETE, TRUNCATE or DROP?</h3><p><code>DELETE</code> removes the rows you choose. <code>TRUNCATE</code> empties the whole table at once, and keeps the empty table. <code>DROP</code> removes the table itself.</p></div>
+<div class="card"><h3>Can you undo DDL?</h3><p>It depends on the database. In PostgreSQL, <code>ROLLBACK</code> also undoes most DDL. In MySQL and Oracle, a DDL command saves everything before it, and there's no way back. So check before you run it.</p></div>
+<div class="card"><h3>Not everyone sorts them the same way</h3><p>Many books and databases count <code>SELECT</code> as DML, and don't use the name DQL. Oracle lists <code>GRANT</code> and <code>REVOKE</code> under DDL. The commands are the same. Only the labels differ.</p></div>
+<div class="card"><h3>At work</h3><p>An app's own account often gets only DML and SELECT. It doesn't need to drop tables, so it isn't allowed to. That way, a bug or an attacker can do less harm. See <a href="secure-code.html">Writing secure code</a>.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="nosql"><div class="in">
 <h2>SQL versus NoSQL</h2>
 <div class="two">
 <div>
@@ -225,7 +257,7 @@
 </div>
 </div></section>
 
-<section class="band" id="deeper"><div class="in">
+<section class="band pale" id="deeper"><div class="in">
 <span class="lv">Advanced: how it's built</span>
 <h2>How a database keeps its promises</h2>
 <p>Before it changes the real data, a database writes the plan into a <b>log</b> on the disk. If the power fails halfway, it reads the log when it starts again. It finishes what was agreed, and undoes what wasn't. That's how "all or nothing" survives a crash.</p>
@@ -239,13 +271,14 @@
 <p style="margin-top:16px">Go further with <a href="database-design.html">Database design</a>, <a href="advanced-sql.html">Advanced SQL</a> and <a href="databases-at-scale.html">Databases at scale</a>.</p>
 </div></section>
 
-<section class="band pale" id="quiz-sec"><div class="in">
+<section class="band" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
-<p>Facts last checked: <b>December 2026</b>. This lesson teaches common textbook ideas, so it has no single source to list.</p>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Oracle counts SELECT as DML, and GRANT, REVOKE and TRUNCATE as DDL, and saves everything before and after each DDL command.<span><a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Types-of-SQL-Statements.html">Types of SQL Statements</a>, Oracle Database documentation.</span></li><li>In MySQL, commands such as ALTER TABLE, DROP TABLE and GRANT end the open transaction and save it.<span><a href="https://dev.mysql.com/doc/refman/8.4/en/implicit-commit.html">Statements That Cause an Implicit Commit</a>, MySQL documentation.</span></li><li>MySQL doesn&#x27;t take rights away when a table is dropped.<span><a href="https://dev.mysql.com/doc/refman/8.4/en/drop-table.html">DROP TABLE Statement</a>, MySQL documentation.</span></li><li>In PostgreSQL, most DDL can be undone.<span><a href="https://wiki.postgresql.org/wiki/Transactional_DDL_in_PostgreSQL:_A_Competitive_Analysis">Transactional DDL in PostgreSQL: A Competitive Analysis</a>, PostgreSQL wiki.</span></li><li>TRUNCATE empties a table faster than DELETE, and PostgreSQL can undo it.<span><a href="https://www.postgresql.org/docs/current/sql-truncate.html">TRUNCATE</a>, PostgreSQL documentation.</span></li><li>The five families, with their commands.<span><a href="https://packtpub.com/en-gb/product/the-sql-workshop-9781838642358/chapter/1-sql-basics-1/section/an-overview-of-basic-sql-commands-ch01lvl1sec04">The SQL Workshop, chapter 1</a>, Packt.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>
@@ -268,6 +301,11 @@ gl:[
  ["join","Join","Combining rows from two tables where a column matches.","Matching order slips to customer cards by account number.","orders JOIN customers"],
  ["index","Index","An extra sorted structure that lets the database find rows without checking them all.","The index at the back of a book.","An index on the email column."],
  ["tx","Transaction","A group of steps that either all succeed or all get undone.","A handshake deal: both hand over, or neither does.","A bank transfer."],
+ ["ddl","DDL","Data Definition Language: the SQL commands that make, change or remove tables.","Building, changing or removing shelves.","CREATE TABLE, ALTER TABLE, DROP TABLE, TRUNCATE"],
+ ["dml","DML","Data Manipulation Language: the SQL commands that change the rows. Many books count SELECT here, too.","Putting books on the shelves and taking them away.","INSERT, UPDATE, DELETE"],
+ ["dql","DQL","Data Query Language: a name that some people use for asking questions with SELECT.","Asking the librarian.","SELECT name FROM customers"],
+ ["dcl","DCL","Data Control Language: the SQL commands that give rights and take them away.","Handing out keys, and taking them back.","GRANT, REVOKE"],
+ ["tcl","TCL","Transaction Control Language: the SQL commands that start, keep or undo a group of changes.","\"Keep it\" or \"put it all back\".","BEGIN, COMMIT, ROLLBACK"],
  ["nosql","NoSQL","Databases that don't use relational tables, such as document, key-value or graph stores.","Keeping each customer's whole file in one folder.","MongoDB, Redis, Neo4j."]
 ],
 quiz:[
@@ -279,6 +317,9 @@ quiz:[
 ["What does a JOIN do?",["Combines rows from two tables where a column matches","Joins two databases into one forever","Adds a new column","Sorts a table"],0,"Each order is matched to its customer by ID."],
 ["Why add an index?",["To make searches on that column much faster","To make the table prettier","To delete duplicates","To encrypt data"],0,"Like a book's index. It costs some space and slows writes a little."],
 ["A transfer crashes halfway inside a transaction. What happens?",["Half the money moves","Everything is rolled back, as if it never started","The database is deleted","Both accounts get $100"],1,"All or nothing: the A in ACID."],
+["Which command is DDL, because it changes the table itself and not only its rows?",["UPDATE","ALTER TABLE","SELECT","COMMIT"],1,"DDL is about the shape: CREATE, ALTER, DROP and TRUNCATE."],
+["What's left after TRUNCATE TABLE orders?",["Nothing, not even the table","An empty table","Only the first row","All rows, in a new order"],1,"TRUNCATE takes out every row and keeps the table. DROP removes the table, too."],
+["Sam should read a table but never change it. What do you use?",["GRANT SELECT","INSERT","DROP TABLE","ROLLBACK"],0,"GRANT gives a right. REVOKE takes it back."],
 ["A document database like MongoDB stores records as...",["Spreadsheets","JSON-like documents","Pictures","Only numbers"],1,"Which ties straight back to the JSON lesson."],
 ["Which kind of database fits a bank's account balances best?",["A relational (SQL) database with transactions","A plain text file","A photo album","Any spreadsheet"],0,"Money must always add up, so strong rules and transactions matter."]
 ]};
@@ -338,7 +379,38 @@ const GB=[["Customers in each city","city, COUNT(*)",r=>({"city":r[0].city,"COUN
 function gb(i){P.gb=i;document.querySelectorAll("#gbB button").forEach((b,k)=>b.classList.toggle("on",k==i));$("gbS").innerHTML=`SELECT ${GB[i][1]} FROM customers GROUP BY city;`;const m=[...new Set(CU.map(c=>c.city))].map(c=>GB[i][2](CU.filter(x=>x.city==c)));table("gbT",m,Object.keys(m[0]))}
 $("gbB").innerHTML=GB.map((g,i)=>`<button data-i="${i}">${g[0]}</button>`).join("");$("gbB").addEventListener("click",e=>{const b=e.target.closest("button");if(b)gb(+b.dataset.i)});
 
-SITE.boot(()=>{gb(P.gb||0);hero(P.hq||0);if(P.b){[$("bCols").value,$("bWc").value]=[P.b[0],P.b[1]];vals();[$("bOp").value,$("bVal").value,$("bOrd").value]=[P.b[2],P.b[3],P.b[4]]}else vals();build();$("rows").value=P.rows??3;ix();accts()});
+/* the five families, on one small table */
+const FW=[[1,"Ana","Oslo"],[2,"Ben","Lima"],[3,"Cho","Pune"]];
+const FC=[["DDL","shape of the table",[["CREATE TABLE","create"],["ALTER TABLE","alter"],["TRUNCATE","truncate"],["DROP TABLE","drop"]]],["DML","rows",[["INSERT","insert"],["UPDATE","update"],["DELETE","delete"]]],["DQL","questions",[["SELECT","select"]]],["DCL","rights",[["GRANT","grant"],["REVOKE","revoke"]]],["TCL","keep or undo",[["BEGIN","begin"],["COMMIT","commit"],["ROLLBACK","rollback"]]]];
+let fk=0,F;const fresh=()=>({t:null,sam:false,saved:null,log:[],msg:"There's no table yet."});F=fresh();
+const copyT=t=>t&&{city:t.city,rows:t.rows.map(r=>[...r])};
+$("fmB").innerHTML=FC.map(([n,what,l])=>`<div style="margin-bottom:12px"><b>${n}</b> <span class="muted">${what}</span><div class="row" style="margin-top:4px">${l.map(([c,k])=>`<button type="button" data-k="${k}">${c}</button>`).join("")}</div></div>`).join("");
+$("fmK").innerHTML=["PostgreSQL","MySQL"].map((n,i)=>`<button type="button" data-i="${i}">Work like ${n}</button>`).join("");
+function fam(k){const t=F.t,ddl=["create","alter","truncate","drop"].includes(k),no=m=>{F.msg=`<b class="no">Not possible now.</b> ${m}`};
+ const next=t&&FW.find(w=>!t.rows.some(r=>r[0]==w[0])),had=!!F.saved;let sql="",msg="";
+ if(k=="create"){if(t)return no("The table is already there.");sql="CREATE TABLE members (id INTEGER PRIMARY KEY, name TEXT);";F.after=()=>{F.t={city:false,rows:[]}};msg="An empty table, with two columns."+(F.sam?" Sam's old right still counts: MySQL doesn't take rights away when a table is dropped.":"")}
+ else if(k=="begin"){if(had)return no("A transaction is already open. Use COMMIT or ROLLBACK first.");sql="BEGIN;";F.after=()=>{F.saved={t:copyT(t),sam:F.sam}};msg="A transaction is open. Nothing is final until COMMIT."}
+ else if(k=="commit"||k=="rollback"){if(!had)return no("No transaction is open, so every command was saved at once. Press BEGIN first.");sql=k.toUpperCase()+";";F.after=()=>{if(k=="rollback"){F.t=copyT(F.saved.t);F.sam=F.saved.sam}F.saved=null};msg=k=="commit"?"Everything since BEGIN is now saved.":"Everything since BEGIN is undone."}
+ else if(!t)return no("There's no table yet. Press CREATE TABLE first.");
+ else if(k=="alter"){if(t.city)return no("The column city is already there.");sql="ALTER TABLE members ADD COLUMN city TEXT;";F.after=()=>{F.t.city=true};msg="A new column. Rows that were already there have NULL in it, which means empty."}
+ else if(k=="truncate"){sql="TRUNCATE TABLE members;";F.after=()=>{F.t.rows=[]};msg="All rows are gone. The empty table is still there."}
+ else if(k=="drop"){sql="DROP TABLE members;";F.after=()=>{F.t=null;if(!fk)F.sam=false};msg="The table is gone, with everything in it."}
+ else if(k=="insert"){if(!next)return no("All three people are in the table already.");sql=t.city?`INSERT INTO members (id, name, city)\nVALUES (${next[0]}, '${next[1]}', '${next[2]}');`:`INSERT INTO members (id, name)\nVALUES (${next[0]}, '${next[1]}');`;F.after=()=>{F.t.rows.push([next[0],next[1],t.city?next[2]:null]);F.t.rows.sort((a,b)=>a[0]-b[0])};msg=`One new row: ${next[1]}.`}
+ else if(k=="update"){if(!t.rows.length)return no("There are no rows to change. Press INSERT first.");const r=t.rows[0];sql=t.city?`UPDATE members SET city = 'Rome'\nWHERE id = ${r[0]};`:`UPDATE members SET name = '${r[1].toUpperCase()}'\nWHERE id = ${r[0]};`;F.after=()=>{const q=F.t.rows[0];if(F.t.city)q[2]="Rome";else q[1]=q[1].toUpperCase()};msg="One row has a new value. The others stay the same."}
+ else if(k=="delete"){if(!t.rows.length)return no("There are no rows to delete.");const r=t.rows[0];sql=`DELETE FROM members\nWHERE id = ${r[0]};`;F.after=()=>{F.t.rows.shift()};msg="One row is gone. The rest are still there."}
+ else if(k=="select"){sql="SELECT * FROM members;";F.after=()=>{};msg=`The answer has ${t.rows.length} row${t.rows.length==1?"":"s"}. A question changes nothing.`}
+ else if(k=="grant"){if(F.sam)return no("Sam can already read this table.");sql="GRANT SELECT ON members TO sam;";F.after=()=>{F.sam=true};msg="Sam may now read the table, but not change it."}
+ else{if(!F.sam)return no("Sam has no rights here to take away.");sql="REVOKE SELECT ON members FROM sam;";F.after=()=>{F.sam=false};msg="Sam can't read the table any more."}
+ F.after();
+ if(fk&&had&&(ddl||k=="grant"||k=="revoke")){F.saved=null;msg+=` <b class="no">And the transaction is over.</b> In MySQL, this command saves everything first. ROLLBACK can't undo it now.`}
+ F.log.push(sql);F.msg=msg}
+function famShow(){const t=F.t;$("fmT").innerHTML=(t?`<table class="tbl"><caption style="text-align:left;font-weight:700">members</caption><thead><tr><th>id</th><th>name</th>${t.city?"<th>city</th>":""}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.slice(0,t.city?3:2).map(v=>`<td>${v??"NULL"}</td>`).join("")}</tr>`).join("")||`<tr><td colspan="${t.city?3:2}" class="muted">no rows</td></tr>`}</tbody></table>`:'<p class="muted">No table.</p>')+`<p class="muted">Sam ${t&&F.sam?"can":"can't"} read it. ${F.saved?"A transaction is open: not saved yet.":"Everything is saved."}</p>`;
+ $("fmM").innerHTML=F.msg;$("fmL").textContent=F.log.slice(-5).join("\n")||"-- your commands appear here";$("fmK").querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i==fk))}
+$("fmB").addEventListener("click",e=>{const b=e.target.closest("button");if(b){fam(b.dataset.k);famShow()}});
+$("fmK").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fk=+b.dataset.i;F=fresh();F.msg=fk?"This one can't undo DDL. Try BEGIN, DROP TABLE, ROLLBACK.":"This one can undo most DDL. Try BEGIN, DROP TABLE, ROLLBACK.";famShow()});
+$("fmR").addEventListener("click",()=>{F=fresh();famShow()});
+
+SITE.boot(()=>{famShow();gb(P.gb||0);hero(P.hq||0);if(P.b){[$("bCols").value,$("bWc").value]=[P.b[0],P.b[1]];vals();[$("bOp").value,$("bVal").value,$("bOrd").value]=[P.b[2],P.b[3],P.b[4]]}else vals();build();$("rows").value=P.rows??3;ix();accts()});
 }
 </script>
 <script src="assets/home.js"></script>
