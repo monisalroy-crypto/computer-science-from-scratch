@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computers that plan and play</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how a program can decide what to do next without having learned it from examples. You send four robots to clean a room, search a map with a good guess, play a game against a perfect opponent, let rules draw conclusions, reason with chances, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+.ttt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:270px;margin:0 auto}.ttt button{aspect-ratio:1;min-width:0;padding:0;font:700 34px var(--body);background:var(--card);border:1.5px solid var(--edge);border-radius:8px;color:var(--ink)}.ttt button.w{background:var(--hi);color:#15161c}
+.fx{display:grid;gap:8px;margin:0;padding:0;list-style:none}.fx li{border:1.5px solid var(--line);border-radius:10px;padding:9px 12px}
+.bar2{height:16px;background:var(--pale);border-radius:4px;overflow:hidden;margin:6px 0 12px}.bar2 i{display:block;height:100%;background:var(--fill)}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="smart">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Computers that plan and play</h1>
+<p>A map app finds your way home. A chess program beats the world champion. A robot vacuum decides where to go next. Do they all learn from examples, like a chatbot?</p>
+<p>Not necessarily. Long before today's AI, programs could already look ahead, follow rules and weigh up chances. Those ideas are still at work everywhere, often side by side with learning. The Algorithms lesson is enough to follow along.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#agents">Kinds of agent</a><a href="#guess">Search with a good guess</a><a href="#game">When someone plays against you</a><a href="#play">Play against it</a><a href="#big">Too big to finish</a><a href="#know">Ways to store knowledge</a><a href="#doubt">Reasoning with chance</a><a href="#chain">Chains of chance</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="agents"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Four robots clean a room</h2>
+<div class="two">
+<div>
+<p>In AI, an <a class="term" href="#words" data-g="agentw">agent</a> is anything that looks at its surroundings and then acts: a thermostat, a game character, a robot. How clever it is depends on what it takes into account. Send four different ones through the same room.</p>
+<div class="row" id="agB"></div>
+<div class="ctl"><label>Steps: <span id="agV"></span><input type="range" id="agR" min="0" max="130" value="60"></label></div>
+<p class="msg" id="agM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="agD" viewBox="0 0 330 230" role="img"></svg><p style="margin-bottom:0">R is the robot. The dots are dirt. Squares with an X are furniture.</p></div>
+</div>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Kind</th><th>It asks</th><th>Everyday example</th></tr></thead><tbody>
+<tr><td data-label="Kind"><b>Reflex</b></td><td data-label="It asks">What do I see right now?</td><td data-label="Everyday example">A door that opens when somebody comes</td></tr>
+<tr><td data-label="Kind"><b>With a memory</b></td><td data-label="It asks">What do I know about places I can't see?</td><td data-label="Everyday example">A vacuum that draws a map</td></tr>
+<tr><td data-label="Kind"><b>With a goal</b></td><td data-label="It asks">What gets me there?</td><td data-label="Everyday example">A map app that finds a way</td></tr>
+<tr><td data-label="Kind"><b>With a measure</b></td><td data-label="It asks">Which way there is best?</td><td data-label="Everyday example">A map app that weighs time against tolls</td></tr>
+<tr><td data-label="Kind"><b>Learning</b></td><td data-label="It asks">What went badly last time?</td><td data-label="Everyday example">A thermostat that learns when you get up</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Any of the first four can also learn. And a simple one isn't a bad one: for a door, a reflex is exactly right. The agents in the lesson Building with AI are of the third kind: a language model with a goal and tools.</p>
+</div></section>
+
+<section class="band" id="guess"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Search with a good guess</h2>
+<div class="two">
+<div>
+<p>You're looking for the shortest way from S to G. <a class="term" href="#words" data-g="bfs2">Breadth-first search</a> spreads out in every direction, like a ripple. It finds the way, but it also looks behind you.</p>
+<p>A person would look toward the goal first. A program can do that too, if you give it a guess: "this square is about 7 steps from the goal". Such a guess is called a <a class="term" href="#words" data-g="heur">heuristic</a>. The method <a class="term" href="#words" data-g="astar">A*</a> (say "A star") always continues where <b>steps so far + guessed steps to go</b> is smallest.</p>
+<div class="row" id="asB"></div>
+<p class="msg" id="asM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="asD" viewBox="0 0 390 270" role="img"></svg><p style="margin-bottom:0">Numbered: squares looked at, in order. Yellow: the way found. X: a wall.</p></div>
+</div>
+<p style="margin-top:16px"><b>The rule for a good guess:</b> it may be too low, but never too high. Then the first way that A* finds is sure to be a shortest one. Here the guess counts the squares across and down as if there were no walls. A wall can only make the way longer, so the guess is never too high.</p>
+</div></section>
+
+<section class="band pale" id="game"><div class="in">
+<h2>When someone plays against you</h2>
+<div class="two">
+<div>
+<p>In a maze, nobody moves the walls. In a game, your opponent does all they can to stop you. So don't ask "what's my best result?" Ask: "what's the best I can get <b>if the other side also plays its best</b>?"</p>
+<div id="mmS"></div>
+</div>
+<div class="panel"><svg id="mmD" viewBox="0 0 360 220" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">This is called <a class="term" href="#words" data-g="minimax">minimax</a>: you pick the largest number, and your opponent leaves you the smallest.</p>
+</div></section>
+
+<section class="band" id="play"><div class="in">
+<h2>Play against it</h2>
+<div class="two">
+<div>
+<p>Tic-tac-toe is small enough to look at every game to its end. You're X. The program is O and uses nothing but minimax. Can you beat it?</p>
+<label class="sw"><input type="checkbox" id="ttP"> Skip branches that can't matter</label>
+<p class="msg" id="ttM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="ttX">New game</button></div>
+</div>
+<div class="panel"><div class="ttt" id="ttD" role="group" aria-label="Tic-tac-toe board"></div></div>
+</div>
+<p style="margin-top:16px">The checkbox turns on <a class="term" href="#words" data-g="ab">alpha-beta pruning</a>. Say you've found a move that's sure to give you a draw. You start on another move, and see one reply that makes you lose. You can stop right there. It doesn't matter how bad the other replies are. The result is the same, with far less work.</p>
+</div></section>
+
+<section class="band pale" id="big"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Chess is too big to finish</h2>
+<div class="two">
+<div>
+<p>In a chess position, you have about 30 moves to choose from. Your opponent then has about 30 replies. How far can a computer look?</p>
+<div class="ctl"><label>Moves ahead, both sides counted: <span id="chV"></span><input type="range" id="chR" min="1" max="20" value="4"></label></div>
+<p class="msg" id="chM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>So stop early, and judge the position</b></p><p>Look a few moves ahead. Then give each position a score, for example by counting pieces:</p><ul><li>Queen 9</li><li>Rook 5</li><li>Bishop and knight 3 each</li><li>Pawn 1</li></ul><p style="margin-bottom:0">Claude Shannon described this in 1950, when hardly any computers existed.</p></div>
+</div>
+<div class="cards" style="margin-top:16px">
+<div class="card"><h3>1997: chess</h3><p>IBM's Deep Blue beat the world champion Garry Kasparov 3.5 to 2.5. It could judge 200 million positions a second. The scoring was largely the work of people.</p></div>
+<div class="card"><h3>2016: Go</h3><p>Go has far more possible moves, and nobody could write down a good score. DeepMind's AlphaGo <b>learned</b> to judge positions, and still looked ahead. It beat Lee Sedol 4 to 1.</p></div>
+</div>
+<p style="margin-top:16px">So looking ahead and learning aren't rivals. The strongest programs do both.</p>
+</div></section>
+
+<section class="band" id="know"><div class="in">
+<h2>How do you write down what you know?</h2>
+<div class="two">
+<div>
+<p>A program can only think about what's stored in a form it can use. One way is facts and rules. Tick what you observe, and watch the program draw its conclusions.</p>
+<div id="ruC"></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>What follows</b></p><ul class="fx" id="ruD" aria-live="polite"></ul></div>
+</div>
+<p style="margin:16px 0">Every conclusion can become the starting point for the next one. And the program can always tell you why. That's called a <a class="term" href="#words" data-g="rules">rule-based system</a>, and banks, insurers and tax programs still use them. There are other ways too:</p>
+<table class="stack"><thead><tr><th>Stored as</th><th>Looks like</th><th>Good at</th><th>Weak at</th></tr></thead><tbody>
+<tr><td data-label="Stored as"><b>Rules</b></td><td data-label="Looks like">If the animal has feathers, it's a bird</td><td data-label="Good at">Giving reasons</td><td data-label="Weak at">Exceptions, and things nobody wrote down</td></tr>
+<tr><td data-label="Stored as"><b>A web of facts</b></td><td data-label="Looks like">Paris, is capital of, France</td><td data-label="Good at">Linking things. Search engines use it for fact boxes</td><td data-label="Weak at">"Probably" and "it depends"</td></tr>
+<tr><td data-label="Stored as"><b>Chances</b></td><td data-label="Looks like">Wet grass: a 52% chance that it rained</td><td data-label="Good at">Doubt and missing information</td><td data-label="Weak at">Somebody has to know or measure the numbers</td></tr>
+<tr><td data-label="Stored as"><b>Learned numbers</b></td><td data-label="Looks like">Millions of weights in a neural network</td><td data-label="Good at">Photos, speech, language</td><td data-label="Weak at">Giving reasons</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band pale" id="doubt"><div class="in">
+<h2>The grass is wet. Did it rain?</h2>
+<div class="two">
+<div>
+<p>Rules say yes or no. Life mostly says "probably". In this garden it rains on 3 days in 10. The sprinkler runs on 4 days in 10, whatever the weather. Either one makes the grass wet, and nothing else does.</p>
+<div id="bnC"></div>
+<p class="msg" id="bnM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg viewBox="0 0 340 170" role="img" aria-label="Arrows from rain and from sprinkler to wet grass"><g fill="var(--g)" stroke="currentColor" stroke-width="2"><rect x="10" y="10" width="130" height="50" rx="10"/><rect x="200" y="10" width="130" height="50" rx="10"/><rect x="95" y="110" width="150" height="50" rx="10"/></g><path d="M85 60L140 106M130 104L141 107L138 95M255 60L200 106M202 95L199 107L210 104" fill="none" stroke="currentColor" stroke-width="3"/><text x="75" y="41" font-size="16" text-anchor="middle">Rain</text><text x="265" y="41" font-size="16" text-anchor="middle">Sprinkler</text><text x="170" y="141" font-size="16" text-anchor="middle">Wet grass</text></svg><p>Chance that it rained: <b id="bnV"></b></p><div class="bar2" aria-hidden="true"><i id="bnW"></i></div></div>
+</div>
+<p style="margin-top:16px">Boxes with arrows from causes to effects are called a <a class="term" href="#words" data-g="bnet">Bayesian network</a>. Notice what happened: a second explanation makes the first one less necessary. People reason like that too. The sum behind it is Bayes' rule, from Counting and chance.</p>
+</div></section>
+
+<section class="band" id="chain"><div class="in">
+<h2>What will the weather be next week?</h2>
+<div class="two">
+<div>
+<p>In this town, tomorrow's weather depends only on today's. That's a <a class="term" href="#words" data-g="markov">Markov chain</a>: a set of states, and a chance for each step from one to the next.</p>
+<div class="ctl"><label>After a sunny day, sunny again: <span id="mkAV"></span><input type="range" id="mkA" data-unit="%" min="10" max="90" step="5" value="80"></label><label>After a rainy day, rainy again: <span id="mkBV"></span><input type="range" id="mkB" data-unit="%" min="10" max="90" step="5" value="60"></label></div>
+<div class="row" id="mkT" style="margin-top:12px"></div>
+<p class="msg" id="mkM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="mkD" viewBox="0 0 350 210" role="img"></svg><p style="margin-bottom:0">The chance of sun on each of the next 10 days.</p></div>
+</div>
+<p style="margin-top:16px">After a while, it hardly matters how today was. The chain settles down. The same idea is behind PageRank in Search engines (a visitor who clicks links at random), and behind simple programs that suggest your next word.</p>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Deep Blue beat Kasparov 3.5 to 2.5, at 200 million positions a second.<span><a href="https://www.ibm.com/history/deep-blue">Deep Blue</a>, IBM.</span></li><li>AlphaGo learned to judge positions, and beat Lee Sedol 4 to 1.<span><a href="https://deepmind.google/research/alphago/">AlphaGo</a>, Google DeepMind.</span></li><li>About 30 moves in a chess position, and the piece values.<span><a href="https://fermatslibrary.com/s/programming-a-computer-for-playing-chess">Programming a Computer for Playing Chess</a>, Claude Shannon, 1950.</span></li></ul>
+<div class="srckeep"><p class="src">The robots, the map search, the game, the rules and the chances on this page are worked out live on your device. The room, the garden and the town are made up.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"plan-and-play.html",
+gl:[
+["agentw","Agent","Anything that senses its surroundings and acts on them.","A goalkeeper: watches the ball, then jumps.","Robot vacuum, game character, map app"],
+["bfs2","Breadth-first search","Explore everything one step away, then two steps, and so on.","Ripples in a pond.","Finds a shortest way, but looks everywhere"],
+["heur","Heuristic","A quick guess that helps you to look in the right place first.","\"The station must be downhill.\"","Distance in a straight line"],
+["astar","A* search","A search that adds the steps so far to a guess of the steps still to go, and continues where the sum is smallest.","Walking toward a tower that you can see.","Routes in maps and games"],
+["minimax","Minimax","Choose the move whose worst outcome is best, because the opponent will aim for the worst.","Cutting a cake when the other person picks first.","Tic-tac-toe, chess"],
+["ab","Alpha-beta pruning","Skip branches of a game tree that can't change the choice any more.","You stop reading a menu when the first dish is already too expensive.","Used in chess programs"],
+["rules","Rule-based system","A program that draws conclusions from facts and if-then rules. Early ones were called expert systems.","A checklist that leads to another checklist.","Checking a tax form"],
+["bnet","Bayesian network","Boxes for things that may be true, arrows from causes to effects, and a chance for each.","A detective's board, with numbers.","Rain, sprinkler, wet grass"],
+["markov","Markov chain","A chain of steps where the next one depends only on where you are now.","A board game: your next square depends on this one and the dice.","Weather, PageRank"]
+],
+quiz:[
+["A door opens whenever something moves in front of it. What kind of agent is that?",["A reflex agent","One with a goal","One that learns","One with a memory"],0,"It reacts to what it senses right now. For a door, that's enough."],
+["What does a goal-based agent do that a reflex agent doesn't?",["It has a stronger motor","It asks which actions lead to what it wants","It never makes mistakes","It uses the internet"],1,"It thinks ahead instead of only reacting."],
+["What does A* add to breadth-first search?",["Random steps","A guess of how far it still is to the goal","A bigger computer","A second player"],1,"So it looks toward the goal first."],
+["When is A* sure to find a shortest way?",["Always","When the guess is never too high","When the guess is never too low","When there are no walls"],1,"A guess that's too high can make it pass over the best way."],
+["What does minimax assume about your opponent?",["They play at random","They play as well as possible","They make one mistake","They copy you"],1,"Then you're never worse off than you calculated."],
+["What does alpha-beta pruning change?",["The result","The amount of work, but not the result","The rules of the game","The opponent"],1,"It skips only what can't matter."],
+["Why doesn't a chess program look at every game to its end?",["It's against the rules","There are far too many","Chess has no end","It would be boring"],1,"So it stops early and gives the position a score."],
+["What's a strength of a rule-based system?",["It understands photos","It can say why it came to its conclusion","It needs no people","It copes with every exception"],1,"You can follow the rules back, one by one."],
+["The grass is wet, so rain is likely. Then you learn that the sprinkler was on. What happens to the chance of rain?",["It goes up","It goes down","It becomes zero","It stays the same"],1,"The wet grass now has another explanation. Rain is still possible, though."],
+["What does the next step of a Markov chain depend on?",["The whole past","Only where you are now","The day of the week","Nothing at all"],1,"That's what keeps it so simple."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* four robots: a 7 by 5 room, seven dirty squares */
+const RW=7,RH=5,WALL=new Set([9,16,17,26]),DIRT=[3,6,7,10,22,24,28],nb=c=>{const x=c%RW,y=c/RW|0,r=[];if(x<RW-1)r.push(c+1);if(y<RH-1)r.push(c+RW);if(x)r.push(c-1);if(y)r.push(c-RW);return r.filter(k=>!WALL.has(k))};
+const way=(a,ok)=>{const f=new Map([[a,-1]]),q=[a];while(q.length){const c=q.shift();if(ok(c)){const p=[];for(let k=c;k!=a;k=f.get(k))p.unshift(k);return p}for(const n of nb(c))if(!f.has(n)){f.set(n,c);q.push(n)}}return null};
+function robot(kind){const path=[0],left=new Set(DIRT),go=c=>{path.push(c);left.delete(c)};if(kind==0){let s=5;while(left.size&&path.length<400){s=(s*1103515245+12345)%2147483648;const N=nb(path.at(-1));go(N[(s>>16)%N.length])}}
+ else if(kind==1){const seen=new Set([0]);while(left.size){way(path.at(-1),c=>!seen.has(c)).forEach(c=>{go(c);seen.add(c)})}}
+ else if(kind==2){while(left.size)way(path.at(-1),c=>left.has(c)).forEach(go)}
+ else{const P=[0,...DIRT],D=P.map(a=>P.map(b=>way(a,c=>c==b).length));let best=1e9,bo;const rec=(o,l,rest)=>{if(l>=best)return;if(!rest.length){best=l;bo=o;return}rest.forEach(k=>rec([...o,k],l+D[o.at(-1)][k],rest.filter(z=>z!=k)))};rec([0],0,DIRT.map((_,i)=>i+1));bo.slice(1).forEach(k=>way(path.at(-1),c=>c==P[k]).forEach(go))}return path}
+const RB=[0,1,2,3].map(robot);let ak=0;
+function agent(){on("agB",ak);const p=RB[ak],n=Math.min(+$("agR").value,p.length-1),seen=p.slice(0,n+1),left=DIRT.filter(d=>!seen.includes(d));$("agV").textContent=n;let h="";for(let c=0;c<RW*RH;c++){const x=c%RW,y=c/RW|0,X=8+x*45,Y=4+y*45,r=c==p[n];h+=`<rect x="${X}" y="${Y}" width="42" height="42" rx="6" fill="${WALL.has(c)?"var(--ink)":seen.includes(c)?"var(--g)":"var(--card)"}" stroke="var(--line)"/>`;if(WALL.has(c))h+=`<text x="${X+21}" y="${Y+27}" font-size="17" text-anchor="middle" style="fill:var(--bg)">X</text>`;if(left.includes(c))h+=[[14,16],[27,14],[20,28]].map(([a,b])=>`<circle cx="${X+a}" cy="${Y+b}" r="4" fill="currentColor"/>`).join("");if(r)h+=`<circle cx="${X+21}" cy="${Y+21}" r="16" fill="var(--fill)"/><text x="${X+21}" y="${Y+27}" font-size="17" text-anchor="middle" style="fill:#fff">R</text>`}$("agD").innerHTML=h;$("agD").setAttribute("aria-label",`Robot after ${n} steps, ${left.length} dirty squares left`);
+ const w=["It sees only the square it's on, and turns at random. It keeps going back to places it has already cleaned.","It remembers where it has been and heads for the nearest new square. It doesn't know where the dirt is, so it goes nearly everywhere.","It has a map with the dirt on it, and always goes to the nearest dirty square. Any way that gets the job done is fine.","It has the same map, but it compares whole tours and picks the shortest."][ak];$("agM").innerHTML=`${w} `+(left.length?`After ${n} steps, <b>${left.length} of ${DIRT.length}</b> dirty squares are left.`:`<span class="ok">Clean</span> after <b>${p.length-1} steps</b>.`)}
+btns("agB",["Reflex","Memory","Goal","Measure"],i=>{ak=i;agent()});$("agR").addEventListener("input",agent);
+/* A star on a map with a wall */
+const AM=[".............","........####.","........#....",".....#..#....","..S..####.G..",".....#..#....",".....#.......",".............","............."],AW=13,AH=9,AS=[2,4],AG=[10,4];
+function astar(w){const K=(x,y)=>y*AW+x,h=(x,y)=>w*(Math.abs(x-AG[0])+Math.abs(y-AG[1])),g=new Map([[K(...AS),0]]),from=new Map,done=new Set,ord=[];let open=[[h(...AS),h(...AS),0,...AS]],t=1;while(open.length){let b=0;open.forEach((o,i)=>{const m=open[b];if(o[0]<m[0]||(o[0]==m[0]&&(o[1]<m[1]||(o[1]==m[1]&&o[2]<m[2]))))b=i});const [,,,x,y]=open.splice(b,1)[0],k=K(x,y);if(done.has(k))continue;done.add(k);ord.push(k);if(x==AG[0]&&y==AG[1])break;for(const [a,c] of [[1,0],[0,-1],[0,1],[-1,0]]){const X=x+a,Y=y+c;if(X<0||Y<0||X>=AW||Y>=AH||AM[Y][X]=="#")continue;const n=g.get(k)+1,q=K(X,Y);if(!g.has(q)||n<g.get(q)){g.set(q,n);from.set(q,k);open.push([n+h(X,Y),h(X,Y),t++,X,Y])}}}const p=[];for(let k=ord.at(-1);k!==undefined;k=from.get(k))p.push(k);return{ord,p}}
+const AR=[0,1,5].map(astar);let am=0;
+function star(){on("asB",am);const r=AR[am],n=new Map(r.ord.map((k,i)=>[k,i+1]));let h="";for(let y=0;y<AH;y++)for(let x=0;x<AW;x++){const k=y*AW+x,v=n.get(k),p=r.p.includes(k),c=AM[y][x];h+=`<rect x="${x*30+1}" y="${y*30+1}" width="28" height="28" rx="4" fill="${c=="#"?"var(--ink)":p?"var(--hi)":v?"var(--g)":"var(--card)"}" stroke="var(--line)"/>`+(c=="#"?`<text x="${x*30+15}" y="${y*30+20}" font-size="14" text-anchor="middle" style="fill:var(--bg)">X</text>`:c=="S"||c=="G"||v?`<text x="${x*30+15}" y="${y*30+20}" font-size="${c=="."?13:17}" text-anchor="middle"${p?' style="fill:#15161c"':""}>${c=="."?v:c}</text>`:"")}$("asD").innerHTML=h;$("asD").setAttribute("aria-label",`${r.ord.length} squares looked at, way of ${r.p.length-1} steps`);const L=AR[0].p.length-1,me=r.p.length-1;$("asM").innerHTML=`Looked at <b>${r.ord.length} squares</b>. The way has <b>${me} steps</b>. `+["That's a shortest one. But it searched a large part of the map.",`Also a shortest one, with ${AR[0].ord.length-r.ord.length} fewer squares.`,me>L?`Quick, but the way is ${me-L} steps longer than it needs to be. The guess was too high, so it rushed off toward the goal.`:"This time it was lucky and still found a shortest way. With a guess that's too high, nobody can promise that."][am]}
+btns("asB",["No guess","Good guess","Guess far too high"],i=>{am=i;star()});
+/* a small game tree */
+const LV=[3,12,8,2,9,14,6,5,1],MN=[3,2,1];
+stepper("mmS",[{t:"You choose A, B or C. Then your opponent chooses one of three replies. The numbers at the bottom are your points at the end."},{t:"You'd love the <b>14</b> under B. But your opponent chooses there, not you."},{t:"So work from the bottom up. Under A, your opponent would leave you <b>3</b>."},{t:"Under B they'd leave you <b>2</b>, and under C only <b>1</b>."},{t:"Now it's your turn to choose: the largest of 3, 2 and 1. <span class=\"ok\">Take A.</span> It's sure to give you at least 3, whatever your opponent does."}],(_,i)=>{let h="";[0,1,2].forEach(a=>{const X=60+a*120,ch=i==4&&a==0;h+=`<path d="M180 38L${X} 88" stroke="${ch?"var(--blue)":"currentColor"}" stroke-width="${ch?5:2}"/>`;[0,1,2].forEach(b=>{const x=X-36+b*36,v=LV[a*3+b],m=v==MN[a]&&(i>=3||(i==2&&a==0));h+=`<path d="M${X} 112L${x} 168" stroke="${m?"var(--blue)":"currentColor"}" stroke-width="${m?4:1.5}"/><rect x="${x-16}" y="168" width="32" height="30" rx="5" fill="${(i==1&&v==14)||m?"var(--hi)":"var(--card)"}" stroke="currentColor"/><text x="${x}" y="189" font-size="16" text-anchor="middle"${(i==1&&v==14)||m?' style="fill:#15161c"':""}>${v}</text>`});const k=i>=3||(i==2&&a==0);h+=`<circle cx="${X}" cy="98" r="19" fill="var(--g)" stroke="currentColor" stroke-width="2"/><text x="${X}" y="104" font-size="16" text-anchor="middle">${k?MN[a]:"ABC"[a]}</text>`+(k?`<text x="${X+24}" y="92" font-size="14">${"ABC"[a]}</text>`:"")});h+=`<rect x="140" y="6" width="80" height="34" rx="8" fill="${i==4?"var(--hi)":"var(--g)"}" stroke="currentColor" stroke-width="2"/><text x="180" y="29" font-size="16" text-anchor="middle"${i==4?' style="fill:#15161c"':""}>${i==4?"You: 3":"You"}</text>`;$("mmD").innerHTML=h;$("mmD").setAttribute("aria-label",i==4?"Game tree. The best choice is A, worth 3":"Game tree with three choices and three replies to each")});
+/* tic-tac-toe */
+const LN=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],winl=b=>LN.find(l=>b[l[0]]&&b[l[0]]==b[l[1]]&&b[l[0]]==b[l[2]]);let tb,tn=0;
+function mm(b,me,a,z,cut){tn++;const w=winl(b);if(w)return b[w[0]]=="O"?1:-1;if(b.every(Boolean))return 0;let v=me?-2:2;for(let i=0;i<9;i++)if(!b[i]){b[i]=me?"O":"X";const s=mm(b,!me,a,z,cut);b[i]="";if(me){v=Math.max(v,s);a=Math.max(a,v)}else{v=Math.min(v,s);z=Math.min(z,v)}if(cut&&a>=z)break}return v}
+function reply(b,cut){tn=0;let v=-2,m=-1;for(let i=0;i<9;i++)if(!b[i]){b[i]="O";const s=mm(b,false,cut?v:-2,2,cut);b[i]="";if(s>v){v=s;m=i}}return m}
+function board(t){const w=winl(tb),end=w||tb.every(Boolean);$("ttD").innerHTML=tb.map((c,i)=>`<button type="button" data-i="${i}" class="${w&&w.includes(i)?"w":""}" aria-label="Row ${(i/3|0)+1}, column ${i%3+1}: ${c||"empty"}"${c||end?" disabled":""}>${c}</button>`).join("");$("ttM").innerHTML=t}
+const newt=()=>{tb=Array(9).fill("");board("You begin. Choose a square.")};$("ttX").addEventListener("click",newt);
+$("ttD").addEventListener("click",e=>{const c=e.target.closest("button");if(!c||c.disabled)return;tb[+c.dataset.i]="X";if(winl(tb))return board("You won. That shouldn't be possible!");if(tb.every(Boolean))return board("<b>A draw.</b> If both sides play their best, tic-tac-toe always ends like this.");const cut=$("ttP").checked,m=reply(tb,cut),k=tn;tb[m]="O";board(`O looked at <b>${k.toLocaleString("en-US")} positions</b>${cut?" and skipped the rest":""}. `+(winl(tb)?"<b>O wins.</b> Go back in your mind: which move let it happen?":"Your turn."));if(e.isTrusted&&!winl(tb)){const f=$("ttD").querySelector("button:not(:disabled)");f&&f.focus()}});
+/* chess is big */
+function chess(){const n=+$("chR").value,p=30**n,s=p/2e8;$("chV").textContent=n;const big=x=>x<1e6?Math.round(x).toLocaleString("en-US"):x<1e9?(x/1e6).toFixed(0)+" million":x<1e12?(x/1e9).toFixed(0)+" billion":x<1e15?(x/1e12).toFixed(0)+" trillion":"a 1 with about "+Math.floor(Math.log10(x))+" zeros";const Y=31557600,t=s<1?"less than a second":s<120?Math.round(s)+" seconds":s<7200?Math.round(s/60)+" minutes":s<172800?Math.round(s/3600)+" hours":s<Y*2?Math.round(s/86400)+" days":s<Y*1e6?Math.round(s/Y).toLocaleString("en-US")+" years":s<Y*1e9?Math.round(s/Y/1e6)+" million years":s<Y*1e10?"billions of years":"longer than the age of the universe";$("chM").innerHTML=`Positions to look at: <b>${big(p)}</b>. At 200 million a second, that takes <b>${t}</b>. `+(n<7?"Pruning makes it much quicker still.":n<11?"Pruning helps a lot here. It can roughly double how far you can look.":"And a whole game often has 80 moves, both sides counted.")}
+$("chR").addEventListener("input",chess);
+/* rules */
+const RF=[["feathers","It has feathers",1],["swims","It swims",0],["nofly","It can't fly",0],["milk","It gives milk",0]],RL=[[["feathers"],"bird","It's a bird","it has feathers"],[["milk"],"mammal","It's a mammal","it gives milk"],[["bird","swims","nofly"],"penguin","It's probably a penguin","it's a bird, it swims and it can't fly"],[["bird"],"eggs","It lays eggs","it's a bird"],[["penguin"],"south","Look for it in the southern half of the world","it's a penguin"],[["bird","mammal"],"odd","Something's wrong with the facts or the rules","no animal in these rules is both a bird and a mammal"]];
+$("ruC").innerHTML=RF.map((f,i)=>`<label class="sw"><input type="checkbox" data-i="${i}"${f[2]?" checked":""}> ${f[1]}</label>`).join("");
+function rule(){const K=new Set(RF.filter(f=>f[2]).map(f=>f[0])),out=[];let ch=true;while(ch){ch=false;for(const [need,k,t,w] of RL)if(!K.has(k)&&need.every(n=>K.has(n))){K.add(k);out.push(`<li><b>${t}</b><br>Because ${w}.</li>`);ch=true}}$("ruD").innerHTML=out.join("")||"<li>Nothing. No rule fits these facts.</li>"}
+$("ruC").addEventListener("change",e=>{RF[+e.target.dataset.i][2]=+e.target.checked;rule()});
+/* rain and sprinkler */
+$("bnC").innerHTML=["The grass is wet","The sprinkler was on"].map((t,i)=>`<label class="sw"><input type="checkbox" id="bn${i}"> ${t}</label>`).join("");
+function net(){const w=$("bn0").checked,s=$("bn1").checked;let a=0,t=0;for(const r of [1,0])for(const p of [1,0]){const q=(r?.3:.7)*(p?.4:.6);if((w&&!(r||p))||(s&&!p))continue;t+=q;if(r)a+=q}const v=Math.round(a/t*100);$("bnV").textContent=v+"%";$("bnW").style.width=v+"%";$("bnM").innerHTML=w&&s?"Back to 30%. The sprinkler alone explains the wet grass, so the grass tells you <b>nothing more</b> about rain.":w?"More than half. In 100 days, the grass is wet on 58. It rained on 30 of those.":s?"Still 30%. The sprinkler runs whatever the weather, so on its own it says nothing about rain.":"You know nothing yet, so it's the usual 30%. Now look at the grass."}
+$("bnC").addEventListener("change",net);
+/* weather chain */
+let mt=0;function chainw(){on("mkT",mt);const a=+$("mkA").value/100,b=+$("mkB").value/100;$("mkAV").textContent=$("mkA").value+"%";$("mkBV").textContent=$("mkB").value+"%";let p=mt?0:1;const L=[p];for(let i=0;i<10;i++){p=p*a+(1-p)*(1-b);L.push(p)}const st=(1-b)/(2-a-b);$("mkD").innerHTML=L.slice(1).map((v,i)=>`<rect x="${8+i*34}" y="${170-v*140}" width="28" height="${v*140}" rx="3" fill="var(--fill)"/><text x="${22+i*34}" y="${163-v*140}" font-size="13" text-anchor="middle">${Math.round(v*100)}%</text><text x="${22+i*34}" y="190" font-size="13" text-anchor="middle">${i+1}</text>`).join("");$("mkD").setAttribute("aria-label",L.slice(1).map((v,i)=>`day ${i+1}: ${Math.round(v*100)}%`).join(", "));$("mkM").innerHTML=`Tomorrow: ${Math.round(L[1]*100)}% sun. In ten days: ${Math.round(L[10]*100)}%. In the long run, <b>${Math.round(st*100)}% of all days</b> are sunny, however it is today.`+(Math.abs(L[10]-st)>.02?" With these numbers, it takes longer to settle.":"")}
+btns("mkT",["Sunny today","Rainy today"],i=>{mt=i;chainw()});["mkA","mkB"].forEach(i=>$(i).addEventListener("input",chainw));
+SITE.boot(()=>{agent();star();newt();chess();rule();net();chainw()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

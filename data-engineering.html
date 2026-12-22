@@ -30,7 +30,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>The boss opens a chart on Monday morning: sales are up 12%. Nobody sees what happened during the night. Data came from 40 shops, a website and an app. Some was missing, some came twice, and one shop had its clock set to the wrong year.</p>
 <p><a class="term" href="#words" data-g="de">Data engineers</a> build the pipes that make the chart true. This lesson follows the data all the way, and then asks what changes when there's far too much of it for one computer.</p>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#pipe">Two ways to build a pipe</a><a href="#clean">Garbage in, garbage out</a><a href="#night">Who waits for whom?</a><a href="#live">Every night, or right now?</a><a href="#column">Rows or columns?</a><a href="#big">Big data</a><a href="#trace">Where did this number come from?</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#life">The life of data</a><a href="#pipe">Two ways to build a pipe</a><a href="#clean">Garbage in, garbage out</a><a href="#night">Who waits for whom?</a><a href="#live">Every night, or right now?</a><a href="#column">Rows or columns?</a><a href="#big">Big data</a><a href="#trace">Where did this number come from?</a><a href="#quiz-sec">Quiz</a></div></nav>
 <main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
@@ -40,8 +40,20 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="gcard" id="gcard" aria-live="polite"></div>
 </div></section>
 
-<section class="band pale" id="pipe"><div class="in">
+<section class="band pale" id="life"><div class="in">
 <span class="lv">Beginner: what it is and why</span>
+<h2>The life of one address</h2>
+<div class="two">
+<div>
+<p>Data is born, works, gets old and should end one day. Follow one address through its whole life. At each stop, somebody has to answer a question.</p>
+<div id="lfS"></div>
+</div>
+<div class="panel"><ol id="lfD" style="list-style:none;margin:0;padding:0"></ol></div>
+</div>
+<p style="margin-top:16px">Most of the trouble comes from stops that nobody planned: the forgotten copy, the old laptop, the list that was kept "just in case". People call the whole journey the <a class="term" href="#words" data-g="dlc">data life cycle</a>. The rest of this lesson looks closely at the middle. The start and the end are in Privacy and data protection.</p>
+</div></section>
+
+<section class="band" id="pipe"><div class="in">
 <h2>Two ways to build a pipe</h2>
 <div class="two">
 <div>
@@ -53,7 +65,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 </div></section>
 
-<section class="band" id="clean"><div class="in">
+<section class="band pale" id="clean"><div class="in">
 <h2>Garbage in, garbage out</h2>
 <div class="two">
 <div>
@@ -66,7 +78,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p style="margin-top:16px">Don't throw bad rows away silently. Put them to one side and tell somebody. A sudden rise in bad rows is often the first sign that something broke in a shop.</p>
 </div></section>
 
-<section class="band pale" id="night"><div class="in">
+<section class="band" id="night"><div class="in">
 <span class="lv">Intermediate: how it works</span>
 <h2>The night shift: who waits for whom?</h2>
 <div class="two">
@@ -89,7 +101,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p style="margin-top:16px">A job that you can run twice with the same result is called <a class="term" href="#words" data-g="idem">idempotent</a>. It's the most useful property a pipeline can have, because every job will be run twice one day.</p>
 </div></section>
 
-<section class="band" id="live"><div class="in">
+<section class="band pale" id="live"><div class="in">
 <h2>Every night, or right now?</h2>
 <div class="two">
 <div>
@@ -102,7 +114,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p style="margin-top:16px">Ask what the answer is for. Stopping a stolen card needs a second. The monthly report can wait until morning, and a nightly batch is simpler and cheaper.</p>
 </div></section>
 
-<section class="band pale" id="column"><div class="in">
+<section class="band" id="column"><div class="in">
 <h2>Rows or columns?</h2>
 <div class="two">
 <div>
@@ -121,7 +133,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </tbody></table>
 </div></section>
 
-<section class="band" id="big"><div class="in">
+<section class="band pale" id="big"><div class="in">
 <span class="lv">Advanced: how it's built</span>
 <h2>Big data: too much for one computer</h2>
 <div class="two">
@@ -140,7 +152,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="note" style="margin-top:20px"><b>You may not have big data.</b> A good laptop can handle a table with a hundred million rows. Twenty machines bring twenty times the trouble. Try one computer first.</div>
 </div></section>
 
-<section class="band pale" id="trace"><div class="in">
+<section class="band" id="trace"><div class="in">
 <h2>Where did this number come from?</h2>
 <div class="two">
 <div>
@@ -160,7 +172,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div></section>
 
 
-<section class="band" id="quiz-sec"><div class="in">
+<section class="band pale" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
@@ -187,7 +199,8 @@ gl:[
 ["bd","Big data","Data that one ordinary computer can't store or handle in time.","A library that no single person can read.","All the clicks on a large website"],
 ["mapr","Map and reduce","Each machine works on its own part, then the partial results are combined.","Counting votes in each village, then adding them up.","Counting words in a million books"],
 ["lin","Lineage","The record of where data came from and what was made from it.","A family tree.","profit ← sales ← register"],
-["gov","Governance","Rules for who owns data, who may see it, and how long it's kept.","House rules.","\"Salaries: only the pay team\""]
+["gov","Governance","Rules for who owns data, who may see it, and how long it's kept.","House rules.","\"Salaries: only the pay team\""],
+["dlc","Data life cycle","All the stages of data: planned, collected, stored, used, shared, archived, deleted.","A library book: bought, lent, repaired, and one day taken off the shelf.","A customer's address"]
 ],
 quiz:[
 ["What does a data engineer mainly do?",["Draws logos","Builds the systems that move, clean and store data","Sells data","Repairs printers"],1,"So that analysts can trust what they see."],
@@ -199,7 +212,8 @@ quiz:[
 ["Why do analysis files store columns together?",["To save paper","A question usually needs a few columns, so you read far less","It's the law","For fun"],1,"The rest is never touched."],
 ["What makes data \"big\"?",["A long name","One ordinary computer can't store it or finish in time","More than 100 rows","Being on the internet"],1,"It depends on the job, too."],
 ["In map and reduce, what happens in \"map\"?",["A picture is drawn","Each machine works on its own part","Everything goes to one machine","Results are deleted"],1,"Then the partial results are combined."],
-["A number in a report looks wrong. What helps you to find the cause?",["Lineage","A new font","More data","A faster network"],0,"Follow it back, step by step."]
+["A number in a report looks wrong. What helps you to find the cause?",["Lineage","A new font","More data","A faster network"],0,"Follow it back, step by step."],
+["When should you decide how long to keep data?",["When the disk is full","Before you collect it","After ten years","Never"],1,"Then the end is planned, and nobody has to remember it later."]
 ]};
 </script>
 <script src="assets/site.js"></script>
@@ -232,6 +246,8 @@ const BS=[["1 GB",1e9],["100 GB",1e11],["1 TB",1e12],["10 TB",1e13],["100 TB",1e
 let ms=0;function mapr(){on("mrB",ms);const w=($("mrI").value.toLowerCase().match(/[a-zà-ÿ']+/g)||[]),z=Math.ceil(w.length/3)||1,P=[0,1,2].map(i=>w.slice(i*z,(i+1)*z)),cnt=a=>{const m=new Map;a.forEach(([k,v])=>m.set(k,(m.get(k)||0)+v));return[...m]},M=P.map(p=>cnt(p.map(x=>[x,1]))),dest=k=>k[0]<"h"?0:k[0]<"p"?1:2,R=[0,1,2].map(i=>M.flat().filter(([k])=>dest(k)==i).sort((a,b)=>a[0]<b[0]?-1:1)),F=R.map(cnt),sh=a=>a.map(([k,v])=>`${esc(k)} ${v}`).join(", ")||"nothing",V=[P.map(p=>p.join(" ")||"nothing"),M.map(sh),R.map(sh),F.map(sh)][ms],N=ms<2?["Computer 1","Computer 2","Computer 3"]:["Computer 1: a to g","Computer 2: h to o","Computer 3: p to z"];$("mrD").innerHTML=V.map((v,i)=>`<div><b>${N[i]}</b>${ms==0?esc(v):v}</div>`).join("");$("mrM").innerHTML=["<b>Split.</b> Each computer gets a piece of the text.","<b>Map.</b> Each counts the words in its own piece. Nobody waits for anybody.","<b>Shuffle.</b> Counts for the same word must meet. So each word is sent to the computer that looks after its first letter. This step uses the network, and is usually the slow one.","<b>Reduce.</b> Each adds up its own words. Put the three lists together, and you're done."][ms]}btns("mrB",["1. Split","2. Map","3. Shuffle","4. Reduce"],i=>{ms=i;mapr()});$("mrI").addEventListener("input",mapr);
 
 const LG=[["Registers",10,10,[]],["Website",124,10,[]],["Suppliers",238,10,[]],["Sales",62,86,[0,1]],["Costs",238,86,[2]],["Profit",150,162,[3,4]],["Tax form",62,234,[5]],["Boss chart",200,234,[5]]];let lg=5;function lin(){const up=new Set,dn=new Set,U=i=>LG[i][3].forEach(k=>{up.add(k);U(k)}),D=i=>LG.forEach((j,k)=>{if(j[3].includes(i)){dn.add(k);D(k)}});U(lg);D(lg);graph("lnD",LG,i=>i==lg?["var(--hi)","#15161c",""]:up.has(i)?["var(--g)","currentColor","source"]:dn.has(i)?["var(--bad)","var(--bg)","affected"]:["var(--card)","currentColor",""],94);const L=s=>[...s].sort((a,b)=>a-b).map(i=>LG[i][0]).join(", ");$("lnM").innerHTML=`<b>${LG[lg][0]}</b>. `+(up.size?`If it looks wrong, check: ${L(up)}. `:"This is where the data starts. ")+(dn.size?`If you change it, warn the people who use: ${L(dn)}.`:"Nothing else is built on it.")}tapg("lnD",i=>{lg=i;lin()});
+const LF=[["Plan","Mia orders a lamp. The store needs her address for the delivery. It doesn't need her birthday, so it doesn't ask.","What do we need, and for how long?"],["Collect","Mia types her address. The form notices that the ZIP code has only four digits and asks again.","Is it correct, and does she know what it's for?"],["Store","The address goes into the database, encrypted, with a backup copy each night.","Who may see it? Where are the copies?"],["Clean and combine","For the sales report, her order is joined with thousands of others. The report needs only the city, so the street is left out.","Can we use less?"],["Use","The packing team prints the label. The manager sees that lamps sell well in her city.","Is this what she agreed to?"],["Share","The delivery company gets her name, address and phone number. It doesn't get her order history.","What may they do with it, and when do they delete it?"],["Archive","The lamp has arrived. The invoice must be kept for some years for the tax office. It moves to cheap, locked storage.","Does anybody still need this every day?"],["Delete","The time is up. The invoice is erased, and so are its backups and the delivery company's copy.","Is it really gone, everywhere?"]];
+stepper("lfS",LF.map(x=>({t:`<b>${x[0]}.</b> ${x[1]}<br><br><b>The question:</b> ${x[2]}`})),(_,i)=>{$("lfD").innerHTML=LF.map((x,k)=>`<li${k==i?' aria-current="step"':""} style="padding:8px 12px;margin:3px 0;border-radius:8px;${k==i?"background:var(--hi);color:#15161c;font-weight:700":k<i?"background:var(--g)":""}">${k+1}. ${x[0]}${k<i?" (done)":""}</li>`).join("")});
 SITE.boot(()=>{etl(0);dq();dag();idem();late();colm();big();mapr();lin()});
 }
 </script>

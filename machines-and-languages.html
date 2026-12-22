@@ -28,7 +28,7 @@
 <p>What's the simplest machine that can still do something useful? How much more can you do if you give it a little memory? And is there anything that no machine can do, however large?</p>
 <p>Computer scientists answer these questions with tiny imaginary machines, small enough to draw on a napkin. The surprise is how practical they are. One is inside every search box, game character and ticket gate.</p>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#fsm">A machine with moods</a><a href="#accept">Machines that read</a><a href="#count">Where it fails</a><a href="#gram">Rules that make sentences</a><a href="#ladder">The ladder</a><a href="#never">What no machine can do</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#fsm">A machine with moods</a><a href="#accept">Machines that read</a><a href="#count">Where it fails</a><a href="#fool">How to be sure</a><a href="#gram">Rules that make sentences</a><a href="#ladder">The ladder</a><a href="#never">What no machine can do</a><a href="#quiz-sec">Quiz</a></div></nav>
 <main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
@@ -88,7 +88,21 @@
 <p style="margin-top:16px">Brackets inside brackets are everywhere in code: a loop inside an <code>if</code> inside a function. That's why simple patterns can't fully check a programming language or a web page, and why the lesson on how programming languages work needs a proper parser.</p>
 </div></section>
 
-<section class="band" id="gram"><div class="in">
+<section class="band" id="fool"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>How can you be sure that it must fail?</h2>
+<div class="two">
+<div>
+<p>Maybe you just haven't found the right machine yet? No. You can prove that <b>no</b> machine with a fixed number of states can check brackets. The proof needs only this: if you put 5 pigeons in 4 holes, two of them share one.</p>
+<div class="ctl"><label>States the machine has: <span id="phV"></span><input type="range" id="phR" min="2" max="8" value="4"></label></div>
+<div id="phS"></div>
+</div>
+<div class="panel"><svg id="phD" viewBox="0 0 350 150" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">This is called the <a class="term" href="#words" data-g="pigeon">pigeonhole principle</a>. It works for a million states too: just type a million brackets. The other steps of the ladder below have proofs like this, each showing one thing that the machine can't keep apart.</p>
+</div></section>
+
+<section class="band pale" id="gram"><div class="in">
 <h2>Rules that make sentences</h2>
 <div class="two">
 <div>
@@ -106,19 +120,20 @@ name     = "Ann" | "Bob" | "the cat"</pre><p class="muted" style="margin:12px 0 
 <p style="margin-top:16px">Every programming language has a grammar like this, a few pages long. The program that reads your code follows it.</p>
 </div></section>
 
-<section class="band pale" id="ladder"><div class="in">
-<span class="lv">Advanced: how it's built</span>
+<section class="band" id="ladder"><div class="in">
 <h2>The ladder of machines</h2>
 <table class="stack"><thead><tr><th>Machine</th><th>Memory</th><th>Can handle</th><th>Can't handle</th></tr></thead><tbody>
 <tr><td>Finite-state machine</td><td>Only its state</td><td>Simple patterns, such as phone numbers</td><td>Matching brackets</td></tr>
 <tr><td>Machine with a stack</td><td>A pile. You can only see the top</td><td>Things inside things, such as code</td><td>The same word twice in a row, of any length</td></tr>
+<tr><td>Machine with a limited tape</td><td>A tape only as long as the input. You can go back and forth</td><td>The same word twice, or equally many a, b and c</td><td>Some tasks that need far more scratch paper</td></tr>
 <tr><td>Turing machine</td><td>An endless tape. You can go back and forth</td><td>Anything that any computer can do</td><td>Some questions, such as "will this program ever stop?"</td></tr>
 </tbody></table>
-<p style="margin-top:16px">The linguist Noam Chomsky set out this ladder of grammars in the 1950s, and it became a foundation of programming languages. (His full version has one more step, between the last two.)</p>
+<p style="margin-top:16px">The linguist Noam Chomsky set out this ladder of grammars in the 1950s, and it became a foundation of programming languages.</p>
+<p><b>Why does a stack fail at "equally many a, b and c"?</b> Pile up one plate for each a. Take one off for each b. That checks a against b, but now the pile is empty, and nothing is left to check c. With a tape, you can cross off one a, one b and one c, walk back, and start again. Grammars at this step are called <a class="term" href="#words" data-g="csg">context-sensitive</a>: a rule may depend on what stands next to the word.</p>
 <p><b>Here's the odd part.</b> Above the Turing machine, there's no next step. Extra tapes, more speed or more memory let it finish sooner, but nobody has found a machine that can work out something a Turing machine can't. Quantum computers don't change this either: they may be faster at some jobs, but they can't answer the impossible ones.</p>
 </div></section>
 
-<section class="band" id="never"><div class="in">
+<section class="band pale" id="never"><div class="in">
 <h2>What no machine can do</h2>
 <div class="cards" style="margin-top:0">
 <div class="card"><h3>Will it stop?</h3><p>No program can look at every other program and always say correctly whether it will finish. The Big ideas and history lesson walks through the reason.</p></div>
@@ -129,7 +144,7 @@ name     = "Ann" | "Bob" | "the cat"</pre><p class="muted" style="margin:12px 0 
 </div></section>
 
 
-<section class="band pale" id="quiz-sec"><div class="in">
+<section class="band" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
@@ -152,7 +167,9 @@ gl:[
 ["stack","Stack","A pile where you add and remove only at the top.","A pile of plates.","Open brackets waiting to be closed"],
 ["gram","Grammar","Rules that build every correct sentence of a language.","A recipe with choices.","sentence = person action"],
 ["tm","Turing machine","A simple imaginary machine with an endless tape. It can do anything a real computer can.","Someone with a pencil, an eraser and endless paper.","The model behind every computer"],
-["undec","Undecidable","A yes-or-no question that no program can always answer correctly.","A rule book that can't cover its own exceptions.","Will this program ever stop?"]
+["undec","Undecidable","A yes-or-no question that no program can always answer correctly.","A rule book that can't cover its own exceptions.","Will this program ever stop?"],
+["pigeon","Pigeonhole principle","If you have more things than boxes, at least one box holds two of them.","13 people: two share a birth month.","Proving that a small machine must mix two things up"],
+["csg","Context-sensitive grammar","A grammar whose rules may look at the neighbors of a word before replacing it.","\"A\" becomes \"an\" only if the next word begins with a vowel sound.","Equally many a, b and c"]
 ],
 quiz:[
 ["What decides what a finite-state machine does next?",["Everything that ever happened","Its current state and what just happened","A random choice","The time of day"],1,"It has no other memory."],
@@ -164,7 +181,8 @@ quiz:[
 ["What can a powerful PC work out that a Turing machine can't, given enough time?",["Videos","AI","Nothing","Large numbers"],2,"It's faster, but not able to do more in principle."],
 ["What does undecidable mean?",["Nobody has tried","It has been proved that no program can always answer it","It takes a long time","People disagree"],1,"It's a proven limit, not a lack of effort."],
 ["Which pair is equally powerful?",["Basic regex patterns and finite-state machines","A stack and a clock","A grammar and a printer","A gate and a Turing machine"],0,"Each can be turned into the other."],
-["A virus scanner sometimes gets it wrong. Why can't it be made perfect?",["The makers are lazy","No program can judge every possible program correctly","Viruses are too small","Computers are too slow"],1,"So real scanners use clues and probabilities."]
+["A virus scanner sometimes gets it wrong. Why can't it be made perfect?",["The makers are lazy","No program can judge every possible program correctly","Viruses are too small","Computers are too slow"],1,"So real scanners use clues and probabilities."],
+["Why must a machine with 100 states fail at matching brackets?",["It's too slow","After enough opening brackets, two different counts end in the same state","It can't read brackets","Its tape is too short"],1,"Then it has to give both the same answer, and one is wrong."]
 ]};
 </script>
 <script src="assets/site.js"></script>
@@ -206,6 +224,10 @@ const GR={sentence:["<person> <action>"],person:["<name>","<name> who <action>"]
 function gshow(){let first=true;$("grO").innerHTML=esc(gs).replace(/&lt;(\w+)&gt;/g,(m,n)=>{const s=first?"background:var(--hi);color:#15161c;":"";first=false;return`<span style="${s}border:1.5px solid currentColor;border-radius:6px;padding:1px 7px;font-weight:700">${n}</span>`})+(first?`<br><span class="ok">Finished</span> after ${gc} replacements.`:"");$("grN").disabled=first}
 function gnext(){const m=gs.match(/<(\w+)>/);if(!m)return;const o=GR[m[1]],long=gs.length>70;let c=o[Math.floor(Math.random()*o.length)];if(long&&m[1]=="person")c=o[0];if(long&&m[1]=="action")c=o[1];gs=gs.replace(m[0],c);gc++;gshow()}
 const gnew=()=>{gs="<sentence>";gc=0;gshow()};$("grN").addEventListener("click",gnext);$("grX").addEventListener("click",gnew);
+const PH={s:0};stepper("phS",[0,1,2,3].map(()=>({t:""})),(_,i)=>{PH.s=i;pigeon()});
+function pigeon(){const n=+$("phR").value,i=PH.s;$("phV").textContent=n;const W=342/n;let h="";const cell=k=>k<n?k:1;for(let k=0;k<n;k++){const two=i>=1&&k==1;h+=`<rect x="${6+k*W}" y="50" width="${W-6}" height="60" rx="6" fill="${two?"var(--hi)":"var(--g)"}" stroke="currentColor" stroke-width="2"/><text x="${3+k*W+W/2}" y="130" font-size="13" text-anchor="middle">${"ABCDEFGH"[k]}</text>`}for(let c=0;c<=(i>=1?n:n-1);c++){const k=cell(c),two=i>=1&&k==1;h+=`<text x="${3+k*W+W/2}" y="${two?(c==1?75:98):87}" font-size="18" text-anchor="middle"${two?' style="fill:#15161c"':""}>${c}</text>`}$("phD").innerHTML=h+'<text x="6" y="30" font-size="14">State after this many (</text>';$("phD").setAttribute("aria-label",`${n} states`+(i?`. After 1 and after ${n} brackets, the machine is in the same state B`:""));
+ const o=k=>`<code>${"(".repeat(k)}</code>`,c="<code>)</code>",T=[`Type opening brackets, one after another. After 0, 1, 2 and so on up to ${n-1}, the machine could be in a different state each time. That's all ${n} states used.`,`Type one more. There's no new state left, so it must go back to one it has already used. Say it's B. Now <b>1 bracket and ${n} brackets look the same</b> to the machine.`,`Now type one closing bracket. After ${o(1)} that's correct, and the machine must say yes. After ${o(n)} it's wrong, and it must say no.`,`But it was in the same state both times and read the same ${c}. So it gives the same answer both times. <b>One of the two is wrong.</b> No matter how you build it, some input fools it.`];$("phS").querySelector(".msg,[aria-live]").innerHTML=T[i]}
+$("phR").addEventListener("input",pigeon);
 SITE.boot(()=>{gd("It's locked. What will you do?");fr();brk();gnew()});
 }
 </script>

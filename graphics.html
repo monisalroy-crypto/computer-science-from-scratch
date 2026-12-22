@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Computer graphics</title>
-<meta name="claude:search" content="Part of a beginner computer science course: how a flat screen shows a solid world. You zoom into two kinds of picture, turn a ball made of triangles, follow a cube through the graphics pipeline, write light as a sum, trace rays off mirrors, and take a quiz.">
+<meta name="claude:search" content="Part of a beginner computer science course: how a flat screen shows a solid world. You zoom into two kinds of picture, mix colors for your eye, turn a ball made of triangles, follow a cube through the graphics pipeline, write light as a sum, trace rays off mirrors, and take a quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -27,7 +27,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>Your screen is a flat grid of colored dots. Yet a game can show you a mountain, a wet street or a dragon, and redraw the whole scene 60 times a second.</p>
 <p>It's done with triangles, simple sums and a chip that can do billions of them at once. Every picture on this page is worked out live by your own device.</p>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#kinds">Two kinds of picture</a><a href="#tri">Everything is triangles</a><a href="#persp">Far things look small</a><a href="#pipe">From corners to pixels</a><a href="#light">Light is a sum</a><a href="#ray">Following the light</a><a href="#budget">Why you need a special chip</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#kinds">Two kinds of picture</a><a href="#eye">How your eye sees color</a><a href="#tri">Everything is triangles</a><a href="#persp">Far things look small</a><a href="#pipe">From corners to pixels</a><a href="#light">Light is a sum</a><a href="#ray">Following the light</a><a href="#budget">Why you need a special chip</a><a href="#quiz-sec">Quiz</a></div></nav>
 <main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
@@ -51,7 +51,22 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 </div></section>
 
-<section class="band" id="tri"><div class="in">
+<section class="band" id="eye"><div class="in">
+<h2>Your eye has three kinds of color sensor</h2>
+<div class="two">
+<div>
+<p>Why does a screen use red, green and blue? Because of you. The back of your eye has about 6 million <a class="term" href="#words" data-g="cone">cones</a>, in three kinds. One reacts most to long light waves, one to middle ones, one to short ones. Your brain compares the three answers and calls the result a color.</p>
+<p>So a screen needn't make real yellow light. It mixes red and green, and your cones give the same answer as for yellow. Mix a color.</p>
+<div class="ctl"><label>Red: <span id="eyRV"></span><input type="range" id="eyR" min="0" max="255" value="255"></label><label>Green: <span id="eyGV"></span><input type="range" id="eyG" min="0" max="255" value="200"></label><label>Blue: <span id="eyBV"></span><input type="range" id="eyB" min="0" max="255" value="0"></label></div>
+</div>
+<div class="panel"><div id="eyS" role="img" style="height:110px;border-radius:10px;border:1px solid var(--line)"></div><p class="msg" id="eyM" aria-live="polite" style="margin-top:12px"></p>
+<p><b>The same color, written four ways</b></p><table class="stack"><thead><tr><th>System</th><th>This color</th><th>Made for</th></tr></thead><tbody id="eyT"></tbody></table></div>
+</div>
+<p style="margin-top:16px">A printer works the other way round. White paper reflects all light, and each ink <b>takes some away</b>. That's why printers mix cyan, magenta and yellow, and add black. Some bright screen colors can't be printed at all.</p>
+<p>In dim light, other sensors take over: about 120 million <a class="term" href="#words" data-g="rod">rods</a>. They're very sensitive but can't tell colors apart, so at night everything looks gray. And about 8% of men and 0.4% of women have trouble telling red from green. Never let color alone carry a message.</p>
+</div></section>
+
+<section class="band pale" id="tri"><div class="in">
 <h2>Everything is triangles</h2>
 <div class="two">
 <div>
@@ -63,7 +78,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 </div></section>
 
-<section class="band pale" id="persp"><div class="in">
+<section class="band" id="persp"><div class="in">
 <span class="lv">Intermediate: how it works</span>
 <h2>Far things look small: one division</h2>
 <div class="two">
@@ -78,7 +93,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p style="margin-top:16px">Turning, stretching and moving are done with the matrices from the Linear algebra lesson. Every corner in the scene goes through the same few sums.</p>
 </div></section>
 
-<section class="band" id="pipe"><div class="in">
+<section class="band pale" id="pipe"><div class="in">
 <h2>From corners to pixels</h2>
 <div class="two">
 <div>
@@ -89,7 +104,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 </div></section>
 
-<section class="band pale" id="light"><div class="in">
+<section class="band" id="light"><div class="in">
 <span class="lv">Advanced: how it's built</span>
 <h2>Light is a sum</h2>
 <div class="two">
@@ -106,7 +121,7 @@ shine = dot(mirror, to_eye) ** 40
 </div>
 </div></section>
 
-<section class="band" id="ray"><div class="in">
+<section class="band pale" id="ray"><div class="in">
 <h2>Following the light: ray tracing</h2>
 <div class="two">
 <div>
@@ -120,7 +135,7 @@ shine = dot(mirror, to_eye) ** 40
 <p style="margin-top:16px">Films use this kind of method, and one frame can take hours. Many games mix the two: the pipeline for most of the picture, and a few rays for reflections and shadows. Software then smooths out the grain.</p>
 </div></section>
 
-<section class="band pale" id="budget"><div class="in">
+<section class="band" id="budget"><div class="in">
 <h2>Why you need a special chip</h2>
 <div class="two">
 <div>
@@ -139,14 +154,14 @@ shine = dot(mirror, to_eye) ** 40
 </div></section>
 
 
-<section class="band" id="quiz-sec"><div class="in">
+<section class="band pale" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>The main steps of the graphics pipeline, in order.<span><a href="https://wikis.khronos.org/opengl/Rendering_Pipeline">Rendering Pipeline Overview</a>, Khronos Group.</span></li></ul>
+<ul><li>The main steps of the graphics pipeline, in order.<span><a href="https://wikis.khronos.org/opengl/Rendering_Pipeline">Rendering Pipeline Overview</a>, Khronos Group.</span></li><li>Cones, rods, and how common red-green color blindness is.<span><a href="https://openstax.org/books/introduction-behavioral-neuroscience/pages/6-2-the-retina">Introduction to Behavioral Neuroscience, 6.2 The Retina</a>, OpenStax.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://wikis.khronos.org/opengl/Rendering_Pipeline">Khronos, rendering pipeline overview</a>. The pictures are drawn by simple programs on this page. Real game engines follow the same ideas with far more detail.</p></div></div><!--/sources-->
 </div></section>
 
@@ -164,7 +179,9 @@ gl:[
 ["shader","Shader","A tiny program that runs for every corner or every dot.","One instruction shouted to a stadium of painters.","color = base * light"],
 ["ray","Ray tracing","Following lines of light through a scene.","Tracing a snooker ball backwards.","Mirrors, glass, soft shadows"],
 ["frame","Frame","One complete picture in a moving scene.","One page of a flick book.","60 frames a second"],
-["gpu","Graphics processor (GPU)","A chip with thousands of simple workers.","A stadium of people who each add two numbers.","Games, video, AI"]
+["gpu","Graphics processor (GPU)","A chip with thousands of simple workers.","A stadium of people who each add two numbers.","Games, video, AI"],
+["cone","Cones","Sensors in the eye that see color in bright light. Most people have three kinds.","Three friends, each with a favorite color.","Long, middle and short light waves"],
+["rod","Rods","Very sensitive sensors in the eye for dim light. They don't see color.","A night watchman who sees only shades of gray.","Why colors fade at dusk"]
 ],
 quiz:[
 ["You make a small photo ten times bigger. Why does it look blocky?",["The screen is broken","It holds only so many dots, and each one becomes bigger","Photos fade","It's a vector image"],1,"There's no extra detail to show."],
@@ -176,7 +193,8 @@ quiz:[
 ["When does a surface look brightest?",["When it faces the light","When it's sideways to the light","When it's far away","When it's round"],0,"The dot product is then close to 1."],
 ["What is ray tracing especially good at?",["Saving battery","Reflections and shadows","Typing","Making files smaller"],1,"Because it follows the light itself."],
 ["At 60 frames a second, how long is there for each frame?",["About 1 second","About 17 thousandths of a second","About 1 millionth of a second","1 minute"],1,"1 ÷ 60 is about 0.0167 seconds."],
-["Why is a GPU good at drawing?",["It's a very clever single worker","Thousands of simple workers do the same sum on different dots","It has more memory than a CPU","It's bigger"],1,"The dots don't need to wait for each other."]
+["Why is a GPU good at drawing?",["It's a very clever single worker","Thousands of simple workers do the same sum on different dots","It has more memory than a CPU","It's bigger"],1,"The dots don't need to wait for each other."],
+["Why do screens use exactly red, green and blue?",["They're the prettiest","The eye has three kinds of color sensor, and these three can steer them","Other lamps can't be built","Paper needs them"],1,"The screen only has to give your cones the right mix."]
 ]};
 </script>
 <script src="assets/site.js"></script>
@@ -226,7 +244,12 @@ function rays(){const n=+$("ryR").value,sd=$("ryS").checked,c=$("ryC").getContex
 
 /* budget */
 const SC=[["Phone",1080,2400],["Full HD",1920,1080],["4K",3840,2160]],FP=[30,60,120];let bs=1,bf=1;function bud(){on("bgS",bs);on("bgF",bf);const s=SC[bs],p=s[1]*s[2],f=FP[bf];$("bgM").innerHTML=`${s[1].toLocaleString("en-US")} × ${s[2].toLocaleString("en-US")} is <b>${(p/1e6).toFixed(1)} million dots</b>. At ${f} frames a second, that's <b>${Math.round(p*f/1e6).toLocaleString("en-US")} million dots every second</b>, with only ${(1000/f).toFixed(1)} thousandths of a second for each frame. And each dot may need hundreds of sums.`}btns("bgS",SC.map(s=>s[0]),i=>{bs=i;bud()});btns("bgF",FP.map(f=>f+" a second"),i=>{bf=i;bud()});
-SITE.boot(()=>{zoom();ball();persp();shade();rays();bud()});
+["eyR","eyG","eyB"].forEach(i=>$(i).addEventListener("input",()=>eye()));
+function eye(){const [r,g,b]=["eyR","eyG","eyB"].map(i=>+$(i).value);["R","G","B"].forEach((k,i)=>$("ey"+k+"V").textContent=[r,g,b][i]);const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,l=(mx+mn)/510,s=d?d/255/(1-Math.abs(2*l-1)):0;let h=!d?0:mx==r?((g-b)/d+6)%6:mx==g?(b-r)/d+2:(r-g)/d+4;h=Math.round(h*60)%360;const pc=x=>Math.round(x*100)+"%",k=1-mx/255,ink=v=>k==1?0:(1-v/255-k)/(1-k),y=(.299*r+.587*g+.114*b)/255;
+ const nm=mx<40?"nearly black":s<.12?(l>.9?"nearly white":"gray"):l<.28&&h>=15&&h<50?"brown":h<15||h>=345?(l>.75?"pink":"red"):h<45?"orange":h<70?"yellow":h<165?"green":h<195?"cyan":h<255?"blue":h<290?"violet":"magenta or pink";
+ $("eyS").style.background=`rgb(${r},${g},${b})`;$("eyS").setAttribute("aria-label","Your color: "+nm);$("eyM").innerHTML=`You see <b>${nm}</b>.`+(nm=="yellow"&&b<60?" There's no yellow light here, only red and green.":"");
+ $("eyT").innerHTML=[["RGB",`${r}, ${g}, ${b}`,"Screens"],["HSL",`${h}°, ${pc(s)}, ${pc(l)}`,"People choosing a color: which hue, how strong, how light"],["CMYK",[r,g,b].map(v=>pc(ink(v))).join(", ")+", "+pc(k),"Printers. A simple estimate; real ones depend on ink and paper"],["YCbCr",`Brightness ${pc(y)}, plus two color numbers`,"Photos and video. Eyes notice brightness most, so color can be stored roughly"]].map(x=>`<tr><td data-label="System"><b>${x[0]}</b></td><td data-label="This color">${x[1]}</td><td data-label="Made for">${x[2]}</td></tr>`).join("")}
+SITE.boot(()=>{eye();zoom();ball();persp();shade();rays();bud()});
 matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>{zoom();ball();persp();shade()});
 }
 </script>
