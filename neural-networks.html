@@ -16,7 +16,7 @@
 .sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
 canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
 .gr{display:grid;gap:2px;touch-action:manipulation}.gr button,.gr i{aspect-ratio:1;min-width:0;min-height:0;padding:0;border:1px solid var(--line);border-radius:2px;display:block}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.duo p{margin:0 0 6px;font-weight:600}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,312px),1fr));gap:14px}.duo p{margin:0 0 6px;font-weight:600}
 .k3{display:inline-grid;grid-template-columns:repeat(3,44px);gap:2px}.k3 span{border:1px solid var(--line);text-align:center;padding:7px 0;font:600 16px var(--mono)}
 .wds span{display:inline-block;margin:0 5px 7px 0;padding:4px 9px;border-radius:7px;border:1.5px solid var(--line)}
 </style>
@@ -33,6 +33,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>Put thousands together and they can recognize a face, read handwriting or translate a letter. Nobody writes the rules. This lesson shows where they come from.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#net">Train a real network</a><a href="#layer">Why layers?</a><a href="#back">Passing back the blame</a><a href="#see">How a computer sees</a><a href="#read">Why language is harder</a><a href="#limit">Clever, not wise</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -133,9 +134,13 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-<p class="src">Sources: the demos on this page do their real sums on your device. The panda example comes from <a href="https://arxiv.org/abs/1412.6572">Goodfellow and others, 2014</a>.</p>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Tiny changes to a picture can fool a network.<span><a href="https://arxiv.org/abs/1412.6572">Explaining and Harnessing Adversarial Examples</a>, Goodfellow, Shlens and Szegedy, 2014.</span></li></ul>
+<div class="srckeep"><p class="src">Sources: the demos on this page do their real sums on your device. The panda example comes from <a href="https://arxiv.org/abs/1412.6572">Goodfellow and others, 2014</a>.</p></div></div><!--/sources-->
 </div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>

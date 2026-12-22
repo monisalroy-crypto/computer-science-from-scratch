@@ -24,7 +24,7 @@ svg.net{width:100%;height:auto;display:block}
 .pkts{display:flex;flex-wrap:wrap;gap:8px;min-height:70px;margin:10px 0;padding:8px;border:2px dashed var(--line);border-radius:12px}
 .pkt{border:1px solid var(--edge);border-radius:10px;padding:6px 10px;background:var(--card);font-weight:600}
 .pkt small{display:block;font-size:12px;color:var(--soft)}
-.pkt.lost{opacity:.3;text-decoration:line-through}
+.pkt.lost{opacity:.7;text-decoration:line-through}
 .codes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
 .codes button{text-align:left;display:block;width:100%}
 .codes b{font:700 24px Gabarito,Figtree,sans-serif;display:block}
@@ -52,6 +52,7 @@ svg.net{width:100%;height:auto;display:block}
 </div>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#kinds">Kinds of network</a><a href="#ip">IP addresses</a><a href="#packets">Packets</a><a href="#dns">DNS</a><a href="#url">Web addresses</a><a href="#http">HTTP</a><a href="#layers">Layers</a><a href="#speed">Speed</a><a href="#wifi">Wi-Fi and mobile</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -222,8 +223,11 @@ Content-Type: text/html
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-</div></section>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. This lesson teaches common textbook ideas, so it has no single source to list.</p>
+<div class="srckeep"></div></div><!--/sources--></div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>

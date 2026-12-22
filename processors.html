@@ -31,6 +31,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>No processor is best at everything. A racing car is fast, but it's a poor way to move house. This lesson shows who's good at what, and why.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#four">Four workers</a><a href="#cores">More cores</a><a href="#lang">x86, Arm, RISC-V</a><a href="#risc">Short or long orders?</a><a href="#big">Big and small cores</a><a href="#simd">One order for many</a><a href="#guess">The guessing chip</a><a href="#wave">The factory line</a><a href="#buy">What do I need?</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -65,6 +66,11 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><svg id="coD" viewBox="0 0 340 220" role="img"></svg></div>
 </div>
+<h3 style="margin-top:28px">What does "8 cores, 16 threads" mean?</h3>
+<p>You'll see this on the box or in the shop. The first number counts the real cores. The second counts how many lines of work the chip can hold at the same moment. Here each core holds two, so the operating system sees 16 places for work. These places are called <a class="term" href="#words" data-g="hthread">hardware threads</a>.</p>
+<p>Think of one cook with two orders. While the first pot heats up, the cook chops for the second. Less time is wasted, but it's still one cook with one pair of hands. So 16 threads on 8 cores are often faster than 8 threads, but nowhere near as fast as 16 real cores.</p>
+<p>Many chips have the same number twice, such as "20 cores, 20 threads". Each core then holds one line of work. That isn't a fault: some makers leave the second thread out on purpose. In chips with big and small cores, sometimes only the big ones hold two. When you compare computers, look at tests of the programs you use, not just at these numbers.</p>
+<p class="muted">Intel's name for this is Hyper-Threading, and some newer Intel chips <a href="https://www.intel.com/content/www/us/en/support/articles/000100363.html">are designed without it</a>. The general name is simultaneous multithreading, or SMT. The threads that a program makes for itself are explained in the Threads and locks lesson.</p>
 </div></section>
 
 <section class="band pale" id="lang"><div class="in">
@@ -164,9 +170,13 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-<p class="src">The race and the predictor are simplified models. The number of cells in the first TPU comes from <a href="https://cloud.google.com/blog/products/ai-machine-learning/an-in-depth-look-at-googles-first-tensor-processing-unit-tpu">Google's own description</a>.</p>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>macOS 27 is the last version with full support for Rosetta 2.<span><a href="https://developer.apple.com/news/?id=w5ngl9k2">Upcoming changes to Rosetta support for Intel-based macOS apps</a>, Apple. This can change. Next check due: September 2027.</span></li><li>Google&#x27;s first TPU had 256 by 256 cells, 65,536 in all.<span><a href="https://cloud.google.com/blog/products/ai-machine-learning/an-in-depth-look-at-googles-first-tensor-processing-unit-tpu">An in-depth look at Google&#x27;s first Tensor Processing Unit (TPU)</a>, Google Cloud.</span></li></ul>
+<div class="srckeep"><p class="src">The race and the predictor are simplified models. The number of cells in the first TPU comes from <a href="https://cloud.google.com/blog/products/ai-machine-learning/an-in-depth-look-at-googles-first-tensor-processing-unit-tpu">Google's own description</a>.</p></div></div><!--/sources-->
 </div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>
@@ -177,6 +187,7 @@ gl:[
 ["tpu","TPU","Google's chip for the multiplications in AI.","A factory line for one dish.","In data centers"],
 ["npu","NPU","A small, thrifty chip for AI in phones and laptops.","A mini factory line in your pocket.","Blurring the background in a call"],
 ["core","Core","A complete processor within a chip.","One cook in the kitchen.","8 cores"],
+["hthread","Hardware thread","A place in a core that holds one line of work. Some cores have two.","One of two orders that the same cook works on in turn.","8 cores, 16 threads"],
 ["isa","Instruction set","The list of commands that a processor understands.","The language a cook speaks.","x86-64, Arm, RISC-V"],
 ["risc","RISC and CISC","Two styles: many simple commands, or fewer, more powerful ones.","\"Take, cut, put\" or \"make a salad\".","Arm is RISC, x86 comes from CISC"],
 ["simd","SIMD","One command works on several numbers at once.","A cutter with eight blades.","Brightening a photo"],

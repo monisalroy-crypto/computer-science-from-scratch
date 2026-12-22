@@ -32,6 +32,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>This is the everyday knowledge of the people who keep networks running, and it explains most of the strange things that home routers do.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#wrap">Envelopes in envelopes</a><a href="#dhcp">Getting an address</a><a href="#subnet">Streets of addresses</a><a href="#switch">How a switch learns</a><a href="#nat">Ten devices, one address</a><a href="#tcp">Hello, hello, goodbye</a><a href="#route">Which way now?</a><a href="#fault">Find the fault</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -163,9 +164,13 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-<p class="src">Sources: <a href="https://www.rfc-editor.org/rfc/rfc1918">RFC 1918, private addresses</a>. The public addresses on this page come from ranges that are kept for examples. The switch, router and connection are simplified.</p>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Three address ranges are set aside for private networks.<span><a href="https://www.rfc-editor.org/rfc/rfc1918">RFC 1918: Address Allocation for Private Internets</a>, IETF.</span></li></ul>
+<div class="srckeep"><p class="src">Sources: <a href="https://www.rfc-editor.org/rfc/rfc1918">RFC 1918, private addresses</a>. The public addresses on this page come from ranges that are kept for examples. The switch, router and connection are simplified.</p></div></div><!--/sources-->
 </div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>

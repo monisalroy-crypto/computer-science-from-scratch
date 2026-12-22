@@ -30,6 +30,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>What they really do is stranger, and more beautiful: they let wrong answers cancel each other out, like waves. This works only for a few kinds of problem. For those, it could change a lot.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#bit">A new kind of bit</a><a href="#wave">The real trick</a><a href="#circuit">Your own circuit</a><a href="#link">Linked together</a><a href="#search">Search faster</a><a href="#noise">The catch</a><a href="#truth">Fact or hype?</a><a href="#code">A look at the code</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -149,9 +150,13 @@ print(qc)       # draws the circuit</pre>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-<p class="src">Sources: Google, Willow (December 2024); Gidney, estimate for breaking RSA-2048 (2025); NIST, post-quantum cryptography. As of December 2026. The circuits on this page are calculated exactly, without the errors of a real machine.</p>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>A 2026 paper: under 100,000 qubits might break RSA-2048.<span><a href="https://arxiv.org/pdf/2602.11457">The Pinnacle Architecture</a>, Webster and others, Iceberg Quantum. This can change. Next check due: June 2027.</span></li><li>The 2025 estimate: under one million qubits, down from 20 million.<span><a href="https://arxiv.org/abs/2505.15917">How to factor 2048 bit RSA integers with less than a million noisy qubits</a>, Craig Gidney, Google. This can change. Next check due: June 2027.</span></li><li>Willow&#x27;s errors halved each time the group of qubits got larger.<span><a href="https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/">Meet Willow, our state-of-the-art quantum chip</a>, Google. This can change. Next check due: December 2027.</span></li><li>AES is expected to stay secure against quantum computers.<span><a href="https://csrc.nist.gov/projects/post-quantum-cryptography/faqs">Post-Quantum Cryptography FAQs</a>, NIST. This can change. Next check due: December 2027.</span></li></ul>
+<div class="srckeep"><p class="src">Sources: Google, Willow (December 2024); Gidney, estimate for breaking RSA-2048 (2025); NIST, post-quantum cryptography. As of December 2026. The circuits on this page are calculated exactly, without the errors of a real machine.</p></div></div><!--/sources-->
 </div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>

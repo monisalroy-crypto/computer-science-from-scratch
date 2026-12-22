@@ -26,6 +26,7 @@
 <p><a class="term" href="#words" data-g="stat">Statistics</a> is the set of tools for answering that. The Data analysis lesson showed averages and charts. Here you'll learn how much to trust them.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#spread">Same average, different day</a><a href="#percent">What averages hide</a><a href="#sure">How sure can you be?</a><a href="#ab">Did the change work?</a><a href="#line">Drawing the best line</a><a href="#many">Test enough things</a><a href="#stream">An average without the list</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -142,9 +143,13 @@
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-<p class="src">Sources: <a href="https://docs.python.org/3/library/statistics.html">Python, statistics</a>; <a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google, monitoring distributed systems</a>; <a href="https://www.itl.nist.gov/div898/handbook/">NIST, handbook of statistical methods</a>. All the data on this page is made up.</p>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>How the median and the standard deviation are worked out.<span><a href="https://docs.python.org/3/library/statistics.html">statistics: Mathematical statistics functions</a>, Python documentation.</span></li></ul>
+<div class="srckeep"><p class="src">Sources: <a href="https://docs.python.org/3/library/statistics.html">Python, statistics</a>; <a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google, monitoring distributed systems</a>; <a href="https://www.itl.nist.gov/div898/handbook/">NIST, handbook of statistical methods</a>. All the data on this page is made up.</p></div></div><!--/sources-->
 </div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>
@@ -209,7 +214,7 @@ $("ciN").addEventListener("input",pollRun);$("ciR").addEventListener("click",pol
 
 /* shuffle test: put k buyers into two groups of 200 at random */
 function shuffle(k,times){const D=[];for(let r=0;r<times;r++){let a=0,left=200,tot=400;for(let i=0;i<k;i++){if(Math.random()<left/tot){a++;left--}tot--}D.push(k-2*a)}return D}
-let AB=null;function ab(run){const a=+$("abA").value,b=+$("abB").value,g=Math.abs(b-a);$("abAV").textContent=a;$("abBV").textContent=b;if(!run){AB=null;$("abS").innerHTML=T(170,95,"Press Shuffle to test your gap");$("abM").innerHTML=`B sold ${b==a?"the same as A":`<b>${Math.abs(b-a)} ${b>a?"more":"fewer"}</b> than A`}: ${b/2}% against ${a/2}%.`;return}
+let AB=null;function ab(run){const a=+$("abA").value,b=+$("abB").value,g=Math.abs(b-a);$("abAV").textContent=a;$("abBV").textContent=b;if(!run){AB=null;$("abS").setAttribute("aria-label","Empty chart. Press Shuffle to test your gap.");$("abS").innerHTML=T(170,95,"Press Shuffle to test your gap");$("abM").innerHTML=`B sold ${b==a?"the same as A":`<b>${Math.abs(b-a)} ${b>a?"more":"fewer"}</b> than A`}: ${b/2}% against ${a/2}%.`;return}
  AB=shuffle(a+b,1000);const X=d=>170+Math.max(-44,Math.min(44,d))*3.4,C={};AB.forEach(d=>C[d]=(C[d]||0)+1);const mx=Math.max(...Object.values(C)),n=AB.filter(d=>Math.abs(d)>=g).length;
  $("abS").innerHTML=Object.entries(C).map(([d,c])=>`<rect x="${X(+d)-2.6}" y="${140-c/mx*110}" width="5.2" height="${c/mx*110}" fill="${Math.abs(d)>=g?"var(--bad)":"var(--fill)"}"/>`).join("")+`<path d="M16 140H324" stroke="currentColor"/>`+[-40,-20,0,20,40].map(d=>T(X(d),158,d>0?"+"+d:d<0?"−"+-d:0)).join("")+(g?`<path d="M${X(b-a)} 24V140" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>`+T(Math.max(40,Math.min(300,X(b-a))),17,"your gap"):"")+T(170,180,"How many more B sold, by luck alone");$("abS").setAttribute("aria-label",`${n} of 1,000 shuffles made a gap of ${g} or more`);
  const p=n/1000;$("abM").innerHTML=`Luck alone made a gap of ${g} or more, either way, in <b>${F(n)} of 1,000</b> shuffles (red). ${p<.01?"That's rare, so this is strong evidence of a real difference.":p<.05?"That's fairly rare. It's worth running the test again to be sure.":"That happens often enough that you shouldn't trust this gap yet. Test more people."}`}

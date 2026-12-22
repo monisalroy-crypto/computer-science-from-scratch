@@ -12,7 +12,7 @@
 input[type=range]{width:100%}
 .sum{display:grid;gap:10px}.sum>div{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px;font-size:15px}.sum b{display:block;font:700 18px var(--display)}
 .phone{border:4px solid var(--ink);border-radius:26px;padding:16px 14px;max-width:300px;margin:0 auto;background:var(--card);min-height:280px;display:grid;align-content:start;gap:10px}
-.phone .app{border:2px solid var(--ink);border-radius:12px;padding:12px;background:var(--pale)}.phone .app.live{background:var(--hi);color:#15161c}.phone .app.gone{opacity:.45;border-style:dashed}
+.phone .app{border:2px solid var(--ink);border-radius:12px;padding:12px;background:var(--pale)}.phone .app.live{background:var(--hi);color:#15161c}.phone .app.gone{opacity:.7;border-style:dashed}
 .perm{list-style:none;padding:0;display:grid;gap:8px}.perm li{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:8px 12px;font-size:16px}
 .peo{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin:12px 0}.peo i{aspect-ratio:1;border-radius:50%;background:var(--line)}.peo .got{background:var(--fill)}.peo .bad{background:var(--bad)}
 </style>
@@ -29,6 +29,7 @@ input[type=range]{width:100%}
 <p>This lesson follows one app, a simple shopping list, from the first idea to an update on thousands of phones.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#kinds">Ways to build one</a><a href="#life">The life of an app</a><a href="#box">Apps in their own box</a><a href="#store">Into the store</a><a href="#roll">Updating safely</a><a href="#hard">What makes it hard</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -127,9 +128,13 @@ input[type=range]{width:100%}
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-<p class="src">Sources: <a href="https://source.android.com/docs/security/app-sandbox">Android, application sandbox</a>; <a href="https://developer.android.com/guide/components/activities/activity-lifecycle">Android, the activity lifecycle</a>; <a href="https://support.google.com/googleplay/android-developer/answer/6112435">Google Play, registration fee</a>; <a href="https://support.google.com/googleplay/android-developer/answer/14151465">Google Play, testing rules for new personal accounts</a>; <a href="https://support.google.com/googleplay/android-developer/answer/6346149">Google Play, staged rollouts</a>; <a href="https://developer.apple.com/support/compare-memberships/">Apple, comparing memberships</a>; <a href="https://developer.apple.com/support/enrollment/">Apple, enrolment and the annual fee</a>. The crash numbers are invented for the example.</p>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Google Play charges US$25 once.<span><a href="https://support.google.com/googleplay/android-developer/answer/6112435">Get started with Play Console</a>, Google. This can change. Next check due: June 2027.</span></li><li>New personal Google Play accounts need 12 testers for 14 days.<span><a href="https://support.google.com/googleplay/android-developer/answer/14151465">App testing requirements for new personal developer accounts</a>, Google. This can change. Next check due: June 2027.</span></li><li>Apple&#x27;s developer program costs US$99 a year.<span><a href="https://developer.apple.com/support/enrollment/">Enrollment</a>, Apple. This can change. Next check due: June 2027.</span></li><li>Android keeps apps apart from each other.<span><a href="https://source.android.com/docs/security/app-sandbox">Application Sandbox</a>, Android Open Source Project.</span></li></ul>
+<div class="srckeep"><p class="src">Sources: <a href="https://source.android.com/docs/security/app-sandbox">Android, application sandbox</a>; <a href="https://developer.android.com/guide/components/activities/activity-lifecycle">Android, the activity lifecycle</a>; <a href="https://support.google.com/googleplay/android-developer/answer/6112435">Google Play, registration fee</a>; <a href="https://support.google.com/googleplay/android-developer/answer/14151465">Google Play, testing rules for new personal accounts</a>; <a href="https://support.google.com/googleplay/android-developer/answer/6346149">Google Play, staged rollouts</a>; <a href="https://developer.apple.com/support/compare-memberships/">Apple, comparing memberships</a>; <a href="https://developer.apple.com/support/enrollment/">Apple, enrollment and the annual fee</a>. The crash numbers are invented for the example.</p></div></div><!--/sources-->
 </div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>

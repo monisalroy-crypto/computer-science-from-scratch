@@ -23,7 +23,7 @@ input[type=range]{width:100%}.mono{font-family:var(--mono)}
 .ladder a.now{border-color:#fff;box-shadow:0 0 0 3px #fff inset}
 .legs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px}
 .legs>div{display:grid;gap:5px}
-.legs h4{margin:4px 0 0;font:600 13px Figtree,sans-serif;color:#dfe6ff;text-align:center}
+.legs .lh{margin:4px 0 0;font:600 13px Figtree,sans-serif;color:#dfe6ff;text-align:center}
 .legs a{grid-template-columns:2.2em minmax(0,1fr)}.legs a span{grid-column:2;text-align:left}
 @media(max-width:480px){.ladder a span{display:none}}
 /* ladder check */
@@ -157,7 +157,7 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 /* code panels */
 .panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 @media(max-width:460px){.panels{grid-template-columns:minmax(0,1fr)}}
-.panels div{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);opacity:.7;transition:opacity .3s,border-color .3s}
+.panels div{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);opacity:.9;transition:opacity .3s,border-color .3s}
 .panels div.show{opacity:1}
 .panels div.now{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue) inset}
 .panels small{display:block;font-size:12px;color:var(--soft);font-weight:600}
@@ -197,6 +197,7 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 <nav class="ladder" id="ladder" aria-label="The ladder of fourteen rungs"></nav>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#ohm">Push, flow and squeeze</a><a href="#r3">3 Voltage as bits</a><a href="#r4">4 Transistors</a><a href="#heat">Why chips get hot</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -314,9 +315,13 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-<p class="src">Sources: <a href="https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law/all">SparkFun, voltage, current, resistance and Ohm's law</a>; <a href="https://learn.sparkfun.com/tutorials/logic-levels">SparkFun, logic levels</a>; <a href="https://www.computerhistory.org/siliconengine/">Computer History Museum, the silicon engine</a>; Apple and NVIDIA announcements for the transistor counts; <a href="https://spectrum.ieee.org/">IEEE Spectrum</a> on the names of chip generations. The LED numbers use a 5 V supply and a red LED that takes about 2 V.</p>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Apple&#x27;s M4 chip has 28 billion transistors.<span><a href="https://apple.com/newsroom/2024/05/apple-introduces-m4-chip">Apple introduces M4 chip</a>, Apple.</span></li></ul>
+<div class="srckeep"><p class="src">Sources: <a href="https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law/all">SparkFun, voltage, current, resistance and Ohm's law</a>; <a href="https://learn.sparkfun.com/tutorials/logic-levels">SparkFun, logic levels</a>; <a href="https://www.computerhistory.org/siliconengine/">Computer History Museum, the silicon engine</a>; Apple and NVIDIA announcements for the transistor counts; <a href="https://spectrum.ieee.org/">IEEE Spectrum</a> on the names of chip generations. The LED numbers use a 5 V supply and a red LED that takes about 2 V.</p></div></div><!--/sources-->
 </div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>
@@ -361,7 +366,7 @@ let st={g:"bit",bits:0,target:null,wire:"ser",A:0,B:0,noise:0,gv:0,gate:"AND",gA
 const LAD=[[14,"Apps","a text editor","sw"],[13,"Operating system","Windows, macOS","sw"],[12,"Programming languages","x = a + b","sw"],[11,"Machine code","01 d0 = add","sw"],[10,"The whole machine","keyboard to screen","r10"],[9,"CPU","fetch, decode, execute","r9"],[8,"Memory and clock","registers, RAM","r8"],[7,"ALU","add, compare","r7"],[6,"Adders","half and full adders","r6"],[5,"Logic gates","NAND = 4 transistors","r5"],[4,"Transistors","switch flipped by voltage","r4"],[3,"Electricity","0–0.8 V reads as 0","r3"],[2,"Boolean logic","AND, OR, NOT","r2"],[1,"Binary numbers","156 = 10011100","r1"]],HOME={r1:"binary-and-logic.html",r2:"binary-and-logic.html",r3:"electricity.html",r4:"electricity.html"},MINE="electricity.html";
 const rl=(r,c="")=>{const f=HOME[r[3]]||"gates-to-cpu.html";return `<a href="${f==MINE?"":f}#${r[3]}" class="${c}${f==MINE?" now":""}"><b>${r[0]}</b>${r[1]}<span>${r[2]}</span></a>`};
 const L=n=>LAD.find(r=>r[0]==n);
-$("ladder").innerHTML=LAD.filter(r=>r[0]>=5).map(r=>rl(r,r[0]==5?"meet":"")).join("")+`<div class="legs"><div>${rl(L(2),"math")}${rl(L(1),"math")}<h4>Math leg (ideas)</h4></div><div>${rl(L(4),"phys")}${rl(L(3),"phys")}<h4>Physics leg (stuff)</h4></div></div>`;
+$("ladder").innerHTML=LAD.filter(r=>r[0]>=5).map(r=>rl(r,r[0]==5?"meet":"")).join("")+`<div class="legs"><div>${rl(L(2),"math")}${rl(L(1),"math")}<p class="lh">Math leg (ideas)</p></div><div>${rl(L(4),"phys")}${rl(L(3),"phys")}<p class="lh">Physics leg (stuff)</p></div></div>`;
 
 /* LED and resistor: 5 V supply, a red LED takes about 2 V, so 3 V is left across the resistor */
 const RS=[0,47,68,100,150,220,330,470,680,1000,2200,4700];

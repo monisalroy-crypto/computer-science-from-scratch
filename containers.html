@@ -30,6 +30,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>The answer sounds a bit cheeky: <b>then let's send your computer along.</b> There are two ways to do that, and nearly every website uses at least one of them.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#two">Two ways</a><a href="#fit">How many fit?</a><a href="#hyper">Who shares out the hardware?</a><a href="#image">Building an image</a><a href="#wall">What the walls hide</a><a href="#data">Where did my data go?</a><a href="#kube">A captain for the containers</a><a href="#which">Which one?</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -150,9 +151,13 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-<p class="src">The memory figures are examples and vary a lot in real life. How Kubernetes replaces failed copies follows its <a href="https://kubernetes.io/docs/concepts/architecture/self-healing">documentation</a>. The captain here is simplified: real ones wait a few minutes before they give up on a machine.</p>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Kubernetes replaces copies that fail.<span><a href="https://kubernetes.io/docs/concepts/architecture/self-healing">Kubernetes Self-Healing</a>, Kubernetes documentation.</span></li><li>After a changed step, every later step is built again.<span><a href="https://docs.docker.com/learn/content/how-image-layers-and-the-build-cache-work/">How image layers and the build cache work</a>, Docker.</span></li></ul>
+<div class="srckeep"><p class="src">The memory figures are examples and vary a lot in real life. How Kubernetes replaces failed copies follows its <a href="https://kubernetes.io/docs/concepts/architecture/self-healing">documentation</a>. The captain here is simplified: real ones wait a few minutes before they give up on a machine.</p></div></div><!--/sources-->
 </div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>

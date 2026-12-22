@@ -14,7 +14,7 @@
 .colm{background:rgba(255,255,255,.1);border-radius:12px;padding:10px;min-height:150px}
 .panel .colm,.band .colm{background:var(--pale)}
 .stage .colm{background:#2a2c35}
-.colm h3{font-size:16px;margin-bottom:8px}
+.colm h2{font-size:16px;margin-bottom:8px}
 .tk{color-scheme:light;background:#fff;color:#0b0d14;border-radius:10px;padding:8px 10px;margin-bottom:6px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:6px;align-items:center}
 .tk button{min-height:36px;padding:4px 10px;font-size:13px}
 svg.git{width:100%;height:auto;display:block}
@@ -51,6 +51,7 @@ svg.git{width:100%;height:auto;display:block}
 </div>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#cycle">The life cycle</a><a href="#methods">Waterfall and agile</a><a href="#roles">Who does what</a><a href="#git">Git</a><a href="#tests">Testing</a><a href="#review">Code review</a><a href="#cicd">CI/CD</a><a href="#after">After release</a><a href="#biz">CRM and ERP</a><a href="#open">Open source</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -233,8 +234,11 @@ svg.git{width:100%;height:auto;display:block}
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-</div></section>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. The sources used are named where they come up in the lesson.</p>
+<div class="srckeep"></div></div><!--/sources--></div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>
@@ -279,7 +283,7 @@ const {$,RM,esc,st,stepper}=SITE;const P=st.p;
 /* hero board */
 const COLS=["To do","Doing","Done"];
 const T0=[["Design menu page",0],["Add card payments",0],["Fix price rounding",1],["Write tests for cart",0],["Set up login",2]];
-function board(){P.bd=P.bd||T0.map(t=>t.slice());$("heroBoard").innerHTML=COLS.map((c,ci)=>`<div class="colm"><h3>${c}</h3>${P.bd.map((t,i)=>t[1]==ci?`<div class="tk"><span>${esc(t[0])}</span>${ci<2?`<button data-t="${i}" aria-label="Move ${esc(t[0])} on">→</button>`:""}</div>`:"").join("")}</div>`).join("");
+function board(){P.bd=P.bd||T0.map(t=>t.slice());$("heroBoard").innerHTML=COLS.map((c,ci)=>`<div class="colm"><h2>${c}</h2>${P.bd.map((t,i)=>t[1]==ci?`<div class="tk"><span>${esc(t[0])}</span>${ci<2?`<button data-t="${i}" aria-label="Move ${esc(t[0])} on">→</button>`:""}</div>`:"").join("")}</div>`).join("");
  const d=P.bd.filter(t=>t[1]==2).length;$("heroMsg").textContent=d==P.bd.length?"Sprint complete. Time for the demo and a review of what went well.":`${d} of ${P.bd.length} tasks done this sprint. Tap → to move a card.`}
 $("heroBoard").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;P.bd[b.dataset.t][1]++;board()});
 

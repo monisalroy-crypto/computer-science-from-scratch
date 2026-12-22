@@ -90,7 +90,7 @@ nav.jump a:hover{background:var(--card)}
 .cell{border:1px solid var(--edge);border-radius:8px;text-align:center;padding:6px 0;background:var(--card);transition:background .25s,opacity .25s}
 .cell small{display:block;font-size:11px;color:var(--soft)}
 .cell b{font:700 clamp(14px,2.6vw,20px) Gabarito,Figtree,sans-serif}
-.cell.x{opacity:.28}
+.cell.x{opacity:.62;border-style:dashed;background:transparent}
 .cell.h{background:var(--hi);color:#0b0d14}.cell.h small{color:#0b0d14}
 .cell.f{background:var(--good);color:var(--bg);border-color:var(--good)}.cell.f small{color:#fff}
 .count{font:700 clamp(28px,5vw,40px) Gabarito,Figtree,sans-serif;color:var(--blue)}
@@ -187,6 +187,7 @@ nav.jump .scroll{overflow-x:auto}
 </div>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What it is</a><a href="#bigo">Speed (Big O)</a><a href="#sorting">Sorting</a><a href="#compare">Compare sorts</a><a href="#searching">Searching</a><a href="#guess">Guessing game</a><a href="#hash">Hashing</a><a href="#maps">Maps</a><a href="#think">Thinking skills</a><a href="#recursion">Recursion</a><a href="#strategies">Strategies</a><a href="#mistakes">Mistakes</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -488,8 +489,12 @@ factorial(4)   # 4 × 3 × 2 × 1 = 24</pre>
 <p class="muted" id="scoreMsg"></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-</div></section>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Even a binary search proved correct later failed on huge lists.<span><a href="https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/">Nearly All Binary Searches and Mergesorts are Broken</a>, Joshua Bloch, Google Research.</span></li></ul>
+<div class="srckeep"></div></div><!--/sources--></div></section>
 
+</main>
 <footer class="band"><div class="in">
 <h2>Next: Programming basics</h2>
 <p>You've seen algorithms as ideas. In the programming lessons you'll see how they're written as code a computer can run: instructions, variables, decisions and loops.</p>

@@ -31,6 +31,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>A test shows that <b>one</b> case works. A proof shows that <b>all</b> of them do. This lesson is about programs with a mathematical guarantee, and about what even such a guarantee can't promise you.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#test">The hidden bug</a><a href="#contract">A contract</a><a href="#inv">What never changes</a><a href="#model">Visit every state</a><a href="#lambda">Nothing but functions</a><a href="#how">How it's done</a><a href="#real">Really done</a><a href="#limits">What's still open</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -151,9 +152,13 @@ while i &lt; n:
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-<p class="src">Sources: Joshua Bloch on the middle of two numbers (2006); seL4 project, Trustworthy Systems; Newcombe and others, how Amazon Web Services uses formal methods (2015). The search through every order really runs in your browser.</p>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>seL4: 8,700 lines of C, 200,000 lines of proof, 160 bugs found.<span><a href="https://trustworthy.systems/projects/OLD/l4.verified/numbers">Proof Statistics</a>, Trustworthy Systems.</span></li><li>A model checker found an Amazon database error that took 35 steps.<span><a href="https://lamport.azurewebsites.net/tla/amazon-excerpt.html">Abridged Version of Amazon Paper</a>, Leslie Lamport.</span></li><li>The overflow bug sat in Java&#x27;s library for about nine years.<span><a href="https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/">Nearly All Binary Searches and Mergesorts are Broken</a>, Joshua Bloch, Google Research.</span></li><li>Intel&#x27;s division bug cost the company $475 million.<span><a href="https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html">Intel&#x27;s $475 million error: the silicon behind the Pentium division bug</a>, Ken Shirriff.</span></li></ul>
+<div class="srckeep"><p class="src">Sources: Joshua Bloch on the middle of two numbers (2006); seL4 project, Trustworthy Systems; Newcombe and others, how Amazon Web Services uses formal methods (2015). The search through every order really runs in your browser.</p></div></div><!--/sources-->
 </div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>

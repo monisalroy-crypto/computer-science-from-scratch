@@ -33,6 +33,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px}
 <p><b>This lesson is about the technology. It isn't medical advice.</b></p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#who">Who talks to whom?</a><a href="#msg">One language</a><a href="#scan">Look inside</a><a href="#alarm">The alarm that nobody hears</a><a href="#bug">A deadly bug</a><a href="#dna">The book of life</a><a href="#puzzle">A giant puzzle</a><a href="#align">Spot the difference</a><a href="#protein">From text to shape</a><a href="#care">Take care</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -172,9 +173,13 @@ canvas{width:100%;height:auto;display:block;border-radius:10px}
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-<p class="src">Sources: Leveson and Turner on Therac-25; National Human Genome Research Institute, cost of sequencing; Nobel Prize in Chemistry 2024. The HL7 version 2 message is shortened, the FHIR one shows only the most important fields, and all the patients, values and pictures are invented.</p>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>US rules for medical software depend on its purpose and risk.<span><a href="https://www.fda.gov/medical-devices/digital-health/mobile-medical-applications">Device Software Functions Including Mobile Medical Applications</a>, US Food and Drug Administration. This can change. Next check due: June 2027.</span></li><li>Normal fasting blood sugar is 99 mg/dL or below.<span><a href="https://www.cdc.gov/diabetes/diabetes-testing/index.html">Diabetes Testing</a>, US Centers for Disease Control and Prevention. This can change. Next check due: December 2027.</span></li><li>Reading a human genome fell from over $500 million to under $1,500.<span><a href="https://www.genome.gov/about-genomics/fact-sheets/sequencing-human-genome-cost">The Cost of Sequencing a Human Genome</a>, National Human Genome Research Institute.</span></li><li>One genome copy has about 3 billion letters, and most cells hold two.<span><a href="https://www.thetech.org/ask-a-geneticist/articles/2017/two-genomes-cell/">Why do some places say the human genome is 6 billion bases?</a>, The Tech Interactive.</span></li><li>Therac-25 gave six people massive overdoses between 1985 and 1987.<span><a href="https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_1.html">An Investigation of the Therac-25 Accidents</a>, Nancy Leveson and Clark Turner.</span></li><li>The field names in the FHIR blood sugar message.<span><a href="https://www.hl7.org/fhir/R4/observation-example-f001-glucose.json.html">Observation example: glucose</a>, HL7.</span></li></ul>
+<div class="srckeep"><p class="src">Sources: Leveson and Turner on Therac-25; National Human Genome Research Institute, cost of sequencing; Nobel Prize in Chemistry 2024. The HL7 version 2 message is shortened, the FHIR one shows only the most important fields, and all the patients, values and pictures are invented.</p></div></div><!--/sources-->
 </div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>

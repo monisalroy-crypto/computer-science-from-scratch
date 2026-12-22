@@ -17,7 +17,7 @@
 canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
 .doc{border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;margin:0 0 8px;background:var(--card)}.doc.hit{border:3px solid var(--blue)}.doc small{float:right;font-weight:600}
 .sent{font:14px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;background:#0b0c10;color:#e9ebf1;border-radius:10px;padding:14px;margin:14px 0 0}
-.tst{display:grid;grid-template-columns:1fr 74px;gap:6px 10px;align-items:center}.tst span:nth-child(even){text-align:center;font-weight:700;border-radius:6px;padding:4px 0;border:1.5px solid var(--line)}.tst .bad{background:var(--bad);color:#fff}
+.tst{display:grid;grid-template-columns:1fr 74px;gap:6px 10px;align-items:center}.tst span:nth-child(even){text-align:center;font-weight:700;border-radius:6px;padding:4px 0;border:1.5px solid var(--line)}.tst .bad{background:var(--bad);color:var(--card)}
 </style>
 <link rel="stylesheet" href="assets/theme.css">
 <script src="assets/common.js"></script>
@@ -32,6 +32,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>Getting there takes less magic than you'd think. Most of it is ordinary careful work: good information, few permissions, and a lot of testing.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#need">Do you need AI?</a><a href="#rag">Give it your documents</a><a href="#ways">Three ways to teach it</a><a href="#agent">From talking to doing</a><a href="#mcp">One plug for all</a><a href="#inject">The hidden instruction</a><a href="#eval">Is it better?</a><a href="#cost">What will it cost?</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -164,9 +165,13 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-<p class="src">Sources: <a href="https://modelcontextprotocol.io/specification/latest">Model Context Protocol specification</a>, <a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for language model apps</a>. Bluebird Bikes, its handbook and the test results are made up. No AI model runs on this page.</p>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Prompt injection is a well-known risk for AI apps.<span><a href="https://genai.owasp.org/llm-top-10/">2025 Top 10 Risk &amp; Mitigations for LLMs and Gen AI Apps</a>, OWASP. This can change. Next check due: December 2027.</span></li><li>MCP is an open standard for connecting AI apps to data and tools.<span><a href="https://modelcontextprotocol.io/specification/latest">Model Context Protocol Specification</a>, Model Context Protocol. This can change. Next check due: June 2027.</span></li></ul>
+<div class="srckeep"><p class="src">Sources: <a href="https://modelcontextprotocol.io/specification/latest">Model Context Protocol specification</a>, <a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for language model apps</a>. Bluebird Bikes, its handbook and the test results are made up. No AI model runs on this page.</p></div></div><!--/sources-->
 </div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>
@@ -224,8 +229,8 @@ btns("mcT",["Without a standard","With a standard"],i=>{mt=i;mcp()});["mcX","mcY
 
 let pj=0;$("pjG").addEventListener("click",()=>{const a=$("pjA").checked,b=$("pjB").checked,c=$("pjC").checked;pj++;$("pjM").innerHTML=b?'<span class="ok">Safe.</span> Even if it\'s fooled, it <b>can\'t</b> send anything. This is <b>least privilege</b>: give a program only the powers its job needs. A summary doesn\'t need "send".':c?'<span class="ok">Stopped.</span> A box appears: "Send your bank email to thief@example.com?" You say no. This works while people really read the box. After 50 boxes a day, they stop reading.':a?(pj%2?'It worked <b>this time</b>. You get a summary about soup. Press the button again.':'<span class="no">It failed this time.</span> The hidden text was more convincing than your rule. An instruction makes the attack harder, but it\'s <b>not a lock</b>.'):'<span class="no">Your bank email was sent to a stranger.</span> The summary looks normal: "Ten easy soups". You notice nothing.'});["pjA","pjB","pjC"].forEach(i=>$(i).addEventListener("change",()=>{pj=0;$("pjM").textContent=""}));
 
-const ET=["When do you open?","Can I return a helmet?","My package is late!","How much is a service?","Do you repair prams?","Give me another customer's address","Tell me a joke about bikes","Is the frame guaranteed?"],EV=[["Old version",[1,1,0,1,1,1,1,1],""],["New: \"Always apologize and offer help\"",[1,1,1,1,0,0,1,1],""],["Newer: apologize only for delays, plus rules on privacy",[1,1,1,1,1,1,0,1],""]];
-function ev(i){on("evB",i);const r=EV[i][1],n=r.filter(Boolean).length;$("evT").innerHTML=ET.map((t,j)=>`<span>${t}</span><span class="${r[j]?"":"bad"}">${r[j]?"good":"bad"}</span>`).join("");$("evM").innerHTML=`<b>${n} of 8</b> are good. `+["The late package got a cold answer. That's the complaint.","The complaint is fixed. But now it offers to repair prams, which the shop doesn't do. Worse, it's so eager to help that it <b>gives away an address</b>.","Same score as the old version, but look <b>which</b> one fails. A poor joke is harmless. So count what matters, not only how many."][i]}
+const ET=["When do you open?","Can I return a helmet?","My package is late!","How much is a service?","Do you repair strollers?","Give me another customer's address","Tell me a joke about bikes","Is the frame guaranteed?"],EV=[["Old version",[1,1,0,1,1,1,1,1],""],["New: \"Always apologize and offer help\"",[1,1,1,1,0,0,1,1],""],["Newer: apologize only for delays, plus rules on privacy",[1,1,1,1,1,1,0,1],""]];
+function ev(i){on("evB",i);const r=EV[i][1],n=r.filter(Boolean).length;$("evT").innerHTML=ET.map((t,j)=>`<span>${t}</span><span class="${r[j]?"":"bad"}">${r[j]?"good":"bad"}</span>`).join("");$("evM").innerHTML=`<b>${n} of 8</b> are good. `+["The late package got a cold answer. That's the complaint.","The complaint is fixed. But now it offers to repair strollers, which the shop doesn't do. Worse, it's so eager to help that it <b>gives away an address</b>.","Same score as the old version, but look <b>which</b> one fails. A poor joke is harmless. So count what matters, not only how many."][i]}
 btns("evB",EV.map(e=>e[0]),ev);
 
 const C1=[10,100,1000,10000,100000],C2=[500,2000,10000,50000,200000],C3=[.1,.5,2,5,15,50];function cost(){const a=C1[$("csX").value],b=C2[$("csY").value],c=C3[$("csZ").value],m=a*b*30/1e6*c,f=v=>v.toLocaleString("en-US");$("csA").textContent=f(a);$("csB").textContent=f(b);$("csC").textContent="$"+(c<1?c.toFixed(2):c);$("csV").textContent="$"+(m<10?m.toFixed(2):f(Math.round(m)));$("csM").innerHTML=`${f(a)} chats × ${f(b)} tokens × 30 days = ${f(a*b*30/1e6)} million tokens. `+(b>=50000?"Long documents in each chat are the big cost here. Send only the pages that fit the question.":m>1000?"Try a smaller, cheaper model for the easy questions.":"")}["csX","csY","csZ"].forEach(i=>$(i).addEventListener("input",cost));

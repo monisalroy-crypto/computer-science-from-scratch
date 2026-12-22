@@ -119,10 +119,11 @@ nav.jump .scroll{overflow-x:auto}
 <p>A computer is a machine that takes in information, follows instructions to work on it, keeps it, and gives you a result.</p>
 <div class="lvs"><a href="#watch">Beginner</a><a href="#five">Intermediate</a><a href="#deeper">Advanced</a></div>
 </div></header>
+<main id="main" tabindex="-1">
 
 <section class="band" id="watch"><div class="in hero">
 <div>
-<svg id="dia" viewBox="0 0 360 320" role="img" aria-label="Diagram: input connects to the processor, which connects to output, memory and storage">
+<svg id="dia" viewBox="0 0 360 320" role="group" aria-label="Diagram: input connects to the processor, which connects to output, memory and storage">
 <g id="wires"></g>
 <g id="nodes"></g>
 <circle id="dot" r="9" cx="-50" cy="-50"/>
@@ -196,8 +197,11 @@ nav.jump .scroll{overflow-x:auto}
 <h2>Quick quiz</h2>
 <div id="quiz"></div>
 <div class="panel"><div id="score">0 of 7</div><p class="muted" id="scoreMsg" style="margin:0 0 10px">Answer every question to see how you did.</p><button id="qReset">Try again</button></div>
-</div></section>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. This lesson teaches common textbook ideas, so it has no single source to list.</p>
+<div class="srckeep"></div></div><!--/sources--></div></section>
 
+</main>
 <footer class="band"><div class="in">
 <h2>What comes next</h2>
 <p>You saw data moving between parts. First you'll learn how to give a computer clear steps. After that, the Binary and logic lesson shows what the data actually is: 0s and 1s. Pictures and sound come in the Pixels and sound lesson.</p>
@@ -257,7 +261,7 @@ let sel=null;
 
 function drawDia(){
  $("wires").innerHTML=W.map(([a,b])=>`<line class="wire" id="w-${a}-${b}" x1="${N[a].x}" y1="${N[a].y}" x2="${N[b].x}" y2="${N[b].y}"/>`).join("");
- $("nodes").innerHTML=Object.entries(N).map(([id,n])=>`<g class="node" id="n-${id}" data-id="${id}" tabindex="0" role="button" aria-label="${P[id].t}" transform="translate(${n.x} ${n.y})"><rect class="box" x="-48" y="-33" width="96" height="66" rx="10"/><g transform="translate(0 -4)">${IC[n.ic]}</g><text y="25">${st.view=="c"?n.c:n.k}</text></g>`).join("");
+ $("nodes").innerHTML=Object.entries(N).map(([id,n])=>`<g class="node" id="n-${id}" data-id="${id}" tabindex="0" role="button" transform="translate(${n.x} ${n.y})"><rect class="box" x="-48" y="-33" width="96" height="66" rx="10"/><g transform="translate(0 -4)">${IC[n.ic]}</g><text y="25">${st.view=="c"?n.c:n.k}</text></g>`).join("");
  document.querySelectorAll(".node").forEach(g=>{
   const go=()=>{const id=g.dataset.id;showPart(id)};
   g.addEventListener("click",go);

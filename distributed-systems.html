@@ -26,6 +26,7 @@
 <p>That's a <a class="term" href="#words" data-g="ds">distributed system</a>. It can serve far more people, and it keeps going when a machine dies. But it brings problems that a single computer never has. This lesson is about those problems, and the clever answers to them.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#why">Why it's hard</a><a href="#dead">Dead, or just slow?</a><a href="#once">Did it arrive?</a><a href="#cap">When the network splits</a><a href="#vote">Agreeing by vote</a><a href="#clock">Which came first?</a><a href="#guard">Staying up</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -140,9 +141,13 @@
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-<p class="src">Sources: <a href="https://www.cs.princeton.edu/courses/archive/spring22/cos418/papers/raft.pdf">Ongaro and Ousterhout, Raft</a>; <a href="https://dspace.mit.edu/handle/1721.1/79112">Gilbert and Lynch, Perspectives on the CAP Theorem</a>. The voting demo is simplified: real systems wait a short, random time before electing a new leader.</p>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Servers don&#x27;t vote for a candidate whose list is older than theirs.<span><a href="https://web.stanford.edu/~ouster/cgi-bin/cs190-winter21/lecture.php?topic=raft">The Raft Consensus Algorithm</a>, John Ousterhout, Stanford University.</span></li></ul>
+<div class="srckeep"><p class="src">Sources: <a href="https://www.cs.princeton.edu/courses/archive/spring22/cos418/papers/raft.pdf">Ongaro and Ousterhout, Raft</a>; <a href="https://dspace.mit.edu/handle/1721.1/79112">Gilbert and Lynch, Perspectives on the CAP Theorem</a>. The voting demo is simplified: real systems wait a short, random time before electing a new leader.</p></div></div><!--/sources-->
 </div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>

@@ -56,6 +56,7 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 </div>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">AI, ML, deep learning</a><a href="#rules">Rules versus learning</a><a href="#how">How learning works</a><a href="#kinds">Three kinds</a><a href="#neuron">A neuron</a><a href="#nets">Neural networks</a><a href="#overfit">Overfitting</a><a href="#llm">Chatbots</a><a href="#tokens">Tokens</a><a href="#apps">Uses</a><a href="#stats">Data thinking</a><a href="#limits">Limits and risks</a><a href="#use">Using AI well</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -310,8 +311,11 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-</div></section>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. This lesson teaches common textbook ideas, so it has no single source to list.</p>
+<div class="srckeep"></div></div><!--/sources--></div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>
@@ -402,7 +406,7 @@ NI.forEach(k=>$(k).addEventListener("input",neuron));
  const curve=f=>{let d="";for(let i=0;i<=60;i++){const x=i/60;d+=(i?"L":"M")+sx(x).toFixed(1)+" "+sy(Math.max(-.1,Math.min(1.1,f(x)))).toFixed(1)}return `<path d="${d}" fill="none" stroke="#ffcc00" stroke-width="4"/><path d="${d}" fill="none" stroke="#0b0d14" stroke-width="1"/>`};
  const lag=x=>pts.reduce((s,[xi,yi],i)=>s+yi*pts.reduce((p,[xj],j)=>j==i?p:p*(x-xj)/(xi-xj),1),0);
  const C=[["Underfit","A flat line ignores the trend.",()=>0.45],["Good fit","Follows the trend, ignores the noise.",x=>0.12+0.72*x*x*0.4+0.4*x],["Overfit","Hits every dot exactly, but wild in between. New dots would be predicted badly.",lag]];
- $("fit").innerHTML=C.map(c=>`<div><svg viewBox="0 0 200 140">${curve(c[2])}${dots}</svg><b>${c[0]}</b><p class="muted">${c[1]}</p></div>`).join("")}
+ $("fit").innerHTML=C.map(c=>`<div><svg viewBox="0 0 200 140" aria-hidden="true">${curve(c[2])}${dots}</svg><b>${c[0]}</b><p class="muted">${c[1]}</p></div>`).join("")}
 
 /* ---- next-word toy ---- */
 const CORPUS="the cat sat on the mat . the cat ate the fish . the dog sat on the rug . the dog ate the bone . a cat sat on a dog .";

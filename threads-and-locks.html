@@ -28,6 +28,7 @@
 <p>Computers do several things at once all the time. Each line of work is called a <a class="term" href="#words" data-g="thread">thread</a>. They make programs quicker, and they cause some of the hardest bugs there are.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">Processes and threads</a><a href="#race">Lose some money</a><a href="#dead">Stuck forever</a><a href="#wait">Waiting without wasting</a><a href="#limit">Why ten cooks aren't ten times faster</a><a href="#build">How a lock is built</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -154,9 +155,13 @@ print(balance)        # always 120</pre></div>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-<p class="src">Sources: <a href="https://docs.python.org/3/library/threading.html">Python, threading</a>; <a href="https://docs.python.org/3/howto/free-threading-python.html">Python, free threading</a>; <a href="https://docs.python.org/3/library/asyncio.html">Python, asyncio</a>; <a href="https://www.postgresql.org/docs/current/explicit-locking.html">PostgreSQL, locks and deadlocks</a>.</p>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Python can now be built without its global lock.<span><a href="https://docs.python.org/3/howto/free-threading-python.html">Python support for free threading</a>, Python documentation. This can change. Next check due: October 2027.</span></li></ul>
+<div class="srckeep"><p class="src">Sources: <a href="https://docs.python.org/3/library/threading.html">Python, threading</a>; <a href="https://docs.python.org/3/howto/free-threading-python.html">Python, free threading</a>; <a href="https://docs.python.org/3/library/asyncio.html">Python, asyncio</a>; <a href="https://www.postgresql.org/docs/current/explicit-locking.html">PostgreSQL, locks and deadlocks</a>.</p></div></div><!--/sources-->
 </div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>

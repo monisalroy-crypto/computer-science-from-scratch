@@ -15,7 +15,7 @@
 .tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
 .sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
 canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
-.rt{width:100%;border-collapse:collapse;font-size:15px}.rt td,.rt th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}.rt th:first-child,.rt td:first-child{text-align:left}.rt .y{background:var(--good);color:#fff;font-weight:700}
+.rt{width:100%;border-collapse:collapse;font-size:15px}.rt td,.rt th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}.rt th:first-child,.rt td:first-child{text-align:left}.rt .y{background:var(--good);color:var(--card);font-weight:700}
 .tok3 span{display:block;padding:9px 11px;border-radius:8px;margin-bottom:6px;font:600 15px var(--mono,monospace);overflow-wrap:anywhere;color:#15161c}
 </style>
 <link rel="stylesheet" href="assets/theme.css">
@@ -31,6 +31,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>Computer systems need the same: prove who you are, get a card, and let the card open only the right doors. Many of the worst leaks in the news happened because one door didn't check.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#two">Two questions</a><a href="#stay">Staying signed in</a><a href="#token">Look inside a token</a><a href="#oauth">Let an app in</a><a href="#roles">Roles</a><a href="#rules">Rules with conditions</a><a href="#door">The door nobody checked</a><a href="#life">Joining, moving, leaving</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -153,9 +154,13 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-<p class="src">Sources: <a href="https://www.okta.com/en-sg/identity-101/whats-the-difference-between-oauth-openid-connect-and-saml/">Okta, OAuth, OpenID Connect and SAML</a>. The shop, the people and the invoices are made up. The signature in the token demo is a short stand-in for a real one.</p>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Open sessions can outlive a disabled account.<span><a href="https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access">Revoke user access in Microsoft Entra ID</a>, Microsoft. This can change. Next check due: December 2027.</span></li><li>Broken access control is number 1 on OWASP&#x27;s 2025 list.<span><a href="https://top10.owasp.org/2025/0x00_2025-Introduction/">Introduction - OWASP Top 10:2025</a>, OWASP. This can change. Next check due: December 2028.</span></li></ul>
+<div class="srckeep"><p class="src">Sources: <a href="https://www.okta.com/en-sg/identity-101/whats-the-difference-between-oauth-openid-connect-and-saml/">Okta, OAuth, OpenID Connect and SAML</a>. The shop, the people and the invoices are made up. The signature in the token demo is a short stand-in for a real one.</p></div></div><!--/sources-->
 </div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>

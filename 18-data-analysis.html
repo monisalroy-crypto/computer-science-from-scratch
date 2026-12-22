@@ -19,7 +19,7 @@
 .tblwrap{overflow-x:auto}
 td.bad{background:#fde0dc;color:#a3200f;font-weight:600}
 td.fixed{background:#d8f5dc;color:#0b6b22}
-tr.gone td{text-decoration:line-through;opacity:.45}
+tr.gone td{text-decoration:line-through;opacity:.7}
 .pick{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
 .dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .dots span{background:var(--pale);border-radius:8px;padding:4px 8px;font-weight:600;font-size:14px}
@@ -50,6 +50,7 @@ label.sel{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
 </div>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#process">The process</a><a href="#data">What data looks like</a><a href="#clean">Cleaning</a><a href="#summary">Summaries</a><a href="#group">Group and compare</a><a href="#dist">Distributions</a><a href="#charts">Choosing a chart</a><a href="#corr">Correlation</a><a href="#lies">Misleading charts</a><a href="#sample">Samples</a><a href="#tools">Tools and jobs</a><a href="#pipe">Pipelines and warehouses</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -319,8 +320,11 @@ print(cafe["temp"].corr(cafe["iced"]))           <span class="c"># correlation r
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-</div></section>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. The sources used are named where they come up in the lesson.</p>
+<div class="srckeep"></div></div><!--/sources--></div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>
@@ -422,7 +426,7 @@ function clean(){P.cl=P.cl||{};const f=P.cl;const rows=CL0.map((r,i)=>{let[n,c,a
 const CLM={dup:"Ben's row appeared twice (a form submitted twice). Counting him twice skews every total.",text:'"london ", "london" with a space and the typo "Londn" all mean London. Without tidying, a computer counts them as different cities.',bad:"An age of 230 is impossible, so it's set to blank rather than guessed. 1150 was typed in cents: it's $11.50. Always ask where an odd value came from before changing it.",miss:"Blanks and \"N/A\" are now skipped instead of being counted as 0. Never invent a value just to fill a gap; if you must fill one, say so."};
 $("clBtns").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.f;if(k=="reset"){P.cl={};$("clMsg").textContent="";clean();return}P.cl[k]=1;$("clMsg").textContent=CLM[k];clean()});
 /* summaries */
-function summ(){const v=$("smIn").value.split(/[,\s]+/).map(Number).filter(x=>x===x&&isFinite(x)&&String(x)!=="");const raw=$("smIn").value.split(/[,\s]+/).filter(Boolean).map(Number).filter(x=>!isNaN(x));
+function summ(){const v=$("smIn").value.split(/[,\s]+/).map(Number).filter(x=>x===x&&isFinite(x)&&String(x)!=="");const raw=$("smIn").value.split(/[,\s]+/).filter(Boolean).map(Number).filter(x=>Math.abs(x)<=1e15);
  if(!raw.length){$("smOut").innerHTML="";$("smMsg").textContent="Type some numbers, like 3, 5, 8.";return}
  const s=raw.slice().sort((a,b)=>a-b),n=s.length,mean=avg(s),med=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;const c={};s.forEach(x=>c[x]=(c[x]||0)+1);const top=Math.max(...Object.values(c));const modes=Object.keys(c).filter(k=>c[k]==top);
  const r=x=>Math.round(x*100)/100;

@@ -17,7 +17,7 @@
 canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
 .scr{background:#15161c;color:#fff;border-radius:12px;padding:14px;font:15px/1.6 var(--mono);font-variant-ligatures:none;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.scr mark{background:var(--hi);color:#15161c}
 .ver{display:flex;gap:8px;justify-content:center;font:700 44px/1 var(--mono);margin:6px 0 14px}.ver span{background:var(--pale);border:2px solid var(--edge);border-radius:10px;padding:12px 16px}.ver .hit{background:var(--hi);color:#15161c}
-.vs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.vs span{font:700 17px var(--mono);text-align:center;padding:12px 4px;border-radius:8px;border:1.5px solid var(--edge)}.vs .y{background:var(--good);color:#fff}.vs .b{outline:4px solid var(--hi)}
+.vs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.vs span{font:700 17px var(--mono);text-align:center;padding:12px 4px;border-radius:8px;border:1.5px solid var(--edge)}.vs .y{background:var(--good);color:var(--card)}.vs .b{outline:4px solid var(--hi)}
 </style>
 <link rel="stylesheet" href="assets/theme.css">
 <script src="assets/common.js"></script>
@@ -32,6 +32,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>That's one of the great strengths of our time. It's also a risk: you're letting strangers' code into your house. This lesson shows how to do that <b>wisely</b>.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What is it?</a><a href="#build">Build or borrow?</a><a href="#manager">The shop</a><a href="#version">Reading versions</a><a href="#range">How much freedom?</a><a href="#tree">The iceberg</a><a href="#conflict">A quarrel</a><a href="#lock">The exact list</a><a href="#trust">Whom do you let in?</a><a href="#license">Free, but</a><a href="#pad">Eleven lines</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -184,9 +185,13 @@ import json</pre></div>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-<p class="src">left-pad: <a href="https://blog.npmjs.org/post/141577284765/kik-left-pad-and-npm">npm's own report</a> and the current <a href="https://docs.npmjs.com/policies/unpublish/">rules for removing packages</a>. Components per program: <a href="https://helpnetsecurity.com/2026/02/26/open-source-vulnerability-surge-risk-analysis">Help Net Security on the Black Duck study</a> (2026). The packages in the exercises are invented.</p>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>The average program contains well over a thousand open source components.<span><a href="https://helpnetsecurity.com/2026/02/26/open-source-vulnerability-surge-risk-analysis">Open-source security debt grows across commercial software</a>, Help Net Security. This can change. Next check due: March 2027.</span></li><li>Removing 273 packages, left-pad included, broke thousands of projects in 2016.<span><a href="https://blog.npmjs.org/post/141577284765/kik-left-pad-and-npm">kik, left-pad, and npm</a>, npm.</span></li><li>The AGPL adds a rule for changed versions run on a server.<span><a href="https://www.gnu.org/licenses/why-affero-gpl">Why the Affero GPL</a>, GNU Project.</span></li></ul>
+<div class="srckeep"><p class="src">left-pad: <a href="https://blog.npmjs.org/post/141577284765/kik-left-pad-and-npm">npm's own report</a> and the current <a href="https://docs.npmjs.com/policies/unpublish/">rules for removing packages</a>. Components per program: <a href="https://helpnetsecurity.com/2026/02/26/open-source-vulnerability-surge-risk-analysis">Help Net Security on the Black Duck study</a> (2026). The packages in the exercises are invented.</p></div></div><!--/sources-->
 </div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>

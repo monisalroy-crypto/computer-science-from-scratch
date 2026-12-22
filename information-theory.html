@@ -33,6 +33,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>In 1948, Claude Shannon turned this thought into mathematics. Since then, we've known how far a file can be squeezed, how much fits down a line, and how a message can repair itself. Your phone uses all three, all the time.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#surprise">Surprise</a><a href="#twenty">I'll guess it</a><a href="#letters">Guess the letters</a><a href="#entropy">Entropy</a><a href="#squeeze">Squeeze a text</a><a href="#limit">The limit</a><a href="#noise">Noise</a><a href="#repair">A message that heals</a><a href="#digit">The last digit</a><a href="#line">A full line</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -173,9 +174,13 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-<p class="src">Claude Shannon, <a href="https://sites.socsci.uci.edu/~rfutrell/teaching/itl-davis/readings/shannon1951prediction.pdf">Prediction and Entropy of Printed English</a> (1951). His estimate lay roughly between 0.6 and 1.3 bits per letter for long texts. The noise and the pictures are simulated.</p>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Each letter of ordinary English carries only about one bit.<span><a href="https://sites.socsci.uci.edu/~rfutrell/teaching/itl-davis/readings/shannon1951prediction.pdf">Prediction and Entropy of Printed English</a>, Claude Shannon, 1951.</span></li></ul>
+<div class="srckeep"><p class="src">Claude Shannon, <a href="https://sites.socsci.uci.edu/~rfutrell/teaching/itl-davis/readings/shannon1951prediction.pdf">Prediction and Entropy of Printed English</a> (1951). His estimate lay roughly between 0.6 and 1.3 bits per letter for long texts. The noise and the pictures are simulated.</p></div></div><!--/sources-->
 </div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>
@@ -213,7 +218,7 @@ const SU=[[1,"certain","The sun rises tomorrow"],[.5,"1 in 2","A coin shows head
 let tw;function twd(){const n=tw.hi-tw.lo+1,m=(tw.lo+tw.hi-1)/2;$("twD").innerHTML=[...Array(64)].map((_,i)=>{const v=i+1,o=v>=tw.lo&&v<=tw.hi,x=6+(i%8)*41.5,y=6+Math.floor(i/8)*41.5;return`<rect x="${x}" y="${y}" width="37" height="37" rx="6" fill="${o?"var(--hi)":"none"}" stroke="currentColor" stroke-width="${o?2:.5}"/><text x="${x+18.5}" y="${y+24}" font-size="14" text-anchor="middle"${o?' style="fill:#15161c"':' opacity=".4"'}>${v}</text>`}).join("");$("twD").setAttribute("aria-label",`${n} numbers left`);$("twQ").textContent=n==1?`It's ${tw.lo}! Six answers, six bits.`:`Question ${tw.q}: is it larger than ${Math.floor(m)}?`;[0,1].forEach(i=>$("twB").children[i].disabled=n==1)}function twr(){tw={lo:1,hi:64,q:1};twd()}$("twB").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.a=="r")return twr();const m=Math.floor((tw.lo+tw.hi)/2);if(b.dataset.a=="1")tw.lo=m+1;else tw.hi=m;tw.q++;twd()});
 
 const LT=["THE QUICK QUEEN","THANK YOU VERY MUCH","ONCE UPON A TIME"];let lt=0,lp,ltr,lt1;$("leK").innerHTML=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(c=>`<button type="button">${c}</button>`).join("");
-function led(m){const s=LT[lt];$("leH").textContent=[...s].map((c,i)=>i<lp||c==" "?c==" "?"\u00a0":c:"_").join("");$("leH").setAttribute("aria-label",s.slice(0,lp)+", "+(s.length-lp)+" to go");const w=320/s.length;$("leD").innerHTML=[...s].map((c,i)=>i<lp&&c!=" "?`<rect x="${10+i*w}" y="${120-Math.min(100,ltr[i]*9)}" width="${w-4}" height="${Math.min(100,ltr[i]*9)}" fill="${ltr[i]==1?"var(--good)":"var(--blue)"}"/><text x="${10+i*w+w/2-2}" y="140" font-size="14" text-anchor="middle">${c}</text>`:"").join("");$("leM").innerHTML=m||"Start with any letter."}
+function led(m){const s=LT[lt];$("leH").textContent=[...s].map((c,i)=>i<lp||c==" "?c==" "?"\u00a0":c:"_").join("");$("leH").setAttribute("aria-label",s.slice(0,lp)+", "+(s.length-lp)+" to go");const w=320/s.length;$("leD").setAttribute("aria-label",lp?"Tries for each letter so far: "+ltr.slice(0,lp).filter((_,i)=>s[i]!=" ").join(", "):"Empty chart: tries for each letter");$("leD").innerHTML=[...s].map((c,i)=>i<lp&&c!=" "?`<rect x="${10+i*w}" y="${120-Math.min(100,ltr[i]*9)}" width="${w-4}" height="${Math.min(100,ltr[i]*9)}" fill="${ltr[i]==1?"var(--good)":"var(--blue)"}"/><text x="${10+i*w+w/2-2}" y="140" font-size="14" text-anchor="middle">${c}</text>`:"").join("");$("leM").innerHTML=m||"Start with any letter."}
 function lnew(){lp=0;ltr=[];lt1=0;$("leK").querySelectorAll("button").forEach(b=>b.disabled=false);led()}
 $("leK").addEventListener("click",e=>{const b=e.target.closest("button"),s=LT[lt];if(!b||lp>=s.length)return;lt1++;if(b.textContent==s[lp]){ltr[lp]=lt1;lp++;while(s[lp]==" ")lp++;lt1=0;$("leK").querySelectorAll("button").forEach(x=>x.disabled=false);const f=ltr.filter(x=>x==1).length,t=ltr.filter(x=>x).length;led(lp>=s.length?`<span class="ok">Done.</span> ${f} of ${t} letters right at the first try. If all letters were equally likely, you'd manage about 1 in 26.`:ltr[lp-1]==1?"First try! That letter told you next to nothing.":"Got it.")}else{b.disabled=true;led("No, not "+b.textContent+".")}});$("leN").addEventListener("click",()=>{lt=(lt+1)%LT.length;lnew()});
 

@@ -16,7 +16,7 @@
 .sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
 canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
 .bar{display:grid;grid-template-columns:84px 1fr 52px;gap:10px;align-items:center;margin:0 0 8px;font-weight:600}.bar i{display:block;height:20px;border-radius:5px;background:var(--blue);min-width:2px}.bar span:last-child{text-align:right}
-.chat{display:grid;gap:8px}.chat p{margin:0;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line)}.chat p.gone{opacity:.45;text-decoration:line-through}.chat p b{margin-right:6px}
+.chat{display:grid;gap:8px}.chat p{margin:0;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line)}.chat p.gone{opacity:.7;text-decoration:line-through}.chat p b{margin-right:6px}
 .pic{max-width:300px;margin:0 auto}
 </style>
 <link rel="stylesheet" href="assets/theme.css">
@@ -32,6 +32,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>Both come from the same machine. This lesson takes you inside a <a class="term" href="#words" data-g="llm">large language model</a>, the engine behind ChatGPT, Claude, Gemini and others.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#next">One word at a time</a><a href="#map">A map of meaning</a><a href="#attn">Attention</a><a href="#stack">The whole machine</a><a href="#school">From parrot to assistant</a><a href="#window">Short memory</a><a href="#pics">Pictures, sound and video</a><a href="#why">Why it makes things up</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -148,9 +149,13 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-<p class="src">Sources: <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>, 2017. The word map, the attention numbers and the scores are small examples made for this lesson. The noise picture shows the idea by mixing a finished picture with noise, so no picture-making model runs on this page.</p>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>A word can look only at the words before it.<span><a href="https://arxiv.org/html/1706.03762v7">Attention Is All You Need</a>, Vaswani and others, 2017.</span></li></ul>
+<div class="srckeep"><p class="src">Sources: <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>, 2017. The word map, the attention numbers and the scores are small examples made for this lesson. The noise picture shows the idea by mixing a finished picture with noise, so no picture-making model runs on this page.</p></div></div><!--/sources-->
 </div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>

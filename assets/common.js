@@ -229,6 +229,7 @@ addEventListener("DOMContentLoaded",()=>{
  const bar=document.createElement("nav");bar.className="sitebar";bar.setAttribute("aria-label","Site");
  bar.innerHTML=`<div class="in"><a class="home" href="index.html">All lessons<span class="lg"> (home)</span></a><span class="pn">${prev?`<a href="${prev[0]}">Back<span class="lg">: ${esc(prev[1])}</span></a>`:""}${next?`<a href="${next[0]}">Next<span class="lg">: ${esc(next[1])}</span></a>`:""}</span></div>`;
  document.body.prepend(bar);
+ const skip=document.createElement("a");skip.className="skip";skip.href="#main";skip.textContent="Skip to the lesson";document.body.prepend(skip);
  const links=(next?`<a href="${next[0]}">Go to the next lesson: ${esc(next[1])}</a>`:"")+'<a href="index.html">Back to all lessons</a>';
  const sn=document.querySelector(".sitenext"),ft=document.getElementById("siteFooter");if(sn)sn.innerHTML=links;
  if(ft)ft.innerHTML=`<div class="in"><h2>${next?"Next: "+esc(next[1]):"You reached the end of the path"}</h2><p>${next?esc(next[2]):"You've covered every lesson. Go back to any page to review, or retake the quizzes."}</p><div class="row">${links}</div></div>`;
@@ -240,7 +241,11 @@ new MutationObserver(label).observe(document,{childList:true,subtree:true});
 
 /* Diagram labels shrink with the picture on narrow screens. Bring any that fall under 11px back up. */
 let fitting=0;
-const fit=()=>{fitting=0;for(const v of document.querySelectorAll("svg[viewBox]")){const vb=v.viewBox.baseVal,w=v.getBoundingClientRect().width;if(!w||!vb.width)continue;const k=w/vb.width;
+/* A box that scrolls sideways needs keyboard focus, or its hidden part can't be reached without a mouse. */
+const SCROLLS="pre,.hexout,.tblwrap,.scroll,.tree,.tty,.log,.scr,#cBrute";
+const reach=()=>{for(const b of document.querySelectorAll(SCROLLS)){const o=getComputedStyle(b),need=(b.scrollWidth>b.clientWidth+1&&/auto|scroll/.test(o.overflowX)||b.scrollHeight>b.clientHeight+1&&/auto|scroll/.test(o.overflowY))&&!b.querySelector("a[href],button,input,select,textarea");
+ if(need&&!b.hasAttribute("tabindex")){b.tabIndex=0;b.dataset.reach=1}else if(!need&&b.dataset.reach){b.removeAttribute("tabindex");delete b.dataset.reach}}};
+const fit=()=>{fitting=0;reach();for(const v of document.querySelectorAll("svg[viewBox]")){const vb=v.viewBox.baseVal,w=v.getBoundingClientRect().width;if(!w||!vb.width)continue;const k=w/vb.width;
  for(const t of v.querySelectorAll("text")){if(!t.dataset.fs)t.dataset.fs=parseFloat(getComputedStyle(t).fontSize);const f=+t.dataset.fs,need=11.2/k;t.style.fontSize=f*k<11?Math.min(need,f*1.35)+"px":""}}};
 const askFit=()=>{if(!fitting)fitting=requestAnimationFrame(fit)};
 addEventListener("resize",askFit);addEventListener("load",askFit);
@@ -261,6 +266,24 @@ document.addEventListener("click",e=>{
  },0);
 },true);
 
+/* Screen readers only speak changes inside live areas. When a demo changes other text, say that text too. */
+addEventListener("DOMContentLoaded",()=>{
+ const say=document.createElement("div");say.className="vh";say.setAttribute("role","status");document.body.append(say);
+ const LIVE="[aria-live],[role=status],[role=alert],[role=log]";
+ const lines=box=>{const out=[];for(const e of box.querySelectorAll("p,pre,li,td,th,h3,h4,b,span,div,output,svg[aria-label]")){
+  if(e.closest("button,label,"+LIVE)||e.closest("svg")&&e.tagName!="svg")continue;
+  const t=e.tagName=="svg"?e.getAttribute("aria-label"):/^(P|PRE|LI|TD|TH|H3|H4)$/.test(e.tagName)?e.textContent:e.closest("p,pre,li,td,th,h3,h4")?"":[...e.childNodes].some(n=>n.nodeType==3&&n.data.trim())?e.textContent:"";
+  if(t&&t.trim())out.push(t.trim().replace(/\s+/g," "))}return out};
+ const livings=box=>[...box.querySelectorAll(LIVE)].map(e=>e.textContent).join("|");
+ let timer=0,before=null;
+ const watch=(e,wait)=>{const box=e.target.closest?.("section,header");if(!box||!e.target.closest("button,input,select,textarea,[role=button]")||e.target.closest("#quiz,#terms,.pyed"))return;
+  if(before?.box!=box)before={box,had:new Set(lines(box)),live:livings(box)};
+  clearTimeout(timer);timer=setTimeout(()=>{const b=before;before=null;if(!b.box.isConnected||livings(b.box)!=b.live)return;
+   const now=lines(b.box).filter(t=>!b.had.has(t)).join(". ");if(!now)return;say.textContent="";setTimeout(()=>{say.textContent=now.length>400?now.slice(0,400)+"…":now},30)},wait)};
+ document.addEventListener("click",e=>watch(e,150),true);
+ document.addEventListener("input",e=>watch(e,600),true);
+});
+
 /* Quiz. Q = [question, options, index of the right option, reason]. get() returns the page's state object. */
 window.mountQuiz=(Q,get,file)=>{
  const $=id=>document.getElementById(id);if(file&&!window.PAGE?.home)write("cs-last",{file});
@@ -278,7 +301,7 @@ window.mountQuiz=(Q,get,file)=>{
   $("score").textContent=`${r} of ${Q.length}`;
   $("scoreMsg").textContent=left?`${left} question${left==1?"":"s"} left.`:r==Q.length?"Perfect score. You're ready for the next lesson.":r>=Q.length*PASS?"Good job. Look back at any you missed, then move on.":`You need ${Math.ceil(Q.length*PASS)} to finish this quiz. Look at the examples above, then try again.`};
  const mark=(i,a)=>{const box=$("quiz").children[i],q=Q[i];
-  box.querySelectorAll(".opts button").forEach(b=>{const j=+b.dataset.o;b.setAttribute("aria-disabled","true");if(j==q[2])b.classList.add("right");else if(j==a)b.classList.add("wrong")});
+  box.querySelectorAll(".opts button").forEach(b=>{const j=+b.dataset.o;b.setAttribute("aria-disabled","true");if(j==q[2])b.classList.add("right");else if(j==a)b.classList.add("wrong");if(j==q[2]||j==a)b.insertAdjacentHTML("beforeend",`<span class="vh"> (${j==q[2]?"right answer":"your answer, not right"})</span>`)});
   box.querySelector(".why").innerHTML=`<b>${a==q[2]?"Correct.":"Not quite."}</b> ${q[3]}`};
  const paint=()=>{
   if(!$("quiz"))return;

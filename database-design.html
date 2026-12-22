@@ -27,6 +27,7 @@
 <p>Nobody made a careless mistake. The tables were the wrong shape. A good <a class="term" href="#words" data-g="schema">schema</a> makes that kind of muddle impossible, or at least very hard.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#why">One big table goes wrong</a><a href="#split">Repair it in three steps</a><a href="#er">How things are linked</a><a href="#rules">Rules that keep bad data out</a><a href="#plan">How the database finds rows</a><a href="#bend">When to bend the rules</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -123,9 +124,12 @@
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-<p class="src">Sources: <a href="https://www.postgresql.org/docs/current/ddl-constraints.html">PostgreSQL, constraints</a>; <a href="https://www.sqlite.org/eqp.html">SQLite, EXPLAIN QUERY PLAN</a>; <a href="https://learn.microsoft.com/en-us/office/troubleshoot/access/database-normalization-description">Microsoft, database normalization basics</a>. The error messages and plans on this page were produced by SQLite.</p>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>.</p>
+<div class="srckeep"><p class="src">Sources: <a href="https://www.postgresql.org/docs/current/ddl-constraints.html">PostgreSQL, constraints</a>; <a href="https://www.sqlite.org/eqp.html">SQLite, EXPLAIN QUERY PLAN</a>; <a href="https://learn.microsoft.com/en-us/office/troubleshoot/access/database-normalization-description">Microsoft, database normalization basics</a>. The error messages and plans on this page were produced by SQLite.</p></div></div><!--/sources-->
 </div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>
@@ -177,7 +181,7 @@ stepper("nfS",NF.map(n=>({t:n[0]})),(k,i)=>{$("nfT").innerHTML=NF[i][1]()});
 const ER=[["One to one",["Person","Passport"],0,0,"In this shop's rules, each person has one passport on file, and each passport belongs to one person. It's often simplest to keep them in <b>one table</b>. Split them if one part is private or usually empty."],["One to many",["Customer","Order"],0,1,"One customer places many orders. Each order belongs to one customer. Put <b>customer_id</b> in the orders table, on the \"many\" side."],["Many to many",["Student","Class"],1,1,"A student takes many classes, and a class has many students. Neither table can hold the link, so add <b>a third table</b> in the middle. Each row in it means \"this student is in this class\"."]];
 function er(i){on("erB",i);const e=ER[i],B=(x,y,t,f="var(--card)")=>`<rect x="${x}" y="${y}" width="96" height="46" rx="8" fill="${f}" stroke="currentColor" stroke-width="2"/><text x="${x+48}" y="${y+28}" font-size="15" font-weight="700" text-anchor="middle" fill="currentColor">${t}</text>`,crow=(x,y,d)=>`<path d="M${x-d*16} ${y}L${x} ${y-12}M${x-d*16} ${y}L${x} ${y+12}" stroke="currentColor" stroke-width="2" fill="none"/>`,bar=(x,y)=>`<path d="M${x} ${y-9}V${y+9}" stroke="currentColor" stroke-width="2"/>`;
  let h;if(i<2)h=B(8,70,e[1][0])+B(236,70,e[1][1])+`<path d="M104 93H236" stroke="currentColor" stroke-width="2"/>`+(e[2]?crow(104,93,-1):bar(114,93))+(e[3]?crow(236,93,1):bar(226,93))+(i?`<text x="284" y="138" font-size="14" text-anchor="middle" fill="currentColor">has customer_id</text>`:"");
- else h=B(8,24,"Student")+B(236,24,"Class")+B(122,120,"Enrolment","var(--g)")+`<path d="M56 70V143H122M284 70V143H218" stroke="currentColor" stroke-width="2" fill="none"/>`+crow(122,143,1)+crow(218,143,-1)+`<path d="M47 80H65M275 80H293" stroke="currentColor" stroke-width="2"/><text x="170" y="188" font-size="14" text-anchor="middle" fill="currentColor">student_id, class_id</text>`;
+ else h=B(8,24,"Student")+B(236,24,"Class")+B(122,120,"Enrollment","var(--g)")+`<path d="M56 70V143H122M284 70V143H218" stroke="currentColor" stroke-width="2" fill="none"/>`+crow(122,143,1)+crow(218,143,-1)+`<path d="M47 80H65M275 80H293" stroke="currentColor" stroke-width="2"/><text x="170" y="188" font-size="14" text-anchor="middle" fill="currentColor">student_id, class_id</text>`;
  $("erD").innerHTML=h;$("erD").setAttribute("aria-label",`${e[0]}: ${e[1].join(" and ")}`);$("erM").innerHTML=e[4]}btns("erB",ER.map(e=>e[0]),er);
 
 /* constraints: the messages are SQLite's own */

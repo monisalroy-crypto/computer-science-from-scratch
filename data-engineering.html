@@ -15,7 +15,7 @@
 .tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
 .sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
 canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
-.og{width:100%;border-collapse:collapse;font-size:15px}.og td,.og th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.og .x td{opacity:.45;text-decoration:line-through}.og .f td{background:var(--hi);color:#15161c}
+.og{width:100%;border-collapse:collapse;font-size:15px}.og td,.og th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.og .x td{opacity:.7;text-decoration:line-through}.og .f td{background:var(--hi);color:#15161c}
 .mr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mr div{border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;font-size:15px;overflow-wrap:anywhere}.mr b{display:block}
 </style>
 <link rel="stylesheet" href="assets/theme.css">
@@ -31,6 +31,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p><a class="term" href="#words" data-g="de">Data engineers</a> build the pipes that make the chart true. This lesson follows the data all the way, and then asks what changes when there's far too much of it for one computer.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#pipe">Two ways to build a pipe</a><a href="#clean">Garbage in, garbage out</a><a href="#night">Who waits for whom?</a><a href="#live">Every night, or right now?</a><a href="#column">Rows or columns?</a><a href="#big">Big data</a><a href="#trace">Where did this number come from?</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -164,9 +165,13 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
-<p class="src">Sources: <a href="https://parquet.apache.org/docs/overview/">Apache Parquet</a>; <a href="https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/">Google, MapReduce</a>, 2004. The orders, jobs and events are made up. The reading times assume 500 million bytes a second for each computer, and leave out the time for sharing results.</p>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Google described MapReduce, which shares work among many machines, in 2004.<span><a href="https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/">MapReduce: Simplified Data Processing on Large Clusters</a>, Google Research.</span></li></ul>
+<div class="srckeep"><p class="src">Sources: <a href="https://parquet.apache.org/docs/overview/">Apache Parquet</a>; <a href="https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/">Google, MapReduce</a>, 2004. The orders, jobs and events are made up. The reading times assume 500 million bytes a second for each computer, and leave out the time for sharing results.</p></div></div><!--/sources-->
 </div></section>
 
+</main>
 <footer class="band" id="siteFooter"></footer>
 
 <script>
