@@ -74,7 +74,7 @@ canvas{width:100%;max-width:360px;height:auto;image-rendering:pixelated;border:1
 <div>
 <p><a class="term" href="#words" data-g="ascii">ASCII</a> (first published in 1963, with small letters added in 1967) gave each English letter, digit and symbol a number from 0 to 127. Capital A is 65, B is 66, lowercase a is 97, and a space is 32. That's enough for English, but not for é, ñ, Arabic, Hindi, Chinese or emoji.</p>
 <p><a class="term" href="#words" data-g="unicode">Unicode</a> fixes this. It's one giant list that gives a number (a <b>code point</b>) to over 150,000 characters from almost every writing system, plus symbols and emoji. The first 128 are the same as ASCII, so old English text still works.</p>
-<p>Code points are stored using an <a class="term" href="#words" data-g="utf8">encoding</a>. The web almost always uses <b>UTF-8</b>: English letters take 1 byte, most European and Middle Eastern letters 2, most Asian characters 3, and emoji 4. Look at the top of this page: "Hi" is 2 bytes, the wave emoji alone is 4.</p>
+<p>Code points are stored using an <a class="term" href="#words" data-g="utf8">encoding</a>. The web almost always uses <b>UTF-8</b>: English letters take 1 byte, most European and Middle Eastern letters 2, most Asian characters 3, and many emoji 4. Look at the top of this page: "Hi" is 2 bytes, the wave emoji alone is 4. Some emoji are several characters joined together, so they take more: a family of four can take 25.</p>
 <div class="note"><b>Why you sometimes see boxes or gibberish.</b> If a program reads UTF-8 bytes as if they were an older encoding, é can turn into "Ã©". If your device's fonts don't have a drawing for a newer emoji, you'll see an empty box. The number arrived fine; there was no picture for it.</div>
 </div>
 <div class="panel">
@@ -246,7 +246,7 @@ quiz:[
 ["How many bits are in a byte?",["2","8","10","1,000"],1,"8 bits, giving 256 possible values."],
 ["What number is capital A in ASCII and Unicode?",["1","65","97","255"],1,"Lowercase a is 97."],
 ["Why was Unicode needed?",["ASCII was too fast","ASCII only covered English characters","To make files bigger","For sound"],1,"Unicode covers almost every writing system, plus emoji."],
-["In UTF-8, how many bytes does a typical emoji take?",["1","2","4","16"],2,"English letters take 1; emoji take 4."],
+["In UTF-8, how many bytes does the emoji 😀 take?",["1","2","4","16"],2,"English letters take 1. Many emoji take 4, and joined ones take more."],
 ["A 1-bit image can show how many colors?",["1","2","256","16.7 million"],1,"1 bit: 0 or 1, usually black or white."],
 ["Uncompressed, a 1000 × 1000 image with 24-bit color is about...",["3 KB","3 MB","3 GB","24 bytes"],1,"1,000,000 pixels × 3 bytes = 3,000,000 bytes."],
 ["What does a higher sample rate give you?",["Louder sound","A more accurate copy of the sound wave","Smaller files","Fewer channels"],1,"More measurements per second, but a bigger file."],

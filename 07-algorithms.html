@@ -381,7 +381,7 @@ END</pre>
 <div>
 <p>Some information is a <a class="term" href="#words" data-g="graph">graph</a>: dots (places) joined by lines (roads). <b>Breadth-first search</b> explores every place one step away, then every place two steps away, and so on. That finds the route with the fewest steps. Picture ripples spreading in a pond.</p>
 <p><b>Depth-first search</b> instead follows one path as far as it can, then backs up and tries another, like exploring a maze one corridor at a time.</p>
-<p><b>Dijkstra's algorithm</b>, published in 1959, finds the shortest route when roads have different lengths. Navigation software uses versions of it.</p>
+<p><b>Dijkstra's algorithm</b>, published in 1959, finds the shortest route when roads have different lengths, as long as none is negative. Navigation software uses versions of it.</p>
 <p class="muted">The pond and maze pictures are teaching aids.</p>
 </div>
 <div class="panel">
@@ -451,7 +451,7 @@ factorial(4)   # 4 × 3 × 2 × 1 = 24</pre>
 <div class="xcards">
 <div class="xcard"><h3>Greedy</h3><p>Make the best-looking choice at each step and never look back. Giving change with the biggest coin first is greedy, and works for normal coins. But with coins of 1, 3 and 4, making 6 greedily gives 4 + 1 + 1 (three coins) when 3 + 3 (two) is better. Greedy is fast, not always best: a cousin of the heuristics in the Big ideas lesson.</p></div>
 <div class="xcard"><h3>Dynamic programming</h3><p>Remember answers to small problems so you never solve the same one twice. Working out the 30th Fibonacci number by plain recursion makes well over a million calls, because it recalculates the same values again and again. Storing each answer as you go needs only 30 or so steps.</p></div>
-<div class="xcard"><h3>Shortest routes</h3><p><b>Dijkstra's algorithm</b> (published in 1959) finds the shortest path on a map with distances, by always extending the closest unfinished place first. <b>A*</b> adds a guess of the remaining distance to head the right way sooner. Sat-navs and games use ideas like these.</p></div>
+<div class="xcard"><h3>Shortest routes</h3><p><b>Dijkstra's algorithm</b> (published in 1959) finds the shortest path on a map with distances, by always extending the closest unfinished place first. It needs distances that are never negative. <b>A*</b> adds a guess of the remaining distance to head the right way sooner. GPS apps and games use ideas like these.</p></div>
 </div>
 <div class="xnote">Merge sort and quicksort are <b>divide and conquer</b>: split the problem, solve the parts (often by recursion), then combine. Together with greedy and dynamic programming, these are the main strategies algorithm designers reach for.</div>
 </div></section>

@@ -97,7 +97,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <h2>Short codes for common letters</h2>
 <div class="two">
 <div>
-<p>In Morse code, the common E is a single dot. The <a class="term" href="#words" data-g="huff">Huffman</a> method does this perfectly for any text: it always joins the two rarest letters first. Type something, and watch.</p>
+<p>In Morse code, the common E is a single dot. The <a class="term" href="#words" data-g="huff">Huffman</a> method finds the best code there is, if each letter gets its own fixed code: it always joins the two rarest letters first. Methods that also use repeated words can do better still. Type something, and watch.</p>
 <label for="sqT" style="font-weight:600">Your text</label>
 <input class="tin" id="sqT" maxlength="60" autocomplete="off">
 <p class="msg" id="sqM" aria-live="polite" style="margin-top:14px"></p>
@@ -194,8 +194,8 @@ quiz:[
 ["Which message contains the most information?",["The sun rose today","It snowed in the Sahara","Monday follows Sunday","2 + 2 = 4"],1,"It's the least expected."],
 ["How many yes-or-no questions do you need for one of 64 numbers?",["3","6","32","64"],1,"2 × 2 × 2 × 2 × 2 × 2 = 64."],
 ["When is the entropy of \"sun or rain\" highest?",["When it never rains","When both are equally likely","When it always rains","In winter"],1,"Then you can't predict anything."],
-["What does a Huffman code do?",["It encrypts","It gives common letters short codes","It repairs mistakes","It counts words"],1,"So the text gets shorter on average."],
-["Why doesn't a second ZIP make a file smaller?",["ZIP is broken","The repetition is already gone","The disk is full","It needs a password"],1,"What's left looks like pure chance."],
+["What does a Huffman code do?",["It encrypts","It gives common letters short codes","It repairs mistakes","It counts words"],1,"So most texts get shorter. If all letters are equally common, there may be nothing to gain."],
+["Why doesn't a second ZIP make a file smaller?",["ZIP is broken","Most of the repetition is already gone","The disk is full","It needs a password"],1,"What's left looks almost like pure chance."],
 ["Why do we add extra bits before sending?",["To look important","So that errors can be noticed and repaired","To fill the line","For secrecy"],1,"Redundancy on purpose."],
 ["What can the Hamming code with 7 bits do?",["Repair one flipped bit","Repair all seven","Nothing","Halve the length"],0,"If two are flipped, it's fooled."],
 ["What's a check digit for?",["For decoration","To notice typing mistakes","To store money","To hide the number"],1,"It only notices them. It doesn't repair them."],

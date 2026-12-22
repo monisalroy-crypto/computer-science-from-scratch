@@ -223,7 +223,7 @@ const J=[
 stepper("trStep",J.map(j=>({t:j[0],d:j})),k=>{where("trW",k.d[1]);$("trC").innerHTML=`<b>What's being passed along:</b> <code>${esc(k.d[2])}</code>`;$("trT").textContent=k.d[3]},{auto:true});
 
 /* when money moves */
-const MO=[["Before","$100","$0","$0","You have $100 in this sample account."],["Seconds after you tap","$100","$24","$0","The bank said yes. You can now spend only $76, but the shop hasn't been paid. Your bank app says \"pending\"."],["That night","$100","$24","$0","The shop sends in its list of the day's approved payments, so that it can collect the money."],["One to three business days later","$76","$0","$23.50","The banks settle up. The shop gets a little less than $24, because the companies in the middle each take a fee. The 50p here is a sample figure."]];
+const MO=[["Before","$100","$0","$0","You have $100 in this sample account."],["Seconds after you tap","$100","$24","$0","The bank said yes. You can now spend only $76, but the shop hasn't been paid. Your bank app says \"pending\"."],["That night","$100","$24","$0","The shop sends in its list of the day's approved payments, so that it can collect the money."],["One to three business days later","$76","$0","$23.50","The banks settle up. The shop gets a little less than $24, because the companies in the middle each take a fee. The 50 cents here are a sample figure."]];
 function mo(i){P.mo=i;pick("moB",i);const m=MO[i];$("moA").textContent=m[1];$("moH").textContent=m[2];$("moS").textContent=m[3];$("moM").textContent=m[4]}
 btns("moB",MO.map(m=>m[0]),mo);
 

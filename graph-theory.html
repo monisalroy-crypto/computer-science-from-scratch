@@ -83,7 +83,7 @@
 <h2>The shortest route</h2>
 <div class="two">
 <div>
-<p>Give each road a length, and it's a <a class="term" href="#words" data-g="weight">weighted graph</a>. To find the shortest way from A to F, a sat nav doesn't try every route. Dijkstra's algorithm always settles the <b>nearest unfinished place</b> next.</p>
+<p>Give each road a length, and it's a <a class="term" href="#words" data-g="weight">weighted graph</a>. To find the shortest way from A to F, a GPS app doesn't try every route. Dijkstra's algorithm always settles the <b>nearest unfinished place</b> next. That works as long as no road has a negative length.</p>
 <div id="djS"></div>
 </div>
 <div class="panel"><svg id="djD" viewBox="0 0 340 220" role="img"></svg><div id="djT"></div></div>
@@ -120,7 +120,7 @@
 <span class="lv">Advanced: how it's built</span>
 <h2>Two questions that look the same</h2>
 <table class="stack"><thead><tr><th>Easy for a computer</th><th>Very hard for a computer</th></tr></thead><tbody>
-<tr><td>Can I use every <b>line</b> exactly once? Just count the lines at each dot</td><td>Can I visit every <b>dot</b> exactly once? No fast method is known that always works</td></tr>
+<tr><td>Can I use every <b>line</b> exactly once? Just check that it's all in one piece, and count the lines at each dot</td><td>Can I visit every <b>dot</b> exactly once? No fast method is known that always works</td></tr>
 <tr><td>What's the shortest route from A to B?</td><td>What's the shortest trip that visits all of 50 towns and comes home?</td></tr>
 <tr><td>Can I color it with 2 colors?</td><td>Can I color it with 3 colors?</td></tr>
 </tbody></table>
@@ -211,8 +211,8 @@ stepper("djS",DS,(s,i)=>{const pth=s.cur=="F"?DS.path:[];$("djD").innerHTML=DE.m
 const TP={A:[40,60],B:[165,30],C:[300,70],D:[45,205],E:[175,150],F:[300,215]},TE=[["A","B",7],["B","C",5],["A","D",6],["A","E",8],["B","E",3],["C","E",6],["C","F",4],["D","E",9],["E","F",7],["D","F",11]];
 const join=set=>{const g={};Object.keys(TP).forEach(k=>g[k]=k);let loop=0;set.forEach(i=>{const [a,b]=TE[i];if(g[a]==g[b])loop=1;else{const o=g[a];Object.keys(g).forEach(k=>{if(g[k]==o)g[k]=g[b]})}});return{parts:new Set(Object.values(g)).size,loop}},best=(()=>{let s=[];[...TE.keys()].sort((a,b)=>TE[a][2]-TE[b][2]).forEach(i=>{if(!join([...s,i]).loop)s.push(i)});return s})(),cost=s=>s.reduce((t,i)=>t+TE[i][2],0);
 let lay=[];function mst(say){const c=cost(lay),j=join(lay),B=cost(best);$("mtD").innerHTML=TE.map(([a,b,w],i)=>{const u=lay.includes(i),A=TP[a],C=TP[b];return`<g role="button" tabindex="0" data-n="${i}" aria-pressed="${u}" aria-label="Cable ${a} to ${b}, cost ${w}">${line(A,C,{c:"transparent",w:30})}${line(A,C,u?{c:"var(--blue)",w:6}:{d:"5 6"})}<circle class="rim" cx="${(A[0]+C[0])/2}" cy="${(A[1]+C[1])/2}" r="15" fill="${u?"var(--hi)":"var(--card)"}" stroke="currentColor"/><text x="${(A[0]+C[0])/2}" y="${(A[1]+C[1])/2+5}" font-size="15" text-anchor="middle" ${u?'style="fill:#15161c"':""}>${w}</text></g>`}).join("")+Object.entries(TP).map(([k,p])=>dot(...p,k,"var(--g)")).join("");
- $("mtM").innerHTML=`<b>Cost: $${c?c+",000":0}.</b> `+(say||(!lay.length?"No cables yet.":j.parts>1?`The villages are still in ${j.parts} separate groups.${j.loop?" You also have a loop, which wastes money.":""}`:c==B?'<span class="ok">Everyone is connected, and nothing cheaper is possible.</span>':j.loop?"Everyone is connected, but there's a loop. Remove one of its cables to save money.":`Everyone is connected. But it can be done for less. Can you swap a dear cable for a cheap one?`))}
-tap("mtD",n=>{n=+n;lay=lay.includes(n)?lay.filter(x=>x!=n):[...lay,n];mst()});$("mtA").addEventListener("click",()=>{lay=[...best];mst("The method is surprisingly simple. Take cables from cheapest to dearest, and skip any that would make a loop. Being greedy usually fails, but here it's proven to give the cheapest answer.")});$("mtR").addEventListener("click",()=>{lay=[];mst()});
+ $("mtM").innerHTML=`<b>Cost: $${c?c+",000":0}.</b> `+(say||(!lay.length?"No cables yet.":j.parts>1?`The villages are still in ${j.parts} separate groups.${j.loop?" You also have a loop, which wastes money.":""}`:c==B?'<span class="ok">Everyone is connected, and nothing cheaper is possible.</span>':j.loop?"Everyone is connected, but there's a loop. Remove one of its cables to save money.":`Everyone is connected. But it can be done for less. Can you swap an expensive cable for a cheap one?`))}
+tap("mtD",n=>{n=+n;lay=lay.includes(n)?lay.filter(x=>x!=n):[...lay,n];mst()});$("mtA").addEventListener("click",()=>{lay=[...best];mst("The method is surprisingly simple. Take cables from cheapest to most expensive, and skip any that would make a loop. Being greedy often fails, but here it's proven to give the cheapest answer.")});$("mtR").addEventListener("click",()=>{lay=[];mst()});
 
 /* schedule */
 const CP={Math:[170,40],Art:[55,100],Music:[285,100],French:[55,215],Biology:[285,215],History:[170,150]},CE=[["Math","Art"],["Math","Music"],["Math","History"],["Art","French"],["Art","History"],["Music","Biology"],["Music","History"],["French","Biology"],["French","History"]],DY=["","Mon","Tue","Wed"],DC=["var(--card)","var(--hi)","var(--g)","var(--pale)"];let day={};

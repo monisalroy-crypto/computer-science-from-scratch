@@ -134,7 +134,7 @@
 <h2>How a computer makes luck</h2>
 <div class="two">
 <div>
-<p>A computer follows instructions exactly, so how can it roll a dice? Usually it fakes it. It starts with a number called a <a class="term" href="#words" data-g="seed">seed</a>, does a sum, and uses the answer as the next "random" number. Then it does the sum again.</p>
+<p>A computer follows instructions exactly, so how can it roll a die? Usually it fakes it. It starts with a number called a <a class="term" href="#words" data-g="seed">seed</a>, does a sum, and uses the answer as the next "random" number. Then it does the sum again.</p>
 <p>This tiny version uses <code>next = (5 × last + 3) % 16</code>. Change the seed, and watch the pattern.</p>
 <div class="ctl"><label>Seed: <span id="rnV"></span><input type="range" id="rnS" min="0" max="15" value="7"></label></div>
 </div>
@@ -170,7 +170,7 @@ gl:[
 ["seed","Seed","The starting number for a computer's pretend luck.","The first domino in a line.","The number that builds a game world"]
 ],
 quiz:[
-["What does a probability of 0 mean?",["It's very unlikely","It can't happen","It's a 50% chance","Nobody knows"],1,"0 is impossible and 1 is certain."],
+["What does a probability of 0 mean?",["It's very unlikely","It can't happen","It's a 50% chance","Nobody knows"],1,"0 is impossible and 1 is certain, as long as you can count the possible results."],
 ["A fair coin lands on heads five times in a row. What's the chance of heads next?",["Less than 50%","50%","More than 50%","0%"],1,"The coin has no memory."],
 ["A café sells 4 drinks and 5 cakes. How many ways can you pick one of each?",["9","20","45","5"],1,"One choice and then another means multiply: 4 × 5."],
 ["Which one is a combination, where order doesn't matter?",["A PIN","The top three in a race","Three pizza toppings","A phone number"],2,"Ham, olives and corn is the same pizza in any order."],
@@ -209,7 +209,7 @@ function pick(){const k=+$("pcK").value,L=[],go=(s,from)=>{if(s.length==k)return
 btns("pcB",["Race: order matters","Taxi: order doesn't"],i=>{pm=i;on("pcB",i);pick()});$("pcK").addEventListener("input",pick);
 
 /* two dice */
-const DI=[["Two sixes",(a,b)=>a==6&&b==6,"Both must happen, so multiply: 1/6 × 1/6."],["At least one six",(a,b)=>a==6||b==6,"The first dice gives 6 squares and the second gives 6, but the corner was counted twice. 6 + 6 − 1 = 11."],["No sixes",(a,b)=>a!=6&&b!=6,"5/6 × 5/6. Together with \"at least one six\", it covers all 36 squares."],["They add up to 7",(a,b)=>a+b==7,"No total has more squares than 7. It can be made in six ways."],["A double",(a,b)=>a==b,"The second dice only has to match the first."]];
+const DI=[["Two sixes",(a,b)=>a==6&&b==6,"Both must happen, so multiply: 1/6 × 1/6."],["At least one six",(a,b)=>a==6||b==6,"The first die gives 6 squares and the second gives 6, but the corner was counted twice. 6 + 6 − 1 = 11."],["No sixes",(a,b)=>a!=6&&b!=6,"5/6 × 5/6. Together with \"at least one six\", it covers all 36 squares."],["They add up to 7",(a,b)=>a+b==7,"No total has more squares than 7. It can be made in six ways."],["A double",(a,b)=>a==b,"The second die only has to match the first."]];
 function dice(i){on("diB",i);let h='<div class="hd"></div>',n=0;for(let b=1;b<7;b++)h+=`<div class="hd">${b}</div>`;for(let a=1;a<7;a++){h+=`<div class="hd">${a}</div>`;for(let b=1;b<7;b++){const y=DI[i][1](a,b);n+=y;h+=`<div class="${y?"hit":""}">${a+b}</div>`}}$("diG").innerHTML=h;$("diG").setAttribute("aria-label",`A grid of 36 results. ${n} are highlighted.`);$("diM").innerHTML=`<b>${n} of 36 squares, or ${pc(n/36)}.</b> ${DI[i][2]} The number in each square is the total.`}
 btns("diB",DI.map(d=>d[0]),dice);
 

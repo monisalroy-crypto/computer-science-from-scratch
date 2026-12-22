@@ -116,7 +116,105 @@ const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"{}")||{}}catch(e)
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 /* a quiz counts as finished at 7 out of 10 or better */
 const PASS=.7,passed=q=>q?.best!=null&&q.best/q.bestOf>=PASS;
-window.SAVE={read,write,passed,PASS};
+/* A short code for each quiz as it is now, made by site-tools/prints.js. A saved score only counts while its code still matches.
+   The second code is the older kind, kept only for quizzes that haven't changed since, so those scores stay. */
+const PRINTS={"01-what-is-a-computer.html":["-1382794252","189751013"],
+ "05-media.html":["-1705214862"],
+ "06-operating-systems.html":["-1126174538","143809370"],
+ "07-algorithms.html":["1226723970","-1794410947"],
+ "08-programming.html":["152029594","519231625"],
+ "09-data-structures.html":["-1809671501","-501425012"],
+ "10-programming-2.html":["82789447","-1271687920"],
+ "11-json.html":["2044697323","-2128549159"],
+ "12-networks.html":["-2103124502","1969809940"],
+ "13-web.html":["1432921259","759329055"],
+ "14-databases.html":["1703121440","-551765582"],
+ "15-cloud.html":["1084609221","91353211"],
+ "16-security.html":["1187208452","-1956877759"],
+ "17-software-dev.html":["180414675","846807897"],
+ "18-data-analysis.html":["-606113075","-411637170"],
+ "19-ai-ml.html":["-2065637991","-1593716669"],
+ "20-big-ideas.html":["1395604989","693983697"],
+ "21-society.html":["1904279012","-1383455733"],
+ "advanced-sql.html":["-2003620634","1124592417"],
+ "apps-talk.html":["-1421203853","2017484416"],
+ "arduino.html":["1942679608","1916396933"],
+ "assembly.html":["-152875731","1867041874"],
+ "attacks.html":["1840996877","-142411207"],
+ "backend.html":["-770743233","1646537409"],
+ "binary-and-logic.html":["385394131","1785416425"],
+ "building-with-ai.html":["-1685731173","55472310"],
+ "coding-setup.html":["1317335200","-1698894477"],
+ "computational-thinking.html":["1034491646","714303798"],
+ "containers.html":["-1509321664","1491769610"],
+ "counting-and-chance.html":["324138518"],
+ "cryptography.html":["75559344"],
+ "data-engineering.html":["-436388454","-42208544"],
+ "data-structures-2.html":["-1605301690","270800137"],
+ "database-design.html":["-1600100915","1408302705"],
+ "databases-at-scale.html":["515991407","2023230747"],
+ "debugging.html":["-2144889906","1542005569"],
+ "defending.html":["-1367539706","2037579547"],
+ "designing-for-people.html":["-2012841464","176156833"],
+ "distributed-systems.html":["632437184","1899626299"],
+ "electricity.html":["-141171256","1461324675"],
+ "electronics.html":["1047996731","-597411054"],
+ "email-live.html":["-208444758","-1078879092"],
+ "games.html":["1428511644","845359451"],
+ "gates-to-cpu.html":["1875296955","46131091"],
+ "graph-theory.html":["-400106988","1682740641"],
+ "graphics.html":["-754241996","42046343"],
+ "hard-problems.html":["352351389","1889285818"],
+ "health.html":["-1963386287","894486511"],
+ "how-languages-work.html":["1540177363","-1104158705"],
+ "information-theory.html":["-338494903"],
+ "inside-the-box.html":["-1070425044","-1471743364"],
+ "kinds-of-database.html":["-2078381","-385807315"],
+ "language-models.html":["-753369464","-653615182"],
+ "libraries.html":["-1086476258","-2139746201"],
+ "linear-algebra.html":["127175412","-595881730"],
+ "linux.html":["-644492487","-113367155"],
+ "looking-after.html":["624945131","1113025584"],
+ "machines-and-languages.html":["1508975755","-1928606698"],
+ "maps.html":["1740366134","1161155792"],
+ "maths-you-use.html":["677367915","337320013"],
+ "mobile-apps.html":["1713642964","-1672588394"],
+ "money.html":["189165074"],
+ "networks-in-depth.html":["-677090572","-163358925"],
+ "neural-networks.html":["-1053158408","-826883976"],
+ "privacy.html":["-921832123","-593490082"],
+ "problem-patterns.html":["289091961","254436970"],
+ "processors.html":["1066500265","-2123610950"],
+ "program-memory.html":["577345201","1593835398"],
+ "programming-practice.html":["-251945102","-737663845"],
+ "proof.html":["1040669753","625215306"],
+ "proving.html":["1700599111","-51395417"],
+ "quantum.html":["1428067015"],
+ "regex.html":["1783545401","24406964"],
+ "robots.html":["100631084","1504444020"],
+ "running-ai.html":["1765744869","1076945865"],
+ "running-well.html":["-1495714509","109619517"],
+ "search-engines.html":["-419523459","1322848072"],
+ "secure-code.html":["-1781175720","442713117"],
+ "signals.html":["354437830"],
+ "simulation.html":["-697860258","473890404"],
+ "software-architecture.html":["-30932803","2110285584"],
+ "statistics.html":["-580011568","-422582831"],
+ "supercomputers.html":["1373252416","1963865778"],
+ "system-design.html":["-1274788102"],
+ "tap-pay.html":["-1245196122","1498502184"],
+ "tech-at-work.html":["-1145645026","-1526927159"],
+ "terminal.html":["-181130181","732662470"],
+ "threads-and-locks.html":["-22077559","-889270173"],
+ "training-models.html":["1038036809","534650704"],
+ "vpn-and-proxies.html":["-466935780","-1395590657"],
+ "ways-to-program.html":["1624388205","1985784896"],
+ "who-can-do-what.html":["1630448937","1579641812"],
+ "wireless.html":["709722659","920679878"],
+ "working-in-tech.html":["1585158111","-1707311442"]};
+const current=(file,q)=>!PRINTS[file]||PRINTS[file].includes(q?.print);
+const quizzes=()=>{const all=read("cs-quiz");for(const [f,q] of Object.entries(all))if(q&&!current(f,q))all[f]={a:{},of:q.of,earlier:q.best!=null?{best:q.best,of:q.bestOf}:q.earlier};return all};
+window.SAVE={read,write,passed,PASS,quizzes};
 const here=location.pathname.split("/").pop();
 
 /* remember the last lesson opened, for "Continue" on the home page */
@@ -166,7 +264,8 @@ document.addEventListener("click",e=>{
 /* Quiz. Q = [question, options, index of the right option, reason]. get() returns the page's state object. */
 window.mountQuiz=(Q,get,file)=>{
  const $=id=>document.getElementById(id);if(file&&!window.PAGE?.home)write("cs-last",{file});
- const print=String(Q.reduce((h,q)=>{for(const c of q[0]+q[1].join("|"))h=(h*31+c.charCodeAt(0))|0;return h},7));
+ /* question, options, right answer and reason: a change to any of them makes an old score out of date */
+ const print=String(Q.reduce((h,q)=>{for(const c of [q[0],...q[1],q[2],q[3]].join("|"))h=(h*31+c.charCodeAt(0))|0;return h},7));
  let order,loaded=false;
  const mix=()=>{order=Q.map(q=>{const o=q[1].map((_,j)=>j);for(let j=o.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[o[j],o[r]]=[o[r],o[j]]}return o})};
  mix();
@@ -183,7 +282,7 @@ window.mountQuiz=(Q,get,file)=>{
   box.querySelector(".why").innerHTML=`<b>${a==q[2]?"Correct.":"Not quite."}</b> ${q[3]}`};
  const paint=()=>{
   if(!$("quiz"))return;
-  if(!loaded){loaded=true;const all=read("cs-quiz");let s=all[file];
+  if(!loaded){loaded=true;const all=read("cs-quiz");let s=all[file];if(s&&s.print!=print&&PRINTS[file]?.[1]&&s.print==PRINTS[file][1]){s.print=print;write("cs-quiz",all)}
    /* the questions have changed since this score was saved, so it no longer counts */
    if(s&&s.print!=print){const earlier=s.best!=null?{best:s.best,of:s.bestOf}:s.earlier;s=all[file]={print,a:{},of:Q.length,earlier};write("cs-quiz",all)}
    if(s&&s.print==print&&s.a&&!Object.keys(get().quiz||{}).length)get().quiz=s.a}

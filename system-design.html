@@ -117,7 +117,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <h2>How often is it down?</h2>
 <div class="two">
 <div>
-<p>Each part works 99.9% of the time. That sounds safe. But if a page needs <b>all</b> of them at once, you must multiply.</p>
+<p>Each part works 99.9% of the time. That sounds safe. But if a page needs <b>all</b> of them at once, and they fail independently of each other, you must multiply.</p>
 <div class="ctl"><label>Parts that must all work: <span id="avA"></span><input type="range" id="avX" min="1" max="30" value="10"></label></div>
 <label class="sw"><input type="checkbox" id="avC"> Have a spare for each part</label>
 </div>
@@ -174,7 +174,7 @@ quiz:[
 ["Why keep servers stateless?",["So that any server can answer any request","To save paint","So they forget passwords","It's the law"],0,"Then you can add, remove or lose one."],
 ["At 90% busy, how long does an average request take, waiting included, compared with an idle server?",["The same","About twice as long","About ten times as long","Shorter"],2,"1 ÷ (1 − 0.9) = 10."],
 ["What does a rate limiter protect against?",["Rain","One visitor using up everything","Slow typing","Old photos"],1,"Everyone else still gets an answer."],
-["Ten parts, each 99.9% reliable, are all needed. How reliable is the whole?",["99.99%","About 99%","99.9%","100%"],1,"0.999 multiplied by itself ten times."],
+["Ten parts, each 99.9% reliable, are all needed, and they fail independently. How reliable is the whole?",["99.99%","About 99%","99.9%","100%"],1,"0.999 multiplied by itself ten times."],
 ["What is a single point of failure?",["A small mistake","One part whose failure stops the whole system","A period","A test"],1,"Look for it in each design."],
 ["Sending welcome emails is slow. Where should it happen?",["Before the page answers","In a queue, after the page has answered","Never","In the cache"],1,"The visitor needn't wait for it."]
 ]};
