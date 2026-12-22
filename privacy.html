@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy and data protection</title>
+<meta name="claude:search" content="Part of a beginner computer science course: what personal data is and how to handle it well. You trim a form, unmask an "anonymous" list, ask a secret question safely, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.tb{width:100%;border-collapse:collapse;font-size:15px}.tb td,.tb th{padding:8px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tb tr.hit td{background:var(--hi);color:#15161c;font-weight:700}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="trust">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Privacy and data protection</h1>
+<p>Security asks: "Can a thief get in?" Privacy asks a different question: <b>"Should we have this at all, and are we using it fairly?"</b> A company can lock its data perfectly and still treat people badly.</p>
+<p>If you ever work with a list of customers, patients or pupils, this lesson is for you. It isn't only for lawyers.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What counts?</a><a href="#less">Ask for less</a><a href="#rules">The seven rules</a><a href="#mask">"Anonymous"</a><a href="#swap">Swapped or gone?</a><a href="#coin">A secret question</a><a href="#breach">When it leaks</a><a href="#habits">Good habits</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="what"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>What counts as personal data?</h2>
+<div class="two">
+<div>
+<p><a class="term" href="#words" data-g="pd">Personal data</a> is any information about a living person who can be identified. A name isn't needed.</p>
+<p class="stepno" id="wcN"></p>
+<p id="wcQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="wcO"></div>
+<p class="msg" id="wcM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="wcX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Some data needs extra care</b></p><p>Health, religion, race, politics, sex life, fingerprints and faces used to recognise people, membership of a trade union.</p><p style="margin-bottom:0">If this leaks, people can lose friends, a job or their safety. In Europe and the UK, the law calls it <a class="term" href="#words" data-g="special">special category data</a>.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="less"><div class="in">
+<h2>The best protection: ask for less</h2>
+<div class="two">
+<div>
+<p>You're building a form for a monthly <b>email newsletter</b>. Somebody in the meeting says: "Let's ask for everything, you never know." Choose what to ask for.</p>
+<div id="leF"></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>If this list is stolen tomorrow</b></p><p class="msg" id="leM" aria-live="polite" style="margin-bottom:0"></p></div>
+</div>
+<p style="margin-top:16px">This is <a class="term" href="#words" data-g="min">data minimisation</a>. Data you never collected can't leak, needn't be protected, and nobody can ask you to delete it.</p>
+</div></section>
+
+<section class="band pale" id="rules"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Seven rules in plain words</h2>
+<div class="two">
+<div>
+<p>European and UK law is built on seven principles. Many other countries use similar ones. Choose one.</p>
+<div class="row" id="ruB"></div>
+</div>
+<div class="panel"><p class="msg" id="ruM" aria-live="polite" style="margin:0"></p></div>
+</div>
+<div class="cards" style="margin-top:24px">
+<div class="card"><h3>The controller decides</h3><p>The organisation that says what data is collected, and why. It carries the main responsibility.</p></div>
+<div class="card"><h3>The processor helps</h3><p>A company that handles the data on the controller's orders, such as a firm that sends the emails. There must be a contract.</p></div>
+<div class="card"><h3>The person has rights</h3><p>To see their data, have it corrected, often have it deleted, and object to some uses. An answer is normally due within one month.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="mask"><div class="in">
+<h2>"Don't worry, it's anonymous"</h2>
+<div class="two">
+<div>
+<p>A clinic shares a list for research, with the names removed. A curious neighbour has a second list, from the local running club. <b>Who has asthma?</b></p>
+<div class="ctl"><label>How exact is the clinic's list? <span id="maV"></span><input type="range" id="maR" min="0" max="2"></label></div>
+<div class="row" id="maB"></div>
+<p class="msg" id="maM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>The clinic's list, without names</b></p><table class="tb"><thead><tr><th>Born</th><th>Area</th><th>Illness</th></tr></thead><tbody id="maT"></tbody></table></div>
+</div>
+<p style="margin-top:16px">Removing names isn't enough, because the rest works like a fingerprint. If you hide in a group of at least three who look the same, experts call that <a class="term" href="#words" data-g="kanon">k-anonymity</a>, with k = 3. It isn't perfect either: if all three had asthma, you'd still know.</p>
+</div></section>
+
+<section class="band pale" id="swap"><div class="in">
+<h2>Swapped for a number, or really gone?</h2>
+<table class="stack"><thead><tr><th>Method</th><th>What happens</th><th>Still personal data?</th></tr></thead><tbody>
+<tr><td data-label="Method"><a class="term" href="#words" data-g="pseudo">Pseudonymised</a></td><td data-label="What happens">"Ada Hill" becomes "Person 4711", and a separate list says who that is</td><td data-label="Still personal data?"><b>Yes</b>, for whoever can get back to the person. It's safer, but the rules still apply</td></tr>
+<tr><td data-label="Method">Scrambled with a hash</td><td data-label="What happens">A phone number becomes "9f3a…"</td><td data-label="Still personal data?"><b>Usually yes.</b> There are few enough phone numbers for a computer to try them all</td></tr>
+<tr><td data-label="Method">Added up</td><td data-label="What happens">"212 of our 3,000 members are over 60"</td><td data-label="Still personal data?"><b>Usually no.</b> But "1 of our 3 members" tells you a lot</td></tr>
+<tr><td data-label="Method">Truly anonymous</td><td data-label="What happens">Nobody can get back to the person, even with other lists</td><td data-label="Still personal data?"><b>No.</b> But it's harder to reach than most people think</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="coin"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>How to ask a secret question</h2>
+<div class="two">
+<div>
+<p>"Have you ever stolen from work?" Nobody will answer that honestly. So use a coin, which only the person sees:</p>
+<ul><li><b>Heads:</b> tell the truth.</li><li><b>Tails:</b> throw again. Heads means say "yes", tails means say "no".</li></ul>
+<p>Every single "yes" could be just the coin. But for the whole group, you can take the coin out again.</p>
+<div class="ctl"><label>People asked: <span id="coNV"></span><input type="range" id="coN" min="0" max="3"></label><label>The truth, which nobody knows: <span id="coTV"></span><input type="range" id="coT" min="0" max="60" step="5"></label></div>
+<div class="row"><button type="button" class="primary" id="coG">Ask them all</button></div>
+<p class="msg" id="coM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="coD" viewBox="0 0 340 200" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">This trick is from the 1960s. Its modern, more precise form is <a class="term" href="#words" data-g="dp">differential privacy</a>: add just enough chance that no single person stands out. The 2020 census in the United States used it. The price is that small groups become blurry.</p>
+</div></section>
+
+<section class="band pale" id="breach"><div class="in">
+<h2>When it leaks</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="breach">breach</a> isn't only a hacker. A lost laptop, or an email to the wrong person, counts too. Under UK and EU rules, a breach that puts people at risk must be reported to the authority <b>within 72 hours</b> of noticing it. If the risk is high, the people themselves must be told too.</p>
+<p class="stepno" id="brN"></p>
+<p id="brQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="brO"></div>
+<p class="msg" id="brM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="brX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>If it happens to you at work</b></p><ol style="margin-bottom:0"><li>Tell the person responsible <b>at once</b>, even if it's embarrassing. The clock is running.</li><li>Don't delete anything to tidy up.</li><li>Write down what, when, and whose data.</li><li>Let them decide who must be told.</li></ol></div>
+</div>
+</div></section>
+
+<section class="band" id="habits"><div class="in">
+<h2>Good habits for anyone who handles data</h2>
+<div class="cards">
+<div class="card"><h3>Practise with invented people</h3><p>For tests and training, use made-up names. Never a copy of the real list.</p></div>
+<div class="card"><h3>Use Bcc</h3><p>With 200 addresses in "To", you've just given each of them the other 199.</p></div>
+<div class="card"><h3>Set an end date</h3><p>Decide on the first day when the data will be deleted. Old lists are all risk and no use.</p></div>
+<div class="card"><h3>Don't look out of curiosity</h3><p>Looking up a neighbour or a celebrity can cost you your job, even if you tell nobody. The system keeps a log.</p></div>
+<div class="card"><h3>Think before you paste</h3><p>Don't put customers' details into an online tool or AI chat unless your employer has approved it for that.</p></div>
+<div class="card"><h3>Make the kind choice the default</h3><p>People rarely change settings. So let the setting they get be the one that shares least.</p></div>
+</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">General information, not legal advice. Rules differ by country. The seven principles follow the <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/">UK data protection authority</a>, and the 72 hours follow <a href="https://www.nibusinessinfo.co.uk/content/reporting-serious-breaches-personal-data">official UK guidance for businesses</a>. On the census, see the <a href="https://www.census.gov/content/dam/Census/library/factsheets/2021/differential-privacy-and-the-2020-census.pdf">US Census Bureau</a>. All people and lists here are made up.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"privacy.html",
+gl:[
+["pd","Personal data","Information about a living person who can be identified, directly or by combining it.","Not only the name on the letterbox, but also \"the tall one from number 7\".","Name, number plate, location, customer number"],
+["special","Special category data","Personal data that can do serious harm, so stricter rules apply.","Things you'd tell only a doctor or a close friend.","Health, religion, politics"],
+["min","Data minimisation","Collecting only what you really need.","Packing light.","No birthday for a newsletter"],
+["consent","Consent","A free, clear yes, which can be taken back.","\"May I take your picture?\"","No box that's already ticked"],
+["kanon","k-anonymity","Everybody in a list looks the same as at least k − 1 others.","Hiding in a crowd in the same coat.","Year of birth instead of the date"],
+["pseudo","Pseudonymised","Names replaced by codes, with the key kept elsewhere.","A cloakroom ticket.","Person 4711"],
+["dp","Differential privacy","Adding measured chance, so that results are useful but no single person can be spotted.","A crowd photo, slightly out of focus.","A census, phone statistics"],
+["breach","Breach","Personal data is lost, changed, or seen by somebody who shouldn't see it.","A dropped folder on the train.","An email to the wrong person"]
+],
+quiz:[
+["Which of these can be personal data?",["Only a full name","A location history without a name","Only a passport number","The height of a mountain"],1,"Where a phone sleeps and works points to one person."],
+["What's the surest way to protect data?",["A longer password","Not collecting it in the first place","A bigger server","Printing it"],1,"What you don't have can't leak."],
+["A shop collected emails to send receipts. May it simply sell them to an advertiser?",["Yes, they're the shop's now","No. They were given for another purpose","Yes, if it's fast","Only on weekends"],1,"That's the rule of a clear purpose."],
+["Names are removed from a list, but birth date and area stay. Is it anonymous?",["Yes, always","Often not, because another list can bring the names back","Yes, if it's a PDF","Yes, by law"],1,"The rest works like a fingerprint."],
+["What's the difference between pseudonymised and anonymous?",["None","With a pseudonym, somebody can still get back to the person","Anonymous is shorter","Pseudonyms are illegal"],1,"So the rules still apply."],
+["In the coin trick, why can people be honest?",["Nobody listens","Each \"yes\" could be just the coin","The coin is fair","They get paid"],1,"But the group's result can still be worked out."],
+["Under UK and EU rules, how quickly must a risky breach be reported to the authority?",["Within 72 hours of noticing","Within a year","Never","Within five minutes"],0,"And you may add details later."],
+["You sent a patient list to the wrong address. What now?",["Hope nobody notices","Tell the responsible person at once","Delete your sent mail","Send it again"],1,"Quick honesty limits the harm."],
+["What should a developer use for testing?",["The real customer list","Invented people","Their friends' data","Celebrities"],1,"Test systems are often less well protected."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const PD=["Yes","No"];cases("wc",[["A car's number plate",PD,0,"It leads to the owner."],["Yesterday's weather in Leeds",PD,1,"It says nothing about any person."],["\"The only dentist in this village earns £90,000\"",PD,0,"There's no name, but everybody there knows who's meant."],["A phone's location for one week, with no name",PD,0,"Where it stays at night is probably a home. Where it spends the day is probably a workplace."],["\"Our shop had 412 visitors on Monday\"",PD,1,"It's a total. No single person can be seen in it."]],"Example","");
+
+const LE=[["Email address",1,"scam emails"],["First name (optional)",1,"scam emails that greet them by name"],["Date of birth",0,"answers to security questions"],["Home address",0,"a list of where people live"],["Phone number",0,"scam calls"],["Income",0,"a list of who is worth robbing"]];let le=[1,1,1,1,1,1];
+$("leF").innerHTML=LE.map((l,i)=>`<label class="sw"><input type="checkbox" data-i="${i}" checked>${l[0]}</label>`).join("");
+function less(){const a=LE.filter((_,i)=>le[i]),x=a.filter(l=>!l[1]).length;$("leM").innerHTML=!le[0]?'<span class="no">Now it doesn\'t work.</span> Without an email address, there\'s no newsletter. Collect less, but not less than you need.':`The thieves can use it for: ${a.map(l=>l[2]).join(", ")}.<br><br>`+(x?`<span class="no">${x} thing${x>1?"s":""} too many.</span> For each one, ask: would the newsletter still arrive without it?`:'<span class="ok">That\'s all it takes.</span> An annoying leak, but not a dangerous one.')}
+$("leF").addEventListener("change",e=>{le[+e.target.dataset.i]=e.target.checked?1:0;less()});
+
+const RU=[["Fair and open","Have a legal reason, and tell people in words they understand what you do with their data. No tricks in the small print.","A form says: \"We use your number only if the delivery is late.\""],["One purpose","Use data for what it was given for. A new purpose needs a new look, and often a new question.","Emails for receipts don't become an advertising list."],["Only what's needed","Collect the least that does the job.","\"Over 18: yes or no\" instead of the date of birth."],["Correct","Keep it up to date, and correct mistakes.","A wrong \"didn't pay\" can cost somebody a flat."],["Not for ever","Delete it when the purpose is over.","Applications of people who weren't hired are deleted after a set time."],["Safe","Protect it against thieves, loss and curious colleagues.","The payroll is open only to those who need it."],["Able to prove it","Be responsible, and be able to show what you did.","A list of which data you hold, why, and until when."]];function rule(i){on("ruB",i);$("ruM").innerHTML=`<b>${i+1}. ${RU[i][0]}</b><br>${RU[i][1]}<br><br><b>Example:</b> ${RU[i][2]}`}btns("ruB",RU.map(r=>r[0]),rule);
+
+const MA=[["14 Mar 1985","SK4 2","Asthma"],["2 Jul 1985","SK4 2","Broken arm"],["30 Nov 1985","SK4 7","Migraine"],["9 May 1991","SK8 1","Diabetes"],["21 Aug 1991","SK8 3","Asthma"],["3 Dec 1991","SK8 3","Allergy"]],RUN=[["Ada","14 Mar 1985","SK4 2"],["Ben","21 Aug 1991","SK8 3"]],MV=["exact birth date and area","year of birth and area","year of birth and town"];let mp=0;
+const gen=(d,a,l)=>[l?d.slice(-4):d,l>1?a.split(" ")[0]:a];
+function mask(){on("maB",mp);const l=+$("maR").value,[n,d,a]=RUN[mp],g=gen(d,a,l);$("maV").textContent=MV[l];let c=[];$("maT").innerHTML=MA.map(r=>{const q=gen(r[0],r[1],l),h=q[0]==g[0]&&q[1]==g[1];if(h)c.push(r[2]);return`<tr class="${h?"hit":""}"><td>${q[0]}</td><td>${q[1]}</td><td>${r[2]}</td></tr>`}).join("");$("maM").innerHTML=`The running club's list says: <b>${n}, born ${d}, area ${a}</b>. `+(c.length==1?`Only one row fits. <span class="no">${n} has ${c[0].toLowerCase()}</span>, and the neighbour knows it.`:`<b>${c.length} rows fit</b>: ${c.join(", ").toLowerCase()}. `+(c.length==2?"That's a fifty-fifty guess. Better, but not good.":'<span class="ok">The neighbour can\'t tell which.</span> The list is less exact now, but researchers can still count illnesses by age and town.'))}
+btns("maB",RUN.map(r=>"Look for "+r[0]),i=>{mp=i;mask()});$("maR").addEventListener("input",mask);
+
+const CN=[20,100,1000,10000];let co=null;function coin(){const n=CN[+$("coN").value],t=+$("coT").value;$("coNV").textContent=n.toLocaleString("en-GB");$("coTV").textContent=t+"%";const bar=(y,l,v,f)=>`<text x="10" y="${y}" font-size="15">${l}</text><rect x="10" y="${y+8}" width="320" height="26" rx="4" fill="var(--pale)"/>`+(v==null?"":`<rect x="10" y="${y+8}" width="${Math.max(2,320*v/100)}" height="26" rx="4" fill="${f}"/>`);$("coD").innerHTML=bar(20,"They said \"yes\": "+(co?co[0].toFixed(1)+"%":"?"),co?co[0]:null,"var(--g)")+bar(86,"With the coin taken out: "+(co?co[1].toFixed(1)+"%":"?"),co?Math.max(0,Math.min(100,co[1])):null,"var(--blue)")+bar(152,"The truth: "+t+"%",t,"var(--good)");$("coD").setAttribute("aria-label",co?`Said yes ${co[0].toFixed(1)}%, estimate ${co[1].toFixed(1)}%, truth ${t}%`:"Not asked yet")}
+$("coG").addEventListener("click",()=>{const n=CN[+$("coN").value],t=Math.round(n*$("coT").value/100);let y=0;for(let i=0;i<n;i++)y+=Math.random()<.5?(i<t?1:0):Math.random()<.5?1:0;const s=y/n*100;co=[s,(s-25)*2];coin();const d=Math.abs(co[1]-$("coT").value);$("coM").innerHTML=`About a quarter of all people say "yes" only because of the coin. So: (${s.toFixed(1)} − 25) × 2 = <b>${co[1].toFixed(1)}%</b>. `+(co[1]<0?"Less than nothing can't be right. With so few people, chance has a big say. Ask more.":d<3?"Very close to the truth, and nobody was exposed.":n<1000?"With so few people, chance has a big say. Ask more.":"Not bad. Ask again, and it'll be slightly different.")});
+["coN","coT"].forEach(k=>$(k).addEventListener("input",()=>{co=null;coin();$("coM").textContent=""}));
+
+const BR=["Nobody outside","The authority","The authority and the people"];cases("br",[["A laptop with 300 customers' names is stolen. The disk is well encrypted, and the password was not on a note.",BR,0,"Without the key, the thief has a lump of metal. Write it down internally anyway."],["A list with names and email addresses of 5,000 club members was open on the web for a day.",BR,1,"There's some risk, such as scam emails. Many would tell the members too, out of fairness.",{0:"Somebody may have copied it. That's a risk for people."}],["Health records with names have been copied by a blackmailer.",BR,2,"The risk is high. People must be able to protect themselves."],["A colleague opened a file by mistake, closed it at once and told you.",BR,0,"There's hardly any risk. Note it, and fix the access rights."]],"Who must be told? Case","Real cases depend on the details, so the person responsible for data protection decides.");
+SITE.boot(()=>{less();rule(0);mask();$("coN").value=2;$("coT").value=20;coin()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

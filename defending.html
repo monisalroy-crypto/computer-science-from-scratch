@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defending an organisation</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how a company protects itself. You look for weak spots in a small shop, sort alarms, handle a bad hour, read the traces, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.ev{list-style:none;padding:0;margin:0;display:grid;gap:8px}.ev li{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);font-size:16px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="trust">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Defending an organisation</h1>
+<p>At home, you protect one laptop and a few accounts. A company has hundreds of laptops, thousands of accounts, and people who open emails all day. An attacker needs <b>one</b> open door.</p>
+<p>Nobody can lock everything perfectly. So the work is about choosing: what matters most, what could go wrong, and how do we notice quickly when it does?</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#protect">What to protect</a><a href="#think">Think like a thief</a><a href="#first">What first?</a><a href="#soc">Sorting alarms</a><a href="#noise">Too many alarms</a><a href="#hour">The first hour</a><a href="#trace">Reading the traces</a><a href="#supply">Poisoned supplies</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="protect"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Three things to protect</h2>
+<div class="two">
+<div>
+<p>Security people keep three promises. Every attack breaks at least one of them.</p>
+<ul><li><b>Secret:</b> only the right people can read it. (Confidentiality)</li><li><b>Correct:</b> nobody has changed it in secret. (Integrity)</li><li><b>There:</b> it works when you need it. (Availability)</li></ul>
+</div>
+<div class="panel">
+<p class="stepno" id="ciN"></p>
+<p id="ciQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="ciO"></div>
+<p class="msg" id="ciM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="ciX" hidden>Next one</button></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="think"><div class="in">
+<h2>Think like a thief, before the thief does</h2>
+<p><a class="term" href="#words" data-g="tm">Threat modelling</a> sounds grand, but it's four questions, best asked while a thing is still a drawing:</p>
+<ol><li>What are we working on?</li><li>What can go wrong?</li><li>What are we going to do about it?</li><li>Did we do a good enough job?</li></ol>
+<div class="two" style="margin-top:20px">
+<div>
+<p>Here's a small online shop. Choose a part and see what can go wrong there.</p>
+<div class="row" id="tmB"></div>
+<p class="msg" id="tmM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="tmD" viewBox="0 0 340 210" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">To avoid forgetting something, many teams use the word <a class="term" href="#words" data-g="stride">STRIDE</a>: six letters, six kinds of trouble. The panel shows which letter each example belongs to.</p>
+</div></section>
+
+<section class="band pale" id="first"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>You can't fix everything. What first?</h2>
+<div class="two">
+<div>
+<p>A simple way to put a list in order: how <b>likely</b> is it, and how <b>bad</b> would it be?</p>
+<div class="row" id="riB"></div>
+<div class="ctl"><label>How likely? <span id="riLV"></span><input type="range" id="riL" min="1" max="5"></label><label>How bad? <span id="riIV"></span><input type="range" id="riI" min="1" max="5"></label></div>
+<p class="msg" id="riM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="riD" viewBox="0 0 340 260" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">For each risk, there are four answers. <b>Reduce</b> it, for example with two-step login. <b>Remove</b> it, by not keeping the data at all. <b>Pass it on</b>, for example with insurance. Or <b>accept</b> it, on purpose and in writing. "We hadn't thought of it" isn't one of the four.</p>
+</div></section>
+
+<section class="band" id="soc"><div class="in">
+<h2>The people who watch the alarms</h2>
+<p>Larger organisations have a <a class="term" href="#words" data-g="soc">SOC</a>, a room or a team that watches around the clock. All the logs flow into one searchable place, the <a class="term" href="#words" data-g="siem">SIEM</a>, and rules raise an alarm when something looks odd. Then a person has to decide.</p>
+<div class="two" style="margin-top:20px">
+<div>
+<p class="stepno" id="soN"></p>
+<p id="soQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="soO"></div>
+<p class="msg" id="soM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="soX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Questions that help</b></p><ul style="margin-bottom:0"><li>Is this normal for <b>this</b> person and <b>this</b> computer?</li><li>Did several small, odd things happen close together?</li><li>What's the harm if I'm wrong in one direction, and in the other?</li></ul></div>
+</div>
+</div></section>
+
+<section class="band pale" id="noise"><div class="in">
+<h2>Why good alarms still cry wolf</h2>
+<div class="two">
+<div>
+<p>A company sees 50,000 logins a day, and 5 of them are thieves. The alarm catches 4 of those 5. But it also rings by mistake now and then.</p>
+<div class="ctl"><label>Rings by mistake for <span id="noV"></span> of honest logins<input type="range" id="noR" min="0" max="5"></label></div>
+<p class="msg" id="noM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="noD" viewBox="0 0 340 170" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">When almost every alarm is false, people stop looking. That's called <a class="term" href="#words" data-g="fatigue">alert fatigue</a>. A quieter alarm is often worth more than a more sensitive one.</p>
+</div></section>
+
+<section class="band" id="hour"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>The first bad hour</h2>
+<div class="two">
+<div>
+<p>It's Friday, 4 pm. A colleague calls: "My files have strange names, and there's a note asking for money." You're in charge.</p>
+<p class="stepno" id="hoN"></p>
+<p id="hoQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="hoO"></div>
+<p class="msg" id="hoM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="hoX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>What should exist before that Friday</b></p><ul style="margin-bottom:0"><li>A list on <b>paper</b>: who decides, who calls whom</li><li>Backups that an attacker can't reach, and that somebody has tested</li><li>A second way to talk, if email is down or being read</li><li>A practice run, once or twice a year</li></ul></div>
+</div>
+</div></section>
+
+<section class="band pale" id="trace"><div class="in">
+<h2>Reading the traces</h2>
+<div class="two">
+<div>
+<p>Afterwards, somebody has to find out what happened. That's <a class="term" href="#words" data-g="forensics">digital forensics</a>. These log lines come from different computers and are in the wrong order. <b>Tap them in the order they happened.</b></p>
+<ul class="ev" id="trL"></ul>
+<p class="msg" id="trM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" id="trR">Start again</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>The rules of the trade</b></p><ul style="margin-bottom:0"><li><b>Save first what disappears first.</b> The memory is gone when the power goes. The disk stays.</li><li><b>Work on a copy.</b> Take a fingerprint (hash) of the original and of the copy. If they match, nothing was changed.</li><li><b>Write down who had it, and when.</b> Without that list, a court may not accept it.</li><li><b>Set all clocks to the same time.</b> Otherwise the order of events is a guess.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="supply"><div class="in">
+<h2>When the thief poisons your supplier</h2>
+<div class="two">
+<div>
+<p>Every program contains building blocks written by strangers. In a <a class="term" href="#words" data-g="sc">supply-chain attack</a>, the thief doesn't come to you. They slip into something you already trust. A true story, from 2024:</p>
+<div id="xzS"></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>What helps</b></p><ul style="margin-bottom:0"><li><b>A list of ingredients.</b> An <a class="term" href="#words" data-g="sbom">SBOM</a> says which blocks are in your program. When one turns out bad, you know within minutes whether you have it.</li><li><b>Fixed versions.</b> Take exactly the version you tested, not "whatever is newest".</li><li><b>Signatures.</b> Check that an update really comes from its maker. This alone wouldn't have helped here, because the maker's own helper was the attacker.</li><li><b>Fewer blocks.</b> What you don't use can't be poisoned.</li><li><b>Support for the volunteers</b> whose work everyone depends on.</li></ul></div>
+</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">The shop, the logins and the log lines are made up. The four questions and STRIDE follow the <a href="https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html">OWASP threat modelling guide</a>. The 2024 story follows the <a href="https://www.openwall.com/lists/oss-security/2024/03/29/4">original report by Andres Freund</a>.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"defending.html",
+gl:[
+["tm","Threat modelling","Asking what could go wrong with a system, before somebody tries it.","Walking round your new house and looking for ways in.","Four questions at a whiteboard"],
+["stride","STRIDE","Six kinds of trouble: pretending, changing, denying, leaking, blocking, and gaining rights.","A checklist before take-off.","Spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege"],
+["risk","Risk","How likely something bad is, together with how bad it would be.","A wet floor in a corridor, or in a hospital.","Rare but terrible, or common but small"],
+["soc","SOC","Security operations centre. The people who watch for attacks and react.","The control room of a fire service.","Someone is awake at 3 am"],
+["siem","SIEM","A system that collects logs from everywhere and raises alarms.","All the cameras of a building on one wall.","Said like \"seem\" or \"sim\""],
+["fatigue","Alert fatigue","So many false alarms that people stop reacting.","A car alarm that goes off every night.","The true one gets clicked away too"],
+["ransom","Ransomware","Malware that locks your files and demands money.","A stranger puts a new lock on your door.","Backups are the way out"],
+["forensics","Digital forensics","Finding out from traces what happened on a computer.","Footprints in the snow.","Logs, memory, deleted files"],
+["sc","Supply-chain attack","Attacking a company through something it trusts.","Poisoning the well instead of the house.","A library, an update, a supplier"],
+["sbom","SBOM","Software bill of materials. A list of the parts in a program.","The list of ingredients on a packet.","\"Do we have the bad version?\""]
+],
+quiz:[
+["Which three promises does security protect?",["Fast, cheap, pretty","Secret, correct, and there when needed","Old, new, borrowed","Big, small, medium"],1,"Confidentiality, integrity, availability."],
+["When is the best time for threat modelling?",["After the first attack","While the system is still being designed","Never","When the company closes"],1,"A line in a drawing is cheap to change."],
+["A website is flooded with requests until nobody can use it. Which promise breaks?",["Secret","Correct","There when needed","None"],2,"Nothing was read or changed, but it's gone for the customers."],
+["Which of these is NOT a good answer to a known risk?",["Reduce it","Accept it in writing","Hope nobody mentions it","Pass it on with insurance"],2,"Accepting is a decision. Keeping quiet isn't."],
+["50,000 honest logins, and an alarm that's wrong for 1% of them. How many false alarms a day?",["5","50","500","5,000"],2,"1% of 50,000 is 500, for only a handful of real thieves."],
+["A computer shows a ransom note. What do you do first?",["Pay","Disconnect it from the network","Switch it off and on until it works","Go home"],1,"Stop the spread. Keep the power on if you can, because the memory holds traces."],
+["Why does an investigator take a hash of a disk?",["To make it faster","To prove that the copy is the same and wasn't changed","To delete viruses","To hide it"],1,"The same fingerprint means the same content."],
+["What does an SBOM tell you?",["Who works here","Which building blocks are in a program","How much a program costs","The password"],1,"So you quickly know whether you're affected."],
+["How was the 2024 xz trap noticed?",["The attacker confessed","One engineer wondered why logging in took half a second longer","An advert","A power cut"],1,"Curiosity about something small and odd."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const HI=["var(--hi)","#15161c"],box=(x,y,w,h,t,f,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f||"var(--card)"}" stroke="currentColor" stroke-width="2"/>${String(t).split("|").map((s,i,a)=>`<text x="${x+w/2}" y="${y+h/2+5+(i-(a.length-1)/2)*17}" font-size="14" text-anchor="middle"${c?` style="fill:${c}"`:""}>${s}</text>`).join("")}`,ar=(x1,y1,x2,y2,c,w,d)=>{const l=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/l,v=(y2-y1)/l;return`<path d="M${x1} ${y1}L${x2} ${y2}M${x2-u*10-v*6} ${y2-v*10+u*6}L${x2} ${y2}L${x2-u*10+v*6} ${y2-v*10-u*6}" fill="none" stroke="${c||"currentColor"}" stroke-width="${w||2.5}"${d?` stroke-dasharray="${d}"`:""}/>`};
+const C3=["Secret","Correct","There"];cases("ci",[["Someone copies the list of customers.",C3,0,"The shop still works and nothing was changed, but it isn't secret any more."],["Someone changes the bank account on an invoice.",C3,1,"The invoice can still be read, but it's wrong."],["Ransomware locks all the files.",C3,2,"You can't get at your own work. Many gangs also copy the files first, which breaks \"secret\" too."],["A digger cuts the cable to the office.",C3,2,"Not every problem has a villain. It still belongs in the plan."]],"Case","");
+
+const TM=[["Customer","S: spoofing (pretending)","A thief signs in with a customer's stolen password.","Two-step login. Slow down after several wrong tries.",0],["The line to the shop","T: tampering (changing)","Somebody in between changes the price or the address on the way.","HTTPS everywhere, so that a change is noticed.",1],["Web server","D: denial of service (blocking)","So many requests arrive that real customers can't get in.","A limit for each visitor, and a front door that filters.",2],["Database","I: information disclosure (leaking)","A trick in the search box makes the database hand over every customer.","Keep typed text apart from commands, and store no more than you need.",4],["Admin page","E: elevation of privilege (gaining rights)","A normal user types the address of the admin page, and it opens.","Check the rights on every request, on the server.",3],["Refund button","R: repudiation (denying)","A refund of £900 went out. \"That wasn't me,\" say all five who could have done it.","One account for each person, and a log that nobody can edit.",3]];
+function tm(i){on("tmB",i);const h=TM[i][4],P=[[8,80,78,50,"customer"],0,[132,80,78,50,"web|server"],[132,8,78,46,"admin"],[254,80,78,50,"database"]],b=k=>box(...P[k],...(k==h?HI:["var(--card)"]));$("tmD").innerHTML=ar(88,105,128,105,h==1?"var(--blue)":"",h==1?6:2.5)+ar(212,105,250,105)+ar(171,56,171,76)+b(0)+b(2)+b(3)+b(4)+`<rect x="112" y="0" width="226" height="142" rx="10" fill="none" stroke="currentColor" stroke-dasharray="6 6"/><text x="225" y="164" font-size="14" text-anchor="middle">inside the shop</text><text x="50" y="164" font-size="14" text-anchor="middle">outside</text>`+`<text x="170" y="198" font-size="15" text-anchor="middle">${TM[i][1]}</text>`;$("tmD").setAttribute("aria-label",TM[i][0]);$("tmM").innerHTML=`<b>What can go wrong:</b> ${TM[i][2]}<br><b>What to do:</b> ${TM[i][3]}`}btns("tmB",TM.map(t=>t[0]),tm);
+
+const RI=[["Lost laptop",4,2,"Encrypt the disks. Then it's only a lost laptop."],["Ransomware",3,5,"Tested backups out of reach, quick updates, two-step login."],["Fake invoice by email",4,4,"Call back on a known number before a bank account is changed."],["Meteorite hits the office",1,5,"Accept it. The backups in another city help anyway."],["Coffee machine is hacked",2,1,"Put it on the guest network and move on."]],W5=["","very unlikely","unlikely","possible","likely","almost certain"],B5=["","a shrug","annoying","costly","very bad","the end of the company"];let ri=0;
+function risk(){const l=+$("riL").value,b=+$("riI").value,s=l*b;$("riLV").textContent=W5[l];$("riIV").textContent=B5[b];let h="";for(let x=1;x<=5;x++)for(let y=1;y<=5;y++){const v=x*y;h+=`<rect x="${46+(x-1)*56}" y="${8+(5-y)*42}" width="52" height="38" rx="6" fill="${v>=12?"var(--bad)":v>=6?"var(--hi)":"var(--pale)"}" stroke="currentColor" stroke-width="${x==l&&y==b?5:1}"/>`+(x==l&&y==b?`<circle cx="${72+(x-1)*56}" cy="${27+(5-y)*42}" r="9" fill="#15161c" stroke="#fff" stroke-width="3"/>`:"")}h+=`<text x="186" y="244" font-size="15" text-anchor="middle">more likely</text><text x="24" y="112" font-size="15" text-anchor="middle" transform="rotate(-90 24 112)">worse</text>`;$("riD").innerHTML=h;$("riD").setAttribute("aria-label",`Likely ${l} of 5, bad ${b} of 5`);$("riM").innerHTML=`<b>${l} × ${b} = ${s}. ${s>=12?"Do this first.":s>=6?"Plan it.":"Accept it, and look again next year."}</b> ${RI[ri][3]} The numbers are estimates. Their use is that people talk about why they chose them.`}
+function rk(i){ri=i;on("riB",i);$("riL").value=RI[i][1];$("riI").value=RI[i][2];risk()}btns("riB",RI.map(r=>r[0]),rk);["riL","riI"].forEach(k=>$(k).addEventListener("input",risk));
+
+const SO=["Close it","Look closer","Act now"];cases("so",[["Sam typed a wrong password twice, then got in. It's Monday, 9 am, from the usual laptop.",SO,0,"It's Monday morning. A rule that rings for this needs changing.",{2:"You'd lock out half the company every Monday."}],["Kim signs in from London at 9:00 and from Brazil at 9:20.",SO,1,"Nobody flies that fast. But a VPN can look just like this, so ask Kim, on the phone.",{0:"It may be a VPN. It may also be a thief."}],["The accounts computer starts to change 400 files a minute.",SO,2,"That looks like ransomware. Cut it off from the network first, and ask questions afterwards.",{1:"While you look, it does another 400."}],["A server that never talks to the outside sends 30 GB abroad, at 3 am.",SO,2,"Either it's a new backup that nobody told you about, or your data is leaving. Block it, then find out."],["A scan from the internet knocks on your firewall.",SO,0,"That happens to everyone, all day long. The door was closed."]],"Alarm","In real life, \"look closer\" is most of the job.");
+
+const NR=[.01,.05,.1,.5,1,3];function noise(){const r=NR[+$("noR").value],f=Math.round(49995*r/100),t=f+4;$("noV").textContent=r+"%";const m=Math.ceil(t*10/60);$("noD").innerHTML=`<text x="10" y="24" font-size="15">False alarms: ${f.toLocaleString("en-GB")}</text><rect x="10" y="34" width="${Math.max(3,320*f/1500)}" height="34" rx="4" fill="var(--bad)"/><text x="10" y="104" font-size="15">Real thieves caught: 4</text><rect x="10" y="114" width="${Math.max(3,320*4/1500)}" height="34" rx="4" fill="var(--good)"/>`;$("noD").setAttribute("aria-label",`${f} false alarms, 4 real`);$("noM").innerHTML=`<b>1 alarm in ${Math.round(t/4)} is real.</b> At ten minutes each, checking them all takes about ${m} hour${m==1?"":"s"} a day. `+(m>20?"That needs a whole team, just to find four thieves.":m>6?"That's a full day's work for one person, every day.":"Now there's time to look at each one carefully.")}$("noR").addEventListener("input",noise);
+
+cases("ho",[["What's the very first step?",["Pull the network cable of that computer","Pay before the price goes up","Restart it"],0,"That stops it spreading. Leave the power on if you can, because the memory may hold clues, sometimes even the key.",{1:"Paying doesn't guarantee your files, and it pays for the next attack.",2:"A restart wipes the memory, and with it the traces."}],["Next?",["Email everyone about it","Phone the people on the paper list","Post it online"],1,"The attacker may be reading your email.",{0:"The attacker may be reading along."}],["Three more computers show the note. What now?",["Look for how they got in, and separate that part of the network","Clean each computer as it comes","Wait until Monday"],0,"Otherwise you clean up in front, and they walk in again at the back."],["The door is found and closed. How do you get the files back?",["Use the newest backup at once","Rebuild clean computers, then use a backup from before the break-in","Ask the thief nicely"],1,"The attacker may have been inside for weeks, so the newest backup may contain them too."],["It's over. Customer data may have been copied. What else?",["Say nothing","Get advice on whom you must tell, and by when","Blame the colleague who called"],1,"Many countries have short deadlines. The Privacy lesson has more. And thank the colleague: the call saved you hours."]],"Decision","");
+
+const TR=[["09:02","Mail server: \"Invoice.zip\" delivered to Pat"],["09:14","Pat's laptop: a new program starts from the downloads folder"],["09:15","Firewall: Pat's laptop contacts an address nobody knows"],["11:40","File server: \"Pat\" signs in from a different computer"],["02:20","File server: 6,000 files are read"],["02:55","Firewall: 4 GB leave the building"]],TO=[3,0,5,2,4,1];let tr=[];
+function trd(m){$("trL").innerHTML=TO.map(k=>`<li><button type="button" data-k="${k}" style="width:100%;text-align:left"${tr.includes(k)?" disabled":""}>${tr.includes(k)?`<b>${tr.indexOf(k)+1}.</b> `:""}${k>3?"Tuesday":"Monday"} ${TR[k][0]} · ${esc(TR[k][1])}</button></li>`).join("");$("trM").innerHTML=m||"Which came first?"}
+$("trL").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=+b.dataset.k;if(k==tr.length){tr.push(k);trd(tr.length==6?'<span class="ok">That\'s the story.</span> A fake invoice, a hidden program, a call home, a stolen password, and at night the files. Four hiding places for an alarm, and seventeen hours in which someone could have noticed.':"Right. And then?")}else $("trM").innerHTML='<span class="no">Not quite.</span> Look at the day first, then at the time.'});$("trR").addEventListener("click",()=>{tr=[];trd()});
+
+stepper("xzS",["<b>xz</b> is a small, free tool for squeezing files. It's part of many Linux systems. Volunteers look after it in their spare time.","A helpful stranger joins in and sends good improvements. After a long time, they're trusted to publish new versions.","In early 2024, versions 5.6.0 and 5.6.1 appear with something hidden inside: a secret way in through SSH, the tool for signing in to servers.","Andres Freund, an engineer, notices that signing in takes about <b>0.8 seconds instead of 0.3</b>. It bothers him, so he digs, and finds the trap.","He reports it on 29 March 2024. It had reached only some test versions of Linux, not yet the mass of servers. Half a second saved a great many people a great deal of trouble."].map(t=>({t})),()=>{});
+SITE.boot(()=>{tm(0);rk(0);$("noR").value=4;noise();trd()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

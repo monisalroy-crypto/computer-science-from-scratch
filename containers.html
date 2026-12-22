@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual machines and containers</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how one computer holds many, and how programs travel in boxes. You fill a server, build an image, lose some data, pull the plug on a machine, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.lay{list-style:none;padding:0;margin:0;display:grid;gap:8px}.lay li{border:1.5px solid var(--edge);border-radius:10px;padding:10px 12px;background:var(--card);font:600 15px var(--mono);overflow-wrap:anywhere}.lay li span{display:block;font:500 14px var(--body)}.lay .re{background:var(--hi);color:#15161c}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="building">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Virtual machines and containers</h1>
+<p>"But it works on my computer!" is probably the most famous sentence in software. The program needs a certain version of Python, a certain file, a certain setting, and the server has others.</p>
+<p>The answer sounds a bit cheeky: <b>then let's send your computer along.</b> There are two ways to do that, and nearly every website uses at least one of them.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#two">Two ways</a><a href="#fit">How many fit?</a><a href="#hyper">Who shares out the hardware?</a><a href="#image">Building an image</a><a href="#wall">What the walls hide</a><a href="#data">Where did my data go?</a><a href="#kube">A captain for the containers</a><a href="#which">Which one?</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="two"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Houses and flats</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="vm">virtual machine</a> is a whole pretend computer with its own operating system, like a <b>house</b> with its own heating and pipes. A <a class="term" href="#words" data-g="ct">container</a> is like a <b>flat</b>: your own door and your own rooms, but the pipes are shared by the whole building.</p>
+<div class="row" id="twB"></div>
+<p class="msg" id="twM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="twD" viewBox="0 0 340 230" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="fit"><div class="in">
+<h2>How many fit into one server?</h2>
+<div class="two">
+<div>
+<p>Your server has 64 GB of memory. Each app needs a little for itself. In a virtual machine, it needs a whole operating system as well.</p>
+<div class="ctl"><label>One app needs <span id="fiV"></span><input type="range" id="fiR" min="0" max="4"></label></div>
+<p class="msg" id="fiM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="fiD" viewBox="0 0 340 220" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="hyper"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Who shares out the hardware?</h2>
+<div class="cards">
+<div class="card"><h3>Directly on the machine</h3><p>The <a class="term" href="#words" data-g="hyper">hypervisor</a> runs on the bare computer, with nothing below it. That's called type 1. Data centres do it this way.</p></div>
+<div class="card"><h3>As a program</h3><p>It runs like any other app on your Windows, Mac or Linux. That's type 2, and it's handy for trying things out.</p></div>
+<div class="card"><h3>With help from the chip</h3><p>Modern processors have special instructions for this, so a virtual machine is nearly as fast as a real one.</p></div>
+<div class="card"><h3>Snapshots</h3><p>You can freeze a virtual machine and return to that moment later. That's useful before a risky update.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="image"><div class="in">
+<h2>A recipe, baked in layers</h2>
+<div class="two">
+<div>
+<p>A container is started from an <a class="term" href="#words" data-g="image">image</a>, a frozen package with everything inside. The recipe for it is a text file. Each line makes one <a class="term" href="#words" data-g="layer">layer</a>. If a layer hasn't changed, it's taken from last time. But <b>once one changes, everything after it is made again.</b></p>
+<div class="row" id="imB"></div>
+<p style="margin-top:16px"><b>What did you change today?</b></p>
+<div class="row" id="imC"></div>
+<p class="msg" id="imM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><ul class="lay" id="imL"></ul></div>
+</div>
+<p style="margin-top:16px">The image goes to a <a class="term" href="#words" data-g="reg">registry</a>, a library of images. From there, your colleague and the server get exactly the same package.</p>
+</div></section>
+
+<section class="band pale" id="wall"><div class="in">
+<h2>A container is just a program behind walls</h2>
+<div class="two">
+<div>
+<p>There's no small computer inside. A container is a normal program, but the kernel lies to it a little. It shows it only its own rooms.</p>
+<div class="row" id="waB"></div>
+<p class="msg" id="waM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><table class="stack"><thead><tr><th>Seen from</th><th>What's there</th></tr></thead><tbody id="waT"></tbody></table></div>
+</div>
+<p style="margin-top:16px">The walls are called namespaces: what may it <b>see</b>? The rations are called cgroups: how much may it <b>use</b>? Both are part of Linux. That's why Docker on Windows or a Mac quietly runs a small Linux virtual machine for Linux containers.</p>
+</div></section>
+
+<section class="band" id="data"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Where did my data go?</h2>
+<div class="two">
+<div>
+<p>Containers are thrown away all the time, for every update. Whatever they wrote inside goes with them. To keep something, it must live outside, in a <a class="term" href="#words" data-g="vol">volume</a>. Play it through.</p>
+<label class="sw"><input type="checkbox" id="daV">Use a volume for the orders</label>
+<div class="row" id="daB"></div>
+<p class="msg" id="daM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="daD" viewBox="0 0 340 210" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="kube"><div class="in">
+<h2>A captain for hundreds of containers</h2>
+<div class="two">
+<div>
+<p>With three containers, you can do it by hand. With three hundred, you need an <a class="term" href="#words" data-g="orch">orchestrator</a>. The best known is <a class="term" href="#words" data-g="k8s">Kubernetes</a>. You don't tell it what to do. You tell it <b>how things should be</b>, and it keeps comparing that with how they are.</p>
+<div class="ctl"><label>I want <span id="kuV"></span> copies of the shop<input type="range" id="kuR" min="1" max="8"></label></div>
+<div class="row" id="kuB"><button type="button" data-a="pod">Crash one copy</button><button type="button" data-a="node">Pull the plug on machine 2</button><button type="button" class="primary" data-a="tick">Let the captain look</button></div>
+<p class="msg" id="kuM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="kuD" viewBox="0 0 340 210" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">In Kubernetes, a machine is a <b>node</b>, and a running copy lives in a <b>pod</b>. A <b>service</b> gives all the copies one common address, so nobody notices when one is replaced.</p>
+</div></section>
+
+<section class="band" id="which"><div class="in">
+<h2>Which one would you choose?</h2>
+<div class="two">
+<div>
+<p class="stepno" id="whN"></p>
+<p id="whQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="whO"></div>
+<p class="msg" id="whM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="whX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Good to know</b></p><ul style="margin-bottom:0"><li>All containers on a machine share one kernel. A hole in it can open every flat. Between strangers, a virtual machine is the stronger wall.</li><li>Often it's both: containers inside virtual machines.</li><li>Take images only from sources you trust, and rebuild them regularly. Old images have old holes.</li><li>Never bake a password into an image. Everybody who has the image has the password.</li></ul></div>
+</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">The memory figures are examples and vary a lot in real life. How Kubernetes replaces failed copies follows its <a href="https://kubernetes.io/docs/concepts/architecture/self-healing">documentation</a>. The captain here is simplified: real ones wait a few minutes before they give up on a machine.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"containers.html",
+gl:[
+["vm","Virtual machine","A pretend computer made of software, with its own operating system.","A house with its own heating.","A Linux inside your Windows"],
+["ct","Container","A program with everything it needs, shut off from the others.","A flat in a large building.","A web shop, a database"],
+["hyper","Hypervisor","Shares the real hardware between virtual machines.","The landlord of an estate.","KVM, Hyper-V, VMware"],
+["image","Image","A frozen package from which containers are started.","A cake tin: one tin, many cakes.","shop:1.4"],
+["layer","Layer","One step of an image. Unchanged ones are used again.","The layers of a cake.","\"Install Python\""],
+["reg","Registry","A library where images are stored and fetched.","A lending library.","Docker Hub"],
+["vol","Volume","Storage outside the container that survives it.","A storage room in the cellar.","The files of a database"],
+["orch","Orchestrator","Starts, spreads and replaces containers on many machines.","The captain of a container ship.","Kubernetes"],
+["k8s","Kubernetes","The best-known orchestrator, first made at Google. Short form: K8s.","A captain who compares the list with the deck all day long.","\"I want five copies\""]
+],
+quiz:[
+["What do all containers on one machine share?",["Their files","The kernel of the operating system","Their passwords","Nothing"],1,"Like the pipes in a block of flats."],
+["Why do more containers than virtual machines fit on a server?",["They're older","They don't each bring a whole operating system","They're made of paper","They have no data"],1,"Only the app and what it needs."],
+["What's the difference between an image and a container?",["None","The image is the frozen package, the container is a running copy of it","The image is a photo","The container is older"],1,"One tin, many cakes."],
+["In a recipe, why do you install the libraries before you copy your code?",["It looks nicer","Your code changes daily, and then only the last layers are made again","The law says so","Code is heavier"],1,"What changes often goes to the bottom."],
+["A database container is replaced, and all orders are gone. What was missing?",["A volume","A bigger screen","A faster processor","A password"],0,"Data that must stay belongs outside."],
+["You tell Kubernetes: \"five copies\". One crashes. What happens?",["Nothing","It notices that there are only four, and starts a new one","It deletes the others","It sends a letter"],1,"It compares wish and reality."],
+["When is a virtual machine the better choice?",["Never","When you need another operating system or a stronger wall","For a tiny app","When it must start in a second"],1,"For example, Windows on a Linux server."],
+["What does a hypervisor do?",["Watches films","Shares the hardware between virtual machines","Writes code","Cools the server"],1,"Each one believes it has a computer to itself."],
+["Where should a password for a container NOT be?",["In a safe store for secrets","In the image","Handed over at the start","With the person responsible"],1,"Images get shared, and the password with them."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const HI=["var(--hi)","#15161c"],box=(x,y,w,h,t,f,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f||"var(--card)"}" stroke="currentColor" stroke-width="2"/>${String(t).split("|").map((s,i,a)=>`<text x="${x+w/2}" y="${y+h/2+5+(i-(a.length-1)/2)*17}" font-size="14" text-anchor="middle"${c?` style="fill:${c}"`:""}>${s}</text>`).join("")}`,ar=(x1,y1,x2,y2,c,w,d)=>{const l=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/l,v=(y2-y1)/l;return`<path d="M${x1} ${y1}L${x2} ${y2}M${x2-u*10-v*6} ${y2-v*10+u*6}L${x2} ${y2}L${x2-u*10+v*6} ${y2-v*10-u*6}" fill="none" stroke="${c||"currentColor"}" stroke-width="${w||2.5}"${d?` stroke-dasharray="${d}"`:""}/>`};
+const flat=(x,y,w,h,t,f,c)=>box(x,y,w,h,t,f,c);
+function tw(i){on("twB",i);const X=[10,122,234];$("twD").innerHTML=i==0?flat(10,182,320,38,"hardware","var(--ink)","var(--card)")+flat(10,136,320,38,"hypervisor","var(--g)")+X.map((x,k)=>flat(x,74,96,54,"its own|system","var(--pale)")+flat(x,28,96,38,"app "+(k+1),...HI)).join(""):flat(10,182,320,38,"hardware","var(--ink)","var(--card)")+flat(10,136,320,38,"one system for all","var(--pale)")+flat(10,90,320,38,"container program","var(--g)")+[0,1,2,3,4].map(k=>flat(10+k*65,36,60,46,"app "+(k+1),...HI)).join("");$("twD").setAttribute("aria-label",i?"Five apps on one system":"Three apps, each with its own system");$("twM").innerHTML=i?"<b>Containers.</b> Small, and started in about a second. Everything runs on the same kernel, so all of them must fit it.":"<b>Virtual machines.</b> Large, and they take a while to start. But each can have a different operating system, and the walls are thick."}btns("twB",["Virtual machines","Containers"],tw);
+
+const FI=[.25,.5,1,2,8],FN=["0.25 GB","0.5 GB","1 GB","2 GB","8 GB"];function fit(){const a=FI[+$("fiR").value],v=Math.floor(60/(a+1.5)),c=Math.floor(60/(a+.05));$("fiV").textContent=FN[+$("fiR").value];const grid=(y,n,f)=>{let h="";const m=Math.min(n,120);for(let i=0;i<m;i++)h+=`<rect x="${10+(i%30)*10.7}" y="${y+Math.floor(i/30)*13}" width="8" height="10" fill="${f}"/>`;return h+(n>120?`<text x="330" y="${y+68}" font-size="14" text-anchor="end">and ${n-120} more</text>`:"")};$("fiD").innerHTML=`<text x="10" y="20" font-size="15">Virtual machines: ${v}</text>`+grid(30,v,"var(--blue)")+`<text x="10" y="112" font-size="15">Containers: ${c}</text>`+grid(122,c,"var(--good)");$("fiD").setAttribute("aria-label",`${v} virtual machines or ${c} containers`);$("fiM").innerHTML=`<b>${c} instead of ${v}.</b> `+(a>=8?"With big apps, the difference nearly disappears.":a<1?"With small apps, most of the memory would go to operating systems that do nothing.":"The smaller the app, the greater the difference.")+" We've assumed 1.5 GB for each operating system, and 4 GB kept free for the server itself."}$("fiR").addEventListener("input",fit);
+
+const RA=[["FROM python","the base",40],["COPY requirements.txt .","the shopping list",1],["RUN pip install -r requirements.txt","fetch the libraries",90],["COPY . .","your own code",2]],RB=[["FROM python","the base",40],["COPY . .","your own code and the shopping list",2],["RUN pip install -r requirements.txt","fetch the libraries",90]],CH=["One line of my code","The list of libraries","Nothing"];let ir=0,ic=0;
+function img(){on("imB",ir);on("imC",ic);const R=ir?RA:RB,from=ic==2?9:ir?(ic?1:3):1;let t=0;$("imL").innerHTML=R.map((l,i)=>{const r=i>=from;if(r)t+=l[2];return`<li class="${r?"re":""}">${l[0]}<span>${l[1]} · ${r?`made again, ${l[2]} seconds`:"taken from last time"}</span></li>`}).join("");$("imM").innerHTML=`<b>Time to build: ${t?t+" seconds":"almost none"}.</b> `+(ic==0?ir?'<span class="ok">Only your code is copied again.</span>':"You changed one line, and all the libraries are fetched again. Every time. Try the other order.":ic==1?"New libraries have to be fetched. That's fair.":"Everything is taken from last time.")}
+btns("imB",["Code first","Libraries first"],i=>{ir=i;img()});btns("imC",CH,i=>{ic=i;img()});
+
+const WA=[["Processes",["Only itself, as number 1","All 214, and the shop is number 48,213"],"Inside, the shop believes it's alone in the world."],["Files",["Its own small folder tree, from the image","Everything, including that small tree in some subfolder"],"A break-in stays in the small tree, as long as the walls hold."],["Network",["Its own address and its own ports","Many addresses. Port 8080 of the server leads to port 80 of the shop"],"So ten containers can all use port 80 inside, without getting in each other's way."],["Memory",["A limit: at most 512 MB","64 GB, shared by all"],"If the shop wants more than its ration, it's stopped, not its neighbours."]];function wall(i){on("waB",i);const w=WA[i];$("waT").innerHTML=`<tr><td data-label="Seen from"><b>Inside</b></td><td data-label="What's there">${w[1][0]}</td></tr><tr><td data-label="Seen from"><b>Outside</b></td><td data-label="What's there">${w[1][1]}</td></tr>`;$("waM").textContent=w[2]}btns("waB",WA.map(w=>w[0]),wall);
+
+let dd={in:0,out:0,v:1,up:1};function dat(m){const vo=$("daV").checked;$("daD").innerHTML=(dd.up?box(20,16,300,90,"","var(--pale)")+`<text x="34" y="40" font-size="15">container, version ${dd.v}</text>`+box(34,52,130,42,"the shop",...HI)+(vo?"":box(176,52,130,42,dd.in+" orders")):`<rect x="20" y="16" width="300" height="90" rx="8" fill="none" stroke="currentColor" stroke-dasharray="6 6" stroke-width="2"/><text x="170" y="66" font-size="15" text-anchor="middle">no container</text>`)+(vo?(dd.up?ar(99,98,150,146,"var(--blue)",4):"")+box(100,150,140,46,"volume|"+dd.out+" orders","var(--g)"):`<text x="170" y="170" font-size="15" text-anchor="middle">nothing outside</text>`);$("daD").setAttribute("aria-label",vo?`${dd.out} orders in the volume`:`${dd.in} orders inside the container`);if(m!=null)$("daM").innerHTML=m}
+btns("daB",["Take 3 orders","Update the shop"],i=>{const vo=$("daV").checked;if(i==0){if(vo)dd.out+=3;else dd.in+=3;dat("Three new orders, stored "+(vo?"in the volume, outside.":"inside the container."))}else{const lost=dd.in;dd.v++;dd.in=0;dat(vo?`<span class="ok">New container, same orders.</span> The ${dd.out} orders in the volume never moved.`:lost?`<span class="no">${lost} orders are gone.</span> The old container was thrown away, with everything in it.`:"A fresh container. Nothing was in it yet, so nothing is lost.")}});
+$("daV").addEventListener("change",()=>{dd={in:0,out:0,v:1,up:1};dat("We start again with an empty shop.")});
+
+let ku={p:[0,1,2],dead:0};function kub(m){const w=+$("kuR").value,X=[10,120,230];$("kuV").textContent=w;let h="";X.forEach((x,n)=>{const d=n==1&&ku.dead;h+=`<rect x="${x}" y="40" width="100" height="136" rx="10" fill="${d?"none":"var(--pale)"}" stroke="currentColor" stroke-width="2"${d?' stroke-dasharray="6 6"':""}/><text x="${x+50}" y="198" font-size="14" text-anchor="middle">machine ${n+1}</text>`;if(d)h+=`<text x="${x+50}" y="112" font-size="15" text-anchor="middle">no power</text>`;ku.p.filter(q=>q==n).forEach((_,k)=>h+=`<rect x="${x+10+(k%2)*42}" y="${50+Math.floor(k/2)*31}" width="38" height="26" rx="6" fill="var(--hi)" stroke="currentColor" stroke-width="2"/>`)});h+=`<text x="170" y="24" font-size="16" text-anchor="middle">wanted: ${w}   running: ${ku.p.length}</text>`;$("kuD").innerHTML=h;$("kuD").setAttribute("aria-label",`Wanted ${w}, running ${ku.p.length}`);if(m!=null)$("kuM").innerHTML=m;$("kuB").children[1].textContent=ku.dead?"Give machine 2 power again":"Pull the plug on machine 2"}
+$("kuR").addEventListener("input",()=>kub("The wish has changed. Reality hasn't, until the captain looks."));
+$("kuB").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.a,w=+$("kuR").value;if(a=="pod"){if(ku.p.length){ku.p.pop();kub("One copy has crashed. The others carry on.")}else kub("There's nothing left to crash.")}else if(a=="node"){if(ku.dead){ku.dead=0;kub("The machine is back, but empty. The captain doesn't move copies just to make it look nice. New ones may land here.")}else{const n=ku.p.filter(q=>q==1).length;ku.dead=1;ku.p=ku.p.filter(q=>q!=1);kub(`Machine 2 is dark. ${n} cop${n==1?"y was":"ies were"} on it.`)}}else{const d=w-ku.p.length,l=ku.dead?[0,2]:[0,1,2],c=n=>ku.p.filter(q=>q==n).length;while(ku.p.length<w)ku.p.push(l.reduce((a,b)=>c(b)<c(a)?b:a));while(ku.p.length>w){const f=l.reduce((a,b)=>c(b)>c(a)?b:a);ku.p.splice(ku.p.indexOf(f),1)}kub(d>0?`<span class="ok">${d} missing, so ${d} started</span>, on the machines with the most room.`:d<0?`${-d} too many, so ${-d} stopped.`:"Wish and reality agree. Nothing to do.")}});
+
+const WH=["Virtual machine","Container","Neither"];cases("wh",[["Run an old Windows program on a Linux server.",WH,0,"It needs its own operating system."],["Twenty small services of one company, updated several times a day.",WH,1,"They're small, quick to start, and easy to replace."],["Rent out computers to strangers.",WH,0,"Strangers need thick walls. That's what cloud providers do."],["Everybody in the team needs the same database for trying things out.",WH,1,"One command, and each has the same version. And it's gone again just as quickly."],["A shop with one simple website and no technical staff.",WH,2,"A ready-made hosting service will do. The simplest thing that works is a good choice."]],"Situation","");
+SITE.boot(()=>{tw(0);$("fiR").value=1;fit();img();wall(0);dat("An empty shop, freshly started.");$("kuR").value=3;kub("Three wanted, three running. Now break something.")});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

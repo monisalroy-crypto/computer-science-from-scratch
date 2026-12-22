@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running software well</title>
+<meta name="claude:search" content="Part of a beginner computer science course: keeping software quick, healthy and ready for a disaster. You read a dashboard, find the slow part, decide what may wake you at night, plan for the worst day, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.dash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dash>div{border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--card);min-width:0}.dash b{display:block;font-size:15px}.dash span{font:700 18px var(--display)}
+.tl{width:100%;height:auto;display:block}
+.pre{background:#15161c;color:#fff;border-radius:12px;padding:14px;font:14px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="building">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Running software well</h1>
+<p>Writing a program is like opening a restaurant. The opening night matters, but so do the thousand evenings after it: is the food warm, how long do people wait, and what if the kitchen catches fire?</p>
+<p>A program is written once, but it has to work every day after that. This lesson shows what those people look at, and how they decide.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#promise">How good is good?</a><a href="#signals">Four numbers</a><a href="#three">Three kinds of clue</a><a href="#average">Averages hide things</a><a href="#wake">May it wake you?</a><a href="#faster">Making it faster</a><a href="#worst">The worst day</a><a href="#story">A true story</a><a href="#written">Servers from a text file</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="promise"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>How good is good enough?</h2>
+<div class="two">
+<div>
+<p>No service works 100% of the time. The network fails, a machine breaks, a person makes a mistake. So teams choose a <a class="term" href="#words" data-g="slo">goal</a>, such as "99.9% of the time". What's left over is the <a class="term" href="#words" data-g="budget">error budget</a>: how long it may be broken.</p>
+<div class="ctl"><label>The goal: <span id="prV"></span><input type="range" id="prR" min="0" max="4"></label></div>
+<p class="msg" id="prM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>A budget is there to be used</b></p><p>If there's plenty left this month, bring out new features. If it's used up, stop, and repair what keeps breaking.</p><p style="margin-bottom:0">So the people who want something new and the people who want peace and quiet no longer argue about feelings. They look at a number.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="signals"><div class="in">
+<h2>Four numbers that tell you nearly everything</h2>
+<div class="two">
+<div>
+<p>A doctor takes your pulse, temperature and blood pressure. For a service, Google's engineers recommend these <a class="term" href="#words" data-g="signals">four signals</a>: how <b>slow</b>, how <b>busy</b>, how many <b>errors</b>, and how <b>full</b>.</p>
+<p><b>What's wrong with the shop here?</b></p>
+<p class="stepno" id="siN"></p>
+<p id="siQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="siO"></div>
+<p class="msg" id="siM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="siX" hidden>Next one</button></div>
+</div>
+<div class="panel"><div class="dash" id="siD"></div></div>
+</div>
+</div></section>
+
+<section class="band pale" id="three"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Three kinds of clue</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="metric">metric</a> says <b>that</b> something is wrong. A <a class="term" href="#words" data-g="trace">trace</a> says <b>where</b>. A <a class="term" href="#words" data-g="log">log</a> says <b>why</b>. Together, they let you see from outside what's happening inside. People call that <a class="term" href="#words" data-g="obs">observability</a>.</p>
+<div class="row" id="thB"></div>
+<p class="msg" id="thM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel" id="thP"></div>
+</div>
+</div></section>
+
+<section class="band" id="average"><div class="in">
+<h2>Why the average lies</h2>
+<div class="two">
+<div>
+<p>"Our pages take 0.3 seconds on average." It sounds good. But who are the people who wait? Teams look at <a class="term" href="#words" data-g="pct">percentiles</a> instead. <b>p95</b> means: 95 of 100 visits were at least this quick.</p>
+<div class="ctl"><label>Visits out of 100 that hit a slow machine: <span id="avV"></span><input type="range" id="avR" min="0" max="12"></label></div>
+<p class="msg" id="avM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="avD" class="tl" viewBox="0 0 340 200" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="wake"><div class="in">
+<h2>What may wake a person at night?</h2>
+<div class="two">
+<div>
+<p>Somebody is always <a class="term" href="#words" data-g="oncall">on call</a>. If their phone rings for nothing, they'll be tired, and soon they'll stop trusting it. The rule: ring only if <b>people are affected</b>, now or very soon, and if <b>a person can do something about it</b>.</p>
+<p class="stepno" id="wkN"></p>
+<p id="wkQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="wkO"></div>
+<p class="msg" id="wkM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="wkX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>A good alarm contains</b></p><ul style="margin-bottom:0"><li>what the customers notice</li><li>since when, and how bad it is</li><li>a link to the right picture</li><li>a link to the <a class="term" href="#words" data-g="runbook">runbook</a>, with the first steps</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="faster"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Making it faster: measure first</h2>
+<div class="two">
+<div>
+<p>This page takes one second. You have time to improve <b>one</b> part. Which one is worth it? Guess first, then look.</p>
+<div class="opts2" id="faO"></div>
+<p class="msg" id="faM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="faD" class="tl" viewBox="0 0 340 220" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">Even experienced people guess wrong. A <a class="term" href="#words" data-g="prof">profiler</a> shows where the time really goes. And there's a hard limit: if a part takes 10% of the time, then even making it endlessly fast saves only 10%. That's Amdahl's law.</p>
+</div></section>
+
+<section class="band pale" id="worst"><div class="in">
+<h2>Planning for the worst day</h2>
+<div class="two">
+<div>
+<p>The data centre has burnt down. Two questions decide how bad it gets: <b>how much work is lost</b>, and <b>how long until we're back?</b> In companies, these limits are called <a class="term" href="#words" data-g="rpo">RPO and RTO</a>.</p>
+<div class="ctl"><label>We make a backup every <span id="woBV"></span><input type="range" id="woB" min="0" max="4"></label></div>
+<div class="row" id="woS"></div>
+<p class="msg" id="woM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="woD" class="tl" viewBox="0 0 340 190" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="story"><div class="in">
+<h2>A true story: safety nets with holes</h2>
+<div class="two">
+<div>
+<p>On 31 January 2017, GitLab, a website where programmers keep their code, lost data. They wrote about it openly, so that others could learn from it.</p>
+<div id="stS"></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>What the world learned</b></p><ul style="margin-bottom:0"><li>A backup that nobody has ever restored is only a hope. <b>Practise it.</b></li><li>An alarm that can fail silently needs an alarm of its own.</li><li>Make it obvious which machine you're on.</li><li>Ask "how could the system let this happen?", not "whose fault is it?" That's a <a class="term" href="#words" data-g="pm">blameless review</a>. Where people are punished, they hide mistakes.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band pale" id="written"><div class="in">
+<h2>Servers from a text file</h2>
+<div class="two">
+<div>
+<p>If the data centre really is gone, could you build it again? Not if it was clicked together by hand over five years. With <a class="term" href="#words" data-g="iac">infrastructure as code</a>, the whole setup is written in a file, and a tool builds what the file says.</p>
+<div class="row" id="wrB"></div>
+<p class="msg" id="wrM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><pre class="pre" id="wrX"></pre></div>
+</div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">The shop and its numbers are made up. The four signals and the advice on alarms follow <a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google's book on running services</a>. The true story follows <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/">GitLab's own report</a>.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"running-well.html",
+gl:[
+["slo","Service goal (SLO)","How good a service should be, as a number.","\"Pizza within 30 minutes, 95 times out of 100.\"","99.9% available"],
+["budget","Error budget","How much failure the goal allows.","Pocket money: when it's gone, it's gone.","43 minutes a month"],
+["signals","The four signals","Slow, busy, errors, full. In English books: latency, traffic, errors, saturation.","Pulse, temperature and so on.","The first picture on a dashboard"],
+["metric","Metric","A number measured again and again.","A thermometer.","Orders per minute"],
+["log","Log","Lines of text about single events.","A diary.","\"Payment 8812 refused\""],
+["trace","Trace","The path of one request through all the parts, with times.","Tracking a parcel.","Shop, then stock, then bank"],
+["obs","Observability","Being able to see from outside what's going on inside.","A car with good instruments.","Metrics, traces and logs together"],
+["pct","Percentile","The value that a certain share of all cases stays below.","\"Taller than 95 of 100 children.\"","p95 = 0.8 seconds"],
+["oncall","On call","Being the person who's called when something breaks.","A doctor with a pager.","One week each, in turns"],
+["runbook","Runbook","Written steps for a known problem.","The instructions beside a fire extinguisher.","\"If the disk is full, then…\""],
+["prof","Profiler","Shows where a program spends its time.","A stopwatch for each part of the kitchen.","62% in the database"],
+["rpo","RPO and RTO","The most work you may lose, and the longest you may be away.","How many pages of your essay, and how many days late?","1 hour and 4 hours"],
+["pm","Blameless review","Learning from a failure without looking for a culprit.","How air accidents are investigated.","Also called a post-mortem"],
+["iac","Infrastructure as code","Describing servers and networks in files.","A recipe instead of \"a bit of this\".","Terraform, OpenTofu"]
+],
+quiz:[
+["A goal of 99.9% in a month of 30 days: roughly how long may the service be down?",["4 seconds","43 minutes","7 hours","3 days"],1,"0.1% of 43,200 minutes."],
+["The error budget is used up. What does a sensible team do?",["Release more features","Pause new things and repair what breaks","Raise the prices","Switch off the measuring"],1,"The number decides, not the mood."],
+["Which of these is one of the four signals?",["The colour of the page","How many requests fail","The number of employees","The weather"],1,"Slow, busy, errors, full."],
+["Which clue shows in WHICH part a request got stuck?",["A trace","The average","The logo","A backup"],0,"It follows one request through all the parts."],
+["What does \"p95 is 2 seconds\" mean?",["95 people waited 2 seconds","95 of 100 visits took at most 2 seconds","Everything takes 2 seconds","95% of visits failed"],1,"And 5 of 100 took even longer."],
+["What should wake somebody at night?",["One slow visit","Customers can't pay","A disk that will be full in three weeks","A new version of a library"],1,"People are affected, and someone can act."],
+["A part takes 5% of the time. What's the most you can save by speeding it up?",["5%","50%","95%","Everything"],0,"Amdahl's law. So measure first."],
+["You make a backup every 24 hours. How much work can you lose at worst?",["Nothing","Almost a whole day","A minute","A year"],1,"Everything since the last backup."],
+["How do you know that a backup works?",["It has a green tick","You've restored it as a test","It's large","The seller says so"],1,"Everything else is hope."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const HI=["var(--hi)","#15161c"],box=(x,y,w,h,t,f,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f||"var(--card)"}" stroke="currentColor" stroke-width="2"/>${String(t).split("|").map((s,i,a)=>`<text x="${x+w/2}" y="${y+h/2+5+(i-(a.length-1)/2)*17}" font-size="14" text-anchor="middle"${c?` style="fill:${c}"`:""}>${s}</text>`).join("")}`,ar=(x1,y1,x2,y2,c,w,d)=>{const l=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/l,v=(y2-y1)/l;return`<path d="M${x1} ${y1}L${x2} ${y2}M${x2-u*10-v*6} ${y2-v*10+u*6}L${x2} ${y2}L${x2-u*10+v*6} ${y2-v*10-u*6}" fill="none" stroke="${c||"currentColor"}" stroke-width="${w||2.5}"${d?` stroke-dasharray="${d}"`:""}/>`};
+const PR=[[90,"3 days","That's about as reliable as an old bicycle. It's fine for a hobby project."],[99,"7 hours 12 minutes","One bad evening a month. It's enough for many tools inside a company."],[99.9,"43 minutes","A common goal for a shop. A person has just enough time to get up, look and repair."],[99.99,"4 minutes 19 seconds","No person is that quick. The system has to help itself."],[99.999,"26 seconds","Very expensive. It's for things like emergency calls. Your visitors' own Wi-Fi fails more often than that."]];function pr(){const p=PR[+$("prR").value];$("prV").textContent=p[0]+"%";$("prM").innerHTML=`<b>It may be down for ${p[1]} in 30 days.</b> ${p[2]}`}$("prR").addEventListener("input",pr);
+
+const SG=["Slow: time for a page","Busy: visits per second","Errors","Full: database"],SI=[["Friday, 6 pm",["0.3 s","120","0.1%","45%"],[],["All is well","The database is full to the brim","A new version has a bug"],0,"Every number is in its usual range. It's good to know what normal looks like."],["Monday, 10 am",["4.8 s","640","0.9%","99%"],[0,1,3],["A thief is in the system","Too many visitors for the database","The cable is cut"],1,"There's five times the usual rush, the database is at its limit, and everyone queues for it."],["Tuesday, 2:05 pm. A new version came out at 2 pm",["0.1 s","118","31%","20%"],[2],["The shop has become faster!","The new version has a bug","It's a public holiday"],1,"Errors often come back very quickly, so the time looks great. That's why you never look at the time alone. Go back to the old version.",{0:"It fails quickly. Look at the errors."}],["Wednesday, 11 am",["0.2 s","0","0%","3%"],[1],["Perfect, no errors!","Nobody gets through to the shop","The database is too small"],1,"No visits, no errors. The fault is in front of the shop: the address, the network, or the front door.",{0:"No errors, but no visitors either."}]];
+let sg=0;function dash(i){sg=i;const s=SI[i];$("siD").innerHTML=SG.map((g,k)=>`<div style="${s[2].includes(k)?"border-color:var(--bad);border-width:3px":""}"><b>${g}</b><span>${s[1][k]}</span></div>`).join("")}
+cases("si",SI.map(s=>[s[0],s[3],s[4],s[5],s[6]]),"Moment","");new MutationObserver(()=>{const n=+$("siN").textContent.split(" ")[1]-1;if(n!=sg)dash(n)}).observe($("siN"),{childList:true});
+
+const wf=[["shop page",0,1000],["who are you?",20,60],["stock",90,140],["recommendations",240,690],["build the page",940,50]];
+const fall=`<svg class="tl" viewBox="0 0 340 214" role="img" aria-label="Recommendations take 690 of 1000 milliseconds">`+wf.map((w,i)=>`<text x="6" y="${18+i*42}" font-size="14">${w[0]}: ${w[2]} ms</text><rect x="${6+w[1]*.328}" y="${24+i*42}" width="${w[2]*.328}" height="12" rx="3" fill="${i==3?"var(--bad)":"var(--blue)"}"/>`).join("")+"</svg>";
+const TH=[["Metric","<b>That.</b> Since 2:00 pm, pages take three times as long. The picture is cheap to keep, so you can compare it with last year. But it doesn't say who or why.",()=>{let d="M10 150";for(let i=0;i<=40;i++)d+=`L${10+i*8} ${(i<24?150:62)+Math.sin(i*1.7)*7}`;return`<svg class="tl" viewBox="0 0 340 200" role="img" aria-label="The time jumps up at 2 pm"><path d="${d}" fill="none" stroke="var(--blue)" stroke-width="4"/><path d="M202 30V170" stroke="var(--bad)" stroke-width="2" stroke-dasharray="6 5"/><text x="202" y="20" font-size="14" text-anchor="middle">2 pm</text><text x="10" y="192" font-size="14">time for a page</text></svg>`}],["Trace","<b>Where.</b> One visit, step by step. Nearly all of the time goes into the recommendations. The shop itself is innocent.",()=>fall],["Log","<b>Why.</b> The diary of that one part says it: it's waiting for a service that no longer answers.",()=>'<pre class="pre">14:00:03 recommendations 2.8 started\n14:00:09 WARN no answer from\n         old-prices.example, try 1\n14:00:10 WARN no answer from\n         old-prices.example, try 2\n14:00:10 INFO go on without prices</pre>']];function th(i){on("thB",i);$("thP").innerHTML=TH[i][2]();$("thM").innerHTML=TH[i][1]}btns("thB",TH.map(t=>t[0]),th);
+
+function avg(){const n=+$("avR").value,v=[];for(let i=0;i<100;i++)v.push(i<100-n?.15+.002*i:5);const a=v.reduce((x,y)=>x+y)/100,p50=v[49],p95=v[94],p99=v[98];$("avV").textContent=n;const R=[["average",a],["p50 (the middle)",p50],["p95",p95],["p99",p99]];$("avD").innerHTML=R.map((r,i)=>`<text x="8" y="${20+i*48}" font-size="15">${r[0]}: ${r[1].toFixed(2)} s</text><rect x="8" y="${28+i*48}" width="${Math.max(3,r[1]*64)}" height="14" rx="3" fill="${r[1]>2?"var(--bad)":"var(--blue)"}"/>`).join("");$("avD").setAttribute("aria-label",R.map(r=>r[0]+" "+r[1].toFixed(2)).join(", "));$("avM").innerHTML=n==0?"Everybody is quick. All four numbers are close together.":n<2?"One in a hundred waits five seconds. Not even p99 shows it. There's always a blind spot, so look at the slowest one, too.":n<6?`<b>p99 rings the alarm. The average still says ${a.toFixed(2)} s.</b> With 10,000 visits a day, that's ${(n*100).toLocaleString("en-GB")} annoyed people.`:`Now p95 shows it, too. The average is ${a.toFixed(2)} s, a time that <b>not a single visitor</b> has actually had.`}$("avR").addEventListener("input",avg);
+
+const WK=["Ring now","Look at it tomorrow","No alarm at all"];cases("wk",[["For five minutes, 20% of all payments have failed.",WK,0,"Customers are affected, right now."],["One of six servers has crashed. A new one is already starting.",WK,1,"The system has helped itself. But if it happens every night, find out why."],["The disk will be full in about 20 days.",WK,1,"Important, but not at 3 am."],["The disk will be full in 40 minutes.",WK,0,"Nobody has noticed yet, but they will. Very soon counts as well."],["The processor was at 90% for a minute. All pages are quick.",WK,2,"It's working hard. That's what you paid for."]],"Message","");
+
+const FA=[["Shrink the logo",40],["Rewrite the program in a faster language",80],["Ask the database once, not 60 times",620],["Buy a faster server",150]],FT=[["pictures",60],["the program itself",110],["60 questions to the database",660],["network",170]];let fd=0;
+function fas(i){const c=["var(--good)","var(--hi)","var(--bad)","var(--blue)"];$("faD").innerHTML=fd?FT.map((f,k)=>`<text x="8" y="${20+k*52}" font-size="15">${f[0]}: ${f[1]} ms</text><rect x="8" y="${28+k*52}" width="${f[1]*.45}" height="16" rx="3" fill="${c[k]}"/>`).join(""):`<rect x="8" y="80" width="324" height="40" rx="8" fill="var(--pale)" stroke="currentColor" stroke-width="2"/><text x="170" y="106" font-size="16" text-anchor="middle">one second. But where?</text>`;$("faD").setAttribute("aria-label",fd?FT.map(f=>f.join(" ")).join(", "):"Not measured yet");if(i!=null)$("faM").innerHTML=`<b>${1000-FA[i][1]} ms instead of 1,000.</b> `+[`Nice, but nobody will notice.`,`Months of work for less than a tenth of a second. The program was hardly ever the problem.`,`<span class="ok">That's the one.</span> The program asked for each of the 60 products one by one. Now it asks once for all of them. That's a very common mistake, known as "N+1 queries".`,`It helps a little, costs money every month, and the real problem stays.`][i]}
+$("faO").innerHTML=FA.map((f,i)=>`<button type="button" data-i="${i}">${f[0]}</button>`).join("");$("faO").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fd=1;on("faO",+b.dataset.i);fas(+b.dataset.i)});
+
+const WB=[["week",168],["day",24],["hour",1],["5 minutes",5/60],["second, sent to another city",0]],WS=[["Order new computers",240,"low"],["Rent some and load the backup",6,"medium"],["A second site, always running",.05,"very high"]];let ws=1;const hr=h=>h==0?"a few seconds":h<1?Math.round(h*60)+" minutes":h<48?h+" hour"+(h==1?"":"s"):h/24+" days";
+function wor(){on("woS",ws);const b=WB[+$("woB").value],s=WS[ws];$("woBV").textContent=b[0];const w=h=>Math.min(140,h<=0?2:14*Math.log2(1+h*12)+4);const a=w(b[1]),c=w(s[1]);$("woD").innerHTML=`<path d="M10 90H330" stroke="currentColor" stroke-width="3"/><rect x="${170-a}" y="78" width="${a}" height="24" fill="var(--bad)"/><rect x="170" y="78" width="${c}" height="24" fill="var(--hi)"/><path d="M170 44V116" stroke="currentColor" stroke-width="3"/><text x="170" y="32" font-size="16" text-anchor="middle">fire</text><text x="${Math.max(50,170-a)}" y="140" font-size="14" text-anchor="middle">last backup</text><text x="${Math.min(290,Math.max(222,170+c))}" y="140" font-size="14" text-anchor="middle">back again</text><text x="170" y="178" font-size="15" text-anchor="middle">lost: ${hr(b[1])} · closed: ${hr(s[1])}</text>`;$("woD").setAttribute("aria-label",`Lost ${hr(b[1])}, closed ${hr(s[1])}`);$("woM").innerHTML=`At worst, you lose <b>${hr(b[1])}</b> of orders and are closed for <b>${hr(s[1])}</b>. Cost: ${s[2]}. `+(b[1]==0?"Careful: a copy that follows every second also copies your mistakes at once. If you delete something, it's gone in both places. You still need backups.":ws==2&&b[1]>=24?"Back in minutes, but with old data. The two must fit together.":ws==0&&b[1]<1?"Hardly any data is lost, but the customers will have found another shop by then.":"Would the shop survive that? This is a question for the owners, not only for the technicians.")}btns("woS",WS.map(s=>s[0]),i=>{ws=i;wor()});$("woB").addEventListener("input",wor);
+
+stepper("stS",["It's late in the evening. The copy of the database has fallen behind, and an engineer is trying to repair it.","To start afresh, they empty the folder of the <b>copy</b>. But the window belongs to the <b>real</b> one. Before they can stop it, about 300 GB are gone.","No problem, there's the daily backup! But the backup program had the wrong version, and had been failing for some time.","Shouldn't an email have warned them? It was sent, but the mail system refused it. Nobody ever saw it. And snapshots of these disks had never been switched on.","The rescue is luck: about six hours earlier, somebody had made a copy by hand, for a test. Loading it takes about 18 hours. Around six hours of entries, from some 5,000 projects, are lost. The code itself was stored elsewhere and was safe."].map(t=>({t})),()=>{});
+
+const WR=[["The file","The wish: two servers and a database. It's kept with the code, so you can see who changed what, and when.","server \"shop\" {\n  count  = 2\n  size   = \"small\"\n}\ndatabase \"orders\" {\n  backup = \"daily\"\n}"],["Change it","You write 3 instead of 2. A colleague looks at the change, just like with code.","server \"shop\" {\n- count  = 2\n+ count  = 3\n  size   = \"small\"\n}"],["Plan","The tool compares the wish with reality and tells you what it <b>would</b> do. Read this carefully. If it says \"destroy\" and you didn't expect that, stop.","Plan:\n  + create server shop[2]\n  1 to add, 0 to change,\n  0 to destroy"],["Apply","Now it does it. Run it again, and nothing happens, because wish and reality agree.","server shop[2]: created\nDone. 1 added."],["Somebody clicks by hand","In a hurry, somebody makes a server bigger on the website of the provider. The file doesn't know. That's called <b>drift</b>, and the next plan shows it.","Plan:\n  ~ server shop[0]\n    size: \"large\" -> \"small\"\n  0 to add, 1 to change"]];function wr(i){on("wrB",i);$("wrM").innerHTML=WR[i][1];$("wrX").textContent=WR[i][2]}btns("wrB",WR.map(w=>w[0]),wr);
+SITE.boot(()=>{$("prR").value=2;pr();dash(0);th(0);$("avR").value=3;avg();fas();$("woB").value=1;wor();wr(0)});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

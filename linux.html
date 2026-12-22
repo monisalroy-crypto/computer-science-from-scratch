@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux fundamentals</title>
+<meta name="claude:search" content="Part of a beginner computer science course: the operating system behind most servers. You explore its folders, set permissions, keep a service alive, find out why a website is down, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.scr{background:#15161c;color:#fff;border-radius:12px;padding:14px;font:15px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.pg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.pg3 fieldset{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;margin:0;min-width:0}.pg3 legend{font-weight:700;padding:0 4px}
+@media(max-width:480px){.pg3{gap:6px}.pg3 fieldset{padding:6px}.pg3 .sw{gap:6px;font-size:15px}}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="system">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Linux fundamentals</h1>
+<p>You may never have seen Linux on a desk. But you use it every day: it's inside Android phones, most web servers, many routers and TVs. In 2017, it was running on every one of the 500 fastest computers in the world.</p>
+<p>If you work with servers, the cloud or a Raspberry Pi, you'll meet it sooner or later. This lesson gets you ready for that first meeting. For the commands themselves, see the Terminal lesson.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What it is</a><a href="#tree">One tree of folders</a><a href="#rights">Who may do what</a><a href="#boss">The all-powerful user</a><a href="#pack">Installing programs</a><a href="#serv">Services</a><a href="#fix">The website is down</a><a href="#start">How to start</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="what"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>A free engine, and many cars</h2>
+<div class="two">
+<div>
+<p>Linux itself is only the <a class="term" href="#words" data-g="kernel">kernel</a>, the engine. Linus Torvalds, a student in Finland, started it in 1991 and let everybody read, use and improve it. Today thousands of people work on it, many of them paid by companies.</p>
+<p>An engine alone isn't a car. A <a class="term" href="#words" data-g="distro">distribution</a> adds the rest: tools, settings, a way to install programs, and often a desktop.</p>
+</div>
+<div class="panel"><div class="row" id="diB" style="margin-top:0"></div><p class="msg" id="diM" aria-live="polite" style="margin-top:14px"></p></div>
+</div>
+</div></section>
+
+<section class="band" id="tree"><div class="in">
+<h2>Everything hangs on one tree</h2>
+<div class="two">
+<div>
+<p>Windows has drives with letters: C:, D:. Linux has <b>one tree</b>, and it starts at <a class="term" href="#words" data-g="root">/</a>. A USB stick isn't a new letter. It's hung onto a branch.</p>
+<p>The folders have odd, short names from a time when every letter was typed on a slow machine. Tap one to see what lives there.</p>
+<div class="row" id="ftB"></div>
+</div>
+<div class="panel"><p style="margin-top:0;font:700 22px var(--mono)" id="ftT"></p><p class="msg" id="ftM" aria-live="polite"></p><pre class="scr" id="ftX"></pre></div>
+</div>
+</div></section>
+
+<section class="band pale" id="rights"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Who may do what with a file</h2>
+<div class="two">
+<div>
+<p>Every file has an owner and a group. For each of three circles of people, there are three switches: <b>r</b>ead, <b>w</b>rite (change), and e<b>x</b>ecute (run as a program).</p>
+<div class="pg3" id="rwF"></div>
+<div class="row" id="rwB"></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>What you see when you type</b> <code>ls -l</code></p><pre class="scr" id="rwX"></pre><p class="msg" id="rwM" aria-live="polite" style="margin-top:14px;margin-bottom:0"></p></div>
+</div>
+<p style="margin-top:16px">Where do the numbers come from? Read counts 4, write counts 2, run counts 1. Add them up for each circle. So 6 is read and write, and 7 is all three. For a <b>folder</b>, "run" means that you may go in.</p>
+</div></section>
+
+<section class="band" id="boss"><div class="in">
+<h2>The user who may do everything</h2>
+<div class="two">
+<div>
+<p>One account is above all rules: <a class="term" href="#words" data-g="rootu">root</a>. It can read every file and delete the whole system, and nobody asks "are you sure?" So people work with a normal account and borrow the power for a single command with <a class="term" href="#words" data-g="sudo">sudo</a>.</p>
+<p>Programs get their own accounts too. The web server runs as a user who can do hardly anything. If somebody breaks in through it, they're stuck in a small room.</p>
+</div>
+<div class="panel">
+<p class="stepno" id="suN"></p>
+<p id="suQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="suO"></div>
+<p class="msg" id="suM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="suX" hidden>Next one</button></div>
+</div>
+</div>
+</div></section>
+
+<section class="band pale" id="pack"><div class="in">
+<h2>Installing programs without a download page</h2>
+<div class="two">
+<div>
+<p>On Linux, you rarely hunt for programs on websites. A <a class="term" href="#words" data-g="pkg">package manager</a> fetches them from a trusted store, together with everything they need.</p>
+<div id="pkS"></div>
+</div>
+<div class="panel"><pre class="scr" id="pkX"></pre></div>
+</div>
+<p style="margin-top:16px">On Debian and Ubuntu the command is <code>apt</code>, on Fedora and Red Hat it's <code>dnf</code>, on Alpine it's <code>apk</code>. The idea is always the same.</p>
+</div></section>
+
+<section class="band" id="serv"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Programs that never sleep</h2>
+<div class="two">
+<div>
+<p>A website must run all day, without anybody signed in. Such a program is a <a class="term" href="#words" data-g="service">service</a>. On most distributions, a helper called <a class="term" href="#words" data-g="systemd">systemd</a> looks after them.</p>
+<p>Two settings are easy to mix up. <b>Start</b> means now. <b>Enable</b> means at every start of the computer. Try all the buttons.</p>
+<div class="row" id="seB"></div>
+<p class="msg" id="seM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>systemctl status shop</b></p><pre class="scr" id="seX"></pre></div>
+</div>
+</div></section>
+
+<section class="band pale" id="fix"><div class="in">
+<h2>A real task: the website is down</h2>
+<div class="two">
+<div>
+<p>It's your first week. "The shop's website is down. Can you have a look at the server?" Ask it some questions. <b>Look first, change later.</b></p>
+<div class="opts2" id="fxB"></div>
+</div>
+<div class="panel"><pre class="scr" id="fxX" aria-live="polite"></pre><p class="msg" id="fxM" aria-live="polite" style="margin-top:14px;margin-bottom:0"></p></div>
+</div>
+</div></section>
+
+<section class="band" id="start"><div class="in">
+<h2>How to try it yourself</h2>
+<div class="cards">
+<div class="card"><h3>On Windows</h3><p>Install WSL, "Windows Subsystem for Linux", from Microsoft. You get a real Linux in a window.</p></div>
+<div class="card"><h3>In a virtual machine</h3><p>A computer inside your computer. If you break it, you delete it and start again.</p></div>
+<div class="card"><h3>On a Raspberry Pi</h3><p>A small, cheap computer that runs Linux from the start.</p></div>
+<div class="card"><h3>From a USB stick</h3><p>Many distributions can start from a stick, without changing your disk. Choose "try", not "install".</p></div>
+</div>
+<p style="margin-top:16px">A Mac isn't Linux, but it's a relative. Both follow the older system Unix, so most commands work on both.</p>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">The server and its messages are simplified and made up. Real output is longer. The 2017 figure comes from the <a href="https://www.linuxfoundation.org/blog/blog/linux-runs-all-of-the-worlds-fastest-supercomputers">Linux Foundation</a>.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"linux.html",
+gl:[
+["kernel","Kernel","The core of an operating system. It shares out processor, memory and devices.","The engine of a car.","Linux itself"],
+["distro","Distribution","A complete system built around the Linux kernel.","Different cars with the same engine.","Ubuntu, Debian, Fedora"],
+["root","Root folder","The top of the folder tree, written /.","The trunk of a tree.","Everything else hangs below it"],
+["perm","Permission","Who may read, change or run a file.","Who has which key to a room.","rw-r--r--"],
+["rootu","root","The user who may do everything.","The caretaker with the master key.","Not the same as the root folder"],
+["sudo","sudo","Runs one command with the power of root.","Borrowing the master key for one door.","sudo apt install nginx"],
+["pkg","Package manager","Installs, updates and removes programs from a trusted store.","An app store you talk to by typing.","apt, dnf, apk"],
+["service","Service","A program that runs in the background, without a window.","The fridge: nobody looks at it, but it always runs.","Web server, database"],
+["systemd","systemd","Starts services and restarts them when needed.","The stage manager of a theatre.","systemctl start shop"],
+["log","Log","A diary in which programs write what they do.","A ship's logbook.","journalctl, /var/log"]
+],
+quiz:[
+["What is Linux, strictly speaking?",["A website","The kernel, the core of an operating system","A brand of computer","A word processor"],1,"The rest comes from the distribution."],
+["What does the folder /etc hold?",["Pictures","Settings","Deleted files","Music"],1,"Settings for the system and its services."],
+["A file shows rw-r--r--. What may other people do?",["Read it","Change it","Run it","Nothing"],0,"Only the owner may change it."],
+["What does the number 7 stand for in 750?",["Nothing","Read, write and run","Only read","Seven users"],1,"4 + 2 + 1."],
+["Why is \"chmod 777\" a bad way to fix a problem?",["It's slow","Everybody may then change and run the file","It deletes the file","It costs money"],1,"The error goes away, and so does the protection."],
+["Why not work as root all the time?",["It's slower","One slip can destroy the whole system","It's not allowed by law","It uses more memory"],1,"Borrow the power only when needed."],
+["You started a service, but after a restart of the computer it's gone. What was missing?",["A longer cable","Enable","A new disk","A password"],1,"Start is for now. Enable is for every start."],
+["Something doesn't work on a server. What's the best first step?",["Reinstall everything","Read the status and the log","Delete some files","Give all rights to everybody"],1,"The diary usually says what's wrong."],
+["Where do programs normally come from on Linux?",["Any website","The package manager's trusted store","An email","A DVD"],1,"With everything they need, and updates later."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const DI=[["Ubuntu","Friendly and very common, on desks and in the cloud. A good place to begin. It's based on Debian."],["Debian","Made by volunteers, calm and reliable. Many other distributions are built on it."],["Red Hat","For companies that want to pay for support. Fedora is its free, faster-moving relative."],["Alpine","Tiny, only a few megabytes. Popular inside containers."],["Android","It uses the Linux kernel, but nearly everything above it is different. So people argue about whether to call it Linux."]];function di(i){on("diB",i);$("diM").innerHTML=`<b>${DI[i][0]}.</b> ${DI[i][1]}`}btns("diB",DI.map(d=>d[0]),di);
+
+const FT=[["/","The top. Everything is below it.","bin  dev  etc  home  proc\nroot  tmp  usr  var"],["/home","One folder for each person. Your own is also written ~.","ada  ben"],["/etc","Settings, as text files that you can read. Make a copy before you change one.","hosts  passwd  ssh/  nginx/"],["/var/log","The diaries. When something breaks, this is the first place to look.","syslog  auth.log  nginx/"],["/tmp","Scratch paper. It's usually emptied by itself, so keep nothing important here.","upload-8821.tmp"],["/usr/bin","The programs. When you type a command, it's often found here.","cat  grep  python3  ssh"],["/dev","Even devices look like files. The first disk might be called sda.","sda  tty  null  random"],["/proc","Not real files at all. The kernel invents them while you read, to show you what it's doing.","cpuinfo  meminfo  uptime"]];function ft(i){on("ftB",i);$("ftT").textContent=FT[i][0];$("ftM").textContent=FT[i][1];$("ftX").textContent="$ ls "+FT[i][0]+"\n"+FT[i][2]}btns("ftB",FT.map(f=>f[0]),ft);
+
+const RC=["Owner","Group","Others"],RP=["read","write","run"];let rw=[6,4,0];
+$("rwF").innerHTML=RC.map((c,i)=>`<fieldset><legend>${c}</legend>${RP.map((p,k)=>`<label class="sw"><input type="checkbox" data-c="${i}" data-v="${4>>k}">${p}</label>`).join("")}</fieldset>`).join("");
+const RS=[["A private letter",[6,0,0]],["A web page",[6,4,4]],["A team's script",[7,5,0]],["Everything for everybody",[7,7,7]]],rs=n=>(n&4?"r":"-")+(n&2?"w":"-")+(n&1?"x":"-"),rn=n=>n?["run","change","change and run","read","read and run","read and change","read, change and run"][n-1]:"do nothing with";
+function rwd(){$("rwF").querySelectorAll("input").forEach(x=>x.checked=!!(rw[x.dataset.c]&x.dataset.v));const m=RS.findIndex(r=>r[1].join()==rw.join());on("rwB",m);$("rwX").textContent=`-${rw.map(rs).join("")}  ada  team  report\n\n$ chmod ${rw.join("")} report`;$("rwM").innerHTML=`Ada, the owner, can <b>${rn(rw[0])}</b> it. People in "team" can <b>${rn(rw[1])}</b> it. Everybody else can <b>${rn(rw[2])}</b> it. `+(rw[2]&2?'<span class="no">Anybody on this computer can change it.</span> That\'s almost never what you want.':rw[0]==0?"Odd: the owner is locked out. But the owner may always change these switches back.":"")}
+$("rwF").addEventListener("change",e=>{const d=e.target.dataset;rw[d.c]^=+d.v;rwd()});btns("rwB",RS.map(r=>r[0]),i=>{rw=[...RS[i][1]];rwd()});
+
+const SU=["Normal account","With sudo","Don't do it"];cases("su",[["Read your own notes",SU,0,"They're your files."],["Install a program for everybody on this computer",SU,1,"It changes the system, so it needs the power of root."],["A website says: paste \"curl … | sudo bash\" to win a prize",SU,2,"That gives a stranger the master key. Some honest projects ask for it too, so read the script first."],["Restart the web server",SU,1,"It belongs to the system, not to you."],["A program complains about \"permission denied\", so you put sudo in front of everything",SU,2,"First find out why. Often the file simply belongs to the wrong user."]],"Task","");
+
+const PK=[["You ask for the web server <b>nginx</b>. First, refresh the list of what the store has.","$ sudo apt update\nReading package lists... Done"],["Then ask for it. The manager finds out what else is needed. These are its <b>dependencies</b>.","$ sudo apt install nginx\nThe following extra packages\nwill be installed:\n  nginx-common"],["It downloads the packages and checks their signature. A changed package would be refused.","Get:1 nginx-common\nGet:2 nginx\nFetched 2 packages"],["It puts every file in its place, and often starts the service too.","Setting up nginx-common ...\nSetting up nginx ..."],["Weeks later, a single command brings <b>all</b> programs up to date. No program has to ask you by itself.","$ sudo apt update\n$ sudo apt upgrade\n14 upgraded, 0 newly installed"]];stepper("pkS",PK.map(p=>({t:p[0]})),(_,i)=>$("pkX").textContent=PK[i][1]);
+
+let sv={r:0,e:0};const SA=["Start","Stop","Enable","Disable","The program crashes","Restart the computer"];
+function sed(m){$("seX").textContent=`shop.service - the web shop\n  Loaded: ${sv.e?"enabled":"disabled"}\n  Active: ${sv.r?"active (running)":"inactive (dead)"}`;$("seM").innerHTML=m}
+btns("seB",SA,i=>{let m;if(i==0){m=sv.r?"It was already running.":"The shop is open."+(sv.e?"":" But only until the next restart of the computer.");sv.r=1}else if(i==1){m=sv.r?"The shop is closed.":"It wasn't running.";sv.r=0}else if(i==2){sv.e=1;m="From now on, it starts together with the computer."+(sv.r?"":" But it isn't running <b>now</b>. For that, press Start.")}else if(i==3){sv.e=0;m="It won't start by itself any more."+(sv.r?" It's still running now.":"")}else if(i==4){m=sv.r?"It crashed, and systemd started it again after a moment. That works because its settings say <b>Restart=on-failure</b>. Without that line, it would stay down.":"It isn't running, so it can't crash."}else{const w=sv.r;sv.r=sv.e;m=sv.e?'<span class="ok">The computer is back, and so is the shop.</span>':w?'<span class="no">The computer is back, but the shop isn\'t.</span> Nobody had enabled it. This is a classic: everything works for months, until the first restart.':"The computer is back. The shop is still closed."}sed(m)});
+
+const FX=[["systemctl status shop","Is the service running?","shop.service - the web shop\n  Active: failed\n  shop: cannot write session file","It stopped, and there's a first hint: it couldn't <b>write</b> something. Why not?"],["journalctl -u shop -n 3","What does its diary say?","09:12 order saved\n09:13 write failed:\n      No space left on device\n09:13 shop stopped","That's clear: the disk is full. But with what?"],["df -h","How full are the disks?","Filesystem  Size  Used  Use%\n/dev/sda1    40G   40G  100%","100%. Now find the big eater."],["du -sh /var/*","Which folder is so big?","1.2G  /var/lib\n 36G  /var/log\n 12K  /var/tmp","The diaries themselves! One program has been writing the same line over and over."],["chmod -R 777 /","Give all rights to everybody","(please don't)","<span class=\"no\">Not quite.</span> It doesn't make any room, and it breaks the protection of the whole system. Many services refuse to work afterwards."],["Tidy the log, then start","Make room, and start the shop","$ sudo logrotate -f /etc/logrotate.conf\n$ sudo systemctl start shop\n  Active: active (running)",""]];let fs=new Set();
+$("fxB").innerHTML=FX.map((f,i)=>`<button type="button" data-i="${i}">${f[1]}</button>`).join("");$("fxB").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;on("fxB",i);if(i==5&&!(fs.has(3)&&(fs.has(1)||fs.has(2)))){$("fxX").textContent="(not yet)";$("fxM").innerHTML='<span class="no">Not quite.</span> Do you already know what\'s wrong, and which folder is the problem? Look first.';return}fs.add(i);$("fxX").textContent=(i<5?"$ "+FX[i][0]+"\n":"")+FX[i][2];$("fxM").innerHTML=i==5?'<span class="ok">The shop is open again.</span> You squeezed the old diaries and deleted the oldest. Now the job for tomorrow: make sure logs are limited, and set an alarm at 80% full, so it never comes to this again.':FX[i][3]});
+SITE.boot(()=>{di(0);ft(0);rwd();sed("The shop is installed, but it isn't running.");$("fxX").textContent="$ ssh you@shop.example\nWelcome."});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>
