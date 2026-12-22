@@ -92,6 +92,13 @@
 <div id="routes"></div>
 </div></section>
 
+<section class="band" id="milestones"><div class="in">
+<h2>Three milestones</h2>
+<p>Nobody has to do every lesson. Each milestone is a good place to stop and be proud of what you know.</p>
+<p>They're optional, and you can do them in any order. You reach one when you've passed the quiz in each of its lessons, with 7 out of 10 or better. Programming foundations also asks you to finish its small project.</p>
+<div id="miles"></div>
+</div></section>
+
 <section class="band" id="topics"><div class="in">
 <h2>All lessons</h2>
 <p id="progTxt" class="muted"></p>
@@ -146,6 +153,12 @@ $("nL").textContent=TOPICS.length;
 $("routes").innerHTML=COURSE.ROUTES.map((r,i)=>{const l=r.files.map(f=>TOPICS.find(t=>t[0]==f)),d=l.filter(t=>SAVE.passed(quiz[t[0]])).length;
  const list=`<ol>${l.map(t=>`<li><a href="${t[0]}">${esc(t[1])}</a> <span class="muted">about ${COURSE.MINUTES[t[0]]} minutes${SAVE.passed(quiz[t[0]])?", quiz finished":seen[t[0]]?", opened":""}</span></li>`).join("")}</ol>`;
  return `<div class="route"><h3>${i?"Route: ":""}${esc(r.name)}</h3><p>${esc(r.why)}</p><p class="muted">${l.length} lessons, about ${hours(l.map(t=>[t]))} in all.${d?` You've finished ${d} of ${l.length} quizzes.`:""}</p>${i?`<details data-k="${r.key}"${open.includes(r.key)?" open":""}><summary>The ${l.length} lessons<span class="vh"> in the ${esc(r.name)} route</span></summary>${list}</details>`:list}</div>`}).join("")}
+/* the three milestones */
+{const open=[...document.querySelectorAll("#miles details[open]")].map(d=>d.dataset.k),proj=SAVE.read("cs-proj");
+$("miles").innerHTML=COURSE.MILESTONES.map(m=>{const l=m.files.map(f=>TOPICS.find(t=>t[0]==f)),d=l.filter(t=>SAVE.passed(quiz[t[0]])).length;
+ const [k,of]=m.project||[],x=k&&proj[k]?.done,p=Array.isArray(x)?Math.min(of,x.length):0,won=d==l.length&&(!k||p==of);
+ const list=`<ol>${l.map(t=>`<li><a href="${t[0]}">${esc(t[1])}</a> <span class="muted">about ${COURSE.MINUTES[t[0]]} minutes${SAVE.passed(quiz[t[0]])?", quiz finished":seen[t[0]]?", opened":""}</span></li>`).join("")}</ol>`;
+ return `<div class="route"><h3>${esc(m.name)}</h3><p>${esc(m.why)}</p><p${won?"":' class="muted"'}>${won?"<b>Reached.</b> Well done. You can stop here, or pick anything else you're curious about.":`${d} of ${l.length} quizzes finished${k?`, and ${p} of ${of} project steps done`:""}. About ${hours(l.map(t=>[t]))} in all.`}</p><details data-k="${m.key}"${open.includes(m.key)?" open":""}><summary>The ${l.length} lessons<span class="vh"> in the ${esc(m.name)} milestone</span></summary>${list}</details></div>`}).join("")}
 /* strata: most advanced part on top, widening down to the first */
 $("ladder").innerHTML=PARTS.map(([k,name],i)=>{const l=own(k),d=done(l);
  return `<a href="#part-${k}" data-group="${k}" class="${i==PARTS.length-1?"top":i?"":"end"}" style="--w:${100-i*(innerWidth<600?1.4:3.4)}%"><b>${i+1}</b><span>${esc(name)}</span><small>${d?`${d} of ${l.length} done`:`${l.length} lesson${l.length==1?"":"s"}`}</small></a>`}).reverse().join("");

@@ -143,12 +143,12 @@ const S=[
     return right / len(rows)`],["most_common",`def most_common(rows):
     ones = sum(row[-1] for row in rows)
     return 1 if ones * 2 > len(rows) else 0`]],w:"The third line above shows what the lazy guess scores on the validation data. Any model has to beat that."},
-{n:"Make features comparable",t:"<p>Weight goes up to 320, softness only to 10. If you measure distance now, weight drowns out the rest. So scale each feature to run from 0 to 1.</p><p><code>limits(rows)</code> returns the smallest and largest value for each feature, such as <code>[(0, 10), (0, 10), (140, 320)]</code>. <code>scaled(row, lim)</code> returns the scaled features of one row, without the label: <code>(value - smallest) / (largest - smallest)</code>. No feature has the same value in every row here.</p>",
+{n:"Make features comparable",t:"<p>Weight goes up to 320, softness only to 10. If you measure distance now, weight drowns out the rest. So scale each feature to run from 0 to 1.</p><p><code>limits(rows)</code> returns the smallest and largest value for each feature, such as <code>[(0, 10), (0, 10), (140, 320)]</code>. <code>scaled(row, lim)</code> returns the scaled features of one row, without the label: <code>(value - smallest) / (largest - smallest)</code>. If a feature has the same value in every row, largest minus smallest is 0, and you can't divide by 0. Use <code>0.0</code> for it, because it can't help to tell the rows apart.</p>",
  add:[["limits",`def limits(rows):
     # (smallest, largest) for each feature, not for the label
     return []`],["scaled",`def scaled(row, lim):
     return row[:-1]`]],
- k:[["print(limits([[1, 200, 0], [5, 100, 1], [3, 150, 0]]))","[(1, 5), (100, 200)]"],["print(scaled([3, 125, 1], [(1, 5), (100, 200)]))","[0.5, 0.25]"],["print(limits(split(data)[0]))","[(0, 10), (0, 9), (140, 320)]"]],
+ k:[["print(limits([[1, 200, 0], [5, 100, 1], [3, 150, 0]]))","[(1, 5), (100, 200)]"],["print(scaled([3, 125, 1], [(1, 5), (100, 200)]))","[0.5, 0.25]"],["print(scaled([7, 125, 1], [(7, 7), (100, 200)]))","[0.0, 0.25]"],["print(limits(split(data)[0]))","[(0, 10), (0, 9), (140, 320)]"]],
  h:["Loop over the positions: for i in range(len(rows[0]) - 1):","[row[i] for row in rows] is one whole column.","zip(row, lim) stops at the shorter one, so the label drops out by itself."],
  a:[["limits",`def limits(rows):
     result = []
@@ -156,7 +156,13 @@ const S=[
         column = [row[i] for row in rows]
         result.append((min(column), max(column)))
     return result`],["scaled",`def scaled(row, lim):
-    return [(value - low) / (high - low) for value, (low, high) in zip(row, lim)]`]]},
+    result = []
+    for value, (low, high) in zip(row, lim):
+        if high == low:
+            result.append(0.0)
+        else:
+            result.append((value - low) / (high - low))
+    return result`]]},
 {n:"Ask the neighbors",t:"<p>Now the model. <code>predict(train, lim, row, k)</code> finds the <code>k</code> training rows that are nearest to this row, and lets them vote. Return 1 if more than half are 1, or else 0.</p><p>The distance between two scaled rows is the sum of the squared differences. You don't need the square root, because the order stays the same.</p>",
  add:[["distance",`def distance(a, b):
     return 0`],["predict",`def predict(train, lim, row, k):
@@ -209,7 +215,7 @@ const S=[
     guesses = [predict(train, lim, row, k) for row in test]
     right = sum(1 for guess, row in zip(guesses, test) if guess == row[-1])
     return k, right, len(test)`]],w:"Whatever the number is, that's your honest result. If you now go back and tune until it improves, it stops being one."}];
-const P={key:"model",steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
+const P={key:"model",v:2,steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
 PROJECT.decide($("dc"),[
 ["A shop wants to use this to sort avocados for sale as \"ready to eat\". What matters most?",[["High precision",1,"Customers who buy a hard one feel cheated. Some ripe ones will wait in the wrong box, so watch that they don't spoil."],["High recall",0,"Nearly all ripe ones are found, but more hard ones slip in with them. That fits better if you're looking for fruit to use up today."],["High accuracy",0,"One number hides which mistake you're making. If only 2 of 100 are ripe, saying \"never ripe\" is 98% accurate."]]],
 ["The model works in the shop where you collected the data. Another shop wants it too.",[["Just use it there",0,"Their lights, their variety and their way of pressing may differ. The model may be quietly wrong."],["Collect a small new test there first",1,"It costs an afternoon. Then you know, and you can add their examples to the training data."]]],

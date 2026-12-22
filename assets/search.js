@@ -2,14 +2,14 @@
    and everything happens on the reader's device, so it works offline and nothing is sent anywhere. */
 (()=>{
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-const plain=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['’\-‑]/g,"");
+const plain=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['’\-‑]/g,"").replace(/(?<![a-z0-9])a ?\*/g,"astar");
 const SKIP=new Set("a an the is are was what whats how do does of to in on for and or with why when who i my me it its can about mean means".split(" "));
 const SAME={maths:"math",colour:"color",colours:"color",centre:"center",behaviour:"behavior",programme:"program",mobile:"phone",cellphone:"phone",authorisation:"authorization",organisation:"organization",optimisation:"optimization",virtualisation:"virtualization",normalisation:"normalization"};
 /* everyday words and short forms, with what the lessons call them */
-const ALSO={virus:["malware"],viruses:["malware"],chatgpt:["chatbot"],llm:["language model"],"2fa":["twostep","mfa","multifactor"],mfa:["twostep"],os:["operating system"],db:["database"],vm:["virtual machine"],ml:["machine learning"],iot:["internet of things"],hacker:["attacker"],hacking:["attack"],excel:["spreadsheet"],login:["sign in","log in"],coding:["code","programming"],website:["web page"]};
+const ALSO={virus:["malware"],viruses:["malware"],chatgpt:["chatbot"],llm:["language model"],"2fa":["twostep","mfa","multifactor"],mfa:["twostep"],os:["operating system"],db:["database"],vm:["virtual machine"],ml:["machine learning"],iot:["internet of things"],hacker:["attacker"],hacking:["attack"],excel:["spreadsheet"],login:["sign in","log in"],coding:["code","programming"],website:["web page"],healthcare:["health care"]};
 /* For broad words that many lessons mention: the lesson where a beginner should start. It is shown first. */
 const START={};
-for(const [file,words] of Object.entries({"01-what-is-a-computer.html":"computer|pc|laptop|cpu|ram|storage","08-programming.html":"python|coding|code|program|programming|programmer","maths-you-use.html":"math","06-operating-systems.html":"windows|mac|macos|os|operating system","12-networks.html":"internet|network|networking|wifi","13-web.html":"web|website|web page|html|css|javascript","14-databases.html":"database|sql","16-security.html":"security|cybersecurity|hacker|hacking|virus|password","18-data-analysis.html":"data|excel|spreadsheet","19-ai-ml.html":"ai|artificial intelligence|machine learning|ml","language-models.html":"chatgpt|chatbot|llm","mobile-apps.html":"phone|app|android|iphone","07-algorithms.html":"algorithm","apps-talk.html":"api|kafka","17-software-dev.html":"software|git"}))for(const w of words.split("|"))START[w]=file;
+for(const [file,words] of Object.entries({"01-what-is-a-computer.html":"computer|pc|laptop|cpu|ram|storage","08-programming.html":"python|coding|code|program|programming|programmer","maths-you-use.html":"math","06-operating-systems.html":"windows|mac|macos|os|operating system","12-networks.html":"internet|network|networking|wifi","13-web.html":"web|website|web page|html|css|javascript","14-databases.html":"database|sql","16-security.html":"security|cybersecurity|hacker|hacking|virus|password","18-data-analysis.html":"data|excel|spreadsheet","19-ai-ml.html":"ai|artificial intelligence|machine learning|ml","language-models.html":"chatgpt|chatbot|llm","health.html":"healthcare|health care|health|medicine|hospital","plan-and-play.html":"astar|astar search|astar algorithm","mobile-apps.html":"phone|app|android|iphone","07-algorithms.html":"algorithm","apps-talk.html":"api|kafka","17-software-dev.html":"software|git"}))for(const w of words.split("|"))START[w]=file;
 const startFor=ts=>{const q=ts.filter(t=>!/^(learn|start|beginner|beginners|basic|basics|lesson)$/.test(t)).join(" ");return START[q]||START[q.replace(/s$/,"")]};
 const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 const B="(?<![a-z0-9])",E="(?![a-z0-9])";
@@ -23,7 +23,7 @@ function prepare(){
  for(const e of list){e.ph=plain(e.head);e.pt=plain(e.text)}
 }
 /* one searched word: the whole word (or its plural) counts most, the start of a longer word counts less */
-function tokens(q){let w=plain(q).replace(/\b(two|2)( ?factor| ?step)\b( authentication| login)?/g,"2fa").split(/[^a-z0-9+#]+/).filter(Boolean).map(x=>SAME[x]||x);const c=w.filter(x=>!SKIP.has(x));return[...new Set(c.length?c:w)].slice(0,8)}
+function tokens(q){let w=plain(q).replace(/\ba star\b/g,"astar").replace(/\b(two|2)( ?factor| ?step)\b( authentication| login)?/g,"2fa").split(/[^a-z0-9+#]+/).filter(Boolean).map(x=>SAME[x]||x);const c=w.filter(x=>!SKIP.has(x));return[...new Set(c.length?c:w)].slice(0,8)}
 function matcher(t){const st=t.length>4&&/ies$/.test(t)?rx(t.slice(0,-3))+"(?:y|ies)":t.length>3&&/[^sui]s$/.test(t)?rx(t.slice(0,-1))+"s?":t.length>2?rx(t)+"(?:s|es)?":rx(t);
  return{t,full:new RegExp(B+(ALSO[t]?`(?:${st}|(?:${ALSO[t].join("|")})s?)`:st)+E,"g"),start:t.length>1?new RegExp(B+rx(t.length>3&&/[^sui]s$/.test(t)?t.slice(0,-1):t)):null}}
 const hits=(r,s)=>{r.lastIndex=0;let n=0;while(n<4&&r.exec(s))n++;r.lastIndex=0;return n};
@@ -58,7 +58,7 @@ function find(q){const ts=tokens(q);if(!ts.length)return{r:[],ts,note:""};
  return{r:[],ts,note:""}}
 
 /* the line under a result: the words around the first match, with the matches marked */
-function snippet(e,ts){const any=ts.flatMap(t=>[t,...(ALSO[t]||[]).map(x=>x.replace("twostep","two-step"))]).map(t=>[...(/[^sui]s$/.test(t)&&t.length>3?t.slice(0,-1):t)].map(rx).join("['’\\-‑]?")).join("|"),r=new RegExp(`(?<![A-Za-z0-9])(?:${any})[a-z]*`,"gi"),s=e.text;
+function snippet(e,ts){const any=ts.flatMap(t=>[t,...(ALSO[t]||[]).map(x=>x.replace("twostep","two-step")),...(t=="astar"?["a*"]:[])]).map(t=>[...(/[^sui]s$/.test(t)&&t.length>3?t.slice(0,-1):t)].map(rx).join("['’\\-‑]?")).join("|"),r=new RegExp(`(?<![A-Za-z0-9])(?:${any})[a-z]*`,"gi"),s=e.text;
  const m=r.exec(s);r.lastIndex=0;let a=0;if(m&&m.index>70){a=s.lastIndexOf(". ",m.index);a=a>=0&&m.index-a<90?a+2:s.indexOf(" ",m.index-60)+1}
  let c=s.slice(a,a+170);if(a+170<s.length)c=c.slice(0,c.lastIndexOf(" "))+"…";if(a&&s[a-2]!=".")c="…"+c;
  let out="",i=0;for(const x of c.matchAll(r)){out+=esc(c.slice(i,x.index))+`<mark>${esc(x[0])}</mark>`;i=x.index+x[0].length}

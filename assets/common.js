@@ -139,7 +139,12 @@ const ROUTES=[
  {key:"data",name:"Data analysis",why:"For anyone who wants to find answers in numbers and lists.",files:["programming-practice.html","11-json.html","18-data-analysis.html","counting-and-chance.html","statistics.html","14-databases.html","advanced-sql.html","project-database.html"]},
  {key:"safe",name:"Cybersecurity",why:"For anyone who wants to protect computers, data and people.",files:["06-operating-systems.html","terminal.html","networks-in-depth.html","16-security.html","cryptography.html","who-can-do-what.html","attacks.html","secure-code.html","defending.html"]},
  {key:"everyday",name:"General computer literacy",why:"For anyone who wants to understand and use the technology around them. Very little code.",files:["06-operating-systems.html","looking-after.html","13-web.html","search-engines.html","email-live.html","15-cloud.html","16-security.html","privacy.html","19-ai-ml.html","21-society.html"]}];
-return {PARTS,TOPICS,MINUTES,ROUTES}})();
+/* Places to stop and feel finished. Reached when every quiz on the list is passed, plus the project's steps where one is named. */
+const MILESTONES=[
+ {key:"literacy",name:"Computer literacy",why:"You can explain how computers, apps and networks work, and keep your own devices safe.",files:["01-what-is-a-computer.html","06-operating-systems.html","looking-after.html","12-networks.html","13-web.html","16-security.html"]},
+ {key:"coding",name:"Programming foundations",why:"You can write a small program, find its mistakes, and finish it.",files:["computational-thinking.html","08-programming.html","programming-practice.html","debugging.html","10-programming-2.html","project-expenses.html"],project:["expenses",7]},
+ {key:"science",name:"Computer science foundations",why:"You can explain the main ideas behind algorithms, computer systems, the math they rest on, and security.",files:["binary-and-logic.html","gates-to-cpu.html","counting-and-chance.html","proof.html","09-data-structures.html","07-algorithms.html","06-operating-systems.html","12-networks.html","14-databases.html","16-security.html","hard-problems.html"]}];
+return {PARTS,TOPICS,MINUTES,ROUTES,MILESTONES}})();
 {
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"{}")||{}}catch(e){return {}}};
 const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -172,7 +177,7 @@ const PRINTS={"01-what-is-a-computer.html":["1805438186"],
  "assembly.html":["1689210722"],
  "attacks.html":["1840996877","-142411207"],
  "backend.html":["-770743233","1646537409"],
- "bell-curve.html":["-231580146"],
+ "bell-curve.html":["-1038258062"],
  "binary-and-logic.html":["385394131","1785416425"],
  "building-with-ai.html":["-1685731173","55472310"],
  "calculus.html":["-464730753"],
@@ -201,7 +206,7 @@ const PRINTS={"01-what-is-a-computer.html":["1805438186"],
  "graphics.html":["1197843290"],
  "hard-problems.html":["-1242468562"],
  "health.html":["-1963386287","894486511"],
- "how-languages-work.html":["1540177363","-1104158705"],
+ "how-languages-work.html":["-36907512"],
  "information-theory.html":["-338494903"],
  "inside-the-box.html":["-1070425044","-1471743364"],
  "kinds-of-database.html":["-2078381","-385807315"],
@@ -219,7 +224,7 @@ const PRINTS={"01-what-is-a-computer.html":["1805438186"],
  "networks-in-depth.html":["-677090572","-163358925"],
  "neural-networks.html":["-1053158408","-826883976"],
  "one-tap.html":["-404867199"],
- "plan-and-play.html":["320633627"],
+ "plan-and-play.html":["678480951"],
  "privacy.html":["-921832123","-593490082"],
  "problem-patterns.html":["289091961","254436970"],
  "processors.html":["-776802391"],
@@ -229,7 +234,7 @@ const PRINTS={"01-what-is-a-computer.html":["1805438186"],
  "project-database.html":["551961069"],
  "project-distributed.html":["-1348855128"],
  "project-expenses.html":["658278120"],
- "project-health-data.html":["721466966"],
+ "project-health-data.html":["-498246739"],
  "project-model.html":["-620902925"],
  "project-search.html":["-674329494"],
  "proof.html":["1040669753","625215306"],
@@ -280,11 +285,12 @@ const unpack=text=>{
   const o=quiz[f]?clean(quiz[f]):null,no=current(f,n),oo=!!o&&current(f,o);let r;
   if(!o||no&&!oo)r=n;else if(oo&&!no)r=o;else{r={...(count(n)>count(o)?n:o)};const b=share(n)>share(o)?n:o;if(b.best!=null){r.best=b.best;r.bestOf=b.bestOf}}
   if(no&&share(n)>(oo?share(o):-1))scores++;quiz[f]=r}
+ const PRAC=/^(e([0-9]|1[0-9])|f[0-9])$/,PROJ=/^(api|database|distributed|expenses|health|model|search)(-list)?$/;
  const mix=(key,from,ok)=>{const s=read(key);for(const [k,v] of Object.entries(obj(from)))if(v&&ok.test(k))s[k]=typeof s[k]=="number"||key=="cs-prac"?1:true;write(key,s)};
- write("cs-visited",seen);write("cs-quiz",quiz);mix("cs-prac",d.practice,/^[\w-]{1,20}$/);mix("cs-security-habits",d.habits,/^\d{1,2}$/);
+ write("cs-visited",seen);write("cs-quiz",quiz);mix("cs-prac",d.practice,PRAC);mix("cs-security-habits",d.habits,/^\d{1,2}$/);
  const proj=read("cs-proj"),flags=x=>Object.fromEntries(Object.entries(obj(x)).filter(([k,v])=>/^\d{1,2}$/.test(k)&&v).map(([k])=>[k,true]));
- for(const [k,v] of Object.entries(obj(d.projects))){if(!/^[a-z-]{1,30}$/.test(k))continue;if(k.endsWith("-list")){proj[k]={...flags(v),...flags(proj[k])};continue}
-  const n=obj(v);if(typeof n.code!="string"||n.code.length>60000||!Array.isArray(n.done))continue;const done=n.done.filter(num);if(!proj[k]||done.length>(proj[k].done||[]).length)proj[k]={code:n.code,done,now:[],at:num(n.at)?n.at:0,v:num(n.v)?n.v:1}}
+ for(const [k,v] of Object.entries(obj(d.projects))){if(!PROJ.test(k))continue;if(k.endsWith("-list")){proj[k]={...flags(v),...flags(proj[k])};continue}
+  const n=obj(v);if(typeof n.code!="string"||n.code.length>60000||!Array.isArray(n.done))continue;const done=n.done.filter(i=>num(i)&&i<20);if(!proj[k]||done.length>(proj[k].done||[]).length)proj[k]={code:n.code,done,now:[],at:num(n.at)?n.at:0,v:num(n.v)?n.v:1}}
  write("cs-proj",proj);
  if(known.has(obj(d.last).file))write("cs-last",{file:d.last.file});
  return{opened,scores}};

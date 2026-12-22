@@ -72,7 +72,7 @@
 </div>
 <div class="panel"><svg id="asD" viewBox="0 0 390 270" role="img"></svg><p style="margin-bottom:0">Numbered: squares looked at, in order. Yellow: the way found. X: a wall.</p></div>
 </div>
-<p style="margin-top:16px"><b>The rule for a good guess:</b> it may be too low, but never too high. Then the first way that A* finds is sure to be a shortest one. Here the guess counts the squares across and down as if there were no walls. A wall can only make the way longer, so the guess is never too high.</p>
+<p style="margin-top:16px"><b>The rule for a good guess:</b> it may be too low, but never too high. Then A* is sure to find a shortest way, as long as it also looks again at a place when it finds a better way to it later. Here the guess counts the squares across and down as if there were no walls. A wall can only make the way longer, so the guess is never too high. And because one step changes this guess by only one, A* never has to look at a finished square again.</p>
 </div></section>
 
 <section class="band pale" id="game"><div class="in">
@@ -196,7 +196,7 @@ quiz:[
 ["A door opens whenever something moves in front of it. What kind of agent is that?",["A reflex agent","One with a goal","One that learns","One with a memory"],0,"It reacts to what it senses right now. For a door, that's enough."],
 ["What does a goal-based agent do that a reflex agent doesn't?",["It has a stronger motor","It asks which actions lead to what it wants","It never makes mistakes","It uses the internet"],1,"It thinks ahead instead of only reacting."],
 ["What does A* add to breadth-first search?",["Random steps","A guess of how far it still is to the goal","A bigger computer","A second player"],1,"So it looks toward the goal first."],
-["When is A* sure to find a shortest way?",["Always","When the guess is never too high","When the guess is never too low","When there are no walls"],1,"A guess that's too high can make it pass over the best way."],
+["Which guess does A* need, to be sure of finding a shortest way?",["Any guess will do","One that's never too high","One that's never too low","One that's always exactly right"],1,"A guess that's too high can make it pass over the best way. A* must also look again at a place if it finds a better way to it later. On our grid, that never happens."],
 ["What does minimax assume about your opponent?",["They play at random","They play as well as possible","They make one mistake","They copy you"],1,"Then you're never worse off than you calculated."],
 ["What does alpha-beta pruning change?",["The result","The amount of work, but not the result","The rules of the game","The opponent"],1,"It skips only what can't matter."],
 ["Why doesn't a chess program look at every game to its end?",["It's against the rules","There are far too many","Chess has no end","It would be boring"],1,"So it stops early and gives the position a score."],

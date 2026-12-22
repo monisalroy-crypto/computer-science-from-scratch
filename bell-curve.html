@@ -83,7 +83,7 @@
 <div class="two">
 <div>
 <p>Averages are easy. One die averages 3.5, so two dice average 7. <b>Averages always add up</b>, whatever the dice do to each other.</p>
-<p>The spread is different. It depends on whether the two are <a class="term" href="#words" data-g="indep">independent</a>, which means that one tells you nothing about the other. Choose how the second die behaves.</p>
+<p>The spread is different. It depends on how the two move together. If they're <a class="term" href="#words" data-g="indep">independent</a>, which means that one tells you nothing about the other, the variances simply add up. Choose how the second die behaves.</p>
 <div class="row" id="adB"></div>
 </div>
 <div class="panel"><svg id="adS" viewBox="0 0 340 200" role="img"></svg><p class="msg" id="adM" aria-live="polite" style="margin:10px 0 0"></p></div>
@@ -197,7 +197,7 @@ gl:[
 ["sd","Standard deviation","The square root of the variance: a typical distance from the average.","How far off a friend's \"I'll be there at 8\" usually is.","For one die, about 1.7"],
 ["indep","Independent","One result tells you nothing about the other.","Two coins flipped in different rooms.","Two fair dice"],
 ["norm","Normal distribution","The bell curve: most results near the middle, fewer and fewer far away, the same on both sides.","A pile of sand poured on one spot.","Measuring errors, heights of adults of one sex"],
-["clt","Central limit theorem","The rule that the sum of many independent pieces looks like a bell curve.","Many small pushes, left and right, mostly cancel out.","The total of 40 dice"],
+["clt","Central limit theorem","The rule that the sum of many independent pieces looks like a bell curve, as long as no single piece can be so huge that it decides the total.","Many small pushes, left and right, mostly cancel out.","The total of 40 dice"],
 ["lln","Law of large numbers","The average of many independent tries closes in on the expected value.","One spoonful can fool you. A whole pot can't.","The share of heads after 10,000 flips"],
 ["tail","Heavy tail","A shape where rare values can be enormous.","One bestseller that sells more than a thousand other books.","File sizes"]
 ],
@@ -206,8 +206,8 @@ quiz:[
 ["A ticket wins $10 with a chance of 1 in 5, and otherwise nothing. What is it worth on average?",["$10","$5","$2","$0"],2,"10 × 1/5 + 0 × 4/5 = 2."],
 ["The expected value of a die is 3.5. What does that mean?",["The next roll is probably 3 or 4","The average of many rolls is close to 3.5","3.5 is the most common result","The die is unfair"],1,"It describes many rolls together. All six sides stay equally likely each time."],
 ["Two games have the same expected value. Game B has a larger standard deviation. What's different?",["B pays more in the long run","B's results are further apart","B is unfair","Nothing"],1,"The standard deviation measures how far results usually land from the average."],
-["When can you simply add up the variances of two random variables?",["Always","When they're independent","When both are dice","Never"],1,"If they move together, the spread grows more. If they move against each other, it grows less. Averages always add up."],
-["What does the central limit theorem say?",["Every set of data is a bell curve","The sum of many independent pieces looks like a bell curve","Luck evens out on the next try","The middle value is always right"],1,"It's about sums and averages of many pieces, not about every list of numbers."],
+["What makes it safe to simply add up the variances of two random variables?",["Nothing, it's always safe","That they're independent","That both are dice","That both have the same average"],1,"If they move together, the spread grows more. If they move against each other, it grows less. Being independent is enough, but it isn't the only case where it works. Averages always add up."],
+["What does the central limit theorem say?",["Every set of data is a bell curve","The sum of many independent pieces looks like a bell curve","Luck evens out on the next try","The middle value is always right"],1,"It's about sums and averages of many pieces, not about every list of numbers. And no single piece may be so huge that it decides the total. The usual math version asks for a variance that is finite."],
 ["Batteries follow a bell curve: 10 hours on average, with a standard deviation of 1 hour. About how many last between 8 and 12 hours?",["50%","68%","95%","100%"],2,"8 and 12 are two standard deviations away from the average."],
 ["You want half as much error in a poll. How many people do you ask?",["The same number, more carefully","Twice as many","Four times as many","Half as many"],2,"The spread of an average shrinks with the square root of the number asked."],
 ["Why is a bell curve a bad picture of file sizes?",["Files have no average size","A few files are enormous","File sizes are secret","All files have the same size"],1,"File sizes have a heavy tail, so giants turn up far more often than a bell curve would allow."]

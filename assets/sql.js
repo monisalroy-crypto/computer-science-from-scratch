@@ -19,7 +19,7 @@ const cmp=(a,b)=>{if(isN(a)!=isN(b))return isN(a)?-1:1;a=num(a);b=num(b);return 
 const truth=v=>v===null?null:isN(v)?num(v)!=0:false;
 const AGG=new Set(["count","sum","avg","min","max"]);
 
-function parser(T){let p=0;const t=()=>T[p],is=v=>(t().k=="kw"||t().k=="op")&&t().v==v,eat=v=>is(v)?(p++,true):false;
+function parser(T){let p=0,tip=0;const t=()=>T[p],is=v=>(t().k=="kw"||t().k=="op")&&t().v==v,eat=v=>is(v)?(p++,true):false;
  const bad=(m,h)=>{const x=t();if(x.k=="kw"&&NOPE[x.v])throw new SqlErr(`Not available here: ${NOPE[x.v]}. A full database has it`,x.line);throw new SqlErr(m||`Didn't expect ${x.k=="str"?"'"+x.v+"'":x.raw||x.v} here`,x.line,h)};
  const need=(v,h)=>{if(!eat(v))bad(`Expected ${/[a-z]/.test(v)?v.toUpperCase():v}, but found ${t().k=="str"?"'"+t().v+"'":t().raw||t().v}`,h)};
  const name=w=>{if(t().k!="name")bad(`Expected ${w||"a name"}, but found ${t().k=="str"?"'"+t().v+"'":t().raw||t().v}`);return T[p++].v};
@@ -31,7 +31,7 @@ function parser(T){let p=0;const t=()=>T[p],is=v=>(t().k=="kw"||t().k=="op")&&t(
   const n=is("not")&&["in","like","between"].includes(T[p+1].v)?(p++,true):false;
   if(eat("in")){need("(");const q=is("select")?{q:select()}:{l:list(expr)};need(")");a={k:"in",a,...q,n};continue}
   if(eat("like")){a={k:"like",a,b:add(),n};continue}if(eat("between")){const lo=add();need("and");a={k:"between",a,lo,hi:add(),n};continue}
-  const o=t();if(o.k=="op"&&["=","<>","<",">","<=",">="].includes(o.v)){p++;const b=add();if(b.k=="lit"&&b.v===null)throw new SqlErr("Nothing is ever equal to NULL",o.line,"Write IS NULL or IS NOT NULL.");a={k:"cmp",o:o.v,a,b};continue}return a}};
+  const o=t();if(o.k=="op"&&["=","<>","<",">","<=",">="].includes(o.v)){p++;const b=add();if([a,b].some(x=>x.k=="lit"&&x.v===null))tip=1;a={k:"cmp",o:o.v,a,b};continue}return a}};
  const add=()=>{let a=mul();while(is("+")||is("-")||is("||")){const o=T[p++].v;a={k:"ar",o,a,b:mul(),line:T[p-1].line}}return a};
  const mul=()=>{let a=un();while(is("*")||is("/")||is("%")){const o=T[p++].v;a={k:"ar",o,a,b:un(),line:T[p-1].line}}return a};
  const un=()=>eat("-")?{k:"neg",a:un()}:eat("+")?un():atom();
@@ -62,7 +62,7 @@ function parser(T){let p=0;const t=()=>T[p],is=v=>(t().k=="kw"||t().k=="op")&&t(
   if(eat("delete")){need("from");const n=name("a table name");return{k:"delete",n,where:eat("where")?expr():null,line}}
   for(const w of ["begin","commit","rollback"])if(eat(w)){eat("transaction");return{k:w,line}}
   bad(`A statement can't start with ${x.raw||x.v}`,"Start with SELECT, INSERT, UPDATE, DELETE or CREATE TABLE.")}
- return{all(){const o=[];while(t().k!="end"){if(eat(";"))continue;o.push(stmt());if(t().k!="end"&&!is(";"))bad(`Didn't expect ${t().k=="str"?"'"+t().v+"'":t().raw||t().v} here`,"Is a comma or a semicolon missing just before it?")}return o}}}
+ return{all(){const o=[];while(t().k!="end"){if(eat(";"))continue;tip=0;const s=stmt();if(tip)s.tip="Comparing anything with NULL gives NULL, which means \"unknown\", so WHERE never picks the row. To ask whether a value is missing, write IS NULL or IS NOT NULL.";o.push(s);if(t().k!="end"&&!is(";"))bad(`Didn't expect ${t().k=="str"?"'"+t().v+"'":t().raw||t().v} here`,"Is a comma or a semicolon missing just before it?")}return o}}}
 
 const hasAgg=e=>!!e&&typeof e=="object"&&(e.agg||["a","b","lo","hi","el"].some(k=>Array.isArray(e[k])?e[k].some(hasAgg):hasAgg(e[k]))||(e.w||[]).some(([c,v])=>hasAgg(c)||hasAgg(v))||(e.l||[]).some(hasAgg));
 const same=(x,y)=>JSON.stringify(x,(k,v)=>k=="line"?undefined:k=="c"||k=="t"?low(String(v)):v)==JSON.stringify(y,(k,v)=>k=="line"?undefined:k=="c"||k=="t"?low(String(v)):v);
@@ -142,11 +142,11 @@ class DB{constructor(){this.t=new Map();this.back=null;this.work=0}
   case"begin":if(this.back)throw new SqlErr("A transaction is already open",line);this.back=this.snap();return{note:"Transaction started. Nothing is final until COMMIT."};
   case"commit":if(!this.back)throw new SqlErr("There's no transaction to commit",line,"Start one with BEGIN.");this.back=null;return{note:"Committed. The changes are saved."};
   case"rollback":if(!this.back)throw new SqlErr("There's no transaction to undo",line,"Start one with BEGIN.");this.t=this.back;this.back=null;return{note:"Rolled back. Everything since BEGIN is undone."}}}
- run(text){const results=[];this.work=0;let S;try{S=parser(lex(text)).all()}catch(x){return fail(x,results)}for(const s of S){try{results.push(this.do(s))}catch(x){return fail(x,results,s.line)}}return{results,err:null}}}
+ run(text){const results=[];this.work=0;let S;try{S=parser(lex(text)).all()}catch(x){return fail(x,results)}for(const s of S){try{const r=this.do(s);results.push(s.tip?{...r,tip:s.tip}:r)}catch(x){return fail(x,results,s.line)}}return{results,err:null}}}
 function fail(x,results,line){if(x instanceof RangeError)x=new SqlErr("This query is nested too deeply",line);if(!(x instanceof SqlErr))x=new SqlErr("This small database can't run that. A full one may",line);return{results,err:{msg:x.message,line:x.line||line||1,hint:x.hint||""}}}
 const h=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* results as HTML tables, and as plain text for checks */
-const html=r=>r.results.map(x=>x.note?`<p class="muted">${h(x.note)}</p>`:`<div class="scroll"><table><thead><tr>${x.cols.map(c=>`<th>${h(c)}</th>`).join("")}</tr></thead><tbody>${x.rows.slice(0,50).map(w=>`<tr>${w.map(v=>v===null?'<td class="muted">NULL</td>':`<td>${h(show(v))}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="muted">${x.rows.length} row${x.rows.length==1?"":"s"}${x.rows.length>50?", the first 50 shown":""}.</p>`).join("")+(r.err?`<p><b class="no">Line ${r.err.line}:</b> ${h(r.err.msg)}.${r.err.hint?" "+h(r.err.hint):""}</p>`:"");
+const html=r=>r.results.map(x=>(x.note?`<p class="muted">${h(x.note)}</p>`:`<div class="scroll"><table><thead><tr>${x.cols.map(c=>`<th>${h(c)}</th>`).join("")}</tr></thead><tbody>${x.rows.slice(0,50).map(w=>`<tr>${w.map(v=>v===null?'<td class="muted">NULL</td>':`<td>${h(show(v))}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="muted">${x.rows.length} row${x.rows.length==1?"":"s"}${x.rows.length>50?", the first 50 shown":""}.</p>`)+(x.tip?`<p><b>Careful:</b> ${h(x.tip)}</p>`:"")).join("")+(r.err?`<p><b class="no">Line ${r.err.line}:</b> ${h(r.err.msg)}.${r.err.hint?" "+h(r.err.hint):""}</p>`:"");
 const text=x=>x.note?"":x.rows.map(r=>r.map(show).join(" | ")).join("\n");
 window.SQL={open:()=>new DB(),html,text};
 }

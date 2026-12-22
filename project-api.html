@@ -131,6 +131,7 @@ const NOTES=`notes = {
 const H=b=>`def handle(method, path, token=None, data=None, now=0):
 ${b}
     return 404, "not found"`;
+const GL="    global last_id\n";
 const LIST0=`    if method == "GET" and path == "/notes":
         return 200, list(notes.values())`;
 const FIND=`def find(path):
@@ -155,9 +156,9 @@ const POST=`    if method == "POST" and path == "/notes":
         problem = check(data)
         if problem:
             return 400, problem
-        new_id = max(notes, default=0) + 1
-        notes[new_id] = {"id": new_id, "owner": user, "text": data["text"].strip()}
-        return 201, notes[new_id]`;
+        last_id = last_id + 1
+        notes[last_id] = {"id": last_id, "owner": user, "text": data["text"].strip()}
+        return 201, notes[last_id]`;
 const CHECK=`def check(data):
     if type(data) != dict or type(data.get("text")) != str:
         return "text is needed"
@@ -193,23 +194,23 @@ const S=[
  k:[['print([n["id"] for n in handle("GET", "/notes", "key-ana")[1]])',"[1, 3]"],['print([n["id"] for n in handle("GET", "/notes", "key-bo")[1]])',"[2]"],['print(handle("GET", "/notes/2", "key-ana"))',"(404, 'not found')"]],
  h:['Compare note["owner"] with the user you found from the token.','A list with a condition: [n for n in notes.values() if n["owner"] == user]',"If the note isn't theirs, treat it as if you never found it: note = None"],
  a:[["handle",H(WHO+"\n"+MINE+"\n"+ONEM)]],w:"That was authorization: may you?"},
-{n:"Add a note",t:'<p><code>POST /notes</code> with data such as <code>{"text": "Feed the cat"}</code> makes a new note and returns <code>201</code> and the note. Its number is one more than the highest one in the list. The owner comes from the token, <b>never</b> from the data.</p><p>Return <code>400</code> and a reason if the text is missing, isn\'t text, is empty, or is longer than 100 characters. Remove spaces at both ends.</p>',
- add:[["check",`def check(data):
+{n:"Add a note",t:'<p><code>POST /notes</code> with data such as <code>{"text": "Feed the cat"}</code> makes a new note and returns <code>201</code> and the note. <code>last_id</code> remembers the highest number ever given out. Add 1 to it for each new note, so that no number is used twice, even after a note was deleted. The owner comes from the token, <b>never</b> from the data.</p><p>Return <code>400</code> and a reason if the text is missing, isn\'t text, is empty, or is longer than 100 characters. Remove spaces at both ends.</p>',
+ add:[["last_id","last_id = 3"],["check",`def check(data):
     # return None if all is well, or a reason
     return None`]],
  k:[['print(handle("POST", "/notes", "key-bo", {"text": " Feed the cat "}))',"(201, {'id': 4, 'owner': 'bo', 'text': 'Feed the cat'})"],['handle("POST", "/notes", "key-bo", {"text": "Hi"})\nprint(len(handle("GET", "/notes", "key-bo")[1]))',"2"],['print(handle("POST", "/notes", "key-ana", {"text": "x", "owner": "bo"})[1]["owner"])',"ana"],['for bad in [None, {}, {"text": 5}, {"text": "  "}, {"text": "x" * 101}]:\n    print(handle("POST", "/notes", "key-ana", bad)[0])',"400\n400\n400\n400\n400"]],
- h:["Do the checks in this order: is data a dictionary, is there a text, is it a string, is its length right?","type(data) != dict catches None as well.","max(notes) gives the highest number. max(notes, default=0) also works when there are no notes."],
- a:[["check",CHECK],["handle",H(WHO+"\n"+MINE+"\n"+POST+"\n"+ONEM)]]},
+ h:["Do the checks in this order: is data a dictionary, is there a text, is it a string, is its length right?","type(data) != dict catches None as well.","last_id lives outside the function. To change it, write global last_id as the first line inside handle."],
+ a:[["last_id","last_id = 3"],["check",CHECK],["handle",H(GL+WHO+"\n"+MINE+"\n"+POST+"\n"+ONEM)]]},
 {n:"Delete a note",t:"<p><code>DELETE /notes/1</code> removes a note and returns <code>204</code> and <code>None</code>, which means: done, nothing to send. Only the owner can do it. For anyone else, and for notes that don't exist, it's 404.</p>",
- k:[['print(handle("DELETE", "/notes/1", "key-ana"), handle("GET", "/notes/1", "key-ana")[0])',"(204, None) 404"],['print(handle("DELETE", "/notes/2", "key-ana")[0], handle("GET", "/notes/2", "key-bo")[0])',"404 200"],['print(handle("DELETE", "/notes/1")[0], len(notes))',"401 3"]],
+ k:[['print(handle("DELETE", "/notes/1", "key-ana"), handle("GET", "/notes/1", "key-ana")[0])',"(204, None) 404"],['print(handle("DELETE", "/notes/2", "key-ana")[0], handle("GET", "/notes/2", "key-bo")[0])',"404 200"],['print(handle("DELETE", "/notes/1")[0], len(notes))',"401 3"],['handle("DELETE", "/notes/3", "key-ana")\nprint(handle("POST", "/notes", "key-bo", {"text": "New"})[1]["id"], handle("GET", "/notes/3", "key-bo")[0])',"4 404"]],
  h:["If step 4 set note to None for strangers, that check already protects this too.",'del notes[note["id"]] removes it.'],
- a:[["handle",H(WHO+"\n"+MINE+"\n"+POST+"\n"+ONEM+"\n"+DEL)]],w:"The ownership check in one place now guards reading and deleting."},
+ a:[["handle",H(GL+WHO+"\n"+MINE+"\n"+POST+"\n"+ONEM+"\n"+DEL)]],w:"The ownership check in one place now guards reading and deleting. And an old link to a deleted note can never open somebody's new one."},
 {n:"Not so fast",t:'<p>Someone runs a script that asks 1,000 times a second. Allow each person 5 requests in any 60 seconds. After that, return <code>429</code> and <code>"slow down"</code>. The time in seconds arrives as <code>now</code>.</p><p>Keep a dictionary <code>seen</code> with the times of each person\'s recent requests. A refused request doesn\'t count.</p>',
  add:[["seen","seen = {}"]],
  k:[['print([handle("GET", "/notes", "key-ana", None, t)[0] for t in range(7)])',"[200, 200, 200, 200, 200, 429, 429]"],['for t in range(6):\n    handle("GET", "/notes", "key-ana", None, t)\nprint(handle("GET", "/notes", "key-bo", None, 6)[0], handle("GET", "/notes", "key-ana", None, 60)[0], handle("GET", "/notes", "key-ana", None, 60)[0])',"200 200 429"]],
  h:["First keep only the recent times: [t for t in seen.get(user, []) if now - t < 60]","If there are 5 or more, refuse. If not, add now and store the list."],
- a:[["seen","seen = {}"],["handle",H(WHO+"\n"+LIM+"\n"+MINE+"\n"+POST+"\n"+ONEM+"\n"+DEL)]],w:"Now go to the next section, and attack it."}];
-const P={key:"api",steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
+ a:[["seen","seen = {}"],["handle",H(GL+WHO+"\n"+LIM+"\n"+MINE+"\n"+POST+"\n"+ONEM+"\n"+DEL)]],w:"Now go to the next section, and attack it."}];
+const P={key:"api",v:2,steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
 const AT=[["Ask without logging in",'print(handle("GET", "/notes/1")[0])',["401"],"A stranger reads a private note."],
 ["Read someone else's note",'print("Call Di" in str(handle("GET", "/notes/2", "key-ana")))',["False"],"Ana can read what Bo wrote."],
 ["Look for it in the list",'print("Call Di" in str(handle("GET", "/notes", "key-ana")))',["False"],"Bo's note leaks out through the list."],
