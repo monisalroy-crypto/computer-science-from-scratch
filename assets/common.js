@@ -284,7 +284,7 @@ window.SAVE={read,write,passed,PASS,quizzes,pack,unpack};
 const here=location.pathname.split("/").pop();
 
 /* remember the last lesson opened, for "Continue" on the home page */
-addEventListener("DOMContentLoaded",()=>{const f=window.PAGE?.file||here;if(window.PAGE?.home||!f||f=="index.html")return;write("cs-last",{file:f})});
+addEventListener("DOMContentLoaded",()=>{const f=window.PAGE?.file||here;if(window.PAGE?.home||!f||f=="index.html"||f.startsWith("about-"))return;write("cs-last",{file:f})});
 
 /* site bar, lesson tag and next links, all from the order in COURSE */
 addEventListener("DOMContentLoaded",()=>{
@@ -300,6 +300,13 @@ addEventListener("DOMContentLoaded",()=>{
  const sn=document.querySelector(".sitenext"),ft=document.getElementById("siteFooter");if(sn)sn.innerHTML=links;
  if(ft)ft.innerHTML=`<div class="in"><h2>${next?"Next: "+esc(next[1]):"You reached the end of the path"}</h2><p>${next?esc(next[2]):"You've covered every lesson. Go back to any page to review, or retake the quizzes."}</p><div class="row">${links}</div></div>`;
 });
+
+/* Pages about the site (about-*.html) aren't lessons: they get a short bar and the same footer, and no place in the count. */
+const ABOUT='<a href="about-corrections.html">Corrections</a><a href="about-learning-goals.html">University learning goals</a>';
+addEventListener("DOMContentLoaded",()=>{const f=window.PAGE?.file||"";if(!f.startsWith("about-"))return;
+ const bar=document.createElement("nav");bar.className="sitebar";bar.setAttribute("aria-label","Site");bar.innerHTML='<div class="in"><a class="home" href="index.html">All lessons<span class="lg"> (home)</span></a><button type="button" class="find" data-find>Search all lessons</button></div>';document.body.prepend(bar);
+ const skip=document.createElement("a");skip.className="skip";skip.href="#main";skip.textContent="Skip to the page";document.body.prepend(skip);
+ const ft=document.getElementById("siteFooter");if(ft)ft.innerHTML=`<div class="in"><h2>About this site</h2><div class="row"><a href="index.html">Back to all lessons</a>${ABOUT}</div></div>`});
 
 /* Search: a button in the site bar, on the home page and in the page shortcuts. The code loads when it's first used. */
 let finding=0;

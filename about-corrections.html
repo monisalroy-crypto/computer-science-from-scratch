@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrections</title>
+<meta name="claude:search" content="A list of the mistakes that were found and corrected in the course Computer science from scratch, with sources, and how the checking was done.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ab{width:100%;border-collapse:collapse;margin:10px 0 28px}
+.ab th,.ab td{text-align:left;vertical-align:top}
+@media(max-width:600px){.ab{font-size:15px}}
+@media(min-width:601px){.ab th,.ab td{padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}.ab.four th:nth-child(1){width:26%}.ab.four th:nth-child(2){width:17%}.ab.corr th:nth-child(1){width:18%}.ab.corr th:nth-child(4){width:20%}}
+.st b{white-space:nowrap}
+.fold{border-top:1px solid var(--line)}
+.fold summary{min-height:56px;display:grid;grid-template-columns:1.2em auto 1fr;align-items:center;gap:0 12px;cursor:pointer;padding:8px 0}
+.fold summary::before{content:"+";font:700 22px var(--display);}
+@media(max-width:600px){.fold summary{grid-template-columns:1.2em 1fr}.fold summary .muted{grid-column:2}}
+.fold[open] summary::before{content:"\2212"}
+.fold h3{margin:0;font-size:22px}
+main p,main li{max-width:70ch}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="world">
+
+<header class="band"><div class="in hero"><div>
+<div class="tag">About this site</div>
+<h1>What was wrong, and what's right</h1>
+<p>A site that teaches should say when it was wrong. Here are the mistakes that were found in the lessons, and what replaced them.</p>
+</div></div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#how">How it was checked</a><a href="#tools">Interactive parts</a><a href="#lessons">Lessons</a></div></nav>
+<main id="main" tabindex="-1">
+<section class="band" id="how"><div class="in">
+<h2>How the checking was done</h2>
+<p><b>The checks were done by Claude, an AI, not by an independent expert.</b> Mistakes may remain, so it's a good idea to check anything important in a second place.</p>
+<p>In December 2026, every lesson was read again, and its main technical claims were checked. Most were compared with published sources, such as official documentation, standards, laws and research papers. Common textbook points were not looked up one by one. Other reviews of the site suggested corrections too, and each suggestion was checked before anything changed.</p>
+<p>181 pieces of text were corrected. Below are 127 of these corrections, in plain words. They are short versions, not exact quotes. Repeats of the same mistake are shown once.</p>
+<p>"No outside source" means that the mistake was in the wording, the arithmetic or the logic, or that the point is a common textbook one.</p>
+<p>Each lesson also has a box under its quiz, "Sources and last check". It says when the lesson was last checked, and lists the sources.</p>
+</div></section>
+<section class="band pale" id="tools"><div class="in">
+<h2>Mistakes in the interactive parts</h2>
+<ul>
+<li><b>The Python on the page</b> gave a different result from real Python in 12 cases that a review found, such as rounding 1.25. They're fixed. Now 411 small programs are compared with real Python before each update. Something this small Python can't do gives a clear message.</li>
+<li><b>A demo flashed too fast.</b> The processor demo in the Operating systems lesson changed color about 11 times a second, which can be dangerous for people with epilepsy. It now changes fewer than 3 times a second.</li>
+<li><b>The health data project</b> let one patient's correction hide another patient's result, and some bad messages stopped its program. Both are fixed, with an extra step that teaches why.</li>
+<li><b>Right answers were refused</b> if a dictionary had its keys in another order. Now the order doesn't matter.</li>
+<li><b>Finished project steps</b> kept their mark after the program had changed. Now they ask for a new check.</li>
+<li><b>Old quiz scores</b> stayed after a question was corrected. Now a changed quiz starts again.</li>
+<li><b>Accessibility:</b> more than 60 things were fixed, such as clearer outlines for keyboard users and stronger colors. Automatic tests pass, but nobody has yet tried the whole site with a real screen reader.</li>
+</ul>
+</div></section>
+<section class="band" id="lessons"><div class="in">
+<h2>Corrections in the lessons</h2>
+<p>Tap a part of the course to see its corrections.</p>
+<details class="fold" id="c-foundations"><summary><h3>Foundations</h3> <span class="muted">8 corrections</span></summary>
+<table class="ab corr stack"><thead><tr><th>Lesson</th><th>It said</th><th>What's right</th><th>Source</th></tr></thead><tbody>
+<tr><td><a href="01-what-is-a-computer.html">What a computer is</a></td><td>A faster processor speeds up every job.</td><td>It doesn&#x27;t help work that waits for memory, storage or the internet.</td><td>No outside source</td></tr>
+<tr><td><a href="01-what-is-a-computer.html">What a computer is</a></td><td>Anything that takes input, processes it and gives output has a computer inside.</td><td>Not everything does. An old light switch works without one.</td><td>No outside source</td></tr>
+<tr><td><a href="counting-and-chance.html">Counting and chance</a></td><td>A chance of 0 means impossible.</td><td>That&#x27;s right as long as you can count the possible results.</td><td>No outside source</td></tr>
+<tr><td><a href="counting-and-chance.html">Counting and chance</a></td><td>&quot;One dice&quot; appeared three times.</td><td>It&#x27;s one die, two dice.</td><td>No outside source</td></tr>
+<tr><td><a href="linear-algebra.html">Linear algebra</a></td><td>A big answer means that two arrows point the same way.</td><td>Longer arrows also make the answer bigger. The sign shows the rough direction.</td><td>No outside source</td></tr>
+<tr><td><a href="graph-theory.html">Graph theory</a></td><td>To see if one walk can cover all the lines, count the lines at each dot.</td><td>Also check that the drawing is all in one piece.</td><td>No outside source</td></tr>
+<tr><td><a href="graph-theory.html">Graph theory</a></td><td>Always taking the cheapest next step usually fails.</td><td>It often fails. For some problems, it&#x27;s proved to work.</td><td>No outside source</td></tr>
+<tr><td><a href="graph-theory.html">Graph theory</a></td><td>The route finder always works.</td><td>It works as long as no road has a negative length.</td><td>No outside source</td></tr>
+</tbody></table></details>
+<details class="fold" id="c-physical"><summary><h3>The physical computer</h3> <span class="muted">5 corrections</span></summary>
+<table class="ab corr stack"><thead><tr><th>Lesson</th><th>It said</th><th>What's right</th><th>Source</th></tr></thead><tbody>
+<tr><td><a href="gates-to-cpu.html">Gates to CPU</a></td><td>The lesson said we couldn&#x27;t check the tick-by-tick signals.</td><td>We checked them. They match Ben Eater&#x27;s published table.</td><td>No outside source</td></tr>
+<tr><td><a href="processors.html">Kinds of processor</a></td><td>Apple&#x27;s translator for old programs was described without its end date.</td><td>macOS 27 is the last version that runs such old programs, apart from some old games.</td><td><a href="https://developer.apple.com/news/?id=w5ngl9k2">Upcoming changes to Rosetta support for Intel-based macOS apps</a></td></tr>
+<tr><td><a href="assembly.html">Assembly language and floating point</a></td><td>Smaller number formats make AI models run faster.</td><td>They often do. It depends on the model and the chip.</td><td>No outside source</td></tr>
+<tr><td><a href="05-media.html">Pixels, sound and compression</a></td><td>The ASCII code gave every English letter a number in 1963.</td><td>Small letters were added in 1967.</td><td><a href="https://ascii-code.com/articles/ASCII-1963">The History of ASCII 1963</a></td></tr>
+<tr><td><a href="05-media.html">Pixels, sound and compression</a></td><td>Emoji take 4 bytes.</td><td>Many do, but some take 3, and joined ones take many more.</td><td>No outside source</td></tr>
+</tbody></table></details>
+<details class="fold" id="c-system"><summary><h3>System software</h3> <span class="muted">6 corrections</span></summary>
+<table class="ab corr stack"><thead><tr><th>Lesson</th><th>It said</th><th>What's right</th><th>Source</th></tr></thead><tbody>
+<tr><td><a href="06-operating-systems.html">Operating systems</a></td><td>The keyboard itself interrupts the processor.</td><td>With a USB keyboard, a small helper chip asks the keyboard for news and then interrupts the processor.</td><td><a href="https://wiki.osdev.org/USB_Human_Interface_Devices">wiki.osdev.org</a></td></tr>
+<tr><td><a href="06-operating-systems.html">Operating systems</a></td><td>The kernel looks up a website&#x27;s numeric address.</td><td>The operating system does it, usually outside the kernel.</td><td><a href="https://man7.org/linux/man-pages/man3/res_ninit.3.html">man7.org</a></td></tr>
+<tr><td><a href="06-operating-systems.html">Operating systems</a></td><td>Firmware is built permanently into a chip.</td><td>It&#x27;s stored in a chip and can be updated.</td><td><a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-147.pdf">nvlpubs.nist.gov</a></td></tr>
+<tr><td><a href="06-operating-systems.html">Operating systems</a></td><td>A core can only run one thing at a time.</td><td>That&#x27;s the simple picture. Many cores can keep two things going.</td><td>No outside source</td></tr>
+<tr><td><a href="linux.html">Linux fundamentals</a></td><td>A message from Linux was copied with the wrong words.</td><td>It now has the words Ubuntu 24.04 really shows.</td><td>No outside source</td></tr>
+<tr><td><a href="threads-and-locks.html">Threads and locks</a></td><td>One British word was left over.</td><td>Changed to American English.</td><td>No outside source</td></tr>
+</tbody></table></details>
+<details class="fold" id="c-thinking"><summary><h3>Programming and algorithms</h3> <span class="muted">7 corrections</span></summary>
+<table class="ab corr stack"><thead><tr><th>Lesson</th><th>It said</th><th>What's right</th><th>Source</th></tr></thead><tbody>
+<tr><td><a href="07-algorithms.html">Algorithms</a></td><td>Most mistakes in binary search programs were in deciding when to stop.</td><td>We found no source for that, so a documented story replaced it: a version proved correct still failed on lists of a billion items.</td><td><a href="https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/">Nearly All Binary Searches and Mergesorts are Broken</a></td></tr>
+<tr><td><a href="07-algorithms.html">Algorithms</a></td><td>No major language uses a single textbook sort.</td><td>Only the languages listed on the page are meant.</td><td>No outside source</td></tr>
+<tr><td><a href="07-algorithms.html">Algorithms</a></td><td>Dijkstra&#x27;s method always finds the shortest route.</td><td>It does as long as no distance is negative.</td><td>No outside source</td></tr>
+<tr><td><a href="08-programming.html">Programming basics</a></td><td>A compiler translates everything ahead of time, always into machine code.</td><td>Many languages mix compiling and interpreting, and the lesson says which way of running Python it means.</td><td><a href="https://docs.python.org/3/library/dis.html">dis: Disassembler for Python bytecode</a></td></tr>
+<tr><td><a href="programming-practice.html">Programming practice</a></td><td>Python&#x27;s assert checks run every time.</td><td>Python can be started in a mode that skips them, so don&#x27;t use them to check what users type.</td><td><a href="https://docs.python.org/3/reference/simple_stmts.html">docs.python.org</a></td></tr>
+<tr><td><a href="programming-practice.html">Programming practice</a></td><td>input() always gives you text.</td><td>It does when someone types an answer. Without one, it gives an error.</td><td><a href="https://docs.python.org/3/library/functions.html">docs.python.org</a></td></tr>
+<tr><td><a href="libraries.html">Libraries, frameworks and packages</a></td><td>The AGPL license covers every use over a network.</td><td>It covers changed versions that people use over a network.</td><td><a href="https://www.gnu.org/licenses/why-affero-gpl">Why the Affero GPL</a></td></tr>
+</tbody></table></details>
+<details class="fold" id="c-connected"><summary><h3>Connected computing</h3> <span class="muted">8 corrections</span></summary>
+<table class="ab corr stack"><thead><tr><th>Lesson</th><th>It said</th><th>What's right</th><th>Source</th></tr></thead><tbody>
+<tr><td><a href="12-networks.html">Networks and the internet</a></td><td>Port 25 is for sending email.</td><td>It&#x27;s for passing email between mail servers. Your own app uses other ports.</td><td><a href="https://www.rfc-editor.org/rfc/rfc8314.html">rfc-editor.org</a></td></tr>
+<tr><td><a href="wireless.html">Wireless, fiber and satellites</a></td><td>Neighboring phone cells take turns with frequencies.</td><td>Older networks did that. In 4G and 5G, neighbors often share the same ones.</td><td><a href="https://arxiv.org/pdf/1609.08476">arxiv.org</a></td></tr>
+<tr><td><a href="wireless.html">Wireless, fiber and satellites</a></td><td>Only one device can speak at a time on a Wi-Fi channel.</td><td>Usually. Newer routers can serve a few at once.</td><td><a href="https://www.techtarget.com/it-infrastructure/answer/Wi-Fi-6-How-does-OFDMA-work">techtarget.com</a></td></tr>
+<tr><td><a href="wireless.html">Wireless, fiber and satellites</a></td><td>The newest Wi-Fi band has the most room.</td><td>How much room it has depends on the country.</td><td><a href="https://www.ofcom.org.uk/spectrum/innovative-use-of-spectrum/consultation-expanding-access-to-the-6-ghz-band-for-commercial-mobile-and-wi-fi-services/">ofcom.org.uk</a></td></tr>
+<tr><td><a href="wireless.html">Wireless, fiber and satellites</a></td><td>A long-range sensor radio reaches 50 km.</td><td>The page now goes by the maker&#x27;s figures: up to 5 km in towns and 15 km or more in open country.</td><td><a href="https://www.semtech.com/uploads/technology/LoRa/lora-and-lorawan.pdf">semtech.com</a></td></tr>
+<tr><td><a href="wireless.html">Wireless, fiber and satellites</a></td><td>A network of low satellites needs thousands of them.</td><td>From dozens for simple calls to thousands for fast internet.</td><td><a href="https://www.iridium.com/network">iridium.com</a></td></tr>
+<tr><td><a href="wireless.html">Wireless, fiber and satellites</a></td><td>A satellite that seems to stand still takes exactly a day for one turn.</td><td>It takes as long as the Earth needs to turn once, a few minutes less than 24 hours.</td><td>No outside source</td></tr>
+<tr><td><a href="email-live.html">Email, messaging and live apps</a></td><td>Email checks prove which address sent a message.</td><td>They only prove the domain, the part after the @.</td><td><a href="https://www.ietf.org/archive/id/draft-ietf-dmarc-dmarcbis-37.html">ietf.org</a></td></tr>
+</tbody></table></details>
+<details class="fold" id="c-data"><summary><h3>Data systems</h3> <span class="muted">6 corrections</span></summary>
+<table class="ab corr stack"><thead><tr><th>Lesson</th><th>It said</th><th>What's right</th><th>Source</th></tr></thead><tbody>
+<tr><td><a href="14-databases.html">Databases</a></td><td>A sentence repeated the name of a lesson.</td><td>The repeat is gone.</td><td>No outside source</td></tr>
+<tr><td><a href="database-design.html">Database design</a></td><td>A foreign key must always match a row in another table.</td><td>It must if it&#x27;s filled in. Add NOT NULL if it may never be empty.</td><td><a href="https://www.postgresql.org/docs/current/ddl-constraints.html">Constraints</a></td></tr>
+<tr><td><a href="databases-at-scale.html">Databases at scale</a></td><td>Databases start with a middle level of strictness because the standard says so.</td><td>The standard starts with the strictest level. Real databases differ.</td><td><a href="https://www.postgresql.org/docs/16/sql-set-transaction.html">SET TRANSACTION</a></td></tr>
+<tr><td><a href="18-data-analysis.html">Data analysis</a></td><td>Errors in data make every later answer wrong.</td><td>They can. They don&#x27;t always.</td><td>No outside source</td></tr>
+<tr><td><a href="statistics.html">Statistics for computing</a></td><td>A small p-value says that luck alone would rarely do this.</td><td>It says that if there were no difference, a gap this big would be rare. It isn&#x27;t the chance that the result was luck.</td><td><a href="https://www.stat.purdue.edu/news/2016/ASA_Pvalue1.html">stat.purdue.edu</a></td></tr>
+<tr><td><a href="data-engineering.html">Data engineering and big data</a></td><td>A report that takes 5.6 hours is too slow for a daily report.</td><td>It&#x27;s a long wait, but a nightly job can take that long.</td><td>No outside source</td></tr>
+</tbody></table></details>
+<details class="fold" id="c-building"><summary><h3>Building software</h3> <span class="muted">9 corrections</span></summary>
+<table class="ab corr stack"><thead><tr><th>Lesson</th><th>It said</th><th>What's right</th><th>Source</th></tr></thead><tbody>
+<tr><td><a href="backend.html">Backend development</a></td><td>The first program can always use port 5000.</td><td>On a Mac that port is often taken, so the lesson shows how to use another.</td><td><a href="https://flask.palletsprojects.com/server">flask.palletsprojects.com</a></td></tr>
+<tr><td><a href="15-cloud.html">Cloud computing</a></td><td>Containers share the operating system.</td><td>They share its core, the kernel.</td><td>No outside source</td></tr>
+<tr><td><a href="containers.html">Virtual machines and containers</a></td><td>Each line of a container recipe makes a layer.</td><td>Each line that changes files does.</td><td><a href="https://docs.docker.com/learn/content/how-image-layers-and-the-build-cache-work/">How image layers and the build cache work</a></td></tr>
+<tr><td><a href="containers.html">Virtual machines and containers</a></td><td>A typing mistake in the quiz.</td><td>Fixed.</td><td>No outside source</td></tr>
+<tr><td><a href="distributed-systems.html">Distributed systems</a></td><td>A majority vote is enough to keep every agreed change.</td><td>One more rule is needed: nobody votes for a server whose list is older than their own.</td><td><a href="https://web.stanford.edu/~ouster/cgi-bin/cs190-winter21/lecture.php?topic=raft">The Raft Consensus Algorithm</a></td></tr>
+<tr><td><a href="system-design.html">System design</a></td><td>The waiting times fit a server that needs exactly the same time for every request.</td><td>They fit one where that time varies at random, and the lesson says so.</td><td><a href="https://en.wikipedia.org/wiki/M/D/1_queue">en.wikipedia.org</a></td></tr>
+<tr><td><a href="system-design.html">System design</a></td><td>The time shown was called the wait.</td><td>It&#x27;s the whole time, waiting and work together.</td><td>No outside source</td></tr>
+<tr><td><a href="system-design.html">System design</a></td><td>To find how reliable a chain of parts is, multiply.</td><td>That works if the parts fail independently of each other.</td><td>No outside source</td></tr>
+<tr><td><a href="working-in-tech.html">Working in a tech company</a></td><td>The story&#x27;s outage lasted 11 minutes.</td><td>By the story&#x27;s own clock, it was 16.</td><td>No outside source</td></tr>
+</tbody></table></details>
+<details class="fold" id="c-trust"><summary><h3>Trust and security</h3> <span class="muted">10 corrections</span></summary>
+<table class="ab corr stack"><thead><tr><th>Lesson</th><th>It said</th><th>What's right</th><th>Source</th></tr></thead><tbody>
+<tr><td><a href="16-security.html">Security</a></td><td>Two made-up scam addresses used names that somebody could really own.</td><td>They now end in .example, which nobody can register.</td><td><a href="https://www.rfc-editor.org/rfc/rfc2606">rfc-editor.org</a></td></tr>
+<tr><td><a href="16-security.html">Security</a></td><td>The US guide to handling attacks describes four phases.</td><td>It did for years. A new edition replaced that one in 2025.</td><td><a href="https://csrc.nist.gov/News/2025/nist-revises-sp-800-61">NIST Revises SP 800-61</a></td></tr>
+<tr><td><a href="cryptography.html">Cryptography</a></td><td>Short-lived certificates limit the harm from a stolen key.</td><td>They do, but a stolen key must still be replaced and its certificate canceled at once.</td><td><a href="https://knowledge.digicert.com/solution/triggers-timelines-for-revocation-of-tls-certificates">Triggers and timelines for revocation of TLS certificates</a></td></tr>
+<tr><td><a href="who-can-do-what.html">Who can do what</a></td><td>With a single sign-in, one click ends all access.</td><td>New sign-ins stop, but apps that are already open can keep working until those sessions are ended too.</td><td><a href="https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access">Revoke user access in Microsoft Entra ID</a></td></tr>
+<tr><td><a href="who-can-do-what.html">Who can do what</a></td><td>One British word was left over.</td><td>Changed to American English.</td><td>No outside source</td></tr>
+<tr><td><a href="defending.html">Defending an organization</a></td><td>If a computer is infected, pull its network cable.</td><td>Switch off Wi-Fi too. Many laptops have no cable.</td><td><a href="https://www.cisa.gov/stopransomware/ive-been-hit-ransomware">I&#x27;ve Been Hit By Ransomware!</a></td></tr>
+<tr><td><a href="defending.html">Defending an organization</a></td><td>Always leave an infected computer on.</td><td>Switch it off only if there&#x27;s no way to disconnect it.</td><td>No outside source</td></tr>
+<tr><td><a href="privacy.html">Privacy and data protection</a></td><td>The list of specially protected data was incomplete.</td><td>Genes, sexual orientation and deep beliefs were added.</td><td><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/lawful-basis/special-category-data/what-is-special-category-data">ico.org.uk</a></td></tr>
+<tr><td><a href="privacy.html">Privacy and data protection</a></td><td>A company must answer a request about your data within one month.</td><td>For complicated requests, it can take up to two months longer.</td><td><a href="https://ico.org.uk/for-the-public/getting-copies-of-your-information-subject-access-request/what-to-expect-after-making-a-subject-access-request/">ico.org.uk</a></td></tr>
+<tr><td><a href="privacy.html">Privacy and data protection</a></td><td>Only the UK and European rules on data leaks were described.</td><td>The rules in the United States were added.</td><td><a href="https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html">Breach Notification Rule</a></td></tr>
+</tbody></table></details>
+<details class="fold" id="c-smart"><summary><h3>Intelligent computing</h3> <span class="muted">3 corrections</span></summary>
+<table class="ab corr stack"><thead><tr><th>Lesson</th><th>It said</th><th>What's right</th><th>Source</th></tr></thead><tbody>
+<tr><td><a href="19-ai-ml.html">AI and machine learning</a></td><td>A sentence about game search was broken.</td><td>It has been rewritten.</td><td>No outside source</td></tr>
+<tr><td><a href="training-models.html">Training and testing models</a></td><td>A model is only useful if it beats the simplest guess.</td><td>It should beat it on the measure that matters to you.</td><td>No outside source</td></tr>
+<tr><td><a href="language-models.html">How chatbots work</a></td><td>In a language model, every word looks at all the others.</td><td>A chatbot&#x27;s model only looks back at earlier words.</td><td>No outside source</td></tr>
+</tbody></table></details>
+<details class="fold" id="c-advanced"><summary><h3>Advanced computer science</h3> <span class="muted">16 corrections</span></summary>
+<table class="ab corr stack"><thead><tr><th>Lesson</th><th>It said</th><th>What's right</th><th>Source</th></tr></thead><tbody>
+<tr><td><a href="20-big-ideas.html">Big ideas and history</a></td><td>Turing predicted that his question would become practical.</td><td>What he predicted: in about 50 years, a questioner would have no more than a 70% chance of picking correctly after five minutes.</td><td><a href="https://plato.stanford.edu/entries/turing-test/">The Turing Test</a></td></tr>
+<tr><td><a href="20-big-ideas.html">Big ideas and history</a></td><td>The page&#x27;s proof about programs that never stop is Turing&#x27;s own, from 1936.</td><td>It&#x27;s the modern form of an argument he made in 1936.</td><td><a href="https://arxiv.org/html/2407.00680v3">arxiv.org</a></td></tr>
+<tr><td><a href="how-languages-work.html">How programming languages work</a></td><td>A sample program used two spellings of one name, so it stopped with the wrong error.</td><td>Both spellings now match.</td><td>No outside source</td></tr>
+<tr><td><a href="hard-problems.html">Hard problems</a></td><td>For some very hard problems, even checking an answer takes too long.</td><td>What&#x27;s proved is that no fast way to solve them exists.</td><td><a href="https://en.wikipedia.org/wiki/EXPTIME">en.wikipedia.org</a></td></tr>
+<tr><td><a href="hard-problems.html">Hard problems</a></td><td>An amount of work that grows like n times n counts as fast enough.</td><td>That&#x27;s true in theory. In practice, it can be far too slow for a billion items.</td><td>No outside source</td></tr>
+<tr><td><a href="information-theory.html">Information theory</a></td><td>A ZIP file of a ZIP file doesn&#x27;t get smaller.</td><td>It hardly ever does. We measured the sizes and corrected three figures.</td><td>No outside source</td></tr>
+<tr><td><a href="information-theory.html">Information theory</a></td><td>Huffman&#x27;s method compresses any text perfectly.</td><td>It&#x27;s the best if each letter gets its own fixed code. Methods that also use repeated words can do better.</td><td>No outside source</td></tr>
+<tr><td><a href="information-theory.html">Information theory</a></td><td>In a ZIP file, all repetition is gone.</td><td>Most of it is.</td><td>No outside source</td></tr>
+<tr><td><a href="graphics.html">Computer graphics</a></td><td>A formula for light was missing a condition.</td><td>It works if both arrows have length 1.</td><td>No outside source</td></tr>
+<tr><td><a href="games.html">Game development</a></td><td>In the jumping game, two formulas had the wrong signs.</td><td>The figure now goes up when you jump.</td><td>No outside source</td></tr>
+<tr><td><a href="signals.html">Signal processing</a></td><td>One wild value has no effect on the median.</td><td>It has hardly any effect.</td><td>No outside source</td></tr>
+<tr><td><a href="supercomputers.html">Supercomputers</a></td><td>With 4 computers, 0.2% of the points are shared.</td><td>It&#x27;s 0.4%. The page now works it out.</td><td>No outside source</td></tr>
+<tr><td><a href="quantum.html">Quantum computing</a></td><td>Breaking today&#x27;s encryption needs just under a million qubits.</td><td>A 2026 paper says under 100,000, if newer methods work as planned.</td><td><a href="https://arxiv.org/pdf/2602.11457">The Pinnacle Architecture</a></td></tr>
+<tr><td><a href="quantum.html">Quantum computing</a></td><td>To find one marked box among 16, you&#x27;d open 8 on average.</td><td>It&#x27;s exactly 8.5.</td><td>No outside source</td></tr>
+<tr><td><a href="quantum.html">Quantum computing</a></td><td>Entangled qubits always match.</td><td>The pair in this lesson does, when both are measured the same way. Other pairs behave differently.</td><td>No outside source</td></tr>
+<tr><td><a href="quantum.html">Quantum computing</a></td><td>A quantum computer would break today&#x27;s encryption.</td><td>It would break the kind with a public and a private key. Encryption with one shared key is expected to hold.</td><td><a href="https://csrc.nist.gov/projects/post-quantum-cryptography/faqs">Post-Quantum Cryptography FAQs</a></td></tr>
+</tbody></table></details>
+<details class="fold" id="c-world"><summary><h3>Technology in the real world</h3> <span class="muted">21 corrections</span></summary>
+<table class="ab corr stack"><thead><tr><th>Lesson</th><th>It said</th><th>What's right</th><th>Source</th></tr></thead><tbody>
+<tr><td><a href="tap-pay.html">What happens when you tap Pay</a></td><td>An amount was in British pence.</td><td>Changed to cents.</td><td>No outside source</td></tr>
+<tr><td><a href="tech-at-work.html">Technology at work</a></td><td>One British word was left over.</td><td>Changed to American English.</td><td>No outside source</td></tr>
+<tr><td><a href="robots.html">Robots and drones</a></td><td>A motor needs a hundred times more current than a chip can give.</td><td>Often 10 to 100 times as much.</td><td>No outside source</td></tr>
+<tr><td><a href="health.html">Computers in health care</a></td><td>A standard for hospital messages has been used since 1989.</td><td>Sources disagree on the year, so it says the late 1980s.</td><td><a href="https://ringholm.com/docs/the_early_history_of_health_level_7_HL7.htm">ringholm.com</a></td></tr>
+<tr><td><a href="health.html">Computers in health care</a></td><td>All software that treats or diagnoses has to be approved.</td><td>How strictly it&#x27;s checked depends on what it&#x27;s for and how much harm it could do.</td><td><a href="https://www.fda.gov/medical-devices/digital-health/mobile-medical-applications">Device Software Functions Including Mobile Medical Applications</a></td></tr>
+<tr><td><a href="health.html">Computers in health care</a></td><td>Every medical machine must have a second, independent safeguard.</td><td>We couldn&#x27;t back that up as a rule. Where a mistake could badly hurt someone, safety shouldn&#x27;t depend on one program alone.</td><td>No outside source</td></tr>
+<tr><td><a href="health.html">Computers in health care</a></td><td>Your cells hold about 3 billion DNA letters.</td><td>That&#x27;s one copy. Most cells hold two.</td><td><a href="https://www.thetech.org/ask-a-geneticist/articles/2017/two-genomes-cell/">Why do some places say the human genome is 6 billion bases?</a></td></tr>
+<tr><td><a href="health.html">Computers in health care</a></td><td>A test code was described as sugar in the blood.</td><td>More exactly, it&#x27;s the weight of sugar in a given amount of the liquid part of the blood.</td><td><a href="https://www.findacode.com/loinc/2345-7--glucose-massvolume-in-serum-or-plasma.html">findacode.com</a></td></tr>
+<tr><td><a href="health.html">Computers in health care</a></td><td>A sample of a modern hospital message wasn&#x27;t valid.</td><td>It&#x27;s now valid, and marked as showing only the main fields.</td><td><a href="https://www.hl7.org/fhir/R4/observation-example-f001-glucose.json.html">Observation example: glucose</a></td></tr>
+<tr><td><a href="health.html">Computers in health care</a></td><td>A scan never travels without its label.</td><td>&quot;Never&quot; promised too much. The label travels with the scan.</td><td>No outside source</td></tr>
+<tr><td><a href="health.html">Computers in health care</a></td><td>A sugar level of 70 to 99 is normal.</td><td>That&#x27;s for somebody who hasn&#x27;t eaten for some hours.</td><td><a href="https://www.cdc.gov/diabetes/diabetes-testing/index.html">Diabetes Testing</a></td></tr>
+<tr><td><a href="money.html">Computers in money</a></td><td>Computers can&#x27;t store $0.10 exactly.</td><td>The usual number format can&#x27;t. Special decimal types can.</td><td>No outside source</td></tr>
+<tr><td><a href="money.html">Computers in money</a></td><td>Nobody can stop a smart contract.</td><td>That&#x27;s so unless its author built in a pause button or a way to replace it. Many do.</td><td><a href="https://docs.openzeppelin.com/contracts/4.x/api/security">Security</a></td></tr>
+<tr><td><a href="money.html">Computers in money</a></td><td>Guaranteed profit doesn&#x27;t exist.</td><td>A savings account can promise a little interest. A guaranteed high profit is what doesn&#x27;t exist.</td><td><a href="https://www.investor.gov/protect-your-investments/fraud/protect-your-money">Protect Your Money: How to Avoid Investment Scams</a></td></tr>
+<tr><td><a href="money.html">Computers in money</a></td><td>Nobody can bring a cryptocurrency payment back.</td><td>Nobody can cancel it, but the person who got it can send it back.</td><td>No outside source</td></tr>
+<tr><td><a href="money.html">Computers in money</a></td><td>Nobody honest ever asks for your PIN.</td><td>Nobody honest calls or writes to ask for it.</td><td>No outside source</td></tr>
+<tr><td><a href="money.html">Computers in money</a></td><td>Two British expressions were left over.</td><td>Changed to American English.</td><td>No outside source</td></tr>
+<tr><td><a href="21-society.html">Computers and society</a></td><td>A hiring program learned from ten years of mostly male hires.</td><td>It learned from resumes sent to the company over ten years, most of them from men.</td><td><a href="https://www.euronews.com/business/2018/10/10/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women">Amazon scraps secret AI recruiting tool that showed bias against women</a></td></tr>
+<tr><td><a href="21-society.html">Computers and society</a></td><td>The energy figures were linked to the wrong report.</td><td>The link goes to the report they come from.</td><td>No outside source</td></tr>
+<tr><td><a href="21-society.html">Computers and society</a></td><td>The GPL license makes you share your changes.</td><td>You only have to share them if you pass on the changed version.</td><td><a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0-faq">gnu.org</a></td></tr>
+<tr><td><a href="21-society.html">Computers and society</a></td><td>Two goals for a fair loan program were said to clash. Those two can go together.</td><td>The lesson names the two goals that really do clash.</td><td><a href="https://arxiv.org/pdf/1610.07524">Fair prediction with disparate impact</a></td></tr>
+</tbody></table></details>
+<details class="fold" id="c-projects"><summary><h3>Hands-on projects</h3> <span class="muted">13 corrections</span></summary>
+<table class="ab corr stack"><thead><tr><th>Lesson</th><th>It said</th><th>What's right</th><th>Source</th></tr></thead><tbody>
+<tr><td><a href="project-expenses.html">Project: an expense tracker</a></td><td>The project&#x27;s check for amounts let through signs such as ², and the program then crashed.</td><td>It uses a stricter check.</td><td><a href="https://docs.python.org/3/library/stdtypes.html">docs.python.org</a></td></tr>
+<tr><td><a href="project-database.html">Project: a tool library database</a></td><td>The page didn&#x27;t say that real databases differ here.</td><td>SQLite only checks links between tables if you switch that on, and PostgreSQL numbers rows only if you ask.</td><td><a href="https://www2.sqlite.org/foreignkeys.html">SQLite Foreign Key Support</a></td></tr>
+<tr><td><a href="project-api.html">Project: build and protect an API</a></td><td>The project&#x27;s check for numbers let through signs such as ², and the program then crashed.</td><td>It uses a stricter check.</td><td><a href="https://docs.python.org/3/library/stdtypes.html">docs.python.org</a></td></tr>
+<tr><td><a href="project-api.html">Project: build and protect an API</a></td><td>A new note&#x27;s number is one more than the highest so far.</td><td>It&#x27;s one more than the highest one still in the list.</td><td>No outside source</td></tr>
+<tr><td><a href="project-api.html">Project: build and protect an API</a></td><td>The limit on requests slows down password guessing.</td><td>In this project, it only counts people who are logged in. Guessing would need a second limit.</td><td>No outside source</td></tr>
+<tr><td><a href="project-api.html">Project: build and protect an API</a></td><td>One status code was linked to the wrong document.</td><td>The right one was added.</td><td>No outside source</td></tr>
+<tr><td><a href="project-model.html">Project: train and test a model</a></td><td>When features aren&#x27;t scaled, weight wins every time.</td><td>It drowns out the rest, but not every time.</td><td>No outside source</td></tr>
+<tr><td><a href="project-model.html">Project: train and test a model</a></td><td>A model that only matches the simplest guess has learned nothing useful.</td><td>It&#x27;s no more accurate than that guess. It could still do better on another measure.</td><td>No outside source</td></tr>
+<tr><td><a href="project-distributed.html">Project: an app that survives failures</a></td><td>A warning was missing about saving again after a failure.</td><td>Use a new, higher version number for each new value. Otherwise two copies can disagree unnoticed.</td><td><a href="https://web.mit.edu/6.033/2005/wwwdocs/quorum_note.html">Quorum Consensus</a></td></tr>
+<tr><td><a href="project-distributed.html">Project: an app that survives failures</a></td><td>Refusing service when the connection is lost is right for banks.</td><td>Many cash machines still pay out small amounts, and the bank settles up later.</td><td><a href="https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed">CAP Twelve Years Later</a></td></tr>
+<tr><td><a href="project-distributed.html">Project: an app that survives failures</a></td><td>With numbered requests, trying again is always safe.</td><td>It&#x27;s safe for as long as the server remembers the numbers.</td><td><a href="https://docs.stripe.com/api/idempotent_requests">Idempotent requests</a></td></tr>
+<tr><td><a href="project-distributed.html">Project: an app that survives failures</a></td><td>The page didn&#x27;t say plainly what the project is.</td><td>It&#x27;s a simulation of two ideas, not a complete method for surviving failures.</td><td>No outside source</td></tr>
+<tr><td><a href="project-health-data.html">Project: exchange health data safely</a></td><td>Every message gets an answer, even a bad one.</td><td>Some bad ones crashed the project&#x27;s program. The project now has an extra step that refuses them.</td><td>No outside source</td></tr>
+</tbody></table></details>
+<details class="fold" id="c-optional"><summary><h3>Optional: going deeper</h3> <span class="muted">15 corrections</span></summary>
+<table class="ab corr stack"><thead><tr><th>Lesson</th><th>It said</th><th>What's right</th><th>Source</th></tr></thead><tbody>
+<tr><td><a href="calculus.html">Calculus</a></td><td>You recognize the lowest point because the curve is flat there.</td><td>A hilltop is flat too, so flat alone proves nothing.</td><td>No outside source</td></tr>
+<tr><td><a href="calculus.html">Calculus</a></td><td>Newton&#x27;s method needs far fewer steps.</td><td>It often does near the bottom. Far from it, it can go wrong.</td><td>No outside source</td></tr>
+<tr><td><a href="eigenvectors.html">Eigenvectors and SVD</a></td><td>A step was missing in how to get singular values.</td><td>Take square roots at the end.</td><td><a href="https://www.netlib.org/utk/people/JackDongarra/etemplates/node196.html">Which Singular Values and Vectors Are Desired?</a></td></tr>
+<tr><td><a href="eigenvectors.html">Eigenvectors and SVD</a></td><td>The rule for an eigenvector left something out.</td><td>The arrow must have a length. The arrow of length zero doesn&#x27;t count.</td><td><a href="https://textbooks.math.gatech.edu/ila/eigenvectors.html">Eigenvalues and Eigenvectors</a></td></tr>
+<tr><td><a href="more-graph-algorithms.html">More graph algorithms</a></td><td>The cheapest route visits each place at most once.</td><td>That&#x27;s right if there&#x27;s no loop that keeps getting cheaper.</td><td><a href="https://live.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/2430d7903a5529451d80c17f89a41fe8_MIT6_006S20_lec12.pdf">Introduction to Algorithms, lecture 12</a></td></tr>
+<tr><td><a href="more-graph-algorithms.html">More graph algorithms</a></td><td>With such a loop, there&#x27;s no cheapest route at all.</td><td>There&#x27;s none to the places you can reach through that loop. Others still have one.</td><td>No outside source</td></tr>
+<tr><td><a href="more-graph-algorithms.html">More graph algorithms</a></td><td>The check always finds a loop that keeps getting cheaper.</td><td>It only finds loops that you can reach from the start.</td><td>No outside source</td></tr>
+<tr><td><a href="types-compilers-memory.html">Types, compilers and memory</a></td><td>A trip to the disk is called a page fault.</td><td>The page fault is the missing page. The trip to fetch it is what&#x27;s slow.</td><td>No outside source</td></tr>
+<tr><td><a href="careful-machine-learning.html">Careful machine learning</a></td><td>Two models scored 90% and 91% on 50 examples, which is impossible.</td><td>It&#x27;s 90% and 92%.</td><td>No outside source</td></tr>
+<tr><td><a href="careful-machine-learning.html">Careful machine learning</a></td><td>Drawing new samples from your data was compared to shuffling cards.</td><td>It&#x27;s like drawing a card, noting it and putting it back.</td><td>No outside source</td></tr>
+<tr><td><a href="careful-machine-learning.html">Careful machine learning</a></td><td>When a model is held back, all its numbers get smaller.</td><td>Together they do. A single one can grow.</td><td>No outside source</td></tr>
+<tr><td><a href="careful-machine-learning.html">Careful machine learning</a></td><td>After one adjustment, a model&#x27;s confidence is honest.</td><td>It&#x27;s usually more honest. If new data differs from the data used for the adjustment, the model can be too sure of itself again.</td><td><a href="https://arxiv.org/pdf/1906.02530">Can You Trust Your Model&#x27;s Uncertainty?</a></td></tr>
+<tr><td><a href="database-theory.html">Database theory</a></td><td>The list of basic table operations left one out.</td><td>The product was added.</td><td>No outside source</td></tr>
+<tr><td><a href="database-theory.html">Database theory</a></td><td>Two normal forms were worded so that the lesson&#x27;s own example broke them.</td><td>Both are now worded exactly.</td><td>No outside source</td></tr>
+<tr><td><a href="database-theory.html">Database theory</a></td><td>A key is the smallest set of columns that decides a row.</td><td>It&#x27;s a set with none that you could leave out. A table can have several.</td><td>No outside source</td></tr>
+</tbody></table></details>
+</div></section>
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>window.PAGE={file:"about-corrections.html"};</script>
+<script src="assets/home.js"></script>
+</body>
+</html>
