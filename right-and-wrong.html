@@ -26,7 +26,7 @@
 <p>An app could do it. The law allows it. Should you build it?</p>
 <p>That third question is about <a class="term" href="#words" data-g="ethics">ethics</a>. Nobody can look up the answer for you, but there are good ways to think about it, and people have worked on them for more than two thousand years. This lesson shows you the main ones, and a method to use on Monday morning.</p>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#facts">Facts and values</a><a href="#who">Who is affected?</a><a href="#lenses">Five lenses</a><a href="#clash">When lenses disagree</a><a href="#method">A method</a><a href="#tricks">Arguments that trick you</a><a href="#culture">Culture</a><a href="#act">When something's wrong</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#facts">Facts and values</a><a href="#who">Who is affected?</a><a href="#lenses">Five lenses</a><a href="#clash">When lenses disagree</a><a href="#method">A method</a><a href="#tricks">Arguments that trick you</a><a href="#culture">Culture</a><a href="#act">When something's wrong</a><a href="#codes">What a code says</a><a href="#quiz-sec">Quiz</a></div></nav>
 <main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
@@ -176,8 +176,21 @@
 <p>These questions come up in many lessons: unfair data in <a href="21-society.html">Computers and society</a>, asking for less in <a href="privacy.html">Privacy and data protection</a>, tricks in the design of screens in <a href="designing-for-people.html">Designing for people</a>, letting a model decide in <a href="building-with-ai.html">Building with AI</a>, and speaking up in <a href="working-in-tech.html">Working in a tech company</a>.</p>
 </div></section>
 
+<section class="band pale" id="codes"><div class="in">
+<h2>What does a code of ethics say?</h2>
+<div class="two">
+<div>
+<p>Doctors have had an oath for more than 2,000 years. Computing is young, but it has codes too. The best known is from the ACM. Its first part has seven general points, here in plain words:</p>
+<ol><li>Work for the good of people.</li><li>Avoid harm.</li><li>Be honest, and say what you don't know.</li><li>Be fair, and don't discriminate.</li><li>Respect other people's work.</li><li>Respect privacy.</li><li>Keep confidential things confidential.</li></ol>
+<p>Further points say, for example: take on only work that you're able to do, and get the public's interest into every decision.</p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Which point is touched most?</b></p><p class="stepno" id="coN"></p><p id="coQ" style="font-weight:700;font-size:19px"></p><div class="row" id="coO" role="group" aria-label="Answers"></div><p class="msg" id="coM" aria-live="polite" style="margin-top:14px"></p><div class="row"><button type="button" class="primary" id="coX" hidden>Next one</button></div></div>
+</div>
+<p style="margin-top:16px">A code isn't a law. In most places, nobody needs a license to program. But a professional group can expel a member, a company can make the code part of its contracts, and you can point to it when you say no: "I can't sign this. Our code says that I have to report known risks."</p>
+</div></section>
 
-<section class="band pale" id="quiz-sec"><div class="in">
+
+<section class="band" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
@@ -214,7 +227,8 @@ quiz:[
 ["\"Either we track everyone, or the company fails.\" What's wrong here?",["It attacks the person","It's a false choice","It's a straw man","Nothing"],1,"There may be many other options, such as asking first or tracking less."],
 ["\"You want to test for one more week? So you never want to release anything!\" What's wrong here?",["It's a straw man","Everybody does it","It's a value","It's a fact"],0,"It twists a small request into a silly one, then attacks that."],
 ["A form insists on a first name and a last name. What's the problem?",["It's too short","It uses too much memory","Some people have only one name","Names are secret"],2,"The builder's habit was treated as a fact about everyone."],
-["You think a safety test was faked. What comes first?",["Post it online","Check your facts and write down what you saw","Delete the results","Say nothing"],1,"Start calmly and with facts. Then speak up, one step at a time."]
+["You think a safety test was faked. What comes first?",["Post it online","Check your facts and write down what you saw","Delete the results","Say nothing"],1,"Start calmly and with facts. Then speak up, one step at a time."],
+["What can a code of ethics do for you when your boss asks for something wrong?",["Decide for you","Give you a shared standard to point to","Replace the law","Protect you from every bad result"],1,"You're no longer alone with your opinion. You still have to think and act."]
 ]};
 </script>
 <script src="assets/site.js"></script>
@@ -248,6 +262,12 @@ const ME=["Name the problem","Get the facts","List who's affected","Find more op
 stepper("meS",[{t:"<b>1. Name the problem.</b> The message makes children read, which is good. It works by making them afraid to lose something. Is that all right?"},{t:"<b>2. Get the facts.</b> How old are the children? Do they read more, or only open the app? What happens when a streak breaks? Write down what you don't know."},{t:"<b>3. List who's affected.</b> The children. Parents, at bedtime. Brothers and sisters. Teachers. The company, which needs people to come back."},{t:"<b>4. Find more options.</b> Not only \"send\" or \"don't send\". Drop the streak. Allow days off. Say \"Your book is waiting\". Let parents switch it on."},{t:"<b>5. Use the lenses.</b> Results: more reading, more worry. Duties: children can't agree to this the way adults can. Fairness: a child who shares a phone loses the streak through no fault of their own. Character: would a kind teacher say it? Care: what do children tell you?"},{t:"<b>6. Choose, and test it.</b> The choice: a friendly reminder, days off that don't count, off unless a parent turns it on. The test: would you be comfortable if a newspaper explained your choice, and your reasons, to every parent?"},{t:"<b>7. Look back.</b> Decide now when you'll check. After three months: do children still read? Do parents complain? Change it if you were wrong."}],(k,i)=>{$("meL").innerHTML=ME.map((m,j)=>`<div><b>${j+1}. ${m}</b><span class="muted">${j<i?"Done":j==i?"You're here":"Still to do"}</span></div>`).join("")});
 
 run("tr",[["\"Don't listen to Kim about privacy. Kim can't even fix the printer.\"",0,"Kim's printer skills have nothing to do with whether Kim is right about privacy."],["\"Every other app collects contacts, so we can, too.\"",2,"Many people can be wrong together. Being common doesn't make it right."],["\"Either we launch today without tests, or we never launch.\"",1,"You could launch next week, or launch a small part today."],["\"You want a cookie banner that's fair? So you want us to earn nothing at all!\"",3,"Nobody said that. The real request was much smaller."],["\"If we let users delete one post, soon they'll delete everything, and the site will be empty.\"",4,"Each step would need a reason. Without one, it's only a scary story."],["\"The person who reported the bug is just angry about their salary.\"",0,"Maybe so. The bug is either there or not. Look at the bug."]],["Attack the person","False choice","Everybody does it","Straw man","Slippery slope"],"Argument");
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+
+cases("co",[["You're asked to say that the app was tested with 1,000 people. It was 12.",["Honesty","Privacy","Confidential things"],0,"And if people rely on it, harm isn't far away."],["A client wants software for a pacemaker. Your team has only ever built websites.",["Respect for others' work","Take on only what you're able to do","Fairness"],1,"You may learn it, or bring in experts. Just starting would be dangerous."],["A colleague's idea appears in your talk without their name.",["Avoid harm","Respect for others' work","Privacy"],1,"One sentence with their name would do."],["A friend asks what their ex-partner has ordered. You could look it up at work.",["Privacy","Honesty","Fairness"],0,"Being able to look doesn't mean that you may. In many places it's also against the law."],["You know that the brakes sometimes react late. The launch is on Monday.",["Confidential things","Avoid harm, and report the risk","Respect for others' work"],1,"Here the safety of people comes before the company's secret and before the date."]],"Case","Often several points are touched at once, and sometimes they pull in different directions. That's when the method above helps.");
 SITE.boot(()=>{who();lens();clash()});
 }
 </script>

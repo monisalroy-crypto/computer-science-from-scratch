@@ -14,6 +14,7 @@
 .opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
 .tk{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card)}.tk b.id{font-family:var(--mono);font-size:14px}.tk ul{margin:8px 0 0;padding-left:20px}
 .where{display:grid;gap:6px;margin-top:14px}.where div{border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;gap:10px}.where .here{background:var(--g);font-weight:700}
+.dcs label{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.dcs input{width:22px;height:22px;flex:none}
 </style>
 <link rel="stylesheet" href="assets/theme.css">
 <script src="assets/common.js"></script>
@@ -27,7 +28,7 @@
 <p>On your first day, somebody says: "It's fine in staging, but the PO wants it behind a flag until the change is approved for prod." Everyone nods.</p>
 <p>This lesson explains that sentence. It's about what surrounds the code: the copies of the system, the route a change takes, the people, and the weekly routine. You don't need any experience to follow it, and it helps in any job near software, including tester, analyst, designer, support and project work.</p>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#first">Your first weeks</a><a href="#env">The environments</a><a href="#trip">One change, start to finish</a><a href="#who">Who do you ask?</a><a href="#say">Say it clearly</a><a href="#same">It worked in staging</a><a href="#approve">Who says yes?</a><a href="#ship">Four ways to release</a><a href="#bad">A release goes wrong</a><a href="#week">A normal two weeks</a><a href="#talk">Office words, translated</a><a href="#rules">Six habits</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#first">Your first weeks</a><a href="#env">The environments</a><a href="#trip">One change, start to finish</a><a href="#who">Who do you ask?</a><a href="#say">Say it clearly</a><a href="#docs">Write instructions</a><a href="#same">It worked in staging</a><a href="#approve">Who says yes?</a><a href="#ship">Four ways to release</a><a href="#bad">A release goes wrong</a><a href="#week">A normal two weeks</a><a href="#talk">Office words, translated</a><a href="#rules">Six habits</a><a href="#quiz-sec">Quiz</a></div></nav>
 <main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
@@ -109,8 +110,26 @@
 </div>
 </div></section>
 
-<section class="band" id="same"><div class="in">
+<section class="band" id="docs"><div class="in">
 <span class="lv">Intermediate: how it works</span>
+<h2>Write instructions that work</h2>
+<div class="two">
+<div>
+<p>Sooner or later, somebody asks you to "write that down for the others". Technical writing isn't about long words. It's about a reader who has a job to do and little time. Here's a guide for new colleagues. Switch each improvement on.</p>
+<div id="dcC"></div>
+<p class="msg" id="dcM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel" id="dcD"></div>
+</div>
+<div class="cards">
+<div class="card"><h3>A guide</h3><p>"How do I do this?" Numbered steps, one action in each, and what you should see afterward.</p></div>
+<div class="card"><h3>A reference</h3><p>"What exactly does this setting do?" Complete, sorted and short. Nobody reads it from the start.</p></div>
+<div class="card"><h3>An explanation</h3><p>"Why is it built like this?" The reasons, and the ways you decided against.</p></div>
+</div>
+<p style="margin-top:16px">Test it like software: give it to somebody who has never done it, stay quiet and watch. Put the date and a name on it, because an old guide can be worse than none.</p>
+</div></section>
+
+<section class="band pale" id="same"><div class="in">
 <h2>"But it worked in staging!"</h2>
 <div class="two">
 <div>
@@ -123,7 +142,7 @@
 </div>
 </div></section>
 
-<section class="band pale" id="approve"><div class="in">
+<section class="band" id="approve"><div class="in">
 <h2>Who says yes?</h2>
 <div class="two">
 <div>
@@ -143,7 +162,7 @@
 <p style="margin-top:16px">Tools can enforce this. A release to production can pause until a named person approves it. In strictly regulated industries, the person who writes a change often isn't allowed to be the one who approves it.</p>
 </div></section>
 
-<section class="band" id="ship"><div class="in">
+<section class="band pale" id="ship"><div class="in">
 <h2>Four ways to release</h2>
 <div class="two">
 <div>
@@ -156,7 +175,7 @@
 </div>
 </div></section>
 
-<section class="band pale" id="bad"><div class="in">
+<section class="band" id="bad"><div class="in">
 <span class="lv">Advanced: how it's built</span>
 <h2>A release goes wrong: what would you do?</h2>
 <div class="two">
@@ -177,7 +196,7 @@
 </div>
 </div></section>
 
-<section class="band" id="week"><div class="in">
+<section class="band pale" id="week"><div class="in">
 <h2>A normal two weeks</h2>
 <table class="stack"><thead><tr><th>Meeting</th><th>What it's for</th><th>What you do as the new person</th></tr></thead><tbody>
 <tr><td>Planning</td><td>The team picks the work for the next <a class="term" href="#words" data-g="sprint">sprint</a></td><td>Ask what "finished" means for each task</td></tr>
@@ -190,14 +209,14 @@
 <p style="margin-top:16px">Not every team works in sprints. Support and operations teams often take the next most urgent ticket from a board instead.</p>
 </div></section>
 
-<section class="band pale" id="talk"><div class="in">
+<section class="band" id="talk"><div class="in">
 <h2>Office words, translated</h2>
 <p>Tap one to see what it means.</p>
 <div class="row" id="tkB"></div>
 <div class="panel" style="margin-top:14px"><p id="tkM" aria-live="polite" style="margin:0"></p></div>
 </div></section>
 
-<section class="band" id="rules"><div class="in">
+<section class="band pale" id="rules"><div class="in">
 <h2>Six habits that keep you out of trouble</h2>
 <div class="cards" style="margin-top:0">
 <div class="card"><h3>Check where you are</h3><p>Before you run anything, read the name of the environment. It's easy to run the right command in the wrong window. Some teams color the production screen red.</p></div>
@@ -211,7 +230,7 @@
 </div></section>
 
 
-<section class="band pale" id="quiz-sec"><div class="in">
+<section class="band" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
@@ -249,7 +268,8 @@ quiz:[
 ["A new release is failing. What usually comes first?",["Find who did it","Go back to the version that worked","Write a report","Wait until Monday"],1,"Help the customers first. Look for the cause afterwards."],
 ["Why does a good review after an incident avoid blame?",["It's shorter","People share the truth, so the weak spot can be fixed","The law requires it","Nobody made a mistake"],1,"Blame teaches people to hide problems."],
 ["You need realistic data for a test. What should you use?",["A copy of all the customers","Made-up or properly masked data","A friend's details","Data from a competitor"],1,"Test systems are usually less protected, so real details don't belong there."],
-["You've been stuck for an hour in your first week. What's best?",["Say nothing","Ask, and say what you've already tried","Give up","Wait for the retrospective"],1,"It saves time, and shows how you think."]
+["You've been stuck for an hour in your first week. What's best?",["Say nothing","Ask, and say what you've already tried","Give up","Wait for the retrospective"],1,"It saves time, and shows how you think."],
+["What's the best test for a guide?",["Read it aloud","Give it to someone new, stay quiet and watch","Count the words","Ask the author"],1,"The author knows too much to notice what's missing."]
 ]};
 </script>
 <script src="assets/site.js"></script>
@@ -300,7 +320,10 @@ cases("bd",[["What do you do first?",["Read all the new code to find the bug","T
 /* words */
 const TK=[["PR","Pull request: \"please check my change before it joins the main code\". Some tools say merge request, or MR."],["LGTM","\"Looks good to me.\" A reviewer's yes."],["UAT","User acceptance testing: the business tries it and says whether it does the job."],["MVP","Minimum viable product: the smallest version that's useful enough to learn from."],["Blocker","Something that stops you from continuing. Mention it straight away."],["Backlog","The list of work that hasn't been started, in order."],["Tech debt","Shortcuts taken earlier that make today's work slower. Like a messy kitchen, it can be fine for a while."],["Sev 1 or P1","The most serious level of problem. Drop everything."],["RCA","Root cause analysis: finding the real reason behind a problem, not only what you saw."],["Go-live","The moment when customers start using it."],["Hotfix","A small, urgent repair to production."],["Runbook","Step-by-step instructions for a task or an emergency, written so that a tired person can follow them at 3 AM."],["Stakeholder","Anyone who's affected by the work or has a say in it."],["EOD","End of day. It's worth asking, \"In whose time zone?\""]];
 function talk(i){on("tkB",i);$("tkM").innerHTML=`<b>${TK[i][0]}.</b> ${TK[i][1]}`}btns("tkB",TK.map(t=>t[0]),talk);
-SITE.boot(()=>{env(4);say(0);same(0);ship();talk(0)});
+const DC=[["Say who it's for and what they'll have at the end",0],["One action in each step",0],["Exact names and commands",0],["Say what you should see",0],["Say what to do if it goes wrong",0]];$("dcC").className="dcs";$("dcC").innerHTML=DC.map((d,i)=>`<label><input type="checkbox" data-i="${i}">${d[0]}</label>`).join("");
+function dcs(){const [a,b,c,d,e]=DC.map(x=>x[1]),n=a+b+c+d+e,cm=c?"Type <code>npm start</code>.":"Start the program.",op=c?"Open <code>http://localhost:3000</code> in your browser.":"Open it.",fo=c?"Open a terminal in the folder <code>shop</code>.":"Go to the right folder.",li=b?[fo,cm+(d?" You should see \"Ready\".":""),op+(d?" You should see the store's front page.":"")]:[`${fo} ${cm} ${op}`+(d?" You should see \"Ready\", then the store's front page.":"")];$("dcD").innerHTML=`<p style="margin-top:0"><b>${a?"Start the shop on your own computer":"Shop setup"}</b></p>`+(a?"<p>For new developers. It takes about 10 minutes. At the end, you'll have a test copy of the store that only you can see.</p>":"")+(b?`<ol>${li.map(x=>`<li>${x}</li>`).join("")}</ol>`:`<p>${li[0]}</p>`)+(e?"<p style=\"margin-bottom:0\"><b>If you see \"port in use\":</b> the program is already running. Close the other window first.</p>":"");$("dcM").innerHTML=["<b>The author understands it.</b> Nobody else does.","A start. What's still missing for somebody on their first day?","Better. Would you manage it with this?","Getting there.","Nearly. One is left.",'<span class="ok">A new colleague can do this alone.</span> That saves you the same question every month.'][n]}
+$("dcC").addEventListener("change",e=>{DC[+e.target.dataset.i][1]=+e.target.checked;dcs()});
+SITE.boot(()=>{dcs();env(4);say(0);same(0);ship();talk(0)});
 }
 </script>
 <script src="assets/home.js"></script>
