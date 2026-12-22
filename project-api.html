@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project: build and protect an API</title>
+<meta name="claude:search" content="Part of a beginner computer science course: a hands-on project. In seven checked steps you write a small notes API in Python: routes, status codes, login tokens, ownership, input checks, deleting and a rate limit. Then you attack it yourself, and weigh up design choices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.atk{display:grid;gap:8px}.atk div{border-bottom:1px solid var(--line);padding:8px 0;overflow-wrap:anywhere}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="projects">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Project: build and protect an API</h1>
+<p>When you open a notes app, your phone asks a server for your notes. Yours, and nobody else's. You'll write the part of the server that decides what to send back, and then try to break in.</p>
+<p>It's one Python function that grows in seven steps. Real frameworks add comfort around it, but the thinking is the same.</p>
+<div class="lvs"><a href="#links">Beginner</a><a href="#build">Intermediate</a><a href="#attack">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 8px">One request in, one answer out</p><pre style="margin:0" tabindex="0">handle("GET", "/notes/2", "key-ana")
+
+(404, 'not found')</pre><p style="margin:12px 0 0">Note 2 exists. Ana just isn't told.</p></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#links">How it links</a><a href="#build">Build it</a><a href="#attack">Break in</a><a href="#choose">Choose</a><a href="#alone">On your own</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="links"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>How this links to the rest of computer science</h2>
+<p>An <a class="term" href="#words" data-g="api">API</a> is a doorway between two programs. Everything you do on a phone passes through dozens of them.</p>
+<div class="cards">
+<div class="card"><h3>The doorway</h3><p>Methods, paths and <a class="term" href="#words" data-g="status">status codes</a> come from <a href="backend.html">Backend development</a> and <a href="apps-talk.html">How apps talk to each other</a>.</p></div>
+<div class="card"><h3>The guard</h3><p>"Who are you?" and "may you?" come from <a href="who-can-do-what.html">Who can do what</a>.</p></div>
+<div class="card"><h3>The suspicion</h3><p>Never trust what arrives. That's the heart of <a href="secure-code.html">Writing secure code</a>.</p></div>
+<div class="card"><h3>The storage</h3><p>Here a dictionary holds the notes. A real server would use a <a href="14-databases.html">database</a>, as in the <a href="project-database.html">tool library project</a>.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="build"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Build it, one step at a time</h2>
+<p>The function <code>handle</code> gets the method, the path, a login <a class="term" href="#words" data-g="token">token</a>, the data that was sent, and the time in seconds. It returns two things: a status code, and an answer. From step to step, you change the same function.</p>
+<div id="pj"></div>
+</div></section>
+
+<section class="band pale" id="attack"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Now try to break in</h2>
+<p>A program isn't safe because its author is nice. These seven requests are what an attacker would try first. They run against <b>your</b> code from above. Finish the steps first, or see what happens if you don't.</p>
+<button type="button" class="primary" id="atGo">Attack my API</button>
+<div class="atk" id="atL" aria-live="polite" style="margin-top:14px"></div>
+</div></section>
+
+<section class="band" id="choose"><div class="in">
+<h2>Choices that professionals argue about</h2>
+<div id="dc"></div>
+</div></section>
+
+<section class="band pale" id="alone"><div class="in">
+<h2>Now without the checks</h2>
+<p>Add one of these to your API. Decide on the status codes yourself, and write your own tests before you write the code.</p>
+<ul>
+<li><b>Change a note</b> with PATCH. Who may do it? What if the new text is empty?</li>
+<li><b>Share a note</b> with one other person, to read but not to change.</li>
+<li><b>Search</b> your own notes for a word. Make sure that other people's notes can't leak out this way.</li>
+</ul>
+<div id="rb"></div>
+<div class="panel" style="margin-top:20px" id="ex"></div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<div class="srckeep"><p class="src">Sources: <a href="https://www.rfc-editor.org/rfc/rfc9110.html">HTTP Semantics, RFC 9110</a> for status codes. Every answer in this project was run in the full Python as well as in the small version on this page.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"project-api.html",
+gl:[
+["api","API","A set of requests that one program may send to another, and what comes back.","A menu: you can order what's on it.","GET /notes"],
+["status","Status code","A number that says how a request went.","A thumbs up, or a reason why not.","200 fine, 404 not found, 500 the server broke"],
+["token","Token","A long secret text that shows who's asking. You get it when you log in.","A wristband at a festival.","key-ana (real ones are long and random)"],
+["authn","Authentication","Finding out who's asking.","Showing your ID card.","No valid token gives 401"],
+["authz","Authorization","Deciding whether that person may do this.","Your key opens your room, not all rooms.","Ana may not read Bo's note"],
+["rate","Rate limit","A maximum number of requests in a certain time.","One scoop per person.","More than 5 in a minute gives 429"]
+],
+quiz:[
+["A request has no token. Which status code fits?",["200","401","404","500"],1,"401 means: I don't know who you are. Log in first."],
+["Ana asks for Bo's note. Why does this API say 404 and not 403?",["403 doesn't exist","404 is shorter","So that Ana doesn't learn that the note exists","The note was deleted"],2,"403 would say \"it's there, but you can't have it\". 404 gives nothing away. Both are used in practice."],
+["Who should decide which notes Ana may see?",["The app on her phone","The server, for each request","The person who wrote the app's text","Nobody"],1,"Anyone can send requests without the app. Only the server's own check counts."],
+["The new note comes with \"owner\": \"bo\" in its data, but Ana's token. Whose note is it?",["Bo's, because the data says so","Nobody's","Both","Ana's, because the token says so"],3,"The owner is taken from the token. Data in the request can claim anything."],
+["What does a rate limit help against?",["Someone trying thousands of guesses, or flooding the server","Spelling mistakes","Slow screens","Notes that are too short"],0,"It slows down guessing and protects the server. It doesn't replace good passwords."],
+["Your handler crashes on strange data. Which code do users normally see?",["201","204","500","429"],2,"500 means that the server went wrong. Strange data should get a 400 instead, so check it first."],
+["Why run the attack list again after each change?",["Attacks change the code","A change can reopen a hole that was closed","It makes the API faster","The law says so"],1,"That's why teams turn known attacks into tests that run each time."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script src="assets/project.js"></script>
+<script>
+{
+const {$,esc}=SITE;
+const NOTES=`notes = {
+    1: {"id": 1, "owner": "ana", "text": "Buy milk"},
+    2: {"id": 2, "owner": "bo", "text": "Call Di"},
+    3: {"id": 3, "owner": "ana", "text": "Water the plants"},
+}`,TOK='tokens = {"key-ana": "ana", "key-bo": "bo"}';
+const H=b=>`def handle(method, path, token=None, data=None, now=0):
+${b}
+    return 404, "not found"`;
+const LIST0=`    if method == "GET" and path == "/notes":
+        return 200, list(notes.values())`;
+const FIND=`def find(path):
+    part = path[len("/notes/"):]
+    if not path.startswith("/notes/") or not part.isdigit():
+        return None
+    return notes.get(int(part))`;
+const WHO=`    user = tokens.get(token)
+    if user is None:
+        return 401, "log in first"`;
+const MINE=`    if method == "GET" and path == "/notes":
+        return 200, [n for n in notes.values() if n["owner"] == user]`;
+const ONE=`    note = find(path)
+    if method == "GET" and note:
+        return 200, note`;
+const ONEM=`    note = find(path)
+    if note and note["owner"] != user:
+        note = None
+    if method == "GET" and note:
+        return 200, note`;
+const POST=`    if method == "POST" and path == "/notes":
+        problem = check(data)
+        if problem:
+            return 400, problem
+        new_id = max(notes, default=0) + 1
+        notes[new_id] = {"id": new_id, "owner": user, "text": data["text"].strip()}
+        return 201, notes[new_id]`;
+const CHECK=`def check(data):
+    if type(data) != dict or type(data.get("text")) != str:
+        return "text is needed"
+    if not 1 <= len(data["text"].strip()) <= 100:
+        return "text must have 1 to 100 characters"
+    return None`;
+const DEL=`    if method == "DELETE" and note:
+        del notes[note["id"]]
+        return 204, None`;
+const LIM=`    recent = [t for t in seen.get(user, []) if now - t < 60]
+    if len(recent) >= 5:
+        return 429, "slow down"
+    seen[user] = recent + [now]`;
+const S=[
+{n:"The first route",t:'<p>When someone asks <code>GET /notes</code>, return <code>200</code> and the list of all notes. For anything else, return <code>404</code> and <code>"not found"</code>.</p>',
+ add:[["notes",NOTES],["handle",H("    # your code here").replace("404, \"not found\"","500, \"not written yet\"")]],
+ k:[['status, answer = handle("GET", "/notes")\nprint(status, len(answer), answer[1]["text"])',"200 3 Call Di"],['print(handle("GET", "/cats"))',"(404, 'not found')"],['print(handle("POST", "/cats"))',"(404, 'not found')"]],
+ h:["Check both: method == \"GET\" and path == \"/notes\"","list(notes.values()) gives the notes without their numbers.","return 200, something gives back two values at once."],
+ a:[["notes",NOTES],["handle",H(LIST0)]],w:"That's a working API. It's also wide open, as you'll see."},
+{n:"One note",t:"<p><code>GET /notes/2</code> should return note 2 on its own. If there's no such note, or if the last part isn't a number, return 404. It must never crash.</p><p>A helper called <code>find</code> keeps this tidy: it gets the path, and returns the note or <code>None</code>.</p>",
+ add:[["find",`def find(path):
+    # "/notes/2" -> note 2, or None
+    return None`]],
+ k:[['print(handle("GET", "/notes/2", "key-bo"))',"(200, {'id': 2, 'owner': 'bo', 'text': 'Call Di'})"],['print(handle("GET", "/notes/99", "key-bo"))',"(404, 'not found')"],['print(handle("GET", "/notes/cat", "key-bo")[0], handle("GET", "/notes/", "key-bo")[0])',"404 404"]],
+ h:['path.startswith("/notes/") tells you whether it\'s about one note.','path[len("/notes/"):] is the part after it. Use isdigit() before int().',"notes.get(number) gives None if it isn't there."],
+ a:[["find",FIND],["handle",H(LIST0+"\n"+ONE)]]},
+{n:"Who are you?",t:'<p>Now lock the door. <code>tokens</code> says which token belongs to whom. If the token is missing or unknown, return <code>401</code> and <code>"log in first"</code>, for <b>every</b> request.</p>',
+ add:[["tokens",TOK]],
+ k:[['print(handle("GET", "/notes"))',"(401, 'log in first')"],['print(handle("GET", "/notes/2", "key-wrong"))',"(401, 'log in first')"],['print(handle("GET", "/notes/1", "key-ana")[0])',"200"]],drops:[0],
+ h:["tokens.get(token) gives the person's name, or None.","Put this check first, so that nothing can happen before it."],
+ a:[["tokens",TOK],["handle",H(WHO+"\n"+LIST0+"\n"+ONE)]],w:"That was authentication: who are you?"},
+{n:"Only your own",t:"<p>Ana can still read Bo's notes. That's one of the most common holes in real APIs. Fix it in both places:</p><ul><li><code>GET /notes</code> lists only the person's own notes.</li><li><code>GET /notes/2</code> gives 404 if the note belongs to someone else.</li></ul>",
+ k:[['print([n["id"] for n in handle("GET", "/notes", "key-ana")[1]])',"[1, 3]"],['print([n["id"] for n in handle("GET", "/notes", "key-bo")[1]])',"[2]"],['print(handle("GET", "/notes/2", "key-ana"))',"(404, 'not found')"]],
+ h:['Compare note["owner"] with the user you found from the token.','A list with a condition: [n for n in notes.values() if n["owner"] == user]',"If the note isn't theirs, treat it as if you never found it: note = None"],
+ a:[["handle",H(WHO+"\n"+MINE+"\n"+ONEM)]],w:"That was authorization: may you?"},
+{n:"Add a note",t:'<p><code>POST /notes</code> with data such as <code>{"text": "Feed the cat"}</code> makes a new note and returns <code>201</code> and the note. Its number is one more than the highest so far. The owner comes from the token, <b>never</b> from the data.</p><p>Return <code>400</code> and a reason if the text is missing, isn\'t text, is empty, or is longer than 100 characters. Remove spaces at both ends.</p>',
+ add:[["check",`def check(data):
+    # return None if all is well, or a reason
+    return None`]],
+ k:[['print(handle("POST", "/notes", "key-bo", {"text": " Feed the cat "}))',"(201, {'id': 4, 'owner': 'bo', 'text': 'Feed the cat'})"],['handle("POST", "/notes", "key-bo", {"text": "Hi"})\nprint(len(handle("GET", "/notes", "key-bo")[1]))',"2"],['print(handle("POST", "/notes", "key-ana", {"text": "x", "owner": "bo"})[1]["owner"])',"ana"],['for bad in [None, {}, {"text": 5}, {"text": "  "}, {"text": "x" * 101}]:\n    print(handle("POST", "/notes", "key-ana", bad)[0])',"400\n400\n400\n400\n400"]],
+ h:["Do the checks in this order: is data a dictionary, is there a text, is it a string, is its length right?","type(data) != dict catches None as well.","max(notes) gives the highest number. max(notes, default=0) also works when there are no notes."],
+ a:[["check",CHECK],["handle",H(WHO+"\n"+MINE+"\n"+POST+"\n"+ONEM)]]},
+{n:"Delete a note",t:"<p><code>DELETE /notes/1</code> removes a note and returns <code>204</code> and <code>None</code>, which means: done, nothing to send. Only the owner can do it. For anyone else, and for notes that don't exist, it's 404.</p>",
+ k:[['print(handle("DELETE", "/notes/1", "key-ana"), handle("GET", "/notes/1", "key-ana")[0])',"(204, None) 404"],['print(handle("DELETE", "/notes/2", "key-ana")[0], handle("GET", "/notes/2", "key-bo")[0])',"404 200"],['print(handle("DELETE", "/notes/1")[0], len(notes))',"401 3"]],
+ h:["If step 4 set note to None for strangers, that check already protects this too.",'del notes[note["id"]] removes it.'],
+ a:[["handle",H(WHO+"\n"+MINE+"\n"+POST+"\n"+ONEM+"\n"+DEL)]],w:"The ownership check in one place now guards reading and deleting."},
+{n:"Not so fast",t:'<p>Someone runs a script that asks 1,000 times a second. Allow each person 5 requests in any 60 seconds. After that, return <code>429</code> and <code>"slow down"</code>. The time in seconds arrives as <code>now</code>.</p><p>Keep a dictionary <code>seen</code> with the times of each person\'s recent requests. A refused request doesn\'t count.</p>',
+ add:[["seen","seen = {}"]],
+ k:[['print([handle("GET", "/notes", "key-ana", None, t)[0] for t in range(7)])',"[200, 200, 200, 200, 200, 429, 429]"],['for t in range(6):\n    handle("GET", "/notes", "key-ana", None, t)\nprint(handle("GET", "/notes", "key-bo", None, 6)[0], handle("GET", "/notes", "key-ana", None, 60)[0], handle("GET", "/notes", "key-ana", None, 60)[0])',"200 200 429"]],
+ h:["First keep only the recent times: [t for t in seen.get(user, []) if now - t < 60]","If there are 5 or more, refuse. If not, add now and store the list."],
+ a:[["seen","seen = {}"],["handle",H(WHO+"\n"+LIM+"\n"+MINE+"\n"+POST+"\n"+ONEM+"\n"+DEL)]],w:"Now go to the next section, and attack it."}];
+const P={key:"api",steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
+const AT=[["Ask without logging in",'print(handle("GET", "/notes/1")[0])',["401"],"A stranger reads a private note."],
+["Read someone else's note",'print("Call Di" in str(handle("GET", "/notes/2", "key-ana")))',["False"],"Ana can read what Bo wrote."],
+["Look for it in the list",'print("Call Di" in str(handle("GET", "/notes", "key-ana")))',["False"],"Bo's note leaks out through the list."],
+["Delete someone else's note",'handle("DELETE", "/notes/2", "key-ana")\nprint(2 in notes)',["True"],"Ana can destroy Bo's data."],
+["Write a note in someone else's name",'print(handle("POST", "/notes", "key-ana", {"text": "x", "owner": "bo", "id": 2}))',v=>!/'owner': 'bo'/.test(v)&&!/'id': 2\b/.test(v)&&/^\(201/.test(v),"A forged note gets in, or adding notes doesn't work yet."],
+["Send nonsense",'for d in [None, [], 5, "text", {"text": None}, {"text": ["a"]}]:\n    print(handle("POST", "/notes", "key-ana", d, 0)[0], end=" ")',v=>v.split(" ").every(x=>/^4\d\d$/.test(x)),"The server crashes, or saves nonsense."],
+["Flood it",'print([handle("GET", "/notes", "key-ana", None, 0)[0] for i in range(50)].count(429) >= 40)',["True"],"One person can use up the whole server."]];
+$("atGo").addEventListener("click",()=>{const code=(SAVE.read("cs-proj").api||{}).code||"";let held=0;const rows=AT.map(([n,call,want,bad])=>{const r=PY.run(`${code}\nprint("@@@")\n${call}`,{input:"",echo:false}),got=r.out.split("@@@\n").pop().trim(),ok=!r.err&&(typeof want=="function"?want(got):want.includes(got));held+=ok;return `<div><b class="${ok?"ok":"no"}">${ok?"Held":"Broken"}</b> · ${n}${ok?"":`<br>${bad}${r.err?` (Your code stopped with ${esc(r.err.type)}.)`:""}`}</div>`});
+ $("atL").innerHTML=rows.join("")+`<p><b>${held} of ${AT.length} held.</b> ${held==AT.length?"Your API stood up to all of them. Real attackers have a longer list, which is why professionals also use tested frameworks and outside reviews.":"Each broken one is a step above that isn't finished yet, or a bug to find."}</p>`});
+PROJECT.decide($("dc"),[
+["Where do you check who owns a note?",[["In each route, as you write it",0,"It works until someone adds the ninth route and forgets. That's how most of these holes appear."],["In one place that every route goes through",1,"New routes are protected from the start. It takes a little more thought at the beginning."],["In the phone app",0,"Anyone can send a request without your app, so this protects nothing. The app can hide a button for comfort, but the server must decide."]]],
+["How long should a token be valid?",[["Forever",0,"Nobody ever has to log in again, including the thief who copied it."],["A short time, with a quiet way to renew it",1,"A stolen token soon stops working. You need extra code for renewing, and a way to cancel one early."],["For one request only",0,"Very safe, and nobody would use the app. It does fit rare, risky steps such as resetting a password."]]],
+["Something goes wrong inside. What do you tell the caller?",[["The full error, with file names and the SQL",0,"It's handy while you're building. In public, it's a map for attackers."],["\"Something went wrong\", with a number to quote",1,"The caller learns nothing risky. You find the details in your own log under that number."],["Say 200, so that nobody worries",0,"Now other programs believe that it worked. They'll act on it."]]]]);
+PROJECT.rubric($("rb"),"api",["Each new route checks who's asking, and whether they may.","Bad data gets a 4xx answer with a reason, and never a crash.","I wrote at least three tests before the code: one that works, one that's refused, and one strange one.","The status codes match what happened.","Error messages don't give away other people's data.","The seven steps and the attack list still pass."]);
+PROJECT.explain($("ex"),"In your own words: what's the difference between 401 and 403?","401 means the server doesn't know who you are, so logging in may help. 403 means it knows exactly who you are, and the answer is still no. Logging in again won't change that.");
+SITE.boot(()=>{});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

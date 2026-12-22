@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project: exchange health data safely</title>
+<meta name="claude:search" content="Part of a beginner computer science course: a hands-on project with invented patients. In seven checked steps you write a Python program that receives test results from another lab: read the message, find what's missing, convert units, match the right patient, ignore repeats, handle corrections, and control who may look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="projects">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Project: exchange health data safely</h1>
+<p>A blood sample is tested in a lab across town. The number has to reach the right patient's record, in the right unit, once, and only the right people may see it. You'll write the program that receives it.</p>
+<p>All patients, labs and results here are invented. This is for learning, and must never be used for real care.</p>
+<div class="lvs"><a href="#links">Beginner</a><a href="#build">Intermediate</a><a href="#choose">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 8px">One message from the lab</p><pre id="heroM" style="margin:0" tabindex="0"></pre></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#links">How it links</a><a href="#build">Build it</a><a href="#choose">Choose</a><a href="#alone">On your own</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="links"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>How this links to the rest of computer science</h2>
+<p>Every field has programs that must understand each other: banks, airlines, shops, hospitals. The steps are nearly the same in all of them. Health data only makes it very clear why care matters.</p>
+<div class="cards">
+<div class="card"><h3>A shared format</h3><p>The message is <a href="11-json.html">JSON</a>. Real hospitals use standards such as HL7 and FHIR, which you met in <a href="health.html">Computers in health care</a>.</p></div>
+<div class="card"><h3>Messages that repeat</h3><p>Networks send things twice. The answer is the one from the <a href="project-distributed.html">app that survives failures</a>.</p></div>
+<div class="card"><h3>Who may look</h3><p>That's <a href="who-can-do-what.html">Who can do what</a>, and the reasons are in <a href="privacy.html">Privacy and data protection</a>.</p></div>
+<div class="card"><h3>Never lose history</h3><p>Corrections are added, not written over. The bookkeeping in <a href="money.html">Computers in money</a> works the same way.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="build"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Build it, one step at a time</h2>
+<p>The message format is a simple one, made for this project. It isn't a real standard.</p>
+<div id="pj"></div>
+</div></section>
+
+<section class="band pale" id="choose"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Choices that professionals argue about</h2>
+<div id="dc"></div>
+</div></section>
+
+<section class="band" id="alone"><div class="in">
+<h2>Now without the checks</h2>
+<ul>
+<li>Add a second test with other units, such as body weight in pounds and kilograms.</li>
+<li>Make a waiting list for messages that match no patient, so that a person can sort them out.</li>
+<li>Change the setting: parcels between two delivery companies, or books between two libraries. Which steps stay the same?</li>
+</ul>
+<div id="rb"></div>
+<div class="panel" style="margin-top:20px" id="ex"></div>
+<div class="note" style="margin-top:20px"><b>What real systems need on top:</b> tested standards, encryption, strict laws on health data, careful testing with medical staff, and people who are responsible for it. This project shows the thinking, not a finished product.</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<div class="srckeep"><p class="src">The number 18.016 comes from the weight of the glucose molecule: 180.16 grams per mole. Real systems often round it to 18. Every answer in this project was run in the full Python as well as in the small version on this page.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"project-health-data.html",
+gl:[
+["msg","Message","A packet of data that one system sends to another.","A letter with a fixed layout.","One test result as JSON"],
+["valid","Validation","Checking that a message is complete and makes sense.","Checking a form before you file it.","No unit? Then it's refused"],
+["unit","Unit","What a number is counted in.","Miles or kilometers.","mg/dL and mmol/L for blood sugar"],
+["match","Patient matching","Finding out whose record a message belongs to.","Handing a coat to the right guest.","Same name and same birth date"],
+["ack","Acknowledgment","A short answer that says what happened to a message.","A signature for a parcel.","stored, duplicate or rejected"],
+["audit","Audit log","A list of who looked at what, and when. Nobody may change it.","The visitors' book at a gate.","dr-lee looked at patient 1"]
+],
+quiz:[
+["A result arrives as 5.5, with no unit. What should the program do?",["Assume the usual unit","Refuse it and say what's missing","Save it without a unit","Convert it to be safe"],1,"In one unit 5.5 is ordinary, and in the other it would be an emergency. Guessing is dangerous."],
+["Two patients are called Ana Silva. The message has only the name. What now?",["Pick the first one","Put it in both records","Put it in neither, and ask a person","Make a third Ana Silva"],2,"A result in the wrong record can harm two people: the one who gets it, and the one who doesn't."],
+["The same message arrives twice. What's the best answer to the second one?",["\"Duplicate\", and nothing changes","An error that stops the program","Save it again","Delete the first one"],0,"The lab learns that all is well and stops sending. The record still has one result."],
+["The lab corrects a result. Why keep the old one?",["Disks are cheap","It looks better","Old numbers are more exact","Someone may have acted on it, and you need to see that later"],3,"The record shows the newest value, and the history shows what was known when."],
+["A nurse who isn't on the care team opens a record. What should be logged?",["Nothing, because access was refused","The attempt, with who, whose record, and that it was refused","Only the nurse's name","The test results"],1,"Refused attempts are often the most interesting ones. The log shouldn't repeat the medical data."],
+["Why does the program convert units when a result arrives, and not when it's shown?",["Then everything in the record can be compared","It's the law everywhere","Screens can't do math","To hide the original"],0,"One unit inside means fewer chances to mix them up. Good systems also keep the original value."],
+["Why does the lab get an answer such as \"rejected: missing unit\"?",["To be polite","To fill the log","So that the sender can fix it and send it again","Python needs it"],2,"Without an answer, the lab believes that all went well, and the result is lost quietly."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script src="assets/project.js"></script>
+<script>
+{
+const {$}=SITE;
+const M=o=>`json.dumps(${o})`;
+const G=(id,x="")=>`{"id": "${id}", "patient": {"name": "Ana Silva", "born": "1980-04-02"}, "test": "glucose", "value": 5.5, "unit": "mmol/L"${x}}`;
+$("heroM").textContent='{\n  "id": "lab-1",\n  "patient": {\n    "name": "Ana Silva",\n    "born": "1980-04-02"\n  },\n  "test": "glucose",\n  "value": 5.5,\n  "unit": "mmol/L"\n}';
+const READ=`import json
+
+def read_message(text):
+    try:
+        message = json.loads(text)
+    except ValueError:
+        return None
+    return message if type(message) == dict else None`;
+const PAT=`patients = [
+    {"number": 1, "name": "Ana Silva", "born": "1980-04-02", "team": ["dr-lee", "nurse-kim"]},
+    {"number": 2, "name": "Ana Silva", "born": "1992-11-30", "team": ["dr-roy"]},
+    {"number": 3, "name": "Bo Chen", "born": "1975-01-15", "team": ["dr-lee"]},
+]`;
+const RCV=b=>`results = []
+seen = {}
+
+def receive(text):
+    message = read_message(text)
+    if message is None:
+        return "rejected: not readable"
+    problems = missing(message)
+    if problems:
+        return "rejected: missing " + ", ".join(problems)
+    if message["id"] in seen:
+        return "duplicate"
+    value = to_mg(message["value"], message["unit"])
+    if value is None:
+        return "rejected: unknown unit"
+    number = match(patients, message["patient"]["name"], message["patient"]["born"])
+    if number is None:
+        return "rejected: no single patient"
+${b}    results.append({"id": message["id"], "patient": number, "test": message["test"], "value": value})
+    seen[message["id"]] = True
+    return "stored"`;
+const S=[
+{n:"Read the message",t:"<p>Messages arrive as text. Write <code>read_message(text)</code>, which returns the message as a dictionary. If the text isn't JSON, or if it's JSON but not a dictionary, return <code>None</code>. It must never crash.</p>",
+ add:[["read_message",`import json
+
+def read_message(text):
+    return json.loads(text)`]],
+ k:[['print(read_message(\'{"id": "lab-1"}\'))',"{'id': 'lab-1'}"],['print(read_message(\'{"id": "lab\'), read_message(""), read_message("[1, 2]"))',"None None None"]],
+ h:["json.loads raises a ValueError when the text is damaged.","type(message) == dict checks what kind of thing you got."],a:[["read_message",READ]]},
+{n:"What's missing?",t:"<p>Write <code>missing(message)</code>. It returns a list of the parts that aren't there, in this order: <code>id</code>, <code>patient</code>, <code>test</code>, <code>value</code>, <code>unit</code>. Something counts as missing if the key isn't there, or if its value is <code>None</code> or an empty text.</p><p>Watch out: a value of <code>0</code> is a real value, and isn't missing.</p>",
+ add:[["missing",`def missing(message):
+    return []`]],
+ k:[[`print(missing(${G("lab-1")}))`,"[]"],['print(missing({"id": "lab-2", "test": "glucose", "value": 5.5, "unit": ""}))',"['patient', 'unit']"],['print(missing({"id": "a", "patient": {"name": "B"}, "test": "x", "value": 0, "unit": "mg/dL"}), missing({}))',"[] ['id', 'patient', 'test', 'value', 'unit']"]],
+ h:["Loop over the five names, and look each one up with message.get(name).",'Compare with None and "" exactly. "if not value" would also catch 0.'],
+ a:[["missing",`def missing(message):
+    result = []
+    for name in ["id", "patient", "test", "value", "unit"]:
+        value = message.get(name)
+        if value is None or value == "":
+            result.append(name)
+    return result`]]},
+{n:"One unit",t:"<p>Labs report blood sugar in <code>mg/dL</code> or in <code>mmol/L</code>, depending on the country. Write <code>to_mg(value, unit)</code>. It returns the value in mg/dL, rounded to one decimal. To get from mmol/L to mg/dL, multiply by 18.016. For any other unit, return <code>None</code>.</p>",
+ add:[["to_mg",`def to_mg(value, unit):
+    return value`]],
+ k:[['print(to_mg(5.5, "mmol/L"), to_mg(99, "mg/dL"), to_mg(7.0, "mmol/L"))',"99.1 99 126.1"],['print(to_mg(5.5, "mmol"), to_mg(5.5, "bananas"))',"None None"]],
+ h:["Two ifs and a return None at the end are enough.","round(x, 1) keeps one decimal."],
+ a:[["to_mg",`def to_mg(value, unit):
+    if unit == "mg/dL":
+        return round(value, 1)
+    if unit == "mmol/L":
+        return round(value * 18.016, 1)
+    return None`]],w:"Without this step, 5.5 would land next to 99, and a healthy person would look very ill."},
+{n:"Whose result is it?",t:"<p>There are two patients called Ana Silva. Write <code>match(patients, name, born)</code>. It returns the patient's number if <b>exactly one</b> has this name and this birth date. If none or several do, return <code>None</code>. Capital letters and spaces at the ends of the name shouldn't matter.</p>",
+ add:[["patients",PAT],["match",`def match(patients, name, born):
+    return None`]],
+ k:[['print(match(patients, "Ana Silva", "1992-11-30"), match(patients, " bo CHEN ", "1975-01-15"))',"2 3"],['print(match(patients, "Ana Silva", "2001-01-01"), match(patients, "Cy", "1975-01-15"))',"None None"],['print(match(patients + [{"number": 9, "name": "Bo Chen", "born": "1975-01-15"}], "Bo Chen", "1975-01-15"))',"None"]],
+ h:["Collect all the patients that fit in a list, then look at its length.","name.strip().lower() on both sides makes them comparable."],
+ a:[["patients",PAT],["match",`def match(patients, name, born):
+    found = []
+    for p in patients:
+        if p["name"].lower() == name.strip().lower() and p["born"] == born:
+            found.append(p["number"])
+    return found[0] if len(found) == 1 else None`]],w:"When it isn't certain, a person decides. The program doesn't guess."},
+{n:"Receive, once",t:'<p>Put it together. <code>receive(text)</code> uses your functions in this order and returns an answer for the lab:</p><ol><li><code>"rejected: not readable"</code></li><li><code>"rejected: missing patient, unit"</code> (whatever is missing)</li><li><code>"duplicate"</code> if a message with this id was already stored</li><li><code>"rejected: unknown unit"</code></li><li><code>"rejected: no single patient"</code></li><li><code>"stored"</code>, after adding <code>{"id", "patient", "test", "value"}</code> to <code>results</code>. The patient is the number, and the value is in mg/dL.</li></ol>',
+ add:[["results",`results = []
+seen = {}
+
+def receive(text):
+    return "rejected: not readable"`]],
+ k:[[`print(receive(${M(G("lab-1"))}))\nprint(results)`,"stored\n[{'id': 'lab-1', 'patient': 1, 'test': 'glucose', 'value': 99.1}]"],[`receive(${M(G("lab-1"))})\nprint(receive(${M(G("lab-1"))}), len(results))`,"duplicate 1"],['print(receive("oops"))\nprint(receive(\'{"id": "x", "test": "glucose", "value": 5}\'))',"rejected: not readable\nrejected: missing patient, unit"],[`m = ${G("lab-7")}\nm["unit"] = "cups"\nprint(receive(json.dumps(m)))\nm["unit"] = "mg/dL"\nm["patient"]["born"] = "1900-01-01"\nprint(receive(json.dumps(m)), len(results))`,"rejected: unknown unit\nrejected: no single patient 0"]],
+ h:["Each check returns straight away. What's left at the end is a good message.",'"rejected: missing " + ", ".join(problems) makes that text.',"Remember the id only when the result was stored. A rejected message may be fixed and sent again."],
+ a:[["results",RCV("")]],w:"Every message now gets an answer, and nothing disappears quietly."},
+{n:"Corrections",t:'<p>The lab made a mistake and sends a new message with <code>"replaces": "lab-1"</code>. Never delete the old result. In <code>receive</code>, copy <code>replaces</code> into the stored result if it\'s there.</p><p>Then write <code>current(number)</code>. It returns the results of one patient that <b>haven\'t</b> been replaced by another one.</p>',
+ add:[["current",`def current(number):
+    return []`]],
+ k:[[`receive(${M(G("lab-1"))})\nm = ${G("lab-2",', "replaces": "lab-1"')}\nm["value"] = 6.0\nprint(receive(json.dumps(m)), len(results))\nprint([(r["id"], r["value"]) for r in current(1)])`,"stored 2\n[('lab-2', 108.1)]"],[`receive(${M(G("lab-1"))})\nreceive(${M(G("lab-3"))})\nprint([r["id"] for r in current(1)], current(3))`,"['lab-1', 'lab-3'] []"]],
+ h:["Make the result a variable first, then: if message.get(\"replaces\"): result[\"replaces\"] = ...","In current, first collect the ids that have been replaced: [r.get(\"replaces\") for r in results]"],
+ a:[["results",RCV("").replace('    results.append({"id": message["id"], "patient": number, "test": message["test"], "value": value})','    result = {"id": message["id"], "patient": number, "test": message["test"], "value": value}\n    if message.get("replaces"):\n        result["replaces"] = message["replaces"]\n    results.append(result)')],["current",`def current(number):
+    replaced = [r.get("replaces") for r in results]
+    return [r for r in results if r["patient"] == number and r["id"] not in replaced]`]]},
+{n:"Who may look?",t:"<p>Write <code>view(who, number)</code>. If <code>who</code> is on the patient's <code>team</code>, return the current results. If not, or if there's no such patient, return <code>None</code>.</p><p>Either way, add <code>(who, number, True or False)</code> to <code>log</code>. True means that access was given.</p>",
+ add:[["log","log = []"],["view",`def view(who, number):
+    return None`]],
+ k:[[`receive(${M(G("lab-1"))})\nprint([r["value"] for r in view("dr-lee", 1)], view("dr-roy", 1))\nprint(log)`,"[99.1] None\n[('dr-lee', 1, True), ('dr-roy', 1, False)]"],['print(view("dr-lee", 99), view("", 1), log)',"None None [('dr-lee', 99, False), ('', 1, False)]"],['print(view("dr-roy", 2), log)',"[] [('dr-roy', 2, True)]"]],
+ h:["Find out whether it's allowed first, starting with allowed = False.","Write the log before you return anything, so that it can't be skipped."],
+ a:[["log","log = []"],["view",`def view(who, number):
+    allowed = False
+    for p in patients:
+        if p["number"] == number and who in p["team"]:
+            allowed = True
+    log.append((who, number, allowed))
+    return current(number) if allowed else None`]],w:"The result got to the right place, once, in one unit, and you can show who looked at it."}];
+const P={key:"health",steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
+PROJECT.decide($("dc"),[
+["A name is spelled \"Bo Chan\" in the message and \"Bo Chen\" in the record. The birth date matches.",[["Match it automatically",0,"It's probably the same person. Probably isn't enough when a wrong match can harm someone."],["Put it on a list for a person to check",1,"It takes someone's time each day, but a human looks at the doubtful ones. Many hospitals work this way."],["Throw it away",0,"A result that someone is waiting for vanishes, and nobody knows."]]],
+["In an emergency, a doctor who isn't on the team needs the record.",[["Refuse, because rules are rules",0,"The patient could come to harm while someone looks for permission."],["Let them in, ask for a reason, and check it later",1,"This is often called \"breaking the glass\". It only works if someone really reads those log entries afterward."],["Let every doctor see everything",0,"It's simple, and it opens the door to curiosity. Famous patients and neighbors get looked up."]]],
+["The two systems use different formats. What do you build?",[["A direct translation between these two",0,"It's quick for two systems. With ten systems that all talk to each other, you could need up to 90 one-way translations."],["A translation to and from a shared standard",1,"There's more to learn at the start, but each new system needs only its own link to the standard. That's the idea behind HL7 and FHIR."]]]]);
+PROJECT.rubric($("rb"),"health",["I used only invented people.","Every message gets an answer, also the bad ones.","When the program isn't certain, it asks a person.","Nothing is ever written over: the history stays.","The log says who looked at what, without repeating the medical data.","I can name one thing that could still go wrong."]);
+PROJECT.explain($("ex"),"In your own words: why is a result in the wrong record worse than a missing one?","A missing result is usually noticed, because somebody is waiting for it. A wrong one looks completely normal. One person may be treated for something they don't have, while the other hears nothing. That's why the program refuses when it isn't sure.");
+SITE.boot(()=>{});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

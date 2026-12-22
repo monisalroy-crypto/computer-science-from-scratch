@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project: an expense tracker</title>
+<meta name="claude:search" content="Part of a beginner computer science course: a hands-on project. In seven checked steps you write a Python program that records what you spend, adds it up exactly, sorts it by kind, refuses bad input, prints a report against a budget, and saves itself as text. Then you weigh up design choices and plan your own version.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="projects">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Project: an expense tracker</h1>
+<p>Where did the money go this month? You'll write a program that knows. It's small enough to finish today, and it has the same parts as the apps that banks and stores run on.</p>
+<p>You build one program in seven steps. Each step is checked, and your program is kept on this device.</p>
+<div class="lvs"><a href="#links">Beginner</a><a href="#build">Intermediate</a><a href="#choose">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 8px">What it will print</p><pre id="heroOut" style="margin:0" tabindex="0"></pre></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#links">How it links</a><a href="#build">Build it</a><a href="#choose">Choose</a><a href="#alone">On your own</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="links"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>How this links to the rest of computer science</h2>
+<p>Almost every program does four things: it takes something in, keeps it, works on it, and shows a result. The first lesson called them input, storage, processing and output. Here you build all four yourself.</p>
+<div class="cards">
+<div class="card"><h3>Taking it in</h3><p>Someone types "$4.50". You check it before you trust it, as in <a href="secure-code.html">Writing secure code</a>.</p></div>
+<div class="card"><h3>Keeping it</h3><p>A list of dictionaries, from <a href="09-data-structures.html">Data structures</a>, saved as text in the way that <a href="11-json.html">JSON</a> showed.</p></div>
+<div class="card"><h3>Working on it</h3><p>Loops and functions from <a href="08-programming.html">Programming basics</a>, and totals by group, like GROUP BY in <a href="14-databases.html">Databases</a>.</p></div>
+<div class="card"><h3>Showing it</h3><p>A report that answers a question, which is the point of <a href="18-data-analysis.html">Data analysis</a>.</p></div>
+</div>
+<p style="margin-top:18px"><b>Before you start:</b> you need variables, loops, functions, lists and dictionaries. If those are new, do Programming basics and <a href="programming-practice.html">Programming practice</a> first.</p>
+</div></section>
+
+<section class="band" id="build"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Build it, one step at a time</h2>
+<p>Write each <a class="term" href="#words" data-g="func">function</a> in the box, then press <b>Check this step</b>. The checks run your code with several values, and they also test the earlier steps again.</p>
+<div id="pj"></div>
+</div></section>
+
+<section class="band pale" id="choose"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Choices that professionals argue about</h2>
+<p>There's rarely one right design. There are costs and gains. Pick what you would do, and see what follows from it.</p>
+<div id="dc"></div>
+</div></section>
+
+<section class="band" id="alone"><div class="in">
+<h2>Now without the checks</h2>
+<p>This is the part that turns reading into skill. Copy your program, and add <b>one</b> thing nobody has told you how to do. Some ideas:</p>
+<ul>
+<li>A limit for each kind, such as $80 for food, with a warning for each one that goes over.</li>
+<li>Expenses with a date, and a report for one month only.</li>
+<li>Money coming in as well as going out.</li>
+<li>A menu that uses <code>input()</code>: add, report, quit.</li>
+</ul>
+<p>Then judge your own work with this list. It's what a colleague would look at.</p>
+<div id="rb"></div>
+<div class="panel" style="margin-top:20px" id="ex"></div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<div class="srckeep"><p class="src">Every answer in this project was run in the full Python as well as in the small version on this page.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"project-expenses.html",
+gl:[
+["func","Function","A named piece of a program that does one job.","A recipe card: you use it by its name.","total(expenses) gives back the sum"],
+["record","Record","All the facts about one thing, kept together.","One filled-in form.","{\"what\": \"Bus\", \"cents\": 250, \"kind\": \"travel\"}"],
+["cents","Whole cents","Keeping money as a whole number of the smallest coin.","Counting coins, not measuring them.","$2.50 is kept as 250"],
+["valid","Validation","Checking what comes in before you use it.","A ticket check at the door.","\"abc\" is not an amount, so it's refused"],
+["budget","Budget","The most you plan to spend.","The size of the box you have to fit it all in.","$100 for this month"],
+["parse","Parse","To read text and work out what it means.","Reading \"half past three\" and setting a clock.","\"$4.50\" becomes the number 450"]
+],
+quiz:[
+["Why does this program keep $2.50 as the number 250?",["Whole numbers of cents add up exactly","It uses less electricity","Python can't store a decimal point","It hides the amount"],0,"Python's ordinary decimal numbers are binary fractions, so 0.1 + 0.2 isn't exactly 0.3. Whole cents have no such problem."],
+["parse_money(\"abc\") gives None. Why not 0?",["0 is not a number","None is faster","0 is a real amount, so the mistake would be hidden","Python doesn't allow 0"],2,"A wrong entry that turns into $0 slips through quietly. None says clearly that it wasn't an amount."],
+["What is each expense in this program?",["A function","A dictionary that holds the facts about it","A loop","A separate file"],1,"Each expense is one record: what, cents and kind. The list holds all the records."],
+["Your new report works, but the check says that step 3 broke. What does that show?",["The checks are wrong","You must delete the report","Python has forgotten step 3","A change in one place can break another, and old tests catch it"],3,"This is called a regression. Teams run all their old tests after each change for this reason."],
+["Which job is like GROUP BY in SQL?",["save","money","by_kind","add"],2,"Both put rows into groups and work out one total for each group."],
+["load gets damaged text. What should it do?",["Handle it, and tell the person","Crash and lose everything","Make up some expenses","Delete the file"],0,"Files do get damaged. This version starts with an empty list. A better one would also say so, and keep the damaged file."],
+["Why split the program into small functions?",["Python requires at least seven","Each one can be tested and changed on its own","It makes the program run twice as fast","Functions can't have mistakes"],1,"When parse_money has a bug, you know where to look, and nothing else has to change."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script src="assets/project.js"></script>
+<script>
+{
+const {$}=SITE;
+const S=[
+{n:"Record an expense",t:'<p>An expense is a record: a dictionary with <code>what</code>, <code>cents</code> and <code>kind</code>. Write <code>add</code>, which puts a new one at the end of the list.</p><p>Money is kept in whole cents, so $2.50 is <code>250</code>. You\'ll see why under Choices.</p>',
+ add:[["add",`def add(expenses, what, cents, kind):
+    # put one dictionary at the end of the list
+    pass`]],
+ k:[[`e = []
+add(e, "Bus", 250, "travel")
+print(e)`,"[{'what': 'Bus', 'cents': 250, 'kind': 'travel'}]"],[`e = []
+add(e, "Bus", 250, "travel")
+add(e, "Soup", 600, "food")
+print(len(e), e[1]["what"])`,"2 Soup"]],
+ h:["A list grows with expenses.append(...).",'The dictionary looks like {"what": what, "cents": cents, "kind": kind}.'],
+ a:[["add",`def add(expenses, what, cents, kind):
+    expenses.append({"what": what, "cents": cents, "kind": kind})`]],w:"You have storage."},
+{n:"Add it all up",t:"<p>Write <code>total</code>. It returns the sum of all the cents. An empty list has a total of 0.</p>",
+ add:[["total",`def total(expenses):
+    # go through the list and add up the cents
+    return 0`]],
+ k:[['print(total([{"what": "Bus", "cents": 250, "kind": "travel"}, {"what": "Soup", "cents": 600, "kind": "food"}]))',"850"],["print(total([]))","0"]],
+ h:["Start with result = 0, then loop: for e in expenses:",'Each expense is a dictionary, so its amount is e["cents"].'],
+ a:[["total",`def total(expenses):
+    result = 0
+    for e in expenses:
+        result = result + e["cents"]
+    return result`]]},
+{n:"Show it as money",t:"<p>People don't want to read 1250. Write <code>money</code>, which turns cents into text: <code>1250</code> becomes <code>$12.50</code>. Watch out for <code>5</code>, which is <code>$0.05</code>.</p>",
+ add:[["money",`def money(cents):
+    # 1250 -> "$12.50"
+    return str(cents)`]],
+ k:[["print(money(1250))","$12.50"],["print(money(5))","$0.05"],["print(money(0))","$0.00"],["print(money(123456))","$1,234.56"]],
+ h:["cents // 100 gives the whole dollars, and cents % 100 gives what's left over.","In an f-string, {x:02d} always shows two digits, and {x:,} puts in the commas."],
+ a:[["money",`def money(cents):
+    return f"$\{cents // 100:,}.{cents % 100:02d}"`]],w:"The number stays exact inside. Only the way it looks has changed."},
+{n:"Total for each kind",t:"<p>Write <code>by_kind</code>. It returns a dictionary with the total for each kind, such as <code>{'food': 1100, 'travel': 250}</code>. Keep the kinds in the order they first appear.</p>",
+ add:[["by_kind",`def by_kind(expenses):
+    totals = {}
+    # add each expense to the total for its kind
+    return totals`]],
+ k:[[`e = []
+add(e, "Soup", 600, "food")
+add(e, "Bus", 250, "travel")
+add(e, "Bread", 500, "food")
+print(by_kind(e))`,"{'food': 1100, 'travel': 250}"],["print(by_kind([]))","{}"]],
+ h:["The first time you see a kind, it isn't in the dictionary yet.","totals.get(kind, 0) gives the total so far, or 0 if there isn't one."],
+ a:[["by_kind",`def by_kind(expenses):
+    totals = {}
+    for e in expenses:
+        kind = e["kind"]
+        totals[kind] = totals.get(kind, 0) + e["cents"]
+    return totals`]],w:"One pass through the list is enough, however many kinds there are."},
+{n:"Don't trust the typing",t:'<p>People type all sorts of things. Write <code>parse_money</code>, which reads text and returns cents. If the text isn\'t a sensible amount, return <code>None</code>.</p><p>These are fine: <code>12.50</code>, <code>4</code>, <code>4.5</code> and <code>$3.05</code>. These aren\'t: <code>abc</code>, <code>-3</code>, <code>1.999</code> and nothing at all.</p>',
+ add:[["parse_money",`def parse_money(text):
+    # "12.50" -> 1250, and None if it isn't an amount
+    return None`]],
+ k:[['print(parse_money("12.50"), parse_money("4"), parse_money("4.5"), parse_money(" $3.05 "))',"1250 400 450 305"],['print(parse_money("abc"), parse_money(""), parse_money("-3"))',"None None None"],['print(parse_money("1.999"), parse_money("1.2.3"), parse_money("5."))',"None None None"]],
+ h:['Clean it first: text = text.strip().replace("$", "")','whole, dot, part = text.partition(".") splits it at the point. Without a point, dot and part are empty.',"isdigit() is True only if every character is a digit. part can have one or two digits, but not three.",'(part + "00")[:2] turns "5" into "50" and "" into "00".'],
+ a:[["parse_money",`def parse_money(text):
+    text = text.strip().replace("$", "")
+    whole, dot, part = text.partition(".")
+    if not whole.isdigit() or len(part) > 2:
+        return None
+    if dot and not part.isdigit():
+        return None
+    return int(whole) * 100 + int((part + "00")[:2])`]],w:"Bad input now stops at the door."},
+{n:"The report",t:"<p>Write <code>report</code>. It returns text with one line for each kind, <b>the biggest first</b>, then the total, then how it compares with the budget:</p><pre>food $11.00\ntravel $2.50\nTotal $13.50\nLeft $6.50</pre><p>If they spent too much, the last line is <code>Over by $3.50</code>. Exactly on budget is <code>Left $0.00</code>.</p>",
+ add:[["report",`def report(expenses, budget):
+    lines = []
+    # one line for each kind, the biggest first
+    # then the total, then Left or Over by
+    return "\\n".join(lines)`]],
+ k:[[`e = []
+add(e, "Bus", 250, "travel")
+add(e, "Soup", 600, "food")
+add(e, "Bread", 500, "food")
+print(report(e, 2000))`,"food $11.00\ntravel $2.50\nTotal $13.50\nLeft $6.50"],[`e = []
+add(e, "Shoes", 5000, "clothes")
+print(report(e, 4650))`,"clothes $50.00\nTotal $50.00\nOver by $3.50"],["print(report([], 1000))","Total $0.00\nLeft $10.00"]],
+ h:["You've already written the hard parts: by_kind, total and money.","sorted(totals, key=totals.get, reverse=True) gives the kinds, the biggest first.","left = budget - total(expenses). If left is below 0, show -left."],
+ a:[["report",`def report(expenses, budget):
+    lines = []
+    totals = by_kind(expenses)
+    for kind in sorted(totals, key=totals.get, reverse=True):
+        lines.append(f"{kind} {money(totals[kind])}")
+    lines.append(f"Total {money(total(expenses))}")
+    left = budget - total(expenses)
+    if left < 0:
+        lines.append(f"Over by {money(-left)}")
+    else:
+        lines.append(f"Left {money(left)}")
+    return "\\n".join(lines)`]],w:"Notice how short it is. Small functions fit together like bricks."},
+{n:"Save and load",t:"<p>When a program stops, its variables are gone. Write <code>save</code>, which turns the list into JSON text, and <code>load</code>, which turns it back. If the text is damaged, <code>load</code> returns an empty list.</p><p>On a real computer, you'd write this text to a file.</p>",
+ add:[["save",`import json
+
+def save(expenses):
+    return ""`],["load",`def load(text):
+    return []`]],
+ k:[[`e = []
+add(e, "Bus", 250, "travel")
+print(load(save(e)) == e, type(save(e)) == str)`,"True True"],['print(load(\'[{"what": "Tea", "cents": 300, "kind": "food"}]\')[0]["what"])',"Tea"],['print(load(\'[{"what": "Te\'))',"[]"]],
+ h:["json.dumps(x) makes text, and json.loads(text) reads it.","Damaged text raises a ValueError. Catch it with try and except."],
+ a:[["save",`import json
+
+def save(expenses):
+    return json.dumps(expenses)`],["load",`def load(text):
+    try:
+        return json.loads(text)
+    except ValueError:
+        return []`]],w:"Add a few expenses of your own at the bottom, print the report, and press Run."}];
+const P={key:"expenses",steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
+$("heroOut").textContent=PY.run(PROJECT.answer(P,6)+`
+e = []
+add(e, "Groceries", 6420, "food")
+add(e, "Bus pass", 3000, "travel")
+add(e, "Lunch", 1150, "food")
+add(e, "Movie", 1400, "fun")
+print(report(e, 15000))`).out;
+PROJECT.decide($("dc"),[
+["How do you keep $19.99?",[["As the decimal number 19.99",0,"It's easy to write, but in Python 0.1 + 0.2 gives 0.30000000000000004. Tiny errors like that add up, and totals stop matching. Fine for a sketch, risky for real money."],["As 1999 whole cents",1,"Adding is always exact. You pay with a little work each time you show an amount. Be careful with currencies that have no cents, or three decimals."],["With a decimal type made for money",1,"Python has one, called Decimal, and databases have NUMERIC. It's exact for amounts like these and reads well. It's slower, and everyone on the team must remember to use it."]]],
+["Someone types an amount that makes no sense. What then?",[["Save it as $0",0,"The program never complains, and the monthly total is quietly wrong. Hidden mistakes are the most expensive kind."],["Stop the whole program",0,"Nobody misses the problem, but one typing slip now loses the person's place. That's harsh for a slip that's easy to fix."],["Say what's wrong, and ask again",1,"The person can fix it at once, and only good data gets in. It takes a bit more code."]]],
+["You now have 5 years of expenses, and two people use them at once. Where do they live?",[["One JSON file",0,"Each save rewrites everything, and if two people save at the same moment, one of them loses their changes."],["A database",1,"It finds one month without reading the rest, and it keeps two people from overwriting each other. It's one more thing to look after."],["Keep it all in memory",0,"It's fast, but one power cut and it's gone."]]]]);
+PROJECT.rubric($("rb"),"expenses",["It does what I planned, and I tried it with at least three different examples.","I tried the edges: nothing entered, zero, and a very large amount.","Bad input gets a clear message, not a crash.","Each function does one job, and its name says which.","I could explain each line to a friend.","The seven steps above still pass."]);
+PROJECT.explain($("ex"),"In your own words: why does the program check its input in one place, and not in every function?","Once parse_money has turned the text into a whole number of cents, the rest of the program can rely on it. If each function did its own checking, the rules would be repeated and would slowly drift apart. When a rule changes, you change it in one place.");
+SITE.boot(()=>{});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

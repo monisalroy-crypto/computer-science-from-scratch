@@ -125,7 +125,7 @@ const own=k=>TOPICS.map((t,i)=>[t,i]).filter(([t])=>t[4]==k),done=l=>l.filter(([
 $("nL").textContent=TOPICS.length;
 /* strata: most advanced part on top, widening down to the first */
 $("ladder").innerHTML=PARTS.map(([k,name],i)=>{const l=own(k),d=done(l);
- return `<a href="#part-${k}" data-group="${k}" class="${i==PARTS.length-1?"top":i?"":"end"}" style="--w:${100-i*(innerWidth<600?1.6:4)}%"><b>${i+1}</b><span>${esc(name)}</span><small>${d?`${d} of ${l.length} done`:`${l.length} lesson${l.length==1?"":"s"}`}</small></a>`}).reverse().join("");
+ return `<a href="#part-${k}" data-group="${k}" class="${i==PARTS.length-1?"top":i?"":"end"}" style="--w:${100-i*(innerWidth<600?1.4:3.4)}%"><b>${i+1}</b><span>${esc(name)}</span><small>${d?`${d} of ${l.length} done`:`${l.length} lesson${l.length==1?"":"s"}`}</small></a>`}).reverse().join("");
 $("groups").innerHTML=PARTS.map(([k,name,what],i)=>{const l=own(k);
  return `<section class="grp" id="part-${k}" data-group="${k}"><div><h3>${i+1}. ${esc(name)}</h3><p>${esc(what)}</p><p class="muted">${done(l)} of ${l.length} quizzes finished. About ${hours(l)} in all.</p></div><div class="tcards">${l.map(([t,i])=>`<a class="tcard${seen[t[0]]?" seen":""}" href="${t[0]}"><span class="num">${i+1}</span><h4>${esc(t[1])}</h4><p>${esc(t[2])}</p><span class="do">${esc(t[3])}</span><span class="st">${COURSE.MINUTES[t[0]]?`About ${COURSE.MINUTES[t[0]]} minutes. `:""}${state(t[0])}</span></a>`).join("")}</div></section>`}).join("");
 const n=TOPICS.filter(t=>SAVE.passed(quiz[t[0]])).length;

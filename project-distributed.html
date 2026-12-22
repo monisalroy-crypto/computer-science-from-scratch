@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project: an app that survives failures</title>
+<meta name="claude:search" content="Part of a beginner computer science course: a hands-on project. In seven checked steps you build a tiny distributed app in Python: retry when a message is lost, wait longer each time, don't count twice, copy data to three servers, need a majority, read the newest copy, and let a stopped server catch up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.sv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sv div{border:2px solid var(--line);border-radius:12px;padding:12px;text-align:center}.sv .off{opacity:.55;border-style:dashed}.sv b{display:block}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="projects">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Project: an app that survives failures</h1>
+<p>A stadium counts its visitors with phones at every gate. The Wi-Fi drops messages, and in the second half one server stops. The count still has to be right. You'll write the code that makes sure of it.</p>
+<p>Everything here is simulated on this page, so you can break things as often as you like.</p>
+<div class="lvs"><a href="#links">Beginner</a><a href="#build">Intermediate</a><a href="#choose">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 10px">Three copies. One is down. Two still agree.</p><div class="sv"><div><b>Server A</b>412</div><div><b>Server B</b>412</div><div class="off"><b>Server C</b>stopped</div></div></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#links">How it links</a><a href="#build">Build it</a><a href="#choose">Choose</a><a href="#alone">On your own</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="links"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>How this links to the rest of computer science</h2>
+<p>One computer either works or it doesn't. With several, some work, some don't, and nobody is quite sure which. Every large app lives with that.</p>
+<div class="cards">
+<div class="card"><h3>The ideas</h3><p>Lost messages, majorities and copies come from <a href="distributed-systems.html">Distributed systems</a>.</p></div>
+<div class="card"><h3>The network</h3><p><a href="12-networks.html">Networks and the internet</a> showed why messages get lost in the first place.</p></div>
+<div class="card"><h3>The same trouble, smaller</h3><p>Two threads that change one number have a similar problem. See <a href="threads-and-locks.html">Threads and locks</a>.</p></div>
+<div class="card"><h3>Where you meet it</h3><p>It's why tapping Pay twice shouldn't charge you twice, as in <a href="tap-pay.html">What happens when you tap Pay</a>.</p></div>
+</div>
+<h3 style="margin-top:26px">Think first: what does silence mean?</h3>
+<p>You send "add 1" and hear nothing. Either the message got lost on the way there, or the server did it and the <b>answer</b> got lost. From where you stand, both look the same. Most of this project comes from that one fact.</p>
+</div></section>
+
+<section class="band" id="build"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Build it, one step at a time</h2>
+<p>The program starts with a pretend network, <code>Net</code>. You tell it in advance which messages to lose: <code>"request"</code> means it never arrives, and <code>"reply"</code> means the work is done but the answer is lost. Both raise a <code>TimeoutError</code>. You don't have to change it.</p>
+<div id="pj"></div>
+</div></section>
+
+<section class="band pale" id="choose"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Choices that professionals argue about</h2>
+<div id="dc"></div>
+</div></section>
+
+<section class="band" id="alone"><div class="in">
+<h2>Now without the checks</h2>
+<ul>
+<li>Use five servers. How many may stop before saving is refused?</li>
+<li>Let the gates keep counting while they're offline, and send everything later.</li>
+<li>Write a test that loses messages at random 1,000 times, and check that the count is right each time.</li>
+</ul>
+<div id="rb"></div>
+<div class="panel" style="margin-top:20px" id="ex"></div>
+<div class="note" style="margin-top:20px"><b>What's left out:</b> here, one program does the writing. When several programs write at the same time, they also have to agree on the order. That takes a consensus method such as Raft, and professionals use well-tested software for it instead of writing their own.</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<div class="srckeep"><p class="src">Every answer in this project was run in the full Python as well as in the small version on this page.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"project-distributed.html",
+gl:[
+["timeout","Timeout","Giving up on waiting for an answer.","Hanging up when nobody picks up the phone.","No answer after 2 seconds"],
+["retry","Retry","Sending the same request again.","Knocking a second time.","Up to 5 tries"],
+["backoff","Backoff","Waiting longer after each failed try.","Giving a busy waiter more time each time you wave.","1, 2, 4, 8 seconds"],
+["idem","Idempotent","Doing it twice has the same effect as doing it once.","Pressing an elevator button that's already lit.","A request with a number that the server remembers"],
+["replica","Replica","A copy of the data on another machine.","A spare key at a friend's house.","Servers A, B and C"],
+["quorum","Majority (quorum)","More than half of the machines. Any two majorities share at least one member.","A vote that needs more than half of the room.","2 of 3, or 3 of 5"],
+["version","Version number","A number that goes up with each change, so you can tell new from old.","\"Draft 4\" on a document.","(version 7, value 412)"]
+],
+quiz:[
+["You sent \"add 1\" and got no answer. What do you know?",["It wasn't done","It was done","The server is broken","Nothing for certain: it may or may not have been done"],3,"A lost request and a lost answer look the same from your side."],
+["Why does each request carry its own number?",["So the server can tell a repeat from a new one","To count the servers","To make it secret","To sort them by size"],0,"The server remembers the numbers it has handled, and answers a repeat without doing the work again."],
+["Why wait longer after each failed try?",["Computers get tired","It's required by law","So thousands of retries don't pile onto a server in trouble","To save electricity"],2,"If everyone retries at once, a slow server gets buried. Real systems also add a random bit, so that they don't all come back together."],
+["Three servers, and two saved the new value. Can it count as saved?",["No, all three are needed","Yes, two is a majority","Only if the third says no","Yes, one would do too"],1,"Any later majority includes at least one of those two, so the new value can always be found."],
+["You read (version 3, 40) from A and (version 5, 42) from B. Which is right?",["42, because its version is newer","40, because A comes first","41, the average","Neither"],0,"A missed some changes. The version number shows which copy is the latest."],
+["Two of three servers are down. What should saving do?",["Save on the one that's left and say it's fine","Refuse, and say so","Save nothing and say it's fine","Delete the data"],1,"With only one copy, a later majority might never see the change. Refusing is honest."],
+["Server C was off for an hour. What must happen before you rely on it?",["It must be painted","Its name must change","It must count from 0 again","It must catch up with the newest version"],3,"Until then its data is old. That's what step 7 does."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script src="assets/project.js"></script>
+<script>
+{
+const {$}=SITE;
+const NET=`class Net:
+    """A pretend network. lost={2: "request", 3: "reply"} loses two messages."""
+    def __init__(self, lost=None):
+        self.lost = lost or {}
+        self.sent = 0
+
+    def call(self, function, *args):
+        self.sent = self.sent + 1
+        fate = self.lost.get(self.sent)
+        if fate == "request":
+            raise TimeoutError("no answer")
+        answer = function(*args)
+        if fate == "reply":
+            raise TimeoutError("no answer")
+        return answer`;
+const S=[
+{n:"One counter",t:"<p>Write the class <code>Counter</code>, which lives on a server. It starts with <code>self.count = 0</code>. Its method <code>add(n, request_id)</code> adds n and returns the new count. Ignore <code>request_id</code> for now. You'll need it soon.</p>",
+ add:[["Net",NET],["Counter",`class Counter:
+    def __init__(self):
+        self.count = 0
+
+    def add(self, n, request_id):
+        # add n, and return the new count
+        return 0`]],
+ k:[['c = Counter()\nprint(c.add(1, "a"), c.add(5, "b"), c.count)',"1 6 6"],['net = Net()\nc = Counter()\nprint(net.call(c.add, 2, "a"))',"2"]],
+ h:["self.count belongs to this one counter.","Change self.count first, then return it."],
+ a:[["Net",NET],["Counter",`class Counter:
+    def __init__(self):
+        self.count = 0
+
+    def add(self, n, request_id):
+        self.count = self.count + n
+        return self.count`]]},
+{n:"Try again",t:"<p>Write <code>send(net, function, args, tries)</code>. It calls <code>net.call(function, *args)</code>. If that raises a <code>TimeoutError</code>, it tries again, up to <code>tries</code> times in all. If every try fails, it returns <code>None</code>.</p>",
+ add:[["send",`def send(net, function, args, tries):
+    # try up to "tries" times
+    return net.call(function, *args)`]],
+ k:[['net = Net({1: "request", 2: "request"})\nc = Counter()\nprint(send(net, c.add, (1, "a"), 5), net.sent)',"1 3"],['net = Net({1: "request", 2: "request", 3: "request"})\nc = Counter()\nprint(send(net, c.add, (1, "a"), 3), c.count, net.sent)',"None 0 3"]],
+ h:["for attempt in range(tries): and a try inside it.","Return as soon as it works. After the loop, return None."],
+ a:[["send",`def send(net, function, args, tries):
+    for attempt in range(tries):
+        try:
+            return net.call(function, *args)
+        except TimeoutError:
+            pass
+    return None`]],w:"It works. But only lost requests were tested. What if the <b>answer</b> gets lost?"},
+{n:"Don't count twice",t:"<p>One visitor walks in. The server counts 1, but its answer is lost, so <code>send</code> tries again, and the server counts 2. Fix that in <code>Counter</code>: remember each <code>request_id</code> with the answer it got. When the same one comes again, return that old answer and change nothing.</p>",
+ k:[['net = Net({1: "reply"})\nc = Counter()\nprint(send(net, c.add, (1, "visitor-1"), 5), c.count)',"1 1"],['net = Net({1: "reply", 2: "request", 3: "reply"})\nc = Counter()\nsend(net, c.add, (1, "visitor-1"), 5)\nprint(send(net, c.add, (1, "visitor-2"), 5), c.count)',"2 2"],['c = Counter()\nc.add(1, "a")\nc.add(1, "b")\nprint(c.add(1, "a"), c.count)',"1 2"]],
+ h:["Make a dictionary in __init__: self.done = {}","At the top of add: if request_id in self.done, return self.done[request_id]."],
+ a:[["Counter",`class Counter:
+    def __init__(self):
+        self.count = 0
+        self.done = {}
+
+    def add(self, n, request_id):
+        if request_id in self.done:
+            return self.done[request_id]
+        self.count = self.count + n
+        self.done[request_id] = self.count
+        return self.count`]],w:"Now trying again is always safe. The word for that is idempotent."},
+{n:"Wait politely",t:"<p>A server in trouble doesn't need 1,000 phones knocking non-stop. Write <code>waits(tries, most)</code>. It returns the list of seconds to wait <b>between</b> tries: 1, 2, 4, 8 and so on, but never more than <code>most</code>. For 5 tries, there are 4 waits.</p>",
+ add:[["waits",`def waits(tries, most):
+    return []`]],
+ k:[["print(waits(5, 60), waits(1, 60))","[1, 2, 4, 8] []"],["print(waits(8, 10))","[1, 2, 4, 8, 10, 10, 10]"]],
+ h:["2 ** i gives 1, 2, 4, 8 for i = 0, 1, 2, 3.","min(a, b) keeps it under the limit."],
+ a:[["waits",`def waits(tries, most):
+    return [min(2 ** i, most) for i in range(tries - 1)]`]],w:"This page doesn't really wait. A real program would call time.sleep, and add a small random extra."},
+{n:"Three copies",t:"<p>One server is one accident away from zero. <code>Replica</code> holds one copy: a version number and a value. Write <code>save(replicas, version, value)</code>. It writes to every replica that's up, and returns <code>True</code> only if <b>more than half of all</b> replicas took it.</p>",
+ add:[["Replica",`class Replica:
+    def __init__(self):
+        self.up = True
+        self.version = 0
+        self.value = 0`],["save",`def save(replicas, version, value):
+    return False`]],
+ k:[["r = [Replica(), Replica(), Replica()]\nprint(save(r, 1, 412), [x.value for x in r])","True [412, 412, 412]"],["r = [Replica(), Replica(), Replica()]\nr[2].up = False\nprint(save(r, 1, 412), [x.value for x in r])","True [412, 412, 0]"],["r = [Replica(), Replica(), Replica()]\nr[0].up = r[1].up = False\nprint(save(r, 1, 412))","False"],["r = [Replica(), Replica(), Replica(), Replica()]\nr[0].up = r[1].up = False\nprint(save(r, 1, 5))","False"]],
+ h:["Count how many replicas took it.","More than half: taken * 2 > len(replicas). With 4 replicas, 2 isn't enough."],
+ a:[["Replica",`class Replica:
+    def __init__(self):
+        self.up = True
+        self.version = 0
+        self.value = 0`],["save",`def save(replicas, version, value):
+    taken = 0
+    for r in replicas:
+        if r.up:
+            r.version = version
+            r.value = value
+            taken = taken + 1
+    return taken * 2 > len(replicas)`]],w:"When it returns False, one copy may still hold the new value. So False means \"not certain\", not \"nothing happened\"."},
+{n:"Read the newest",t:"<p>Server C was off during a save, and now it's back with old data. Write <code>load(replicas)</code>. It looks at all the replicas that are up. If they aren't more than half, it returns <code>None</code>. If they are, it returns the value with the <b>highest version</b>.</p>",
+ add:[["load",`def load(replicas):
+    return None`]],
+ k:[["r = [Replica(), Replica(), Replica()]\nr[2].up = False\nsave(r, 1, 412)\nr[2].up = True\nr[0].up = False\nprint(load(r))","412"],["r = [Replica(), Replica(), Replica()]\nsave(r, 1, 10)\nr[0].up = False\nsave(r, 2, 7)\nr[0].up = True\nprint(load(r))","7"],["r = [Replica(), Replica(), Replica()]\nsave(r, 1, 10)\nr[0].up = r[1].up = False\nprint(load(r))","None"]],
+ h:["alive = [r for r in replicas if r.up]","max(alive, key=lambda r: r.version) is the replica with the newest version. The biggest value isn't always the newest."],
+ a:[["load",`def load(replicas):
+    alive = [r for r in replicas if r.up]
+    if len(alive) * 2 <= len(replicas):
+        return None
+    newest = max(alive, key=lambda r: r.version)
+    return newest.value`]],w:"Two majorities always overlap. So at least one replica you ask has seen the last successful save."},
+{n:"Catch up",t:"<p>Write <code>catch_up(replicas)</code>. Among the replicas that are up, it copies the newest version and value to every one that's behind. It returns how many it had to fix. As before, it needs more than half to be up. If not, it changes nothing and returns 0.</p>",
+ add:[["catch_up",`def catch_up(replicas):
+    return 0`]],
+ k:[["r = [Replica(), Replica(), Replica()]\nr[2].up = False\nsave(r, 1, 412)\nr[2].up = True\nprint(catch_up(r), [x.value for x in r], [x.version for x in r])","1 [412, 412, 412] [1, 1, 1]"],["r = [Replica(), Replica(), Replica()]\nsave(r, 1, 5)\nprint(catch_up(r))","0"],["r = [Replica(), Replica(), Replica()]\nr[2].up = False\nsave(r, 1, 412)\nr[0].up = False\nr[2].up = True\ncatch_up(r)\nr[1].up = False\nr[0].up = True\nprint(load(r))","412"]],
+ h:["Find the newest one the same way as in load.","Then loop over the ones that are up, and fix those whose version is lower."],
+ a:[["catch_up",`def catch_up(replicas):
+    alive = [r for r in replicas if r.up]
+    if len(alive) * 2 <= len(replicas):
+        return 0
+    newest = max(alive, key=lambda r: r.version)
+    fixed = 0
+    for r in alive:
+        if r.version < newest.version:
+            r.version = newest.version
+            r.value = newest.value
+            fixed = fixed + 1
+    return fixed`]],w:"The app now survives lost messages, lost answers and a stopped server."}];
+const P={key:"distributed",steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
+PROJECT.decide($("dc"),[
+["The network splits. One gate can only reach one of the three servers. What should it do?",[["Stop counting until the network is back",1,"The count is never wrong, but the gate stands still. That's right for bank balances, and hard to explain to a queue in the rain."],["Keep counting, and merge later",1,"The queue moves. For a while, nobody knows the exact total. Visitor counts add up well afterward, but two people buying the same seat wouldn't."],["Pretend everything is fine",0,"The gate shows a number that may be wrong, and nobody is told. Whatever you choose, say so on the screen."]]],
+["How long should the server remember request numbers?",[["Forever",0,"It's safe, but the list grows without end."],["For a day",1,"Nobody retries a gate scan after a day. You have to pick a time that's longer than any retry, and write it down."],["For one second",0,"A phone that comes back after a minute gets counted twice. That's the bug you've just fixed."]]],
+["Does your school club's sign-up page need three servers?",[["Yes, always",0,"Three servers cost more, and there's more to go wrong and to understand. Most small sites never need it."],["No, one server and a good backup",1,"If it's down for an hour, people sign up later. Test the backup now and then. Add machines when a real need appears."]]]]);
+PROJECT.rubric($("rb"),"distributed",["I tested a lost request and a lost answer, apart from each other.","Trying anything twice has the same effect as doing it once.","When the app can't be sure, it says so.","I stopped each server once, and the app gave no wrong answer.","I can explain why more than half is enough, and exactly half isn't.","The seven steps above still pass."]);
+PROJECT.explain($("ex"),"In your own words: why is \"add 1\" risky to send twice, while \"set the light to on\" isn't?","\"Add 1\" changes the result each time it's done, so a repeat gives a wrong count. \"Set the light to on\" always ends in the same state, however often you do it. It's idempotent by nature. A request number gives \"add 1\" the same safety.");
+SITE.boot(()=>{});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

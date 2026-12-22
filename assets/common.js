@@ -12,7 +12,8 @@ const PARTS=[
  ["trust","Trust and security","How systems and people stay safe."],
  ["smart","Intelligent computing","How computers learn from examples."],
  ["advanced","Advanced computer science","The big questions, and what computers can never do."],
- ["world","Technology in the real world","How it all gets used, and what it means for people."]];
+ ["world","Technology in the real world","How it all gets used, and what it means for people."],
+ ["projects","Hands-on projects","Put several lessons together and build something that works."]];
 /* file, title, one-line summary, what you do there, part */
 const TOPICS=[
  ["01-what-is-a-computer.html","What a computer is","The big picture: input, processing, memory, output.","Sort everyday things into input, processing, memory and output.","foundations"],
@@ -108,10 +109,17 @@ const TOPICS=[
  ["health.html","Computers in health care","What computers do in a hospital and in biology.","Look inside a body with a slider, and put DNA back together.","world"],
  ["money.html","Computers in money","How banks, stock markets and blockchains work.","Keep the books, and try to falsify a blockchain.","world"],
  ["maps.html","Maps and location","How your phone knows where you are, and how digital maps work.","Find yourself with satellites, and shrink Greenland.","world"],
- ["21-society.html","Computers and society","Privacy, bias, copyright, accessibility and the planet.","Follow a day's data trail, pick cookie settings, see bias in a hiring model.","world"]
+ ["21-society.html","Computers and society","Privacy, bias, copyright, accessibility and the planet.","Follow a day's data trail, pick cookie settings, see bias in a hiring model.","world"],
+ ["project-expenses.html","Project: an expense tracker","A small, complete program that knows where the money went.","Write it in seven checked steps, then plan your own version.","projects"],
+ ["project-database.html","Project: a tool library database","Design tables, rules and questions for neighbors who share tools.","Write real SQL in eight checked steps, and hand over a drill safely.","projects"],
+ ["project-api.html","Project: build and protect an API","The part of a server that decides who gets what.","Write it in seven checked steps, then attack it yourself.","projects"],
+ ["project-search.html","Project: a small search engine","Words, an index and ranking, until your own search box works.","Write it in seven checked steps, then search with your own code.","projects"],
+ ["project-model.html","Project: train and test a model","A model that guesses whether an avocado is ripe, and an honest test.","Build it from lists and loops in seven checked steps.","projects"],
+ ["project-distributed.html","Project: an app that survives failures","Messages get lost and servers stop, and the app keeps the right count.","Lose messages, copy the data, stop a server, and let it catch up.","projects"],
+ ["project-health-data.html","Project: exchange health data safely","Test results from another lab, for invented patients, without mix-ups.","Check, convert, match and protect results in seven checked steps.","projects"]
 ];
 /* about how many minutes each lesson takes, made by site-tools/minutes.js */
-const MINUTES={"01-what-is-a-computer.html":10,"05-media.html":25,"06-operating-systems.html":55,"07-algorithms.html":35,"08-programming.html":30,"09-data-structures.html":25,"10-programming-2.html":25,"11-json.html":25,"12-networks.html":25,"13-web.html":20,"14-databases.html":20,"15-cloud.html":25,"16-security.html":50,"17-software-dev.html":25,"18-data-analysis.html":35,"19-ai-ml.html":25,"20-big-ideas.html":25,"21-society.html":25,"advanced-sql.html":20,"apps-talk.html":30,"arduino.html":20,"assembly.html":20,"attacks.html":25,"backend.html":25,"binary-and-logic.html":25,"building-with-ai.html":25,"coding-setup.html":25,"computational-thinking.html":20,"containers.html":20,"counting-and-chance.html":25,"cryptography.html":20,"data-engineering.html":20,"data-structures-2.html":15,"database-design.html":15,"databases-at-scale.html":20,"debugging.html":20,"defending.html":20,"designing-for-people.html":20,"distributed-systems.html":20,"electricity.html":20,"electronics.html":20,"email-live.html":20,"games.html":25,"gates-to-cpu.html":40,"graph-theory.html":20,"graphics.html":20,"hard-problems.html":20,"health.html":25,"how-languages-work.html":20,"information-theory.html":25,"inside-the-box.html":20,"kinds-of-database.html":25,"language-models.html":20,"libraries.html":25,"linear-algebra.html":20,"linux.html":20,"looking-after.html":25,"machines-and-languages.html":15,"maps.html":25,"maths-you-use.html":20,"mobile-apps.html":20,"money.html":25,"networks-in-depth.html":25,"neural-networks.html":15,"privacy.html":20,"problem-patterns.html":20,"processors.html":25,"program-memory.html":20,"programming-practice.html":90,"proof.html":25,"proving.html":20,"quantum.html":20,"regex.html":15,"robots.html":25,"running-ai.html":25,"running-well.html":25,"search-engines.html":15,"secure-code.html":25,"signals.html":20,"simulation.html":20,"software-architecture.html":20,"statistics.html":20,"supercomputers.html":20,"system-design.html":20,"tap-pay.html":20,"tech-at-work.html":25,"terminal.html":25,"threads-and-locks.html":15,"training-models.html":20,"vpn-and-proxies.html":20,"ways-to-program.html":25,"who-can-do-what.html":20,"wireless.html":20,"working-in-tech.html":30};
+const MINUTES={"01-what-is-a-computer.html":10,"05-media.html":25,"06-operating-systems.html":55,"07-algorithms.html":35,"08-programming.html":30,"09-data-structures.html":25,"10-programming-2.html":25,"11-json.html":25,"12-networks.html":25,"13-web.html":20,"14-databases.html":20,"15-cloud.html":25,"16-security.html":50,"17-software-dev.html":25,"18-data-analysis.html":35,"19-ai-ml.html":25,"20-big-ideas.html":25,"21-society.html":25,"advanced-sql.html":20,"apps-talk.html":30,"arduino.html":20,"assembly.html":20,"attacks.html":25,"backend.html":25,"binary-and-logic.html":25,"building-with-ai.html":25,"coding-setup.html":25,"computational-thinking.html":20,"containers.html":20,"counting-and-chance.html":25,"cryptography.html":20,"data-engineering.html":20,"data-structures-2.html":15,"database-design.html":15,"databases-at-scale.html":20,"debugging.html":20,"defending.html":20,"designing-for-people.html":20,"distributed-systems.html":20,"electricity.html":20,"electronics.html":20,"email-live.html":20,"games.html":25,"gates-to-cpu.html":40,"graph-theory.html":20,"graphics.html":20,"hard-problems.html":20,"health.html":25,"how-languages-work.html":20,"information-theory.html":25,"inside-the-box.html":20,"kinds-of-database.html":25,"language-models.html":20,"libraries.html":25,"linear-algebra.html":20,"linux.html":20,"looking-after.html":25,"machines-and-languages.html":15,"maps.html":25,"maths-you-use.html":20,"mobile-apps.html":20,"money.html":25,"networks-in-depth.html":25,"neural-networks.html":15,"privacy.html":20,"problem-patterns.html":20,"processors.html":25,"program-memory.html":20,"programming-practice.html":90,"project-api.html":90,"project-database.html":90,"project-distributed.html":90,"project-expenses.html":90,"project-health-data.html":90,"project-model.html":90,"project-search.html":90,"proof.html":25,"proving.html":20,"quantum.html":20,"regex.html":15,"robots.html":25,"running-ai.html":25,"running-well.html":25,"search-engines.html":15,"secure-code.html":25,"signals.html":20,"simulation.html":20,"software-architecture.html":20,"statistics.html":20,"supercomputers.html":20,"system-design.html":20,"tap-pay.html":20,"tech-at-work.html":25,"terminal.html":25,"threads-and-locks.html":15,"training-models.html":20,"vpn-and-proxies.html":20,"ways-to-program.html":25,"who-can-do-what.html":20,"wireless.html":20,"working-in-tech.html":30};
 return {PARTS,TOPICS,MINUTES}})();
 {
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"{}")||{}}catch(e){return {}}};
@@ -189,6 +197,13 @@ const PRINTS={"01-what-is-a-computer.html":["1805438186"],
  "processors.html":["1066500265","-2123610950"],
  "program-memory.html":["577345201","1593835398"],
  "programming-practice.html":["341286214"],
+ "project-api.html":["-1605433004"],
+ "project-database.html":["551961069"],
+ "project-distributed.html":["-323549949"],
+ "project-expenses.html":["658278120"],
+ "project-health-data.html":["721466966"],
+ "project-model.html":["173446047"],
+ "project-search.html":["-674329494"],
  "proof.html":["1040669753","625215306"],
  "proving.html":["1700599111","-51395417"],
  "quantum.html":["1428067015"],
@@ -219,7 +234,7 @@ const quizzes=()=>{const all=read("cs-quiz");for(const [f,q] of Object.entries(a
 /* Progress as a file, to carry to another device. Loading adds to what is here and never lowers a score.
    The file comes from outside, so only known lessons and plain numbers are taken from it. */
 const APP="computer-science-from-scratch";
-const pack=()=>({app:APP,version:1,saved:new Date().toISOString(),visited:read("cs-visited"),quiz:read("cs-quiz"),last:read("cs-last"),practice:read("cs-prac"),habits:read("cs-security-habits")});
+const pack=()=>({app:APP,version:1,saved:new Date().toISOString(),visited:read("cs-visited"),quiz:read("cs-quiz"),last:read("cs-last"),practice:read("cs-prac"),habits:read("cs-security-habits"),projects:read("cs-proj")});
 const unpack=text=>{
  let d;try{d=JSON.parse(text)}catch(e){return null}
  if(!d||d.app!==APP||d.version!==1)return null;
@@ -237,6 +252,10 @@ const unpack=text=>{
   if(no&&share(n)>(oo?share(o):-1))scores++;quiz[f]=r}
  const mix=(key,from,ok)=>{const s=read(key);for(const [k,v] of Object.entries(obj(from)))if(v&&ok.test(k))s[k]=typeof s[k]=="number"||key=="cs-prac"?1:true;write(key,s)};
  write("cs-visited",seen);write("cs-quiz",quiz);mix("cs-prac",d.practice,/^[\w-]{1,20}$/);mix("cs-security-habits",d.habits,/^\d{1,2}$/);
+ const proj=read("cs-proj"),flags=x=>Object.fromEntries(Object.entries(obj(x)).filter(([k,v])=>/^\d{1,2}$/.test(k)&&v).map(([k])=>[k,true]));
+ for(const [k,v] of Object.entries(obj(d.projects))){if(!/^[a-z-]{1,30}$/.test(k))continue;if(k.endsWith("-list")){proj[k]={...flags(v),...flags(proj[k])};continue}
+  const n=obj(v);if(typeof n.code!="string"||n.code.length>60000||!Array.isArray(n.done))continue;const done=n.done.filter(num);if(!proj[k]||done.length>(proj[k].done||[]).length)proj[k]={code:n.code,done,at:num(n.at)?n.at:0}}
+ write("cs-proj",proj);
  if(known.has(obj(d.last).file))write("cs-last",{file:d.last.file});
  return{opened,scores}};
 window.SAVE={read,write,passed,PASS,quizzes,pack,unpack};

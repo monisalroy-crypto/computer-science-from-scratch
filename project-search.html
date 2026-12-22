@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project: a small search engine</title>
+<meta name="claude:search" content="Part of a beginner computer science course: a hands-on project. In seven checked steps you write a search engine in Python: split text into words, build an index, find pages, rank them, favor titles, forgive typing mistakes, and measure how good the results are. Then you search with your own code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.hits{list-style:none;padding:0;margin:14px 0 0}.hits li{border-bottom:1px solid var(--line);padding:10px 0}.hits b{display:block}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="projects">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Project: a small search engine</h1>
+<p>You type two words, and out of billions of pages the right one comes up. It feels like magic. It's a list, a bit of counting and one good idea, and you're about to write all three.</p>
+<p>At the end, a search box on this page runs on your code.</p>
+<div class="lvs"><a href="#links">Beginner</a><a href="#build">Intermediate</a><a href="#choose">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 8px">The one good idea: turn the pages inside out</p><pre style="margin:0" tabindex="0">page 1: tomato soup
+page 2: tomato plants
+
+tomato -> pages 1, 2
+soup   -> page 1
+plants -> page 2</pre></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#links">How it links</a><a href="#build">Build it</a><a href="#use">Use it</a><a href="#choose">Choose</a><a href="#alone">On your own</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="links"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>How this links to the rest of computer science</h2>
+<p>Search looks like one thing, but it's a meeting place. Data structures make it fast, statistics makes it good, and testing keeps it honest.</p>
+<div class="cards">
+<div class="card"><h3>Speed</h3><p>A dictionary finds a word in about one step, however many there are. That's hashing, from <a href="09-data-structures.html">Data structures</a>.</p></div>
+<div class="card"><h3>The big picture</h3><p><a href="search-engines.html">How search engines work</a> showed crawling, indexing and ranking. Here you write the last two.</p></div>
+<div class="card"><h3>Weighing words</h3><p>Rare words say more than common ones. <a href="information-theory.html">Information theory</a> explains why.</p></div>
+<div class="card"><h3>What comes next</h3><p>Chatbots that look things up first start with a search like this one. See <a href="building-with-ai.html">Building with AI</a>.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="build"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Build it, one step at a time</h2>
+<p>Each page here is a small dictionary with a <code>title</code> and a <code>text</code>. The pages live in a bigger dictionary, under their numbers.</p>
+<div id="pj"></div>
+</div></section>
+
+<section class="band pale" id="use"><div class="in">
+<h2>Search with your own code</h2>
+<p>These eight pages belong to a made-up food and garden site. The box runs <b>your</b> <code>rank</code> function from above. Finish step 5 first. Try <i>soup</i>, <i>the tomato</i> or <i>grow beans</i>.</p>
+<label for="usQ" style="font-weight:600">Search the eight pages</label>
+<div class="row" style="margin-top:6px"><input id="usQ" type="search" value="tomato soup" maxlength="60" autocomplete="off" style="flex:1 1 220px"><button type="button" class="primary" id="usGo">Search</button></div>
+<div id="usR" role="status"></div>
+</div></section>
+
+<section class="band" id="choose"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Choices that professionals argue about</h2>
+<div id="dc"></div>
+</div></section>
+
+<section class="band pale" id="alone"><div class="in">
+<h2>Now without the checks</h2>
+<ul>
+<li>Show a short piece of text around the match, as real search engines do.</li>
+<li>Let <code>-word</code> leave out pages that have that word.</li>
+<li>Treat <i>bean</i> and <i>beans</i> as the same word. Then find a case where your rule goes wrong.</li>
+</ul>
+<div id="rb"></div>
+<div class="panel" style="margin-top:20px" id="ex"></div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<div class="srckeep"><p class="src">The ranking here is a simple form of TF-IDF, a classic method. Every answer in this project was run in the full Python as well as in the small version on this page.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"project-search.html",
+gl:[
+["index","Index","A list from each word to the pages that have it.","The index at the back of a book.","soup -> pages 1 and 4"],
+["query","Query","What the person types into the search box.","The question you ask a librarian.","tomato soup"],
+["rank","Ranking","Putting the results in order, the most useful first.","A shop assistant showing you the best match first.","Page 1 before page 5"],
+["rare","Rare-word weight","Counting a word for more if few pages have it. The technical name is inverse document frequency.","\"The one with the red hat\" finds a person faster than \"the one with shoes\".","soup counts more than the"],
+["prec","Precision","The share of the results shown that are really useful.","How many of the mushrooms in your basket you can eat.","2 of 3 useful gives 0.67"],
+["recall","Recall","The share of all useful pages that were found.","How many of the good mushrooms in the forest you picked.","Found 2 of 4 gives 0.5"]
+],
+quiz:[
+["Why build an index before anyone searches?",["To make the pages prettier","So that a search doesn't have to read every page","Python needs one","To hide rare words"],1,"The slow work is done once, ahead of time. Each search then only looks up a few words."],
+["Every page contains the word \"the\". How much should it count?",["The most, because it's everywhere","As much as any other word","Almost nothing, because it doesn't tell pages apart","It should cause an error"],2,"With log(pages / pages with the word), a word that's on every page gets exactly 0."],
+["A page is titled \"Soup\". Another mentions soup once. What did step 5 do?",["It counted title words three times","It deleted the second page","It sorted by length","It removed the titles"],0,"A title usually says what a page is about, so a match there is a stronger sign."],
+["A search shows 4 results and 3 are useful. What's the precision?",["0.25","1.33","3","0.75"],3,"3 useful out of 4 shown is 0.75."],
+["You show every page on the site for every search. What happens?",["Precision is perfect","Recall is perfect, but precision is poor","Both are perfect","Both are zero"],1,"You certainly found all the useful pages, buried among all the others. You need to look at both numbers."],
+["Two pages have the same score. Why does the code then sort by number?",["Low numbers are better pages","To save memory","So that the same search always gives the same order","Python can't handle ties"],2,"Without a rule for ties, results could jump around. That confuses people and makes tests unreliable."],
+["Someone fills a page with \"soup soup soup soup\". What does your ranking do?",["It ranks the page high, so real engines need more signals","It notices the trick","It deletes the page","It crashes"],0,"Counting alone is easy to cheat. That's why real engines also look at links and many other signs."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script src="assets/project.js"></script>
+<script>
+{
+const {$,esc}=SITE;
+const PG=`pages = {
+    1: {"title": "Tomato soup", "text": "Cook the tomato slowly. Serve the soup hot."},
+    2: {"title": "Growing tomato plants", "text": "Give the plants sun and water. A tomato needs warmth."},
+    3: {"title": "Bean stew", "text": "Cook the beans for an hour. Add a tomato."},
+}`;
+const WORDS=`def words(text):
+    result = []
+    for part in text.lower().split():
+        part = part.strip(".,!?:;()'\\"")
+        if part:
+            result.append(part)
+    return result`;
+const IDX=w=>`def build_index(pages):
+    index = {}
+    for number, page in pages.items():
+        for word in words(page["text"])${w}:
+            if word not in index:
+                index[word] = {}
+            index[word][number] = index[word].get(number, 0) + 1
+    return index`;
+const FIND=`def find(index, query):
+    result = None
+    for word in words(query):
+        having = set(index.get(word, {}))
+        if result is None:
+            result = having
+        else:
+            result = result & having
+    return sorted(result or [])`;
+const RANK=`import math
+
+def rank(index, pages, query):
+    scores = {}
+    for word in words(query):
+        having = index.get(word, {})
+        if not having:
+            continue
+        weight = math.log(len(pages) / len(having))
+        for number, count in having.items():
+            scores[number] = scores.get(number, 0) + count * weight
+    found = [n for n in scores if scores[n] > 0]
+    return sorted(found, key=lambda n: (-scores[n], n))`;
+const T3='{1: {"title": "A", "text": "the soup and the bread"}, 2: {"title": "B", "text": "the garden"}, 3: {"title": "C", "text": "the soup, soup and garden"}, 4: {"title": "D", "text": "the end"}}';
+const S=[
+{n:"Split text into words",t:'<p>Write <code>words</code>. It turns text into a list of words in small letters, without the punctuation at their ends. <code>"Serve the soup, hot!"</code> becomes <code>[\'serve\', \'the\', \'soup\', \'hot\']</code>.</p>',
+ add:[["pages",PG],["words",`def words(text):
+    # small letters, no punctuation at the ends
+    return text.split()`]],
+ k:[['print(words("Serve the soup, hot!"))',"['serve', 'the', 'soup', 'hot']"],['print(words("  Wait... what?  "))',"['wait', 'what']"],['print(words("- well-known -"))',"['-', 'well-known', '-']"],['print(words("Yes ! No"))',"['yes', 'no']"]],
+ h:["text.lower().split() does most of it.",'part.strip(".,!?") removes those signs from both ends of a word.','A lone "!" becomes an empty text. Leave those out.'],a:[["pages",PG],["words",WORDS]],w:"Both the pages and the searches will go through this same function. That's why \"Soup\" finds \"soup\"."},
+{n:"Build the index",t:'<p>Now turn the pages inside out. <code>build_index</code> returns a dictionary from each word to the pages that have it, with a count: <code>{\'soup\': {1: 1, 3: 2}}</code> means once on page 1 and twice on page 3.</p>',
+ add:[["build_index",`def build_index(pages):
+    index = {}
+    for number, page in pages.items():
+        for word in words(page["text"]):
+            pass  # count this word for this page
+    return index`]],
+ k:[[`i = build_index(${T3})\nprint(i["soup"], i["garden"])`,"{1: 1, 3: 2} {2: 1, 3: 1}"],["print(build_index({}))","{}"]],
+ h:["If the word is new, give it an empty dictionary first: index[word] = {}","Then add 1 for this page: index[word][number] = index[word].get(number, 0) + 1"],a:[["build_index",IDX("")]],w:"This is the slow part, and it only happens once."},
+{n:"Find pages with all the words",t:"<p>Write <code>find</code>. It returns the numbers of the pages that have <b>every</b> word of the query, in order. If nothing fits, it returns an empty list.</p>",
+ add:[["find",`def find(index, query):
+    # the page numbers that have every word
+    return []`]],
+ k:[[`i = build_index(${T3})\nprint(find(i, "soup"), find(i, "Soup garden"), find(i, "the"))`,"[1, 3] [3] [1, 2, 3, 4]"],[`i = build_index(${T3})\nprint(find(i, "soup pizza"), find(i, ""))`,"[] []"]],
+ h:["set(index.get(word, {})) is the set of pages that have a word.","a & b gives what two sets have in common.","Start with None, so you can tell \"no word yet\" from \"nothing found\"."],a:[["find",FIND]]},
+{n:"The best one first",t:"<p>Finding isn't enough. Write <code>rank</code>, which returns the pages that have <b>any</b> of the words, the best first. For each word, a page gets <b>count × weight</b>, where the weight is <code>math.log(all pages / pages with the word)</code>.</p><p>So a word that's on every page counts 0, and a rare word counts a lot. Leave out pages with a score of 0. For a tie, the lower number comes first.</p>",
+ add:[["rank",`import math
+
+def rank(index, pages, query):
+    scores = {}
+    # add up count * weight for each word and page
+    return []`]],
+ k:[[`p = ${T3}\nprint(rank(build_index(p), p, "soup"), rank(build_index(p), p, "the soup and garden"))`,"[3, 1] [3, 1, 2]"],[`p = ${T3}\nprint(rank(build_index(p), p, "the"), rank(build_index(p), p, "pizza"))`,"[] []"],['p = {1: {"title": "", "text": "red cat"}, 2: {"title": "", "text": "red dog"}, 3: {"title": "", "text": "bird"}}\nprint(rank(build_index(p), p, "red dog"), rank(build_index(p), p, "red"))',"[2, 1] [1, 2]"]],
+ h:["len(pages) is the number of all pages, and len(index[word]) is how many have the word.","Skip words that aren't in the index, or you'll divide by zero.","sorted(scores, key=lambda n: (-scores[n], n)) puts high scores first and settles ties by number."],a:[["rank",RANK]],w:"You didn't need a list of boring words such as \"the\". The math found them by itself."},
+{n:"Titles count more",t:"<p>A page called \"Tomato soup\" is probably about tomato soup. Change <code>build_index</code> so that each word in the <b>title</b> counts three times as much as one in the text.</p>",
+ k:[['i = build_index({1: {"title": "Soup", "text": "Hot soup"}, 2: {"title": "Bread", "text": "Good with soup"}})\nprint(i["soup"], i["bread"])',"{1: 4, 2: 1} {2: 3}"],['p = {1: {"title": "Bread", "text": "soup soup"}, 2: {"title": "Soup", "text": "Warm"}, 3: {"title": "Tea", "text": "Hot"}}\nprint(rank(build_index(p), p, "soup"))',"[2, 1]"]],
+ h:["A short way: loop over the words of the text, followed by the words of the title three times.",'words(page["text"]) + words(page["title"]) * 3 makes that longer list.'],a:[["build_index",IDX(' + words(page["title"]) * 3')]],w:"Why 3 and not 5? Nobody knows until they measure it. That's step 7. First, try the search box below."},
+{n:"Did you mean...?",t:'<p>Someone types <i>tomatp</i>. Write <code>suggest</code>. If the word is in the index, return it as it is. If not, return the first word, in alphabetical order, that differs by <b>one letter</b>: one changed, one missing, or one too many. If there is none, return <code>None</code>.</p><p>Write a helper, <code>one_off(a, b)</code>, that says whether two different words are one letter apart.</p>',
+ add:[["one_off",`def one_off(a, b):
+    # True if a and b are one letter apart
+    return False`],["suggest",`def suggest(index, word):
+    return None`]],
+ k:[['print(one_off("cat", "cut"), one_off("cat", "cart"), one_off("soup", "sop"), one_off("cat", "dog"), one_off("cat", "carts"))',"True True True False False"],['i = {"soup": {}, "tomato": {}, "stew": {}, "stem": {}}\nprint(suggest(i, "tomatp"), suggest(i, "stew"), suggest(i, "ste"), suggest(i, "pizza"))',"tomato stew stem None"]],
+ h:["Same length: count the positions where the letters differ. zip(a, b) pairs them up.","Lengths that differ by 1: remove each letter of the longer word in turn, and see whether you get the shorter one.","longer[:i] + longer[i+1:] is the word without letter i."],
+ a:[["one_off",`def one_off(a, b):
+    if len(a) == len(b):
+        return sum(x != y for x, y in zip(a, b)) == 1
+    if len(a) < len(b):
+        a, b = b, a
+    if len(a) != len(b) + 1:
+        return False
+    return any(a[:i] + a[i+1:] == b for i in range(len(a)))`],["suggest",`def suggest(index, word):
+    if word in index:
+        return word
+    for candidate in sorted(index):
+        if one_off(word, candidate):
+            return candidate
+    return None`]]},
+{n:"Is it any good?",t:"<p>Opinions don't help here. People pick out the useful pages for a few searches by hand, and then you measure. Write two functions:</p><ul><li><code>precision(found, useful)</code>: which share of the pages found is useful?</li><li><code>recall(found, useful)</code>: which share of the useful pages was found?</li></ul><p>If there's nothing to divide by, return 0.</p>",
+ add:[["precision",`def precision(found, useful):
+    return 0`],["recall",`def recall(found, useful):
+    return 0`]],
+ k:[["print(precision([1, 2, 3, 4], [2, 4, 9]), round(recall([1, 2, 3, 4], [2, 4, 9]), 2))","0.5 0.67"],["print(precision([], [1]), recall([1], []))","0 0"],["print(precision([5], [5, 6]), recall([5], [5, 6]))","1.0 0.5"]],
+ h:["Both start by counting the pages that are in both lists.","Precision divides by len(found). Recall divides by len(useful)."],
+ a:[["precision",`def precision(found, useful):
+    if not found:
+        return 0
+    return len(set(found) & set(useful)) / len(found)`],["recall",`def recall(found, useful):
+    if not useful:
+        return 0
+    return len(set(found) & set(useful)) / len(useful)`]],w:"Now you can change the 3 in step 5 and see whether the results get better, instead of guessing."}];
+const P={key:"search",steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
+const SITEP=[["Tomato soup","Cook the tomato slowly. Serve the soup hot with bread."],["Growing tomato plants","Give the plants sun and water. A tomato needs warmth to grow."],["Bean stew","Cook the beans for an hour. Add a tomato and some salt."],["Onion soup","Slice the onion thin. The soup needs time."],["When to grow beans","Plant the beans in late spring. Water them well."],["Fresh bread","Mix flour, water and salt. Let the dough rest."],["The herb garden","Basil and mint grow well in a pot by the window."],["Keeping soup fresh","Cool the soup fast, then keep it in the fridge."]];
+const go=()=>{const code=(SAVE.read("cs-proj").search||{}).code||"",q=$("usQ").value.slice(0,60);const r=PY.run(`${code}\npages = ${JSON.stringify(Object.fromEntries(SITEP.map(([t,x],i)=>[i+1,{title:t,text:x}]))).replace(/"(\d+)":/g,"$1:")}\nprint("@@@")\nprint(rank(build_index(pages), pages, ${JSON.stringify(q)}))`,{input:"",echo:false}),m=/^\[([\d, ]*)\]$/.exec(r.out.split("@@@\n").pop().trim());
+ if(r.err||!m){$("usR").innerHTML=`<p style="margin-top:12px"><b class="no">Your engine isn't ready yet.</b> ${r.err?`It stopped with <code>${esc(r.err.type)}: ${esc(r.err.msg)}</code>. `:""}Finish steps 1 to 5 above, then come back.</p>`;return}
+ const L=m[1].split(",").map(Number).filter(n=>SITEP[n-1]);$("usR").innerHTML=L.length?`<ol class="hits">${L.map(n=>`<li><b>${SITEP[n-1][0]}</b>${SITEP[n-1][1]}</li>`).join("")}</ol>`:`<p style="margin-top:12px">Your engine found nothing for "${esc(q)}".</p>`};
+$("usGo").addEventListener("click",go);$("usQ").addEventListener("keydown",e=>{if(e.key=="Enter")go()});
+PROJECT.decide($("dc"),[
+["Someone searches for two words. Show pages with both, or with either?",[["Only pages with both",0,"The results fit well, but one unusual word can leave an empty page. People often give up there."],["Pages with either, the best first",1,"There's nearly always something to show, and pages with both words usually rise to the top. The tail of the list is weak."]]],
+["When do you update the index?",[["Rebuild it all each night",0,"It's simple and hard to get wrong. Today's news can't be found until tomorrow. For a recipe site, that may be fine."],["Add each new page at once",1,"New pages show up quickly. Deleted and changed pages need care, so many systems do both: small updates now, a full rebuild now and then."]]],
+["A company offers money to be listed first. What do you do?",[["Mix it into the results quietly",0,"It pays well until people notice. In many countries, hiding that a result is an ad breaks the law."],["Show it apart, clearly marked as an ad",1,"You earn money and people can tell the difference. The pressure to make the mark smaller never quite goes away."],["Refuse",1,"It's the clearest choice for the reader. You then need another way to pay for the servers."]]]]);
+PROJECT.rubric($("rb"),"search",["I wrote down five searches and the results I'd want, before I changed the code.","I measured before and after my change.","Strange searches work too: nothing, only punctuation, a very long text.","The index is built once, not again for each search.","I can say in one sentence what my engine is bad at.","The seven steps above still pass."]);
+PROJECT.explain($("ex"),"In your own words: why is searching an index faster than reading the pages?","Reading the pages takes longer with every page you add, because each search has to go through all of them. With an index, you look up each word directly, and only touch the pages that have it. The price is the work and the space to build the index first.");
+SITE.boot(()=>{});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project: a tool library database</title>
+<meta name="claude:search" content="Part of a beginner computer science course: a hands-on project. In eight checked steps you design a small database for neighbors who lend each other tools: tables, keys and rules, then questions in SQL, and a safe hand-over in one transaction. The database runs inside the page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="projects">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Project: a tool library database</h1>
+<p>A street buys one good drill instead of twenty bad ones. Now somebody has to know who has it. You'll design the database that remembers: which tables, which rules, and which questions it can answer.</p>
+<p>A small database runs inside this page. You write real SQL, and it's checked at every step.</p>
+<div class="lvs"><a href="#links">Beginner</a><a href="#build">Intermediate</a><a href="#choose">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 8px">Three tables, linked by numbers</p><div class="cards">
+<div class="card"><p><b>people</b></p><p>id, name</p></div><div class="card"><p><b>loans</b></p><p>person_id, tool_id, dates</p></div><div class="card"><p><b>tools</b></p><p>id, name, kind</p></div></div></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#links">How it links</a><a href="#build">Build it</a><a href="#choose">Choose</a><a href="#alone">On your own</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="links"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>How this links to the rest of computer science</h2>
+<p>Behind almost every app is a database, and behind a good database is a question: what are the things here, and how do they belong together? You answer that with a pencil before you write any code.</p>
+<div class="cards">
+<div class="card"><h3>The design</h3><p>Tables, keys and NOT NULL come from <a href="database-design.html">Database design</a>.</p></div>
+<div class="card"><h3>The questions</h3><p>SELECT, JOIN and GROUP BY come from <a href="14-databases.html">Databases</a> and <a href="advanced-sql.html">Advanced SQL</a>.</p></div>
+<div class="card"><h3>The hidden math</h3><p>A table is a set of rows, and a JOIN pairs up two sets. You met sets in <a href="maths-you-use.html">Math you actually use</a>.</p></div>
+<div class="card"><h3>The app on top</h3><p>In a real app, a <a href="backend.html">backend</a> sends this SQL for you when you tap "Borrow".</p></div>
+</div>
+<h3 style="margin-top:26px">Think first: why three tables?</h3>
+<p>One person borrows many tools, and over the years one tool goes to many people. That's a <a class="term" href="#words" data-g="many">many-to-many link</a>. Neither table can hold it alone, so each loan becomes a row of its own in a table between them.</p>
+</div></section>
+
+<section class="band" id="build"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Build it, one step at a time</h2>
+<p>Your SQL runs from the top each time, in an empty database. So your script is also the complete recipe for making it again.</p>
+<div id="pj"></div>
+</div></section>
+
+<section class="band pale" id="choose"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Choices that professionals argue about</h2>
+<div id="dc"></div>
+</div></section>
+
+<section class="band" id="alone"><div class="in">
+<h2>Now design one yourself</h2>
+<p>Pick something you know: a band's concerts, a sports club, a recipe collection, a small clinic with made-up patients. On paper, write down the things, what you need to know about each, and how they belong together. Then build it. You can use the box above: copy your work somewhere safe first.</p>
+<p>Your design is done when you can tick these:</p>
+<div id="rb"></div>
+<div class="panel" style="margin-top:20px" id="ex"></div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<div class="srckeep"><p class="src">The database in this page is a small one made for these lessons. Its answers were compared with SQLite. Real databases, such as PostgreSQL, MySQL and SQLite, have much more.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"project-database.html",
+gl:[
+["table","Table","Rows about one kind of thing, with the same columns.","A sheet with a heading over each column.","people, tools, loans"],
+["pk","Primary key","The column whose value picks out exactly one row.","The number on a coat-check ticket.","id INTEGER PRIMARY KEY"],
+["fk","Foreign key","A column that points to a row in another table.","\"See page 12.\"","person_id REFERENCES people(id)"],
+["many","Many-to-many link","When each thing on one side can go with many on the other, and the other way round.","Students and classes.","A loans table between people and tools"],
+["null","NULL","Nothing is stored here: unknown, or not yet.","An empty box on a form.","back_on is NULL while the tool is out"],
+["tx","Transaction","Several changes that happen all together or not at all.","Handing over money and goods at the same moment.","BEGIN; ... COMMIT;"],
+["check","CHECK rule","A condition that each row must meet.","\"You must be this tall to ride.\"","CHECK (due_on >= out_on)"]
+],
+quiz:[
+["Why is there a separate loans table?",["Databases need at least three tables","It makes the names shorter","One person has many loans, and one tool has many borrowers","To save electricity"],2,"A many-to-many link needs its own table, with one row for each pairing."],
+["back_on is NULL. What does that mean here?",["The tool isn't back yet","The tool was returned at midnight","The row is broken","The tool was free"],0,"NULL means that no value is stored. You decide what that stands for, and write it down."],
+["Which finds the tools that are out?",["WHERE back_on = NULL","WHERE back_on IS NULL","WHERE back_on = 0","WHERE NOT back_on"],1,"Nothing is ever equal to NULL, not even NULL. IS NULL is the way to ask."],
+["Somebody tries to lend tool 99, which doesn't exist. What stops it?",["The primary key of loans","ORDER BY","The person's good memory","The foreign key on tool_id"],3,"REFERENCES tools(id) means that each loan must point to a real tool."],
+["Why does the count of loans use LEFT JOIN?",["It's faster than JOIN","It sorts the answer","So that tools with no loans still appear, with 0","It removes duplicates"],2,"A plain JOIN drops tools without a partner, so the Rake would be missing from the list."],
+["The power fails between \"returned\" and \"lent to Bo\", inside one transaction. What's in the database afterward?",["Neither change","Only the first change","Only the second change","Both changes"],0,"Without a COMMIT, the database undoes the half-finished work. That's what a transaction is for."],
+["Why put a rule in the table as well as in the app?",["Apps can't check anything","Every program that writes to the table then has to obey it","Rules in a table are free of mistakes","It hides the data"],1,"Apps change, and scripts get written in a hurry. The table is the last door that all of them pass through."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script src="assets/sql.js"></script>
+<script src="assets/project.js"></script>
+<script>
+{
+const {$}=SITE;
+const PEOPLE=`CREATE TABLE people (
+  id   INTEGER PRIMARY KEY,
+  name TEXT NOT NULL
+);`,TOOLS=`-- tools
+CREATE TABLE tools (
+  id   INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  kind TEXT
+);`,LOANS=c=>`-- loans
+CREATE TABLE loans (
+  id        INTEGER PRIMARY KEY,
+  person_id INTEGER NOT NULL REFERENCES people(id),
+  tool_id   INTEGER NOT NULL REFERENCES tools(id),
+  out_on    TEXT NOT NULL,
+  due_on    TEXT NOT NULL,
+  back_on   TEXT${c}
+);`,DATA=`-- the data so far
+INSERT INTO people (id, name) VALUES (1, 'Ana'), (2, 'Bo'), (3, 'Cy'), (4, 'Di');
+INSERT INTO tools (id, name, kind) VALUES
+  (1, 'Drill', 'power'), (2, 'Ladder', 'other'), (3, 'Saw', 'hand'),
+  (4, 'Sander', 'power'), (5, 'Rake', 'garden');
+INSERT INTO loans (id, person_id, tool_id, out_on, due_on, back_on) VALUES
+  (1, 1, 1, '2026-03-01', '2026-03-08', '2026-03-07'),
+  (2, 2, 2, '2026-03-03', '2026-03-10', '2026-03-12'),
+  (3, 3, 1, '2026-03-09', '2026-03-16', NULL),
+  (4, 1, 3, '2026-03-10', '2026-03-24', NULL),
+  (5, 2, 1, '2026-02-10', '2026-02-17', '2026-02-15'),
+  (6, 4, 2, '2026-03-14', '2026-03-18', NULL);`;
+const T9="INSERT INTO people (id, name) VALUES (901, 'Test'); INSERT INTO tools (id, name, kind) VALUES (901, 'Test', 'x'); ";
+const S=[
+{n:"A table for tools",t:"<p>The table for people is there. Under it, make <code>tools</code> with three columns: <code>id</code>, which is the primary key, <code>name</code>, which must be filled in, and <code>kind</code>, which may be empty.</p>",
+ add:[["CREATE TABLE people",PEOPLE],["-- tools","-- tools\n"]],
+ k:[["INSERT INTO tools (id, name, kind) VALUES (901, 'Vise', 'hand'); SELECT id, name, kind FROM tools WHERE id = 901;","901 | Vise | hand"],["INSERT INTO tools (id, name) VALUES (901, NULL); SELECT 1;","refused"],["INSERT INTO tools (id, name) VALUES (901, 'A'); INSERT INTO tools (id, name) VALUES (901, 'B'); SELECT 1;","refused"]],
+ h:["Copy the shape of the people table, and add a line.","A comma goes between columns, but not after the last one."],a:[["CREATE TABLE people",PEOPLE],["-- tools",TOOLS]],w:"\"Refused\" is a good result here. The table protects itself."},
+{n:"The link between them",t:"<p>Now <code>loans</code>, with <code>id</code>, <code>person_id</code>, <code>tool_id</code>, <code>out_on</code>, <code>due_on</code> and <code>back_on</code>. The first is the primary key. The next two must be filled in and must point to a real person and a real tool. The two dates after that must be filled in. <code>back_on</code> stays empty until the tool is back.</p><p>Write dates as text, year first: <code>'2026-03-09'</code>. Then sorting them as text also sorts them by date.</p>",
+ add:[["-- loans","-- loans\n"]],
+ k:[[T9+"INSERT INTO loans (id, person_id, tool_id, out_on, due_on) VALUES (901, 901, 901, '2026-01-01', '2026-01-08'); SELECT person_id, tool_id, back_on FROM loans WHERE id = 901;","901 | 901 | NULL"],[T9+"INSERT INTO loans (id, person_id, tool_id, out_on, due_on) VALUES (901, 999, 901, '2026-01-01', '2026-01-08'); SELECT 1;","refused"],[T9+"INSERT INTO loans (id, person_id, tool_id, out_on, due_on) VALUES (901, 901, 999, '2026-01-01', '2026-01-08'); SELECT 1;","refused"],[T9+"INSERT INTO loans (id, person_id, tool_id, out_on, due_on) VALUES (901, 901, 901, NULL, '2026-01-08'); SELECT 1;","refused"]],
+ h:["A pointing column looks like this: person_id INTEGER NOT NULL REFERENCES people(id)","A column that may be empty has no NOT NULL."],a:[["-- loans",LOANS("")]],w:"Nobody can lend a tool that doesn't exist."},
+{n:"Who has what?",t:"<p>The data has arrived. Write a query under it that shows everything that's out right now: the person's name, the tool's name, and <code>out_on</code>, with the oldest loan first.</p>",
+ add:[["-- the data so far",DATA],["-- who has what","-- who has what\n"]],k:[[null,"Cy | Drill | 2026-03-09\nAna | Saw | 2026-03-10\nDi | Ladder | 2026-03-14"]],
+ h:["Start FROM loans, then JOIN people ON people.id = loans.person_id. Do the same for tools.","Both tables have a column called name, so say which: people.name.","Still out means back_on IS NULL."],
+ a:[["-- the data so far",DATA],["-- who has what",`-- who has what
+SELECT people.name, tools.name, loans.out_on
+FROM loans
+JOIN people ON people.id = loans.person_id
+JOIN tools  ON tools.id = loans.tool_id
+WHERE loans.back_on IS NULL
+ORDER BY loans.out_on;`]],w:"Three tables of numbers and dates turned into one answer that a person can read."},
+{n:"What can I borrow?",t:"<p>Show the names of the tools that are <b>not</b> out, in alphabetical order. Careful: some tools have never been lent at all.</p>",
+ add:[["-- free now","-- free now\n"]],k:[[null,"Rake\nSander"]],
+ h:["First think of the opposite: which tool_ids are out?","SELECT tool_id FROM loans WHERE back_on IS NULL gives those. Put it in parentheses after NOT IN."],
+ a:[["-- free now",`-- free now
+SELECT name
+FROM tools
+WHERE id NOT IN (SELECT tool_id FROM loans WHERE back_on IS NULL)
+ORDER BY name;`]],w:"NOT IN is safe here because tool_id can never be NULL. With a NULL in that list, the answer would be empty."},
+{n:"Worth its money?",t:"<p>Which tools are popular? Show each tool's name and how often it was lent, the most popular first. For a tie, sort by name. Tools that were never lent must show 0.</p>",
+ add:[["-- popular","-- popular\n"]],k:[[null,"Drill | 3\nLadder | 2\nSaw | 1\nRake | 0\nSander | 0"]],
+ h:["LEFT JOIN keeps each tool, even without a loan.","COUNT(loans.id) counts only real loans. COUNT(*) would give the Rake a 1.","ORDER BY can have two parts: the count DESC, then the name."],
+ a:[["-- popular",`-- popular
+SELECT tools.name, COUNT(loans.id) AS times
+FROM tools
+LEFT JOIN loans ON loans.tool_id = tools.id
+GROUP BY tools.id, tools.name
+ORDER BY times DESC, tools.name;`]],w:"Now the street can decide with facts whether to buy a second drill."},
+{n:"A rule about time",t:"<p>Somebody could type a return date before the loan date. Go back <b>up</b> to your <code>loans</code> table and add two rules with <code>CHECK</code>: <code>due_on</code> and <code>back_on</code> can't be before <code>out_on</code>.</p>",
+ k:[[T9+"INSERT INTO loans (id, person_id, tool_id, out_on, due_on) VALUES (901, 901, 901, '2026-01-09', '2026-01-08'); SELECT 1;","refused"],[T9+"INSERT INTO loans (id, person_id, tool_id, out_on, due_on, back_on) VALUES (901, 901, 901, '2026-01-09', '2026-01-12', '2026-01-02'); SELECT 1;","refused"],[T9+"INSERT INTO loans (id, person_id, tool_id, out_on, due_on, back_on) VALUES (901, 901, 901, '2026-01-09', '2026-01-09', '2026-01-09'); SELECT id FROM loans WHERE id = 901;","901"],[T9+"INSERT INTO loans (id, person_id, tool_id, out_on, due_on) VALUES (901, 901, 901, '2026-01-09', '2026-01-12'); SELECT id FROM loans WHERE id = 901;","901"]],
+ h:["A rule can go on its own line, after the last column: CHECK (due_on >= out_on)","When back_on is NULL, the comparison is unknown, and CHECK lets unknown pass. That's what you want here."],
+ a:[["-- loans",LOANS(",\n  CHECK (due_on >= out_on),\n  CHECK (back_on >= out_on)")]],w:"You changed the design after the data was in, and everything still works. That's worth a small cheer."},
+{n:"Friendly reminders",t:"<p>Today is 2026-03-20. Show who's late: the person's name, the tool's name and <code>due_on</code>, the most overdue first.</p>",
+ add:[["-- late","-- late\n"]],k:[[null,"Cy | Drill | 2026-03-16\nDi | Ladder | 2026-03-18"]],
+ h:["It's your query from step 3, with one more condition.","due_on < '2026-03-20', and the tool must still be out."],
+ a:[["-- late",`-- late
+SELECT people.name, tools.name, loans.due_on
+FROM loans
+JOIN people ON people.id = loans.person_id
+JOIN tools  ON tools.id = loans.tool_id
+WHERE loans.back_on IS NULL
+  AND loans.due_on < '2026-03-20'
+ORDER BY loans.due_on;`]]},
+{n:"A safe hand-over",t:"<p>On 2026-03-20, Cy brings back the drill (loan 3) and Bo (person 2) takes it straight away, due 2026-03-27. Those are two changes that belong together. Write both inside one transaction, so that they happen together or not at all.</p>",
+ add:[["-- hand-over","-- hand-over\nBEGIN;\n\nCOMMIT;"]],k:[["SELECT person_id, out_on, due_on, back_on FROM loans WHERE tool_id = 1 AND out_on >= '2026-03-09' ORDER BY out_on;","3 | 2026-03-09 | 2026-03-16 | 2026-03-20\n2 | 2026-03-20 | 2026-03-27 | NULL"],["SELECT COUNT(*) FROM loans WHERE back_on IS NULL;","3"]],
+ h:["The first change is an UPDATE. Don't forget WHERE id = 3, or every loan is returned.","The second is an INSERT into loans, for person 2 and tool 1. Leave out the id and the database picks the next one."],
+ a:[["-- hand-over",`-- hand-over
+BEGIN;
+UPDATE loans SET back_on = '2026-03-20' WHERE id = 3;
+INSERT INTO loans (person_id, tool_id, out_on, due_on)
+VALUES (2, 1, '2026-03-20', '2026-03-27');
+COMMIT;`]],w:"Try COMMIT again as ROLLBACK, and look at what's in the table."}];
+const P={key:"database",lang:"sql",steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
+PROJECT.decide($("dc"),[
+["Should tools have a column in_stock, set to yes or no?",[["Yes, it's quicker to read",0,"Now the same fact lives in two places: in in_stock and in the loans. One day someone updates only one of them, and the database disagrees with itself. Very large systems do accept this for speed, with care."],["No, work it out from the loans",1,"There's one source of truth, so it can't contradict itself. The question costs a little more work, and an index makes that small."]]],
+["Di moves away. What happens to Di's row?",[["Delete the person and all their loans",0,"The history of the ladder is gone, and your count of popular tools changes. Sometimes the law or a person's request does require deleting, so plan for it."],["Add a column left_on, and keep the row",1,"The history stays correct. Queries must remember to leave out people who have left. Don't keep personal details that you no longer need."]]],
+["How do you stop one tool from being lent twice at the same time?",[["Trust people to look first",0,"Two people press the button in the same second. Both saw \"free\"."],["Check in the app, then insert",0,"It's better, but there's a gap between looking and writing. Two requests can both look before either writes."],["Let the database enforce it",1,"PostgreSQL and SQLite can make an index that allows only one row per tool where back_on is NULL. The second INSERT is refused, whichever app sends it. (This page's small database doesn't have that kind.)"]]]]);
+PROJECT.rubric($("rb"),"database",["Each table is about one kind of thing.","Each table has a primary key.","Each link is a foreign key, and each many-to-many link has its own table.","Columns that must be filled in say NOT NULL.","No fact is stored in two places.","I wrote down five questions that people will ask, and my tables can answer them all.","I tried to put in bad data, and it was refused."]);
+PROJECT.explain($("ex"),"In your own words: why do we store person_id in loans, and not the person's name?","A name can change, and two people can share one. The id never changes and picks out exactly one person. If Ana takes a new name, you change it once, in people, and every loan shows the new name.");
+SITE.boot(()=>{});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

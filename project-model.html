@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project: train and test a model</title>
+<meta name="claude:search" content="Part of a beginner computer science course: a hands-on project. In seven checked steps you build a machine learning model in plain Python that guesses whether an avocado is ripe: split the data, set a baseline, scale, find the nearest neighbors, choose a setting fairly, count the kinds of mistake, and test once at the end.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+#sc svg{width:100%;height:auto;display:block}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="projects">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Project: train and test a model</h1>
+<p>Is this avocado ripe? You press it, look at the color, and compare it with all the avocados you remember. A computer can do the same. You'll write a model that learns from examples, with nothing but lists and loops.</p>
+<p>The hard part isn't the model. It's finding out honestly whether it works.</p>
+<div class="lvs"><a href="#links">Beginner</a><a href="#build">Intermediate</a><a href="#choose">Advanced</a></div>
+</div>
+<div class="stage" id="sc"></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#links">How it links</a><a href="#build">Build it</a><a href="#choose">Choose</a><a href="#alone">On your own</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="links"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>How this links to the rest of computer science</h2>
+<p>Machine learning isn't a separate magic. It's data, distance and fair testing, put together.</p>
+<div class="cards">
+<div class="card"><h3>Learning from examples</h3><p>The idea comes from <a href="19-ai-ml.html">AI and machine learning</a>, and the fair test from <a href="training-models.html">Training and testing models</a>.</p></div>
+<div class="card"><h3>Distance</h3><p>"Similar" becomes a number, as film tastes did in <a href="linear-algebra.html">Linear algebra</a>.</p></div>
+<div class="card"><h3>Chance</h3><p>With 12 test cases, luck plays a part. <a href="statistics.html">Statistics for computing</a> tells you how much.</p></div>
+<div class="card"><h3>Code</h3><p>Sorting by a key and counting votes are ordinary <a href="10-programming-2.html">programming</a>.</p></div>
+</div>
+<h3 style="margin-top:26px">The data</h3>
+<p>There are 60 avocados. For each one there are three <a class="term" href="#words" data-g="feat">features</a>: how soft it is (0 to 10), how dark it is (0 to 10), and its weight in grams. The fourth number is the <a class="term" href="#words" data-g="label">label</a>: 1 for ripe, 0 for not. The data is made up, and already shuffled.</p>
+</div></section>
+
+<section class="band" id="build"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Build it, one step at a time</h2>
+<div id="pj"></div>
+</div></section>
+
+<section class="band pale" id="choose"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Choices that professionals argue about</h2>
+<div id="dc"></div>
+</div></section>
+
+<section class="band" id="alone"><div class="in">
+<h2>Now without the checks</h2>
+<ul>
+<li>Leave out the weight. Does the model get better, worse or stay the same on the validation data? What does that tell you?</li>
+<li>Give closer neighbors a bigger vote.</li>
+<li>Collect 30 real examples of something yourself, such as how long a walk takes, and try the same steps.</li>
+</ul>
+<div id="rb"></div>
+<div class="panel" style="margin-top:20px" id="ex"></div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<div class="srckeep"><p class="src">The method is called k-nearest neighbors. The 60 avocados are invented. Every answer in this project was run in the full Python as well as in the small version on this page.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"project-model.html",
+gl:[
+["feat","Feature","One fact about an example that the model may use.","One question on a form.","softness: 7"],
+["label","Label","The right answer for an example.","The answer on the back of a flash card.","1 for ripe, 0 for not"],
+["train","Training data","The examples that the model learns from.","The exercises in the book.","The first 36 avocados"],
+["valid","Validation data","Examples kept apart to compare settings.","A practice exam.","The next 12"],
+["test","Test data","Examples used once, at the very end.","The real exam.","The last 12"],
+["base","Baseline","The score of a very simple guess, to compare with.","The time it takes to walk, before you buy a bike.","Always saying \"not ripe\""],
+["knn","Nearest neighbors","Guessing from the most similar known examples.","Asking the five people most like you which film to see.","4 of the 5 nearest are ripe, so: ripe"]
+],
+quiz:[
+["Why split the data before doing anything else?",["To save memory","Python needs three lists","So the test cases can't influence the model","To make it look scientific"],2,"A model that has seen the answers looks better than it is. Splitting first keeps the test honest."],
+["Your model is right 53% of the time. The baseline is 53%. What does that mean?",["The model has learned nothing useful","The model is half finished","The data is perfect","It's better than a coin, so it's good"],0,"Always giving the most common answer does just as well. Without a baseline, 53% might sound like something."],
+["Why did scaling help so much?",["It made the numbers prettier","It added more data","It removed the ripe ones","Without it, weight in grams drowned out softness and color"],3,"A difference of 50 grams is a bigger number than the whole softness scale. After scaling, each feature has the same range."],
+["Where do the smallest and largest values for scaling come from?",["All 60 avocados","The training data only","The test data only","A guess"],1,"Using the test data for this would let a little of it leak into the model."],
+["Precision is 1.0 and recall is 0.5. What is the model like?",["When it says ripe, it's right, but it misses half of the ripe ones","It says ripe to everything","It's always wrong","It's perfect"],0,"It's very careful. Whether that's good depends on which mistake costs more."],
+["You test on the final 12, then change k and test again, ten times. What's wrong?",["Nothing","It takes too long","You're now fitting the model to the test, so the score is too good","k can't be changed"],2,"The test only counts if you use it once. For choosing, there's the validation data."],
+["The test has only 12 avocados, and 11 were right. How sure can you be of 92%?",["Completely","Not very: one more mistake would make it 83%","It must be 100% in real life","The number means nothing at all"],1,"Small tests give shaky numbers. Report the count, 11 of 12, along with the percentage."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script src="assets/project.js"></script>
+<script>
+{
+const {$}=SITE;
+const D=[[7, 9, 235, 1], [10, 0, 226, 1], [8, 7, 294, 1], [9, 0, 237, 1], [2, 7, 248, 0], [1, 2, 269, 0], [9, 1, 316, 0], [1, 4, 192, 0], [10, 3, 247, 1], [3, 6, 211, 0], [5, 0, 191, 0], [6, 0, 236, 0], [7, 2, 146, 1], [1, 9, 140, 1], [1, 9, 190, 0], [0, 1, 174, 0], [8, 0, 268, 1], [3, 6, 157, 0], [6, 3, 303, 0], [2, 2, 295, 0], [0, 0, 209, 0], [2, 4, 287, 0], [0, 1, 320, 0], [2, 9, 269, 1], [0, 5, 312, 0], [1, 5, 168, 0], [9, 5, 255, 1], [9, 0, 237, 1], [9, 5, 140, 1], [7, 4, 223, 1], [1, 4, 301, 0], [0, 0, 237, 0], [8, 6, 267, 1], [9, 1, 248, 1], [10, 3, 164, 1], [5, 8, 234, 1], [2, 10, 214, 1], [4, 0, 152, 0], [2, 4, 182, 0], [0, 0, 155, 0], [7, 3, 239, 1], [5, 4, 176, 0], [7, 8, 211, 1], [8, 4, 318, 1], [1, 1, 247, 0], [6, 9, 183, 1], [10, 4, 292, 1], [1, 0, 210, 0], [8, 2, 184, 1], [2, 3, 143, 0], [3, 2, 261, 0], [6, 1, 184, 0], [8, 7, 291, 1], [10, 0, 288, 1], [9, 6, 279, 1], [10, 1, 304, 1], [9, 8, 216, 1], [2, 1, 165, 0], [7, 7, 155, 1], [0, 10, 294, 0]];
+const DT="data = [\n"+Array.from({length:12},(_,i)=>"    "+D.slice(i*5,i*5+5).map(r=>`[${r.join(", ")}]`).join(", ")+",").join("\n")+"\n]\n# softness, darkness, grams, ripe (1) or not (0)";
+$("sc").innerHTML=`<p style="font-weight:600;margin:0 0 8px">The first 36 avocados</p><svg viewBox="0 0 360 300" role="img" aria-label="A chart of 36 avocados. Ripe ones are mostly on the right, where they are soft, and higher up, where they are dark."><line x1="40" y1="255" x2="350" y2="255" stroke="#8b90a3"/><line x1="40" y1="255" x2="40" y2="10" stroke="#8b90a3"/><text x="195" y="288" text-anchor="middle" fill="#e4e8f7" font-size="14">softer</text><text x="18" y="135" text-anchor="middle" fill="#e4e8f7" font-size="14" transform="rotate(-90 18 135)">darker</text>${D.slice(0,36).map(([s,d,,y])=>{const x=55+s*28,z=245-d*22;return y?`<circle cx="${x}" cy="${z}" r="7" fill="#7ddc8a"/>`:`<rect x="${x-6}" y="${z-6}" width="12" height="12" fill="none" stroke="#ffd54a" stroke-width="2.5"/>`}).join("")}</svg><p style="margin:8px 0 0">Green dots are ripe. Yellow squares aren't.</p>`;
+const S=[
+{n:"Split the data",t:"<p>Write <code>split</code>. It returns three lists: the first 60% for training, the next 20% for validation, and the last 20% for testing. The data is already shuffled, so cutting it in order is fine.</p>",
+ add:[["data",DT],["split",`def split(data):
+    # return three lists: training, validation, test
+    return data, [], []`]],
+ k:[["a, b, c = split(data)\nprint(len(a), len(b), len(c))","36 12 12"],["print(split(list(range(10))))","([0, 1, 2, 3, 4, 5], [6, 7], [8, 9])"]],
+ h:["Work out two cutting points with len(data).","data[:first], data[first:second] and data[second:] are the three pieces.","Use whole-number division: len(data) * 6 // 10"],
+ a:[["data",DT],["split",`def split(data):
+    first = len(data) * 6 // 10
+    second = len(data) * 8 // 10
+    return data[:first], data[first:second], data[second:]`]],w:"From now on, the last list is locked away until step 7."},
+{n:"A score to beat",t:"<p>Write two functions. <code>accuracy(guesses, rows)</code> gives the share of guesses that match the labels. The label is the <b>last</b> number in each row.</p><p><code>most_common(rows)</code> gives the label that appears most often, 1 or 0. If it's a tie, return 0. Always guessing that is your baseline.</p>",
+ add:[["accuracy",`def accuracy(guesses, rows):
+    return 0`],["most_common",`def most_common(rows):
+    return 0`]],
+ k:[["print(accuracy([1, 0, 1, 1], [[5, 1], [5, 1], [5, 1], [5, 0]]))","0.5"],["print(most_common([[1, 1], [2, 1], [3, 0]]), most_common([[1, 1], [2, 0]]))","1 0"],["train, valid, test = split(data)\nguess = most_common(train)\nprint(guess, round(accuracy([guess] * 12, valid), 2))","0 0.5"]],
+ h:["zip(guesses, rows) pairs each guess with its row. row[-1] is the label.","sum(row[-1] for row in rows) counts the ones."],
+ a:[["accuracy",`def accuracy(guesses, rows):
+    right = 0
+    for guess, row in zip(guesses, rows):
+        if guess == row[-1]:
+            right = right + 1
+    return right / len(rows)`],["most_common",`def most_common(rows):
+    ones = sum(row[-1] for row in rows)
+    return 1 if ones * 2 > len(rows) else 0`]],w:"The third line above shows what the lazy guess scores on the validation data. Any model has to beat that."},
+{n:"Make features comparable",t:"<p>Weight goes up to 320, softness only to 10. If you measure distance now, weight wins every time. So scale each feature to run from 0 to 1.</p><p><code>limits(rows)</code> returns the smallest and largest value for each feature, such as <code>[(0, 10), (0, 10), (140, 320)]</code>. <code>scaled(row, lim)</code> returns the scaled features of one row, without the label: <code>(value - smallest) / (largest - smallest)</code>. No feature has the same value in every row here.</p>",
+ add:[["limits",`def limits(rows):
+    # (smallest, largest) for each feature, not for the label
+    return []`],["scaled",`def scaled(row, lim):
+    return row[:-1]`]],
+ k:[["print(limits([[1, 200, 0], [5, 100, 1], [3, 150, 0]]))","[(1, 5), (100, 200)]"],["print(scaled([3, 125, 1], [(1, 5), (100, 200)]))","[0.5, 0.25]"],["print(limits(split(data)[0]))","[(0, 10), (0, 9), (140, 320)]"]],
+ h:["Loop over the positions: for i in range(len(rows[0]) - 1):","[row[i] for row in rows] is one whole column.","zip(row, lim) stops at the shorter one, so the label drops out by itself."],
+ a:[["limits",`def limits(rows):
+    result = []
+    for i in range(len(rows[0]) - 1):
+        column = [row[i] for row in rows]
+        result.append((min(column), max(column)))
+    return result`],["scaled",`def scaled(row, lim):
+    return [(value - low) / (high - low) for value, (low, high) in zip(row, lim)]`]]},
+{n:"Ask the neighbors",t:"<p>Now the model. <code>predict(train, lim, row, k)</code> finds the <code>k</code> training rows that are nearest to this row, and lets them vote. Return 1 if more than half are 1, or else 0.</p><p>The distance between two scaled rows is the sum of the squared differences. You don't need the square root, because the order stays the same.</p>",
+ add:[["distance",`def distance(a, b):
+    return 0`],["predict",`def predict(train, lim, row, k):
+    return 0`]],
+ k:[["print(distance([0, 0], [3, 4]), distance([1, 1], [1, 1]))","25 0"],["t = [[0, 0, 0], [1, 1, 0], [9, 9, 1], [10, 10, 1], [8, 9, 1]]\nlim = limits(t)\nprint(predict(t, lim, [9, 8, 0], 3), predict(t, lim, [1, 0, 1], 1), predict(t, lim, [2, 1, 0], 3))","1 0 0"],["train, valid, test = split(data)\nlim = limits(train)\nguesses = [predict(train, lim, row, 5) for row in valid]\nprint(round(accuracy(guesses, valid), 2))","0.92"]],
+ h:["Scale the new row once, then scale each training row to compare.","sorted(train, key=lambda r: distance(scaled(r, lim), me))[:k] gives the k nearest.","Add up the labels of those k rows. If votes * 2 > k, it's a 1."],
+ a:[["distance",`def distance(a, b):
+    return sum((x - y) ** 2 for x, y in zip(a, b))`],["predict",`def predict(train, lim, row, k):
+    me = scaled(row, lim)
+    nearest = sorted(train, key=lambda r: distance(scaled(r, lim), me))[:k]
+    votes = sum(r[-1] for r in nearest)
+    return 1 if votes * 2 > k else 0`]],w:"There's no training step. The model is the examples. Without the scaling in step 3, this score would be 0.42."},
+{n:"How many neighbors?",t:"<p>One neighbor? Nine? Don't guess, and don't look at the test data. Write <code>best_k(train, valid, ks)</code>. It tries each number in <code>ks</code> on the validation data and returns the one with the best accuracy. If several are equally good, return the first.</p>",
+ add:[["best_k",`def best_k(train, valid, ks):
+    return ks[0]`]],
+ k:[["train, valid, test = split(data)\nprint(best_k(train, valid, [1, 3, 5, 7, 9]))","5"],["train, valid, test = split(data)\nprint(best_k(train, valid, [3, 1]))","1"]],
+ h:["Work out the limits once, from the training data.","Keep the best score so far, and change it only when a new one is higher (>, not >=)."],
+ a:[["best_k",`def best_k(train, valid, ks):
+    lim = limits(train)
+    best, best_score = None, -1
+    for k in ks:
+        guesses = [predict(train, lim, row, k) for row in valid]
+        score = accuracy(guesses, valid)
+        if score > best_score:
+            best, best_score = k, score
+    return best`]],w:"With one neighbor, a single odd avocado can mislead you. With very many, everyone looks average."},
+{n:"Which kind of wrong?",t:"<p>Cutting open a hard avocado is worse than waiting one more day. So count the two kinds of mistake apart. Write <code>mistakes(guesses, rows)</code>, which returns two numbers:</p><ul><li><b>Precision</b>: of those it called ripe, which share was ripe?</li><li><b>Recall</b>: of the ripe ones, which share did it find?</li></ul><p>If there's nothing to divide by, use 0.</p>",
+ add:[["mistakes",`def mistakes(guesses, rows):
+    # return precision and recall
+    return 0, 0`]],
+ k:[["print(mistakes([1, 1, 0, 0], [[1], [0], [1], [0]]))","(0.5, 0.5)"],["print(mistakes([1, 0, 0, 0], [[1], [1], [0], [0]]))","(1.0, 0.5)"],["print(mistakes([0, 0], [[1], [0]]), mistakes([1, 0], [[0], [0]]))","(0, 0.0) (0.0, 0)"]],
+ h:["Count three things: said ripe, really ripe, and both.","precision = both / said, recall = both / really. Check for 0 first."],
+ a:[["mistakes",`def mistakes(guesses, rows):
+    said = sum(guesses)
+    really = sum(row[-1] for row in rows)
+    both = sum(1 for guess, row in zip(guesses, rows) if guess == 1 and row[-1] == 1)
+    precision = both / said if said else 0
+    recall = both / really if really else 0
+    return precision, recall`]]},
+{n:"The one real test",t:"<p>Now open the test data. Write <code>final(data)</code>. It splits the data, chooses k from <code>[1, 3, 5, 7, 9]</code> with the validation data, predicts the 12 test rows once, and returns three numbers: k, how many were right, and how many there were.</p>",
+ add:[["final",`def final(data):
+    # return k, right, all
+    return 0, 0, 0`]],
+ k:[["print(final(data))","(5, 11, 12)"]],
+ h:["You have all the pieces: split, best_k, limits and predict.","Count the right ones yourself, or use round(accuracy(...) * len(test))."],
+ a:[["final",`def final(data):
+    train, valid, test = split(data)
+    k = best_k(train, valid, [1, 3, 5, 7, 9])
+    lim = limits(train)
+    guesses = [predict(train, lim, row, k) for row in test]
+    right = sum(1 for guess, row in zip(guesses, test) if guess == row[-1])
+    return k, right, len(test)`]],w:"Whatever the number is, that's your honest result. If you now go back and tune until it improves, it stops being one."}];
+const P={key:"model",steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
+PROJECT.decide($("dc"),[
+["A shop wants to use this to sort avocados for sale as \"ready to eat\". What matters most?",[["High precision",1,"Customers who buy a hard one feel cheated. Some ripe ones will wait in the wrong box, so watch that they don't spoil."],["High recall",0,"Nearly all ripe ones are found, but more hard ones slip in with them. That fits better if you're looking for fruit to use up today."],["High accuracy",0,"One number hides which mistake you're making. If only 2 of 100 are ripe, saying \"never ripe\" is 98% accurate."]]],
+["The model works in the shop where you collected the data. Another shop wants it too.",[["Just use it there",0,"Their lights, their variety and their way of pressing may differ. The model may be quietly wrong."],["Collect a small new test there first",1,"It costs an afternoon. Then you know, and you can add their examples to the training data."]]],
+["Nearest neighbors, or a large neural network?",[["Nearest neighbors",1,"With 60 examples and three features, it's quick to build, and you can show why it decided: these five looked the same. It gets slow with millions of examples."],["A large neural network",0,"It shines with pictures, sound and huge amounts of data. With 60 examples, it could learn them by heart and tell you little."]]]]);
+PROJECT.rubric($("rb"),"model",["I wrote down what I expected before I ran it.","I compared with a baseline.","I used the test data once, at the end.","I looked at the cases it got wrong, one by one.","I can say who could be harmed by a wrong answer.","I reported how many examples I tested on, not only a percentage."]);
+PROJECT.explain($("ex"),"In your own words: why do you need validation data and test data? Why isn't one enough?","You use the validation data to choose between settings, so the winner is partly chosen because it was lucky on those examples. Its score there is a little too good. The test data had no part in any choice, so it gives a fair idea of how the model does on new examples.");
+SITE.boot(()=>{});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>
