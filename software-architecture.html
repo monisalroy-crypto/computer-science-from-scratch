@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software architecture</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how to arrange a program so that people can still change it in five years. You see one change ripple through a tangle, extend a real program without touching it, try design patterns, watch technical debt grow, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="building">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Software architecture</h1>
+<p>A small program can be written any way you like. A large one, changed by many people over ten years, can't. Sooner or later, a simple request such as "add a second address" takes six weeks, and nobody can say why.</p>
+<p><a class="term" href="#words" data-g="arch">Architecture</a> is the set of decisions that prevent this. It's about which parts exist, what each one knows, and who may talk to whom.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#ripple">One change, many surprises</a><a href="#belong">What belongs together?</a><a href="#solid">Five good habits: SOLID</a><a href="#patterns">Design patterns</a><a href="#shapes">The big shapes</a><a href="#meaning">One word, three meanings</a><a href="#debt">Technical debt</a><a href="#write">Write down why</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="ripple"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>One change, many surprises</h2>
+<div class="two">
+<div>
+<p>Here's a small shop program in two versions. An arrow means "uses". Tap a part to change it. Everything that uses it, directly or through others, may break and must be checked.</p>
+<div class="row" id="rpB"></div>
+<p class="msg" id="rpM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="rpD" viewBox="0 0 340 270" role="group" aria-label="Parts of a program"></svg></div>
+</div>
+<p style="margin-top:16px">How strongly parts depend on each other is called <a class="term" href="#words" data-g="coup">coupling</a>. Good designs keep it low.</p>
+</div></section>
+
+<section class="band" id="belong"><div class="in">
+<h2>What belongs together?</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="module">module</a> should have one clear job, so that everything inside it changes for the same reason. That's <a class="term" href="#words" data-g="coh">cohesion</a>. Where would you put each piece?</p>
+<p class="stepno" id="blN"></p>
+<p id="blQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="blO"></div>
+<p class="msg" id="blM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="blX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>A warning sign:</b> a file called <code>utils</code>, <code>helpers</code> or <code>misc</code> that keeps growing. It means "we didn't know where to put this".</p><p style="margin-bottom:0"><b>Another one:</b> you can't describe a module without saying "and".</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="solid"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Five good habits: SOLID</h2>
+<table class="stack"><thead><tr><th>Letter</th><th>In plain words</th><th>In a kitchen</th></tr></thead><tbody>
+<tr><td><b>S</b>ingle responsibility</td><td>One part, one reason to change.</td><td>The baker bakes. Somebody else does the bills.</td></tr>
+<tr><td><b>O</b>pen-closed</td><td>Add new things without rewriting old ones.</td><td>A new dish is a new page in the recipe book.</td></tr>
+<tr><td><b>L</b>iskov substitution</td><td>If it claims to be an oven, it must work wherever an oven is needed.</td><td>A toy oven breaks that promise.</td></tr>
+<tr><td><b>I</b>nterface segregation</td><td>Don't make people depend on things they don't use.</td><td>The waiter gets the menu, not the boiler manual.</td></tr>
+<tr><td><b>D</b>ependency inversion</td><td>Depend on a promise, not on one particular supplier.</td><td>The recipe says "flour", not "flour from Mr Lee".</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Try the second habit. This program works out delivery prices. Add a <b>drone</b> delivery that costs 9 plus 2 for each kilogram. You need to add only a function and one line in the list. Leave <code>price()</code> alone.</p>
+<div id="ocE" style="margin-top:12px"></div>
+<div class="row" style="margin-top:12px"><button type="button" id="ocS">Show one answer</button></div>
+<p class="msg" id="ocM" aria-live="polite" style="margin-top:12px"></p>
+</div></section>
+
+<section class="band" id="patterns"><div class="in">
+<h2>Patterns: good answers with a name</h2>
+<p>Some problems come back again and again. A <a class="term" href="#words" data-g="pat">design pattern</a> is a known answer with a name, so that one word saves ten minutes of explaining. Choose one and run it.</p>
+<div class="row" id="ptB"></div>
+<p class="msg" id="ptM" aria-live="polite" style="margin:14px 0"></p>
+<div id="ptE"></div>
+<p style="margin-top:16px">A pattern is a tool, not a medal. If a plain function does the job, use the plain function.</p>
+</div></section>
+
+<section class="band pale" id="shapes"><div class="in">
+<h2>The big shapes</h2>
+<div class="two">
+<div><div class="row" id="shB"></div><div id="shM" aria-live="polite" style="margin-top:14px"></div></div>
+<div class="panel"><svg id="shD" viewBox="0 0 340 250" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">Many experienced people advise starting with one well-ordered program, and splitting it only when you have a real reason. The borders between parts are hard to see at the beginning, and moving a border inside one program is much easier than moving it between twenty.</p>
+</div></section>
+
+<section class="band" id="meaning"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>One word, three meanings</h2>
+<div class="two">
+<div>
+<p>Ask three departments what a "customer" is. Each answer is right.</p>
+<div class="row" id="ddB"></div>
+</div>
+<div class="panel" id="ddC" aria-live="polite"></div>
+</div>
+<p style="margin-top:16px">One giant <code>Customer</code> that serves everybody ends up with 90 fields that nobody dares to touch. <a class="term" href="#words" data-g="ddd">Domain-driven design</a> says: draw a border round each area, let each have <b>its own</b> meaning, and translate at the border. And use the words that the staff use, in the code too.</p>
+</div></section>
+
+<section class="band pale" id="debt"><div class="in">
+<h2>Technical debt: borrowing from your future</h2>
+<div class="two">
+<div>
+<p>A quick, untidy solution is like a loan. You get the feature today, and pay interest later: every change takes a bit longer. That's <a class="term" href="#words" data-g="debt">technical debt</a>. How much of its time should the team spend on tidying?</p>
+<div class="ctl"><label>Time for tidying: <span id="tdV"></span><input type="range" id="tdR" min="0" max="50" step="5" value="0"></label></div>
+<p class="msg" id="tdM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="tdD" viewBox="0 0 340 240" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">The numbers in this chart are invented, but teams know the shape well. A loan can be wise, for example to test an idea before a fair. The danger is a loan that nobody wrote down.</p>
+</div></section>
+
+<section class="band" id="write"><div class="in">
+<h2>Write down why</h2>
+<p>In two years, someone will ask "why on earth did they do it like this?" An <a class="term" href="#words" data-g="adr">architecture decision record</a> answers in half a page:</p>
+<div class="panel"><p style="margin-top:0"><b>Decision 7: keep orders and stock in one database</b></p><p><b>Situation:</b> two developers, 300 orders a day.</p><p><b>We chose:</b> one database, two separate modules.</p><p><b>We gave up:</b> being able to grow them separately.</p><p style="margin-bottom:0"><b>Look again when:</b> we pass 50,000 orders a day, or a second team starts.</p></div>
+<p style="margin-top:16px">Notice the third line. Every choice costs something. If a plan lists only advantages, somebody hasn't finished thinking.</p>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://martinfowler.com/bliki/MonolithFirst.html">Martin Fowler, Monolith First</a>. SOLID comes from Robert C. Martin's work, and the pattern names from the book "Design Patterns" by Gamma, Helm, Johnson and Vlissides (1994).</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"software-architecture.html",
+gl:[
+["arch","Architecture","The big decisions about a program's parts and how they fit together, which are hard to change later.","The walls and pipes of a house, not the wallpaper.","\"Orders never read the stock tables directly\""],
+["module","Module","A part of a program with a clear job and a clear border.","A room with a door.","payments, orders, emails"],
+["coup","Coupling","How much parts depend on each other.","Climbers on one rope.","Low is good"],
+["coh","Cohesion","How well the things inside one part belong together.","A cutlery drawer, not a junk drawer.","High is good"],
+["iface","Interface","The promise a part makes: what you can ask, and what you get.","The buttons on a coffee machine.","send(message)"],
+["pat","Design pattern","A known solution to a common design problem, with a name.","A chess opening.","Observer, adapter"],
+["mono","Monolith","One program that is built and released as a whole.","A department store.","Fine for most projects"],
+["evd","Event-driven","Parts announce what has happened, and others react.","A noticeboard.","\"Order placed\""],
+["ddd","Domain-driven design","Arranging software around the areas and words of the business.","Each country has its own language, with translators at the border.","\"Customer\" in sales and in delivery"],
+["debt","Technical debt","Extra work later, caused by a quick solution now.","A loan with interest.","Copying code instead of tidying it"],
+["adr","Architecture decision record","A short note on what was decided, why, and what was given up.","A ship's log.","One page for each big decision"]
+],
+quiz:[
+["What does architecture deal with?",["Colours and fonts","Decisions about parts and their links that are hard to change later","Typing speed","Office buildings only"],1,"Easy-to-change things can wait."],
+["Low coupling means:",["Few parts","You can change one part without breaking many others","Slow programs","No comments"],1,"The change stays in one place."],
+["A module called \"helpers\" has 4,000 lines. What's the problem?",["The name is short","It has no single job, so its cohesion is low","It's too fast","Nothing"],1,"Everything ends up in there."],
+["What does the open-closed habit ask for?",["Leave doors open","Add new behaviour without changing code that already works","Close all files","Share passwords"],1,"Like a new page in a recipe book."],
+["Several parts must react when an order is placed. Which pattern helps?",["Observer","Adapter","Recursion","Sorting"],0,"Others subscribe, and the order code needn't know them."],
+["A new supplier's code uses different names from yours. Which pattern helps?",["Observer","Adapter","Strategy","Binary search"],1,"It translates, like a travel plug."],
+["Two people start a new product. What's usually a good beginning?",["Forty microservices","One well-ordered program","No design at all","Three databases"],1,"Split later, when there's a real reason."],
+["Why may \"customer\" differ between two modules?",["It's a spelling mistake","Each area needs a different meaning, and that's fine","It's forbidden","To save space"],1,"Translate at the border."],
+["What is the \"interest\" on technical debt?",["Money for the bank","Every later change takes longer","A faster computer","A bonus"],1,"Pay some back regularly."],
+["What must a good decision record include?",["Only the advantages","What you gave up, and when to look at it again","The weather","All the code"],1,"Every choice has a cost."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+/* ripple: [name,x,y], edges a uses b */
+const RP=[["Screen",170,36],["Orders",70,118],["Stock",270,118],["Emails",70,220],["Prices",170,166],["Data",270,220]],RE=[["Tangled",[[0,1],[0,2],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,1],[2,4],[2,5],[3,1],[3,5],[4,5],[4,2]]],["Tidy",[[0,1],[0,2],[1,3],[1,4],[2,5],[1,5]]]];let ri=0,rs=5;
+const reach=(E,t)=>{const s=new Set([t]);let g=1;while(g){g=0;E.forEach(([a,b])=>{if(s.has(b)&&!s.has(a)){s.add(a);g=1}})}s.delete(t);return s};
+function ripple(){on("rpB",ri);const E=RE[ri][1],r=reach(E,rs);$("rpD").innerHTML=E.map(([a,b])=>{const [,x1,y1]=RP[a],[,x2,y2]=RP[b],d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d,o=E.some(e=>e[0]==b&&e[1]==a)?6:0,sx=x1+ux*30-uy*o,sy=y1+uy*24+ux*o,k=Math.min(Math.abs(ux)>.01?42/Math.abs(ux):99,Math.abs(uy)>.01?24/Math.abs(uy):99),ex=x2-ux*k-uy*o,ey=y2-uy*k+ux*o,h=(r.has(a)&&(r.has(b)||b==rs));return`<path d="M${sx} ${sy}L${ex} ${ey}M${ex-ux*10-uy*6} ${ey-uy*10+ux*6}L${ex} ${ey}L${ex-ux*10+uy*6} ${ey-uy*10-ux*6}" fill="none" stroke="${h?"var(--bad)":"currentColor"}" stroke-width="${h?3:1.5}"/>`}).join("")+RP.map(([n,x,y],i)=>`<g data-n="${i}" tabindex="0" role="button" aria-label="Change ${n}" style="cursor:pointer"><rect x="${x-40}" y="${y-22}" width="80" height="44" rx="9" fill="${i==rs?"var(--hi)":r.has(i)?"var(--bad)":"var(--card)"}" stroke="currentColor" stroke-width="2"/><text x="${x}" y="${y+6}" font-size="16" text-anchor="middle" style="fill:${i==rs?"#15161c":r.has(i)?"#fff":"currentColor"}">${n}</text></g>`).join("");const n=r.size;$("rpM").innerHTML=`You change <b>${RP[rs][0]}</b>. You must check <b>${n}</b> other part${n==1?"":"s"}${n?": "+[...r].map(i=>RP[i][0]).join(", "):""}. `+(ri?"Emails and Prices know nothing about the others, so they're easy to test alone.":n>=4?"Nearly everything hangs together. That's why a small change takes weeks.":"")}
+btns("rpB",RE.map(r=>r[0]),i=>{ri=i;ripple()});const rpick=e=>{const g=e.target.closest("[data-n]");if(g){rs=+g.dataset.n;ripple()}};$("rpD").addEventListener("click",rpick);$("rpD").addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&e.target.closest("[data-n]")){e.preventDefault();rpick(e);$("rpD").querySelector(`[data-n="${rs}"]`).focus()}});
+
+cases("bl",[["The rule \"orders above £50 are delivered free\"",["Orders","Screen","Emails"],0,"It's a business rule. If it sat on the screen, the phone app would need its own copy."],["The colour of the Buy button",["Orders","Screen","Prices"],1,"Designers change it, for reasons that have nothing to do with orders."],["Sending a receipt when an order is paid",["Screen","Emails, told by Orders","Prices"],1,"Orders says \"it's paid\". Emails knows how to write and send."],["A function that works out VAT and also saves the order",["Leave it as it is","Split it: one works out VAT, one saves"],1,"It has two jobs and two reasons to change. The word \"and\" gave it away."]],"Piece","");
+
+const OA=`def by_post(kg):
+    return 3 + kg
+
+def by_courier(kg):
+    return 7 + 1.5 * kg
+
+ways = {
+    "post": by_post,
+    "courier": by_courier,
+}
+
+def price(way, kg):
+    return ways[way](kg)
+
+for way in ways:
+    print(way, price(way, 2))
+`,OB=OA.replace("ways = {","def by_drone(kg):\n    return 9 + 2 * kg\n\nways = {").replace('    "courier": by_courier,\n','    "courier": by_courier,\n    "drone": by_drone,\n');
+const oce=PY.mount($("ocE"),{code:OA,rows:16,run:(s,o)=>{const q=PY.run(s,o),t=PY.run(s+'\ncheck = price("drone", 2) == 13 and price("post", 2) == 5\n',{input:""});$("ocM").innerHTML=q.err?"":t.get("check")=="True"?`<span class="ok">That works.</span> ${/def price\(way, kg\):\n    return ways\[way\]\(kg\)/.test(s)?"And you didn't touch <code>price()</code> or the other deliveries, so you can't have broken them.":"But you also changed <code>price()</code>. Try it without."}`:"Post and courier work. There's no correct drone yet: 2 kg should cost 13.";return q}});$("ocS").addEventListener("click",()=>{oce.load(OB);oce.run()});
+
+const PT=[["Strategy","<b>Problem:</b> the same job can be done in several ways, and you want to swap them. <b>Answer:</b> pass the way in, like a tool.",`def cheapest(offers):
+    return min(offers, key=lambda o: o["price"])
+
+def fastest(offers):
+    return min(offers, key=lambda o: o["days"])
+
+def choose(offers, strategy):
+    return strategy(offers)["name"]
+
+offers = [
+    {"name": "Slow Ship", "price": 4, "days": 9},
+    {"name": "Quick Van", "price": 11, "days": 1},
+]
+print(choose(offers, cheapest))
+print(choose(offers, fastest))
+`],["Observer","<b>Problem:</b> when something happens, others want to know, and the list keeps changing. <b>Answer:</b> they subscribe. The shop doesn't know who they are.",`class Shop:
+    def __init__(self):
+        self.listeners = []
+
+    def subscribe(self, function):
+        self.listeners.append(function)
+
+    def order(self, item):
+        for tell in self.listeners:
+            tell(item)
+
+shop = Shop()
+shop.subscribe(lambda item: print("Email: thanks for buying", item))
+shop.subscribe(lambda item: print("Stock: one", item, "less"))
+shop.order("lamp")
+`],["Adapter","<b>Problem:</b> a part from somebody else has the right skills and the wrong shape. <b>Answer:</b> a small translator, like a travel plug.",`class ForeignScale:            # you can't change this one
+    def pounds(self):
+        return 22.0
+
+class ScaleAdapter:            # speaks your language
+    def __init__(self, scale):
+        self.scale = scale
+
+    def kilograms(self):
+        return round(self.scale.pounds() * 0.4536, 1)
+
+scale = ScaleAdapter(ForeignScale())
+print(scale.kilograms(), "kg")
+`],["Facade","<b>Problem:</b> one simple wish needs five steps in the right order. <b>Answer:</b> one friendly front door.",`def check_stock(item): print("1. stock is fine")
+def take_payment(item): print("2. paid")
+def print_label(item): print("3. label printed")
+
+def buy(item):                 # the front door
+    check_stock(item)
+    take_payment(item)
+    print_label(item)
+
+buy("lamp")
+`],["Factory","<b>Problem:</b> which kind of object to create depends on the situation. <b>Answer:</b> one place that decides.",`class Email:
+    def send(self, text): print("Email:", text)
+
+class Sms:
+    def send(self, text): print("SMS:", text[:20])
+
+def make_sender(customer):     # the only place that decides
+    return Sms() if customer["phone"] else Email()
+
+for c in [{"phone": True}, {"phone": False}]:
+    make_sender(c).send("Your parcel is on its way today")
+`]];let pte=PY.mount($("ptE"),{code:PT[0][2],rows:19});btns("ptB",PT.map(p=>p[0]),i=>{on("ptB",i);$("ptM").innerHTML=PT[i][1];pte.set(PT[i][2])});
+
+const bx=(x,y,w,h,t,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f||"var(--card)"}" stroke="currentColor" stroke-width="2"/><text x="${x+w/2}" y="${y+h/2+5}" font-size="15" text-anchor="middle">${t}</text>`,cy=(x,y,t)=>`<path d="M${x-26} ${y}V${y+30}A26 8 0 0 0 ${x+26} ${y+30}V${y}" fill="var(--g)" stroke="currentColor" stroke-width="2"/><ellipse cx="${x}" cy="${y}" rx="26" ry="8" fill="var(--g)" stroke="currentColor" stroke-width="2"/><text x="${x}" y="${y+26}" font-size="13" text-anchor="middle">${t||"data"}</text>`,ln=d=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="2"/>`;
+const SS=[["Layers",bx(50,20,240,44,"Screen")+bx(50,84,240,44,"Rules")+bx(50,148,240,44,"Data access")+ln("M170 64V84M170 128V148M170 192V206")+cy(170,208),"Each layer talks only to the one below it. Easy to understand, and a good first design inside any program.","A simple change may go through all the layers."],["Monolith with modules",`<rect x="20" y="20" width="300" height="140" rx="12" fill="var(--pale)" stroke="currentColor" stroke-width="3"/>`+bx(36,60,80,60,"Orders")+bx(130,60,80,60,"Stock")+bx(224,60,80,60,"Emails")+ln("M116 90H130M210 90H224M170 160V186")+cy(170,190),"One program, released as a whole, with clear borders inside. Calls are fast, and one database keeps everything consistent.","Everybody releases together. Without discipline, the borders blur."],["Microservices",[["Orders",65],["Stock",170],["Emails",275]].map(([t,x])=>bx(x-42,60,84,56,t)+ln(`M${x} 116V150`)+cy(x,154)).join("")+ln("M107 88H128M212 88H233M170 30V60M65 60V30H275V60"),"Each part is its own program with its own data. Teams can release and grow separately.","Calls now cross a network, and networks fail. You need more tools and more people. The Distributed systems lesson shows the trouble."],["Event-driven",`<rect x="20" y="104" width="300" height="40" rx="8" fill="var(--hi)" stroke="currentColor" stroke-width="2"/><text x="170" y="130" font-size="15" text-anchor="middle" style="fill:#15161c">events: order placed, paid, sent</text>`+bx(110,24,120,44,"Orders")+bx(24,184,88,44,"Stock")+bx(126,184,88,44,"Emails")+bx(228,184,88,44,"Reports")+ln("M170 68V104M68 144V184M170 144V184M272 144V184"),"{{evd|Parts announce}} what happened, and others react. You can add a listener without touching the sender.","It's harder to follow what happens, and in which order. Things are briefly out of step."]];
+function shape(i){on("shB",i);const s=SS[i];$("shD").innerHTML=s[1];$("shD").setAttribute("aria-label",s[0]);$("shM").innerHTML=`<p style="margin-top:0">${s[2].replace(/{{\w+\|(.*?)}}/,"$1")}</p><p style="margin-bottom:0"><b>The price:</b> ${s[3]}</p>`}btns("shB",SS.map(s=>s[0]),shape);
+
+const DD=[["Sales","Somebody who might buy","name, last call, chance of buying"],["Delivery","A door to bring a parcel to","address, floor, \"leave it with the neighbour\""],["Accounts","Somebody who owes money","tax number, unpaid bills, payment terms"]];function dom(i){on("ddB",i);const d=DD[i];$("ddC").innerHTML=`<h3 style="margin-top:0">Customer, in ${d[0]}</h3><p>${d[1]}</p><p style="margin-bottom:0"><b>What matters:</b> ${d[2]}</p>`}btns("ddB",DD.map(d=>d[0]),dom);
+
+/* debt: an invented model. Each unit of new work adds a little debt, and debt slows everything */
+const debt=t=>{let d=0,f=0;const o=[[0,0]];for(let m=1;m<=36;m++){const sp=1/(1+d),w=10*(1-t)*sp;f+=w;d=Math.max(0,d+w*.012-10*t*.05*sp*1.1);o.push([m,f])}return o};
+function tdraw(){const t=$("tdR").value/100,a=debt(t),z=debt(0),X=m=>36+m*8.1,Y=f=>205-f*.72;$("tdV").textContent=Math.round(t*100)+"%";const P=o=>"M"+o.map(([m,f])=>X(m).toFixed(1)+" "+Y(f).toFixed(1)).join("L");$("tdD").innerHTML=`<path d="M36 10V205H330" fill="none" stroke="currentColor" stroke-width="2"/><path d="${P(z)}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 5"/><path d="${P(a)}" fill="none" stroke="var(--blue)" stroke-width="4"/><text x="44" y="22" font-size="14">features finished</text><text x="330" y="226" font-size="14" text-anchor="end">3 years</text><text x="36" y="226" font-size="13">dashed: no tidying</text>`;const e=a[36][1],n=z[36][1],c=a.findIndex((p,i)=>i>2&&p[1]>z[i][1]);$("tdD").setAttribute("aria-label",`${Math.round(e)} features after 3 years, against ${Math.round(n)} without tidying`);$("tdM").innerHTML=t==0?`${Math.round(n)} features in 3 years. Look how the line bends: each one takes longer than the last.`:`<b>${Math.round(e)}</b> features in 3 years, against ${Math.round(n)} without tidying. `+(c>0?`For the first ${c} months, you're behind. After that, you're ahead for good.`:"With this much tidying, you never catch up. Clean code that does nothing helps nobody.")}$("tdR").addEventListener("input",tdraw);
+SITE.boot(()=>{ripple();on("ptB",0);$("ptM").innerHTML=PT[0][1];shape(0);dom(0);tdraw()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

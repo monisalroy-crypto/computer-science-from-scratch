@@ -377,7 +377,7 @@ nav.jump .scroll{overflow-x:auto}
 <section class="band pale" id="interrupts"><div class="in two">
 <div>
 <h2>Interrupts: the doorbell</h2>
-<p>How does the processor notice the instant you press a key, when it's busy with a thousand other things? It doesn't keep checking. Instead, the keyboard sends an <a class="term" href="#words" data-g="interrupt">interrupt</a>: an electrical signal that says "I need attention now". The processor pauses what it's doing, runs a short piece of kernel code to deal with the key, then carries on exactly where it stopped.</p>
+<p>How does the processor notice the instant you press a key, when it's busy with a thousand other things? It doesn't keep checking. Instead, it gets an <a class="term" href="#words" data-g="interrupt">interrupt</a>: an electrical signal that says "I need attention now". (With a USB keyboard, a small helper chip in the computer, the USB controller, asks the keyboard for news many times a second. That chip then interrupts the processor.) The processor pauses what it's doing, runs a short piece of kernel code to deal with the key, then carries on exactly where it stopped.</p>
 <p><b>Think of a doorbell.</b> Without one, you'd have to walk to the door every minute to check for visitors, wasting time on every trip when nobody's there. With a doorbell you get on with your day and only go when it rings. Checking over and over is called <b>polling</b>.</p>
 <p class="muted">Keyboards, mice, network cards, storage and timers all use interrupts. The timer interrupt is also how the scheduler takes the processor back from an app when its turn is up.</p>
 </div>
@@ -615,7 +615,7 @@ function paintFiles(){
 /* ---------- boot ---------- */
 const B=[
  ["Power on","Power reaches the processor. Memory is empty, because RAM forgets everything when switched off. So no operating system is running yet, and the processor needs to be told what to do first.",""],
- ["Firmware wakes up","Firmware is a small program built permanently into a chip on the main board, so it's there even with nothing in memory. On PCs it's called BIOS or, on newer ones, UEFI. It runs a quick health check of memory, storage and other parts. Think of a caretaker unlocking the building and switching on the lights each morning.","Checking hardware…"],
+ ["Firmware wakes up","Firmware is a small program stored in a chip on the main board, so it's there even with nothing in memory. It can be updated, but it doesn't disappear when the power is off. On PCs it's called BIOS or, on newer ones, UEFI. It runs a quick health check of memory, storage and other parts. Think of a caretaker unlocking the building and switching on the lights each morning.","Checking hardware…"],
  ["Find the operating system","The firmware looks in storage for a boot loader: a tiny program whose only job is to start the operating system. If you have two operating systems installed, this is where you pick one.","Loading…"],
  ["Load the kernel into memory","The boot loader copies the kernel, the core of the operating system, from storage into memory, then hands control of the processor to it. From this moment, the kernel is in charge.","Logo appears"],
  ["Start drivers and services","The kernel loads a driver for each device it finds, like Wi-Fi, sound and touchscreen. Then it starts services: programs that run quietly in the background, such as the one that checks for updates or connects to Wi-Fi.","Starting…"],
@@ -728,7 +728,7 @@ $("iApp").addEventListener("click",()=>{st.ins="app";st.istep=0;$("iApp").classL
 $("iOs").addEventListener("click",()=>{st.ins="os";st.istep=0;$("iOs").classList.add("on");$("iApp").classList.remove("on");paintI()});
 const NET=[
  ["App asks","You type a web address. The browser makes a system call: \"open a connection to this website\"."],
- ["Find the address","The kernel's network stack looks up the website's numeric address, a bit like looking up a phone number from a name."],
+ ["Find the address","The operating system looks up the website's numeric address, a bit like looking up a phone number from a name."],
  ["Cut into packets","The request is cut into small pieces called packets, each labelled with where it's going and where it came from."],
  ["Driver sends it","The Wi-Fi driver hands the packets to the Wi-Fi chip, which sends them out as radio waves."],
  ["Replies come back","Reply packets arrive. The Wi-Fi chip raises an interrupt, the kernel puts the pieces back in order, and hands the web page to the browser, the right app among all the ones running."]];
@@ -798,7 +798,7 @@ const GL=[
  ["fs","File system","The operating system's method of naming, organising and finding files in storage, and keeping track of where each one is.","A library catalogue that tells you which shelf each book is on.","NTFS on Windows, APFS on Apple devices."],
  ["perm","Permission","A yes or no rule about what an app is allowed to use or see.","A hotel key card that opens your room but not anyone else's.","Allowing an app to use your camera or location."],
  ["syscall","System call","A request an app sends to the kernel when it needs something only the kernel can do, like reading a file or using the camera.","Passing an order slip through the hatch into a staff-only kitchen.","Open this file. Save this photo. Play this sound."],
- ["firmware","Firmware","A small program built permanently into a chip, which runs first when you switch on. On PCs it's called BIOS or UEFI.","The caretaker who unlocks the building each morning, before anyone else arrives.","The screen you see for a moment when a PC starts."],
+ ["firmware","Firmware","A small program stored in a chip on the main board, which runs first when you switch on. On PCs it's called BIOS or UEFI.","The caretaker who unlocks the building each morning, before anyone else arrives.","The screen you see for a moment when a PC starts."],
  ["boot","Booting and boot loader","Booting means starting up. The boot loader is a tiny program whose only job is to load the operating system.","Opening the restaurant: lights on, then the manager arrives.","Pressing the power button and waiting for the lock screen."],
  ["gui","Graphical user interface (GUI)","The picture-based way of using a device: icons, windows, menus and buttons you click or tap.","Ordering from a menu with photos by pointing at what you want.","The Windows desktop, the iPhone home screen."],
  ["cli","Command line","A text-only way to use a computer: you type a command and press Enter, and the computer types back.","Ordering by saying exactly what you want, in a few precise words.","Terminal on Mac, Command Prompt or PowerShell on Windows."],
@@ -864,7 +864,7 @@ const Q=[
 ["Typing cd Photos into the command line does what?",["Deletes the Photos folder","Moves you into the Photos folder","Copies all your photos","Takes a photo"],1,"cd means change directory. Directory is another word for folder."],
 ["Why does a computer ask for an admin password before installing an app?",["To slow you down","So only allowed people can make changes, and nothing installs itself secretly","Because the app costs money","To back up your files"],1,"Installing affects everyone on the computer, so the OS checks you have admin rights."],
 ["Your computer's RAM is full. What does virtual memory do?",["Deletes old files","Moves parts not being used right now into a reserved area of storage","Buys more RAM online","Turns the computer off"],1,"That area is called the page file on Windows and swap on Mac and Linux. It works, but storage is slower than RAM."],
-["How does the processor find out you pressed a key?",["It checks the keyboard all the time","The keyboard sends an interrupt, like ringing a doorbell","The screen tells it","It guesses"],1,"Interrupts save the processor from wasting time checking over and over (polling)."],
+["How does the processor find out you pressed a key?",["It checks the keyboard all the time","An interrupt arrives, like a doorbell ringing","The screen tells it","It guesses"],1,"Interrupts save the processor from wasting time checking over and over (polling)."],
 ["What's the difference between sleep and shut down?",["There is none","Sleep keeps memory powered so your apps stay open, shut down empties memory","Shut down keeps apps open","Sleep deletes your files"],1,"In sleep, RAM still has power, so everything is kept. Shut down closes everything. To clear a problem on Windows, Restart is the better choice."],
 ["What is a virtual machine?",["A computer made of plastic","A pretend computer made of software, running its own OS inside a real one","A robot","A very fast processor"],1,"A hypervisor splits one real computer into several pretend ones."]
 ];

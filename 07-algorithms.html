@@ -284,7 +284,7 @@ END</pre>
 <tr><td>Quicksort</td><td>n log n</td><td>n log n</td><td>n²</td><td>Fast sorting of numbers, in improved forms</td></tr>
 </tbody></table></div>
 <h3 style="margin-top:28px">What real programming languages use today</h3>
-<p>A surprise: no major language uses one textbook sort on its own. They use <b>hybrids</b> that mix the ideas above. Humble insertion sort shows up inside several of them, because it's quick on tiny lists.</p>
+<p>A surprise: these languages don't use one textbook sort on its own. They use <b>hybrids</b> that mix the ideas above. Humble insertion sort shows up inside several of them, because it's quick on tiny lists.</p>
 <div class="cards">
 <div class="card"><h3>Python</h3><p><b>Timsort</b>: merge sort plus insertion sort. Since Python 3.11 (2022) its merging rule is <b>Powersort</b>.</p></div>
 <div class="card"><h3>JavaScript (Chrome, Node.js)</h3><p><b>Timsort</b> since Chrome 70 (2018). Before that, quicksort with insertion sort for short pieces.</p></div>
@@ -458,7 +458,7 @@ factorial(4)   # 4 × 3 × 2 × 1 = 24</pre>
 <div class="cards">
 <div class="card"><h3>Binary search on an unsorted list</h3><p>The list must be sorted first. If it isn't, binary search can say "not found" when the item is actually there.</p></div>
 <div class="card"><h3>Thinking "fast" always wins</h3><p>For short lists, or one search through unsorted data, linear search is the practical choice. Sorting first costs work too.</p></div>
-<div class="card"><h3>Small details</h3><p>Jon Bentley found about 90% of professional programmers he asked couldn't write a correct binary search. Most errors were in deciding when to stop.</p></div>
+<div class="card"><h3>Small details</h3><p>Jon Bentley found about 90% of professional programmers he asked couldn't write a correct binary search. Even his own version, which he had proved correct, was later found to fail on lists of a billion items or more.</p></div>
 <div class="card"><h3>Needing to jump to the middle</h3><p>Binary search must jump straight to "the middle". It doesn't work on a list you can only walk through item by item.</p></div>
 <div class="card"><h3>Halvings versus checks</h3><p>Halving a 1,024-page phone book takes 10 cuts to reach one page. Counting the look at that last page, it's 11 checks. Both are right.</p></div>
 <div class="card"><h3>Forgetting the pivot rule</h3><p>Quicksort gives different in-between lists depending on which item is the pivot. Always say which rule you use.</p></div>

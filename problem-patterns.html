@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problem-solving patterns</title>
+<meta name="claude:search" content="Part of a beginner computer science course: a small set of ideas that crack a great many problems. You find a heavy coin, explore a maze two ways, place six queens, collect the most coins, fix a sneaky bug, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.gd{display:grid;gap:3px}.gd button,.gd span{aspect-ratio:1;min-width:0;min-height:0;padding:0;border:1px solid var(--line);border-radius:5px;display:grid;place-items:center;font:700 16px var(--body);background:var(--card);color:var(--ink)}
+.coins{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}.coins span{aspect-ratio:1;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-weight:700;background:var(--hi);color:#15161c}.coins .out{opacity:.25}.coins .l{box-shadow:0 0 0 4px var(--blue)}.coins .r{box-shadow:0 0 0 4px var(--bad)}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="thinking">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Problem-solving patterns</h1>
+<p>Good programmers don't invent something new each time. They look at a problem and think: "I've seen that shape before."</p>
+<p>This lesson teaches seven shapes. You'll see each one work, and at the end you'll practise recognising them. Programming basics and Algorithms are enough to follow along.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#cut">Throw most of it away</a><a href="#ends">Two fingers</a><a href="#maze">Explore a maze two ways</a><a href="#back">Try, and take it back</a><a href="#table">Small answers first</a><a href="#right">Is it right?</a><a href="#which">Which pattern is it?</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="cut"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Throw most of it away: divide and conquer</h2>
+<div class="two">
+<div>
+<p>One of these 9 coins is slightly heavier. You have a balance scale. Weighing them one against another could take many tries. How few can you manage?</p>
+<div class="ctl"><label>Coins on each side: <span id="cnV"></span><input type="range" id="cnR" min="1" max="4" value="1"></label></div>
+<div class="row"><button type="button" class="primary" id="cnW">Weigh</button><button type="button" id="cnX">New coins</button></div>
+<p class="msg" id="cnM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><div class="coins" id="cnD"></div><p style="margin-bottom:0">Blue ring: left side. Red ring: right side. Faded: can't be the heavy one.</p></div>
+</div>
+<p style="margin-top:16px"><a class="term" href="#words" data-g="dac">Divide and conquer</a> means cutting a problem into parts, and here you can forget most of them at once. Merge sort and binary search, from the Algorithms lesson, use the same idea.</p>
+</div></section>
+
+<section class="band" id="ends"><div class="in">
+<h2>Two fingers on a sorted list</h2>
+<div class="two">
+<div>
+<p>You have a £50 voucher and want two things that cost <b>exactly</b> £50 together. The prices are sorted. Put one finger at each end.</p>
+<div id="tpS"></div>
+</div>
+<div class="panel"><svg id="tpD" viewBox="0 0 340 130" role="img"></svg><p id="tpC" style="margin-bottom:0"></p></div>
+</div>
+<p style="margin-top:16px">Each step rules out one price for good, so 1,000 prices need at most 999 steps. Trying every pair would need 499,500.</p>
+</div></section>
+
+<section class="band pale" id="maze"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Explore a maze two ways</h2>
+<div class="two">
+<div>
+<p>A maze, a social network and the web are all graphs. There are two basic ways to explore one. The only difference in the code is where you keep the places that you still have to visit: in a queue or on a stack.</p>
+<div class="row" id="mzB"></div>
+<div class="ctl"><label>Steps: <span id="mzV"></span><input type="range" id="mzR" min="0" max="60" value="12"></label></div>
+<p class="msg" id="mzM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="mzD" viewBox="0 0 330 270" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="back"><div class="in">
+<h2>Try, and take it back</h2>
+<div class="two">
+<div>
+<p>Put 6 queens on the board so that no two share a row, a column or a diagonal. Go row by row. If a queen fits nowhere, <b>go back</b> and move the one before. That's <a class="term" href="#words" data-g="bt">backtracking</a>. You solve a sudoku in pencil the same way.</p>
+<div class="row"><button type="button" class="primary" id="qnS">Next step</button><button type="button" id="qnT">20 steps</button><button type="button" id="qnA">Run to the end</button><button type="button" id="qnX">Start again</button></div>
+<p class="msg" id="qnM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><div class="gd" id="qnD" style="grid-template-columns:repeat(6,minmax(0,1fr));max-width:300px;margin:0 auto"></div></div>
+</div>
+</div></section>
+
+<section class="band pale" id="table"><div class="in">
+<h2>Small answers first: dynamic programming</h2>
+<div class="two">
+<div>
+<p>Walk from the top left to the bottom right, moving only right or down. Collect as many coins as you can. Always taking the richer neighbour is called <a class="term" href="#words" data-g="greedy">greedy</a>. Does it win?</p>
+<div class="row" id="dpB"></div>
+<p class="msg" id="dpM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" id="dpX">New coins</button></div>
+</div>
+<div class="panel"><div class="gd" id="dpD" style="grid-template-columns:repeat(5,minmax(0,1fr));max-width:300px;margin:0 auto"></div></div>
+</div>
+<p style="margin-top:16px">In the table, each square holds the <b>best total for reaching it</b>. You need only the square above and the one on the left, and both are already known. That's <a class="term" href="#words" data-g="dp">dynamic programming</a>: solve each small question once, and write the answer down. Here there are 70 possible walks, but only 25 squares. With a 20 by 20 board, it's 35 thousand million walks against 400 squares.</p>
+</div></section>
+
+<section class="band" id="right"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>How do you know it's right?</h2>
+<p>Speed is worthless if the answer is wrong. Two tools help.</p>
+<div class="cards" style="margin-top:12px">
+<div class="card"><h3>Ask what stays true</h3><p>Find a sentence that's true before the loop and after every round. For "find the largest": <b>"best is the largest of all the numbers so far."</b> At the end, "so far" means "all". That's an <a class="term" href="#words" data-g="inv">invariant</a>, and it's a small proof.</p></div>
+<div class="card"><h3>Look at the edges</h3><p>Nothing at all. One thing. Two the same. Negative numbers. Already sorted. Most mistakes live there, not in the middle.</p></div>
+</div>
+<p style="margin:20px 0 12px">This function should give the <b>second largest</b> different number in a list, or <code>None</code> if there isn't one. It works for the example. We'll test it on others. Can you repair it?</p>
+<div id="fxE"></div>
+<div class="row" style="margin-top:12px"><button type="button" id="fxS">Show one answer</button></div>
+<div id="fxM" aria-live="polite" style="margin-top:12px"></div>
+</div></section>
+
+<section class="band pale" id="which"><div class="in">
+<h2>Which pattern is it?</h2>
+<div class="two">
+<div>
+<p class="stepno" id="whN"></p>
+<p id="whQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="whO"></div>
+<p class="msg" id="whM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="whX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>When you're stuck:</b></p><ol style="margin-bottom:0"><li>Say the problem in your own words.</li><li>Solve a tiny example by hand, and watch what your hand does.</li><li>Write the slow, obvious version. It's also your test.</li><li>Ask what it does twice. Stop doing that.</li><li>Would sorting first make it easier?</li></ol></div>
+</div>
+<div class="note" style="margin-top:20px"><b>Time or memory?</b> Many of these tricks buy speed with memory: a table, a set of places already seen. That's usually a good deal. Just know that you're making it.</div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">The demos on this page do their real work on your device. Your program is tested against the same examples each time.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"problem-patterns.html",
+gl:[
+["dac","Divide and conquer","Cut a problem into smaller ones of the same kind, solve them, and join the results.","Sharing out a pile of exam papers.","Merge sort"],
+["ptr","Two pointers","Two positions in a sorted list that move towards each other.","Two people closing in on a page from both ends of a book.","Find two prices that add up to 50"],
+["bfs","Breadth-first search","Explore everything one step away, then two steps, and so on. It uses a queue.","Ripples in a pond.","Shortest way through a maze"],
+["dfs","Depth-first search","Follow one path as far as it goes, then go back. It uses a stack.","Walking a maze with one hand on the wall.","Is there any way out?"],
+["bt","Backtracking","Build an answer piece by piece, and undo the last piece when it can't work.","Solving a sudoku in pencil.","Placing queens"],
+["greedy","Greedy method","Take what looks best right now, and never look back.","Eating the biggest sweet first.","Sometimes perfect, sometimes not"],
+["dp","Dynamic programming","Solve each small question once, store it, and build larger answers from it.","Writing down sums so you needn't redo them.","Best route through a grid"],
+["inv","Invariant","A sentence that stays true each time round a loop.","\"The cards in my left hand are sorted.\"","Used to show that a loop is right"]
+],
+quiz:[
+["You have 9 coins, one of them heavier. How many weighings are enough?",["1","2","4","8"],1,"Three against three, then one against one."],
+["What does the two-finger method need?",["A sorted list","A maze","A queue","A graph"],0,"Only then do you know which finger to move."],
+["Which search finds the shortest way through a maze?",["Depth-first","Breadth-first","Neither","Greedy"],1,"It reaches each place by the fewest steps."],
+["Which store does breadth-first search use?",["A stack","A queue","A database","A cache"],1,"First in, first out. So near places come first."],
+["What happens in backtracking when nothing fits?",["The program stops","It undoes the last choice and tries the next one","It starts with a bigger board","It guesses"],1,"Whole groups of bad answers are skipped at once."],
+["When is a greedy method risky?",["Always","When the best next step can lead to a worse end","When it's fast","Never"],1,"Check it, or prove it."],
+["What's the heart of dynamic programming?",["Using colour","Storing answers to small questions so each is solved once","Random numbers","Typing quickly"],1,"The table does the work."],
+["What is an invariant?",["A bug","A statement that stays true every time round the loop","A kind of list","A variable that is never used"],1,"It helps you to show that the result is right."],
+["Which test is most likely to find a bug in \"find the largest\"?",["A normal list","An empty list, or one with only negative numbers","A very long list","A list of names"],1,"Mistakes live at the edges."],
+["You're stuck. What's a good next step?",["Buy a faster computer","Solve a tiny example by hand and watch what you do","Delete everything","Write more code at once"],1,"Your hands often know the method already."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+let hv=0,cand=[],wn=0,lr=[];function coins(m){$("cnD").innerHTML=Array.from({length:9},(_,i)=>`<span class="${cand.includes(i)?"":"out"} ${lr[0]&&lr[0].includes(i)?"l":""} ${lr[1]&&lr[1].includes(i)?"r":""}">${i+1}</span>`).join("");$("cnM").innerHTML=m;const mx=Math.max(1,Math.floor(cand.length/2));$("cnR").max=mx;if(+$("cnR").value>mx)$("cnR").value=mx;$("cnV").textContent=$("cnR").value;$("cnW").disabled=cand.length<2}
+function newc(){hv=Math.floor(Math.random()*9);cand=[0,1,2,3,4,5,6,7,8];wn=0;lr=[];coins("All 9 could be the heavy one. How many will you put on each side?")}$("cnR").addEventListener("input",()=>$("cnV").textContent=$("cnR").value);$("cnX").addEventListener("click",newc);
+$("cnW").addEventListener("click",()=>{const n=+$("cnR").value,a=cand.slice(0,n),b=cand.slice(n,2*n),r=cand.slice(2*n);wn++;lr=[a,b];const w=a.includes(hv)?"left":b.includes(hv)?"right":"";cand=w=="left"?a:w=="right"?b:r;const t=w?`The <b>${w}</b> side goes down. So it's there.`:"It balances! So the heavy one is <b>not on the scale</b>.";coins(cand.length==1?`${t} <span class="ok">It's coin ${hv+1}, after ${wn} weighing${wn==1?"":"s"}.</span> `+(wn==1?"That was luck. Try the same way again.":wn==2?"Three on each side always does it in two. Each weighing leaves one third.":"Can you be sure of finding it in two?"):`${t} ${cand.length} coins are left.`)});
+
+const PR=[4,9,13,18,22,31,37,44,52],TS=[];{let i=0,j=PR.length-1;for(;;){const s=PR[i]+PR[j];TS.push([i,j,s]);if(s==50||i>=j)break;s>50?j--:i++}}
+stepper("tpS",TS.map(([i,j,s],k)=>({t:`£${PR[i]} + £${PR[j]} = <b>£${s}</b>. `+(s==50?`<span class="ok">Exactly.</span> Found after ${k+1} steps.`:s>50?"Too much. The right finger must go to something cheaper.":"Too little. The left finger must go to something dearer.")})),(_,k)=>{const [i,j]=TS[k];$("tpD").innerHTML=PR.map((p,n)=>`<rect x="${6+n*37}" y="30" width="33" height="44" rx="6" fill="${n==i||n==j?"var(--hi)":n<i||n>j?"var(--pale)":"var(--card)"}" stroke="currentColor" stroke-width="${n<i||n>j?1:2}"/><text x="${22+n*37}" y="58" font-size="16" text-anchor="middle"${n==i||n==j?' style="fill:#15161c"':n<i||n>j?' opacity=".5"':""}>${p}</text>`+(n==i||n==j?`<path d="M${22+n*37} 100V82M${16+n*37} 90L${22+n*37} 82L${28+n*37} 90" fill="none" stroke="var(--blue)" stroke-width="4"/>`:"")).join("");$("tpD").setAttribute("aria-label",`Fingers on ${PR[i]} and ${PR[j]}`);$("tpC").textContent=`Prices ruled out: ${k} of ${PR.length}.`});
+
+const MZ=["S..#.......","##.#.###.#.","...#...#.#.",".#####.#.#.",".......#.#.",".###.###.#.",".#.....#.#.",".#.###.#.##","...#......G"],MH=MZ.length,MW=11,SX=30;let mk=0;const at=(x,y)=>y>=0&&y<MH&&x>=0&&x<MW&&MZ[y][x]!="#";
+const walk=q=>{const st=[[0,0]],from=new Map([["0,0",null]]),ord=[];while(st.length){const [x,y]=q?st.shift():st.pop(),k=x+","+y;if(!q){if(ord.includes(k))continue}ord.push(k);if(MZ[y][x]=="G")break;const N=[[1,0],[0,1],[-1,0],[0,-1]];(q?N:N.slice().reverse()).forEach(([a,b])=>{const n=(x+a)+","+(y+b);if(at(x+a,y+b)&&!(q?from.has(n):ord.includes(n))){from.set(n,k);st.push([x+a,y+b])}})}const p=[];for(let k=ord.at(-1);k;k=from.get(k))p.push(k);return{ord,p}};const MR=[walk(1),walk(0)];
+function maze(){on("mzB",mk);const r=MR[mk],n=Math.min(+$("mzR").value,r.ord.length),done=n==r.ord.length,s=new Map(r.ord.slice(0,n).map((k,i)=>[k,i+1]));$("mzR").max=Math.max(...MR.map(m=>m.ord.length));$("mzV").textContent=n;let h="";for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const k=x+","+y,w=MZ[y][x]=="#",v=s.get(k),p=done&&r.p.includes(k);h+=`<rect x="${x*SX+1}" y="${y*SX+1}" width="28" height="28" rx="4" fill="${w?"var(--ink)":p?"var(--hi)":v?"var(--g)":"var(--card)"}" stroke="var(--line)"/>`+(v||MZ[y][x]=="G"?`<text x="${x*SX+15}" y="${y*SX+20}" font-size="14" text-anchor="middle"${p?' style="fill:#15161c"':""}>${v||"exit"}</text>`:"")}$("mzD").innerHTML=h;$("mzD").setAttribute("aria-label",`${n} squares visited`);$("mzM").innerHTML=done?`<span class="ok">Out</span> after visiting ${n} squares. The path found (yellow) is <b>${r.p.length-1} steps</b> long. `+(mk?`Depth-first takes the first way out it meets, short or not.`:`Breadth-first always finds a shortest path, but it looks at a lot of squares.`):mk?"It follows one path to its end before it tries another.":"It spreads out evenly, like water: first everything 1 step away, then 2, then 3."}
+btns("mzB",["Breadth-first (queue)","Depth-first (stack)"],i=>{mk=i;maze()});$("mzR").addEventListener("input",maze);
+
+let qs=[-1],qc=0,qd=false,qb=0;const Q=6,okq=()=>{const r=qs.length-1,c=qs[r];return qs.slice(0,r).every((k,i)=>k!=c&&Math.abs(k-c)!=r-i)};function qstep(){if(qd)return;qs[qs.length-1]++;if(qs.at(-1)>=Q){qs.pop();qb++;return}qc++;if(okq()){if(qs.length==Q)qd=true;else qs.push(-1)}}
+function qdraw(){const r=qs.length-1,bad=!qd&&qs[r]>=0&&!okq();$("qnD").innerHTML=Array.from({length:Q*Q},(_,i)=>{const y=i/Q|0,x=i%Q,q=qs[y]===x;return`<span style="background:${q?(bad&&y==r?"var(--bad)":"var(--hi)"):(x+y)%2?"var(--g)":"var(--card)"};${q?`color:${bad&&y==r?"#fff":"#15161c"}`:""}">${q?"Q":""}</span>`}).join("");$("qnM").innerHTML=qd?`<span class="ok">Solved</span> after trying ${qc} squares and going back ${qb} times. There are 46,656 ways to put one queen in each row.`:`Squares tried: <b>${qc}</b>. Went back: <b>${qb}</b>. `+(qc==0?"":bad?"Red: this queen is attacked. Move on.":qs.at(-1)<0?"That one fits. Next row.":qb?"No square was left in the next row, so the one before must move.":"")}
+const qgo=n=>{for(let i=0;i<n&&!qd;i++)qstep();qdraw()};$("qnS").addEventListener("click",()=>qgo(1));$("qnT").addEventListener("click",()=>qgo(20));$("qnA").addEventListener("click",()=>qgo(1e5));$("qnX").addEventListener("click",()=>{qs=[-1];qc=qb=0;qd=false;qdraw()});
+
+let G=[[1,3,1,2,1],[2,1,4,1,1],[1,1,1,9,2],[1,8,9,1,1],[1,9,9,8,1]],dm=0;const best=g=>{const T=g.map(r=>r.slice());for(let y=0;y<5;y++)for(let x=0;x<5;x++)T[y][x]+=Math.max(y?T[y-1][x]:0,x?T[y][x-1]:0);const p=new Set;let x=4,y=4;for(;;){p.add(y*5+x);if(!x&&!y)break;if(!y||(x&&T[y][x-1]>=T[y-1][x]))x--;else y--}return{T,p,s:T[4][4]}},grd=g=>{let x=0,y=0,s=g[0][0];const p=new Set([0]);while(x<4||y<4){if(y==4||(x<4&&g[y][x+1]>=g[y+1][x]))x++;else y++;s+=g[y][x];p.add(y*5+x)}return{p,s}};
+function dpd(){on("dpB",dm);const b=best(G),g=grd(G),p=dm==1?g.p:dm==3?b.p:new Set;$("dpD").innerHTML=G.flatMap((r,y)=>r.map((v,x)=>`<span style="${p.has(y*5+x)?"background:var(--hi);color:#15161c":""}">${dm>1?b.T[y][x]:v}</span>`)).join("");$("dpM").innerHTML=["These are the coins on each square.",`The greedy walk collects <b>${g.s}</b>. `+(g.s<b.s?`The best possible is ${b.s}. It took a richer neighbour and missed the treasure.`:"This time it's the best possible. Greedy is sometimes lucky. Try new coins."),`Each square shows the best total for reaching it. For example, the last one: its own ${G[4][4]}, plus the larger of ${b.T[3][4]} (above) and ${b.T[4][3]} (left), makes <b>${b.s}</b>.`,`Now walk backwards from the end, always to the larger number. That gives the best route, with <b>${b.s}</b> coins.`][dm]}
+btns("dpB",["1. Coins","2. Greedy walk","3. Fill the table","4. Best route"],i=>{dm=i;dpd()});$("dpX").addEventListener("click",()=>{do{G=Array.from({length:5},()=>Array.from({length:5},()=>1+Math.floor(Math.random()*9)))}while(Math.random()<.8&&grd(G).s==best(G).s);dpd()});
+
+const FA=`def second_largest(numbers):
+    best = 0
+    second = 0
+    for n in numbers:
+        if n > best:
+            second = best
+            best = n
+    return second
+
+print(second_largest([3, 7, 9]))
+`,FB=`def second_largest(numbers):
+    best = None
+    second = None
+    for n in numbers:
+        if best is None or n > best:
+            second = best
+            best = n
+        elif n < best and (second is None or n > second):
+            second = n
+    return second
+
+print(second_largest([3, 7, 9]))
+`,FT=[["[3, 7, 9]","7"],["[9, 3, 7]","7"],["[5, 5, 2]","2"],["[-4, -1, -9]","-4"],["[6]","None"],["[]","None"]];
+const fxe=PY.mount($("fxE"),{code:FA,rows:12,run:(s,o)=>{const q=PY.run(s,o);if(q.err){$("fxM").innerHTML="";return q}const r=FT.map(([a,w])=>{const t=PY.run(s+`\nanswer_ = repr(second_largest(${a}))\n`,{input:""});return[a,w,t.err?t.err.type:(t.get("answer_")||"").replace(/^'|'$/g,"")]}),n=r.filter(x=>x[1]==x[2]).length;$("fxM").innerHTML=`<p><b>${n} of ${FT.length}</b> tests pass. ${n==FT.length?'<span class="ok">Repaired.</span> The invariant is now true from the start: "best and second are the two largest different numbers so far, or None".':"Look at the ones that fail. What's special about them?"}</p><table class="stack"><thead><tr><th>List</th><th>Should be</th><th>Your answer</th></tr></thead><tbody>${r.map(x=>`<tr><td data-label="List"><code>${x[0]}</code></td><td data-label="Should be">${x[1]}</td><td data-label="Your answer"><b class="${x[1]==x[2]?"ok":"no"}">${esc(x[2])}${x[1]==x[2]?"":" (wrong)"}</b></td></tr>`).join("")}</tbody></table>`;return q}});$("fxS").addEventListener("click",()=>{fxe.load(FB);fxe.run()});
+
+const WH=["Divide and conquer","Breadth-first search","Backtracking","Dynamic programming","Two pointers"];
+cases("wh",[["Find the fewest changes of train between two stations.",WH,1,"\"Fewest steps\" in a network nearly always means breadth-first."],["Seat 40 wedding guests so that no enemies share a table.",WH,2,"Place one, check, and undo when it can't work."],["Find the smallest number of coins that makes 87p, with odd coins such as 1p, 9p and 20p.",WH,3,"Work out 1p, 2p, 3p and so on. Each answer uses smaller ones. Greedy can fail with odd coins."],["Find the first bad version among 1,000 versions of a program.",WH,0,"Test the middle one, and drop half. Git has this built in: git bisect."],["In a sorted list of heights, find two people who are 350 cm tall together.",WH,4,"Start at both ends and move inwards."]],"Problem","");
+SITE.boot(()=>{newc();maze();qdraw();dpd()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

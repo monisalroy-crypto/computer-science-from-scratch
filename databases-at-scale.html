@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Databases at scale</title>
+<meta name="claude:search" content="Part of a beginner computer science course: what happens when thousands of people use one database, and when one computer isn't enough. You mix up two bank transfers, pull the plug, read from a late copy, split the data, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}.tl b{font-size:15px}.tl span{border:1.5px solid var(--line);border-radius:8px;padding:7px 10px;font-size:15px;min-height:38px}.tl span:empty{border-color:transparent}
+.srv{display:grid;gap:8px}.srv div{display:grid;grid-template-columns:90px 1fr 58px;gap:10px;align-items:center;font-weight:600;font-size:15px}.srv i{display:block;height:20px;border-radius:5px;background:var(--blue);min-width:2px}.srv i.hot{background:var(--bad)}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="data">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Databases at scale</h1>
+<p>On your own laptop, a database seems simple: you ask, it answers. At work, 5,000 people ask at the same moment, a cable gets pulled, and the data no longer fits on one machine.</p>
+<p>This lesson shows what a good database does about that, and which choices it leaves to you.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#same">Two people at once</a><a href="#lock">Wait, or keep old versions</a><a href="#plug">Pull the plug</a><a href="#copies">Copies that lag behind</a><a href="#shard">Split the data</a><a href="#kinds">The right kind</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="same"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Two people at once</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="tx">transaction</a> is a group of changes that belong together. The Databases lesson showed that all of them happen, or none. But what if <b>two</b> run at the same time? Choose a problem, then choose how strictly the database keeps them apart. That's the <a class="term" href="#words" data-g="iso">isolation level</a>.</p>
+<div class="row" id="isP"></div>
+<p style="margin:16px 0 0;font-weight:600">Isolation level</p>
+<div class="row" id="isL"></div>
+<p class="msg" id="isM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><div class="tl" id="isT"></div></div>
+</div>
+<p style="margin-top:16px">Why not always choose the strictest? Because it costs speed, and some transactions are stopped and must be tried again. Many databases, PostgreSQL for one, start with "read committed". This is the official standard. Real databases differ a little, and some are stricter than they must be.</p>
+</div></section>
+
+<section class="band" id="lock"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Wait, or keep old versions</h2>
+<div class="two">
+<div>
+<p>One person writes a long report while others change the numbers. There are two ways to handle it.</p>
+<div class="row" id="lkB"></div>
+<p class="msg" id="lkM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="lkD" viewBox="0 0 340 210" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">Two transactions can also wait for each other for ever. That's a deadlock, from the Threads and locks lesson. A database notices, stops one of them, and lets your program try again.</p>
+</div></section>
+
+<section class="band pale" id="plug"><div class="in">
+<h2>Pull the plug</h2>
+<div class="two">
+<div>
+<p>You move £50 from account A to account B. The power fails. When? The answer decides whether money disappears. Databases first write what they're about to do in a <a class="term" href="#words" data-g="wal">log</a>.</p>
+<label class="sw"><input type="checkbox" id="waC" checked> Write to the log first</label>
+<div class="ctl"><label>The power fails: <span id="waV"></span><input type="range" id="waR" min="0" max="4" value="2"></label></div>
+<p class="msg" id="waM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><ol id="waL" style="margin:0;padding-left:22px"></ol><p id="waA" style="margin-bottom:0"></p></div>
+</div>
+</div></section>
+
+<section class="band" id="copies"><div class="in">
+<h2>Copies that lag behind</h2>
+<div class="two">
+<div>
+<p>One main database takes all the changes. Live copies, <a class="term" href="#words" data-g="rep">replicas</a>, follow a moment later and answer questions. You change your name to "Sam" and load the page again one second later.</p>
+<div class="ctl"><label>The copy is behind by: <span id="rpV"></span><input type="range" id="rpR" min="0" max="50" step="5" value="20"></label></div>
+<div class="row" id="rpB"></div>
+<p class="msg" id="rpM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Common rule:</b> people read their <b>own</b> recent changes from the main database, and everything else from a copy.</p><p style="margin-bottom:0"><b>If the main one dies,</b> a copy takes over. Whatever hadn't reached it yet is lost, unless the main one always waits for a copy before it says "saved". That's safer and slower. For payments, choose safer.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="shard"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Split the data: sharding</h2>
+<div class="two">
+<div>
+<p>Copies help with reading. But when there's too much to <b>write or store</b>, you must split the rows between machines. That's <a class="term" href="#words" data-g="shard">sharding</a>. The big decision is the <a class="term" href="#words" data-g="skey">key</a>: which machine gets which customer?</p>
+<div class="row" id="sdB"></div>
+<p class="msg" id="sdM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0;font-weight:700">Today's changes, for 1,000 customers</p><div class="srv" id="sdD"></div></div>
+</div>
+<div class="two" style="margin-top:26px">
+<div>
+<p>Then you grow. With "customer number, divided by the number of machines, take the rest", one extra machine moves nearly everyone. <a class="term" href="#words" data-g="chash">Consistent hashing</a> places machines and customers on a ring, so only a few must move.</p>
+<div class="ctl"><label>Machines now: <span id="chV"></span><input type="range" id="chR" min="2" max="12" value="4"></label></div>
+<p class="msg" id="chM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0;font-weight:700">Customers who must move</p><div class="srv" id="chD"></div></div>
+</div>
+<div class="note" style="margin-top:20px"><b>Leave sharding for last.</b> A question that needs all machines becomes slow, and a transaction across two machines becomes hard. First try better indexes, a cache, a larger machine and copies. Many big companies live happily with one well-kept main database for each system.</div>
+</div></section>
+
+<section class="band" id="kinds"><div class="in">
+<h2>The right kind of database</h2>
+<div class="two">
+<div>
+<p>Tables with rows are a good first choice. But some data has a shape of its own.</p>
+<p class="stepno" id="kdN"></p>
+<p id="kdQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="kdO"></div>
+<p class="msg" id="kdM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="kdX" hidden>Next one</button></div>
+</div>
+<div class="panel">
+<p style="margin-top:0"><b>Table (relational):</b> rows and links between them.</p>
+<p><b>Document:</b> whole records with their own shape, like JSON.</p>
+<p><b>Key-value, in memory:</b> one name, one value, very fast.</p>
+<p><b>Graph:</b> who is connected to whom, over many steps.</p>
+<p><b>Time series:</b> measurements in order of time.</p>
+<p style="margin-bottom:0"><b>Vector:</b> find things with a similar meaning.</p></div>
+</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL, transaction isolation</a>, for the problems and levels. The customers are made up. The sharding numbers are worked out on your device.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"databases-at-scale.html",
+gl:[
+["tx","Transaction","A group of changes that all happen, or none do.","Swapping two seats: nobody ends up standing.","Take from A, add to B"],
+["iso","Isolation level","How strictly the database keeps transactions apart.","Thin or thick walls between offices.","\"Read committed\""],
+["mvcc","Versions (MVCC)","Keeping old versions of rows, so that readers needn't wait for writers.","Reading yesterday's newspaper while today's is printed.","PostgreSQL works this way"],
+["wal","Write-ahead log","A list of changes that is saved before the data itself is changed.","Writing \"moved £50\" in the book before touching the cash.","Used to recover after a crash"],
+["rep","Replica","A live copy of a database.","A second register that is updated from the first.","Answers questions, and takes over in trouble"],
+["lag","Replication lag","How far a copy is behind.","The delay on a live broadcast.","Usually well under a second"],
+["shard","Shard","One part of the data, on its own machine.","Volumes A to F of an encyclopedia.","Customers 1 to 1,000,000"],
+["skey","Shard key","The value that decides which machine a row lives on.","The letter on a filing cabinet.","Customer number"],
+["chash","Consistent hashing","A way to share out rows so that adding a machine moves only a few.","Seats round a table: a new guest only disturbs one neighbour.","Used in many caches and databases"]
+],
+quiz:[
+["What is a transaction?",["A payment only","A group of changes that all happen, or none do","A table","A copy"],1,"It needn't have anything to do with money."],
+["You see data that another transaction never finishes saving. What's that called?",["A dirty read","A deadlock","A shard","A replica"],0,"You acted on something that never happened."],
+["Why isn't the strictest isolation always used?",["It's ugly","It's slower, and some transactions must be tried again","It loses data","It's illegal"],1,"Choose it where mistakes are expensive."],
+["Why do databases write to a log first?",["For decoration","So that after a crash they can finish or undo what was under way","To use more disk","To slow down"],1,"The log knows what was planned."],
+["You change your name, and the page shows the old one. A likely reason?",["Your eyes","You read from a copy that was a moment behind","The name is too short","The database is full"],1,"That's replication lag."],
+["What do replicas mainly help with?",["Reading, and surviving a failure","Writing more","Smaller files","Better names"],0,"All writes still go through the main one."],
+["When do you need sharding?",["Always","When one machine can't store or write it all, and simpler steps didn't help","For ten customers","Never"],1,"It makes many things harder."],
+["You shard by the date of signing up. What goes wrong?",["Nothing","The newest machine gets most of the work","Dates are too long","Old customers vanish"],1,"New customers are the busiest."],
+["What does consistent hashing avoid?",["All failures","Moving almost everything when a machine is added","Passwords","Slow typing"],1,"Only about one share moves."],
+["\"Friends of friends of friends\" fits best in which kind?",["Time series","Graph","Key-value","Spreadsheet"],1,"It follows links over many steps."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+/* problems by level, from the SQL standard */
+const IP=[["Dirty read",[["Changes the price from £10 to £1, by mistake",""],["","Reads the price: £1"],["Notices, and undoes it",""],["","Sells for £1. That price never really existed."]],0],["Changed under your eyes",[["","Reads the balance: £100"],["Takes out £80 and saves",""],["","Reads it again: £20. The same question, another answer."]],1],["New rows appear",[["","Counts today's orders: 7"],["Adds an order and saves",""],["","Lists today's orders: 8 lines under the heading \"7 orders\""]],2],["Together they break a rule",[["Rule: one doctor must be on call. Two are. \"Fine, I'll go home.\"","\"Two are on call. Fine, I'll go home.\""],["Signs off and saves","Signs off and saves"],["Now nobody is on call.","Each was right, alone."]],3]],IL=["Read uncommitted","Read committed","Repeatable read","Serializable"];let ip=0,il=0;
+function iso(){on("isP",ip);on("isL",il);const p=IP[ip],safe=il>p[2]||(ip==3&&il==3);$("isT").innerHTML="<b>First person</b><b>Second person</b>"+p[1].map(r=>`<span>${r[0]}</span><span>${r[1]}</span>`).join("");$("isM").innerHTML=safe?`<span class="ok">Prevented.</span> With "${IL[il].toLowerCase()}", `+["you never see changes that haven't been saved.","you keep seeing the same values during your transaction.","the result is as if the two had run one after the other.","one of the two is stopped and has to start again. It then sees that only one doctor is left."][ip==0?0:ip==1?1:ip==2?2:3]:`<span class="no">Can happen</span> with "${IL[il].toLowerCase()}". `+(il<3?"Try a stricter level.":"")}btns("isP",IP.map(p=>p[0]),i=>{ip=i;iso()});btns("isL",IL,i=>{il=i;iso()});
+
+function lock(i){on("lkB",i);const B=(x,y,w,t,f)=>`<rect x="${x}" y="${y}" width="${w}" height="34" rx="7" fill="${f}" stroke="currentColor" stroke-width="2"/><text x="${x+w/2}" y="${y+22}" font-size="14" text-anchor="middle">${t}</text>`;$("lkD").innerHTML=`<text x="10" y="24" font-size="14">reader</text>`+B(10,34,200,"long report","var(--g)")+`<text x="10" y="104" font-size="14">writer</text>`+(i==0?`<path d="M60 131H206" stroke="var(--bad)" stroke-width="4" stroke-dasharray="7 6"/><text x="130" y="122" font-size="14" text-anchor="middle">waits</text>`+B(214,114,110,"change","var(--card)"):B(60,114,110,"change","var(--card)"))+`<path d="M10 172H328M320 166L328 172L320 178" stroke="currentColor" stroke-width="2" fill="none"/><text x="328" y="196" font-size="14" text-anchor="end">time</text>`;$("lkD").setAttribute("aria-label",i?"Reader and writer work at the same time":"The writer waits for the reader");$("lkM").innerHTML=i?"The change makes a <b>new version</b> of the row. The report goes on reading the old one. Nobody waits. Old versions are cleared away later. Most modern databases can do this, and it's called MVCC.":"The report <b>locks</b> the rows. Safe and simple, but the writer has to wait, and so does everyone behind."}btns("lkB",["Lock the rows","Keep versions"],lock);
+
+const WA=[["Take £50 from A","Add £50 to B","Tell the customer: done"],["Write the plan to the log","Mark it as final in the log","Tell the customer: done","Change A and B on disk, a bit later"]];
+function wal(){const l=$("waC").checked?1:0,W=WA[l];$("waR").max=W.length;const k=Math.min(+$("waR").value,W.length);$("waV").textContent=k==0?"before it starts":`after step ${k}`;$("waL").innerHTML=W.map((t,i)=>`<li style="${i<k?"font-weight:700":"opacity:.5"}">${t}${i<k?"":" (never happened)"}</li>`).join("");let a=100,b=0,m="";if(l){const f=k>=2;if(f){a=50;b=50}m=k<2?'<span class="ok">Nothing is lost.</span> The plan wasn\'t final, so after the restart it\'s ignored. The customer wasn\'t told "done", and can try again.':k<4?'<span class="ok">Nothing is lost.</span> After the restart, the database reads its log, finds a final plan, and carries it out.':'<span class="ok">Everything was finished.</span> Reading the log again changes nothing.'}else{if(k>0)a=50;if(k>1)b=50;m=k==1?'<span class="no">£50 has vanished.</span> A has paid, and B has nothing. After the restart, nobody knows that something was unfinished.':k==0?"Nothing happened yet, so all is well.":k==2?"Both accounts are right, but the customer never heard. They may try again and pay twice.":"You were lucky with the moment."}$("waA").innerHTML=`After the restart: A has <b>£${a}</b>, B has <b>£${b}</b>, together £${a+b}.`;$("waM").innerHTML=m}["waC","waR"].forEach(i=>$(i).addEventListener("input",wal));
+
+let rm=1;function rep(){on("rpB",rm);const l=$("rpR").value/10;$("rpV").textContent=l.toFixed(1)+" seconds";$("rpM").innerHTML=rm==0?`The page says <b>Sam</b>. The main database always knows the newest. But if everybody reads there, it has all the work.`:l>1?`<span class="no">The page still says your old name.</span> You try again, and again. The copy will know in ${(l-1).toFixed(1)} seconds.`:`The page says <b>Sam</b>. The copy caught up in time. That's how it usually goes, which is why this bug is so hard to find.`}btns("rpB",["Read from the main one","Read from a copy"],i=>{rm=i;rep()});$("rpR").addEventListener("input",rep);
+
+/* sharding: 1,000 made-up customers. Initials follow a made-up but uneven spread; newer customers are busier */
+let sd=9;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647,h32=x=>{x=Math.imul(x^x>>>16,0x45d9f3b);x=Math.imul(x^x>>>16,0x45d9f3b);return(x^x>>>16)>>>0},LT=[9,9,8,5,3,4,5,8,1,5,3,5,9,2,2,6,1,6,10,4,0,1,6,0,1,1],LS=LT.reduce((a,b)=>a+b,0),CU=Array.from({length:1000},(_,i)=>{let r=rn()*LS,k=0;while(k<25&&(r-=LT[k])>0)k++;return{i,k,w:i>=750?6:i>=500?2:1}});
+const SK=[["First letter of the name",c=>Math.min(3,Math.floor(c.k/6.5)),"Uneven, because names are uneven. And if a large customer lives on machine 1, you can't share them out."],["Date of signing up",c=>Math.floor(c.i/250),"New customers are the busiest, and they all land on the last machine. The others are bored. That's a <b>hot spot</b>."],["Customer number, scrambled",c=>h32(c.i+1)%4,"The number goes through a hash, a scrambling sum, and then to a machine. Everyone gets about the same. But \"all customers with S\" must now ask all four."]];
+const bars=(id,R,mx,suf)=>{$(id).innerHTML=R.map(([n,v,hot])=>`<div><span>${n}</span><i class="${hot?"hot":""}" style="width:${(v/mx*100).toFixed(1)}%"></i><span>${v.toLocaleString("en-GB")}${suf||""}</span></div>`).join("")};
+function shard(i){on("sdB",i);const q=[0,0,0,0];CU.forEach(c=>q[SK[i][1](c)]+=c.w);const mx=Math.max(...q),av=q.reduce((a,b)=>a+b)/4;bars("sdD",q.map((v,k)=>["Machine "+(k+1),v,v>av*1.5]),mx);$("sdM").innerHTML=SK[i][2]}btns("sdB",SK.map(s=>s[0]),shard);
+const ring=n=>{const r=[];for(let m=0;m<n;m++)for(let v=0;v<120;v++)r.push([h32(m*1000+v+777777),m]);return r.sort((a,b)=>a[0]-b[0])},own=(r,k)=>{let a=0,b=r.length;while(a<b){const c=(a+b)>>1;r[c][0]<k?a=c+1:b=c}return r[a%r.length][1]};
+function chg(){const n=+$("chR").value,A=ring(n),B=ring(n+1);let m=0,c=0;for(let i=1;i<=10000;i++){const k=h32(i);if(k%n!=k%(n+1))m++;if(own(A,k)!=own(B,k))c++}$("chV").textContent=n;bars("chD",[["Divide",Math.round(m/100),1],["Ring",Math.round(c/100),0]],100,"%");$("chM").innerHTML=`Going from ${n} to ${n+1} machines, with 10,000 customers: dividing moves <b>${m.toLocaleString("en-GB")}</b>, and the ring moves <b>${c.toLocaleString("en-GB")}</b>. That's close to the fair share of one new machine, ${Math.round(10000/(n+1)).toLocaleString("en-GB")}.`}$("chR").addEventListener("input",chg);
+
+const KD=["Table","Document","Key-value","Graph","Time series","Vector"];
+cases("kd",[["Invoices, customers and payments that must add up",KD,0,"Clear structure, links and strong rules."],["The temperature of 10,000 fridges, every ten seconds",KD,4,"It's always \"the last hour\" or \"the average for each day\"."],["Who is logged in at this moment",KD,2,"One quick lookup, and it doesn't matter if it's lost."],["Find a ring of fraudsters who share phones, addresses and cards",KD,3,"The links between things are the point."],["Product pages where a sofa and a phone have quite different details",KD,1,"Each record can have its own fields. A table can do it too, with a JSON column."],["\"Show me pictures like this one\"",KD,5,"It compares meanings as lists of numbers. How chatbots work explains those."]],"Data","");
+SITE.boot(()=>{iso();lock(0);wal();rep();shard(0);chg()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

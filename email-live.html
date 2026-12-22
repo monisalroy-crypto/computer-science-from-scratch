@@ -62,7 +62,7 @@
 </div>
 <div class="panel"><div class="mail" id="fkMail"></div><ul class="chk" id="fkC"></ul><p class="msg" id="fkM" aria-live="polite" style="margin-top:12px"></p></div>
 </div>
-<p style="margin-top:16px">Since February 2024, Gmail has required anyone who sends it more than 5,000 messages a day to have all three. Even so, passing the checks only proves <b>which address</b> sent it. It doesn't prove the sender is honest.</p>
+<p style="margin-top:16px">Since February 2024, Gmail has required anyone who sends it more than 5,000 messages a day to have all three. Even so, passing the checks only proves <b>which domain</b> (the part after the @) sent it. It doesn't prove the sender is honest.</p>
 </div></section>
 
 <section class="band pale" id="live"><div class="in">
@@ -163,7 +163,7 @@ quiz:[
 ["Your phone and laptop show the same inbox. Why?",["They copy from each other by Bluetooth","The mail stays on the server and both read it there","Luck","Each gets half of the mail"],1,"That's how IMAP works."],
 ["An email says it's from your bank. What does the From line prove on its own?",["It's from the bank","Nothing, because anyone can type any name there","The bank is open","The email is safe"],1,"That's why SPF, DKIM and DMARC were added."],
 ["What does DKIM add?",["A picture","A digital seal that breaks if the sealed parts are changed","A password","A faster server"],1,"The receiver checks the seal with a public key."],
-["A message passes all three checks. What do you know?",["The sender is honest","The links are safe","It really came from that address","It isn't spam"],2,"A scammer can own an address and set it up properly. Still check the name and the request."],
+["A message passes all three checks. What do you know?",["The sender is honest","The links are safe","It really came from that domain, the part after the @","It isn't spam"],2,"A scammer can own an address and set it up properly. Still check the name and the request."],
 ["An app asks the server for news every 5 seconds. How many times is that in a minute?",["5","12","60","1"],1,"60 divided by 5 is 12, even if there's nothing new."],
 ["What's special about a WebSocket?",["It works without the internet","The connection stays open, so either side can send at any time","It's always free","It only carries pictures"],1,"The server doesn't have to wait to be asked."],
 ["Which job suits asking now and then, not an open line?",["A chat","A shared document","Tomorrow's weather","A live auction"],2,"It changes slowly."],
@@ -188,7 +188,7 @@ stepper("emStep",[["Amy presses Send. Her app hands the message to her mail serv
 const FK=[["A receipt","Amy's Shop <amy@shop.example>","Your receipt for 2 mugs",[1,1,1],"<span class=\"ok\">Let it in.</span> The server is on the list, the seal is good, and both match the From line."],
 ["A bank alert","Your Bank <help@bank.example>","Your account is locked. Log in now",[0,0,0],"<span class=\"no\">Keep it out.</span> The server isn't on the bank's list and there's no seal. Someone just typed the bank's address. The bank's DMARC rule says to reject it."],
 ["A changed letter","Amy's Shop <amy@shop.example>","Please pay this new account number",[1,0,0],"<span class=\"no\">Be very careful.</span> The seal is broken, so the message was changed on the way. In this example the server on the list belongs to a mailing service, not to the shop, so nothing backs up the From line."],
-["A lookalike","Your Bank <help@bank-secure-login.example>","Confirm your details",[1,1,1],"<span class=\"no\">Still a scam.</span> Every check passes, because the scammer really owns <code>bank-secure-login.example</code>. The checks prove the address, not the person. <b>Read the address, not the name.</b>"]];
+["A lookalike","Your Bank <help@bank-secure-login.example>","Confirm your details",[1,1,1],"<span class=\"no\">Still a scam.</span> Every check passes, because the scammer really owns <code>bank-secure-login.example</code>. The checks prove the domain, not the person. <b>Read the address, not the name.</b>"]];
 const FC=[["SPF","server is on the list","server is not on the list"],["DKIM","seal is good","seal is missing or broken"],["DMARC","checks match the From line","checks don't match the From line"]];
 const fk=i=>{on("fkB",i);const f=FK[i];$("fkMail").innerHTML=`<p><b>From:</b> ${esc(f[1])}</p><p><b>Subject:</b> ${esc(f[2])}</p>`;$("fkC").innerHTML=FC.map((c,k)=>`<li><b>${c[0]}:</b> <span class="${f[3][k]?"ok":"no"}">${f[3][k]?"pass":"fail"}</span>, ${f[3][k]?c[1]:c[2]}</li>`).join("");$("fkM").innerHTML=f[4]};btns("fkB",FK.map(f=>f[0]),fk);
 

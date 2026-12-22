@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data engineering and big data</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how raw data travels from tills, phones and sensors to a chart you can trust. You repair messy orders, break a nightly pipeline, wait for late events, count words on several machines, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.og{width:100%;border-collapse:collapse;font-size:15px}.og td,.og th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}.og .x td{opacity:.45;text-decoration:line-through}.og .f td{background:var(--hi);color:#15161c}
+.mr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mr div{border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;font-size:15px;overflow-wrap:anywhere}.mr b{display:block}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="data">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Data engineering and big data</h1>
+<p>The boss opens a chart on Monday morning: sales are up 12%. Nobody sees what happened during the night. Data came from 40 shops, a website and an app. Some was missing, some came twice, and one shop had its clock set to the wrong year.</p>
+<p><a class="term" href="#words" data-g="de">Data engineers</a> build the pipes that make the chart true. This lesson follows the data all the way, and then asks what changes when there's far too much of it for one computer.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#pipe">Two ways to build a pipe</a><a href="#clean">Rubbish in, rubbish out</a><a href="#night">Who waits for whom?</a><a href="#live">Every night, or right now?</a><a href="#column">Rows or columns?</a><a href="#big">Big data</a><a href="#trace">Where did this number come from?</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="pipe"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Two ways to build a pipe</h2>
+<div class="two">
+<div>
+<p>Every <a class="term" href="#words" data-g="pipe">pipeline</a> does three things: fetch the data, clean it, and store it. The order matters more than you'd think.</p>
+<div class="row" id="elB"></div>
+<p class="msg" id="elM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="elD" viewBox="0 0 340 210" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="clean"><div class="in">
+<h2>Rubbish in, rubbish out</h2>
+<div class="two">
+<div>
+<p>These orders arrived last night. Switch on the checks one by one, and watch the total.</p>
+<div id="dqC"></div>
+<p class="msg" id="dqM" aria-live="polite" style="margin-top:8px"></p>
+</div>
+<div class="panel"><table class="og"><thead><tr><th>No.</th><th>Date</th><th>Country</th><th>Amount</th></tr></thead><tbody id="dqT"></tbody></table><p style="margin-bottom:0;font-size:20px;font-weight:700" id="dqS"></p></div>
+</div>
+<p style="margin-top:16px">Don't throw bad rows away silently. Put them to one side and tell somebody. A sudden rise in bad rows is often the first sign that something broke in a shop.</p>
+</div></section>
+
+<section class="band pale" id="night"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>The night shift: who waits for whom?</h2>
+<div class="two">
+<div>
+<p>A pipeline has many small jobs, and some need others to finish first. An <a class="term" href="#words" data-g="orch">orchestrator</a>, such as Airflow, starts them in the right order. Tap a job to make it <b>fail</b>.</p>
+<p class="msg" id="dgM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" id="dgX">Repair everything</button></div>
+</div>
+<div class="panel"><svg id="dgD" viewBox="0 0 340 290" role="group" aria-label="Jobs of the night"></svg></div>
+</div>
+<div class="two" style="margin-top:26px">
+<div>
+<p>After a repair, you run the night's job again. What happens to the sales that were already saved?</p>
+<div class="row" id="idB"></div>
+<div class="row"><button type="button" class="primary" id="idR">Run the job</button></div>
+<p class="msg" id="idM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin:0">Sales for Monday, in the report</p><p style="font-size:38px;font-weight:800;margin:4px 0" id="idV"></p><p style="margin:0" id="idC"></p></div>
+</div>
+<p style="margin-top:16px">A job that you can run twice with the same result is called <a class="term" href="#words" data-g="idem">idempotent</a>. It's the most useful property a pipeline can have, because every job will be run twice one day.</p>
+</div></section>
+
+<section class="band" id="live"><div class="in">
+<h2>Every night, or right now?</h2>
+<div class="two">
+<div>
+<p><a class="term" href="#words" data-g="batch">Batch</a> work runs now and then on a whole pile. <a class="term" href="#words" data-g="stream">Stream</a> work handles each event as it comes. Streams have a special problem: <b>late events</b>. A phone in a tunnel sends its 12:03 purchase at 12:09.</p>
+<div class="ctl"><label>How long to wait for late ones: <span id="lvV"></span><input type="range" id="lvR" min="0" max="12" value="0"></label></div>
+<p class="msg" id="lvM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="lvD" viewBox="0 0 340 230" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">Ask what the answer is for. Stopping a stolen card needs a second. The monthly report can wait until morning, and a nightly batch is simpler and cheaper.</p>
+</div></section>
+
+<section class="band pale" id="column"><div class="in">
+<h2>Rows or columns?</h2>
+<div class="two">
+<div>
+<p>A shop's database stores each order together, row by row. For "average price of all orders", you'd have to read everything to use one column. Files for analysis, such as Parquet, store <b>each column together</b>.</p>
+<div class="row" id="clB"></div>
+<p style="margin:14px 0 0;font-weight:600">The question</p>
+<div class="row" id="clQ"></div>
+<p class="msg" id="clM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="clD" viewBox="0 0 340 230" role="img"></svg></div>
+</div>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Place</th><th>What's in it</th><th>Watch out</th></tr></thead><tbody>
+<tr><td><b>Data warehouse</b></td><td>Clean tables, ready for reports</td><td>Everything must fit the tables first</td></tr>
+<tr><td><b>Data lake</b></td><td>Raw files of any kind, stored cheaply</td><td>Without labels, it becomes a swamp</td></tr>
+<tr><td><b><a class="term" href="#words" data-g="lh">Lakehouse</a></b></td><td>Files in a lake, with tables, rules and transactions on top</td><td>Newer, and more to set up</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="big"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Big data: too much for one computer</h2>
+<div class="two">
+<div>
+<p>Data is "<a class="term" href="#words" data-g="bd">big</a>" when one ordinary computer can't store it, or can't finish in time. People often name three Vs: <b>volume</b> (how much), <b>velocity</b> (how fast it arrives) and <b>variety</b> (how mixed it is). How long does it take just to <b>read</b> it once?</p>
+<div class="ctl"><label>Data: <span id="bgA"></span><input type="range" id="bgX" min="0" max="5" value="3"></label><label>Computers: <span id="bgB"></span><input type="range" id="bgY" min="0" max="4" value="0"></label></div>
+</div>
+<div class="panel"><p style="margin:0">Reading time, about</p><p style="font-size:34px;font-weight:800;margin:4px 0" id="bgV"></p><p class="msg" id="bgM" style="margin:0"></p></div>
+</div>
+<p style="margin:26px 0 12px">How do many computers work on one question? The idea is called <a class="term" href="#words" data-g="mapr">map and reduce</a>. Here, three of them count the words in a text. Type your own, if you like.</p>
+<label for="mrI" style="font-weight:600">Text</label><input class="tin" id="mrI" maxlength="160" autocomplete="off" value="the cat saw the dog and the dog saw the bird and the bird saw nothing">
+<div class="row" id="mrB" style="margin-top:12px"></div>
+<p class="msg" id="mrM" aria-live="polite" style="margin:14px 0"></p>
+<div class="mr" id="mrD"></div>
+<p style="margin-top:16px">Google described this method in 2004. Hadoop made it available to all, and Spark, which keeps more in memory, is common today. With them you mostly write ordinary SQL or Python, and the system shares out the work. If one machine dies, only its part is done again.</p>
+<div class="note" style="margin-top:20px"><b>You may not have big data.</b> A good laptop can handle a table with a hundred million rows. Twenty machines bring twenty times the trouble. Try one computer first.</div>
+</div></section>
+
+<section class="band pale" id="trace"><div class="in">
+<h2>Where did this number come from?</h2>
+<div class="two">
+<div>
+<p>Somebody says: "The profit is wrong." <a class="term" href="#words" data-g="lin">Lineage</a> is the map of where each number comes from and who uses it. Tap a box.</p>
+<p class="msg" id="lnM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="lnD" viewBox="0 0 340 280" role="group" aria-label="Where data comes from"></svg></div>
+</div>
+<h3 style="margin:26px 0 8px">Looking after data well</h3>
+<ul>
+<li><b>An owner</b> for each table: a person to ask, not a department.</li>
+<li><b>A dictionary:</b> does "sales" include returns? Write it down once.</li>
+<li><b>Only what's needed:</b> the report needs the age group, not the date of birth. Hide or remove names early in the pipe.</li>
+<li><b>An end date:</b> data that you no longer keep can't be stolen.</li>
+</ul>
+<p>All of this together is called data <a class="term" href="#words" data-g="gov">governance</a>. It sounds dull. It's the reason people believe the chart.</p>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://parquet.apache.org/docs/overview/">Apache Parquet</a>; <a href="https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/">Google, MapReduce</a>, 2004. The orders, jobs and events are made up. The reading times assume 500 million bytes a second for each computer, and leave out the time for sharing results.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"data-engineering.html",
+gl:[
+["de","Data engineering","Building and running the systems that move, clean and store data.","Plumbing for information.","The step before data analysis"],
+["pipe","Pipeline","A chain of steps that data flows through.","A factory line.","Fetch, clean, store"],
+["orch","Orchestrator","A program that starts jobs in the right order and reports failures.","A conductor.","Airflow"],
+["idem","Idempotent","Doing it twice gives the same result as doing it once.","Pressing the lift button again.","\"Replace Monday's rows\", not \"add them\""],
+["batch","Batch","Working on a whole pile now and then.","Doing the washing on Saturday.","A report at 2 in the morning"],
+["stream","Stream","Working on each event as it arrives.","Washing each cup after use.","Fraud checks"],
+["lh","Lakehouse","Cheap file storage with the order and rules of a warehouse on top.","A big barn with labelled shelves.","Raw files and clean tables in one place"],
+["bd","Big data","Data that one ordinary computer can't store or handle in time.","A library that no single person can read.","All the clicks on a large website"],
+["mapr","Map and reduce","Each machine works on its own part, then the partial results are combined.","Counting votes in each village, then adding them up.","Counting words in a million books"],
+["lin","Lineage","The record of where data came from and what was made from it.","A family tree.","profit ← sales ← till"],
+["gov","Governance","Rules for who owns data, who may see it, and how long it's kept.","House rules.","\"Salaries: only the pay team\""]
+],
+quiz:[
+["What does a data engineer mainly do?",["Draws logos","Builds the systems that move, clean and store data","Sells data","Repairs printers"],1,"So that analysts can trust what they see."],
+["What's the advantage of loading raw data first and cleaning it afterwards?",["It looks nicer","You keep the original, and can clean it again in a different way","It needs no storage","It's always faster"],1,"That's ELT. Take care with private data."],
+["The clean-up job failed at 2 am. What should happen to the report that needs it?",["Run anyway","Wait, and somebody is told","Show zero","Delete itself"],1,"A wrong report is worse than a late one."],
+["A job is run twice, and sales double. What was missing?",["Colour","It wasn't idempotent","A bigger disk","More columns"],1,"Replace the day's rows, don't add them again."],
+["When is a stream worth the trouble?",["For the yearly report","When an answer in seconds matters, such as stopping a stolen card","Always","Never"],1,"Otherwise, batch is simpler."],
+["What's a late event?",["A party","Something that happened earlier but arrives now","A slow computer","A deleted row"],1,"A phone without signal is a common cause."],
+["Why do analysis files store columns together?",["To save paper","A question usually needs a few columns, so you read far less","It's the law","For fun"],1,"The rest is never touched."],
+["What makes data \"big\"?",["A long name","One ordinary computer can't store it or finish in time","More than 100 rows","Being on the internet"],1,"It depends on the job, too."],
+["In map and reduce, what happens in \"map\"?",["A picture is drawn","Each machine works on its own part","Everything goes to one machine","Results are deleted"],1,"Then the partial results are combined."],
+["A number in a report looks wrong. What helps you to find the cause?",["Lineage","A new font","More data","A faster network"],0,"Follow it back, step by step."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+const G=(x,y,w,t,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${o.h||40}" rx="8" fill="${o.f||"var(--card)"}" stroke="currentColor" stroke-width="2"/><text x="${x+w/2}" y="${y+(o.h||40)/2+5}" font-size="14" text-anchor="middle"${o.c?` style="fill:${o.c}"`:""}>${t}</text>`;
+function etl(i){on("elB",i);const n=i?["Shops","Load raw","Clean inside","Report"]:["Shops","Clean","Load clean","Report"];$("elD").innerHTML=n.map((t,k)=>G(70,8+k*50,200,t,{f:t.startsWith("Clean")?"var(--hi)":t.startsWith("Load")?"var(--g)":"",c:t.startsWith("Clean")?"#15161c":""})+(k<3?`<path d="M170 ${48+k*50}V${57+k*50}" stroke="currentColor" stroke-width="3"/>`:"")).join("");$("elD").setAttribute("aria-label",n.join(", then "));$("elM").innerHTML=i?"<b>Extract, load, transform.</b> Store everything as it came, and clean it inside the warehouse. If you find a mistake in the cleaning next year, you still have the original. It became popular when storage got cheap. But now raw private data is stored too, so guard it.":"<b>Extract, transform, load.</b> Clean first, then store only the good, finished data. Tidy, and private details can be removed before they're stored. But if you later need something you threw away, it's gone."}btns("elB",["ETL","ELT"],etl);
+
+const DQ=[[101,"12 May","UK","25"],[102,"12 May","United Kingdom","40"],[102,"12 May","United Kingdom","40"],[103,"12 May","France",""],[104,"31 Feb","UK","15"],[105,"12 May","UK","9999999"],[106,"12 May","France","30"]],DC=["No order twice","Amount must be filled in","The date must exist","Amount must be believable","One name for each country"];
+$("dqC").innerHTML=DC.map((t,i)=>`<label class="sw"><input type="checkbox" data-i="${i}"> ${t}</label>`).join("");
+function dq(){const c=[...$("dqC").querySelectorAll("input")].map(x=>x.checked),seen=new Set;let s=0,b=0,uk=new Set;$("dqT").innerHTML=DQ.map(r=>{const bad=(c[0]&&seen.has(r[0]))||(c[1]&&r[3]=="")||(c[2]&&r[1]=="31 Feb")||(c[3]&&+r[3]>10000),fx=c[4]&&r[2]=="United Kingdom";seen.add(r[0]);const k=fx?"UK":r[2];if(bad)b++;else{s+=+r[3];uk.add(k)}return`<tr class="${bad?"x":fx?"f":""}"><td>${r[0]}</td><td>${r[1]}</td><td>${k}</td><td>${r[3]?"£"+(+r[3]).toLocaleString("en-GB"):"?"}</td></tr>`}).join("");$("dqS").textContent="Total: £"+s.toLocaleString("en-GB");const n=c.filter(Boolean).length;$("dqM").innerHTML=n==0?"Ten million pounds in one night? Something is wrong.":n==5?`<span class="ok">Now it can be believed.</span> ${b} rows wait for a person to look at them, and the UK is one country.`:`${b} row${b==1?"":"s"} put to one side. `+(uk.has("United Kingdom")&&uk.has("UK")?"The chart still shows \"UK\" and \"United Kingdom\" as two countries.":"")}$("dqC").addEventListener("change",dq);
+
+/* jobs: name, x, y, needs */
+const DJ=[["Get orders",10,14,[]],["Get stock",176,14,[]],["Clean orders",10,84,[0]],["Join",93,154,[2,1]],["Sales report",10,224,[2]],["Reorder list",176,224,[3]]];let df=new Set;
+const graph=(id,J,st,w)=>{$(id).innerHTML=J.map(([,x,y,n])=>n.map(k=>`<path d="M${J[k][1]+w/2} ${J[k][2]+44}L${x+w/2} ${y}" stroke="currentColor" stroke-width="2"/>`).join("")).join("")+J.map(([t,x,y],i)=>{const [f,c,s]=st(i);return`<g data-n="${i}" tabindex="0" role="button" aria-label="${t}${s?": "+s:""}" style="cursor:pointer"><rect x="${x}" y="${y}" width="${w}" height="44" rx="9" fill="${f}" stroke="currentColor" stroke-width="2"/><text x="${x+w/2}" y="${y+(s?19:27)}" font-size="15" text-anchor="middle" style="fill:${c}">${t}</text>${s?`<text x="${x+w/2}" y="${y+36}" font-size="13" text-anchor="middle" style="fill:${c}">${s}</text>`:""}</g>`}).join("")},tapg=(id,fn)=>{$(id).addEventListener("click",e=>{const g=e.target.closest("[data-n]");if(g)fn(+g.dataset.n)});$(id).addEventListener("keydown",e=>{const g=e.target.closest("[data-n]");if(g&&(e.key=="Enter"||e.key==" ")){e.preventDefault();const n=g.dataset.n;fn(+n);$(id).querySelector(`[data-n="${n}"]`).focus()}})};
+function dag(){const S=[];DJ.forEach((j,i)=>S[i]=j[3].some(k=>S[k]!="done")?"skipped":df.has(i)?"failed":"done");graph("dgD",DJ,i=>S[i]=="done"?["var(--good)","#fff","done"]:S[i]=="failed"?["var(--bad)","#fff","failed"]:["var(--pale)","currentColor","not started"],154);const k=S.filter(s=>s=="skipped").length,d=S.filter(s=>s=="done").length;$("dgM").innerHTML=!df.size?"A good night. Two jobs that don't need each other can run at the same time.":`${d} job${d==1?"":"s"} finished, and <b>${k}</b> never started because something they need is missing. `+(S[4]=="done"&&S[5]!="done"?"The sales report is fine, because it doesn't need the broken part.":"")+" The system tries again a few times, and then wakes somebody."}tapg("dgD",i=>{df.has(i)?df.delete(i):df.add(i);dag()});$("dgX").addEventListener("click",()=>{df.clear();dag()});
+
+let im=0,ir=0;function idem(){on("idB",im);const v=ir==0?0:im?4200:4200*ir;$("idV").textContent="£"+v.toLocaleString("en-GB");$("idC").textContent=`The job has run ${ir} time${ir==1?"":"s"}.`;$("idM").innerHTML=ir<1?"":ir==1?"Right. Now imagine that you aren't sure whether it finished. Run it again.":im?'<span class="ok">Still right.</span> You can run it as often as you like.':'<span class="no">Counted '+(ir==2?"twice":ir+" times")+'.</span> On Monday, someone orders champagne.'}btns("idB",["Add the rows","Replace Monday's rows"],i=>{im=i;ir=0;idem()});$("idR").addEventListener("click",()=>{ir++;idem()});
+
+/* purchases that happened from 12:00 to 12:05: [happened, arrived] in minutes */
+const LE=[[.4,.5],[1.1,1.2],[1.8,2],[2.3,2.4],[3,9],[3.4,3.6],[4,4.2],[4.6,6.5],[4.8,15.5]];function late(){const w=+$("lvR").value,cut=5+w,X=v=>20+v*18.5,ok=LE.filter(e=>e[1]<=cut).length;$("lvV").textContent=w+" minutes";$("lvD").innerHTML=`<rect x="${X(0)}" y="20" width="${X(5)-X(0)}" height="180" fill="var(--g)" opacity=".5"/>`+LE.map((e,i)=>{const y=34+i*18,g=e[1]<=cut;return`<path d="M${X(e[0])} ${y}H${X(e[1])}" stroke="${g?"currentColor":"var(--bad)"}" stroke-width="2"/><circle cx="${X(e[0])}" cy="${y}" r="4" fill="currentColor"/><circle cx="${X(e[1])}" cy="${y}" r="6" fill="${g?"var(--hi)":"var(--bad)"}" stroke="currentColor"/>`}).join("")+`<path d="M${X(cut)} 14V204" stroke="var(--blue)" stroke-width="3"/><text x="${X(0)}" y="222" font-size="13">12:00</text><text x="${X(5)}" y="222" font-size="13" text-anchor="middle">12:05</text><text x="330" y="222" font-size="13" text-anchor="end">small dot: bought, big dot: arrived</text>`.replace('x="330" y="222"','x="336" y="12"');$("lvD").setAttribute("aria-label",`${ok} of 9 purchases counted`);$("lvM").innerHTML=`The result for 12:00 to 12:05 comes out at 12:${String(5+w).padStart(2,"0")} (blue line) and counts <b>${ok} of 9</b> purchases. `+(ok<8?"A quick answer, but some are missing.":"One phone was in the tunnel for over ten minutes. You can't wait for ever, so good systems correct the result later.")}$("lvR").addEventListener("input",late);
+
+let cm=0,cq=0;function colm(){on("clB",cm);on("clQ",cq);const H=["no.","name","city","price"],need=(r,c)=>cq==0?c==3:r==2,read=(r,c)=>cq==0?(cm?c==3:true):(cm?true:r==2);let s=H.map((h,c)=>`<text x="${50+c*80}" y="22" font-size="14" text-anchor="middle">${h}</text>`).join(""),n=0;for(let r=0;r<5;r++)for(let c=0;c<4;c++){const rd=read(r,c),nd=need(r,c);if(rd)n++;s+=`<rect x="${14+c*80}" y="${34+r*36}" width="72" height="28" rx="5" fill="${nd?"var(--hi)":rd?"var(--bad)":"var(--card)"}" opacity="${rd&&!nd?.55:1}" stroke="currentColor" stroke-width="1.5"/>`}s+=cm?[0,1,2,3].map(c=>`<rect x="${10+c*80}" y="30" width="80" height="184" rx="8" fill="none" stroke="var(--blue)" stroke-width="3"/>`).join(""):[0,1,2,3,4].map(r=>`<rect x="10" y="${30+r*36}" width="320" height="36" rx="8" fill="none" stroke="var(--blue)" stroke-width="3"/>`).join("");$("clD").innerHTML=s;$("clD").setAttribute("aria-label",`${n} of 20 boxes read`);$("clM").innerHTML=`Boxes read: <b>${n} of 20</b>. Yellow is needed, and red is read for nothing. `+(cq==0?(cm?"With 100 columns, you'd read one hundredth of the file. Similar values side by side also squeeze smaller.":"Every row is opened just to get at its price."):(cm?"Now you must open every column to put one order together.":"Perfect for a shop that shows one customer one order."))}btns("clB",["Stored by row","Stored by column"],i=>{cm=i;colm()});btns("clQ",["Average price?","Show order 3"],i=>{cq=i;colm()});
+
+const BS=[["1 GB",1e9],["100 GB",1e11],["1 TB",1e12],["10 TB",1e13],["100 TB",1e14],["1,000 TB",1e15]],BC=[1,10,100,1000,10000];function big(){const [n,b]=BS[$("bgX").value],c=BC[$("bgY").value],t=b/5e8/c,f=t<1?"under a second":t<120?Math.round(t)+" seconds":t<7200?Math.round(t/60)+" minutes":t<172800?(t/3600).toFixed(1)+" hours":(t/86400).toFixed(0)+" days";$("bgA").textContent=n;$("bgB").textContent=c.toLocaleString("en-GB");$("bgV").textContent=f;$("bgM").innerHTML=b<=1e11&&c>1?"One computer is enough for this. Sharing it out would take longer than the work.":t>7200?"Too slow for a daily report. Add computers.":c>1?"Each computer reads only its own part, all at the same time.":"One computer can do this."}["bgX","bgY"].forEach(i=>$(i).addEventListener("input",big));
+
+let ms=0;function mapr(){on("mrB",ms);const w=($("mrI").value.toLowerCase().match(/[a-zà-ÿ']+/g)||[]),z=Math.ceil(w.length/3)||1,P=[0,1,2].map(i=>w.slice(i*z,(i+1)*z)),cnt=a=>{const m=new Map;a.forEach(([k,v])=>m.set(k,(m.get(k)||0)+v));return[...m]},M=P.map(p=>cnt(p.map(x=>[x,1]))),dest=k=>k[0]<"h"?0:k[0]<"p"?1:2,R=[0,1,2].map(i=>M.flat().filter(([k])=>dest(k)==i).sort((a,b)=>a[0]<b[0]?-1:1)),F=R.map(cnt),sh=a=>a.map(([k,v])=>`${esc(k)} ${v}`).join(", ")||"nothing",V=[P.map(p=>p.join(" ")||"nothing"),M.map(sh),R.map(sh),F.map(sh)][ms],N=ms<2?["Computer 1","Computer 2","Computer 3"]:["Computer 1: a to g","Computer 2: h to o","Computer 3: p to z"];$("mrD").innerHTML=V.map((v,i)=>`<div><b>${N[i]}</b>${ms==0?esc(v):v}</div>`).join("");$("mrM").innerHTML=["<b>Split.</b> Each computer gets a piece of the text.","<b>Map.</b> Each counts the words in its own piece. Nobody waits for anybody.","<b>Shuffle.</b> Counts for the same word must meet. So each word is sent to the computer that looks after its first letter. This step uses the network, and is usually the slow one.","<b>Reduce.</b> Each adds up its own words. Put the three lists together, and you're done."][ms]}btns("mrB",["1. Split","2. Map","3. Shuffle","4. Reduce"],i=>{ms=i;mapr()});$("mrI").addEventListener("input",mapr);
+
+const LG=[["Tills",10,10,[]],["Website",124,10,[]],["Suppliers",238,10,[]],["Sales",62,86,[0,1]],["Costs",238,86,[2]],["Profit",150,162,[3,4]],["Tax form",62,234,[5]],["Boss chart",200,234,[5]]];let lg=5;function lin(){const up=new Set,dn=new Set,U=i=>LG[i][3].forEach(k=>{up.add(k);U(k)}),D=i=>LG.forEach((j,k)=>{if(j[3].includes(i)){dn.add(k);D(k)}});U(lg);D(lg);graph("lnD",LG,i=>i==lg?["var(--hi)","#15161c",""]:up.has(i)?["var(--g)","currentColor","source"]:dn.has(i)?["var(--bad)","#fff","affected"]:["var(--card)","currentColor",""],94);const L=s=>[...s].sort((a,b)=>a-b).map(i=>LG[i][0]).join(", ");$("lnM").innerHTML=`<b>${LG[lg][0]}</b>. `+(up.size?`If it looks wrong, check: ${L(up)}. `:"This is where the data starts. ")+(dn.size?`If you change it, warn the people who use: ${L(dn)}.`:"Nothing else is built on it.")}tapg("lnD",i=>{lg=i;lin()});
+SITE.boot(()=>{etl(0);dq();dag();idem();late();colm();big();mapr();lin()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>
