@@ -148,7 +148,7 @@ let seen={};try{seen=JSON.parse(localStorage.getItem("cs-visited")||"{}")}catch(
 const hours=l=>{const h=l.reduce((a,[t])=>a+(COURSE.MINUTES[t[0]]||0),0)/60,r=Math.round(h*2)/2;return `${r} hour${r==1?"":"s"}`};
 const own=k=>TOPICS.map((t,i)=>[t,i]).filter(([t])=>t[4]==k),done=l=>l.filter(([t])=>SAVE.passed(quiz[t[0]])).length;
 $("nL").textContent=TOPICS.length;
-/* the short start and the four routes; keep open what the reader opened */
+/* the short start and the routes; keep open what the reader opened */
 {const open=[...document.querySelectorAll("#routes details[open]")].map(d=>d.dataset.k);
 $("routes").innerHTML=COURSE.ROUTES.map((r,i)=>{const l=r.files.map(f=>TOPICS.find(t=>t[0]==f)),d=l.filter(t=>SAVE.passed(quiz[t[0]])).length;
  const list=`<ol>${l.map(t=>`<li><a href="${t[0]}">${esc(t[1])}</a> <span class="muted">about ${COURSE.MINUTES[t[0]]} minutes${SAVE.passed(quiz[t[0]])?", quiz finished":seen[t[0]]?", opened":""}</span></li>`).join("")}</ol>`;
