@@ -227,13 +227,22 @@ addEventListener("DOMContentLoaded",()=>{
  const esc=s=>s.replace(/&/g,"&amp;"),prev=T[i-1],next=T[i+1],part=COURSE.PARTS.find(p=>p[0]==T[i][4]);
  const tag=document.getElementById("lessonTag");if(tag)tag.textContent=`Lesson ${i+1} of ${T.length} · ${part[1]}`;
  const bar=document.createElement("nav");bar.className="sitebar";bar.setAttribute("aria-label","Site");
- bar.innerHTML=`<div class="in"><a class="home" href="index.html">All lessons<span class="lg"> (home)</span></a><span class="pn">${prev?`<a href="${prev[0]}">Back<span class="lg">: ${esc(prev[1])}</span></a>`:""}${next?`<a href="${next[0]}">Next<span class="lg">: ${esc(next[1])}</span></a>`:""}</span></div>`;
+ bar.innerHTML=`<div class="in"><a class="home" href="index.html">All lessons<span class="lg"> (home)</span></a><button type="button" class="find" data-find aria-label="Search all lessons"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Search</span></button><span class="pn">${prev?`<a href="${prev[0]}">Back<span class="lg">: ${esc(prev[1])}</span></a>`:""}${next?`<a href="${next[0]}">Next<span class="lg">: ${esc(next[1])}</span></a>`:""}</span></div>`;
  document.body.prepend(bar);
  const skip=document.createElement("a");skip.className="skip";skip.href="#main";skip.textContent="Skip to the lesson";document.body.prepend(skip);
  const links=(next?`<a href="${next[0]}">Go to the next lesson: ${esc(next[1])}</a>`:"")+'<a href="index.html">Back to all lessons</a>';
  const sn=document.querySelector(".sitenext"),ft=document.getElementById("siteFooter");if(sn)sn.innerHTML=links;
  if(ft)ft.innerHTML=`<div class="in"><h2>${next?"Next: "+esc(next[1]):"You reached the end of the path"}</h2><p>${next?esc(next[2]):"You've covered every lesson. Go back to any page to review, or retake the quizzes."}</p><div class="row">${links}</div></div>`;
 });
+
+/* Search: a button in the site bar, on the home page and in the page shortcuts. The code loads when it's first used. */
+let finding=0;
+const find=()=>{if(window.openSearch)return openSearch();if(finding)return;finding=1;const s=document.createElement("script");s.src="assets/search.js";s.onload=()=>openSearch();s.onerror=()=>{finding=0;s.remove()};document.head.append(s)};
+document.addEventListener("click",e=>{if(e.target.closest?.("[data-find]"))find()});
+document.addEventListener("keydown",e=>{if((e.key=="/"&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest?.("input,textarea,select,[contenteditable],.tty")||e.key.toLowerCase()=="k"&&(e.ctrlKey||e.metaKey))&&!document.querySelector("dialog[open]")){e.preventDefault();find()}});
+/* a search result for a word opens that word's card */
+const openWord=()=>{const k=/^#word-([\w-]+)$/.exec(location.hash)?.[1],b=k&&document.querySelector(`#terms button[data-g="${k}"]`);if(!b)return;b.click();const c=document.getElementById("gcard");c.tabIndex=-1;c.focus({preventScroll:true});c.scrollIntoView({block:"center"})};
+addEventListener("load",openWord);addEventListener("hashchange",openWord);
 
 /* On phones each table row becomes a stack, so every cell needs its column's name */
 const label=()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest("table").rows[0].cells[i]?.textContent||""}};
