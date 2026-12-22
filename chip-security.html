@@ -33,7 +33,7 @@
 </div>
 <div class="stage"><p style="font-weight:600;margin:0 0 10px">Who watches whom?</p><p style="margin:0 0 6px">The <b>app</b> trusts the operating system.</p><p style="margin:0 0 6px">The <b>operating system</b> trusts the program that started it.</p><p style="margin:0 0 6px">The <b>starting program</b> trusts the chip.</p><p style="margin:0">The <b>chip</b> has to be right.</p></div>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#where">Where to hide a key?</a><a href="#tries">Why six digits are enough</a><a href="#boot">A chain of checks</a><a href="#time">The clock gives it away</a><a href="#tags">Colors for memory</a><a href="#guess">When the chip guesses</a><a href="#far">Trust from afar</a><a href="#noise">Luck from noise</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#where">Where to hide a key?</a><a href="#tries">When six digits are enough</a><a href="#boot">A chain of checks</a><a href="#time">The clock gives it away</a><a href="#tags">Colors for memory</a><a href="#guess">When the chip guesses</a><a href="#far">Trust from afar</a><a href="#noise">Luck from noise</a><a href="#quiz-sec">Quiz</a></div></nav>
 <main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
@@ -58,10 +58,10 @@
 </div></section>
 
 <section class="band" id="tries"><div class="in">
-<h2>Why six digits are enough</h2>
+<h2>When six digits are enough</h2>
 <div class="two">
 <div>
-<p>A password should be long. So why does a phone get by with a short number? Because the chip counts.</p>
+<p>A password should be long. So why does a phone get by with a short number? Because the chip counts. That's enough only if the chip really limits the tries, and if your number isn't easy to guess.</p>
 <div class="ctl"><label>Digits: <span id="trV"></span><input type="range" id="trR" min="3" max="12" value="6"></label></div>
 <label class="sw"><input type="checkbox" id="trC" checked> The chip allows 10 tries, then it deletes the key</label>
 </div>
@@ -114,7 +114,7 @@
 </div>
 <div class="panel"><div class="mem" id="taS" role="img"></div><p class="muted" style="margin:10px 0 0">Yellow: the piece that belongs to our program. The numbers are the tags, from 0 to 15.</p></div>
 </div>
-<p style="margin-top:16px"><b>The math:</b> a tag has 4 bits, so there are 2<sup>4</sup> = 16. By chance, a stray address has the right tag 1 time in 16. So the chip notices about 15 of 16, or 94%. That isn't a wall. But whoever needs several lucky hits in a row is nearly always caught. An older and simpler help: a chip can mark memory as "only data", and refuse to run anything there. More on such attacks is in <a href="program-memory.html">Memory in a program</a>.</p>
+<p style="margin-top:16px"><b>The math:</b> a tag has 4 bits, so there are 2<sup>4</sup> = 16. If every tag is equally likely, a stray address has the right one by chance 1 time in 16. So the chip notices about 15 of 16, or 94%. That isn't a wall. But whoever needs several lucky hits in a row is nearly always caught. An older and simpler help: a chip can mark memory as "only data", and refuse to run anything there. More on such attacks is in <a href="program-memory.html">Memory in a program</a>.</p>
 </div></section>
 
 <section class="band" id="guess"><div class="in">
@@ -156,8 +156,10 @@
 </div>
 <p style="margin-top:16px"><b>The math:</b> if 1 comes up with chance p, then 01 has the chance (1 − p) × p, and 10 has p × (1 − p). That's the same number, whatever p is. It works only if each throw is independent of the last one. Real chips use stronger methods, but the idea is the same.</p>
 <h3 style="margin-top:26px">Compare without giving anything away, in Python</h3>
-<p>The first function stops early. The second one always does the same work. XOR (<code>^</code>) is 0 only for equal numbers, and <code>|</code> remembers any difference.</p>
+<p>The first function stops at the first wrong digit. The second one goes through all the digits, whatever they are. XOR (<code>^</code>) is 0 only for equal numbers, and <code>|</code> remembers any difference.</p>
+<p>Both check the length first. That matters, because <code>zip</code> stops at the end of the shorter list. Without the check, <code>[4, 8, 2]</code> would open the lock, and so would an empty list.</p>
 <div id="pyE"></div>
+<div class="note" style="margin-top:16px"><p><b>This is a teaching example, not a real lock.</b> The same number of steps doesn't guarantee the same time: Python, the cache and the processor can still make one step slower than another. The length check also answers at once, so it gives away whether the length is right. Real programs should use a function that experts wrote for this job, such as <code>hmac.compare_digest</code> in Python. It compares texts or bytes, not lists of numbers.</p></div>
 <div class="note" style="margin-top:16px"><p><b>Hardware isn't magic.</b> Chips have bugs too, and they're harder to repair than programs. The same lock that keeps thieves out can also keep owners from repairing or changing their own device. And no chip helps if you type your password into a false website.</p></div>
 <p><b>How it links to the rest:</b> signatures are in <a href="cryptography.html">Cryptography</a>. Attacks and defenses are in <a href="attacks.html">Attacks and weak spots</a> and <a href="defending.html">Defending</a>. The cache and the guessing are in <a href="processors.html">Processors</a>.</p>
 </div></section>
@@ -170,7 +172,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>What an iPhone does after wrong passcodes.<span><a href="https://support.apple.com/guide/security/sec20230a10d/web">Passcodes and passwords</a>, Apple Platform Security.</span></li><li>Which passkeys stay on one device.<span><a href="https://arxiv.org/html/2501.07380v1">Device-Bound vs. Synced Credentials</a>, arXiv, 2025.</span></li><li>The iPhone start code mistake cannot be repaired by an update.<span><a href="https://kb.cert.org/vuls/id/941987/">Vulnerability note VU#941987</a>, CERT/CC, 2019.</span></li><li>Timing gives away secret keys.<span><a href="https://paulkocher.com/doc/TimingAttacks.pdf">Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems</a>, Paul Kocher, 1996.</span></li><li>Memory tags have 4 bits.<span><a href="https://files.usenix.org/s3fs-public/cdn/login_summer19_03_serebryany.pdf">Memory tagging article in ;login:</a>, Kostya Serebryany, USENIX, 2019.</span></li><li>Which processors Spectre affects.<span><a href="https://spectreattack.com/">Meltdown and Spectre</a>, The researchers who found them.</span></li><li>What a TPM does.<span><a href="https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/tpm-fundamentals">TPM fundamentals</a>, Microsoft.</span></li><li>Researchers have broken into enclaves.<span><a href="https://nieuws.kuleuven.be/en/content/2025/kuleuven-research-cosic-distrinet-exposes-fundamental-hardware-flaw">Fundamental hardware flaw in highly protected cloud servers</a>, KU Leuven, 2025.</span></li></ul>
+<ul><li>What an iPhone does after wrong passcodes.<span><a href="https://support.apple.com/guide/security/sec20230a10d/web">Passcodes and passwords</a>, Apple Platform Security.</span></li><li>Which passkeys stay on one device.<span><a href="https://arxiv.org/html/2501.07380v1">Device-Bound vs. Synced Credentials</a>, arXiv, 2025.</span></li><li>The iPhone start code mistake cannot be repaired by an update.<span><a href="https://kb.cert.org/vuls/id/941987/">Vulnerability note VU#941987</a>, CERT/CC, 2019.</span></li><li>Timing gives away secret keys.<span><a href="https://paulkocher.com/doc/TimingAttacks.pdf">Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems</a>, Paul Kocher, 1996.</span></li><li>Comparing secrets safely in Python.<span><a href="https://docs.python.org/3/library/hmac.html">hmac: compare_digest</a>, Python documentation.</span></li><li>Memory tags have 4 bits.<span><a href="https://files.usenix.org/s3fs-public/cdn/login_summer19_03_serebryany.pdf">Memory tagging article in ;login:</a>, Kostya Serebryany, USENIX, 2019.</span></li><li>Which processors Spectre affects.<span><a href="https://spectreattack.com/">Meltdown and Spectre</a>, The researchers who found them.</span></li><li>What a TPM does.<span><a href="https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/tpm-fundamentals">TPM fundamentals</a>, Microsoft.</span></li><li>Researchers have broken into enclaves.<span><a href="https://nieuws.kuleuven.be/en/content/2025/kuleuven-research-cosic-distrinet-exposes-fundamental-hardware-flaw">Fundamental hardware flaw in highly protected cloud servers</a>, KU Leuven, 2025.</span></li></ul>
 <div class="srckeep"><p class="src">The times in the lock demo and the devices are invented. Timing attacks: Paul Kocher, 1996. <a href="https://spectreattack.com/">Spectre</a> and Meltdown were made public in January 2018. The start code mistake in iPhones is known as checkm8.</p></div></div><!--/sources-->
 </div></section>
 
@@ -192,11 +194,11 @@ gl:[
 ],
 quiz:[
 ["What does a phone get from its secure element?",["The secret key","A copy of the chip","Signatures and answers, but never the key","The password in plain text"],2,"The key is made inside and stays there."],
-["Why is a 6-digit PIN enough for a phone, but not for a file that somebody has copied?",["In the phone, the chip limits the number of tries","Files are larger","Digits are safer on phones","The file has no owner"],0,"With a copied file, an attacker can try a million numbers in no time."],
+["Why can a 6-digit PIN be enough for a phone, but not for a file that somebody has copied?",["In the phone, the chip limits the number of tries","Files are larger","Digits are safer on phones","The file has no owner"],0,"With a copied file, an attacker can try a million numbers in no time."],
 ["With secure boot, somebody changes the operating system on the disk. What happens?",["Nothing, it starts as usual","The chip repairs it","The screen turns red forever","The piece before it notices the wrong signature and stops"],3,"Each piece checks the next one before it runs."],
 ["A lock stops comparing at the first wrong digit. Why is that bad?",["It wears out","The time tells how many digits were right","It's too slow","It can't count to four"],1,"So the digits can be found one after another."],
 ["Four digits are found one at a time by their timing. How many tries at most?",["40","4","10,000","5,040"],0,"Ten for each digit, instead of 10 × 10 × 10 × 10."],
-["Memory tags have 4 bits. How often does a stray access have the right tag by chance?",["Never","1 time in 4","1 time in 16","Half of the time"],2,"There are 2 × 2 × 2 × 2 = 16 tags."],
+["Memory tags have 4 bits and are picked at random. How often does a stray access have the right tag by chance?",["Never","1 time in 4","1 time in 16","Half of the time"],2,"There are 2 × 2 × 2 × 2 = 16 tags."],
 ["When you check a faraway computer, why do you send a fresh random number along?",["To make the message longer","To test the speed","To choose a computer","So that nobody can send you an old report again"],3,"The signed report must contain your number, so it has to be new."],
 ["A bent coin shows heads 70% of the time. In von Neumann's trick, why are heads-tails and tails-heads equally likely?",["They aren't","Because 0.7 × 0.3 is the same as 0.3 × 0.7","Because coins have no memory of shape","Because half are thrown away"],1,"The order doesn't change the product."]
 ]};
@@ -236,6 +238,8 @@ btns("atB",AT.map(a=>a[0]),i=>att(i));
 function noise(){const p=+$("noR").value/100;let one=0,o=0,z=0,s="";for(let i=0;i<5000;i++){const a=Math.random()<p?1:0,b=Math.random()<p?1:0;one+=a+b;if(i<8)s+=`${a}${b} `;if(a!=b)a?o++:z++}$("noV").textContent=`${Math.round(p*100)}% of throws`;const n=o+z;$("noO").textContent=`first pairs: ${s.trim()}\n\nbefore: ${(one/100).toFixed(1)}% ones\nafter:  ${(o/n*100).toFixed(1)}% ones`;$("noM").innerHTML=`Of 10,000 throws, ${fmt(n)} fair bits are left. ${p<=.15||p>=.85?"The more bent the coin, the more is thrown away.":"Fairness has its price."}`}
 $("noG").addEventListener("click",noise);$("noR").addEventListener("input",noise);
 PY.mount($("pyE"),{code:`def early(a, b):
+    if len(a) != len(b):
+        return False, 0
     steps = 0
     for x, y in zip(a, b):
         steps = steps + 1
@@ -244,6 +248,8 @@ PY.mount($("pyE"),{code:`def early(a, b):
     return True, steps
 
 def steady(a, b):
+    if len(a) != len(b):
+        return False, 0
     steps = 0
     difference = 0
     for x, y in zip(a, b):
@@ -252,8 +258,8 @@ def steady(a, b):
     return difference == 0, steps
 
 secret = [4, 8, 2, 7]
-for guess in [[1, 1, 1, 1], [4, 1, 1, 1], [4, 8, 1, 1], [4, 8, 2, 7]]:
-    print(guess, "early:", early(secret, guess), "steady:", steady(secret, guess))`,rows:20,step:true});
+for guess in [[1, 1, 1, 1], [4, 1, 1, 1], [4, 8, 1, 1], [4, 8, 2, 7], [4, 8, 2], []]:
+    print(guess, "early:", early(secret, guess), "steady:", steady(secret, guess))`,rows:25,step:true});
 SITE.boot(()=>{where();tries();boot();newS();newT();spectre();att(0);noise()});
 }
 </script>

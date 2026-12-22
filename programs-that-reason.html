@@ -96,7 +96,7 @@
 <div class="panel" style="margin-top:12px"><p class="out" id="plO" aria-live="polite"></p></div></div>
 </div>
 <p style="margin-top:16px">Look at <code>grandparent(ann, X)</code> and <code>grandparent(X, mia)</code>. One rule answers both, in either direction. An ordinary function goes one way only: from input to output.</p>
-<p>This is a small Prolog made for this page. It knows facts, rules, lists, simple sums, <code>=</code>, <code>\=</code>, <code>\+</code> (not) and <code>!</code>. A free full version is called SWI-Prolog.</p>
+<p>This is a small Prolog made for this page. It knows facts, rules, lists, simple sums, <code>=</code>, <code>\=</code>, <code>\+</code> (can't be proved) and <code>!</code>. A free full version is called SWI-Prolog.</p>
 </div></section>
 
 <section class="band pale" id="match"><div class="in">
@@ -158,7 +158,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Resolution alone is enough to find a contradiction whenever there is one.<span><a href="http://web.stanford.edu/class/linguist289/robinson65.pdf">A Machine-Oriented Logic Based on the Resolution Principle</a>, J. A. Robinson, 1965.</span></li><li>SAT solvers are used to check hardware and software, and for software dependencies.<span><a href="https://cs.rochester.edu/~schubert/444/lecture-notes/sat-solving-fichte-et-al23.pdf">The Silent (R)evolution of SAT</a>, Fichte and others, Communications of the ACM, 2023.</span></li></ul>
+<ul><li>Resolution alone is enough to find a contradiction whenever there is one.<span><a href="http://web.stanford.edu/class/linguist289/robinson65.pdf">A Machine-Oriented Logic Based on the Resolution Principle</a>, J. A. Robinson, 1965.</span></li><li>SAT solvers are used to check hardware and software, and for software dependencies.<span><a href="https://cs.rochester.edu/~schubert/444/lecture-notes/sat-solving-fichte-et-al23.pdf">The Silent (R)evolution of SAT</a>, Fichte and others, Communications of the ACM, 2023.</span></li><li>In Prolog, \+ means &quot;cannot be proven&quot;.<span><a href="https://cs.fit.edu/~pkc/classes/ai/swi-prolog/Manual/control.html">Control predicates</a>, SWI-Prolog manual.</span></li></ul>
 <div class="srckeep"><p class="src">The people, flights and rules in the demos are invented. Resolution: J. A. Robinson, "A Machine-Oriented Logic Based on the Resolution Principle", 1965. A free full Prolog: <a href="https://www.swi-prolog.org/">SWI-Prolog</a>.</p></div></div><!--/sources-->
 </div></section>
 
@@ -184,7 +184,7 @@ quiz:[
 ["How does resolution prove a statement?",["It asks an expert","It assumes the opposite and finds a contradiction","It tries it a thousand times","It counts the words"],1,"If the opposite is impossible, the statement must be true."],
 ["In Prolog, what does X in grandparent(ann, X) mean?",["The letter x","An error","An open place that Prolog fills with what fits","The number ten"],2,"A name with a capital letter is open."],
 ["What must X and Y be so that f(X, b) and f(a, Y) are equal?",["X = a and Y = b","X = b and Y = a","It isn't possible","X = Y"],0,"Compare place by place: X with a, and b with Y."],
-["A Prolog program lists no flight from Austin to Oslo. What does \\+ flight(austin, oslo) answer?",["false, because it's unknown","true, because what it can't prove counts as false","It never ends","It asks the airline"],1,"Prolog assumes that everything true is written down or follows from that. This is called the closed-world assumption."],
+["A Prolog program lists no flight from Austin to Oslo. What does \\+ flight(austin, oslo) answer?",["false, because it's unknown","true, because what it can't prove counts as false","It never ends","It asks the airline"],1,"Prolog searches, finds no way to prove the flight, and so counts it as not true. That works only if the search comes to an end. Treating everything unproved as false is called the closed-world assumption."],
 ["You have 20 yes-or-no statements. How many worlds are there?",["20","40","400","About a million"],3,"2 multiplied by itself 20 times is 1,048,576."]
 ]};
 </script>

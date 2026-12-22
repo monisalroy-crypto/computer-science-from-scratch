@@ -93,7 +93,7 @@
 </div>
 <div class="panel"><p class="mono" id="laO"></p></div>
 </div>
-<p style="margin-top:16px"><a class="term" href="#words" data-g="lazy">Lazy evaluation</a> calculates only what's really asked for. So even an endless list is no problem. In Haskell, this is the normal case. In Python, you ask for it with <code>yield</code>. The price: it's harder to see when something happens, and what it costs in memory.</p>
+<p style="margin-top:16px"><a class="term" href="#words" data-g="lazy">Lazy evaluation</a> calculates only what's really asked for. So even an endless list works, as long as what you ask for turns up at some point. Ask for a square that ends in 7, and the search never stops, because there is none. In Haskell, this is the normal case. In Python, you ask for it with <code>yield</code>. The price: it's harder to see when something happens, and what it costs in memory.</p>
 <h3 style="margin-top:26px">An endless list in Python</h3>
 <p>The small Python on this page doesn't have <code>yield</code>. But you can build the trick behind it yourself: a list that holds one value, and a promise for the rest.</p>
 <div id="pyE"></div>
@@ -187,7 +187,7 @@ quiz:[
 ["In a language without precedence, everything goes from left to right. What's 2 + 3 * 4?",["14","20","24","An error"],1,"First 2 + 3 is 5, then 5 times 4 is 20."],
 ["Why is 10 - 4 - 3 equal to 3 in most languages?",["Because small numbers come last","Because of the spaces","Because minus is worked out from left to right","By chance"],2,"(10 - 4) - 3 is 3. From the right, it would be 10 - (4 - 3), which is 9."],
 ["Which of these is a domain-specific language?",["SQL, for asking databases","Python","English","C"],0,"It's made for one kind of task."],
-["You need the first three matches from an endless list. What makes that possible?",["A faster computer","A longer list","More memory","Lazy evaluation"],3,"Only what's asked for is calculated, so the end is never needed."],
+["You need the first three matches from an endless list. What makes that possible?",["A faster computer","A longer list","More memory","Lazy evaluation"],3,"Only what's asked for is calculated. Once three matches have turned up, it stops, so the end is never needed."],
 ["DOUBLE(x) is replaced by the text x + x. What does DOUBLE(3) * 2 give?",["12","9","6","36"],1,"It becomes 3 + 3 * 2. Times goes first, so it's 3 + 6."],
 ["What's the trouble with null, the \"nothing\" that any variable may hold?",["It takes too much memory","It can't be written down","Nothing reminds you to check for it, until the program crashes","It's always zero"],2,"In newer designs, the type says that something may be missing, so the compiler can remind you."],
 ["Why does JavaScript keep the old mistake that typeof null is \"object\"?",["Too many existing websites could break","Nobody has noticed it","It's faster","It's correct"],0,"Once many people rely on something, changing it costs more than living with it."],
