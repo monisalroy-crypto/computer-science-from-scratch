@@ -83,6 +83,17 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><pre class="scr" id="puX"></pre></div>
 </div>
 <p style="margin-top:16px">Side effects aren't bad. Without them, a program couldn't save or show anything. But pure functions are much easier to test, and two threads can use them at the same time without trouble. So keep the calculations pure, and put the side effects at the edge.</p>
+<h3 id="cases" style="margin-top:28px">One case for each kind of thing</h3>
+<p>You open a moving box. In it are things with a price, and smaller boxes. In those are things and boxes again. How do you add up the prices? You need only two rules. A price counts as itself. A box is worth as much as everything in it.</p>
+<pre>def total(thing):
+    if isinstance(thing, int):                  # case 1: a price
+        return thing
+    return sum(total(part) for part in thing)   # case 2: a box
+
+print(total([5, [3, 2], [[10]]]))               # 20</pre>
+<p>The function has one case for each kind of data, and the case for boxes uses the function again for the parts. Folders in folders, web pages and family trees are all handled like this.</p>
+<h3 style="margin-top:28px">Data that keeps its old versions</h3>
+<p>Functional programs like to leave data as it is. A change gives you a <b>new</b> version, and the old one is still there. That sounds wasteful, but the two can share everything that didn't change. Change one page of a 300-page binder, and the new version needs one new page and a new table of contents. The other 299 pages belong to both. That's called a <b>persistent data structure</b>. It makes "undo" easy, and Git stores its versions in a similar way.</p>
 </div></section>
 
 <section class="band pale" id="pipe"><div class="in">

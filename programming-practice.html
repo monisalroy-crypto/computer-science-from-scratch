@@ -96,6 +96,14 @@
 </div>
 <div class="panel"><div id="teEd"></div></div>
 </div>
+<h3 id="damp" style="margin-top:28px">In tests, you may repeat yourself</h3>
+<p>In a program, you say each thing once, so that you have to change it in only one place. Tests are different. A test is like a recipe card: you want to see everything on one card, and not "for the dough, see card 12".</p>
+<pre>def test_no_discount():
+    assert price_after_discount(80, 0) == 80
+
+def test_half_price():
+    assert price_after_discount(80, 50) == 40</pre>
+<p>You could write a clever loop instead. But when one of these fails, its name and its one line tell you the whole story. So a little repetition is fine in a test if it makes the test easier to read. Programmers have two nicknames for this: DRY for programs ("don't repeat yourself") and DAMP for tests ("descriptive and meaningful phrases").</p>
 </div></section>
 
 <section class="band" id="tidy"><div class="in">
@@ -105,6 +113,17 @@
 <div class="two" style="margin-top:14px"><pre id="tiC" style="margin:0"></pre><div class="panel"><p id="tiT" style="margin:0" aria-live="polite"></p></div></div>
 <h3 style="margin-top:28px">What this page's Python leaves out</h3>
 <p>The Python here is a small version made for this site. It covers what beginners use: variables, <code>if</code>, loops, functions, lists, dictionaries, classes and errors, with parts of the <code>math</code>, <code>random</code>, <code>json</code> and <code>heapq</code> libraries. It can't open files, reach the internet or install packages, and it runs more slowly than the real one. The next lesson, <a href="coding-setup.html">Setting up to code</a>, puts the full Python on your own computer.</p>
+<h3 id="smells" style="margin-top:28px">Signs that code needs a second look</h3>
+<p>Milk that smells odd isn't always sour, but you check it. Programmers speak of <b>code smells</b>: the program gives the right answers, but something suggests that it will cause trouble later.</p>
+<table class="stack"><thead><tr><th>Sign</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td data-label="Sign">The same lines appear in three places</td><td data-label="Why it matters">You'll fix a mistake in two of them and forget the third</td></tr>
+<tr><td data-label="Sign">One function does five things</td><td data-label="Why it matters">It's hard to name, to test and to use again</td></tr>
+<tr><td data-label="Sign">A name such as <code>data2</code> or <code>temp</code></td><td data-label="Why it matters">The reader has to guess</td></tr>
+<tr><td data-label="Sign">A bare number, such as <code>* 0.0825</code></td><td data-label="Why it matters">Is that a tax? <code>SALES_TAX</code> would say so</td></tr>
+<tr><td data-label="Sign">A function that needs nine inputs</td><td data-label="Why it matters">They're easy to mix up, and some probably belong together</td></tr>
+<tr><td data-label="Sign">Code that nothing uses any more</td><td data-label="Why it matters">Everybody reads it, and nobody dares to delete it</td></tr>
+</tbody></table>
+<p style="margin-top:16px">A smell isn't a bug, and there can be a good reason for it. But look twice.</p>
 </div></section>
 
 
@@ -115,7 +134,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Python&#x27;s error messages: read the last line first.<span><a href="https://docs.python.org/3/tutorial/errors.html">Errors and Exceptions</a>, Python documentation.</span></li></ul>
+<ul><li>Python&#x27;s error messages: read the last line first.<span><a href="https://docs.python.org/3/tutorial/errors.html">Errors and Exceptions</a>, Python documentation.</span></li><li>A little repetition is fine in tests (DAMP).<span><a href="https://abseil.io/resources/swe-book/html/ch12.html">Software Engineering at Google, chapter 12</a>, Google.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://docs.python.org/3/tutorial/index.html">The Python Tutorial</a>. Every answer and every repaired program on this page was run in the full Python as well as in the small version here.</p></div></div><!--/sources-->
 </div></section>
 

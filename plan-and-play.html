@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Computers that plan and play</title>
-<meta name="claude:search" content="Part of a beginner computer science course: how a program can decide what to do next without having learned it from examples. You send four robots to clean a room, search a map with a good guess, play a game against a perfect opponent, let rules draw conclusions, reason with chances, and take a quiz.">
+<meta name="claude:search" content="Part of a beginner computer science course: how a program can decide what to do next without having learned it from examples. You send four robots to clean a room, search a map in six ways, climb hills in the fog, play a game against a perfect opponent, let rules draw conclusions, reason with chances, and take a quiz.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -28,7 +28,7 @@
 <p>A map app finds your way home. A chess program beats the world champion. A robot vacuum decides where to go next. Do they all learn from examples, like a chatbot?</p>
 <p>Not necessarily. Long before today's AI, programs could already look ahead, follow rules and weigh up chances. Those ideas are still at work everywhere, often side by side with learning. The Algorithms lesson is enough to follow along.</p>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#agents">Kinds of agent</a><a href="#guess">Search with a good guess</a><a href="#game">When someone plays against you</a><a href="#play">Play against it</a><a href="#big">Too big to finish</a><a href="#know">Ways to store knowledge</a><a href="#doubt">Reasoning with chance</a><a href="#chain">Chains of chance</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#agents">Kinds of agent</a><a href="#worlds">What makes a task hard</a><a href="#guess">Search with a good guess</a><a href="#methods">Six ways to search</a><a href="#hill">Climbing in the fog</a><a href="#cost">Time and memory</a><a href="#game">When someone plays against you</a><a href="#play">Play against it</a><a href="#big">Too big to finish</a><a href="#know">Ways to store knowledge</a><a href="#doubt">Reasoning with chance</a><a href="#chain">Chains of chance</a><a href="#quiz-sec">Quiz</a></div></nav>
 <main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
@@ -60,8 +60,19 @@
 <p style="margin-top:16px">Any of the first four can also learn. And a simple one isn't a bad one: for a door, a reflex is exactly right. The agents in the lesson Building with AI are of the third kind: a language model with a goal and tools.</p>
 </div></section>
 
-<section class="band" id="guess"><div class="in">
+<section class="band" id="worlds"><div class="in">
 <span class="lv">Intermediate: how it works</span>
+<h2>Five questions about a task</h2>
+<p>Before you build an agent, look at the world it has to act in. Five questions tell you how hard it will be. Choose a task.</p>
+<div class="row" id="woB"></div>
+<div class="two" style="margin-top:16px">
+<div><table class="stack"><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody id="woT"></tbody></table></div>
+<div class="panel"><p class="msg" id="woM" aria-live="polite" style="margin:0"></p><p style="margin-bottom:0">The answers in <b>bold with a !</b> make a task harder.</p></div>
+</div>
+<p style="margin-top:16px">Textbooks have names for the five: observable (fully or partly), single or multi-agent, deterministic or <a class="term" href="#words" data-g="stoch">stochastic</a>, static or dynamic, discrete or continuous. The answers tell you which methods fit. The searches below need a world that holds still, with no chance in it. The methods for chance come later on this page.</p>
+</div></section>
+
+<section class="band pale" id="guess"><div class="in">
 <h2>Search with a good guess</h2>
 <div class="two">
 <div>
@@ -72,7 +83,60 @@
 </div>
 <div class="panel"><svg id="asD" viewBox="0 0 390 270" role="img"></svg><p style="margin-bottom:0">Numbered: squares looked at, in order. Yellow: the way found. X: a wall.</p></div>
 </div>
-<p style="margin-top:16px"><b>The rule for a good guess:</b> it may be too low, but never too high. Then A* is sure to find a shortest way, as long as it also looks again at a place when it finds a better way to it later. Here the guess counts the squares across and down as if there were no walls. A wall can only make the way longer, so the guess is never too high. And because one step changes this guess by only one, A* never has to look at a finished square again.</p>
+<p style="margin-top:16px"><b>The rule for a good guess:</b> it may be too low, but never too high. Then A* is sure to find a shortest way, as long as it also looks again at a place when it finds a better way to it later. Here the guess counts the squares across and down as if there were no walls. A wall can only make the way longer, so the guess is never too high. Textbooks call such a guess <b>admissible</b>. And because one step changes this guess by only one, A* never has to look at a finished square again.</p>
+</div></section>
+
+<section class="band" id="methods"><div class="in">
+<h2>One map, six ways to search it</h2>
+<div class="two">
+<div>
+<p>All six methods keep a list of places they could look at next. They differ in only one thing: <b>which one they take first</b>.</p>
+<div class="row" id="seB"></div>
+<label class="sw" style="margin-top:10px"><input type="checkbox" id="seC"> Mud: a square with ~ costs 5 instead of 1</label>
+<p class="msg" id="seM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="seD" viewBox="0 0 336 252" role="img"></svg><p id="seK" style="margin-bottom:0"></p></div>
+</div>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Method</th><th>Looks first at</th><th>Like</th></tr></thead><tbody>
+<tr><td data-label="Method"><b>Breadth-first</b></td><td data-label="Looks first at">The place found earliest</td><td data-label="Like">A ripple in a pond</td></tr>
+<tr><td data-label="Method"><b>Depth-first</b></td><td data-label="Looks first at">The place found last. It goes on until it's stuck, and then steps back</td><td data-label="Like">Walking a maze with a thread in your hand</td></tr>
+<tr><td data-label="Method"><b><a class="term" href="#words" data-g="iddfs">Iterative deepening</a></b></td><td data-label="Looks first at">Like depth-first, but at most 1 step deep. Then it starts again with 2 steps, then 3, and so on</td><td data-label="Like">A dog on a leash that gets a little longer each time</td></tr>
+<tr><td data-label="Method"><b><a class="term" href="#words" data-g="ucs">Uniform-cost</a></b></td><td data-label="Looks first at">The place that's cheapest to reach from the start</td><td data-label="Like">Water that flows around the hard ground first</td></tr>
+<tr><td data-label="Method"><b><a class="term" href="#words" data-g="greedy">Greedy best-first</a></b></td><td data-label="Looks first at">The place that seems closest to the goal</td><td data-label="Like">Walking straight toward a tower, whatever is in between</td></tr>
+<tr><td data-label="Method"><b>A*</b></td><td data-label="Looks first at">The place where cost so far + guess is smallest</td><td data-label="Like">Both of the last two together</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Uniform-cost search works the same way as Dijkstra's algorithm, which you can step through in <a href="graph-theory.html#short">Graph theory</a>. It only stops earlier: as soon as the goal itself is the cheapest place left. Just seeing the goal isn't enough, because a cheaper way to it may still turn up.</p>
+</div></section>
+
+<section class="band pale" id="hill"><div class="in">
+<h2>Climbing in the fog</h2>
+<div class="two">
+<div>
+<p>Sometimes you don't need a way, only a good answer: the best timetable, or the best place for a wind turbine. Picture each answer as a spot in the mountains, and its height as how good it is. There's thick fog. What do you do? You feel which side goes up, and take a step. That's <a class="term" href="#words" data-g="hill">hill climbing</a>.</p>
+<div class="ctl"><label>You start at: <span id="hiV"></span><input type="range" id="hiR" min="0" max="100" value="14"></label></div>
+<div class="row" style="margin-top:10px"><button type="button" class="primary" id="hiG">Send 20 climbers to random places</button></div>
+<p class="msg" id="hiM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="hiD" viewBox="0 0 340 210" role="img"></svg><p style="margin-bottom:0">Ring: the start. Yellow dot: where the climb ends.</p></div>
+</div>
+<p style="margin-top:16px">A climber stops where every step leads down. That may be only a small hill: a <b>local</b> best. The highest top of all is the <b>global</b> best. From inside the fog, the two look the same. Two cures are common. Start again from many places, as the button does. Or allow a step down now and then, often at first and rarely later.</p>
+<p>The method is quick and needs hardly any memory, because it remembers only where it stands. Training a neural network uses the same idea upside down: step by step down into a valley of mistakes. <a href="calculus.html">Calculus</a> shows how.</p>
+</div></section>
+
+<section class="band" id="cost"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>What a search costs: time and memory</h2>
+<p>Say there are 3 choices at every step, and the goal is 10 steps away. There are 3 places after one step, 9 after two, and 3<sup>10</sup> = 59,049 after ten. Breadth-first search may have to look at all of them, 88,573 together. And it has to <b>remember</b> them, because it will go on from each one.</p>
+<p>Iterative deepening starts again and again, so it looks at up to 132,854. That's only half as many again, because nearly all places are in the last layer. But it remembers just the way it's on, with the choices still open along it: about 30 places instead of tens of thousands. Many chess programs search like this too. If time runs out, they still have the answer from the last round.</p>
+<table class="stack"><thead><tr><th>Method</th><th>Time, at worst</th><th>Memory, at worst</th><th>Sure to find the best way?</th></tr></thead><tbody>
+<tr><td data-label="Method">Breadth-first</td><td data-label="Time, at worst">b<sup>d</sup></td><td data-label="Memory, at worst">b<sup>d</sup></td><td data-label="Sure to find the best way?">Yes, if every step costs the same</td></tr>
+<tr><td data-label="Method">Depth-first</td><td data-label="Time, at worst">b<sup>m</sup></td><td data-label="Memory, at worst">b × m</td><td data-label="Sure to find the best way?">No</td></tr>
+<tr><td data-label="Method">Iterative deepening</td><td data-label="Time, at worst">b<sup>d</sup></td><td data-label="Memory, at worst">b × d</td><td data-label="Sure to find the best way?">Yes, if every step costs the same</td></tr>
+<tr><td data-label="Method">Uniform-cost</td><td data-label="Time, at worst">Everything cheaper than the goal</td><td data-label="Memory, at worst">The same</td><td data-label="Sure to find the best way?">Yes, if every step costs something</td></tr>
+<tr><td data-label="Method">Greedy best-first</td><td data-label="Time, at worst">b<sup>m</sup></td><td data-label="Memory, at worst">b<sup>m</sup></td><td data-label="Sure to find the best way?">No</td></tr>
+<tr><td data-label="Method">A*</td><td data-label="Time, at worst">Like uniform-cost. Far less with a good guess</td><td data-label="Memory, at worst">The same</td><td data-label="Sure to find the best way?">Yes, if the guess is never too high</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Here <b>b</b> is the number of choices at each step, <b>d</b> is how many steps away the nearest goal is, and <b>m</b> is the length of the longest way. The table shows how the work grows, not exact counts. It's for searches where no place is reached twice. On a map with few squares, no method can store more than all the squares. With A*, memory usually runs out before time does, because it keeps every place it has found.</p>
 </div></section>
 
 <section class="band pale" id="game"><div class="in">
@@ -102,7 +166,6 @@
 </div></section>
 
 <section class="band pale" id="big"><div class="in">
-<span class="lv">Advanced: how it's built</span>
 <h2>Chess is too big to finish</h2>
 <div class="two">
 <div>
@@ -173,7 +236,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Deep Blue beat Kasparov 3.5 to 2.5, at 200 million positions a second.<span><a href="https://www.ibm.com/history/deep-blue">Deep Blue</a>, IBM.</span></li><li>AlphaGo learned to judge positions, and beat Lee Sedol 4 to 1.<span><a href="https://deepmind.google/research/alphago/">AlphaGo</a>, Google DeepMind.</span></li><li>About 30 moves in a chess position, and the piece values.<span><a href="https://fermatslibrary.com/s/programming-a-computer-for-playing-chess">Programming a Computer for Playing Chess</a>, Claude Shannon, 1950.</span></li><li>Most of Deep Blue&#x27;s scoring was made and tuned by hand.<span><a href="https://www.cefns.nau.edu/~edo/Classes/CS470-570_WWW/Readings/Campbell2002.pdf">Deep Blue</a>, Campbell, Hoane and Hsu, 2002.</span></li><li>Pruning can let a program look about twice as deep.<span><a href="https://ics.uci.edu/~eppstein/180a/970422.html">Lecture notes on alpha-beta search</a>, David Eppstein, UC Irvine.</span></li><li>Search engines use a web of facts for fact boxes.<span><a href="https://support.google.com/knowledgepanel/answer/9787176?hl=en">How Google&#x27;s Knowledge Graph works</a>, Google.</span></li><li>Banks and insurers use rule-based systems.<span><a href="https://www.ibm.com/think/topics/business-rules-management-system">Business rules management systems</a>, IBM.</span></li></ul>
+<ul><li>Deep Blue beat Kasparov 3.5 to 2.5, at 200 million positions a second.<span><a href="https://www.ibm.com/history/deep-blue">Deep Blue</a>, IBM.</span></li><li>AlphaGo learned to judge positions, and beat Lee Sedol 4 to 1.<span><a href="https://deepmind.google/research/alphago/">AlphaGo</a>, Google DeepMind.</span></li><li>About 30 moves in a chess position, and the piece values.<span><a href="https://fermatslibrary.com/s/programming-a-computer-for-playing-chess">Programming a Computer for Playing Chess</a>, Claude Shannon, 1950.</span></li><li>Most of Deep Blue&#x27;s scoring was made and tuned by hand.<span><a href="https://www.cefns.nau.edu/~edo/Classes/CS470-570_WWW/Readings/Campbell2002.pdf">Deep Blue</a>, Campbell, Hoane and Hsu, 2002.</span></li><li>Pruning can let a program look about twice as deep.<span><a href="https://ics.uci.edu/~eppstein/180a/970422.html">Lecture notes on alpha-beta search</a>, David Eppstein, UC Irvine.</span></li><li>Search engines use a web of facts for fact boxes.<span><a href="https://support.google.com/knowledgepanel/answer/9787176?hl=en">How Google&#x27;s Knowledge Graph works</a>, Google.</span></li><li>Banks and insurers use rule-based systems.<span><a href="https://www.ibm.com/think/topics/business-rules-management-system">Business rules management systems</a>, IBM.</span></li><li>A search stops when the goal is taken from the list, not when it is first seen.<span><a href="https://inst.eecs.berkeley.edu/~cs188/sp25/assets/lectures/cs188-sp25-lec03.pdf">CS 188, lecture 3: informed search</a>, University of California, Berkeley, 2025.</span></li><li>Time and memory of depth-first, breadth-first and uniform-cost search.<span><a href="https://inst.eecs.berkeley.edu/~cs188/su25/assets/lectures/cs188-su25-lec02.pdf">CS 188, lecture 2: uninformed search</a>, University of California, Berkeley, 2025.</span></li><li>Iterative deepening needs little memory.<span><a href="https://cseweb.ucsd.edu/~elkan/130/itdeep.html">Notes on iterative deepening</a>, Charles Elkan, UC San Diego.</span></li><li>Chess programs use iterative deepening to manage their time.<span><a href="https://www.chessprogramming.org/Iterative_Deepening">Iterative Deepening</a>, Chess Programming Wiki.</span></li></ul>
 <div class="srckeep"><p class="src">The robots, the map search, the game, the rules and the chances on this page are worked out live on your device. The room, the garden and the town are made up.</p></div></div><!--/sources-->
 </div></section>
 
@@ -186,6 +249,11 @@ gl:[
 ["agentw","Agent","Anything that senses its surroundings and acts on them.","A goalkeeper: watches the ball, then jumps.","Robot vacuum, game character, map app"],
 ["bfs2","Breadth-first search","Explore everything one step away, then two steps, and so on.","Ripples in a pond.","Finds a shortest way, but looks everywhere"],
 ["heur","Heuristic","A quick guess that helps you to look in the right place first.","\"The station must be downhill.\"","Distance in a straight line"],
+["stoch","Stochastic","With chance in it: the same action can turn out differently.","Throwing dice, as opposed to turning a key.","Card games, traffic, weather"],
+["iddfs","Iterative deepening","Search deep, but only to a limit. If the goal isn't found, start again with a limit that's one larger.","A dog on a leash that gets longer each time.","Finds a shortest way, with little memory"],
+["ucs","Uniform-cost search","Always continue from the place that's cheapest to reach so far.","Water that takes the easy ground first.","Finds the cheapest way, not only the shortest"],
+["greedy","Greedy best-first search","Always continue from the place that seems closest to the goal, whatever the way there has cost.","Walking straight toward a tower.","Often quick, not always the best way"],
+["hill","Hill climbing","Change your answer a little, keep the change if it's better, and stop when nothing helps any more.","Walking uphill in thick fog.","Timetables, packing, design"],
 ["astar","A* search","A search that adds the steps so far to a guess of the steps still to go, and continues where the sum is smallest.","Walking toward a tower that you can see.","Routes in maps and games"],
 ["minimax","Minimax","Choose the move whose worst outcome is best, because the opponent will aim for the worst.","Cutting a cake when the other person picks first.","Tic-tac-toe, chess"],
 ["ab","Alpha-beta pruning","Skip branches of a game tree that can't change the choice any more.","You cross off an apartment at the first deal-breaker, because you've already found a good one.","Used in chess programs"],
@@ -198,6 +266,9 @@ quiz:[
 ["What does a goal-based agent do that a reflex agent doesn't?",["It has a stronger motor","It asks which actions lead to what it wants","It never makes mistakes","It uses the internet"],1,"It thinks ahead instead of only reacting."],
 ["What does A* add to breadth-first search?",["Random steps","A guess of how far it still is to the goal","A bigger computer","A second player"],1,"So it looks toward the goal first."],
 ["Which guess does A* need, to be sure of finding a shortest way?",["Any guess will do","One that's never too high","One that's never too low","One that's always exactly right"],1,"A guess that's too high can make it pass over the best way. A* must also look again at a place if it finds a better way to it later. On our grid, that never happens."],
+["What does iterative deepening save, compared with breadth-first search?",["Memory","Walls","The goal","Nothing at all"],0,"It looks at places again and again, but it only remembers the way it's on."],
+["A climber in the fog stops on a small hill, though a higher one is near. What did they find?",["A global best","A local best","A shortest way","A heuristic"],1,"Every step leads down from there, so hill climbing stops. Starting again from other places helps."],
+["Which task has hidden information and chance in it?",["Chess","A crossword puzzle","Poker","Tic-tac-toe"],2,"You can't see the other cards, and nobody knows which card comes next."],
 ["What does minimax assume about your opponent?",["They play at random","They play as well as possible","They make one mistake","They copy you"],1,"Then you're never worse off than you calculated."],
 ["What does alpha-beta pruning change?",["The result","The amount of work, but not the result","The rules of the game","The opponent"],1,"It skips only what can't matter."],
 ["Why doesn't a chess program look at every game to its end?",["It's against the rules","There are far too many","Chess has no end","It would be boring"],1,"So it stops early and gives the position a score."],
@@ -229,6 +300,26 @@ function astar(w){const K=(x,y)=>y*AW+x,h=(x,y)=>w*(Math.abs(x-AG[0])+Math.abs(y
 const AR=[0,1,5].map(astar);let am=0;
 function star(){on("asB",am);const r=AR[am],n=new Map(r.ord.map((k,i)=>[k,i+1]));let h="";for(let y=0;y<AH;y++)for(let x=0;x<AW;x++){const k=y*AW+x,v=n.get(k),p=r.p.includes(k),c=AM[y][x];h+=`<rect x="${x*30+1}" y="${y*30+1}" width="28" height="28" rx="4" fill="${c=="#"?"var(--ink)":p?"var(--hi)":v?"var(--g)":"var(--card)"}" stroke="var(--line)"/>`+(c=="#"?`<text x="${x*30+15}" y="${y*30+20}" font-size="14" text-anchor="middle" style="fill:var(--bg)">X</text>`:c=="S"||c=="G"||v?`<text x="${x*30+15}" y="${y*30+20}" font-size="${c=="."?13:17}" text-anchor="middle"${p?' style="fill:#15161c"':""}>${c=="."?v:c}</text>`:"")}$("asD").innerHTML=h;$("asD").setAttribute("aria-label",`${r.ord.length} squares looked at, way of ${r.p.length-1} steps`);const L=AR[0].p.length-1,me=r.p.length-1;$("asM").innerHTML=`Looked at <b>${r.ord.length} squares</b>. The way has <b>${me} steps</b>. `+["That's a shortest one. But it searched a large part of the map.",`Also a shortest one, with ${AR[0].ord.length-r.ord.length} fewer squares.`,me>L?`Quick, but the way is ${me-L} steps longer than it needs to be. The guess was too high, so it rushed off toward the goal.`:"This time it was lucky and still found a shortest way. With a guess that's too high, nobody can promise that."][am]}
 btns("asB",["No guess","Good guess","Guess far too high"],i=>{am=i;star()});
+/* five questions about a task */
+const WQ=["Can it see everything that matters?","Is anybody else acting too?","Does chance play a part?","Does the world change while it thinks?","Are there clear, separate steps?"],WT=[["Chess",["Yes, the whole board",0],["Yes, an opponent",1],["No",0],["No, if we leave out the clock",0],["Yes, move by move",0],"Hard only because of the opponent, and because there are so many positions."],["Poker",["No, the other cards are hidden",1],["Yes, the other players",1],["Yes, the cards are shuffled",1],["No, the others wait for you",0],["Yes, bet by bet",0],"You have to guess what the others hold, and hide what you hold yourself."],["Crossword",["Yes",0],["No",0],["No",0],["No",0],["Yes, letter by letter",0],"All five answers are friendly. What's left is knowing the words."],["Robot vacuum",["No, only what its sensors reach",1],["Mostly not. But a cat may walk by",0],["Yes, wheels slip and sensors err",1],["Yes, doors close and crumbs fall",1],["No, it moves smoothly",1],"It never knows exactly where it is, so it keeps checking."],["Driving a car",["No, a parked truck can hide a child",1],["Yes, everybody on the road",1],["Yes",1],["Yes, every second",1],["No, speed and steering are smooth",1],"All five answers are the hard ones. That's one reason why self-driving cars are so difficult."]];
+function world(i){on("woB",i);const t=WT[i];$("woT").innerHTML=WQ.map((q,k)=>`<tr><td data-label="Question">${q}</td><td data-label="Answer">${t[k+1][1]?`<b>! ${t[k+1][0]}</b>`:t[k+1][0]}</td></tr>`).join("");$("woM").innerHTML=`<b>${t[0]}: ${t.slice(1,6).filter(x=>x[1]).length} of 5 make it harder.</b> ${t[6]}`}
+btns("woB",WT.map(t=>t[0]),world);
+/* six searches on one small map */
+const SM=["....~..#","~#......","..#...#.","S~.~##G.","..#~....","#..~.~.."],SW=8,SH=6,SS=24,SG=30,sq=k=>SM[k/SW|0][k%SW],sc=(k,m)=>m&&sq(k)=="~"?5:1,sh=k=>Math.abs(k%SW-SG%SW)+Math.abs((k/SW|0)-(SG/SW|0));
+const sn=k=>{const x=k%SW,y=k/SW|0;return[[x+1,y],[x,y-1],[x-1,y],[x,y+1]].filter(([a,b])=>a>=0&&b>=0&&a<SW&&b<SH&&SM[b][a]!="#").map(([a,b])=>b*SW+a)};
+function wide(key,m){const g=new Map([[SS,0]]),from=new Map,done=new Set,ord=[];let open=[[key(SS,0,0),0,SS]],t=1;while(open.length){open.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const k=open.shift()[2];if(done.has(k))continue;done.add(k);ord.push(k);if(k==SG)break;for(const n of sn(k)){const c=g.get(k)+sc(n,m);if(!g.has(n)||(key.cost&&c<g.get(n)&&!done.has(n))){g.set(n,c);from.set(n,k);open.push([key(n,c,t),t++,n])}}}const p=[];for(let k=SG;k!==undefined;k=from.get(k))p.unshift(k);return{n:ord.length,mem:g.size,p,lab:new Map(ord.map((k,i)=>[k,i+1]))}}
+function deep(L,cnt){let n=0,mem=0,res=null;const p=[SS],go=()=>{const k=p.at(-1);n++;cnt(k,n);mem=Math.max(mem,p.length);if(k==SG){res=[...p];return true}if(p.length>L)return false;for(const q of sn(k))if(!p.includes(q)){p.push(q);if(go())return true;p.pop()}return false};go();return{n,mem,p:res}}
+const kB=(k,c,t)=>t,kU=(k,c)=>c,kG=k=>sh(k),kA=(k,c)=>c+sh(k);kU.cost=kA.cost=true;
+const SX=[m=>wide(kB,m),()=>{const lab=new Map;return{...deep(1e9,(k,n)=>lab.has(k)||lab.set(k,n)),lab}},()=>{const lab=new Map;let n=0,mem=0;for(let L=0;;L++){const r=deep(L,k=>lab.set(k,(lab.get(k)||0)+1));n+=r.n;mem=Math.max(mem,r.mem);if(r.p)return{n,mem,p:r.p,lab}}},m=>wide(kU,m),m=>wide(kG,m),m=>wide(kA,m)];let se=0;
+const sway=(r,m)=>r.p.slice(1).reduce((a,k)=>a+sc(k,m),0);
+function six(){on("seB",se);const m=$("seC").checked,r=SX[se](m),c=sway(r,m),b=sway(SX[3](m),m);let h="";for(let k=0;k<SW*SH;k++){const X=k%SW*42,Y=(k/SW|0)*42,v=r.lab.get(k),p=r.p.includes(k),q=sq(k),big=q=="S"||q=="G",ink=p?' style="fill:#15161c"':"";h+=`<rect x="${X+1}" y="${Y+1}" width="40" height="40" rx="5" fill="${q=="#"?"var(--ink)":p?"var(--hi)":v?"var(--g)":"var(--card)"}" stroke="var(--line)"/>`+(q=="#"?`<text x="${X+21}" y="${Y+27}" font-size="17" text-anchor="middle" style="fill:var(--bg)">X</text>`:(big||v?`<text x="${X+21}" y="${Y+(m&&q=="~"?34:27)}" font-size="${big?19:15}" text-anchor="middle"${ink}>${big?q:v}</text>`:"")+(m&&q=="~"?`<text x="${X+6}" y="${Y+14}" font-size="17"${ink}>~</text>`:""))}$("seD").innerHTML=h;$("seD").setAttribute("aria-label",`Map with walls${m?" and mud":""}. ${r.n} squares looked at, way of ${r.p.length-1} steps`);$("seK").textContent=(se==2?"Numbers: how often each square was looked at.":"Numbers: when each square was first looked at.")+" Yellow: the way found. X: a wall.";
+ $("seM").innerHTML=`Looked at <b>${r.n} squares</b>${se==2?", counting repeats":""}. Had to remember at most <b>${r.mem}</b>. The way has <b>${r.p.length-1} steps</b>${m?` and costs <b>${c}</b>`:""}. `+(c==b?(m?'<span class="ok">No way is cheaper.</span>':'<span class="ok">No way is shorter.</span>'):`<span class="no">${m?`The cheapest way costs ${b}.`:`The shortest way has ${b}.`}</span>`)+" "+[m?"It counts steps, and doesn't notice the mud.":"It spreads out evenly, so the first way it finds is a shortest one.","It takes the first way that works. What it remembers is only the way it's on.",m?"It counts steps too, so the mud surprises it.":"Look at the squares near S: it comes by again and again. In return, it remembers very little.",m?"It takes more steps, but goes around the mud.":"If every step costs the same, it's the same as breadth-first.","It rushes toward the goal, and doesn't ask what the way has cost.",m?"As cheap as uniform-cost, with fewer squares.":"As short as breadth-first, with far fewer squares."][se]}
+btns("seB",["Breadth-first","Depth-first","Deeper bit by bit","Uniform-cost","Greedy","A*"],i=>{se=i;six()});$("seC").addEventListener("change",six);
+/* hill climbing on a line with three hills */
+const hf=x=>18+62*Math.exp(-(((x-20)/11)**2))+95*Math.exp(-(((x-50)/9)**2))+138*Math.exp(-(((x-82)/8)**2)),HX=x=>10+x*3.2,HY=v=>195-v,climb=x=>{for(;;){const n=[x-1,x+1].filter(k=>k>=0&&k<=100).sort((a,b)=>hf(b)-hf(a))[0];if(hf(n)<=hf(x))return x;x=n}},TOP=[...Array(101).keys()].reduce((a,x)=>hf(x)>hf(a)?x:a,0);
+function hills(L,t){let h=`<path d="M10 195${[...Array(101).keys()].map(x=>`L${HX(x)} ${HY(hf(x)).toFixed(1)}`).join("")}L330 195Z" fill="var(--g)" stroke="currentColor" stroke-width="2"/>`;const E=new Map;L.forEach(x=>{h+=`<circle cx="${HX(x)}" cy="${HY(hf(x))}" r="6" fill="none" stroke="var(--blue)" stroke-width="3"/>`;const e=climb(x);E.set(e,(E.get(e)||0)+1)});E.forEach((n,e)=>{h+=`<circle cx="${HX(e)}" cy="${HY(hf(e))}" r="9" fill="var(--hi)" stroke="currentColor" stroke-width="2"/>`+(L.length>1?`<text x="${HX(e)}" y="${HY(hf(e))-14}" font-size="16" text-anchor="middle">${n}</text>`:"")});$("hiD").innerHTML=h;$("hiD").setAttribute("aria-label",`Three hills. ${L.length>1?[...E].sort((a,b)=>a[0]-b[0]).map(([e,n])=>n+" climbers end at "+e).join(", "):"The climb ends at "+climb(L[0])}`);$("hiM").innerHTML=t(E)}
+function hill1(){const x=+$("hiR").value,e=climb(x),n=Math.abs(e-x);$("hiV").textContent=x;hills([x],()=>`After <b>${n} ${n==1?"step":"steps"}</b>, nothing around you is higher. `+(e==TOP?'<span class="ok">You\'re on the highest top.</span> But you can\'t know that in the fog.':'<span class="no">You\'re stuck on a smaller hill.</span> The highest top is farther to the right.'))}
+$("hiR").addEventListener("input",hill1);$("hiG").addEventListener("click",()=>hills(Array.from({length:20},()=>Math.floor(Math.random()*101)),E=>{const k=E.get(TOP)||0;return`<b>${k} of 20</b> reached the highest top. `+(k?"Compare the heights at the end and keep the best. One lucky start is enough.":"Bad luck. Try again.")}));
 /* a small game tree */
 const LV=[3,12,8,2,9,14,6,5,1],MN=[3,2,1];
 stepper("mmS",[{t:"You choose A, B or C. Then your opponent chooses one of three replies. The numbers at the bottom are your points at the end."},{t:"You'd love the <b>14</b> under B. But your opponent chooses there, not you."},{t:"So work from the bottom up. Under A, your opponent would leave you <b>3</b>."},{t:"Under B they'd leave you <b>2</b>, and under C only <b>1</b>."},{t:"Now it's your turn to choose: the largest of 3, 2 and 1. <span class=\"ok\">Take A.</span> It's sure to give you at least 3, whatever your opponent does."}],(_,i)=>{let h="";[0,1,2].forEach(a=>{const X=60+a*120,ch=i==4&&a==0;h+=`<path d="M180 38L${X} 88" stroke="${ch?"var(--blue)":"currentColor"}" stroke-width="${ch?5:2}"/>`;[0,1,2].forEach(b=>{const x=X-36+b*36,v=LV[a*3+b],m=v==MN[a]&&(i>=3||(i==2&&a==0));h+=`<path d="M${X} 112L${x} 168" stroke="${m?"var(--blue)":"currentColor"}" stroke-width="${m?4:1.5}"/><rect x="${x-16}" y="168" width="32" height="30" rx="5" fill="${(i==1&&v==14)||m?"var(--hi)":"var(--card)"}" stroke="currentColor"/><text x="${x}" y="189" font-size="16" text-anchor="middle"${(i==1&&v==14)||m?' style="fill:#15161c"':""}>${v}</text>`});const k=i>=3||(i==2&&a==0);h+=`<circle cx="${X}" cy="98" r="19" fill="var(--g)" stroke="currentColor" stroke-width="2"/><text x="${X}" y="104" font-size="16" text-anchor="middle">${k?MN[a]:"ABC"[a]}</text>`+(k?`<text x="${X+24}" y="92" font-size="14">${"ABC"[a]}</text>`:"")});h+=`<rect x="140" y="6" width="80" height="34" rx="8" fill="${i==4?"var(--hi)":"var(--g)"}" stroke="currentColor" stroke-width="2"/><text x="180" y="29" font-size="16" text-anchor="middle"${i==4?' style="fill:#15161c"':""}>${i==4?"You: 3":"You"}</text>`;$("mmD").innerHTML=h;$("mmD").setAttribute("aria-label",i==4?"Game tree. The best choice is A, worth 3":"Game tree with three choices and three replies to each")});
@@ -254,7 +345,7 @@ $("bnC").addEventListener("change",net);
 /* weather chain */
 let mt=0;function chainw(){on("mkT",mt);const a=+$("mkA").value/100,b=+$("mkB").value/100;$("mkAV").textContent=$("mkA").value+"%";$("mkBV").textContent=$("mkB").value+"%";let p=mt?0:1;const L=[p];for(let i=0;i<10;i++){p=p*a+(1-p)*(1-b);L.push(p)}const st=(1-b)/(2-a-b);$("mkD").innerHTML=L.slice(1).map((v,i)=>`<rect x="${8+i*34}" y="${170-v*140}" width="28" height="${v*140}" rx="3" fill="var(--fill)"/><text x="${22+i*34}" y="${163-v*140}" font-size="13" text-anchor="middle">${Math.round(v*100)}%</text><text x="${22+i*34}" y="190" font-size="13" text-anchor="middle">${i+1}</text>`).join("");$("mkD").setAttribute("aria-label",L.slice(1).map((v,i)=>`day ${i+1}: ${Math.round(v*100)}%`).join(", "));$("mkM").innerHTML=`Tomorrow: ${Math.round(L[1]*100)}% sun. In ten days: ${Math.round(L[10]*100)}%. In the long run, <b>${Math.round(st*100)}% of all days</b> are sunny, however it is today.`+(Math.abs(L[10]-st)>.02?" With these numbers, it takes longer to settle.":"")}
 btns("mkT",["Sunny today","Rainy today"],i=>{mt=i;chainw()});["mkA","mkB"].forEach(i=>$(i).addEventListener("input",chainw));
-SITE.boot(()=>{agent();star();newt();chess();rule();net();chainw()});
+SITE.boot(()=>{world(0);six();hill1();agent();star();newt();chess();rule();net();chainw()});
 }
 </script>
 <script src="assets/home.js"></script>

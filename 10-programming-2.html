@@ -106,6 +106,18 @@ biscuit = Dog(<span class="s">"Biscuit"</span>)          <span class="c"># an ob
 biscuit.feed()</pre>
 </div>
 <div class="note">Many apps are built this way. In a shopping app, every product, cart and customer is an object; in a game, every player and enemy is one. Python, Java, C#, C++ and JavaScript all support classes.</div>
+<h3 id="shared" style="margin-top:28px">What belongs to one dog, and what all dogs share</h3>
+<p>Every dog has a name of its own. But "a dog has four legs" needs to be written down only once, for all of them. A class can hold both kinds of data.</p>
+<pre><span class="k">class</span> Dog:
+    legs = <span class="n">4</span>                  <span class="c"># shared by every dog</span>
+    <span class="k">def</span> __init__(self, name):
+        self.name = name      <span class="c"># belongs to this one dog</span>
+
+biscuit = Dog(<span class="s">"Biscuit"</span>)
+luna = Dog(<span class="s">"Luna"</span>)
+print(biscuit.name, luna.name)   <span class="c"># Biscuit Luna</span>
+print(biscuit.legs, luna.legs)   <span class="c"># 4 4</span></pre>
+<p>In Java and C#, the shared kind is marked with the word <code>static</code>. In Python, you write it directly in the class, outside the methods. Be careful with lists: if you put <code>toys = []</code> there, all dogs share <b>one</b> list, and a toy for Luna turns up at Biscuit's too. Each dog needs its own: <code>self.toys = []</code> inside <code>__init__</code>.</p>
 </div></section>
 
 <section class="band" id="strings"><div class="in">

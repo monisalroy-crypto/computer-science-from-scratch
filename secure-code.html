@@ -115,6 +115,20 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><pre class="scr" id="faX"></pre></div>
 </div>
 <p style="margin-top:16px">The rule: <a class="term" href="#words" data-g="closed">fail closed</a>. When in doubt, the door stays shut. There are exceptions where people would be in danger. A fire exit must open when the power fails.</p>
+<h3 id="gap" style="margin-top:28px">The gap between checking and doing</h3>
+<p>You see a free seat in a café, turn around to get your coffee, and someone else is sitting there. When you looked, it was free. When you came back, it wasn't. Programs have the same gap, and attackers aim for it.</p>
+<p>A gift card is worth $50. An attacker sends the same code twice at the same moment.</p>
+<table class="stack"><thead><tr><th>Time</th><th>Request 1</th><th>Request 2</th></tr></thead><tbody>
+<tr><td data-label="Time">1</td><td data-label="Request 1">Is the card unused? Yes</td><td data-label="Request 2"></td></tr>
+<tr><td data-label="Time">2</td><td data-label="Request 1"></td><td data-label="Request 2">Is the card unused? Yes</td></tr>
+<tr><td data-label="Time">3</td><td data-label="Request 1">Add $50, mark it as used</td><td data-label="Request 2"></td></tr>
+<tr><td data-label="Time">4</td><td data-label="Request 1"></td><td data-label="Request 2">Add $50, mark it as used</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Each request did its check, and the card still paid twice. This is a race condition, and this kind has a name of its own: <b>time of check to time of use</b>. It happens with files too: a program checks that a file is harmless, and the attacker swaps it before the program opens it.</p>
+<p><b>The cure:</b> make checking and doing one single step that nobody can get in between. For the card, let the database do both at once:</p>
+<pre>UPDATE cards SET used = 1
+WHERE code = ? AND used = 0</pre>
+<p>Then ask how many rows changed. One means that this request was first, so pay. Zero means that it was too late. See such a race happen in <a href="threads-and-locks.html#race">Threads and locks</a>.</p>
 </div></section>
 
 <section class="band" id="secret"><div class="in">
