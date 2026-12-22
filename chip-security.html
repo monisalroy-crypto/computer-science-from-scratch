@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security built into the chip</title>
+<meta name="claude:search" content="Part of a beginner computer science course: an optional lesson. See why some secrets belong in hardware: tamper with a starting computer, read a PIN from its timing, and check a faraway computer before you trust it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;padding:4px 0;line-height:1.35}.sw input{width:22px;height:22px;flex:none}
+.lab{display:block;font-weight:600;margin:14px 0 6px}
+.bt{list-style:none;margin:0;padding:0;display:grid;gap:8px}.bt li{border:1.5px solid var(--edge);border-radius:8px;padding:8px 12px;line-height:1.45}.bt .un{border-style:dashed}
+.xb{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:8px;align-items:center;margin:4px 0;font-size:15px}.xt{position:relative;height:24px;border-radius:4px;background:var(--g);overflow:hidden}.xt i{display:block;height:100%;background:var(--fill)}.xt em{position:absolute;right:4px;top:1px;font-style:normal;font-size:13px;font-weight:700;background:var(--bg);padding:0 6px;border-radius:4px}
+.mem{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}.mem span{border:1.5px solid var(--edge);border-radius:6px;min-height:48px;display:grid;place-items:center;font-size:14px;font-weight:700;line-height:1.2}.mem .a{background:var(--hi);color:#15161c}.mem .t{outline:3px solid var(--bad);outline-offset:1px}
+@media(max-width:600px){#spS{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mono{font:16px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="optional">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Security built into the chip</h1>
+<p>A program can check a password. But who checks the program? If somebody has taken over the operating system, it can lie about everything. So at the very bottom, there must be something that can't simply be changed. That something is hardware.</p>
+<p>It's optional. No other lesson depends on it. It builds on <a href="cryptography.html">Cryptography</a> and <a href="processors.html">Processors</a>.</p>
+<div class="lvs"><a href="#where">Beginner</a><a href="#boot">Intermediate</a><a href="#guess">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 10px">Who watches whom?</p><p style="margin:0 0 6px">The <b>app</b> trusts the operating system.</p><p style="margin:0 0 6px">The <b>operating system</b> trusts the program that started it.</p><p style="margin:0 0 6px">The <b>starting program</b> trusts the chip.</p><p style="margin:0">The <b>chip</b> has to be right.</p></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#where">Where to hide a key?</a><a href="#tries">Why six digits are enough</a><a href="#boot">A chain of checks</a><a href="#time">The clock gives it away</a><a href="#tags">Colors for memory</a><a href="#guess">When the chip guesses</a><a href="#far">Trust from afar</a><a href="#noise">Luck from noise</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="where"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Where would you keep a secret key?</h2>
+<p>Your phone holds keys for payments and messages. Choose a hiding place, and then an attacker.</p>
+<div class="two">
+<div>
+<p class="lab" id="whL" style="margin-top:0">The key is</p><div class="row" role="group" aria-labelledby="whL" id="whB"></div>
+<p class="lab" id="wtL">The attacker has</p><div class="row" role="group" aria-labelledby="wtL" id="whA"></div>
+</div>
+<div class="panel"><p class="msg" id="whM" aria-live="polite" style="margin:0"></p></div>
+</div>
+<p style="margin-top:16px">A <a class="term" href="#words" data-g="se">secure element</a> is a tiny computer of its own, with its own memory. The key is made inside and never leaves. The phone may only ask: "please sign this". It gets the signature and never the key. Bank cards work like that too, and so do <a href="16-security.html">passkeys</a> on a security key. Passkeys that are copied to all your devices are different: their keys do leave the device, but encrypted. In PCs, a similar part is called a <a class="term" href="#words" data-g="tpm">TPM</a>.</p>
+</div></section>
+
+<section class="band" id="tries"><div class="in">
+<h2>Why six digits are enough</h2>
+<div class="two">
+<div>
+<p>A password should be long. So why does a phone get by with a short number? Because the chip counts.</p>
+<div class="ctl"><label>Digits: <span id="trV"></span><input type="range" id="trR" min="3" max="12" value="6"></label></div>
+<label class="sw"><input type="checkbox" id="trC" checked> The chip allows 10 tries, then it deletes the key</label>
+</div>
+<div class="panel"><p class="msg" id="trM" aria-live="polite" style="margin:0"></p></div>
+</div>
+<p style="margin-top:16px">Real phones differ in what happens after wrong tries. An iPhone makes you wait longer and longer, and locks itself after the tenth. Erasing everything at that point is a setting that you can turn on.</p>
+<p style="margin-top:16px">If a program did the counting, an attacker could copy the memory and start again as often as they like. A counter inside the chip can't be set back like that. The math is the same as in <a href="counting-and-chance.html#count">Count by multiplying</a>. Only the number of tries has changed.</p>
+<div class="note"><p><b>All this only helps against guessing.</b> 123456 is still one of the first ten tries. And whoever watches you type needs just one.</p></div>
+</div></section>
+
+<section class="band pale" id="boot"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Starting up, one check at a time</h2>
+<p>When a computer starts, each piece loads the next one. With <a class="term" href="#words" data-g="sboot">secure boot</a>, each piece first checks the next one's signature. Tamper with one of them.</p>
+<div class="two">
+<div>
+<p class="lab" id="boL" style="margin-top:0">Somebody has changed</p><div class="row" role="group" aria-labelledby="boL" id="boB"></div>
+<label class="sw" style="margin-top:6px"><input type="checkbox" id="boC" checked> Check signatures</label>
+<p class="msg" id="boM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><ol class="bt" id="boS"></ol></div>
+</div>
+<p style="margin-top:16px">The first piece is burned into the chip, so nobody can change it, not even the maker. That's the <a class="term" href="#words" data-g="root">root of trust</a>. It also means that a mistake in it stays there for good. In 2019, somebody published such a mistake in the start code of several iPhone generations. No update could repair the phones already sold.</p>
+</div></section>
+
+<section class="band" id="time"><div class="in">
+<h2>The clock gives it away</h2>
+<p>A lock compares your number with the right one, digit by digit, and stops at the first wrong digit. It says only "wrong". But how long did it take? Find the secret four digits.</p>
+<div class="two">
+<div>
+<label class="sw"><input type="checkbox" id="tiC"> Always compare all four digits</label>
+<div class="row" style="margin-top:8px"><button type="button" class="primary" id="tiG">Try all ten digits</button><button type="button" id="tiR">New secret</button></div>
+<p class="mono" id="tiK" style="margin-top:12px;font-weight:700"></p>
+<p class="msg" id="tiM" aria-live="polite" style="margin-top:8px"></p>
+</div>
+<div class="panel"><p style="margin:0 0 8px"><b id="tiH"></b></p><div id="tiB"></div></div>
+</div>
+<p style="margin-top:16px">That's a <a class="term" href="#words" data-g="side">side channel</a>: the secret leaks through something nobody meant as an output. Time is one. Power use, heat, radio waves and even sound are others. Paul Kocher showed in 1996 that time can give away secret keys. The answer is to make the work take the same time whatever the secret is. Good crypto libraries and chips do that.</p>
+</div></section>
+
+<section class="band pale" id="tags"><div class="in">
+<h2>A color for each piece of memory</h2>
+<p>Many attacks begin with a program that writes past the end of its piece of memory. Some newer chips can notice that. Each piece gets a random <a class="term" href="#words" data-g="tag">tag</a>, and each address carries the tag of its piece. If they differ, the chip raises an alarm.</p>
+<div class="two">
+<div>
+<div class="row" role="group" aria-label="What the program does"><button type="button" id="taI">Write inside</button><button type="button" id="taO">Write past the end</button><button type="button" id="taF">Use it after giving it back</button><button type="button" id="taN">New tags</button></div>
+<p class="msg" id="taM" aria-live="polite" style="margin-top:12px"></p>
+<div class="row" style="margin-top:12px"><button type="button" id="taT">1,000 stray writes with random tags</button></div>
+<p class="msg" id="taK" aria-live="polite" style="margin-top:10px"></p>
+</div>
+<div class="panel"><div class="mem" id="taS" role="img"></div><p class="muted" style="margin:10px 0 0">Yellow: the piece that belongs to our program. The numbers are the tags, from 0 to 15.</p></div>
+</div>
+<p style="margin-top:16px"><b>The math:</b> a tag has 4 bits, so there are 2<sup>4</sup> = 16. By chance, a stray address has the right tag 1 time in 16. So the chip notices about 15 of 16, or 94%. That isn't a wall. But whoever needs several lucky hits in a row is nearly always caught. An older and simpler help: a chip can mark memory as "only data", and refuse to run anything there. More on such attacks is in <a href="program-memory.html">Memory in a program</a>.</p>
+</div></section>
+
+<section class="band" id="guess"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>When guessing leaves a trace</h2>
+<div class="two">
+<div>
+<p>Fast processors <a href="processors.html#guess">work ahead on a guess</a>. If the guess was wrong, they throw the results away. In 2018, researchers showed that something stays behind anyway. Go through it slowly.</p>
+<div class="row"><button type="button" class="primary" id="spN">Next step</button><button type="button" id="spR">Start again</button></div>
+<p class="msg" id="spM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><p style="margin:0 0 8px"><b>The fast shelf (cache)</b></p><div class="mem" id="spS" role="img"></div><p class="muted" style="margin:10px 0 0">Eight places that both sides may read. One is fetched, depending on the secret.</p></div>
+</div>
+<p style="margin-top:16px">The attack is called <a class="term" href="#words" data-g="spec">Spectre</a>. Nearly all fast processors of that time were affected. Changes to programs and chips make it harder, and some of them cost speed. New kinds have been found again and again since then.</p>
+</div></section>
+
+<section class="band pale" id="far"><div class="in">
+<h2>Can you trust a computer you can't see?</h2>
+<p>Your program is to run on a rented computer in a data center, with private data. How do you know what's really running there? Ask the chip. That's called <a class="term" href="#words" data-g="attest">attestation</a>.</p>
+<div class="two">
+<div>
+<p class="lab" id="atL" style="margin-top:0">On the other side is</p><div class="row" role="group" aria-labelledby="atL" id="atB"></div>
+<p class="msg" id="atM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><ol class="steps" id="atS" style="margin:0;padding-left:1.4em;line-height:1.7"></ol></div>
+</div>
+<p style="margin-top:16px">Some chips go further. They set up a closed room, an <a class="term" href="#words" data-g="tee">enclave</a>. Its memory is scrambled, so that not even the owner of the computer can read it. Phones use such a room for fingerprints, and clouds for private data. It isn't perfect: researchers have broken into several such rooms, some with the timing tricks from above.</p>
+</div></section>
+
+<section class="band" id="noise"><div class="in">
+<h2>Where a chip gets its luck</h2>
+<div class="two">
+<div>
+<p>Keys must be impossible to guess, so chips measure real noise, such as the jitter of a circuit. But noise is often lopsided, like a bent coin. An old trick by John von Neumann makes it fair: look at pairs. 01 counts as 0, 10 counts as 1. Throw away 00 and 11.</p>
+<div class="ctl"><label>The coin shows 1 in <span id="noV"></span><input type="range" id="noR" min="5" max="95" step="5" value="70"></label></div>
+<div class="row" style="margin-top:10px"><button type="button" class="primary" id="noG">10,000 throws</button></div>
+</div>
+<div class="panel"><p class="mono" id="noO"></p><p class="msg" id="noM" aria-live="polite" style="margin-top:12px"></p></div>
+</div>
+<p style="margin-top:16px"><b>The math:</b> if 1 comes up with chance p, then 01 has the chance (1 − p) × p, and 10 has p × (1 − p). That's the same number, whatever p is. It works only if each throw is independent of the last one. Real chips use stronger methods, but the idea is the same.</p>
+<h3 style="margin-top:26px">Compare without giving anything away, in Python</h3>
+<p>The first function stops early. The second one always does the same work. XOR (<code>^</code>) is 0 only for equal numbers, and <code>|</code> remembers any difference.</p>
+<div id="pyE"></div>
+<div class="note" style="margin-top:16px"><p><b>Hardware isn't magic.</b> Chips have bugs too, and they're harder to repair than programs. The same lock that keeps thieves out can also keep owners from repairing or changing their own device. And no chip helps if you type your password into a false website.</p></div>
+<p><b>How it links to the rest:</b> signatures are in <a href="cryptography.html">Cryptography</a>. Attacks and defenses are in <a href="attacks.html">Attacks and weak spots</a> and <a href="defending.html">Defending</a>. The cache and the guessing are in <a href="processors.html">Processors</a>.</p>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>What an iPhone does after wrong passcodes.<span><a href="https://support.apple.com/guide/security/sec20230a10d/web">Passcodes and passwords</a>, Apple Platform Security.</span></li><li>Which passkeys stay on one device.<span><a href="https://arxiv.org/html/2501.07380v1">Device-Bound vs. Synced Credentials</a>, arXiv, 2025.</span></li><li>The iPhone start code mistake cannot be repaired by an update.<span><a href="https://kb.cert.org/vuls/id/941987/">Vulnerability note VU#941987</a>, CERT/CC, 2019.</span></li><li>Timing gives away secret keys.<span><a href="https://paulkocher.com/doc/TimingAttacks.pdf">Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems</a>, Paul Kocher, 1996.</span></li><li>Memory tags have 4 bits.<span><a href="https://files.usenix.org/s3fs-public/cdn/login_summer19_03_serebryany.pdf">Memory tagging article in ;login:</a>, Kostya Serebryany, USENIX, 2019.</span></li><li>Which processors Spectre affects.<span><a href="https://spectreattack.com/">Meltdown and Spectre</a>, The researchers who found them.</span></li><li>What a TPM does.<span><a href="https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/tpm-fundamentals">TPM fundamentals</a>, Microsoft.</span></li><li>Researchers have broken into enclaves.<span><a href="https://nieuws.kuleuven.be/en/content/2025/kuleuven-research-cosic-distrinet-exposes-fundamental-hardware-flaw">Fundamental hardware flaw in highly protected cloud servers</a>, KU Leuven, 2025.</span></li></ul>
+<div class="srckeep"><p class="src">The times in the lock demo and the devices are invented. Timing attacks: Paul Kocher, 1996. <a href="https://spectreattack.com/">Spectre</a> and Meltdown were made public in January 2018. The start code mistake in iPhones is known as checkm8.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"chip-security.html",
+gl:[
+["se","Secure element","A small separate chip that keeps keys and never gives them out.","A notary in a locked room. You pass a paper through the slot, and it comes back signed.","In phones and bank cards"],
+["tpm","TPM","A security chip in many PCs. It keeps keys and records what was started.","A sealed logbook.","Used by BitLocker on Windows"],
+["sboot","Secure boot","At startup, each piece checks the next one's signature before running it.","A relay team where each runner checks the next runner's ID.","Phones, PCs, game consoles"],
+["root","Root of trust","The first piece, which everything else relies on and nobody checks.","The foundation of a house.","Start code burned into a chip"],
+["side","Side channel","A secret leaks through something that wasn't meant as an output.","You hear by the clicks how many digits somebody types.","Time, power, sound"],
+["tag","Memory tag","A small number on each piece of memory, which the address must match.","A coat check: ticket 7 fits only hook 7.","4 bits, so 16 different tags"],
+["spec","Spectre","An attack that uses traces of work the processor did on a wrong guess.","A cook throws away a wrong dish, but the smell tells what it was.","Made public in 2018"],
+["attest","Attestation","A chip proves with a signature which programs a computer has started.","An inspector's sealed report instead of the owner's word.","Checking a rented server"],
+["tee","Enclave","A closed area in a processor that even the operating system can't look into.","A safe-deposit box: the bank keeps it but can't open it.","Fingerprint data in a phone"]
+],
+quiz:[
+["What does a phone get from its secure element?",["The secret key","A copy of the chip","Signatures and answers, but never the key","The password in plain text"],2,"The key is made inside and stays there."],
+["Why is a 6-digit PIN enough for a phone, but not for a file that somebody has copied?",["In the phone, the chip limits the number of tries","Files are larger","Digits are safer on phones","The file has no owner"],0,"With a copied file, an attacker can try a million numbers in no time."],
+["With secure boot, somebody changes the operating system on the disk. What happens?",["Nothing, it starts as usual","The chip repairs it","The screen turns red forever","The piece before it notices the wrong signature and stops"],3,"Each piece checks the next one before it runs."],
+["A lock stops comparing at the first wrong digit. Why is that bad?",["It wears out","The time tells how many digits were right","It's too slow","It can't count to four"],1,"So the digits can be found one after another."],
+["Four digits are found one at a time by their timing. How many tries at most?",["40","4","10,000","5,040"],0,"Ten for each digit, instead of 10 × 10 × 10 × 10."],
+["Memory tags have 4 bits. How often does a stray access have the right tag by chance?",["Never","1 time in 4","1 time in 16","Half of the time"],2,"There are 2 × 2 × 2 × 2 = 16 tags."],
+["When you check a faraway computer, why do you send a fresh random number along?",["To make the message longer","To test the speed","To choose a computer","So that nobody can send you an old report again"],3,"The signed report must contain your number, so it has to be new."],
+["A bent coin shows heads 70% of the time. In von Neumann's trick, why are heads-tails and tails-heads equally likely?",["They aren't","Because 0.7 × 0.3 is the same as 0.3 × 0.7","Because coins have no memory of shape","Because half are thrown away"],1,"The order doesn't change the product."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,esc}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})},on=(id,i)=>[...$(id).children].forEach((b,k)=>b.classList.toggle("on",k==i)),fmt=n=>n.toLocaleString("en-US"),R=n=>Math.floor(Math.random()*n);
+let wk=0,wa=0;const WH=["In a file","In a file, kept by the operating system","In a secure element"],WA=["A bad app","The whole operating system","The phone, taken apart"],WR=[[[0,"Other apps may be able to read the file. That's the worst place."],[1,"The operating system keeps apps apart. The bad app can't see the file."],[1,"The app isn't even allowed to ask."]],[[0,"Whoever controls the operating system can read every file."],[0,"The guard itself has been taken over."],[2,"The key stays safe. But the attacker can ask the chip to sign things, as long as they're in control. That's why important steps need your finger or your PIN."]],[[0,"The memory can be read out. Encryption of the whole phone helps, and its key had better not lie in a file."],[0,"The memory can be read out. Encryption helps only if the key for that is kept elsewhere."],[1,"The chip is built to resist that. With a laboratory and much money, it has still been done with some chips."]]];
+function where(){on("whB",wk);on("whA",wa);const[k,t]=WR[wa][wk];$("whM").innerHTML=(k==1?'<span class="ok">Safe.</span> ':k==2?"<b>Partly safe.</b> ":'<span class="no">Not safe.</span> ')+t}
+btns("whB",WH,i=>{wk=i;where()});btns("whA",WA,i=>{wa=i;where()});
+function tries(){const n=+$("trR").value,c=$("trC").checked,N=10**n,s=N/1e6;$("trV").textContent=n;$("trM").innerHTML=`${n} digits: 10<sup>${n}</sup> = <b>${fmt(N)}</b> numbers.<br>`+(c?`With 10 tries, somebody who guesses blindly gets in with a chance of <b>1 in ${fmt(N/10)}</b>.`:`A program that tries a million per second is through in <b>${s<1?"less than a second":s<120?Math.round(s)+" second"+(s<1.5?"":"s"):s<7200?Math.round(s/60)+" minutes":s<172800?Math.round(s/3600)+" hours":Math.round(s/86400)+" days"}</b> at the latest.`)}
+$("trR").addEventListener("input",tries);$("trC").addEventListener("change",tries);
+const BO=[["Start code in the chip","can't be changed"],["Starting program","on the disk"],["Operating system","on the disk"],["Drivers","on the disk"]];let bo=2;
+function boot(){on("boB",bo);const c=$("boC").checked,h=c&&bo?bo:9;$("boS").innerHTML=BO.map(([n,w],i)=>`<li class="${i<h?"":"un"}"><b>${i+1}. ${n}</b> <span class="muted">(${w})</span><br>${i==h?'<span class="no">✗ wrong signature, not started</span>':i>h?"never reached":i==bo&&bo?'<span class="no">runs, changed by a stranger</span>':"✓ runs"}</li>`).join("");$("boM").innerHTML=!bo?'<span class="ok">Everything starts as usual.</span>':c?`<span class="ok">Noticed.</span> "${BO[bo-1][0]}" checked the signature of "${BO[bo][0].toLowerCase()}", and it didn't fit. Without the maker's secret key, a stranger can't make a new one.`:`<span class="no">Nobody notices.</span> The changed piece runs with full power, below every virus scanner. It can lie to everything that starts after it.`}
+btns("boB",["Nothing",...BO.slice(1).map(b=>b[0])],i=>{bo=i;boot()});$("boC").addEventListener("change",boot);
+/* timing attack on an invented lock: 1 unit per digit compared, plus a little noise */
+let sec,kn,cnt,tm;const newS=()=>{sec=Array.from({length:4},()=>R(10));kn=[];cnt=0;tm=null;timing("Press the button. It tries 0 to 9 in the first place, and measures each.")};
+function timing(t){$("tiK").textContent="Found: "+[0,1,2,3].map(i=>kn[i]??"_").join(" ")+`     Tries: ${cnt}`;$("tiH").textContent=tm?`Time for each digit in place ${tm.p+1}`:"No measurements yet";$("tiB").innerHTML=tm?tm.T.map((v,d)=>`<div class="xb"><b>${d}</b><div class="xt"><i style="width:${v/5.4*100}%"></i><em>${(v*10).toFixed(0)} ns</em></div></div>`).join(""):"";$("tiM").innerHTML=t;$("tiG").disabled=kn.length==4}
+$("tiG").addEventListener("click",()=>{const p=kn.length,all=$("tiC").checked,T=[];let win=null;for(let d=0;d<10;d++){cnt++;const g=[...kn,d];while(g.length<4)g.push(-1);let k=0;while(k<4&&g[k]==sec[k])k++;if(k==4)win=d;T.push((all?4:Math.min(4,k+1)+(k==4?.6:0))+.4+Math.random()*.3)}tm={p,T};if(p==3&&!all){kn.push(win);return timing(`<span class="ok">Open!</span> Found in ${cnt} tries instead of up to 10,000. The last digit isn't measured: the lock simply opens.`)}if(all)return timing(`<span class="ok">All take about the same time.</span> Nothing stands out, so the clock says nothing. What's left is trying up to 10,000 numbers.`);const m=T.indexOf(Math.max(...T));kn.push(m);timing(`<b>${m}</b> took longest: the lock went on to the next place. So ${m} is right.`)});
+$("tiR").addEventListener("click",newS);$("tiC").addEventListener("change",newS);window.TIM=()=>({sec,kn,cnt});
+/* memory tags */
+let tg,at,freed;const newT=()=>{const a=R(16);let b=R(16),c=R(16);while(b==a)b=R(16);while(c==a)c=R(16);tg=[b,b,a,a,a,c,c,c];tg.own=a;freed=false;at=-1;tags(`Our program owns 3 blocks. Their tag is ${a}, and its address carries ${a} too.`)};
+function tags(t){$("taS").innerHTML=tg.map((v,i)=>`<span class="${i>1&&i<5&&!freed?"a":""} ${i==at?"t":""}">${v}</span>`).join("");$("taS").setAttribute("aria-label","Tags of eight blocks: "+tg.join(", ")+(at>=0?`. The access goes to block ${at+1}.`:""));$("taM").innerHTML=t}
+const acc=(i,n)=>{at=i;tags(tg[i]==tg.own?`<span class="ok">Tag ${tg.own} fits tag ${tg[i]}.</span> ${n}`:`<span class="no">Alarm!</span> The address carries ${tg.own}, but the block has ${tg[i]}. ${n}`)};
+$("taI").addEventListener("click",()=>{if(freed)newT();acc(3,"The write is allowed.")});$("taO").addEventListener("click",()=>{if(freed)newT();acc(5,"The chip stops the program before anything is overwritten.")});$("taF").addEventListener("click",()=>{if(!freed){let n=R(16);while(n==tg.own)n=R(16);const o=tg.own;tg=tg.map((v,i)=>i>1&&i<5?n:v);tg.own=o;freed=true}acc(2,"The piece got a new tag when it was given back. The old address doesn't fit any more.")});$("taN").addEventListener("click",newT);
+$("taT").addEventListener("click",()=>{let k=0;for(let i=0;i<1000;i++)k+=R(16)!=R(16);$("taK").innerHTML=`The chip noticed <b>${k} of 1,000</b>. Expected: about 938.`});
+/* Spectre, step by step, with a harmless invented secret */
+const SP=[["The attacker empties the shelf. Now everything has to come from slow memory.",[]],["They call a function that checks: \"is this position inside the list?\" The check takes a while. The processor guesses \"yes, as always\" and works ahead.",[]],["On this guess, it reads a secret it shouldn't touch. The secret is 5. Still guessing, it fetches place 5.",[5]],["The check is finished: the answer was no. The processor throws the result away. The program never sees the 5. But place 5 stays on the shelf.",[5]],["Now the attacker reads all eight places and measures the time. Seven are slow, one is fast.",[5],1]];let sp=0;
+function spectre(){const[t,c,m]=SP[sp];$("spS").innerHTML=Array.from({length:8},(_,i)=>`<span class="${c.includes(i)?"a":""}">${i}${m?`<br>${i==5?"fast":"slow"}`:c.includes(i)?"<br>here":""}</span>`).join("");$("spS").setAttribute("aria-label",c.length?"Place 5 is on the shelf, the others aren't.":"The shelf is empty.");$("spM").innerHTML=`<b>Step ${sp+1} of 5.</b> ${t}${m?' <span class="no">So the secret is 5,</span> and nobody ever "read" it.':""}`;$("spN").disabled=sp==4}
+$("spN").addEventListener("click",()=>{if(sp<4)sp++;spectre()});$("spR").addEventListener("click",()=>{sp=0;spectre()});
+const AT=[["The computer as promised",1,1,1],["A changed operating system",0,1,1],["A liar with an old report",1,0,1],["A computer without the chip",1,1,0]];
+function att(i){on("atB",i);const[,ok,fr,sg]=AT[i];$("atS").innerHTML=[`You send a fresh random number: 48213.`,`The other side sends a report: which programs were started, and the number ${fr?"48213":"90177"}.`,`Is it signed by a real chip? <b>${sg?"✓ yes":"✗ no, the signature is false"}</b>`,`Is it your number? <b>${!sg?"no longer matters":fr?"✓ yes":"✗ no, the report is old"}</b>`,`Are the programs the ones you expect? <b>${!sg||!fr?"no longer matters":ok?"✓ yes":"✗ no, one fingerprint differs"}</b>`].map(x=>`<li>${x}</li>`).join("");$("atM").innerHTML=ok&&fr&&sg?'<span class="ok">You send your data.</span> You trust the maker of the chip, and no longer the word of the owner.':'<span class="no">You send nothing.</span> '+(!sg?"Anybody can write a report. Only a real chip has the key to sign it.":!fr?"The report was once true. But the random number shows that it isn't from today.":"The chip reports honestly what was started, even if the operating system would rather hide it.")}
+btns("atB",AT.map(a=>a[0]),i=>att(i));
+function noise(){const p=+$("noR").value/100;let one=0,o=0,z=0,s="";for(let i=0;i<5000;i++){const a=Math.random()<p?1:0,b=Math.random()<p?1:0;one+=a+b;if(i<8)s+=`${a}${b} `;if(a!=b)a?o++:z++}$("noV").textContent=`${Math.round(p*100)}% of throws`;const n=o+z;$("noO").textContent=`first pairs: ${s.trim()}\n\nbefore: ${(one/100).toFixed(1)}% ones\nafter:  ${(o/n*100).toFixed(1)}% ones`;$("noM").innerHTML=`Of 10,000 throws, ${fmt(n)} fair bits are left. ${p<=.15||p>=.85?"The more bent the coin, the more is thrown away.":"Fairness has its price."}`}
+$("noG").addEventListener("click",noise);$("noR").addEventListener("input",noise);
+PY.mount($("pyE"),{code:`def early(a, b):
+    steps = 0
+    for x, y in zip(a, b):
+        steps = steps + 1
+        if x != y:
+            return False, steps
+    return True, steps
+
+def steady(a, b):
+    steps = 0
+    difference = 0
+    for x, y in zip(a, b):
+        steps = steps + 1
+        difference = difference | (x ^ y)
+    return difference == 0, steps
+
+secret = [4, 8, 2, 7]
+for guess in [[1, 1, 1, 1], [4, 1, 1, 1], [4, 8, 1, 1], [4, 8, 2, 7]]:
+    print(guess, "early:", early(secret, guess), "steady:", steady(secret, guess))`,rows:20,step:true});
+SITE.boot(()=>{where();tries();boot();newS();newT();spectre();att(0);noise()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

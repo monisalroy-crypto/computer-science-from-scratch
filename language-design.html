@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a programming language is designed</title>
+<meta name="claude:search" content="Part of a beginner computer science course: an optional lesson. Change the rules of a language and see what breaks, make a small drawing language in your own words, and meet the people who have to use it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}
+.lab{display:block;font-weight:600;margin:14px 0 6px}
+.mono{font:16px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.wd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wd label{font-weight:600;font-size:15px}.wd input,.tx{width:100%;box-sizing:border-box;font:16px var(--mono);padding:10px 12px;min-height:44px;border:1.5px solid var(--edge);border-radius:8px;background:var(--bg);color:inherit}.tx{line-height:1.6;resize:vertical}
+.cv{display:block;width:100%;height:auto;border-radius:8px}
+.opts2{display:grid;gap:8px}.opts2 button{text-align:left}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="optional">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>How a programming language is designed</h1>
+<p>Somebody decided that <code>2 + 3 * 4</code> is 14 and not 20. Somebody chose the word <code>while</code>. Behind every language are hundreds of such choices, and each one makes some mistakes easier and others impossible. Here you make them yourself.</p>
+<p>It's optional. No other lesson depends on it. It builds on <a href="how-languages-work.html">How languages work</a> and <a href="ways-to-program.html">Ways to program</a>.</p>
+<div class="lvs"><a href="#rules">Beginner</a><a href="#own">Intermediate</a><a href="#macro">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 10px">A language is three things</p><p style="margin:0 0 6px"><b>Form:</b> what may I write?</p><p style="margin:0 0 6px"><b>Meaning:</b> what happens then?</p><p style="margin:0"><b>People:</b> do they understand it, and does it stop their mistakes?</p></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#rules">Small rules, big effect</a><a href="#goals">You can't have it all</a><a href="#own">Make your own</a><a href="#lazy">Now or later?</a><a href="#wrong">When something fails</a><a href="#macro">Programs that write programs</a><a href="#mix">Two parents</a><a href="#people">The people</a><a href="#life">A language lives</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="rules"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>One line, several answers</h2>
+<p>The computer sees only signs in a row. The rules decide what belongs together. Change them.</p>
+<div class="two">
+<div>
+<p class="lab" id="ruL" style="margin-top:0">The line</p><div class="row" role="group" aria-labelledby="ruL" id="ruB"></div>
+<p class="lab" id="rpL">Which sign goes first?</p><div class="row" role="group" aria-labelledby="rpL" id="ruP"></div>
+<p class="lab" id="raL">And if they're equal?</p><div class="row" role="group" aria-labelledby="raL" id="ruA"></div>
+</div>
+<div class="panel"><p class="mono" id="ruO"></p><p class="msg" id="ruM" aria-live="polite" style="margin-top:12px"></p></div>
+</div>
+<p style="margin-top:16px">These two rules are called <a class="term" href="#words" data-g="prec">precedence</a> and <a class="term" href="#words" data-g="assoc">associativity</a>. Most languages follow what people learn at school. Some don't: in Smalltalk, everything simply goes from left to right, so <code>2 + 3 * 4</code> is 20. In APL, everything goes from right to left. Both are easy to remember, and both surprise newcomers.</p>
+</div></section>
+
+<section class="band" id="goals"><div class="in">
+<h2>You can't have everything</h2>
+<div class="two">
+<div>
+<p>Good languages differ because their makers wanted different things. What matters most to you?</p>
+<div class="opts2" id="goB" role="group" aria-label="What matters most"></div>
+</div>
+<div class="panel" id="goM" aria-live="polite"></div>
+</div>
+<p style="margin-top:16px">Two more marks of a good design. <b>Few ideas that combine freely:</b> if you know lists and you know functions, then a list of functions should just work. That's called <a class="term" href="#words" data-g="orth">orthogonality</a>. And <b>no surprises:</b> what looks alike should act alike.</p>
+</div></section>
+
+<section class="band pale" id="own"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Make a language of your own</h2>
+<p>This little language can only draw. Such a language for one single task is called a <a class="term" href="#words" data-g="dsl">domain-specific language</a>. SQL and the formulas in a spreadsheet are others. Change the drawing, or rename the words, into Spanish or Hindi if you like.</p>
+<div class="two">
+<div>
+<div class="wd" id="owW"></div>
+<label class="lab" for="owP">The program</label><textarea class="tx" id="owP" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="row" style="margin-top:10px"><button type="button" class="primary" id="owR">Draw</button><button type="button" id="owS">Star</button><button type="button" id="owF">Flower</button><button type="button" id="owE">Spanish</button><button type="button" id="owZ">Start again</button></div>
+</div>
+<div class="panel"><canvas class="cv" id="owC" width="600" height="440" role="img" aria-label="The drawing"></canvas><p class="msg" id="owM" aria-live="polite" style="margin-top:10px"></p></div>
+</div>
+<p style="margin-top:16px">Whatever the words are, the machine does the same. The words are only for people. And yet nearly all large languages use English ones. Who grew up with another language first has to learn <code>while</code> and <code>return</code> as strange signs. There are languages with other words, such as Hedy, a language for learners that can be used in dozens of human languages.</p>
+</div></section>
+
+<section class="band" id="lazy"><div class="in">
+<h2>Calculate now, or only when needed?</h2>
+<div class="two">
+<div>
+<p>You want the first three square numbers that end in 6. The list of all numbers up to 1,000 is given.</p>
+<div class="row" role="group" aria-label="When to calculate" id="laB"></div>
+<p class="msg" id="laM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><p class="mono" id="laO"></p></div>
+</div>
+<p style="margin-top:16px"><a class="term" href="#words" data-g="lazy">Lazy evaluation</a> calculates only what's really asked for. So even an endless list is no problem. In Haskell, this is the normal case. In Python, you ask for it with <code>yield</code>. The price: it's harder to see when something happens, and what it costs in memory.</p>
+<h3 style="margin-top:26px">An endless list in Python</h3>
+<p>The small Python on this page doesn't have <code>yield</code>. But you can build the trick behind it yourself: a list that holds one value, and a promise for the rest.</p>
+<div id="pyE"></div>
+</div></section>
+
+<section class="band pale" id="wrong"><div class="in">
+<h2>What if something goes wrong?</h2>
+<p>A file isn't there. How should a language tell you? Three schools:</p>
+<div class="row" role="group" aria-label="How a language reports a failure" id="erB"></div>
+<div class="two" style="margin-top:14px"><div class="panel"><p class="mono" id="erC"></p></div><div><p class="msg" id="erM" aria-live="polite" style="margin:0"></p></div></div>
+<p style="margin-top:16px">Tony Hoare put the third way into a language in 1965, because it was so easy to do. In 2009 he called it his "billion-dollar mistake".</p>
+</div></section>
+
+<section class="band" id="macro"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Programs that write programs</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="macro">macro</a> is a rule that rewrites your program before it runs. In C, it simply replaces text. The rule here: <b>DOUBLE(x)</b> becomes <b>x + x</b>. What could go wrong?</p>
+<div class="row" role="group" aria-label="What you write" id="maB"></div>
+<p class="lab" id="mkL">The rule says</p><div class="row" role="group" aria-labelledby="mkL" id="maR"></div>
+</div>
+<div class="panel"><p class="mono" id="maO"></p><p class="msg" id="maM" aria-live="polite" style="margin-top:12px"></p></div>
+</div>
+<p style="margin-top:16px">Lisp, Rust and others replace whole pieces of the program instead of bare text, so this trap doesn't exist there. Some languages can also run text as a program, with a command called <code>eval</code>. That's powerful, and dangerous: if the text comes from a stranger, so does the program. See <a href="secure-code.html">Writing secure code</a>.</p>
+</div></section>
+
+<section class="band pale" id="mix"><div class="in">
+<h2>Two parents, one question</h2>
+<div class="two">
+<div>
+<p>An amphibious car is a car and a boat. Both know how to <code>start</code>, but differently. What should the amphibious car do?</p>
+<div class="row" role="group" aria-label="How the language decides" id="miB"></div>
+<p class="msg" id="miM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><p class="mono" id="miC"></p></div>
+</div>
+<p style="margin-top:16px">Shared abilities without a family tree are called <a class="term" href="#words" data-g="trait">traits</a> or mixins. More about families and toolboxes is in <a href="ways-to-program.html#inherit">Ways to program</a>.</p>
+</div></section>
+
+<section class="band" id="people"><div class="in">
+<h2>The people who have to use it</h2>
+<p>Something is wrong in a program. This is how three languages report it. Which message would help you?</p>
+<div class="row" role="group" aria-label="Three messages" id="peB"></div>
+<div class="two" style="margin-top:14px"><div class="panel"><p class="mono" id="peO"></p></div><p class="msg" id="peM" aria-live="polite" style="margin:0"></p></div>
+<p style="margin-top:16px">Taste is a bad guide here, so researchers measure. In 2011, Andreas Stefik and colleagues let beginners write small programs in three languages. One was Quorum, which had been designed with the help of such studies. One was Perl. And one had signs that were picked at random. The beginners with Perl did no better than those with the random signs. The study was small, but it left a mark: what feels natural to experts may be noise to beginners.</p>
+<h3 style="margin-top:26px">One number, three countries</h3>
+<div class="row" role="group" aria-label="Country" id="loB"></div>
+<p class="msg" id="loM" aria-live="polite" style="margin-top:12px"></p>
+<p>That's why programs should store numbers and dates in one fixed form, and only dress them up for display. A design should also work for people who listen to code with a screen reader. For them, a line that ends with <code>end if</code> says more than a lonely <code>}</code>, and a row of eight spaces is easily missed.</p>
+</div></section>
+
+<section class="band pale" id="life"><div class="in">
+<h2>A language is never finished</h2>
+<table class="stack"><thead><tr><th>What happened</th><th>What it teaches</th></tr></thead><tbody>
+<tr><td>Python 3 came out in 2008 and broke old programs on purpose. Support for Python 2 ended only in 2020.</td><td>Repairing a design can take more than ten years.</td></tr>
+<tr><td>In JavaScript, <code>typeof null</code> says "object". It's a mistake from the first days, in 1995. It stays, because too many websites would break.</td><td>Once people rely on a mistake, it becomes a rule.</td></tr>
+<tr><td>Python programs often call parts written in C or Fortran.</td><td>A new language must get along with the old ones. Nobody starts from zero.</td></tr>
+<tr><td>Large languages publish proposals, discuss them in the open, and then decide. Python calls them PEPs.</td><td>Design is also a talk between many people.</td></tr>
+</tbody></table>
+<p style="margin-top:16px"><b>How it links to the rest:</b> the machine behind a language is in <a href="types-compilers-memory.html">Types, compilers and memory</a>. The grammar of a language is in <a href="machines-and-languages.html">Machines and languages</a>. Picking one is in <a href="pick-a-language.html">Choosing a language for a real project</a>. Testing with real people is in <a href="designing-for-people.html">Designing for people</a>.</p>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>APL works from right to left, with no precedence.<span><a href="https://romilly.github.io/marple/tutorials/beginners/right-to-left">Right to left</a>, Marple tutorial.</span></li><li>Null came into a language in 1965, a &quot;billion-dollar mistake&quot;.<span><a href="https://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare/">Null References: The Billion Dollar Mistake</a>, Tony Hoare, 2009.</span></li><li>Java makes you handle or announce many errors.<span><a href="https://docs.oracle.com/javase/tutorial/essential/exceptions/catchOrDeclare.html">The Catch or Specify Requirement</a>, Oracle, The Java Tutorials.</span></li><li>Beginners with Perl did no better than with random signs.<span><a href="https://neverworkintheory.org/2011/10/24/an-empirical-comparison-of-the-accuracy-rates-of-novices-using-the-quorum-perl-and-randomo-programming-languages.html">An Empirical Comparison of the Accuracy Rates of Novices (review)</a>, It Will Never Work in Theory, 2011.</span></li><li>typeof null is a leftover from the first version of JavaScript.<span><a href="https://2ality-com.onrender.com/2013/10/typeof-null.html">The history of &quot;typeof null&quot;</a>, Axel Rauschmayer, 2013.</span></li><li>Support for Python 2 ended on January 1, 2020.<span><a href="https://python.org/doc/sunset-python-2/">Sunsetting Python 2</a>, Python Software Foundation.</span></li><li>Hedy can be used in dozens of languages.<span><a href="https://hedy.org/">Hedy</a>, Hedy.</span></li></ul>
+<div class="srckeep"><p class="src">The study with beginners: Stefik, Siebert, Stefik and Slattery, "An Empirical Comparison of the Accuracy Rates of Novices using the Quorum, Perl, and Randomo Programming Languages", 2011. The error messages are shortened.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"language-design.html",
+gl:[
+["prec","Precedence","Which sign is worked out first.","In a recipe, \"peel and cut the carrots\" has a clear order too.","* before +"],
+["assoc","Associativity","Where to start when several signs are equal: on the left or on the right.","Reading a row of dominoes from one end or the other.","10 − 4 − 3 = 3"],
+["orth","Orthogonality","A few ideas that can be combined freely, without exceptions.","Building bricks: each fits on every other.","A list of lists, a list of functions"],
+["dsl","Domain-specific language","A small language for one kind of task.","The signs in a knitting pattern.","SQL, regular expressions"],
+["lazy","Lazy evaluation","Something is calculated only when it's needed.","A cook who peels one potato at a time, when somebody orders.","yield in Python"],
+["macro","Macro","A rule that rewrites the program before it runs.","A shorthand sign that a secretary writes out in full.","#define in C"],
+["trait","Trait","A bundle of abilities that a type can take on without a parent.","A driver's license: anybody can have one, whatever their family.","Traits in Rust"]
+],
+quiz:[
+["In a language without precedence, everything goes from left to right. What's 2 + 3 * 4?",["14","20","24","An error"],1,"First 2 + 3 is 5, then 5 times 4 is 20."],
+["Why is 10 - 4 - 3 equal to 3 in most languages?",["Because small numbers come last","Because of the spaces","Because minus is worked out from left to right","By chance"],2,"(10 - 4) - 3 is 3. From the right, it would be 10 - (4 - 3), which is 9."],
+["Which of these is a domain-specific language?",["SQL, for asking databases","Python","English","C"],0,"It's made for one kind of task."],
+["You need the first three matches from an endless list. What makes that possible?",["A faster computer","A longer list","More memory","Lazy evaluation"],3,"Only what's asked for is calculated, so the end is never needed."],
+["DOUBLE(x) is replaced by the text x + x. What does DOUBLE(3) * 2 give?",["12","9","6","36"],1,"It becomes 3 + 3 * 2. Times goes first, so it's 3 + 6."],
+["What's the trouble with null, the \"nothing\" that any variable may hold?",["It takes too much memory","It can't be written down","Nothing reminds you to check for it, until the program crashes","It's always zero"],2,"In newer designs, the type says that something may be missing, so the compiler can remind you."],
+["Why does JavaScript keep the old mistake that typeof null is \"object\"?",["Too many existing websites could break","Nobody has noticed it","It's faster","It's correct"],0,"Once many people rely on something, changing it costs more than living with it."],
+["In the 2011 study, how did beginners with Perl do, compared with those whose language had random signs?",["Far better","Far worse","They refused","No better, as far as the study could tell"],3,"What looks clear to experts isn't clear to everybody. That's why designers should test."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,esc}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})},on=(id,i)=>[...$(id).children].forEach((b,k)=>b.classList.toggle("on",k==i));
+/* precedence and associativity */
+const LN=["2 + 3 * 4","10 - 4 - 3","2 ** 3 ** 2","20 - 2 * 3 + 1"],PR={"+":1,"-":1,"*":2,"**":3};let ln=0,pr=0,as=0;
+function tree(T){let i=0;const p=o=>pr?1:PR[o];const ex=m=>{let l=+T[i++];while(i<T.length&&p(T[i])>=m){const o=T[i++],r=ex(p(o)+(as?0:1));l={o,l,r}}return l};return ex(1)}
+const val=t=>typeof t=="number"?t:({"+":(a,b)=>a+b,"-":(a,b)=>a-b,"*":(a,b)=>a*b,"**":(a,b)=>a**b})[t.o](val(t.l),val(t.r)),par=(t,top)=>typeof t=="number"?String(t):(top?"":"(")+par(t.l)+` ${t.o} `+par(t.r)+(top?"":")"),NOR=["14","3","512","15"];
+function rules(){on("ruB",ln);on("ruP",pr);on("ruA",as);const t=tree(LN[ln].split(" ")),v=String(val(t));$("ruO").textContent=`${LN[ln]}\n\nis read as\n${par(t,true)}\n\n= ${v}`;$("ruM").innerHTML=(v==NOR[ln]?"Python gives the same answer.":`Python says ${NOR[ln]}.`)+(ln==2?" There, ** is worked out from the right, as in math, and all other signs from the left. So real languages choose for each sign.":"")}
+btns("ruB",LN,i=>{ln=i;rules()});btns("ruP",["** then *, then + and -","All are equal"],i=>{pr=i;rules()});btns("ruA",["Start on the left","Start on the right"],i=>{as=i;rules()});window.LD={tree,val};
+const GL=[["Beginners should understand it","<b>Python.</b> Few signs, and the layout shows what belongs together.<br><br><b>The price:</b> it's slow, and many mistakes show up only when the line runs."],["It must be as fast as possible","<b>C.</b> You control every byte.<br><br><b>The price:</b> the language trusts you. If you write past the end of a list, it won't stop you."],["Whole kinds of mistakes must be impossible","<b>Rust.</b> The compiler checks who owns each piece of memory, and refuses anything doubtful.<br><br><b>The price:</b> you need longer to learn it, and you argue with the compiler."],["A big team must read each other's code","<b>Go.</b> Left small on purpose, with one official layout for all.<br><br><b>The price:</b> you write more lines, and some elegant ideas are missing."],["Old programs must run forever","<b>Java.</b> Programs from many years ago mostly still run.<br><br><b>The price:</b> early mistakes stay, and new ideas have to be built around them."]];
+btns("goB",GL.map(g=>g[0]),i=>goal(i));function goal(i){on("goB",i);$("goM").innerHTML=`<p style="margin:0">${GL[i][1]}</p>`}
+/* a turtle language with words you choose */
+const KW=["forward","turn","repeat","color"],ES=["avanza","gira","repite","color"],CO=["var(--blue)","var(--bad)","var(--good)","currentColor"],P0="repeat 4 [\n  forward 90\n  turn 90\n]",PS="color 2\nrepeat 5 [\n  forward 150\n  turn 144\n]",PF="repeat 12 [\n  color 1\n  repeat 4 [ forward 80 turn 90 ]\n  turn 30\n]";let kw=[...KW];
+$("owW").innerHTML=KW.map((k,i)=>`<label>The word for "${k}"<input id="ow${i}" value="${k}" maxlength="14" spellcheck="false" autocapitalize="off" autocomplete="off"></label>`).join("");
+function draw(){const c=$("owC"),x=c.getContext("2d"),say=t=>$("owM").innerHTML=t;x.clearRect(0,0,600,440);const W=kw.map(k=>k.trim());if(W.some(w=>!w||/[\s\[\]]|^-?\d/.test(w)))return say('<span class="no">Each word needs at least one letter, no spaces, and no number at the start.</span>');if(new Set(W).size<4)return say('<span class="no">Two words are the same.</span> Then nobody knows what is meant, not even the computer.');
+ const T=$("owP").value.replace(/[\[\]]/g," $& ").split(/\s+/).filter(Boolean);let i=0,n=0;const err=t=>{throw Error(t)},num=w=>{const t=T[i++];if(t===undefined||!/^-?\d+(\.\d+)?$/.test(t))err(`After "${w}" there must be a number${t===undefined?".":`, not "${t}".`}`);return +t};
+ const parse=d=>{const L=[];while(i<T.length&&T[i]!="]"){const w=T[i++],k=W.indexOf(w);if(k<0)err(w=="["?'A "[" belongs only after a repeat.':`I don't know the word "${w}".`);const v=num(w);if(k==2){if(T[i++]!="[")err(`After "${w} ${v}" there must be a "[".`);const b=parse(d+1);if(T[i++]!="]")err('A "]" is missing.');L.push([k,v,b])}else L.push([k,v])}if(!d&&i<T.length)err('There is a "]" too many.');return L};
+ let S=[],px=0,py=0,a=0,co=0;const run=L=>{for(const[k,v,b]of L){if(++n>20000)err("I stopped after 20,000 steps.");if(k==0){const nx=px+Math.cos(a)*v,ny=py+Math.sin(a)*v;S.push([px,py,nx,ny,co]);px=nx;py=ny}if(k==1)a+=v*Math.PI/180;if(k==3)co=((Math.floor(v)-1)%4+4)%4;if(k==2)for(let j=0;j<v;j++)run(b)}};
+ try{run(parse(0))}catch(e){return say(`<span class="no">${esc(e.message)}</span>`)}if(!S.length)return say("Nothing was drawn.");
+ const X=S.flatMap(s=>[s[0],s[2]]),Y=S.flatMap(s=>[s[1],s[3]]);let x0=1e99,x1=-1e99,y0=1e99,y1=-1e99;X.forEach(v=>{x0=Math.min(x0,v);x1=Math.max(x1,v)});Y.forEach(v=>{y0=Math.min(y0,v);y1=Math.max(y1,v)});const f=Math.min(2,540/(x1-x0||1),380/(y1-y0||1)),ox=300-(x0+x1)/2*f,oy=220-(y0+y1)/2*f;x.lineWidth=4;x.lineCap="round";const pb=document.createElement("i");c.parentNode.append(pb);const col=CO.map(c=>{pb.style.color=c=="currentColor"?"inherit":c;return getComputedStyle(pb).color});pb.remove();S.forEach(s=>{x.strokeStyle=col[s[4]];x.beginPath();x.moveTo(ox+s[0]*f,oy+s[1]*f);x.lineTo(ox+s[2]*f,oy+s[3]*f);x.stroke()});say(`<span class="ok">Drawn.</span> ${T.length} words and signs became ${S.length} line${S.length==1?"":"s"}.`)}
+const setW=(L,p)=>{const old=kw;kw=[...L];L.forEach((w,i)=>$("ow"+i).value=w);$("owP").value=p??swap($("owP").value,old,kw);draw()},swap=(t,a,b)=>t.replace(/[^\s\[\]]+/g,w=>{const k=a.indexOf(w);return k<0?w:b[k]});
+$("owW").addEventListener("input",e=>{const i=+e.target.id.slice(2),v=e.target.value.trim(),old=[...kw];if(!v||/[\s\[\]]|^-?\d/.test(v)||kw.some((k,j)=>j!=i&&k==v)){const keep=kw;kw=kw.map((k,j)=>j==i?v:k);draw();kw=keep;return}kw[i]=v;$("owP").value=swap($("owP").value,old,kw);draw()});
+$("owR").addEventListener("click",draw);$("owS").addEventListener("click",()=>{$("owP").value=swap(PS,KW,kw);draw()});$("owF").addEventListener("click",()=>{$("owP").value=swap(PF,KW,kw);draw()});$("owE").addEventListener("click",()=>setW(ES));$("owZ").addEventListener("click",()=>setW(KW,P0));
+/* eager or lazy: count the work */
+btns("laB",["All at once","Only when needed"],i=>lazy(i));function lazy(z){on("laB",z);let sq=0,ch=0;const out=[];if(z){for(let n=1;out.length<3;n++){sq++;ch++;if(n*n%10==6)out.push(n*n)}}else{const L=[];for(let n=1;n<=1000;n++){sq++;L.push(n*n)}const M=L.filter(v=>{ch++;return v%10==6});out.push(...M.slice(0,3))}$("laO").textContent=`squares worked out: ${sq.toLocaleString("en-US")}\nsquares checked:    ${ch.toLocaleString("en-US")}\nresult: ${out.join(", ")}`;$("laM").innerHTML=z?`Same result with <b>${sq+ch} steps instead of 2,000</b>. After the third match, nobody asks for more.`:"First all squares, then all checks, then take three and throw the rest away."}
+PY.mount($("pyE"),{code:`def squares(n):
+    print("  working out", n * n)
+    return [n * n, lambda: squares(n + 1)]   # a value, and a promise
+
+found = []
+rest = squares(1)
+while len(found) < 3:
+    if rest[0] % 10 == 6:
+        found.append(rest[0])
+    if len(found) < 3:
+        rest = rest[1]()      # keep the promise, only now
+print(found)`,rows:13,step:true});
+const ER=[["Raise an alarm","try:\n    text = read(\"notes.txt\")\nexcept FileNotFoundError:\n    text = \"\"","<b>Exceptions,</b> as in Python and Java. The normal way stays easy to read. An alarm nobody catches stops the program, so it can't be overlooked. But in Python, you can't tell from <code>read</code> itself that it may fail. Java makes you handle or announce many such errors, a missing file among them."],["Give back a result or an error","match read(\"notes.txt\") {\n    Ok(text) => use(text),\n    Err(why) => report(why),\n}","<b>A result type,</b> as in Rust. The type says openly that it can fail, and the compiler reminds you if you forget it. You write a little more."],["Give back \"nothing\"","text = read(\"notes.txt\")\n// text may be null\nprint(text.length)   // crash","<b>Null,</b> as in C and early Java. Short and quick. But nothing reminds you to check, and the crash often comes much later, somewhere else. Newer languages such as Kotlin make you say where null is allowed."]];
+btns("erB",ER.map(e=>e[0]),i=>fail(i));function fail(i){on("erB",i);$("erC").textContent=ER[i][1];$("erM").innerHTML=ER[i][2]}
+/* text macros, really expanded and calculated */
+const MA=[["DOUBLE(3)",6,a=>a("3")],["DOUBLE(3) * 2",12,a=>a("3")+" * 2"],["10 - DOUBLE(3)",4,a=>"10 - "+a("3")]],MR=[["x + x",x=>`${x} + ${x}`],["(x + x)",x=>`(${x} + ${x})`]];let ma=1,mr=0;
+function calc(s){const t=s.match(/\d+|[-+*()]/g);let i=0;const at=()=>{if(t[i]=="("){i++;const v=ad();i++;return v}return +t[i++]},mu=()=>{let v=at();while(t[i]=="*"){i++;v*=at()}return v},ad=()=>{let v=mu();while(t[i]=="+"||t[i]=="-"){v=t[i++]=="+"?v+mu():v-mu()}return v};return ad()}
+function macro(){on("maB",ma);on("maR",mr);const s=MA[ma][2](MR[mr][1]),v=calc(s);$("maO").textContent=`you write:  ${MA[ma][0]}\nit becomes: ${s}\nresult:     ${v}`;$("maM").innerHTML=v==MA[ma][1]?'<span class="ok">As you meant it.</span>'+(mr?" The brackets hold it together.":""):`<span class="no">You wanted ${MA[ma][1]}.</span> The text was replaced correctly, but the sign next to it grabbed only one part.`}
+btns("maB",MA.map(m=>m[0]),i=>{ma=i;macro()});btns("maR",MR.map(m=>m[0]),i=>{mr=i;macro()});
+const MI=[["The order decides","class Amphibious(Car, Boat):\n    pass\n\nAmphibious().start()\n# the car's way, because\n# Car is named first","<b>Python</b> searches the parents in a fixed order. Short, but if you swap two names, the program does something else."],["You have to say it","impl Amphibious {\n  fn start(&self) {\n    Car::start(self);\n    Boat::start(self);\n  }\n}","<b>Rust</b> has no parents, only shared abilities. If two of them use the same name, you must say which one you mean. More writing, no surprise."],["Only one parent","class Amphibious extends Car\n    implements Floats {\n  // write the rest yourself\n}","<b>Java</b> allows one parent class only, plus any number of promises about what a thing can do. The question hardly comes up."]];
+btns("miB",MI.map(m=>m[0]),i=>mix(i));function mix(i){on("miB",i);$("miC").textContent=MI[i][1];$("miM").innerHTML=MI[i][2]}
+const PE=[["Message 1","Segmentation fault","<b>A program written in C.</b> Something touched memory that isn't its own. Where, and why? You're on your own."],["Message 2","  File \"shop.py\", line 3\n    print(totl)\nNameError: name 'totl' is not\ndefined. Did you mean: 'total'?","<b>Newer versions of Python.</b> It says where, what, and even guesses what you meant."],["Message 3","error[E0382]: borrow of moved\nvalue: `name`\n 3 | let other = name;\n   |             ---- value moved here\n 4 | println!(\"{name}\");\n   |            ^^^^ value borrowed here\nhelp: consider cloning the value","<b>Rust.</b> The words are hard, but it points to both places and suggests a repair. Its makers treat a confusing message as a mistake in the compiler."]];
+btns("peB",PE.map(p=>p[0]),i=>peo(i));function peo(i){on("peB",i);$("peO").textContent=PE[i][1];$("peM").innerHTML=PE[i][2]}
+const LO=[["United States","1,234,567.89","12/3/2026"],["Germany","1.234.567,89","3.12.2026"],["India","12,34,567.89","3/12/2026"]];btns("loB",LO.map(l=>l[0]),i=>loc(i));function loc(i){on("loB",i);$("loM").innerHTML=`The same number: <b>${LO[i][1]}</b><br>December 3, 2026: <b>${LO[i][2]}</b><br>${["Read this date in India, and it's March 12.","A program that expects a point reads this number as 1.234, or gives up.","The digits are grouped in twos after the first three. Read this date in the US, and it's March 12."][i]}`}
+SITE.boot(()=>{rules();goal(0);setW(KW,P0);lazy(0);fail(0);macro();mix(0);peo(0);loc(0)});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>draw());
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

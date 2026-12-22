@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virtual and augmented reality</title>
+<meta name="claude:search" content="Part of a beginner computer science course: an optional lesson. Look at a scene with two eyes, lean to the side, add a delay and watch the world slip, and find out how a phone puts a cup on a real table.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;padding:4px 0;line-height:1.35}.sw input{width:22px;height:22px;flex:none}
+.lab{display:block;font-weight:600;margin:14px 0 6px}
+.eyes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.eyes p{margin:0 0 4px;font-weight:600}.vw{display:block;width:100%;height:auto;border:1.5px solid var(--edge);border-radius:8px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="optional">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Virtual and augmented reality</h1>
+<p>You put on a headset and stand on a cliff. Your knees go weak, although you know it's a living room. Two small screens and some quick math have fooled your brain. This lesson takes the trick apart.</p>
+<p>It's optional. No other lesson depends on it. It builds on <a href="graphics.html">Computer graphics</a>.</p>
+<div class="lvs"><a href="#kinds">Beginner</a><a href="#head">Intermediate</a><a href="#less">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 10px">Again and again, about 90 times a second</p><p style="margin:0 0 6px"><b>1.</b> Where is the head, and where does it look?</p><p style="margin:0 0 6px"><b>2.</b> Draw the world from there, once for each eye.</p><p style="margin:0"><b>3.</b> Show it before the head has moved on.</p></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#kinds">Three kinds</a><a href="#eyes">Two eyes, two pictures</a><a href="#head">Where's your head?</a><a href="#late">Too late</a><a href="#less">Draw less</a><a href="#place">A cup on your table</a><a href="#body">When you feel sick</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="kinds"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Another world, or this one with extras?</h2>
+<div class="two">
+<div>
+<p>In <a class="term" href="#words" data-g="vr">virtual reality</a> (VR), you see only the made-up world. In <a class="term" href="#words" data-g="ar">augmented reality</a> (AR), you see the real one with something added. In <a class="term" href="#words" data-g="mr">mixed reality</a> (MR), the added things also react to the real room: a ball rolls off your real table. What's this?</p>
+<p id="kiQ" style="font-weight:600"></p>
+<div class="row" role="group" aria-label="Your answer" id="kiB"></div>
+</div>
+<div class="panel"><p class="msg" id="kiM" aria-live="polite" style="margin:0"></p><button type="button" id="kiN" style="margin-top:12px">Next example</button></div>
+</div>
+<p style="margin-top:16px">The borders are blurry, and companies use the words as they like. One more pair is worth knowing. <a class="term" href="#words" data-g="imm">Immersion</a> is what the device does: how much it surrounds your senses. <a class="term" href="#words" data-g="pres">Presence</a> is what you feel: "I'm really here." Good immersion helps, but it's no guarantee.</p>
+</div></section>
+
+<section class="band" id="eyes"><div class="in">
+<h2>Two eyes, two pictures</h2>
+<p>Hold up a finger and close one eye, then the other. The finger jumps. Your eyes are about 6 centimeters apart, so each sees something slightly different. Your brain turns this difference into depth. A headset shows each eye its own picture.</p>
+<div class="two">
+<div>
+<div class="ctl"><label>Distance of the ball: <span id="eyV"></span><input type="range" id="eyR" min="0" max="20" value="4"></label></div>
+<label class="sw"><input type="checkbox" id="eyC" checked> A picture of its own for each eye</label>
+<p class="msg" id="eyM" aria-live="polite" style="margin-top:8px"></p>
+</div>
+<div class="panel eyes"><div><p>Left eye</p><canvas class="vw" id="eyL" width="300" height="300" role="img" aria-label="What the left eye sees"></canvas></div><div><p>Right eye</p><canvas class="vw" id="eyX" width="300" height="300" role="img" aria-label="What the right eye sees"></canvas></div></div>
+</div>
+<p style="margin-top:16px"><b>The math:</b> the shift between the two pictures is eye distance ÷ distance of the thing, times a fixed number. It's the same division that makes <a href="graphics.html#persp">far things look small</a>. Twice as far means half the shift. So the farther away a thing is, the more your brain relies on other hints, such as size and shadows.</p>
+</div></section>
+
+<section class="band pale" id="head"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Where's your head?</h2>
+<div class="two">
+<div>
+<p>Turning is easy to measure. A tiny sensor does it, as in every phone. Leaning and walking are harder. Try both kinds of headset.</p>
+<p class="lab" id="heL">The headset measures</p><div class="row" role="group" aria-labelledby="heL" id="heB"></div>
+<div class="ctl"><label>Lean to the side: <span id="heV"></span><input type="range" id="heX" min="-40" max="40" value="0"></label><label>Turn your head: <span id="heW"></span><input type="range" id="heT" min="-20" max="20" value="0"></label></div>
+<p class="msg" id="heM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><canvas class="vw" id="heC" width="480" height="320" role="img" aria-label="A cup close by, in front of a window far away"></canvas></div>
+</div>
+<p style="margin-top:16px">Turning has three directions: nod, shake, tilt. Moving has three more: sideways, up and down, forward and back. Together they're called <a class="term" href="#words" data-g="dof">six degrees of freedom</a>. There are two ways to measure where you are. Cameras in the room can watch the headset, which is called <b>outside in</b>. Or cameras on the headset watch the room, which is called <b>inside out</b>. The second way needs no setup, so many headsets for the home use it. A 360-degree film can only react to turning, because the camera stood in one place.</p>
+</div></section>
+
+<section class="band" id="late"><div class="in">
+<h2>Too late by the blink of an eye</h2>
+<p>You turn your head. The device has to notice that, draw the picture and show it. Until then, you've already moved on, and the world lags behind.</p>
+<div class="two">
+<div>
+<div class="ctl"><label>You turn your head at <span id="laV"></span><input type="range" id="laS" min="20" max="300" step="10" value="100"></label><label>Delay: <span id="laW"></span><input type="range" id="laD" min="5" max="150" step="5" value="50"></label></div>
+<label class="sw"><input type="checkbox" id="laC"> Shift the finished picture at the last moment</label>
+<p class="msg" id="laM" aria-live="polite" style="margin-top:8px"></p>
+</div>
+<div class="panel"><canvas class="vw" id="laP" width="480" height="300" role="img"></canvas></div>
+</div>
+<p style="margin-top:16px"><b>The math:</b> error = speed × delay. The time from your movement to the light of the screen is called <a class="term" href="#words" data-g="mtp">motion to photon</a>. A common goal is 20 milliseconds or less. The last-moment trick is called reprojection. While the picture was drawn, your head has turned a little further. So the device measures again and pushes the finished picture to the right place. That works well for turning, and less well for walking, because then near things must move more than far ones.</p>
+<table style="margin-top:16px"><thead><tr><th>Pictures per second</th><th>Time for each, both eyes</th></tr></thead><tbody id="laT"></tbody></table>
+</div></section>
+
+<section class="band pale" id="less"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Draw only what you can see</h2>
+<div class="two">
+<div>
+<p>Your eye is sharp only in the middle. That's an area about as large as your thumbnail at arm's length. If the headset follows your eyes, it can draw that spot sharply and the rest roughly. That's called <a class="term" href="#words" data-g="fov">foveated rendering</a>.</p>
+<div class="ctl"><label>Share of the picture drawn sharply: <span id="leV"></span><input type="range" id="leR" min="5" max="100" step="5" value="15"></label></div>
+</div>
+<div class="panel"><p class="msg" id="leM" aria-live="polite" style="margin:0"></p></div>
+</div>
+<p style="margin-top:16px">Two more tricks. Things that are far away get a simpler shape with fewer triangles, called level of detail. And whatever is behind you isn't drawn at all. The best work is the work you don't do.</p>
+</div></section>
+
+<section class="band" id="place"><div class="in">
+<h2>How a phone puts a cup on your table</h2>
+<div class="two">
+<div>
+<p>One camera picture doesn't tell how far something is. But when you move, near things shift more than far ones. The phone finds hundreds of striking points, follows them, and calculates. Take a step to the side.</p>
+<div class="ctl"><label>Your step: <span id="plV"></span><input type="range" id="plR" min="5" max="100" step="5" value="10"></label><label>The corner of the table is really <span id="plW"></span> away<input type="range" id="plZ" min="1" max="8" step="0.5" value="2"></label></div>
+<p class="msg" id="plM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="plS" viewBox="0 0 400 300" role="img"></svg></div>
+</div>
+<p style="margin-top:16px"><b>The math:</b> in the triangle, distance = step ÷ tan(angle). A small step makes a narrow triangle, and then a tiny mistake in the angle ruins the result. So apps ask you to move the phone around first. Building a map while finding your own place in it is called <a class="term" href="#words" data-g="slam">SLAM</a>. Robot vacuums do it too. When many points lie in one plane, the phone concludes: a table. Then it draws the cup so that it stays put, however you move.</p>
+<h3 style="margin-top:26px">The same sum in Python</h3>
+<div id="pyE"></div>
+</div></section>
+
+<section class="band pale" id="body"><div class="in">
+<h2>When eyes and balance disagree</h2>
+<div class="two">
+<div>
+<p>Your eyes say "I'm moving". Your inner ear says "I'm sitting". Many people then feel sick. How should somebody move around in your virtual world?</p>
+<div class="row" role="group" aria-label="Way to move" id="boB"></div>
+</div>
+<div class="panel"><p class="msg" id="boM" aria-live="polite" style="margin:0"></p></div>
+</div>
+<p style="margin-top:16px">People differ a lot. So good programs offer a choice, and they never move the view without you. And there's the real room. In VR you can't see the chair. Headsets let you draw a border on the floor, and show the real room when you cross it.</p>
+<table class="stack" style="margin-top:16px"><thead><tr><th>Used for</th><th>Why it's worth it</th></tr></thead><tbody>
+<tr><td>Practicing surgery or flying</td><td>Mistakes cost nothing, and rare emergencies can be repeated.</td></tr>
+<tr><td>Repair and assembly</td><td>The next step appears on the part itself, and both hands stay free.</td></tr>
+<tr><td>Looking at buildings and data</td><td>You notice that a room feels too low before it's built.</td></tr>
+<tr><td>Treating fear</td><td>Somebody afraid of heights can go up step by step, with a therapist.</td></tr>
+<tr><td>Meeting others from afar</td><td>Only positions and voices have to be sent, not the whole world. Each headset draws it by itself.</td></tr>
+</tbody></table>
+<div class="note" style="margin-top:16px"><p><b>A headset sees a lot.</b> It may record your room, your movements and where you look. In a study from 2023, a program picked one person out of more than 50,000, from 100 seconds of head and hand movements alone, in 94 of 100 cases. More on that is in <a href="privacy.html">Privacy</a>.</p></div>
+<p><b>How it links to the rest:</b> the triangles and the light are in <a href="graphics.html">Computer graphics</a>. Turning a view is done with the matrices from <a href="linear-algebra.html">Linear algebra</a>. Sensors are in <a href="robots.html">Robots</a>. Why delay matters is also a topic in <a href="games.html">Games</a>.</p>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Depth with two eyes works far beyond 20 meters.<span><a href="https://research-portal.st-andrews.ac.uk/en/publications/stereoscopic-perception-of-real-depths-at-large-distances/">Stereoscopic perception of real depths at large distances</a>, Palmisano and others, 2010.</span></li><li>The goal of 20 milliseconds.<span><a href="https://www.qualcomm.com/news/onq/2016/06/keeping-virtual-world-stable-vr">Keeping the virtual world stable in VR</a>, Qualcomm, 2016.</span></li><li>One person picked out of more than 50,000 by movement.<span><a href="https://arxiv.org/abs/2302.08927">Unique Identification of 50,000+ Virtual Reality Users from Head &amp; Hand Motion Data</a>, Nair and others, 2023.</span></li></ul>
+<div class="srckeep"><p class="src">The scenes and the size of the measuring error are invented. The eye distance is an average for adults. The study on movements: Nair and others, "Unique Identification of 50,000+ Virtual Reality Users from Head & Hand Motion Data", 2023.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"virtual-reality.html",
+gl:[
+["vr","Virtual reality (VR)","You see only a made-up world.","Being inside a film instead of in front of it.","A flight simulator in a headset"],
+["ar","Augmented reality (AR)","The real world, with something added.","Notes on a window that you look through.","Trying out a sofa with your phone"],
+["mr","Mixed reality (MR)","Added things that also react to the real room.","A cartoon mouse that hides behind your real chair.","A ball that bounces off your wall"],
+["imm","Immersion","How much a device surrounds your senses.","A cinema surrounds you more than a phone does.","Wide view, sound, hand tracking"],
+["pres","Presence","The feeling of really being there.","A good book can do it too.","You step back from a virtual cliff"],
+["dof","Degrees of freedom","The ways in which something can move or turn. A head has six.","A train has one: along the track.","3 for turning, 3 for moving"],
+["mtp","Motion to photon","The time from your movement to the changed light of the screen.","The delay between a step and its echo.","Goal: 20 milliseconds or less"],
+["fov","Foveated rendering","Drawing sharply only where the eye is looking.","A flashlight in a dark room.","Needs eye tracking"],
+["slam","SLAM","Building a map and finding your own place in it at the same time.","Exploring a strange town without a map, and drawing one.","Phones, robot vacuums"]
+],
+quiz:[
+["You hold up your phone, and a sofa that doesn't exist stands in your real living room. What is it?",["Virtual reality","Augmented reality","A 360-degree film","A photo"],1,"The real room is still there, with something added."],
+["Why does a headset show each eye a slightly different picture?",["To save power","So that one eye can rest","Because the difference tells the brain how far things are","Because the screens differ"],2,"Near things shift more between the eyes than far ones."],
+["A headset measures only turning. You lean to the side. What do you see?",["The world moves along with you, as if glued to your head","Everything is as in reality","The picture turns black","Things get bigger"],0,"It doesn't notice the leaning, so near things don't shift. That feels wrong."],
+["You turn at 200 degrees per second, and the delay is 50 milliseconds. How far off is the picture?",["1 degree","4 degrees","50 degrees","10 degrees"],3,"200 × 0.05 = 10. That's about 20 times the width of the full moon."],
+["At 90 pictures per second, how much time is there for each?",["90 milliseconds","About 11 milliseconds","1 second","About 1 millisecond"],1,"1,000 ÷ 90 is about 11.1. Both eyes must be drawn in that time."],
+["Why does foveated rendering save so much work?",["It leaves out one eye","It slows down the game","Your eye is sharp only in a small spot, so the rest may be rough","It uses fewer colors"],2,"Most of the pixels lie outside the spot you're looking at."],
+["Why does an AR app ask you to move the phone around first?",["It needs different angles to calculate distances","To warm up the camera","To check your health","To find the internet"],0,"From one spot, a near small thing and a far large thing look the same."],
+["What makes many people feel sick in VR?",["The weight of the headset","Bright colors","Too many triangles","The eyes report movement, and the sense of balance doesn't"],3,"That's why a view that moves by itself is a bad idea."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,esc}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})},on=(id,i)=>[...$(id).children].forEach((b,k)=>b.classList.toggle("on",k==i)),fmt=n=>n.toLocaleString("en-US");
+const col=v=>{const i=document.createElement("i");i.style.color=`var(${v})`;document.body.append(i);const c=getComputedStyle(i).color;i.remove();return c};
+const KI=[["You train to land a plane. You see only the cockpit on the screens in your headset.",0,"Nothing of the real room is left."],["Your phone shows an arrow lying on the real street, pointing the way.",1,"The arrow is added to the real picture. It doesn't need to know much about the street."],["A virtual cat jumps onto your real sofa and hides behind it.",2,"The cat reacts to the shape of the room. Many would call it AR as well."],["A camera app gives you dog ears.",1,"Real face, added ears."],["You walk through a museum that was destroyed long ago, with a headset on.",0,"The whole surroundings are made up."]];let ki=0;
+btns("kiB",["VR","AR","MR"],i=>{on("kiB",i);const[,a,t]=KI[ki];$("kiM").innerHTML=`<span class="${i==a?"ok":"no"}">${i==a?"Yes.":a==2&&i==1||a==1&&i==2?"Close.":"No."}</span> It's ${["VR","AR","MR"][a]}. ${t}`});function kinds(){on("kiB",-1);$("kiQ").textContent=KI[ki][0];$("kiM").textContent=`Example ${ki+1} of ${KI.length}. What do you think?`}$("kiN").addEventListener("click",()=>{ki=(ki+1)%KI.length;kinds()});
+/* stereo: x on screen = f * X / z */
+const ZE=[.3,.35,.4,.45,.5,.6,.7,.8,.9,1,1.2,1.5,2,2.5,3,4,5,7,10,15,20];
+function ball(id,off,z){const c=$(id),x=c.getContext("2d"),k=col("--ink")||"#000",f=300;x.clearRect(0,0,300,300);x.fillStyle=col("--g");x.fillRect(0,170,300,130);const at=(X,zz)=>150+f*(X-off)/zz;
+ x.strokeStyle=x.fillStyle=k;x.lineWidth=3;[[-3,20],[2.2,12],[6,20]].forEach(([X,zz])=>{const s=f/zz,p=at(X,zz);x.fillRect(p-.15*s,170-1.2*s,.3*s,1.4*s);x.beginPath();x.arc(p,170-2.4*s,1.5*s,0,7);x.fillStyle=col("--good");x.fill();x.fillStyle=k;x.stroke()});
+ const r=Math.max(3,f*.05/z),p=at(0,z);x.beginPath();x.arc(p,150,r,0,7);x.fillStyle=col("--hi");x.fill();x.stroke();x.setLineDash([5,5]);x.lineWidth=1.5;x.beginPath();x.moveTo(150,20);x.lineTo(150,280);x.stroke();x.setLineDash([])}
+function eyes(){const z=ZE[+$("eyR").value],own=$("eyC").checked,e=own?.0315:0,d=2*Math.atan(.0315/z)*180/Math.PI;$("eyV").textContent=z<1?Math.round(z*100)+" centimeters":z+" meter"+(z==1?"":"s");ball("eyL",-e,z);ball("eyX",e,z);$("eyM").innerHTML=own?`Between your eyes, the direction to the ball differs by <b>${d.toFixed(d<1?2:1)} degrees</b>. ${z<.5?"That's a lot. Your eyes have to turn inward.":z>=10?"That's next to nothing.":"The dashed line is straight ahead. The trees hardly move."}`:"Both pictures are the same. The ball looks as if painted on a wall, whatever its distance."}
+$("eyR").addEventListener("input",eyes);$("eyC").addEventListener("change",eyes);
+/* 3 or 6 degrees of freedom */
+let he=1;btns("heB",["Only turning","Turning and moving"],i=>{he=i;head()});
+function head(){on("heB",he);const l=+$("heX").value/100,t=+$("heT").value,o=he?l:0,c=$("heC"),x=c.getContext("2d"),k=col("--ink"),f=420,at=(X,z)=>240+f*Math.tan(Math.atan((X-o)/z)-t*Math.PI/180);$("heV").textContent=l?`${Math.abs(Math.round(l*100))} cm ${l<0?"left":"right"}`:"not at all";$("heW").textContent=t?`${Math.abs(t)} degrees ${t<0?"left":"right"}`:"straight ahead";x.clearRect(0,0,480,320);x.lineWidth=4;x.strokeStyle=k;
+ const a=at(-.9,5),b=at(.9,5);x.fillStyle=col("--g");x.fillRect(a,50,b-a,130);x.strokeRect(a,50,b-a,130);x.beginPath();x.moveTo((a+b)/2,50);x.lineTo((a+b)/2,180);x.stroke();const p=at(-1.6,1),q=at(1.6,1);x.fillStyle=col("--soft");x.fillRect(p,262,q-p,18);const m=at(0,.9);x.fillStyle=col("--hi");x.fillRect(m-32,190,64,72);x.strokeRect(m-32,190,64,72);x.beginPath();x.arc(m+34,224,17,-1.5,1.5);x.stroke();
+ $("heM").innerHTML=!l&&!t?"Lean to the side, and watch the cup in front of the window.":l&&!he?'<span class="no">Nothing shifts.</span> The headset doesn\'t notice that you\'re leaning. The world sticks to your head, and that feels wrong.':l?'<span class="ok">As in real life.</span> The cup shifts a lot, the window only a little. So you can look around the cup.':"Everything shifts together. Both kinds of headset can do that."}
+["heX","heT"].forEach(i=>$(i).addEventListener("input",head));
+/* delay */
+function late(){const v=+$("laS").value,d=+$("laD").value,fix=$("laC").checked,q=fix?Math.min(5,d):d,e=v*q/1000;$("laV").textContent=v+" degrees per second";$("laW").textContent=d+" milliseconds";const c=$("laP"),x=c.getContext("2d"),k=col("--ink");x.clearRect(0,0,480,300);const H=(X,real)=>{x.lineWidth=real?3:4;x.setLineDash(real?[8,6]:[]);x.strokeStyle=k;x.beginPath();x.rect(X-50,130,100,90);x.moveTo(X-62,130);x.lineTo(X,75);x.lineTo(X+62,130);if(!real){x.fillStyle=col("--hi");x.fill()}x.stroke();x.setLineDash([])};const s=Math.min(330,e*10.7);H(80+s,false);H(80,true);x.fillStyle=k;x.font="600 17px Figtree, sans-serif";x.fillText("dashed: where it should be",20,30);x.fillText("yellow: where you see it",20,56);x.beginPath();x.moveTo(20,250);x.lineTo(460,250);x.stroke();for(let i=0;i<=40;i+=10){x.fillText(i+"°",80+i*10.7-8,280)}
+ c.setAttribute("aria-label",`The house appears ${e.toFixed(1)} degrees off.`);$("laM").innerHTML=`${v} × ${(q/1000).toFixed(3)} seconds = <b>${e.toFixed(1)} degrees off</b>. ${e<1?'<span class="ok">Hardly anybody notices.</span>':e<3?"The world seems to swim a little.":'<span class="no">The world drags behind your head.</span> Many people soon feel sick.'}${fix&&d>5?" Only the last 5 milliseconds still count.":""}`}
+["laS","laD"].forEach(i=>$(i).addEventListener("input",late));$("laC").addEventListener("change",late);$("laT").innerHTML=[60,72,90,120].map(h=>`<tr><td>${h}</td><td>1,000 ÷ ${h} = ${(1000/h).toFixed(1)} milliseconds</td></tr>`).join("");
+function less(){const a=+$("leR").value/100,all=2*2000*2000*90,n=all*(a+(1-a)/16);$("leV").textContent=Math.round(a*100)+"%";$("leM").innerHTML=`Everything sharp: 2 eyes × 2,000 × 2,000 dots × 90 pictures = <b>${fmt(all/1e6)} million</b> dots a second.<br>With a rough edge, at a quarter of the width and height, that part needs only 1/16 of the dots.<br>Together: <b>${fmt(Math.round(n/1e6))} million</b>${a<1?`, or ${(all/n).toFixed(1)} times less`:". Nothing saved"}.`}
+$("leR").addEventListener("input",less);
+/* triangulation with an angle error of half a degree */
+function place(){const b=+$("plR").value/100,z=+$("plZ").value,a=Math.atan(b/z),er=.5*Math.PI/180,n=b/Math.tan(a+er),f=a>er?b/Math.tan(a-er):Infinity,m=v=>v>99?"endlessly far":v.toFixed(2)+" m";$("plV").textContent=Math.round(b*100)+" centimeters";$("plW").textContent=z+" meter"+(z==1?"":"s");
+ const S=Math.min(210/z,150),x0=130,y0=270,x1=x0+b*S*1,y1=y0-z*S,w=(x,y,t,an="start")=>`<text x="${x}" y="${y}" font-size="16" font-weight="600" fill="currentColor" text-anchor="${an}">${t}</text>`;$("plS").innerHTML=`<path d="M${x0} ${y0}V${y1}" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/><path d="M${x1} ${y0}L${x0} ${y1}" stroke="var(--blue)" stroke-width="3"/><path d="M${x0} ${y0}H${x1}" stroke="currentColor" stroke-width="5"/><circle cx="${x0}" cy="${y1}" r="8" fill="var(--hi)" stroke="currentColor" stroke-width="2"/><circle cx="${x0}" cy="${y0}" r="7" fill="currentColor"/><circle cx="${x1}" cy="${y0}" r="7" fill="var(--blue)"/>`+w(x0+16,y1+4,"corner of the table")+w(x0-14,(y0+y1)/2+5,`${z} m`,"end")+w(x0-14,y0+5,"first","end")+w(x1+14,y0+5,"after your step");$("plS").setAttribute("aria-label",`A triangle: ${Math.round(b*100)} centimeters wide and ${z} meters high.`);const g=Math.abs(f-n);
+ $("plM").innerHTML=`The direction changes by <b>${(a*180/Math.PI).toFixed(1)} degrees</b>. If the phone is off by half a degree, it gets something between <b>${m(n)}</b> and <b>${m(f)}</b>. ${g<z*.1?'<span class="ok">Good enough.</span>':g<z*.4?"The cup would wobble.":'<span class="no">Useless.</span> Take a bigger step.'}`}
+["plR","plZ"].forEach(i=>$(i).addEventListener("input",place));
+const BD=[["Jump from place to place","<b>Teleporting.</b> You point, and you're there. There's no movement to see, so few people feel sick. But it breaks the feeling of walking."],["Glide with a stick","<b>Smooth movement.</b> Natural for people who play a lot, and hard on many others. Narrowing the view while moving helps."],["Really walk","<b>The best for your senses,</b> because eyes and balance agree. But your living room ends after a few steps."],["Sit in a cockpit","<b>A fixed frame around you</b> helps many people. The outside may move, while the seat stays still."]];
+btns("boB",BD.map(b=>b[0]),i=>body(i));function body(i){on("boB",i);$("boM").innerHTML=BD[i][1]}
+PY.mount($("pyE"),{code:`import math
+
+def distance(step, angle):
+    return step / math.tan(math.radians(angle))
+
+true = 2.0
+for step in [0.05, 0.1, 0.5, 1.0]:
+    angle = math.degrees(math.atan(step / true))
+    wrong = angle + 0.5          # half a degree off
+    print("step", step, "m, angle", round(angle, 1),
+          "-> measured", round(distance(step, wrong), 2), "m")`,rows:12,step:true});
+SITE.boot(()=>{kinds();eyes();head();late();less();place();body(0)});matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{eyes();head();late()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

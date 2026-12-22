@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programs that reason</title>
+<meta name="claude:search" content="Part of a beginner computer science course: an optional lesson on logic. Test whether a conclusion really follows, prove something by contradiction, and write rules in a small Prolog that runs on the page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.lab{display:block;font-weight:600;margin:14px 0 6px}
+.pg{display:grid;gap:6px;grid-template-columns:auto repeat(4,minmax(0,1fr));align-items:center;font-weight:600;font-size:15px}.pg button{padding:0;min-height:44px;font-size:18px}
+.plg textarea{width:100%;box-sizing:border-box;font:15px/1.6 var(--mono);padding:12px;border:1.5px solid var(--edge);border-radius:8px;background:var(--bg);color:inherit;resize:vertical}.plg input{width:100%;box-sizing:border-box;font:16px var(--mono);padding:10px 12px;min-height:44px;border:1.5px solid var(--edge);border-radius:8px;background:var(--bg);color:inherit}
+.out{font:15px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.cl{margin:0;padding-left:1.6em}.cl li{padding:4px 0}.hit{font-weight:700}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="optional">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Programs that reason</h1>
+<p>A calculator works with numbers. A program can also work with statements: if this is true, and that is true, then what else must be true? No guessing, no "probably". This lesson shows how a machine does it with nothing but comparing and crossing out.</p>
+<p>It's optional. No other lesson depends on it. It builds on <a href="proof.html#ifthen">If this, then that</a> and on the rules in <a href="plan-and-play.html#know">Computers that plan and play</a>.</p>
+<div class="lvs"><a href="#follows">Beginner</a><a href="#refute">Intermediate</a><a href="#back">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 10px">You know</p><p style="margin:0 0 6px">Ann is a parent of Ben.</p><p style="margin:0 0 14px">Ben is a parent of Mia.</p><p style="font-weight:600;margin:0 0 6px">The rule</p><p style="margin:0 0 14px">A parent of a parent is a grandparent.</p><p style="margin:0"><b>So:</b> Ann is a grandparent of Mia. Nobody had to write that down.</p></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#follows">Does it follow?</a><a href="#every">All and some</a><a href="#refute">Prove it by crossing out</a><a href="#prolog">Write rules yourself</a><a href="#match">How it finds a match</a><a href="#back">Try, fail, go back</a><a href="#unknown">Not known, or not true?</a><a href="#price">What it costs</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="follows"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Does it really follow?</h2>
+<p>The rule is: <b>if it rains, the street is wet.</b> Which conclusions can you rely on? Decide first, then look.</p>
+<div class="two">
+<div>
+<div class="row" role="group" aria-label="What you see" id="foB"></div>
+<p class="big" id="foQ" style="font-weight:600;margin:14px 0 8px"></p>
+<div class="row" role="group" aria-label="Your answer"><button type="button" id="foY">Yes, always</button><button type="button" id="foN">No, not always</button></div>
+<p class="msg" id="foM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><table><thead><tr><th>Rain</th><th>Wet</th><th>Possible?</th></tr></thead><tbody id="foT"></tbody></table></div>
+</div>
+<p style="margin-top:16px">A conclusion <a class="term" href="#words" data-g="follow">follows</a> if it's true in every world that fits what you know. One single world where it fails is enough to sink it. That's all a computer has to check. It doesn't need to understand rain.</p>
+</div></section>
+
+<section class="band" id="every"><div class="in">
+<h2>"Everybody likes something" isn't "there's something everybody likes"</h2>
+<div class="two">
+<div>
+<p>Tap a square to change who likes what. Try to make the first statement true and the second one false.</p>
+<div class="panel"><div class="pg" id="evG" role="group" aria-label="Who likes what"></div></div>
+</div>
+<div class="panel" id="evM" aria-live="polite"></div>
+</div>
+<p style="margin-top:16px">Two small words do the work: <b>all</b>, written ∀, and <b>there is</b>, written ∃. Their order changes the meaning. Logic with these words is called <a class="term" href="#words" data-g="fol">first-order logic</a>. Database questions in <a href="database-theory.html">Database theory</a> use the same two words.</p>
+</div></section>
+
+<section class="band pale" id="refute"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Prove it by assuming the opposite</h2>
+<p>How can a machine prove something without trying every world? With one single trick, called <a class="term" href="#words" data-g="reso">resolution</a>. Write everything as "this or that". Then assume the opposite of what you want to prove. If that leads to a contradiction, you've proved it.</p>
+<div class="two">
+<div>
+<p class="lab" id="rsL" style="margin-top:0">Prove that the light is on</p>
+<div class="row" role="group" aria-labelledby="rsL"><button type="button" class="primary" id="rsN">Next step</button><button type="button" id="rsR">Start again</button></div>
+<p class="msg" id="rsM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><ol class="cl" id="rsS"></ol></div>
+</div>
+<p style="margin-top:16px"><b>The trick:</b> from "A or B" and "not A or C" you get "B or C". A is either true or false. If it's false, B must hold. If it's true, C must hold. So A can be crossed out. John Alan Robinson showed in 1965 that for logic with ∀ and ∃ too, this one step, together with the matching below, is enough to reach a contradiction whenever there is one.</p>
+</div></section>
+
+<section class="band" id="prolog"><div class="in">
+<h2>A language made of facts and rules</h2>
+<p>In <a class="term" href="#words" data-g="prolog">Prolog</a>, you don't write steps. You write what's true, and then ask. <code>:-</code> means "if", a comma means "and". Names with a capital letter are open: Prolog finds out what fits.</p>
+<div class="two plg">
+<div><label class="lab" for="plP" style="margin-top:0">What's true</label><textarea id="plP" rows="13" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="row" style="margin-top:8px"><button type="button" id="plB">Put the example back</button></div></div>
+<div><label class="lab" for="plQ" style="margin-top:0">Your question</label><input id="plQ" spellcheck="false" autocapitalize="off" autocomplete="off">
+<div class="row" style="margin-top:8px"><button type="button" class="primary" id="plG">Ask</button></div>
+<p class="lab" id="plL">Or try one of these</p><div class="row" role="group" aria-labelledby="plL" id="plT"></div>
+<div class="panel" style="margin-top:12px"><p class="out" id="plO" aria-live="polite"></p></div></div>
+</div>
+<p style="margin-top:16px">Look at <code>grandparent(ann, X)</code> and <code>grandparent(X, mia)</code>. One rule answers both, in either direction. An ordinary function goes one way only: from input to output.</p>
+<p>This is a small Prolog made for this page. It knows facts, rules, lists, simple sums, <code>=</code>, <code>\=</code>, <code>\+</code> (not) and <code>!</code>. A free full version is called SWI-Prolog.</p>
+</div></section>
+
+<section class="band pale" id="match"><div class="in">
+<h2>How two patterns are made equal</h2>
+<p>Prolog has one basic step: take two patterns, and find out what the open names must be so that both become the same. That's <a class="term" href="#words" data-g="unify">unification</a>.</p>
+<div class="row" role="group" aria-label="Pairs to match" id="unB"></div>
+<div class="panel" style="margin-top:14px"><p class="out" id="unS" aria-live="polite"></p></div>
+<p style="margin-top:16px">It isn't the <code>=</code> of Python, which puts a value into a box. Here, both sides can have gaps, and each fills the gaps of the other. The type detective in <a href="types-compilers-memory.html#types">Types, compilers and memory</a> works the same way.</p>
+</div></section>
+
+<section class="band" id="back"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Try, fail, go back</h2>
+<div class="two">
+<div>
+<p>If several facts fit, Prolog takes the first. If that leads nowhere, it returns to the last choice and takes the next one. That's <a class="term" href="#words" data-g="backt">backtracking</a>. Follow the question <code>grandparent(ann, X)</code>.</p>
+<div class="row"><button type="button" class="primary" id="btN">Next step</button><button type="button" id="btA">Show all</button><button type="button" id="btR">Start again</button></div>
+</div>
+<div class="panel"><p class="out" id="btS" aria-live="polite"></p></div>
+</div>
+<p style="margin-top:16px">So the order of the rules matters after all. Put the rule that calls itself first, and Prolog may run in circles forever. That's where the pure idea "just say what's true" meets a real machine. The sign <code>!</code>, called a cut, tells Prolog: don't go back past this point. It saves work, and it can also throw away right answers.</p>
+</div></section>
+
+<section class="band pale" id="unknown"><div class="in">
+<h2>Not known, or not true?</h2>
+<div class="two">
+<div>
+<p>The timetable lists flights from Austin to Dallas and from Dallas to Oslo. Is there a direct flight from Austin to Oslo?</p>
+<div class="row" role="group" aria-label="How to read the timetable" id="cwB"></div>
+<p class="msg" id="cwM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><p style="margin:0 0 8px"><b>And what if something new is learned?</b></p><div class="row" role="group" aria-label="What we know about Pip" id="nmB"></div><p class="msg" id="nmM" aria-live="polite" style="margin:12px 0 0"></p></div>
+</div>
+<p style="margin-top:16px">In strict logic, new facts can never take a conclusion back. In everyday life they do so all the time. Rules with exceptions are called <a class="term" href="#words" data-g="nonmono">default reasoning</a>. Medical databases and the web of facts usually assume an open world, because nobody has written everything down.</p>
+</div></section>
+
+<section class="band" id="price"><div class="in">
+<h2>What does certainty cost?</h2>
+<div class="two">
+<div>
+<p>With statements that are only true or false, a machine can always find the answer: try all worlds. But each new statement doubles their number.</p>
+<div class="ctl"><label>Number of statements: <span id="prV"></span><input type="range" id="prR" min="1" max="100" value="10"></label></div>
+</div>
+<div class="panel"><p class="msg" id="prM" aria-live="polite" style="margin:0"></p></div>
+</div>
+<p style="margin-top:16px">Today's programs for this, called <a class="term" href="#words" data-g="sat">SAT solvers</a>, are clever enough to skip nearly all worlds in many practical cases, even with a great many statements. They help to check chips and to find versions of programs that fit together. But for the worst cases, nobody knows a fast way, and <a href="hard-problems.html">probably there is none</a>. With ∀ and ∃ it gets harder still. A proof will be found if there is one. If there's none, the search may never end, and no program can always warn you. That goes back to Church and Turing in 1936.</p>
+<h3 style="margin-top:26px">The same idea in Python</h3>
+<p>Try all worlds, and look for one that sinks the conclusion.</p>
+<div id="pyE"></div>
+<div class="note" style="margin-top:16px"><p><b>Logic is only as good as what you feed it.</b> From wrong facts it draws wrong conclusions, without a mistake in the reasoning. And it can't deal with "probably". That's the subject of <a href="deciding-with-doubt.html">Deciding when you can't be sure</a>.</p></div>
+<p><b>How it links to the rest:</b> "and", "or" and "not" are the gates from <a href="binary-and-logic.html">Binary and logic</a>. Checking that programs are right is in <a href="proving.html">Proving</a>. Saying what you want and not how is also the idea of <a href="14-databases.html">SQL</a>.</p>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Resolution alone is enough to find a contradiction whenever there is one.<span><a href="http://web.stanford.edu/class/linguist289/robinson65.pdf">A Machine-Oriented Logic Based on the Resolution Principle</a>, J. A. Robinson, 1965.</span></li><li>SAT solvers are used to check hardware and software, and for software dependencies.<span><a href="https://cs.rochester.edu/~schubert/444/lecture-notes/sat-solving-fichte-et-al23.pdf">The Silent (R)evolution of SAT</a>, Fichte and others, Communications of the ACM, 2023.</span></li></ul>
+<div class="srckeep"><p class="src">The people, flights and rules in the demos are invented. Resolution: J. A. Robinson, "A Machine-Oriented Logic Based on the Resolution Principle", 1965. A free full Prolog: <a href="https://www.swi-prolog.org/">SWI-Prolog</a>.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"programs-that-reason.html",
+gl:[
+["follow","Follows","True in every world that fits what you know.","If all keys are in the bowl, and this is a key, then it's in the bowl.","It rains, so the street is wet"],
+["fol","First-order logic","Logic about things and how they're related, with \"all\" and \"there is\".","\"Every child has a mother\" instead of one sentence per child.","∀x ∃y likes(x, y)"],
+["reso","Resolution","From \"A or B\" and \"not A or C\" follows \"B or C\". Repeated until nothing is left.","Two witnesses disagree about one point. Cross it out, and see what remains.","How many proving programs work"],
+["prolog","Prolog","A programming language made of facts, rules and questions.","You tell a detective what you know, and then ask.","grandparent(ann, X)"],
+["unify","Unification","Finding out what must go into the gaps so that two patterns become equal.","Two torn copies of a form, each with other holes. Together they're complete.","f(X, b) and f(a, Y): X = a, Y = b"],
+["backt","Backtracking","Going back to the last choice when a way leads nowhere.","In a maze, you return to the last fork.","Prolog, and solving a sudoku"],
+["nonmono","Default reasoning","Conclusions that hold until you learn about an exception.","Shops are open on Monday, unless it's a holiday.","Birds fly. Pip is a penguin."],
+["sat","SAT solver","A program that looks for a way to make a set of yes-or-no statements all true.","Seating guests so that every wish is met, or finding out that it can't be done.","Used to check chips"]
+],
+quiz:[
+["If it rains, the street is wet. The street is wet. What follows?",["It rains","It rained yesterday","Nothing certain about rain","It doesn't rain"],2,"Somebody may have washed a car. A world with a wet street and no rain fits the rule."],
+["If it rains, the street is wet. The street is dry. What follows?",["It isn't raining","It's raining","Nothing at all","It will rain soon"],0,"If it rained, the street would be wet. It isn't, so there's no rain."],
+["Everybody likes some food. Must there be one food that everybody likes?",["Yes, always","Yes, if there are more people than foods","Only in Prolog","No, each may like a different one"],3,"The order of \"all\" and \"there is\" changes the meaning."],
+["How does resolution prove a statement?",["It asks an expert","It assumes the opposite and finds a contradiction","It tries it a thousand times","It counts the words"],1,"If the opposite is impossible, the statement must be true."],
+["In Prolog, what does X in grandparent(ann, X) mean?",["The letter x","An error","An open place that Prolog fills with what fits","The number ten"],2,"A name with a capital letter is open."],
+["What must X and Y be so that f(X, b) and f(a, Y) are equal?",["X = a and Y = b","X = b and Y = a","It isn't possible","X = Y"],0,"Compare place by place: X with a, and b with Y."],
+["A Prolog program lists no flight from Austin to Oslo. What does \\+ flight(austin, oslo) answer?",["false, because it's unknown","true, because what it can't prove counts as false","It never ends","It asks the airline"],1,"Prolog assumes that everything true is written down or follows from that. This is called the closed-world assumption."],
+["You have 20 yes-or-no statements. How many worlds are there?",["20","40","400","About a million"],3,"2 multiplied by itself 20 times is 1,048,576."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,esc}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})},on=(id,i)=>[...$(id).children].forEach((b,k)=>b.classList.toggle("on",k==i));
+/* a small Prolog. Terms: {v:id,n:name,r:bound} open, {f:name,a:[...]} structure or atom, numbers */
+const PL=(()=>{
+ let vid=0,trail=[],steps=0,cutTo=null,cb=0;const V=n=>({v:++vid,n,r:null}),A=(f,...a)=>({f,a}),D=t=>{while(t.v&&t.r!==null)t=t.r;return t};
+ const TK=/\s+|%[^\n]*|([A-Z_][A-Za-z0-9_]*)|(\d+(?:\.\d+)?)|([a-z][A-Za-z0-9_]*)|('[^'\n]*')|(:-|\?-|\\\+|\\=|=:=|=\\=|=<|>=|[-+*\/=<>!,.()|[\]])/gy;
+ const OPS={"=":700,"\\=":700,"is":700,"<":700,">":700,"=<":700,">=":700,"=:=":700,"=\\=":700,"+":500,"-":500,"*":400,"/":400};
+ function lex(s){const o=[];TK.lastIndex=0;while(TK.lastIndex<s.length){const at=TK.lastIndex,m=TK.exec(s);if(!m)throw Error(`I can't read this sign: ${s[at]}  (line ${s.slice(0,at).split("\n").length})`);const line=s.slice(0,at).split("\n").length;if(m[1])o.push({k:"v",x:m[1],line});else if(m[2])o.push({k:"n",x:+m[2],line});else if(m[3])o.push({k:"a",x:m[3],line});else if(m[4])o.push({k:"a",x:m[4].slice(1,-1),line});else if(m[5])o.push({k:"p",x:m[5],line})}return o}
+ function parser(s){const T=lex(s);let i=0,vars;const pk=()=>T[i]||{k:"end",x:"the end",line:T.length?T[T.length-1].line:1},is=x=>pk().k=="p"&&pk().x==x,bad=w=>{const t=pk();throw Error(t.k=="end"?`Something is missing at the end. ${w}`:`Line ${t.line}: I didn't expect "${t.x}". ${w}`)},eat=(x,w)=>{if(!is(x))bad(w||`I expected "${x}".`);i++};
+  const args=()=>{const L=[expr()];while(is(",")){i++;L.push(expr())}return L};
+  function prim(){const t=pk();if(t.k=="n"){i++;return t.x}if(t.k=="v"){i++;if(t.x=="_")return V("_");return vars[t.x]||(vars[t.x]=V(t.x))}if(t.k=="a"){i++;if(is("(")){i++;const L=args();eat(")",'A bracket ")" is missing.');return A(t.x,...L)}return A(t.x)}
+   if(is("!")){i++;return A("!")}if(is("-")&&T[i+1]?.k=="n"){i+=2;return-T[i-1].x}if(is("\\+")){i++;return A("\\+",expr())}if(is("(")){i++;const e=conj();eat(")",'A bracket ")" is missing.');return e}
+   if(is("[")){i++;if(is("]")){i++;return A("[]")}const L=args();let tl=A("[]");if(is("|")){i++;tl=expr()}eat("]",'A bracket "]" is missing.');return L.reduceRight((r,x)=>A(".",x,r),tl)}
+   bad("Does every fact and rule end with a period?")}
+  const op=()=>{const t=pk();return(t.k=="p"||t.k=="a"&&t.x=="is")&&OPS[t.x]?t.x:null};
+  function expr(max=700){let l=prim(),o;while((o=op())&&OPS[o]<=max){i++;const p=OPS[o];l=A(o,l,expr(p-1));if(p==700)max=699}return l}
+  function conj(){let l=expr();if(is(",")){i++;return A(",",l,conj())}return l}
+  return{clause(){vars={};const h=expr();let b=null;if(is(":-")){i++;b=conj()}eat(".",'Every fact and rule ends with a period.');if(typeof h=="number"||h.v)throw Error("A fact must start with a small letter, as in parent(ann, ben).");if(OPS[h.f]||["!","\\+",",","true","fail","write"].includes(h.f))throw Error(`"${h.f}" is built in and can't be given a new meaning.`);return{h,b}},query(){vars={};if(is("?-"))i++;const g=conj();if(is("."))i++;if(i<T.length)bad("Ask one question at a time.");return{g,vars}},more:()=>i<T.length}}
+ const program=s=>{const p=parser(s),DB=[];while(p.more())DB.push(p.clause());return DB};
+ const copy=(t,m)=>{t=D(t);if(typeof t=="number")return t;if(t.v)return m.get(t)||(m.set(t,V(t.n)),m.get(t));return t.a.length?{f:t.f,a:t.a.map(x=>copy(x,m))}:t};
+ const bind=(v,t)=>{v.r=t;trail.push(v)},undo=n=>{while(trail.length>n)trail.pop().r=null};
+ function unify(a,b){a=D(a);b=D(b);if(a===b)return true;if(a.v){bind(a,b);return true}if(b.v){bind(b,a);return true}if(typeof a=="number"||typeof b=="number")return a===b;return a.f==b.f&&a.a.length==b.a.length&&a.a.every((x,i)=>unify(x,b.a[i]))}
+ function show(t,d=0){t=D(t);if(d>60)return"...";if(typeof t=="number")return String(t);if(t.v)return t.n=="_"?"_":t.n;if(t.f=="."){const L=[];let k=0;while(!t.v&&t.f=="."&&k++<60){L.push(show(t.a[0],d+1));t=D(t.a[1])}return"["+L.join(", ")+(t.f=="[]"?"":" | "+show(t,d+1))+"]"}if(!t.a.length)return/^[a-z]\w*$|^\[\]$|^!$/.test(t.f)?t.f:`'${t.f}'`;if(OPS[t.f]&&t.a.length==2){const w=x=>{const y=D(x);return OPS[y.f]&&y.a.length==2&&OPS[y.f]>=OPS[t.f]?`(${show(x,d+1)})`:show(x,d+1)};return(OPS[D(t.a[0]).f]<=OPS[t.f]?show(t.a[0],d+1):w(t.a[0]))+(OPS[t.f]<500?t.f:` ${t.f} `)+w(t.a[1])}if(t.f==",")return show(t.a[0],d+1)+", "+show(t.a[1],d+1);if(t.f=="\\+")return"\\+ "+show(t.a[0],d+1);return`${t.f}(${t.a.map(x=>show(x,d+1)).join(", ")})`}
+ function num(t){t=D(t);if(typeof t=="number")return t;if(t.v)throw Error(`I can't calculate with ${t.n} yet, because nothing is known about it.`);const[a,b]=t.a.length==2?t.a.map(num):[];const r={"+":()=>a+b,"-":()=>a-b,"*":()=>a*b,"/":()=>{if(!b)throw Error("Nothing can be divided by 0.");return a/b}}[t.f];if(!r||t.a.length!=2)throw Error(`I can't calculate with ${show(t)}.`);return r()}
+ const CMP={"<":(a,b)=>a<b,">":(a,b)=>a>b,"=<":(a,b)=>a<=b,">=":(a,b)=>a>=b,"=:=":(a,b)=>a==b,"=\\=":(a,b)=>a!=b};
+ function*run(DB,g,d,tr){if(!g){yield;return}if(++steps>30000||d>700)throw Error("LIMIT");const t=D(g.t),k=trail.length;if(typeof t=="number"||t.v)throw Error("This isn't a question that can be true or false.");const two=t.a.length==2;
+  if(t.f==","&&two){yield*run(DB,{t:t.a[0],c:g.c,n:{t:t.a[1],c:g.c,n:g.n}},d,tr);return}
+  if(t.f=="true"&&!t.a.length){yield*run(DB,g.n,d+1,tr);return}if(t.f=="fail"&&!t.a.length)return;
+  if(t.f=="!"){yield*run(DB,g.n,d+1,tr);if(cutTo===null)cutTo=g.c;return}
+  if(t.f=="="&&two){if(unify(...t.a))yield*run(DB,g.n,d+1,tr);undo(k);return}
+  if(t.f=="\\="&&two){const u=unify(...t.a);undo(k);if(!u)yield*run(DB,g.n,d+1,tr);return}
+  if(t.f=="is"&&two){if(unify(t.a[0],num(t.a[1])))yield*run(DB,g.n,d+1,tr);undo(k);return}
+  if(CMP[t.f]&&two){if(CMP[t.f](num(t.a[0]),num(t.a[1])))yield*run(DB,g.n,d+1,tr);return}
+  if(t.f=="\\+"){const id=++cb;let yes=false;for(const _ of run(DB,{t:t.a[0],c:id,n:null},d+1,null)){yes=true;break}if(cutTo===id)cutTo=null;undo(k);if(!yes)yield*run(DB,g.n,d+1,tr);return}
+  const M=DB.filter(c=>c.h.f==t.f&&c.h.a.length==t.a.length);if(!M.length)throw Error(`Nothing is written about ${t.f} with ${t.a.length} ${t.a.length==1?"entry":"entries"}.`+(DB.some(c=>c.h.f==t.f)?" The name exists, but with another number of entries.":""));
+  const id=++cb;tr?.({d:g.l||0,w:"ask",s:show(t)});for(const c of M){const m=new Map(),h=copy(c.h,m);if(unify(h,t)){tr?.({d:g.l||0,w:c.b?"rule":"fact",s:show(c.h)+(c.b?" :- "+show(c.b):""),b:show(t)});let n=g.n;if(c.b){const L=[];let b=copy(c.b,m);while(b.f==","&&b.a.length==2){L.push(b.a[0]);b=b.a[1]}L.push(b);n=L.reduceRight((r,x)=>({t:x,c:id,n:r,l:(g.l||0)+1}),g.n)}yield*run(DB,n,d+1,tr)}undo(k);if(cutTo!==null){if(cutTo===id)cutTo=null;return}}tr?.({d:g.l||0,w:"end",s:show(t)})}
+ function ask(src,q,max=20,tr){trail=[];steps=0;cutTo=null;const DB=program(src),{g,vars}=parser(q).query(),N=Object.keys(vars).filter(n=>n[0]!="_"),R=[];let more=false,err=null;try{for(const _ of run(DB,{t:g,c:0,n:null},0,tr)){if(R.length>=max){more=true;break}R.push(N.map(n=>[n,show(vars[n])]).filter(([a,b])=>a!=b));tr?.({d:0,w:"yes",s:N.map(n=>n+" = "+show(vars[n])).join(", ")||"true"})}}catch(e){if(e instanceof RangeError)e=Error("LIMIT");err=e.message}return{R,more,err}}
+ function pair(a,b){trail=[];const{vars,g}=parser(a+" = "+b).query(),ok=unify(...g.a);return{ok,V:Object.keys(vars).filter(n=>vars[n].r!==null).map(n=>[n,show(vars[n])]),both:ok?show(g.a[0]):""}}
+ return{ask,pair}})();window.PL=PL;
+/* does it follow */
+const FO=[["It rains","Then the street is wet?",(r,w)=>r,(r,w)=>w,"In the only world with rain, the street is wet."],["The street is wet","Then it rained?",(r,w)=>w,(r,w)=>r,"There's a world with a wet street and no rain. Perhaps somebody washed a car. This is the most common mistake of all."],["The street is dry","Then it isn't raining?",(r,w)=>!w,(r,w)=>!r,"If it rained, the street would be wet. The only world left has no rain."],["It isn't raining","Then the street is dry?",(r,w)=>!r,(r,w)=>!w,"The rule says nothing about days without rain. The street may still be wet."]];let fo=1,fa=null;
+function follows(){on("foB",fo);const[s,q,kn,co,t]=FO[fo];$("foQ").textContent=`You see: ${s.toLowerCase()}. ${q}`;const W=[[1,1],[1,0],[0,1],[0,0]],ok=W.every(([r,w])=>r&&!w||!kn(r,w)||co(r,w));$("foT").innerHTML=W.map(([r,w])=>{const no=r&&!w,out=!no&&!kn(r,w),c=!no&&!out&&!co(r,w);return`<tr${c&&fa!==null?' class="hit"':""}><td>${r?"yes":"no"}</td><td>${w?"yes":"no"}</td><td>${no?"✗ breaks the rule":fa===null?"?":out?"✗ not what you see":c?"✓ possible, and it sinks the conclusion":"✓ possible"}</td></tr>`}).join("");$("foM").innerHTML=fa===null?"What do you think?":`<span class="${fa==ok?"ok":"no"}">${fa==ok?"Right.":"Not quite."}</span> ${ok?"It follows.":"It doesn't follow."} ${t}`}
+btns("foB",FO.map(f=>f[0]),i=>{fo=i;fa=null;follows()});$("foY").addEventListener("click",()=>{fa=true;follows()});$("foN").addEventListener("click",()=>{fa=false;follows()});
+/* all and there is */
+const PP=["Ana","Bo","Cy"],FF=["Soup","Rice","Pie","Figs"],LK=[[1,0,1,0],[0,1,1,0],[0,0,1,1]];
+function every(f){$("evG").innerHTML="<span></span>"+FF.map(x=>`<span style="text-align:center">${x}</span>`).join("")+PP.map((p,i)=>`<span>${p}</span>`+FF.map((x,j)=>`<button type="button" data-i="${i}" data-j="${j}" class="${LK[i][j]?"on":""}" aria-pressed="${!!LK[i][j]}" aria-label="${p} likes ${x.toLowerCase()}">${LK[i][j]?"✓":"–"}</button>`).join("")).join("");const a=LK.every(r=>r.some(x=>x)),k=FF.findIndex((_,j)=>LK.every(r=>r[j])),n=LK.findIndex(r=>!r.some(x=>x)),w=v=>v?'<span class="ok">true</span>':'<span class="no">false</span>';$("evM").innerHTML=`<p style="margin:0 0 4px"><b>Everybody likes something:</b> ${w(a)}</p><p class="muted" style="margin:0 0 12px">∀ person ∃ food: likes(person, food).${a?"":` ${PP[n]} likes nothing.`}</p><p style="margin:0 0 4px"><b>There's something that everybody likes:</b> ${w(k>=0)}</p><p class="muted" style="margin:0 0 12px">∃ food ∀ person: likes(person, food).${k>=0?` It's ${FF[k].toLowerCase()}.`:""}</p><p style="margin:0">${a&&k<0?'<span class="ok">You did it.</span> Each person has a favorite, but no food suits all.':k>=0?"If the second is true, the first must be true as well. The other way round, it isn't so.":"Now neither is true."}</p>`;if(f)$("evG").querySelector(`[data-i="${f[0]}"][data-j="${f[1]}"]`).focus({preventScroll:true})}
+$("evG").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i,j=+b.dataset.j;LK[i][j]^=1;every([i,j])});
+/* resolution */
+const RS=[["not door or alarm","If the door is open, the alarm is on."],["not alarm or light","If the alarm is on, the light is on."],["door","The door is open."],["not light","The opposite of what we want to prove."],["alarm","From 1 and 3: \"door\" is crossed out."],["light","From 2 and 5: \"alarm\" is crossed out."],["nothing left","From 4 and 6: \"light\" and \"not light\" can't both be true."]],RM=["Three things we know, all written with \"or\". \"If A then B\" is the same as \"not A or B\".","Now the bold step: assume that the light is off.","Line 1 says: not door, or alarm. Line 3 says: door. So the alarm must be on.","Line 2 says: not alarm, or light. The alarm is on, so the light is on.",'<span class="ok">A contradiction.</span> So the assumption was wrong, and the light is on. Proved, and no world was tried.'];let rs=0;
+function reso(){$("rsS").innerHTML=RS.slice(0,3+rs).map(([a,b],i)=>`<li><b>${a}</b><br><span class="muted">${b}</span></li>`).join("");$("rsM").innerHTML=RM[rs];$("rsN").disabled=rs==4}
+$("rsN").addEventListener("click",()=>{if(rs<4)rs++;reso()});$("rsR").addEventListener("click",()=>{rs=0;reso()});
+/* the Prolog playground */
+const EX=`parent(ann, ben).
+parent(ann, cleo).
+parent(ben, mia).
+parent(cleo, tom).
+parent(mia, zoe).
+
+grandparent(X, Z) :-
+    parent(X, Y), parent(Y, Z).
+
+ancestor(X, Y) :- parent(X, Y).
+ancestor(X, Z) :-
+    parent(X, Y), ancestor(Y, Z).`,QS=["grandparent(ann, X)","grandparent(X, mia)","parent(ben, tom)","ancestor(X, zoe)","ancestor(ann, X), \\+ parent(ann, X)","parent(P, A), parent(P, B), A \\= B"];
+function ask(){const q=$("plQ").value;let t;if(!q.trim())t="Type a question first.";else try{const r=PL.ask($("plP").value,q);t=r.R.map(a=>a.length?a.map(([n,v])=>`${n} = ${v}`).join(", "):"true").filter((x,i,L)=>x!="true"||L.indexOf(x)==i).join("\n");if(r.more)t+="\n... and more. I stop after 20.";if(r.err)t+=(t?"\n":"")+(r.err=="LIMIT"?"I stopped, because this goes on and on. Does a rule call itself before anything else is checked?":r.err);else if(!r.R.length)t="false\n(Nothing here makes it true.)"}catch(e){t=e.message}$("plO").textContent=t}
+$("plG").addEventListener("click",ask);$("plQ").addEventListener("keydown",e=>{if(e.key=="Enter")ask()});$("plB").addEventListener("click",()=>{$("plP").value=EX;$("plQ").value=QS[0];ask()});btns("plT",QS,i=>{$("plQ").value=QS[i];ask()});
+/* unification */
+const UN=[["parent(ann, X)","parent(ann, ben)"],["f(X, b)","f(a, Y)"],["f(X, X)","f(a, b)"],["parent(ann, X)","likes(ann, ben)"],["trip(X, date(D, may))","trip(oslo, date(7, M))"],["[First | Rest]","[red, green, blue]"]];
+btns("unB",UN.map(u=>u.join("  and  ")),i=>match(i));function match(i){on("unB",i);const[a,b]=UN[i],r=PL.pair(a,b);$("unS").textContent=`${a}\n${b}\n\n`+(r.ok?`They match if\n${r.V.map(([n,v])=>`  ${n} = ${v}`).join("\n")}\n\nBoth become: ${r.both}`:i==2?"No match. X would have to be a and b at the same time.":"No match. The names in front, parent and likes, are different.")}
+/* backtracking, from a real run */
+let TR=[],bt=1;PL.ask(EX,"grandparent(ann, X)",20,x=>TR.push(x));const TW={ask:s=>`? ${s}`,fact:(s)=>`  fits the fact ${s}`,rule:s=>`  uses the rule ${s}`,yes:s=>`✓ Answer: ${s}. Go back for more.`,end:s=>`  no more ways for ${s}. Go back.`};TR=TR.map(x=>"  ".repeat(x.w=="yes"?0:x.d)+TW[x.w](x.s));
+function back(){$("btS").textContent=TR.slice(0,bt).join("\n")+(bt==TR.length?"\n\nDone. Every way was tried.":"");$("btN").disabled=$("btA").disabled=bt==TR.length}
+$("btN").addEventListener("click",()=>{bt=Math.min(TR.length,bt+1);back()});$("btA").addEventListener("click",()=>{bt=TR.length;back()});$("btR").addEventListener("click",()=>{bt=1;back()});
+/* closed or open world, and exceptions */
+btns("cwB",["What isn't listed isn't true","What isn't listed is unknown"],i=>cw(i));function cw(i){on("cwB",i);$("cwM").innerHTML=i?"<b>Unknown.</b> Maybe the list is incomplete. This is the {{open}} world, and it's the careful choice for medical records: \"no allergy listed\" doesn't mean \"no allergy\".".replace("{{open}}","open"):"<b>No.</b> The timetable is complete, so what's missing doesn't exist. This is the closed world. Prolog and most database questions work like that."}
+btns("nmB",["Pip is a bird","Pip is a penguin"],i=>nm(i));function nm(i){on("nmB",i);$("nmM").innerHTML=i?"<b>Then Pip can't fly.</b> We know more than before, and a conclusion had to go.":"<b>Then Pip can fly,</b> as far as we know. Birds usually do."}
+/* cost */
+function price(){const n=+$("prR").value,w=2**n,s=w/1e9,y=s/31557600;$("prV").textContent=n;const f=v=>v>=1e15?`about 10<sup>${Math.round(Math.log10(v))}</sup>`:Math.round(v).toLocaleString("en-US");$("prM").innerHTML=`2<sup>${n}</sup> = <b>${f(w)}</b> worlds. A computer that checks a billion of them per second needs <b>${s<1?"less than a second":s<120?Math.round(s)+" second"+(s<1.5?"":"s"):s<7200?Math.round(s/60)+" minutes":s<172800?Math.round(s/3600)+" hours":y<1?Math.round(s/86400)+" days":f(y)+" years"}</b>.${y>1.4e10?" That's longer than the universe has existed.":""}`}
+$("prR").addEventListener("input",price);
+PY.mount($("pyE"),{code:`def follows(known, conclusion):
+    for rain in [True, False]:
+        for wet in [True, False]:
+            if rain and not wet:
+                continue          # breaks the rule
+            if known(rain, wet) and not conclusion(rain, wet):
+                print("  fails when rain is", rain, "and wet is", wet)
+                return False
+    return True
+
+print("It rains, so it's wet?")
+print(follows(lambda r, w: r, lambda r, w: w))
+print("It's wet, so it rains?")
+print(follows(lambda r, w: w, lambda r, w: r))`,rows:15,step:true});
+SITE.boot(()=>{follows();every();reso();$("plP").value=EX;$("plQ").value=QS[0];ask();match(1);back();cw(0);nm(0);price()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

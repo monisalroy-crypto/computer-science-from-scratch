@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deciding when you can't be sure</title>
+<meta name="claude:search" content="Part of a beginner computer science course: an optional lesson. Weigh chances against costs, work out hidden weather from umbrellas, make a plan step by step, and let a robot learn the best way across a slippery floor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.lab{display:block;font-weight:600;margin:14px 0 6px}
+.xb{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;align-items:center;margin:8px 0}.xt{position:relative;height:32px;border-radius:6px;background:var(--g);overflow:hidden}.xt i{display:block;height:100%;background:var(--fill)}.xt em{position:absolute;right:6px;top:4px;font-style:normal;font-size:14px;font-weight:700;background:var(--bg);padding:1px 8px;border-radius:4px}
+.days{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}.days li{border:1.5px solid var(--edge);border-radius:8px;padding:6px 10px;font-size:14px;font-weight:600;line-height:1.4}
+.gw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.gw span{border:1.5px solid var(--edge);border-radius:8px;min-height:62px;display:grid;place-items:center;align-content:center;font-weight:700;font-size:15px;line-height:1.3;text-align:center}.gw b{font-size:22px;line-height:1}.gw .wall{background:var(--soft)}.gw .end{border-width:3px}
+.gm{display:grid;grid-template-columns:minmax(0,.9fr) repeat(2,minmax(0,1fr));gap:6px;align-items:center;font-size:14px;font-weight:600}.gm button{padding:8px 4px;min-height:64px;font-size:14px;line-height:1.4}
+.steps{margin:0;padding-left:1.5em}.steps li{padding:3px 0}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="optional">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Deciding when you can't be sure</h1>
+<p>Will it rain? Is this email spam? Will the floor be slippery? You rarely know everything, and you still have to act. This lesson shows how a program weighs its doubts, makes a plan, and changes it when things go wrong.</p>
+<p>It's optional. No other lesson depends on it. It builds on <a href="counting-and-chance.html">Counting and chance</a> and on <a href="plan-and-play.html#doubt">Reasoning with chance</a>.</p>
+<div class="lvs"><a href="#weigh">Beginner</a><a href="#hidden">Intermediate</a><a href="#slip">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 10px">Three questions, again and again</p><p style="margin:0 0 6px"><b>1.</b> What's probably going on?</p><p style="margin:0 0 6px"><b>2.</b> What could I do, and what might happen then?</p><p style="margin:0"><b>3.</b> Which of these is best on average?</p></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#weigh">Umbrella or not?</a><a href="#plan">Make a plan</a><a href="#hidden">Guess what you can't see</a><a href="#sample">Or simply try it out</a><a href="#order">Which order matters?</a><a href="#slip">A slippery floor</a><a href="#others">Others decide too</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="weigh"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Should you take an umbrella?</h2>
+<div class="two">
+<div>
+<p>The most likely thing isn't always what you should prepare for. What counts is the chance, times how bad it would be. Carrying an umbrella costs you 1 point of comfort.</p>
+<div class="ctl"><label>Chance of rain: <span id="weV"></span><input type="range" id="weP" min="0" max="100" step="5" value="20"></label><label>How bad is it to get wet? <span id="weW"></span><input type="range" id="weC" min="1" max="20" value="8"></label></div>
+</div>
+<div class="panel"><div id="weB"></div><p class="msg" id="weM" aria-live="polite" style="margin-top:12px"></p></div>
+</div>
+<p style="margin-top:16px"><b>The math:</b> multiply each result by its chance, and add up. That's the <a class="term" href="#words" data-g="ev">expected value</a>. How much a result matters to you is called its <a class="term" href="#words" data-g="util">utility</a>. The same storm matters little on the way to the gym, and a lot on the way to a wedding. A spam filter decides like that too: losing a real letter is worse than seeing one more advertisement.</p>
+</div></section>
+
+<section class="band" id="plan"><div class="in">
+<h2>How a program makes a plan</h2>
+<p>A robot wants to drink tea. Each action needs something to be true, and changes something. Find an order that works.</p>
+<div class="two">
+<div>
+<p class="lab" id="paL" style="margin-top:0">Choose the next action</p>
+<div class="row" role="group" aria-labelledby="paL" id="paB"></div>
+<div class="row" style="margin-top:10px"><button type="button" class="primary" id="paC">Let the program plan</button><button type="button" id="paR">Start again</button></div>
+<p class="msg" id="paM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><p style="margin:0 0 6px"><b>What's true now</b></p><p id="paS" style="margin:0 0 14px"></p><b>The plan so far</b><ol class="steps" id="paO" style="margin-top:6px"></ol></div>
+</div>
+<p style="margin-top:16px">Such a list of actions with "needs" and "changes" is all that a <a class="term" href="#words" data-g="planner">planner</a> gets. It doesn't know what tea is. It searches, just like a map app searches for a way, only that each "place" is a state of the world.</p>
+</div></section>
+
+<section class="band pale" id="hidden"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>You can't see the weather, only umbrellas</h2>
+<p>You work in a room without windows. Every morning, a colleague comes in, with or without an umbrella. What's the weather outside?</p>
+<div class="two">
+<div>
+<div class="row" role="group" aria-label="What you see this morning"><button type="button" class="primary" id="hiU">Umbrella</button><button type="button" class="primary" id="hiN">No umbrella</button><button type="button" id="hiR">Start again</button></div>
+<div class="panel" style="margin-top:14px"><div id="hiB"></div><ul class="days" id="hiD" aria-label="The days so far" style="margin-top:12px"></ul></div>
+</div>
+<div class="panel"><p style="margin:0 0 8px"><b>What you know</b></p><ul style="margin:0;padding-left:1.2em"><li>In 7 of 10 cases, the weather stays as it was the day before.</li><li>On rainy days, the colleague brings an umbrella 9 times in 10.</li><li>On dry days, 2 times in 10.</li></ul><p class="msg" id="hiM" aria-live="polite" style="margin-top:12px"></p></div>
+</div>
+<p style="margin-top:16px">This is a <a class="term" href="#words" data-g="hmm">hidden Markov model</a>: something you can't see changes step by step, and you only get hints. Phones find their place on the map like this, from shaky signals. Early speech recognition worked this way too. The hidden part was the series of speech sounds that make up a word, and the hints were measurements of the recording.</p>
+</div></section>
+
+<section class="band" id="sample"><div class="in">
+<h2>Too hard to calculate? Try it out</h2>
+<div class="two">
+<div>
+<p>In <a href="plan-and-play.html#doubt">the garden with the sprinkler</a>, the exact answer was 52%. With hundreds of causes that are tangled together, the exact sums can take far too long. So let the computer invent many gardens, keep those where the grass is wet, and count.</p>
+<div class="ctl"><label>Gardens to invent: <span id="saV"></span><input type="range" id="saR" min="0" max="4" value="1"></label></div>
+<div class="row" style="margin-top:10px"><button type="button" class="primary" id="saG">Try it</button></div>
+</div>
+<div class="panel"><div id="saB"></div><p class="msg" id="saM" aria-live="polite" style="margin-top:12px"></p></div>
+</div>
+<p style="margin-top:16px">Working with random tries is called the <a class="term" href="#words" data-g="mc">Monte Carlo method</a>. For half the error, you need four times as many tries. It's the same square root as in <a href="statistics.html">Statistics</a>.</p>
+</div></section>
+
+<section class="band pale" id="order"><div class="in">
+<h2>What must come first, and what can wait?</h2>
+<div class="two">
+<div>
+<p>Five tea actions can be put in 5 × 4 × 3 × 2 × 1 = 120 orders. Only a few of them work. So a clever planner doesn't fix the order too early. It only notes what must come before what. That's a <a class="term" href="#words" data-g="pop">partial-order plan</a>.</p>
+<p class="msg" id="orM"></p>
+</div>
+<div class="panel"><svg viewBox="0 0 400 170" role="img" aria-label="Fill comes before boil, boil before pour. The tea bag also comes before pour. Pour comes before drink."><g fill="var(--g)" stroke="currentColor" stroke-width="2"><rect x="4" y="14" width="70" height="44" rx="8"/><rect x="108" y="14" width="70" height="44" rx="8"/><rect x="56" y="112" width="112" height="44" rx="8"/><rect x="222" y="62" width="70" height="44" rx="8"/><rect x="326" y="62" width="70" height="44" rx="8"/></g><path d="M76 36H102M94 30L103 36L94 42M180 42L216 72M205 71L217 73L213 61M170 128L216 98M213 109L217 97L205 97M294 84H320M312 78L321 84L312 90" fill="none" stroke="currentColor" stroke-width="2.5"/><g font-size="16" text-anchor="middle" fill="currentColor"><text x="39" y="42">fill</text><text x="143" y="42">boil</text><text x="112" y="140">tea bag in</text><text x="257" y="90">pour</text><text x="361" y="90">drink</text></g></svg></div>
+</div>
+<p style="margin-top:16px">Big tasks need another trick: plan roughly first. "Fly to Oslo" becomes "get to the airport, fly, get to the hotel". Only then is each part worked out. That's <a class="term" href="#words" data-g="htn">hierarchical planning</a>, and it's how people plan too. And no plan survives untouched. If the kettle is broken, the robot must notice, and plan again from where it is now.</p>
+</div></section>
+
+<section class="band" id="slip"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>When your own steps are uncertain</h2>
+<p>The floor is wet. The robot wants to go up, but sometimes slides to the left or right instead. A fixed list of steps is useless now. It needs an answer for <b>every</b> square: "if you're here, go there". That's called a <a class="term" href="#words" data-g="pol">policy</a>.</p>
+<div class="two">
+<div>
+<div class="ctl"><label>Slides to the side: <span id="slV"></span><input type="range" id="slR" min="0" max="60" step="10" value="20"></label><label>Each step costs: <span id="slW"></span><input type="range" id="slC" min="2" max="50" step="2" value="4"></label></div>
+<div class="row" style="margin-top:12px"><button type="button" class="primary" id="slN">One round</button><button type="button" id="slA">Until nothing changes</button><button type="button" id="slZ">Start again</button></div>
+<p class="msg" id="slM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><div class="gw" id="slG"></div><p class="muted" style="margin:10px 0 0">Charger: +100. Stairs: −100. The filled square is a pillar. The number says how good it is to stand there.</p></div>
+</div>
+<p style="margin-top:16px"><b>The math:</b> a square is worth what its best move brings. A move is worth the average of the squares where it may end, minus the cost of the step. Richard Bellman wrote this rule down in the 1950s. It looks circular, because each square depends on its neighbors. So start with zeros and repeat. The values settle down. <a class="term" href="#words" data-g="rl">Reinforcement learning</a> uses the same rule when the chances aren't known, and the robot has to find out by trying.</p>
+</div></section>
+
+<section class="band pale" id="others"><div class="in">
+<h2>When others decide too</h2>
+<p>The weather doesn't care what you do. A competitor does. Each square shows what both sides get. Tap one and see whether somebody would rather change.</p>
+<div class="row" role="group" aria-label="Which situation" id="gaB"></div>
+<div class="panel" style="margin-top:14px"><div class="gm" id="gaG" role="group" aria-label="The four possible results"></div></div>
+<p class="msg" id="gaM" aria-live="polite" style="margin-top:12px"></p>
+<p>If nobody can do better by changing alone, it's called a <a class="term" href="#words" data-g="nash">Nash equilibrium</a>. As the coffee shops show, that needn't be good for anybody. Such sums help to design auctions, and to plan for several robots in one warehouse.</p>
+<h3 style="margin-top:26px">The umbrellas in Python</h3>
+<div id="pyE"></div>
+<div class="note" style="margin-top:16px"><p><b>A number isn't a decision.</b> The sums are only as good as the chances and costs you put in. Who says how bad a wrong diagnosis is, or a wrongly refused loan? That's a question for people. See <a href="right-and-wrong.html">Right and wrong</a>.</p></div>
+<p><b>How it links to the rest:</b> certain conclusions are in <a href="programs-that-reason.html">Programs that reason</a>. Learning from data is in <a href="training-models.html">Training models</a>. Robots that act on such plans are in <a href="robots.html">Robots</a>.</p>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Hidden Markov models in speech recognition.<span><a href="https://people.engr.tamu.edu/rgutier/web_courses/cpsc689_s07/rabiner1989tutorialHMM.pdf">A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition</a>, Lawrence Rabiner, 1989.</span></li><li>Finding the road you are on from shaky location signals.<span><a href="https://www.microsoft.com/research/publication/hidden-markov-map-matching-noise-sparseness/">Hidden Markov Map Matching Through Noise and Sparseness</a>, Newson and Krumm, Microsoft Research.</span></li></ul>
+<div class="srckeep"><p class="src">All chances and costs in the demos are invented. The umbrella example and the grid follow well-known examples in Stuart Russell and Peter Norvig's textbook <a href="https://aima.cs.berkeley.edu/">Artificial Intelligence: A Modern Approach</a>.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"deciding-with-doubt.html",
+gl:[
+["ev","Expected value","The average result if you could repeat a decision very often.","A lottery ticket for $2 that brings back $1 on average.","10% of $50 is $5"],
+["util","Utility","How much a result is worth to you, as a number.","The last bus of the night is worth more than the first.","Getting wet: −8"],
+["planner","Planner","A program that finds a series of actions that leads to a goal.","Working out in which order to cook a dinner.","Fill, boil, tea bag, pour"],
+["hmm","Hidden Markov model","Something unseen that changes step by step and leaves uncertain hints.","Guessing somebody's mood from their messages.","Weather, guessed from umbrellas"],
+["mc","Monte Carlo method","Finding an answer with many random tries.","Shuffling and dealing cards a thousand times instead of calculating.","Used in weather forecasts and finance"],
+["pop","Partial-order plan","A plan that only says what must come before what.","Socks before shoes. The hat goes on at any time.","Tea bag before pouring"],
+["htn","Hierarchical planning","Planning the big parts first, and the details later.","\"Move house\" becomes pack, drive and unpack.","Fly to Oslo"],
+["pol","Policy","A rule that says what to do in every possible situation.","House rules: if it burns, go out. If it rings, answer.","An arrow on every square"],
+["rl","Reinforcement learning","Learning what to do from rewards, by trying.","A dog learns which tricks bring a treat.","Programs that learned to play Go"],
+["nash","Nash equilibrium","A situation in which nobody gains by changing alone.","Everybody drives on the right. Nobody wants to be the only one on the left.","Two shops that both stay cheap"]
+],
+quiz:[
+["The chance of rain is 20%. Getting wet costs you 10 points, and carrying an umbrella 1 point. What's better on average?",["Leave it, because it probably won't rain","It makes no difference","Take it, because 20% of 10 is 2, and that's more than 1","Nobody can say"],2,"On average you'd lose 2 points without it, and 1 with it."],
+["What does a planner need to know about each action?",["What it needs, and what it changes","Who invented it","How it feels","Only its name"],0,"From these two lists it can work out the order by itself."],
+["Your colleague has come in without an umbrella for five days. Today they bring one. What do you conclude?",["It's certainly raining","It's certainly dry","The umbrella means nothing","Rain is now much more likely, but not certain"],3,"The hint counts, and so do the dry days before."],
+["You want to halve the error of a Monte Carlo result. How many tries do you need?",["Twice as many","Four times as many","Ten more","Half as many"],1,"The error shrinks with the square root of the number of tries."],
+["What's good about a plan that leaves some orders open?",["It's always shorter","It needs no goal","Whatever isn't linked can be done at any time, even at the same time","It can't fail"],2,"The tea bag can go in while the water boils."],
+["The floor is slippery. Why isn't a fixed list of steps enough?",["The robot may end up somewhere that the list didn't foresee","Lists are too long","Robots can't read lists","The floor has too few squares"],0,"A policy has an answer for every square."],
+["In the grid, what is a square worth?",["Always 100","The number of its neighbors","What its worst move brings","What its best move brings on average, minus the cost of the step"],3,"That's Bellman's rule."],
+["Two shops are both cheap, and neither gains by raising its price alone. What is that?",["A policy","A Nash equilibrium","A hidden Markov model","A mistake in the sums"],1,"Both would earn more if both were expensive. But neither can get there alone."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,esc}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})},on=(id,i)=>[...$(id).children].forEach((b,k)=>b.classList.toggle("on",k==i)),pct=p=>(p*100).toFixed(p>.995&&p<1||p<.005&&p>0?1:0)+"%";
+const bar=(n,w,t)=>`<div class="xb"><b>${n}</b><div class="xt"><i style="width:${Math.max(0,Math.min(100,w))}%"></i><em>${t}</em></div></div>`;
+function weigh(){const p=+$("weP").value/100,c=+$("weC").value,l=p*c;$("weV").textContent=pct(p);$("weW").textContent=c+(c==1?" point":" points");$("weB").innerHTML=`<p style="margin:0 0 4px"><b>What you lose on average</b></p>`+bar("Take it",5,"1.0")+bar("Leave it",l*5,l.toFixed(1));$("weM").innerHTML=`${pct(p)} × ${c} = ${l.toFixed(1)}. `+(Math.abs(l-1)<1e-9?"<b>Both are equally good.</b>":l>1?`<b>Take it</b>${p<.5?", although it probably won't rain":""}.`:`<b>Leave it</b>${p>.5?", although it will probably rain":""}.`)+` With this cost, taking it pays off above ${pct(Math.min(1,1/c))}.`}
+["weP","weC"].forEach(i=>$(i).addEventListener("input",weigh));
+/* planning: needs, removes, adds */
+const AC=[["Fill the kettle",["kettle empty"],["kettle empty"],["kettle full"]],["Boil the water",["kettle full"],[],["water hot"]],["Put a tea bag in the cup",["cup clean"],["cup clean"],["bag in cup"]],["Pour",["water hot","bag in cup"],["water hot","kettle full"],["tea ready","kettle empty"]],["Drink",["tea ready"],["tea ready","bag in cup"],["robot happy"]]],S0=["kettle empty","cup clean"],GO="robot happy";let st,pl;
+const can=(s,a)=>a[1].every(x=>s.includes(x)),go=(s,a)=>[...s.filter(x=>!a[2].includes(x)),...a[3].filter(x=>!s.includes(x))].sort();
+function search(s0){const Q=[[s0,[]]],seen=new Set([s0.slice().sort().join()]);while(Q.length){const[s,p]=Q.shift();if(s.includes(GO))return{p,n:seen.size};AC.forEach((a,i)=>{if(!can(s,a))return;const t=go(s,a),k=t.join();if(!seen.has(k)){seen.add(k);Q.push([t,[...p,i]])}})}return null}
+function planning(t){$("paS").textContent=st.join(", ")+".";$("paO").innerHTML=pl.map(i=>`<li>${AC[i][0]}</li>`).join("")||'<li class="muted">nothing yet</li>';$("paM").innerHTML=t}
+const again=()=>{st=[...S0];pl=[];planning("The goal: a happy robot. The kettle is empty, and the cup is clean.")};
+btns("paB",AC.map(a=>a[0]),i=>{const a=AC[i];if(st.includes(GO))return planning("The goal is reached. Start again to try another order.");if(!can(st,a))return planning(`<span class="no">That doesn't work now.</span> "${a[0]}" needs: ${a[1].filter(x=>!st.includes(x)).join(" and ")}.`);st=go(st,a);pl.push(i);planning(st.includes(GO)?`<span class="ok">Goal reached</span> in ${pl.length} steps.`:`Done. Now true: ${a[3].join(", ")}.`)});
+$("paR").addEventListener("click",again);$("paC").addEventListener("click",()=>{if(st.includes(GO))again();const r=search(st);if(!r)return planning("There's no way to the goal from here.");const k=pl.length;pl.push(...r.p);r.p.forEach(i=>st=go(st,AC[i]));planning(`<span class="ok">Plan found</span>: ${r.p.length} more step${r.p.length==1?"":"s"}${k?", from where you had stopped":""}. The program looked at ${r.n} states of the world.`)});
+(()=>{let n=0;const P=(L,r)=>{if(!r.length){let s=[...S0];for(const i of L){if(!can(s,AC[i]))return;s=go(s,AC[i])}n++;return}r.forEach((x,k)=>P([...L,x],r.filter((_,j)=>j!=k)))};P([],[0,1,2,3,4]);$("orM").innerHTML=`Of all 120, exactly <b>${n}</b> work. The tea bag can go in first, second or third. All else is fixed.`})();
+/* hidden weather: exact filtering */
+let hp,hd;function hid(t){$("hiB").innerHTML=bar("Rain",hp*100,pct(hp))+bar("Dry",100-hp*100,pct(1-hp));$("hiD").innerHTML=hd.slice(-12).map(([u,p],i)=>`<li>Day ${Math.max(0,hd.length-12)+i+1}: ${u?"umbrella":"none"}<br>rain ${pct(p)}</li>`).join("");$("hiM").innerHTML=t}
+const h0=()=>{hp=.5;hd=[];hid("Before the first day, you know nothing: half and half.")};function see(u){const a=hp*.7+(1-hp)*.3,l=u?.9:.1,m=u?.2:.8,r=a*l,d=(1-a)*m;hp=r/(r+d);hd.push([u,hp]);hid(`<b>First, one day passes:</b> the chance of rain is now ${pct(a)}.<br><b>Then the hint:</b> rain and ${u?"an":"no"} umbrella: ${a.toFixed(2)} × ${l} = ${r.toFixed(3)}. Dry and ${u?"an":"no"} umbrella: ${(1-a).toFixed(2)} × ${m} = ${d.toFixed(3)}.<br><b>Together:</b> ${r.toFixed(3)} of ${(r+d).toFixed(3)} is <b>${pct(hp)}</b>.`)}
+$("hiU").addEventListener("click",()=>see(1));$("hiN").addEventListener("click",()=>see(0));$("hiR").addEventListener("click",h0);
+/* sampling the garden */
+const SN=[10,100,1000,10000,100000];function sample(){const n=SN[+$("saR").value];let k=0,r=0;for(let i=0;i<n;i++){const a=Math.random()<.3,b=Math.random()<.4;if(a||b){k++;r+=a}}$("saB").innerHTML=bar("Exact",51.7,"51.7%")+bar("Counted",k?r/k*100:0,k?(r/k*100).toFixed(1)+"%":"none");$("saM").innerHTML=k?`In ${k.toLocaleString("en-US")} of ${n.toLocaleString("en-US")} gardens the grass was wet. In ${r.toLocaleString("en-US")} of those, it had rained. Such a result is usually within ${(200*Math.sqrt(.25/k)).toFixed(1)} points of the truth.`:"No garden was wet. Try again."}
+$("saG").addEventListener("click",sample);$("saR").addEventListener("input",()=>{$("saV").textContent=SN[+$("saR").value].toLocaleString("en-US");sample()});
+/* value iteration on a 4 by 3 grid */
+const W=4,H=3,WALL=5,UP=3,DN=7,DIR=[[0,-1,"↑"],[1,0,"→"],[0,1,"↓"],[-1,0,"←"]];let sv,rd;
+const mv=(i,d)=>{const x=i%W+DIR[d][0],y=(i/W|0)+DIR[d][1],j=y*W+x;return x<0||y<0||x>=W||y>=H||j==WALL?i:j},q=(V,i,d,s)=>(1-s)*V[mv(i,d)]+s/2*(V[mv(i,(d+1)%4)]+V[mv(i,(d+3)%4)]);
+const best=(V,i,s)=>{let b=0,m=-1e9;for(let d=0;d<4;d++){const v=q(V,i,d,s);if(v>m+1e-9){m=v;b=d}}return[b,m]};
+function round(){const s=+$("slR").value/100,c=+$("slC").value,V=sv.map((v,i)=>i==UP?100:i==DN?-100:i==WALL?0:best(sv,i,s)[1]-c);const d=Math.max(...V.map((v,i)=>Math.abs(v-sv[i])));sv=V;rd++;return d}
+function slip(t){const s=+$("slR").value/100;$("slV").textContent=Math.round(s*100)+"%";$("slW").textContent=$("slC").value+" points";$("slG").innerHTML=sv.map((v,i)=>i==WALL?'<span class="wall" role="img" aria-label="Pillar"></span>':i==UP?'<span class="end">Charger<br>+100</span>':i==DN?'<span class="end">Stairs<br>−100</span>':`<span><b>${rd?DIR[best(sv,i,s)[0]][2]:"?"}</b>${rd?Math.round(v)||0:"–"}</span>`).join("");$("slM").innerHTML=t}
+const s0=()=>{sv=Array(12).fill(0);sv[UP]=100;sv[DN]=-100;rd=0;slip("The robot knows only where the charger and the stairs are.")},settle=()=>{let d=1,n=0;while(d>.001&&n++<5000)d=round();const a=DIR[best(sv,6,+$("slR").value/100)[0]][2];slip(`Settled after ${rd} rounds. Look at the square left of the stairs: ${a=="←"?"the robot walks <b>away</b> from the stairs, into the pillar. It would rather wait to slide sideways than risk a fall.":a=="↑"?"the robot goes straight up, right past the stairs.":a=="→"?"the robot heads for the stairs. Each step costs so much that a quick end is better.":"the robot turns back and takes the long way."}`)};
+$("slN").addEventListener("click",()=>{round();slip(`Round ${rd}. The value of the charger spreads by one more square each time.`)});$("slA").addEventListener("click",settle);$("slZ").addEventListener("click",s0);["slR","slC"].forEach(i=>$(i).addEventListener("input",()=>{s0();settle()}));
+/* games: rows are you, columns the others. [you, them] */
+const GA=[["Two coffee shops",["You: high price","You: low price"],["They: high price","They: low price"],[[[10,10],[2,12]],[[12,2],[4,4]]]],["Which side of the road?",["You: left","You: right"],["They: left","They: right"],[[[5,5],[0,0]],[[0,0],[5,5]]]],["Penalty kick",["You shoot: left","You shoot: right"],["Keeper: left","Keeper: right"],[[[0,1],[1,0]],[[1,0],[0,1]]]]];let ga=0,gc=[0,0];
+function game(f){on("gaB",ga);const[,R,C,P]=GA[ga];$("gaG").innerHTML=`<span></span><span>${C[0]}</span><span>${C[1]}</span>`+[0,1].map(r=>`<span>${R[r]}</span>`+[0,1].map(c=>`<button type="button" data-r="${r}" data-c="${c}" class="${gc[0]==r&&gc[1]==c?"on":""}"><span>You ${P[r][c][0]}</span><br><span>They ${P[r][c][1]}</span></button>`).join("")).join("");const[r,c]=gc,a=P[1-r][c][0]-P[r][c][0],b=P[r][1-c][1]-P[r][c][1],eq=[[0,0],[0,1],[1,0],[1,1]].filter(([r,c])=>P[1-r][c][0]<=P[r][c][0]&&P[r][1-c][1]<=P[r][c][1]).length;
+ $("gaM").innerHTML=(a>0?`<b>You</b> would rather change, and get ${P[1-r][c][0]} instead of ${P[r][c][0]}. `:"")+(b>0?`<b>They</b> would rather change, and get ${P[r][1-c][1]} instead of ${P[r][c][1]}. `:"")+(a<=0&&b<=0?`<span class="ok">Stable.</span> Nobody gains by changing alone. ${ga==0?"And yet both would get 10 if both had high prices.":"There are two such squares here. A rule, such as a traffic law, picks one."}`:eq?"So it won't stay like this.":"Here, somebody always wants to change. The way out: choose at random, so that the other side can't guess it.");if(f)$("gaG").querySelector(`[data-r="${r}"][data-c="${c}"]`).focus({preventScroll:true})}
+btns("gaB",GA.map(g=>g[0]),i=>{ga=i;gc=[0,0];game()});$("gaG").addEventListener("click",e=>{const b=e.target.closest("button");if(b){gc=[+b.dataset.r,+b.dataset.c];game(1)}});
+PY.mount($("pyE"),{code:`rain = 0.5
+for umbrella in [True, True, False, True]:
+    # a day passes: the weather stays with chance 0.7
+    rain = rain * 0.7 + (1 - rain) * 0.3
+    # the hint: how well does it fit each kind of weather?
+    if umbrella:
+        fits_rain, fits_dry = 0.9, 0.2
+    else:
+        fits_rain, fits_dry = 0.1, 0.8
+    a = rain * fits_rain
+    b = (1 - rain) * fits_dry
+    rain = a / (a + b)
+    print(umbrella, round(rain, 3))`,rows:14,step:true});
+window.DWD={sv:()=>sv,search,S0};
+SITE.boot(()=>{weigh();again();h0();$("saV").textContent="100";sample();s0();settle();game()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>
