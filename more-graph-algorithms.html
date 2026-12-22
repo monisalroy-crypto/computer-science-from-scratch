@@ -74,7 +74,7 @@
 </div>
 <div class="panel"><svg id="bG" viewBox="0 0 340 260" role="img"></svg><div style="overflow-x:auto" id="bT"></div></div>
 </div>
-<p style="margin-top:16px">Why does it stop? The cheapest route between 4 places uses at most 3 roads, and each round gets at least one more road right. So with V places, V − 1 rounds are enough. If something still gets cheaper after that, there's a <a class="term" href="#words" data-g="neg">negative cycle</a>: a loop that pays you each time. Then there's no cheapest route at all.</p>
+<p style="margin-top:16px">Why does it stop? The cheapest route between 4 places uses at most 3 roads, and each round gets at least one more road right. So with V places, V − 1 rounds are enough. If something still gets cheaper after that, there's a <a class="term" href="#words" data-g="neg">negative cycle</a>: a loop that pays you each time. Then there's no cheapest route to any place you can reach through that loop.</p>
 <div class="note"><b>Not with money, usually.</b> People use the same check to search for loops of currency exchanges that end with more than they started with. In practice, fees and quick competitors leave little to find.</div>
 </div></section>
 
@@ -116,6 +116,8 @@
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Bellman-Ford: at most V − 1 roads, and negative cycles.<span><a href="https://live.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/2430d7903a5529451d80c17f89a41fe8_MIT6_006S20_lec12.pdf">Introduction to Algorithms, lecture 12</a>, MIT OpenCourseWare, 2020.</span></li></ul>
 <div class="srckeep"><p class="src">The car, the town and the pizza are invented examples. The demos work out every result live on your device.</p></div></div><!--/sources-->
 </div></section>
 
@@ -136,7 +138,7 @@ quiz:[
 ["Tasks are left, but none is ready. What does it mean?",["The computer is too slow","You're finished","There's exactly one order","There's a circle of tasks that wait for each other"],3,"That's how the method finds circles."],
 ["Can there be more than one right order?",["Yes, often","No, never","Only with 2 tasks","Only with a circle"],0,"Sauce first or dough first: both work, as long as every arrow points forward."],
 ["Why can Dijkstra go wrong with a negative cost?",["It can't subtract","It only works on maps","It treats a place as finished, though a later road could still make it cheaper","It's too fast"],2,"It relies on routes only getting more expensive as they get longer."],
-["There are 10 places. How many rounds does Bellman-Ford need at most?",["9","10","100","1"],0,"The cheapest route visits each place at most once, so it has at most 9 roads."],
+["There are 10 places. How many rounds does Bellman-Ford need at most?",["9","10","100","1"],0,"Without a negative cycle, there's a cheapest route that visits each place at most once, so it has at most 9 roads. One extra round checks for such a cycle."],
 ["After V − 1 rounds, a cost still drops. What have you found?",["A shorter map","A mistake in the computer","A negative cycle","The best route"],2,"You can go around it forever and get cheaper each time."],
 ["From A you can reach D, but not get back. Are they in the same strongly connected component?",["Yes","No","Only if D is next to A","It depends on the size"],1,"You have to be able to go both ways."],
 ["You shrink every such group to one dot. What's certain about the new graph?",["It has no arrows","It's larger","It's one big circle","It has no circles"],3,"Dots on a circle could all reach each other, so they'd have been one group already."]

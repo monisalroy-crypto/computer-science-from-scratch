@@ -66,7 +66,7 @@
 </div>
 <div class="panel"><p class="big" id="alX"></p><div class="tb" id="alT" aria-live="polite"></div><p class="msg" id="alM" style="margin:0"></p></div>
 </div>
-<p style="margin-top:16px">Each result is a table again, so you can put operations inside each other, like brackets in a sum. The other basic ones are union (either table), difference (in the first but not in the second), and renaming. <b>One difference to SQL:</b> SQL keeps doubles unless you write <code>DISTINCT</code>.</p>
+<p style="margin-top:16px">Each result is a table again, so you can put operations inside each other, like brackets in a sum. The other basic ones are the product (every row with every row, which a join is built on), union (either table), difference (in the first but not in the second), and renaming. <b>One difference to SQL:</b> SQL keeps doubles unless you write <code>DISTINCT</code>.</p>
 </div></section>
 
 <section class="band pale" id="fd"><div class="in">
@@ -88,8 +88,8 @@
 <p>In the big table, a customer's city is stored again with every order. Change it in one place and forget another, and the table contradicts itself. The <a class="term" href="#words" data-g="nf">normal forms</a> say when a table is free of such repeats:</p>
 <table><thead><tr><th>Form</th><th>In plain words</th></tr></thead><tbody>
 <tr><td>First</td><td>One value in each box, no lists</td></tr>
-<tr><td>Second</td><td>And nothing depends on only a part of a key</td></tr>
-<tr><td>Third</td><td>And no fact depends on another fact that isn't a key</td></tr>
+<tr><td>Second</td><td>And no column outside the keys depends on only a part of a key</td></tr>
+<tr><td>Third</td><td>And no column outside the keys depends on something that isn't a key</td></tr>
 <tr><td>Boyce-Codd</td><td>Whatever decides something must decide the whole row</td></tr>
 </tbody></table>
 <h3 style="margin-top:26px">Split it the right way</h3>
@@ -132,7 +132,9 @@
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
-<div class="srckeep"><p class="src">The library, the shop and the percentages are invented examples. The idea of relational tables comes from <a href="https://dl.acm.org/doi/10.1145/362384.362685">E. F. Codd's paper of 1970</a>. How a real database estimates sizes: <a href="https://www.postgresql.org/docs/current/planner-stats.html">PostgreSQL, statistics used by the planner</a>.</p></div></div><!--/sources-->
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Relational tables: projection, join and restriction.<span><a href="https://web.eecs.umich.edu/~michjc/eecs584/Papers/codd_1970.pdf">A Relational Model of Data for Large Shared Data Banks</a>, E. F. Codd, 1970.</span></li><li>The planner assumes that conditions are independent.<span><a href="https://www.postgresql.org/docs/current/planner-stats.html">Statistics Used by the Planner</a>, PostgreSQL documentation.</span></li><li>Normal forms, and splits that lose nothing.<span><a href="https://www.cbcb.umd.edu/confcour/Spring2014/CMSC424/Normalization.pdf">Normalization</a>, University of Maryland.</span></li><li>Jumping costs 4, reading in order costs 1.<span><a href="https://www.postgresql.org/docs/19/runtime-config-query.html">Query Planning</a>, PostgreSQL documentation.</span></li></ul>
+<div class="srckeep"><p class="src">The library, the shop and the percentages are invented examples. The idea of relational tables comes from <a href="https://web.eecs.umich.edu/~michjc/eecs584/Papers/codd_1970.pdf">E. F. Codd's paper of 1970</a>. How a real database estimates sizes: <a href="https://www.postgresql.org/docs/current/planner-stats.html">PostgreSQL, statistics used by the planner</a>.</p></div></div><!--/sources-->
 </div></section>
 
 </main>
@@ -143,7 +145,7 @@ window.PAGE={file:"database-theory.html",
 gl:[
 ["ra","Relational algebra","A small set of operations that turn tables into tables.","Plus and times, but for tables.","σ keeps rows, π keeps columns, ⋈ joins"],
 ["fd","Functional dependency","If you know one thing, another is certain.","A license plate tells you the owner.","order → customer"],
-["key","Key","The smallest set of columns that decides the whole row.","A seat number together with the date.","order and product"],
+["key","Key","A set of columns that decides the whole row, with none that you could leave out.","A seat number together with the date.","order and product"],
 ["nf","Normal form","A test that a table has to pass so that no fact is stored twice.","One place for each thing in the kitchen.","Third normal form"],
 ["los","Lossless split","Join the parts, and you get exactly the old table.","A jigsaw that fits together in only one way.","Share a column that is a key in one part"],
 ["sta","Statistics (of a database)","Notes about how many rows there are and which values are common.","A shopkeeper who knows roughly what sells.","1% of the readers live in Lyon"]

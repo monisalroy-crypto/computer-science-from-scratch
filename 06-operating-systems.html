@@ -586,7 +586,7 @@ function tick(){
  const c=$("core");c.textContent=cur||"Idle";c.style.background=cur?col(cur):"";c.style.color=cur?"#fff":"";
  $("tl").innerHTML=Array.from({length:24},(_,i)=>{const v=tl[i-(24-tl.length)];return `<span style="background:${v?col(v):"transparent"}"></span>`}).join("");
 }
-function run(){clearInterval(timer);timer=setInterval(tick,st.slow?700:90)}
+function run(){clearInterval(timer);timer=setInterval(tick,st.slow?700:340)}
 $("speed").addEventListener("click",()=>{st.slow=!st.slow;$("speed").textContent="Slow motion: "+(st.slow?"on":"off");run()});
 $("pause").addEventListener("click",()=>{paused=!paused;$("pause").textContent=paused?"Resume":"Pause"});
 

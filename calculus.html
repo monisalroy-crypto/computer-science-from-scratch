@@ -117,7 +117,7 @@
 <p style="margin-top:16px">Try a step size of 0.05, then 0.16, then 0.35. Too small is slow. Too big jumps across the valley and climbs out on the other side. This is <a class="term" href="#words" data-g="gd">gradient descent</a>, and an AI model does the same with millions or billions of knobs.</p>
 <div class="cards">
 <div class="card"><h3>Momentum</h3><p>Keep some of the last step's direction, like a rolling ball. It smooths out the zigzag.</p></div>
-<div class="card"><h3>Newton's method</h3><p>Also look at how the slope itself changes. It needs far fewer steps, but each one is much more work when there are many knobs.</p></div>
+<div class="card"><h3>Newton's method</h3><p>Also look at how the slope itself changes. Near the bottom it often needs far fewer steps, but each one is much more work when there are many knobs.</p></div>
 <div class="card"><h3>Local valleys</h3><p>A real landscape can have many valleys. Walking downhill finds one near you, not always the deepest.</p></div>
 </div>
 </div></section>
@@ -156,6 +156,8 @@
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Linked changes multiply: the chain rule.<span><a href="https://www.ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/mit18_s096iap23_lec02.pdf">Matrix Calculus for Machine Learning, lecture 2</a>, MIT OpenCourseWare, 2023.</span></li></ul>
 <div class="srckeep"><p class="src">The cart is an invented example, with friction and air left out. The demos calculate everything live on your device.</p></div></div><!--/sources-->
 </div></section>
 
@@ -177,7 +179,7 @@ gl:[
 quiz:[
 ["What does a derivative tell you?",["How much there is altogether","How fast something is changing at one moment","The highest value","The average of all values"],1,"It's the speedometer, not the meter."],
 ["The slope of x² is 2x. How steep is it at x = 5?",["25","5","10","2"],2,"2 × 5 = 10."],
-["At the very bottom of a smooth valley, what's the slope?",["Zero","The largest it can be","Always 1","Negative"],0,"At the lowest point, the curve is flat for a moment. That's how you recognize it."],
+["At the very bottom of a smooth valley, what's the slope?",["Zero","The largest it can be","Always 1","Negative"],0,"At the lowest point, the curve is flat for a moment. But a hilltop is flat too, so flat alone doesn't prove that you're at the bottom."],
 ["You add up speed × time for very many short moments. What do you get?",["The top speed","The time","The slope","The distance"],3,"That's an integral: the area under the speed curve."],
 ["The gradient points steepest uphill. You want the lowest point. What do you do?",["Follow it","Step the opposite way","Stand still","Turn left"],1,"Hence the minus sign in gradient descent."],
 ["Your training run gets worse with every step, faster and faster. What's a likely cause?",["The step size is too big","The step size is too small","There are too few colors","The valley is too flat"],0,"Each step jumps over the valley and lands higher on the other side."],

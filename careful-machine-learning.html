@@ -75,7 +75,7 @@
 </div>
 <p style="margin-top:16px">Turn the first slider up to 12, then add some penalty. The curve calms down. This is <a class="term" href="#words" data-g="reg">regularization</a>: the model pays for large numbers inside it, so it uses them only if they really help. Too much penalty, and it misses the pattern too.</p>
 <ul>
-<li><b>Ridge</b> (used here) charges for the squares of the numbers. They all get smaller.</li>
+<li><b>Ridge</b> (used here) charges for the squares of the numbers. Together they get smaller, but rarely exactly 0.</li>
 <li><b>Lasso</b> charges for their size. Many become exactly 0, so the model drops those inputs.</li>
 <li><b>Dropout</b> switches off random parts of a neural network during training, so that it can't lean on any single one.</li>
 <li><b>Stopping early</b> ends the training when the score on the validation data stops getting better.</li>
@@ -121,7 +121,7 @@
 </div>
 <div class="panel"><svg id="bnS" viewBox="0 0 340 220" role="img"></svg></div>
 </div>
-<p style="margin-top:16px">So "our model has 91%, theirs has 90%" says nothing if each test had 50 examples. A model can be unsure for two reasons: the world is noisy, or it hasn't seen enough. More data helps only with the second.</p>
+<p style="margin-top:16px">So "our model has 92%, theirs has 90%" says very little if each test had 50 examples. A model can be unsure for two reasons: the world is noisy, or it hasn't seen enough. More data helps only with the second.</p>
 </div></section>
 
 <section class="band pale" id="rep"><div class="in">
@@ -146,6 +146,8 @@
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Random tries beat a grid when few settings matter.<span><a href="https://www.jmlr.org/papers/v13/bergstra12a.html">Random Search for Hyper-Parameter Optimization</a>, Bergstra and Bengio, 2012.</span></li><li>Temperature scaling makes confidence honest.<span><a href="https://arxiv.org/abs/1706.04599">On Calibration of Modern Neural Networks</a>, Guo and others, 2017.</span></li><li>Keep groups together, and test only on later data.<span><a href="https://scikit-learn.org/stable//modules/cross_validation.html">Cross-validation</a>, scikit-learn.</span></li></ul>
 <div class="srckeep"><p class="src">All data in this lesson is invented, and the demos work out every result live on your device. Comparing grids with random tries: <a href="https://www.jmlr.org/papers/v13/bergstra12a.html">Bergstra and Bengio, 2012</a>. Temperature scaling: <a href="https://arxiv.org/abs/1706.04599">Guo and others, 2017</a>.</p></div></div><!--/sources-->
 </div></section>
 
@@ -159,7 +161,7 @@ gl:[
 ["reg","Regularization","Anything that keeps a model simple, so that it doesn't learn noise.","A word limit for an essay.","A penalty for large numbers inside the model"],
 ["hyp","Hyperparameter","A setting you choose before training.","The oven temperature, not the cake.","How bendy a curve may be"],
 ["cal","Calibrated","When it says 80%, it's right about 80% of the time.","A forecaster whose \"70% rain\" comes true on 7 of 10 days.","A model you can plan with"],
-["boo","Bootstrap","Drawing again and again from your own results, to see how much a score wobbles.","Shuffling and dealing the same cards many times.","90%, but anywhere from 80% to 98%"],
+["boo","Bootstrap","Drawing again and again from your own results, to see how much a score wobbles.","Drawing a card, noting it and putting it back, many times.","90%, but anywhere from 80% to 98%"],
 ["seed","Seed","The start number of a random generator. The same seed gives the same \"random\" numbers.","A page number in a book of dice rolls.","seed = 42"]
 ],
 quiz:[
@@ -170,7 +172,7 @@ quiz:[
 ["You have 9 tries for two settings, and only one matters much. Why do random picks often do better than a grid?",["They're cheaper","They try 9 different values of the setting that matters, not 3","They know the answer","Grids are forbidden"],1,"In a 3 by 3 grid, each value is used three times."],
 ["A model says \"90% sure\" 200 times, and is right 140 times. What is it?",["Calibrated","Not sure enough","Too sure of itself","Perfect"],2,"140 of 200 is 70%, not 90%."],
 ["Temperature scaling changes the confidence. What does it do to the most likely answer?",["Nothing: it stays the same","It becomes the least likely","It becomes random","It's removed"],0,"All inner scores are divided by the same number, so their order stays."],
-["Two models score 90% and 91% on 50 examples. What do you conclude?",["The second one is better","The first one is better","Both are bad","The test is too small to tell them apart"],3,"One more or one fewer right answer already changes the score by 2 points."]
+["Two models score 90% and 92% on 50 examples. What do you conclude?",["The second one is better","The first one is better","Both are bad","The test is too small to tell them apart"],3,"One more or one fewer right answer already changes the score by 2 points."]
 ]};
 </script>
 <script src="assets/site.js"></script>

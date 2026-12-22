@@ -95,7 +95,7 @@
 <div class="two">
 <div>
 <p>Your desk holds only a few books. Each time you need another one, you walk to the shelf, and one book has to go back. Which one?</p>
-<p>The operating system has the same problem with pages of memory. A trip to the disk is called a <a class="term" href="#words" data-g="pf">page fault</a>, and it's slow.</p>
+<p>The operating system has the same problem with pages of memory. When a page isn't in memory, that's called a <a class="term" href="#words" data-g="pf">page fault</a>. Fetching it from the disk is slow.</p>
 <div class="row" id="pgB"></div>
 <div class="ctl"><label>Places on the desk: <span id="pgV"></span><input type="range" id="pgN" min="2" max="5" value="3"></label></div>
 <p class="msg" id="pgM" aria-live="polite" style="margin-top:12px"></p>
@@ -131,6 +131,8 @@
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>A compiler proved to keep the meaning of programs.<span><a href="https://compcert.org/">CompCert</a>, CompCert project.</span></li><li>C leaves the order of f() + g() to the compiler.<span><a href="https://www.open-std.org/JTC1/SC22/WG14/www/docs/n3203.htm">N3203: Strict order of expression evaluation</a>, C standards committee paper.</span></li><li>Both cores can read 0, unless a fence stops it.<span><a href="https://www.cl.cam.ac.uk/~pes20/weakmemory/x86tso-paper.tphols.pdf">A Better x86 Memory Model: x86-TSO</a>, Owens, Sarkar and Sewell.</span></li><li>Rust works out types inside functions.<span><a href="https://doc.rust-lang.org/nightly/book/ch03-03-how-functions-work.html">How Functions Work</a>, The Rust Programming Language.</span></li><li>Oldest first: 9 faults with 3 places, 10 with 4.<span><a href="https://nob.cs.ucdavis.edu/classes/ecs150-2008-02/handouts/memory/mm-belady.html">Belady&#x27;s Anomaly</a>, University of California, Davis.</span></li></ul>
 <div class="srckeep"><p class="src">The demos work out every result live on your device. The cooks are a simulation, not a measurement of your processor. More about the proved compiler: <a href="https://compcert.org/">CompCert</a>.</p></div></div><!--/sources-->
 </div></section>
 
