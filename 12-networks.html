@@ -44,13 +44,14 @@ svg.net{width:100%;height:auto;display:block}
 <h1>Networks and the internet</h1>
 <p>A <a class="term" href="#words" data-g="network">network</a> is two or more computers connected so they can share data. The <b>internet</b> is a network of networks: millions of them, joined together, all following the same rules.</p>
 <p>Press <b>Next step</b> to follow what happens in the second after you type a web address on your phone.</p>
+<div class="lvs"><a href="#kinds">Beginner</a><a href="#dns">Intermediate</a><a href="#deeper">Advanced</a></div>
 </div>
 <div class="stage">
 <svg class="net" id="heroNet" viewBox="0 0 600 300" role="img" aria-label="Path from phone to web server"></svg>
 <div id="heroStep"></div>
 </div>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#kinds">Kinds of network</a><a href="#ip">IP addresses</a><a href="#packets">Packets</a><a href="#dns">DNS</a><a href="#url">Web addresses</a><a href="#http">HTTP</a><a href="#layers">Layers</a><a href="#speed">Speed</a><a href="#wifi">Wi-Fi and mobile</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#kinds">Kinds of network</a><a href="#ip">IP addresses</a><a href="#packets">Packets</a><a href="#dns">DNS</a><a href="#url">Web addresses</a><a href="#http">HTTP</a><a href="#layers">Layers</a><a href="#speed">Speed</a><a href="#wifi">Wi-Fi and mobile</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -60,6 +61,7 @@ svg.net{width:100%;height:auto;display:block}
 </div></section>
 
 <section class="band pale" id="kinds"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
 <h2>From your living room to the whole planet</h2>
 <div class="cards">
 <div class="card"><h3>Home network (LAN)</h3><p>A Local Area Network joins the devices in one home, school or office. Your phone, laptop and smart TV talk to one box: the <a class="term" href="#words" data-g="router">router</a>.</p><p class="eg">Connected by Wi-Fi or by cables (Ethernet).</p></div>
@@ -109,6 +111,7 @@ svg.net{width:100%;height:auto;display:block}
 </div></section>
 
 <section class="band" id="dns"><div class="in">
+<span class="lv">Intermediate: how it works</span>
 <h2>DNS: the internet's phone book</h2>
 <div class="two">
 <div>
@@ -200,7 +203,21 @@ Content-Type: text/html
 <details class="hood"><summary>Under the hood: what a 1 looks like on its way to you</summary><div><p>Inside a chip, a 1 is a higher voltage and a 0 is a lower one. In a fiber cable, they become changes in light. Over Wi-Fi, they become changes in a radio wave.</p><p>Every signal fades and picks up noise as it travels. Each router reads the bits and sends out a fresh, clean copy, so small errors don't pile up. Extra check bits help spot the ones that do go wrong. See <a href="electricity.html#r3">Electricity and switches</a> to add noise to a signal yourself.</p></div></details>
 </div></section>
 
-<section class="band" id="quiz-sec"><div class="in">
+<section class="band" id="deeper"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Why the internet is built this way</h2>
+<p>The network itself makes few promises. A packet may get lost, arrive twice or arrive in the wrong order. The computers at both ends sort that out, using <b>TCP</b>. This keeps the middle simple, and it's one reason why the internet could grow so large.</p>
+<p>How fast should a computer send? Nobody tells it. TCP starts slowly, speeds up while everything arrives, and slows down when it notices signs of crowding, such as lost packets. Millions of computers share the lines this way, without anyone in charge.</p>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>TCP</td><td>Everything arrives, and in order</td><td>One lost packet makes the rest wait</td></tr>
+<tr><td>UDP</td><td>No waiting, which suits calls and games</td><td>Lost pieces stay lost, unless the app deals with it</td></tr>
+<tr><td>Keep DNS answers for a day</td><td>Quick, and less traffic</td><td>A changed address takes longer to reach everyone</td></tr>
+<tr><td>Keep copies close to people</td><td>Pages load quickly</td><td>Copies can be out of date</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Go further with <a href="networks-in-depth.html">Networks in depth</a>, <a href="wireless.html">Wireless, fiber and satellites</a> and <a href="vpn-and-proxies.html">Private networks and proxies</a>.</p>
+</div></section>
+
+<section class="band pale" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>

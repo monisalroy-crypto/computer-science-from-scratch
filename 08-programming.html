@@ -46,6 +46,7 @@ input[type=range]{width:100%;min-height:44px;padding:0;border:0;accent-color:var
 <h1>Programming basics</h1>
 <p><b>Programming</b> means writing instructions for a computer in a language it can follow. Those instructions are called <a class="term" href="#words" data-g="code">code</a>.</p>
 <p>Almost every program in the world, from a calculator to a video game, is built from the same four ideas: <b>remember things</b> (<a class="term" href="#words" data-g="var">variables</a>), <b>make choices</b> (if/else), <b>repeat</b> (<a class="term" href="#words" data-g="loop">loops</a>), and <b>package steps with a name</b> (<a class="term" href="#words" data-g="func">functions</a>). Learn these and you can read most beginner code.</p>
+<div class="lvs"><a href="#what">Beginner</a><a href="#funcs">Intermediate</a><a href="#deeper">Advanced</a></div>
 </div>
 <div class="stage" aria-label="A tiny program running line by line">
 <div class="codeview" id="heroCode"></div>
@@ -53,7 +54,7 @@ input[type=range]{width:100%;min-height:44px;padding:0;border:0;accent-color:var
 <div class="out" id="heroOut" aria-live="polite"></div>
 </div>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What code is</a><a href="#langs">Languages</a><a href="#vars">Variables</a><a href="#types">Types</a><a href="#ifs">Decisions</a><a href="#loops">Loops</a><a href="#funcs">Functions</a><a href="#bugs">Bugs</a><a href="#play">Playground</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What code is</a><a href="#langs">Languages</a><a href="#vars">Variables</a><a href="#types">Types</a><a href="#ifs">Decisions</a><a href="#loops">Loops</a><a href="#funcs">Functions</a><a href="#bugs">Bugs</a><a href="#play">Playground</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -63,6 +64,7 @@ input[type=range]{width:100%;min-height:44px;padding:0;border:0;accent-color:var
 </div></section>
 
 <section class="band pale" id="what"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
 <h2>Code is a recipe written very, very precisely</h2>
 <div class="two">
 <div>
@@ -169,6 +171,7 @@ input[type=range]{width:100%;min-height:44px;padding:0;border:0;accent-color:var
 </div></section>
 
 <section class="band pale" id="funcs"><div class="in">
+<span class="lv">Intermediate: how it works</span>
 <h2>Functions: a named machine you can reuse</h2>
 <div class="two">
 <div>
@@ -221,7 +224,21 @@ total = add_tax(<span class="n">50</span>)   <span class="c"># total is now 60.0
 <p style="margin-top:16px">Ready to write your own? The next lesson, <a href="programming-practice.html">Programming practice</a>, has twelve exercises that check your answers.</p>
 </div></section>
 
-<section class="band" id="quiz-sec"><div class="in">
+<section class="band" id="deeper"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>What happens under your program</h2>
+<p>Python doesn't run your text directly. It first turns it into simpler instructions, called <b>bytecode</b>, and then a program carries those out one by one. Languages such as C are turned into the processor's own instructions before you run them. That's why the same loop usually runs much faster in C.</p>
+<p>Another difference is when mistakes show up. Python finds a wrong type only when it reaches that line. Languages such as Java and Rust check types before the program starts. They catch more early, and ask you to write more.</p>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>Use Python</td><td>Short code, quick to write and change</td><td>Slower for heavy calculations</td></tr>
+<tr><td>Use a language that checks types first</td><td>Many mistakes are found before anyone runs it</td><td>More to write and learn</td></tr>
+<tr><td>Use a ready-made library</td><td>Hours of work saved</td><td>You depend on other people's code</td></tr>
+<tr><td>Write very clever, short code</td><td>Fewer lines</td><td>Hard to read in six months, also for you</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Go further with <a href="how-languages-work.html">How programming languages work</a>, <a href="ways-to-program.html">Ways to program</a> and <a href="debugging.html">Debugging and error messages</a>.</p>
+</div></section>
+
+<section class="band pale" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>

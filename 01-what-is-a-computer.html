@@ -106,6 +106,8 @@ footer p{color:#dfe6ff}
 nav.jump .scroll{overflow-x:auto}
 .sitenext{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}.sitenext a{color:#fff;font-weight:600}
 </style>
+<style>a{color:var(--blue)}.stack{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}.stack th,.stack td{text-align:left;vertical-align:top}.stack th{background:var(--pale);font-weight:600}
+@media(max-width:600px){.stack{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--soft)}.stack td:empty{display:none}}</style>
 <link rel="stylesheet" href="assets/theme.css">
 <script src="assets/common.js"></script>
 </head>
@@ -115,9 +117,10 @@ nav.jump .scroll{overflow-x:auto}
 <div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>What a computer is</h1>
 <p>A computer is a machine that takes in information, follows instructions to work on it, keeps it, and gives you a result.</p>
+<div class="lvs"><a href="#watch">Beginner</a><a href="#five">Intermediate</a><a href="#deeper">Advanced</a></div>
 </div></header>
 
-<section class="band"><div class="in hero">
+<section class="band" id="watch"><div class="in hero">
 <div>
 <svg id="dia" viewBox="0 0 360 320" role="img" aria-label="Diagram: input connects to the processor, which connects to output, memory and storage">
 <g id="wires"></g>
@@ -130,6 +133,7 @@ nav.jump .scroll{overflow-x:auto}
 <div class="row" style="margin-bottom:12px">
 <div class="seg" role="group" aria-label="Diagram labels"><button id="vComp" class="on">Computer view</button><button id="vKit">Kitchen view</button></div>
 </div>
+<span class="lv">Beginner: what it is and why</span>
 <h2>Watch it work</h2>
 <p class="muted">Pick an everyday task, then step through it.</p>
 <div class="row" id="scens" style="margin-bottom:14px"></div>
@@ -141,7 +145,8 @@ nav.jump .scroll{overflow-x:auto}
 </div>
 </div></section>
 
-<section class="band pale"><div class="in">
+<section class="band pale" id="five"><div class="in">
+<span class="lv">Intermediate: how it works</span>
 <h2>Five parts, one pattern</h2>
 <p>Every computer, from a phone to a supercomputer, has these five jobs. The physical parts you can touch are <b>hardware</b>. The instructions that tell the hardware what to do are <b>software</b>, also called programs or apps.</p>
 <div class="parts" id="parts"></div>
@@ -173,7 +178,21 @@ nav.jump .scroll{overflow-x:auto}
 <div class="devs" id="devs"></div>
 </div></section>
 
-<section class="band pale"><div class="in">
+<section class="band pale" id="deeper"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Why computers are built this way</h2>
+<p>Nearly all computers follow a plan from the 1940s: the program is kept in the same memory as the data. That's why one machine can be a game console now and a calculator a minute later. You only load different instructions.</p>
+<p>The plan has a weak spot. Everything the processor needs must travel from memory, and that trip is slow compared with the processor itself. So designers keep small, very fast copies of recent data right beside the processor, called a <b>cache</b>. Much of modern computer design is about waiting less.</p>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>Put memory and processor on one chip</td><td>Quick, and saves battery</td><td>You usually can't add memory later</td></tr>
+<tr><td>Add more cores</td><td>Several jobs run at the same time</td><td>One single job may not get any faster</td></tr>
+<tr><td>Add a special chip for graphics or AI</td><td>Very fast at that one kind of work</td><td>Costs money and space, and other work can't use it</td></tr>
+<tr><td>Run everything faster</td><td>Every job speeds up</td><td>More heat, and a shorter battery life</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Go on with <a href="gates-to-cpu.html">Gates to CPU</a> to see how a processor works inside, or <a href="inside-the-box.html">Inside the box</a> for the real parts.</p>
+</div></section>
+
+<section class="band"><div class="in">
 <h2>Quick quiz</h2>
 <div id="quiz"></div>
 <div class="panel"><div id="score">0 of 7</div><p class="muted" id="scoreMsg" style="margin:0 0 10px">Answer every question to see how you did.</p><button id="qReset">Try again</button></div>

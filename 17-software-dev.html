@@ -43,13 +43,14 @@ svg.git{width:100%;height:auto;display:block}
 <h1>Building software</h1>
 <p>Writing code (see the Programming basics lesson) is only part of making software. Real apps are built by <b>teams</b> who must agree what to build, split up the work, keep track of every change, test that nothing broke, and release updates safely to millions of people.</p>
 <p>This is <b>software engineering</b>. Most teams work in short cycles of a week or two, tracking tasks on a board like this one. Move the cards along.</p>
+<div class="lvs"><a href="#cycle">Beginner</a><a href="#git">Intermediate</a><a href="#deeper">Advanced</a></div>
 </div>
 <div class="stage">
 <div class="board" id="heroBoard"></div>
 <p id="heroMsg" style="color:#dfe6ff;margin-top:10px"></p>
 </div>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#cycle">The life cycle</a><a href="#methods">Waterfall and agile</a><a href="#roles">Who does what</a><a href="#git">Git</a><a href="#tests">Testing</a><a href="#review">Code review</a><a href="#cicd">CI/CD</a><a href="#after">After release</a><a href="#biz">CRM and ERP</a><a href="#open">Open source</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#cycle">The life cycle</a><a href="#methods">Waterfall and agile</a><a href="#roles">Who does what</a><a href="#git">Git</a><a href="#tests">Testing</a><a href="#review">Code review</a><a href="#cicd">CI/CD</a><a href="#after">After release</a><a href="#biz">CRM and ERP</a><a href="#open">Open source</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -59,6 +60,7 @@ svg.git{width:100%;height:auto;display:block}
 </div></section>
 
 <section class="band pale" id="cycle"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
 <h2>The software life cycle</h2>
 <p>Whatever method a team uses, the same activities happen. This is often called the <a class="term" href="#words" data-g="sdlc">software development life cycle</a> (SDLC). Step through it with a made-up example: a pizza-ordering app.</p>
 <div class="flow" id="cycFlow"></div>
@@ -98,6 +100,7 @@ svg.git{width:100%;height:auto;display:block}
 </div></section>
 
 <section class="band" id="git"><div class="in">
+<span class="lv">Intermediate: how it works</span>
 <h2>Git: a time machine for code</h2>
 <div class="two">
 <div>
@@ -211,7 +214,21 @@ svg.git{width:100%;height:auto;display:block}
 </div>
 </div></section>
 
-<section class="band pale" id="quiz-sec"><div class="in">
+<section class="band pale" id="deeper"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Why large projects are hard</h2>
+<p>Adding people to a late project often makes it later. The new people need help from the ones who are already busy. And in a team of 5 there are 10 pairs of people who may need to talk. In a team of 10, there are already 45. Fred Brooks described this in 1975, and it's still true.</p>
+<p>Quick fixes are like borrowing money. You get something now, and pay a little extra with every later change. This is called <b>technical debt</b>. A bit of it is normal. The trouble starts when nobody pays it back, and every small change takes a week.</p>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>Release small changes often</td><td>Problems are small and easy to find</td><td>You need good automatic tests</td></tr>
+<tr><td>Test nearly everything</td><td>You can change code without fear</td><td>Tests need time to write and to look after</td></tr>
+<tr><td>Everyone reviews every change</td><td>Fewer mistakes, and shared knowledge</td><td>Changes wait for a reviewer</td></tr>
+<tr><td>Write a new version from scratch</td><td>A clean start</td><td>It often takes far longer than planned, and old lessons are lost</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Go further with <a href="software-architecture.html">Software architecture</a>, <a href="running-well.html">Running software well</a> and <a href="working-in-tech.html">Working in a tech company</a>.</p>
+</div></section>
+
+<section class="band" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>

@@ -39,6 +39,7 @@ svg.map{width:100%;height:auto;display:block;background:var(--card);border:1px s
 <h1>Big ideas and history</h1>
 <p>Computing wasn't invented in one go. It grew from looms, census machines, wartime code-breaking and some very deep questions about what can be worked out by rules at all. This lesson meets the people behind it, and one of the strangest results in all of science: <b>some problems can never be solved by any computer, however powerful.</b></p>
 <p>Start with a <b>Turing machine</b>: Alan Turing's 1936 imaginary computer. A head reads one square of a tape, follows a rule, writes, and moves. This one adds 1 to a binary number. Press Play.</p>
+<div class="lvs"><a href="#timeline">Beginner</a><a href="#turing">Intermediate</a><a href="#deeper">Advanced</a></div>
 </div>
 <div class="stage">
 <div class="row"><select id="tmIn" aria-label="Starting number"><option value="1011">1011 (11)</option><option value="111">111 (7)</option><option value="1001">1001 (9)</option></select><button class="primary" id="tmStep">Step</button><button id="tmPlay">Play</button><button id="tmReset">Reset</button></div>
@@ -48,7 +49,7 @@ svg.map{width:100%;height:auto;display:block;background:var(--card);border:1px s
 <p id="tmMsg" style="color:#dfe6ff;margin-top:8px" aria-live="polite"></p>
 </div>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#timeline">Timeline</a><a href="#turing">Turing's big idea</a><a href="#halting">The halting problem</a><a href="#hard">Too slow to solve</a><a href="#heuristics">Rules of thumb</a><a href="#ai-q">Can machines think?</a><a href="#path">The whole path</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#timeline">Timeline</a><a href="#turing">Turing's big idea</a><a href="#halting">The halting problem</a><a href="#hard">Too slow to solve</a><a href="#heuristics">Rules of thumb</a><a href="#ai-q">Can machines think?</a><a href="#path">The whole path</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -58,12 +59,14 @@ svg.map{width:100%;height:auto;display:block;background:var(--card);border:1px s
 </div></section>
 
 <section class="band pale" id="timeline"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
 <h2>A short history of computing</h2>
 <div class="row" id="tlBtns" style="margin-bottom:12px"></div>
 <div class="tl" id="tl"></div>
 </div></section>
 
 <section class="band" id="turing"><div class="in">
+<span class="lv">Intermediate: how it works</span>
 <h2>Turing's big idea: one machine can do anything computable</h2>
 <div class="two">
 <div>
@@ -149,7 +152,21 @@ svg.map{width:100%;height:auto;display:block;background:var(--card);border:1px s
 </div>
 </div></section>
 
-<section class="band" id="quiz-sec"><div class="in">
+<section class="band" id="deeper"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>What these limits mean in practice</h2>
+<p>No program can decide, for every possible program, whether it will stop. That rules out more than it seems to. There can't be a perfect virus scanner or a perfect bug finder either, for the same kind of reason. Real tools live with it: they miss some problems, raise some false alarms, or say "I don't know".</p>
+<p>"Too slow" is a different kind of limit. We could find the best route for a traveling salesperson, if we had enough time. Nobody knows a method that is always quick, and nobody has proven that there isn't one. That's the famous question of whether <b>P equals NP</b>.</p>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>Search for the perfect answer</td><td>You know it's the best</td><td>It can take longer than anyone can wait</td></tr>
+<tr><td>Use a rule of thumb</td><td>An answer in seconds</td><td>It may not be the best one</td></tr>
+<tr><td>A tool that raises too many alarms</td><td>It misses less</td><td>People stop reading the alarms</td></tr>
+<tr><td>Prove that a program is right</td><td>Certainty about what you proved</td><td>A lot of work, so it's kept for critical parts</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Go further with <a href="hard-problems.html">Hard problems</a>, <a href="machines-and-languages.html">Machines and languages</a> and <a href="proving.html">Proving software correct</a>.</p>
+</div></section>
+
+<section class="band pale" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>

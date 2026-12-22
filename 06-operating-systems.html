@@ -200,6 +200,8 @@ nav.jump .scroll{overflow-x:auto}
 .xlane{border:1px solid var(--line);border-radius:12px;padding:10px;font:14px/1.7 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--card);min-height:150px}
 .xlane div.h{background:var(--hi);color:#0b0d14;border-radius:4px}
 </style>
+<style>a{color:var(--blue)}.stack{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}.stack th,.stack td{text-align:left;vertical-align:top}.stack th{background:var(--pale);font-weight:600}
+@media(max-width:600px){.stack{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--soft)}.stack td:empty{display:none}}</style>
 <link rel="stylesheet" href="assets/theme.css">
 <script src="assets/common.js"></script>
 </head>
@@ -209,8 +211,9 @@ nav.jump .scroll{overflow-x:auto}
 <div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Operating systems</h1>
 <p>The operating system is the manager that sits between your apps and the <a class="term" href="#words" data-g="hardware">hardware</a>. Windows, macOS, Android and iOS are all operating systems.</p>
+<div class="lvs"><a href="#kernel">Beginner</a><a href="#cpu">Intermediate</a><a href="#deeper">Advanced</a></div>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#kernel">Kernel</a><a href="#layers">Layers</a><a href="#jobs-sec">Six jobs</a><a href="#cpu">Taking turns</a><a href="#memory">Memory</a><a href="#files-sec">Files</a><a href="#boot">Start-up</a><a href="#cli">Command line</a><a href="#accounts">Accounts</a><a href="#install">Installs and updates</a><a href="#interrupts">Interrupts</a><a href="#power">Battery</a><a href="#network">Getting online</a><a href="#vm">Virtual machines</a><a href="#concurrency">Two things at once</a><a href="#oses-sec">Windows, macOS…</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#kernel">Kernel</a><a href="#layers">Layers</a><a href="#jobs-sec">Six jobs</a><a href="#cpu">Taking turns</a><a href="#memory">Memory</a><a href="#files-sec">Files</a><a href="#boot">Start-up</a><a href="#cli">Command line</a><a href="#accounts">Accounts</a><a href="#install">Installs and updates</a><a href="#interrupts">Interrupts</a><a href="#power">Battery</a><a href="#network">Getting online</a><a href="#vm">Virtual machines</a><a href="#concurrency">Two things at once</a><a href="#oses-sec">Windows, macOS…</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -220,6 +223,7 @@ nav.jump .scroll{overflow-x:auto}
 </div></section>
 
 <section class="band pale" id="kernel"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
 <h2>What is a kernel?</h2>
 <p>The <b>kernel</b> is the core of the operating system. It is the one piece of software that is allowed to give orders straight to the hardware: the processor, memory, storage, screen, camera and so on. Everything else, including the rest of the operating system and every app, has to ask the kernel to do things for it.</p>
 <p><b>Think of a car.</b> The kernel is the engine and gearbox, hidden under the hood doing the real work. The rest of the operating system is the dashboard, the steering wheel and the pedals: the parts you see and touch. Apps are the trips you take. You never reach into the engine yourself. You press the pedal, and the car does the rest.</p>
@@ -271,6 +275,7 @@ nav.jump .scroll{overflow-x:auto}
 
 <section class="band" id="cpu"><div class="in two">
 <div>
+<span class="lv">Intermediate: how it works</span>
 <h2>Taking turns on the processor</h2>
 <p>A processor <a class="term" href="#words" data-g="core">core</a> can only run one thing at a time. The operating system gives each running app a tiny slice of time, often a few thousandths of a second, then switches to the next. It switches so fast that everything looks like it runs at once. Modern chips have several cores, so a few apps really can run side by side, but there are still far more tasks than cores.</p>
 <p class="muted">Tap apps to open or close them. Use slow motion to see the switching.</p>
@@ -456,7 +461,21 @@ nav.jump .scroll{overflow-x:auto}
 <div class="oses" id="oses"></div>
 </div></section>
 
-<section class="band" id="quiz-sec"><div class="in">
+<section class="band" id="deeper"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>How systems are designed, and what they trade away</h2>
+<p>How much belongs in the kernel? Linux puts drivers and file systems inside it. That's quick, but a faulty driver can bring down the whole machine. Other systems keep the kernel tiny and run drivers as ordinary programs. A crash then stays small, but the parts must send each other more messages.</p>
+<p>Switching between programs isn't free either. The processor must save one program's place and load the next one's, and the new program's data isn't in the fast cache yet. If a system switches too often, it spends its time on switching. If it switches too rarely, the mouse feels stuck.</p>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>Short turns on the processor</td><td>Everything feels quick to respond</td><td>More time lost to switching</td></tr>
+<tr><td>Use the disk when memory is full</td><td>Programs keep running</td><td>Everything can become very slow</td></tr>
+<tr><td>Ask permission for the camera and files</td><td>One bad app can do less harm</td><td>People get tired of the questions and tap yes</td></tr>
+<tr><td>Wait before writing to the disk</td><td>Saving feels instant</td><td>A power outage can lose the last few seconds</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Go further with <a href="linux.html">Linux</a>, <a href="program-memory.html">How programs use memory</a>, <a href="threads-and-locks.html">Threads and locks</a> and <a href="containers.html">Virtual machines and containers</a>.</p>
+</div></section>
+
+<section class="band pale" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <div id="quiz"></div>
 <div class="panel"><div id="score">0 of 16</div><p class="muted" id="scoreMsg" style="margin:0 0 10px">Answer every question to see how you did.</p><button id="qReset">Try again</button></div>

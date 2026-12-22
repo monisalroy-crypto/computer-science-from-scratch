@@ -61,6 +61,7 @@
 <h1>Security</h1>
 <p><b>Computer security</b> means keeping data and systems safe from people who shouldn't read, change or break them. It's built on three goals, often called the <b>CIA triad</b>: <b>C</b>onfidentiality (only the right people can see it), <b>I</b>ntegrity (nobody can secretly change it), and <b>A</b>vailability (it works when you need it).</p>
 <p>Most real attacks don't start with genius hacking. They start with a weak password or a convincing fake email. Type a password to see how long a computer would take to guess it.</p>
+<div class="lvs"><a href="#threats">Beginner</a><a href="#hashing">Intermediate</a><a href="#deeper">Advanced</a></div>
 </div>
 <div class="stage">
 <label for="pw" style="color:#dfe6ff;font-weight:600">Try a password (it never leaves this page)</label>
@@ -71,7 +72,7 @@
 <p class="muted" style="color:#c4d1ff">A rough estimate, assuming an attacker with a stolen password file who can try 10 billion guesses a second. Don't type a password you really use.</p>
 </div>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#threats">Threats</a><a href="#malware-types">Malware</a><a href="#chain">Attack chain</a><a href="#passwords">Passwords</a><a href="#mfa">Two-step login</a><a href="#hashing">Hashing</a><a href="#crypto">Encryption</a><a href="#keys">Public keys</a><a href="#network-sec">Network</a><a href="#phish">Spot the scam</a><a href="#coders">For coders</a><a href="#web-attacks">Web attacks</a><a href="#defense">Defense in depth</a><a href="#soc">Defenders</a><a href="#cases">Real attacks</a><a href="#careers">Careers</a><a href="#habits">Safe habits</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#threats">Threats</a><a href="#malware-types">Malware</a><a href="#chain">Attack chain</a><a href="#passwords">Passwords</a><a href="#mfa">Two-step login</a><a href="#hashing">Hashing</a><a href="#crypto">Encryption</a><a href="#keys">Public keys</a><a href="#network-sec">Network</a><a href="#phish">Spot the scam</a><a href="#coders">For coders</a><a href="#web-attacks">Web attacks</a><a href="#defense">Defense in depth</a><a href="#soc">Defenders</a><a href="#cases">Real attacks</a><a href="#careers">Careers</a><a href="#habits">Safe habits</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -81,6 +82,7 @@
 </div></section>
 
 <section class="band pale" id="threats"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
 <h2>The most common threats</h2>
 <div class="cards">
 <div class="card"><h3>Phishing</h3><p>Fake emails, texts or calls pretending to be your bank, a delivery firm or your boss, to trick you into typing a password or paying money.</p><p class="eg">One of the most common ways attacks begin.</p></div>
@@ -166,6 +168,7 @@
 </div></section>
 
 <section class="band" id="hashing"><div class="in">
+<span class="lv">Intermediate: how it works</span>
 <h2>Hashing: how sites store your password without knowing it</h2>
 <div class="two">
 <div>
@@ -405,7 +408,21 @@
 <p class="msg" id="habitMsg"></p>
 </div></section>
 
-<section class="band" id="quiz-sec"><div class="in">
+<section class="band" id="deeper"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>How professionals think about security</h2>
+<p>Nothing is perfectly safe, so professionals ask four questions. What do we have that's worth protecting? Who might want it? How could they get in? What would it cost us? Then they spend their effort where the danger is greatest. This is called <b>threat modeling</b>.</p>
+<p>Older networks trusted everything inside the office. The newer idea is <b>zero trust</b>: every request is checked, wherever it comes from, and each person gets only the access they need. If one laptop is taken over, the attacker doesn't get everything.</p>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>Ask for a second step at every login</td><td>A stolen password isn't enough</td><td>People need longer to log in</td></tr>
+<tr><td>Install updates at once</td><td>Known holes are closed quickly</td><td>An update can break something</td></tr>
+<tr><td>Give each person little access</td><td>One stolen account does less harm</td><td>More requests for permission</td></tr>
+<tr><td>Keep detailed logs</td><td>You can see what happened</td><td>They cost space, and hold private data themselves</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Go further with <a href="attacks.html">Attacks and weak spots</a>, <a href="secure-code.html">Writing secure code</a>, <a href="defending.html">Defending an organization</a>, <a href="cryptography.html">Cryptography</a> and <a href="who-can-do-what.html">Who can do what</a>.</p>
+</div></section>
+
+<section class="band pale" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>

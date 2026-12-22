@@ -44,13 +44,14 @@
 <h1>How apps talk to each other</h1>
 <p>You press one button to order a pair of shoes. Behind that button, <b>several separate programs</b> have to pass messages: the shop, the bank, the warehouse and the email sender. They're often run by different companies.</p>
 <p>This page shows the main ways they do it, and what happens when one of them stops working. Step through one order first.</p>
+<div class="lvs"><a href="#api">Beginner</a><a href="#queue">Intermediate</a><a href="#deeper">Advanced</a></div>
 </div>
 <div class="stage">
 <div class="flow" id="hFlow" style="margin-top:0"></div>
 <div id="hStep"></div>
 </div>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#api">APIs</a><a href="#hook">Webhooks</a><a href="#queue">Queues</a><a href="#kafka">Kafka</a><a href="#micro">Microservices</a><a href="#retry">Safe retries</a><a href="#signin">Sign in with Google</a><a href="#real">At real companies</a><a href="#pick">Pick the tool</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#api">APIs</a><a href="#hook">Webhooks</a><a href="#queue">Queues</a><a href="#kafka">Kafka</a><a href="#micro">Microservices</a><a href="#retry">Safe retries</a><a href="#signin">Sign in with Google</a><a href="#real">At real companies</a><a href="#pick">Pick the tool</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -60,6 +61,7 @@
 </div></section>
 
 <section class="band pale" id="api"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
 <h2>APIs: asking another program for something</h2>
 <div class="two">
 <div>
@@ -102,6 +104,7 @@
 </div></section>
 
 <section class="band pale" id="queue"><div class="in">
+<span class="lv">Intermediate: how it works</span>
 <h2>Message queues: a waiting line that loses nothing</h2>
 <p>A <a class="term" href="#words" data-g="queue">message queue</a> sits between two programs. One puts jobs in. The other takes them out when it's ready, and tells the queue when each job is finished. It's the queue from the Data structures lesson, kept safe on its own server.</p>
 <p><b>Try this:</b> place two orders. Then switch Email off and place two more. Do it both ways and compare what happens to the customer.</p>
@@ -205,7 +208,21 @@
 </div></section>
 
 
-<section class="band" id="quiz-sec"><div class="in">
+<section class="band" id="deeper"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>What nobody can promise you</h2>
+<p>When no answer comes back, a program can't know whether the message got lost or only the reply did. So a system has to choose. It can send a message <b>at most once</b>, and sometimes lose it. Or it can send it <b>at least once</b>, and sometimes repeat it. Most choose the second, and make repeats harmless.</p>
+<p>Order is another problem. Kafka splits a busy topic into <b>partitions</b>, so that several programs can share the work. Order is kept inside a partition, but not between them. That's why all events for one customer are usually sent to the same partition.</p>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>Ask and wait (API)</td><td>You know the result at once</td><td>If the other side is down, you're stuck</td></tr>
+<tr><td>Leave a message in a queue</td><td>The other side may be busy or down</td><td>The answer comes later, or you must ask for it</td></tr>
+<tr><td>Keep every event</td><td>You can replay the past</td><td>It needs storage, and care with private data</td></tr>
+<tr><td>Split into many small services</td><td>Teams can work on their own</td><td>More messages, and more ways to fail</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Go further with <a href="distributed-systems.html">Distributed systems</a>, <a href="system-design.html">System design</a> and <a href="who-can-do-what.html">Who can do what</a>.</p>
+</div></section>
+
+<section class="band pale" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>

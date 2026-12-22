@@ -36,6 +36,7 @@
 <h1>JSON and data formats</h1>
 <p>Programs constantly pass data to each other: your weather app asks a server for today's forecast, a game saves your progress, a website sends your order to a shop. They need a shared way to <b>write data down as text</b>. That's a <a class="term" href="#words" data-g="format">data format</a>.</p>
 <p>The most popular one today is <a class="term" href="#words" data-g="json">JSON</a> (say "JAY-son"), short for JavaScript Object Notation. It's just text, people can read it, and nearly every programming language can read and write it. Fill in the card and watch the JSON write itself.</p>
+<div class="lvs"><a href="#why">Beginner</a><a href="#nest">Intermediate</a><a href="#deeper">Advanced</a></div>
 </div>
 <div class="stage">
 <div class="two" style="gap:14px">
@@ -49,7 +50,7 @@
 </div>
 </div>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#why">Why formats</a><a href="#parts">The building blocks</a><a href="#rules">Rules</a><a href="#check">Validator</a><a href="#nest">Nesting</a><a href="#fix">Fix it</a><a href="#code">In code</a><a href="#apis">APIs</a><a href="#others">Other formats</a><a href="#work">Formats at work</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#why">Why formats</a><a href="#parts">The building blocks</a><a href="#rules">Rules</a><a href="#check">Validator</a><a href="#nest">Nesting</a><a href="#fix">Fix it</a><a href="#code">In code</a><a href="#apis">APIs</a><a href="#others">Other formats</a><a href="#work">Formats at work</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -59,6 +60,7 @@
 </div></section>
 
 <section class="band pale" id="why"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
 <h2>Why programs need a shared format</h2>
 <div class="two">
 <div>
@@ -125,6 +127,7 @@
 </div></section>
 
 <section class="band pale" id="nest"><div class="in">
+<span class="lv">Intermediate: how it works</span>
 <h2>Nesting: objects inside arrays inside objects</h2>
 <div class="two">
 <div>
@@ -226,7 +229,21 @@ back = json.dumps(person)    <span class="c"># dictionary → text</span></pre>
 <p class="src">Sources: <a href="https://x12.org/products/transaction-sets">X12, transaction sets</a>; <a href="https://www.hl7.org/fhir/json.html">HL7, FHIR in JSON</a>; <a href="https://www.iso20022.org/about-iso-20022">ISO 20022</a>; <a href="https://datatracker.ietf.org/doc/html/rfc5545">iCalendar, RFC 5545</a>; <a href="https://datatracker.ietf.org/doc/html/rfc7946">GeoJSON, RFC 7946</a>.</p>
 </div></section>
 
-<section class="band pale" id="quiz-sec"><div class="in">
+<section class="band pale" id="deeper"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>The limits of JSON</h2>
+<p>JSON has one kind of number, and it doesn't say how large or exact a number may be. JavaScript can't hold every whole number above 9,007,199,254,740,991 exactly, so a long order number can change its last digits on the way. That's why many systems send long ID numbers as text, in quotes.</p>
+<p>JSON also doesn't say which fields must be there. For that, teams write a <b>schema</b>: a description such as "email is text and is required". A program can then check each message before using it. And as data formats change over time, it's safest to add new fields and leave the old ones alone.</p>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>JSON</td><td>People can read it, and every language knows it</td><td>Field names are repeated in every record</td></tr>
+<tr><td>A binary format, such as Protocol Buffers</td><td>Smaller and quicker to read</td><td>People can't read it without a tool</td></tr>
+<tr><td>CSV</td><td>Very small, and opens in a spreadsheet</td><td>No nesting, and no types</td></tr>
+<tr><td>Check every message with a schema</td><td>Bad data is stopped at the door</td><td>Somebody must keep the schema up to date</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Go further with <a href="backend.html">Backend development</a> and <a href="apps-talk.html">How apps talk to each other</a>.</p>
+</div></section>
+
+<section class="band" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>

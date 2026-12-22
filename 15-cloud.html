@@ -42,6 +42,7 @@ svg.world{width:100%;height:auto;display:block}
 <h1>Cloud computing</h1>
 <p><b>"The cloud" is other people's computers.</b> Instead of buying and running your own servers, you rent computing power, storage and ready-made services from a provider over the internet, and pay for what you use, like electricity from the grid.</p>
 <p>The biggest providers are Amazon Web Services (AWS), Microsoft Azure and Google Cloud. Netflix, banks, your phone's photo backup and most apps you use run on clouds like these. Switch between the options to see who looks after what.</p>
+<div class="lvs"><a href="#what">Beginner</a><a href="#models">Intermediate</a><a href="#deeper">Advanced</a></div>
 </div>
 <div class="stage">
 <div class="row" id="heroBtns"></div>
@@ -50,7 +51,7 @@ svg.world{width:100%;height:auto;display:block}
 <p class="muted" style="color:#c4d1ff">Yellow: you manage it. White: the provider does.</p>
 </div>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What it is</a><a href="#where">Data centers</a><a href="#models">IaaS, PaaS, SaaS</a><a href="#virt">VMs and containers</a><a href="#scale">Scaling</a><a href="#serverless">Serverless</a><a href="#auto">Automation</a><a href="#cdn">CDNs</a><a href="#cost">Costs and risks</a><a href="#sort">Sort them</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What it is</a><a href="#where">Data centers</a><a href="#models">IaaS, PaaS, SaaS</a><a href="#virt">VMs and containers</a><a href="#scale">Scaling</a><a href="#serverless">Serverless</a><a href="#auto">Automation</a><a href="#cdn">CDNs</a><a href="#cost">Costs and risks</a><a href="#sort">Sort them</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -60,6 +61,7 @@ svg.world{width:100%;height:auto;display:block}
 </div></section>
 
 <section class="band pale" id="what"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
 <h2>What makes something "cloud"</h2>
 <div class="two">
 <div>
@@ -100,6 +102,7 @@ svg.world{width:100%;height:auto;display:block}
 </div></section>
 
 <section class="band pale" id="models"><div class="in">
+<span class="lv">Intermediate: how it works</span>
 <h2>IaaS, PaaS and SaaS: how much do you want to manage?</h2>
 <div class="two">
 <div>
@@ -246,7 +249,21 @@ svg.world{width:100%;height:auto;display:block}
 <div id="game"></div>
 </div></section>
 
-<section class="band pale" id="quiz-sec"><div class="in">
+<section class="band pale" id="deeper"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>The hard parts of the cloud</h2>
+<p>Cloud providers split a region into <b>zones</b>: separate data centers with their own power and network. If you run your app in two zones, one can fail and people hardly notice. But the two copies must agree on the data, and the messages between them take time.</p>
+<p>You and the provider also share the work of security. The provider looks after the buildings, the machines and the basic services. You look after your data, your passwords and your settings. Many cloud leaks come from a setting that somebody left open, not from a break-in at the provider.</p>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>Run in two zones</td><td>One data center can fail</td><td>You pay for more machines, and for data sent between them</td></tr>
+<tr><td>Serverless</td><td>No machines to look after, and little or no cost when nobody uses it</td><td>The first request after a pause can be slow</td></tr>
+<tr><td>Use the provider's own special services</td><td>Quick to build</td><td>Hard to move to another provider later</td></tr>
+<tr><td>Reserve machines for a year</td><td>A lower price</td><td>You pay even if you don't need them</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Go further with <a href="containers.html">Virtual machines and containers</a>, <a href="running-well.html">Running software well</a> and <a href="system-design.html">System design</a>.</p>
+</div></section>
+
+<section class="band" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>

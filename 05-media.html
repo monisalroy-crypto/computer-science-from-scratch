@@ -38,6 +38,7 @@ canvas{width:100%;max-width:360px;height:auto;image-rendering:pixelated;border:1
 <h1>Pixels, sound and compression</h1>
 <p>In the Binary and logic lesson you saw that computers only store 1s and 0s. So how does a computer hold a selfie, a song or an emoji? The trick is always the same: <b>agree a code that turns the thing into numbers</b>, then store the numbers in binary.</p>
 <p>Type anything below, emoji included, and see the numbers your computer actually stores.</p>
+<div class="lvs"><a href="#sizes">Beginner</a><a href="#why">Intermediate</a><a href="#deeper">Advanced</a></div>
 </div>
 <div class="stage">
 <label for="heroIn" style="font-weight:600;color:#dfe6ff">Type some text</label>
@@ -46,7 +47,7 @@ canvas{width:100%;max-width:360px;height:auto;image-rendering:pixelated;border:1
 <p id="heroSum" style="color:#dfe6ff;margin-top:10px"></p>
 </div>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#sizes">Bits to gigabytes</a><a href="#text">Text</a><a href="#images">Images</a><a href="#sound">Sound</a><a href="#why">Why compress</a><a href="#lossless">Lossless</a><a href="#lossy">Lossy</a><a href="#video">Video</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#sizes">Bits to gigabytes</a><a href="#text">Text</a><a href="#images">Images</a><a href="#sound">Sound</a><a href="#why">Why compress</a><a href="#lossless">Lossless</a><a href="#lossy">Lossy</a><a href="#video">Video</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -56,6 +57,7 @@ canvas{width:100%;max-width:360px;height:auto;image-rendering:pixelated;border:1
 </div></section>
 
 <section class="band pale" id="sizes"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
 <h2>From bits to gigabytes</h2>
 <div class="two">
 <div>
@@ -136,6 +138,7 @@ canvas{width:100%;max-width:360px;height:auto;image-rendering:pixelated;border:1
 </div></section>
 
 <section class="band pale" id="why"><div class="in">
+<span class="lv">Intermediate: how it works</span>
 <h2>Why we compress</h2>
 <p><a class="term" href="#words" data-g="compress">Compression</a> means storing the same thing in fewer bits. Smaller files load faster (see the Networks lesson), cost less to store (see the Cloud lesson), and fit more on your phone. There are two kinds:</p>
 <div class="cards">
@@ -195,6 +198,20 @@ canvas{width:100%;max-width:360px;height:auto;image-rendering:pixelated;border:1
 <div><b>≈ 300×</b><span>smaller after compression</span></div>
 </div>
 </div>
+</div></section>
+
+<section class="band pale" id="deeper"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>How real formats do it, and where they give up</h2>
+<p>A JPEG photo is cut into blocks of 8 by 8 dots. Each block is described as a mix of simple patterns, from smooth to very detailed. The finest patterns are stored roughly or dropped, because eyes hardly notice them. That's also why a strongly squeezed photo shows little squares.</p>
+<p>No method can shrink every file. If one could, you could run it again and again until nothing was left. Files that look random, such as encrypted or already compressed ones, don't get smaller. That's a limit of mathematics, not of today's programs.</p>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>PNG</td><td>Every dot is kept exactly</td><td>Large files for photos</td></tr>
+<tr><td>JPEG</td><td>Small photo files</td><td>Detail is lost for good, and lost again at each new save</td></tr>
+<tr><td>A newer format, such as AVIF</td><td>Smaller files at a similar quality</td><td>Slower to create, and very old programs can't open it</td></tr>
+<tr><td>A higher video bitrate</td><td>A cleaner picture in fast scenes</td><td>More data to store and send</td></tr>
+</tbody></table>
+<p style="margin-top:16px">The <a href="information-theory.html">Information theory</a> lesson explains the limit, and <a href="signals.html">Signal processing</a> shows how sounds are split into waves.</p>
 </div></section>
 
 <section class="band" id="quiz-sec"><div class="in">

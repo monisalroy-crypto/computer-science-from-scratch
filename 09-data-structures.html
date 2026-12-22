@@ -45,6 +45,7 @@ svg.tree,svg.graph{width:100%;height:auto;display:block;max-width:640px}
 <h1>Data structures</h1>
 <p>A <a class="term" href="#words" data-g="ds">data structure</a> is a way of organizing data in memory so a program can use it well. Same data, different shape, very different speed.</p>
 <p>You already use them every day without the names. Your browser's <b>Back</b> button is a <b>stack</b>. A printer's waiting jobs are a <b>queue</b>. Your contacts app is a <b>dictionary</b>. Your folders are a <b>tree</b>. A map app's roads are a <b>graph</b>.</p>
+<div class="lvs"><a href="#why">Beginner</a><a href="#dict">Intermediate</a><a href="#deeper">Advanced</a></div>
 </div>
 <div class="stage" aria-label="The same five items shown in different structures">
 <div class="row" id="heroBtns"></div>
@@ -52,7 +53,7 @@ svg.tree,svg.graph{width:100%;height:auto;display:block;max-width:640px}
 <p id="heroTxt" style="margin-top:10px;color:#dfe6ff"></p>
 </div>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#why">Why it matters</a><a href="#list">Lists</a><a href="#stack">Stacks</a><a href="#queue">Queues</a><a href="#dict">Dictionaries</a><a href="#tree">Trees</a><a href="#graph">Graphs</a><a href="#compare">Compare</a><a href="#game">Pick one</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#why">Why it matters</a><a href="#list">Lists</a><a href="#stack">Stacks</a><a href="#queue">Queues</a><a href="#dict">Dictionaries</a><a href="#tree">Trees</a><a href="#graph">Graphs</a><a href="#compare">Compare</a><a href="#game">Pick one</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -62,6 +63,7 @@ svg.tree,svg.graph{width:100%;height:auto;display:block;max-width:640px}
 </div></section>
 
 <section class="band pale" id="why"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
 <h2>Why the shape of data matters</h2>
 <div class="two">
 <div>
@@ -147,6 +149,7 @@ svg.tree,svg.graph{width:100%;height:auto;display:block;max-width:640px}
 </div></section>
 
 <section class="band pale" id="dict"><div class="in">
+<span class="lv">Intermediate: how it works</span>
 <h2>Dictionaries: look things up by name</h2>
 <div class="two">
 <div>
@@ -227,7 +230,21 @@ svg.tree,svg.graph{width:100%;height:auto;display:block;max-width:640px}
 <div class="game" id="pickGame"></div>
 </div></section>
 
-<section class="band" id="quiz-sec"><div class="in">
+<section class="band" id="deeper"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>What it costs inside the computer</h2>
+<p>A Python list is a row of places next to each other in memory. When the row is full, Python reserves a larger one and copies everything over. That one step is slow, but it happens so rarely that adding to the end is quick on average.</p>
+<p>A dictionary turns each key into a number that says where to look. Sometimes two keys land on the same place. The dictionary then has to look further, so it keeps some places empty to make this rare. You pay for the speed with memory.</p>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>List</td><td>Quick to reach item number 5,000</td><td>Slow to insert at the front</td></tr>
+<tr><td>Linked blocks</td><td>Quick to insert, once you're at the right place</td><td>Slow to reach item number 5,000</td></tr>
+<tr><td>Dictionary</td><td>Finds a key in about one step</td><td>Uses more memory, and can't list keys in sorted order by itself</td></tr>
+<tr><td>Balanced tree</td><td>Stays sorted, and is still quick</td><td>More steps than a dictionary, and harder to write</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Go further with <a href="data-structures-2.html">Advanced data structures</a> and <a href="program-memory.html">How programs use memory</a>.</p>
+</div></section>
+
+<section class="band pale" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>

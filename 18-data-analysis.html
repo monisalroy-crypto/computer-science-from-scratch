@@ -40,6 +40,7 @@ label.sel{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
 <h1>Data analysis</h1>
 <p>Every app, shop and hospital collects data: sales, clicks, temperatures, test results. On its own, a big table of numbers tells you very little. <b>Data analysis</b> is the craft of turning raw data into answers you can trust, and then into decisions.</p>
 <p>All through this page you'll analyze three weeks of sales from a small café. Here's its first question: <b>does the weather change what people buy?</b></p>
+<div class="lvs"><a href="#process">Beginner</a><a href="#summary">Intermediate</a><a href="#deeper">Advanced</a></div>
 </div>
 <div class="stage">
 <p style="margin:0 0 6px;color:#dfe6ff;font-weight:600">Average sales per day, by weather</p>
@@ -48,7 +49,7 @@ label.sel{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
 <p id="heroMsg" style="color:#dfe6ff;margin-top:8px"></p>
 </div>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#process">The process</a><a href="#data">What data looks like</a><a href="#clean">Cleaning</a><a href="#summary">Summaries</a><a href="#group">Group and compare</a><a href="#dist">Distributions</a><a href="#charts">Choosing a chart</a><a href="#corr">Correlation</a><a href="#lies">Misleading charts</a><a href="#sample">Samples</a><a href="#tools">Tools and jobs</a><a href="#pipe">Pipelines and warehouses</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#process">The process</a><a href="#data">What data looks like</a><a href="#clean">Cleaning</a><a href="#summary">Summaries</a><a href="#group">Group and compare</a><a href="#dist">Distributions</a><a href="#charts">Choosing a chart</a><a href="#corr">Correlation</a><a href="#lies">Misleading charts</a><a href="#sample">Samples</a><a href="#tools">Tools and jobs</a><a href="#pipe">Pipelines and warehouses</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -58,6 +59,7 @@ label.sel{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
 </div></section>
 
 <section class="band pale" id="process"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
 <h2>The data analysis process</h2>
 <div class="two">
 <div>
@@ -114,6 +116,7 @@ label.sel{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
 </div></section>
 
 <section class="band" id="summary"><div class="in">
+<span class="lv">Intermediate: how it works</span>
 <h2>Summaries: describing data in a few numbers</h2>
 <div class="two">
 <div>
@@ -297,7 +300,21 @@ print(cafe["temp"].corr(cafe["iced"]))           <span class="c"># correlation r
 <p class="src">Source: <a href="https://cloud.google.com/learn/what-is-a-data-warehouse">Google Cloud, what is a data warehouse</a>.</p>
 </div></section>
 
-<section class="band pale" id="quiz-sec"><div class="in">
+<section class="band pale" id="deeper"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Where careful analysis can still go wrong</h2>
+<p>A pattern can turn around when you split the data. A hospital may look worse overall, yet be better for light cases and also better for serious ones. That happens if it takes in far more serious cases. This is called <b>Simpson's paradox</b>. So always ask which groups are hidden inside an average.</p>
+<p>If you look at enough things, some will match by pure luck. Test 20 ideas that are all wrong, with the usual limit of 5%, and on average one will look right. Honest analysts decide what they're testing before they look, and they say how many things they tried.</p>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>Use the average</td><td>Everyone knows it</td><td>A few extreme values can pull it far away</td></tr>
+<tr><td>Use the median</td><td>Extreme values hardly matter</td><td>It hides how extreme they are</td></tr>
+<tr><td>Remove odd values</td><td>Clearer charts</td><td>You may throw away the most important fact</td></tr>
+<tr><td>Run an experiment</td><td>It can show a cause</td><td>It takes time, and isn't always fair or possible</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Go further with <a href="statistics.html">Statistics for computing</a>, <a href="counting-and-chance.html">Counting and chance</a> and <a href="data-engineering.html">Data engineering</a>.</p>
+</div></section>
+
+<section class="band" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>

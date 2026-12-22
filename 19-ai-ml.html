@@ -47,6 +47,7 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <h1>AI and machine learning</h1>
 <p><b>Artificial intelligence</b> (AI) means computers doing tasks that normally need human intelligence: understanding speech, recognizing faces, translating, writing. Most modern AI is built with <a class="term" href="#words" data-g="ml">machine learning</a>: instead of a programmer writing every rule, the computer <b>finds the patterns itself from examples</b>.</p>
 <p>Try it. Tap the chart to add apples (red circles) and lemons (yellow diamonds) by size and color, then press <b>Train</b>. The model learns a line that separates them, then guesses for new fruit.</p>
+<div class="lvs"><a href="#what">Beginner</a><a href="#how">Intermediate</a><a href="#deeper">Advanced</a></div>
 </div>
 <div class="stage">
 <div class="row"><button id="hA" class="on">Add apples</button><button id="hB">Add lemons</button><button id="hAdd">Add one for me</button><button class="primary" id="hTrain">Train</button><button id="hTest">Test a new fruit</button><button id="hClear">Start again</button></div>
@@ -54,7 +55,7 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <p id="hMsg" style="color:#dfe6ff;margin-top:8px" aria-live="polite"></p>
 </div>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">AI, ML, deep learning</a><a href="#rules">Rules versus learning</a><a href="#how">How learning works</a><a href="#kinds">Three kinds</a><a href="#neuron">A neuron</a><a href="#nets">Neural networks</a><a href="#overfit">Overfitting</a><a href="#llm">Chatbots</a><a href="#tokens">Tokens</a><a href="#apps">Uses</a><a href="#stats">Data thinking</a><a href="#limits">Limits and risks</a><a href="#use">Using AI well</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">AI, ML, deep learning</a><a href="#rules">Rules versus learning</a><a href="#how">How learning works</a><a href="#kinds">Three kinds</a><a href="#neuron">A neuron</a><a href="#nets">Neural networks</a><a href="#overfit">Overfitting</a><a href="#llm">Chatbots</a><a href="#tokens">Tokens</a><a href="#apps">Uses</a><a href="#stats">Data thinking</a><a href="#limits">Limits and risks</a><a href="#use">Using AI well</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -64,6 +65,7 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 </div></section>
 
 <section class="band pale" id="what"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
 <h2>AI, machine learning and deep learning</h2>
 <div class="two">
 <div>
@@ -109,6 +111,7 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 </div></section>
 
 <section class="band pale" id="how"><div class="in">
+<span class="lv">Intermediate: how it works</span>
 <h2>How learning works, step by step</h2>
 <div class="two">
 <div>
@@ -288,7 +291,21 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 </div>
 </div></section>
 
-<section class="band" id="quiz-sec"><div class="in">
+<section class="band" id="deeper"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>How models are built, and where they stop</h2>
+<p>Training means changing the weights a tiny bit, millions of times, so that the error shrinks. The computer works out for each weight which direction helps. For a large model this needs thousands of chips for weeks. Using the finished model is far cheaper for each question, but it adds up when millions of people ask.</p>
+<p>A model only knows patterns from its training data. If the world changes, it slowly gets worse, and nobody gets an error message. A chatbot can also give a wrong answer in perfect sentences, because it's built to continue text in a likely way. So serious uses need tests, sources and a person who checks.</p>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>A bigger model</td><td>Often better answers</td><td>Slower, and more expensive to run</td></tr>
+<tr><td>A small model on your own device</td><td>Private, and works offline</td><td>It can do less</td></tr>
+<tr><td>Let it look things up first</td><td>Newer facts, and you can check the source</td><td>It can still misread what it finds</td></tr>
+<tr><td>Let it act by itself</td><td>Saves time on dull work</td><td>A mistake now does something, not only says something</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Go further with <a href="training-models.html">Training and testing models</a>, <a href="neural-networks.html">Neural networks, vision and language</a>, <a href="language-models.html">How chatbots work</a> and <a href="building-with-ai.html">Building with AI</a>.</p>
+</div></section>
+
+<section class="band pale" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>

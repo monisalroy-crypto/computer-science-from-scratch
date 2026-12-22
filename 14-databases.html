@@ -36,6 +36,7 @@
 <h1>Databases</h1>
 <p>A <a class="term" href="#words" data-g="db">database</a> is an organized store of data that many people and programs can search and change at once, safely, without losing anything.</p>
 <p>Every app you use sits on one. Your bank balance, your online orders, your messages, your followers: all rows in a database somewhere. Apps ask questions using a language called <a class="term" href="#words" data-g="sql">SQL</a>. Try one: pick a question and watch the matching rows light up.</p>
+<div class="lvs"><a href="#why">Beginner</a><a href="#join">Intermediate</a><a href="#deeper">Advanced</a></div>
 </div>
 <div class="stage">
 <div class="row" id="heroQ"></div>
@@ -43,7 +44,7 @@
 <div class="scroll"><table class="tbl" id="heroTbl"></table></div>
 </div>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#why">Why not a spreadsheet</a><a href="#tables">Tables and keys</a><a href="#sql">SQL builder</a><a href="#groupby">Totals</a><a href="#change">Changing data</a><a href="#join">Joins</a><a href="#index">Indexes</a><a href="#tx">Transactions</a><a href="#nosql">NoSQL</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#why">Why not a spreadsheet</a><a href="#tables">Tables and keys</a><a href="#sql">SQL builder</a><a href="#groupby">Totals</a><a href="#change">Changing data</a><a href="#join">Joins</a><a href="#index">Indexes</a><a href="#tx">Transactions</a><a href="#nosql">NoSQL</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -53,6 +54,7 @@
 </div></section>
 
 <section class="band pale" id="why"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
 <h2>Why not just use a spreadsheet?</h2>
 <div class="two">
 <div>
@@ -140,6 +142,7 @@
 </div></section>
 
 <section class="band" id="join"><div class="in">
+<span class="lv">Intermediate: how it works</span>
 <h2>Joins: combining tables</h2>
 <div class="two">
 <div>
@@ -219,7 +222,21 @@
 </div>
 </div></section>
 
-<section class="band" id="quiz-sec"><div class="in">
+<section class="band" id="deeper"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>How a database keeps its promises</h2>
+<p>Before it changes the real data, a database writes the plan into a <b>log</b> on the disk. If the power fails halfway, it reads the log when it starts again. It finishes what was agreed, and undoes what wasn't. That's how "all or nothing" survives a crash.</p>
+<p>You say what you want in SQL, but not how to find it. A part called the <b>query planner</b> chooses the way. It looks at how many rows there are and which indexes exist. Its guesses can be wrong, so slow questions are often solved by asking the database to show its plan.</p>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>Add an index</td><td>Finding rows gets much faster</td><td>Each new row takes longer to save, and the index needs space</td></tr>
+<tr><td>Store each fact once</td><td>Nothing can contradict itself</td><td>Questions need more joins</td></tr>
+<tr><td>Strict transactions</td><td>No strange results when many people work at once</td><td>People sometimes wait for each other</td></tr>
+<tr><td>Read from a copy</td><td>The main database has less to do</td><td>The copy can be a moment behind</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Go further with <a href="database-design.html">Database design</a>, <a href="advanced-sql.html">Advanced SQL</a> and <a href="databases-at-scale.html">Databases at scale</a>.</p>
+</div></section>
+
+<section class="band pale" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>

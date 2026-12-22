@@ -49,6 +49,7 @@
 <h1>Programming, part 2</h1>
 <p>The Programming basics lesson gave you the four basic building blocks: variables, decisions, loops and functions. Real programs need a few more tools: ways to <b>model things</b> (objects), cope when things <b>go wrong</b> (errors), <b>remember</b> things after the program closes (files), and keep code <b>tidy</b> as it grows (scope).</p>
 <p>Start with objects. A <a class="term" href="#words" data-g="class">class</a> is a blueprint; each <a class="term" href="#words" data-g="object">object</a> made from it has its own data. Make some pets and look after them.</p>
+<div class="lvs"><a href="#oop">Beginner</a><a href="#errors">Intermediate</a><a href="#deeper">Advanced</a></div>
 </div>
 <div class="stage">
 <div class="row"><input id="petName" value="Biscuit" aria-label="Pet name" style="width:9em"><select id="petType" aria-label="Kind"><option>Dog</option><option>Cat</option></select><button class="primary" id="petNew">new Pet()</button></div>
@@ -56,7 +57,7 @@
 <p id="petMsg" style="color:#dfe6ff;margin-top:8px;font:14px 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace" aria-live="polite"></p>
 </div>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#oop">Objects and classes</a><a href="#strings">Strings</a><a href="#scope">Scope</a><a href="#random">Randomness</a><a href="#errors">Errors</a><a href="#valid">Validation</a><a href="#files">Files</a><a href="#paradigms">Paradigms</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#oop">Objects and classes</a><a href="#strings">Strings</a><a href="#scope">Scope</a><a href="#random">Randomness</a><a href="#errors">Errors</a><a href="#valid">Validation</a><a href="#files">Files</a><a href="#paradigms">Paradigms</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -66,6 +67,7 @@
 </div></section>
 
 <section class="band pale" id="oop"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
 <h2>Objects and classes: bundling data with actions</h2>
 <div class="two">
 <div>
@@ -160,6 +162,7 @@ roll = random.randint(<span class="n">1</span>, <span class="n">6</span>)   <spa
 </div></section>
 
 <section class="band pale" id="errors"><div class="in">
+<span class="lv">Intermediate: how it works</span>
 <h2>Errors: plan for things going wrong</h2>
 <div class="two">
 <div>
@@ -252,6 +255,20 @@ nums.even_total()</pre></div>
          nums))</pre></div>
 </div>
 <p class="muted" style="margin-top:12px"><code>%</code> means remainder after division (often called MOD): <code>7 % 2</code> is 1, so a number is even when <code>n % 2 == 0</code>. Its partner, whole-number division (DIV), is <code>7 // 2</code> = 3 in Python.</p>
+</div></section>
+
+<section class="band pale" id="deeper"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Designing code that lasts</h2>
+<p>Objects are useful, but they can be overused. If a dog is an animal, and a robot dog is a dog, does a robot dog eat? Long family trees of classes break on questions like this. Many programmers prefer to build an object from small parts: it <b>has</b> a motor and <b>has</b> a speaker. This is called composition.</p>
+<p>Text is trickier than it looks as well. What looks like one character can be several inside the computer. In Python, a family emoji can have a length of 7, and the letter é can be stored in two ways that look the same but don't count as equal.</p>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>Hide data inside an object</td><td>You can change the inside later</td><td>More code to write</td></tr>
+<tr><td>Pass values to a function, and use no global ones</td><td>Easy to test and to understand</td><td>Longer lists of parameters</td></tr>
+<tr><td>Stop at the first error</td><td>Mistakes are noticed at once</td><td>One bad line can stop a long job</td></tr>
+<tr><td>Save to a plain text file</td><td>Anyone can open and read it</td><td>Two programs writing at once can damage it</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Go further with <a href="software-architecture.html">Software architecture</a>, <a href="regex.html">Finding text with patterns</a> and <a href="ways-to-program.html">Ways to program</a>.</p>
 </div></section>
 
 <section class="band" id="quiz-sec"><div class="in">

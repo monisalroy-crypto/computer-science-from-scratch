@@ -39,6 +39,7 @@ input[type=color]{width:60px;height:44px;padding:2px}
 <li><a class="term" href="#words" data-g="js">JavaScript</a> says <b>what it does</b>: reacting to clicks, updating without reloading.</li>
 </ul>
 <p>Switch each layer on and off to see what it adds.</p>
+<div class="lvs"><a href="#journey">Beginner</a><a href="#css">Intermediate</a><a href="#deeper">Advanced</a></div>
 </div>
 <div class="stage">
 <div class="row"><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="lHtml" checked disabled style="width:22px;min-height:22px"> HTML</label><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="lCss" checked style="width:22px;min-height:22px"> CSS</label><label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" id="lJs" checked style="width:22px;min-height:22px"> JavaScript</label></div>
@@ -46,7 +47,7 @@ input[type=color]{width:60px;height:44px;padding:2px}
 <p id="lMsg" style="color:#dfe6ff;margin-top:8px"></p>
 </div>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#journey">What the browser does</a><a href="#html">HTML</a><a href="#css">CSS</a><a href="#editor">Live editor</a><a href="#js">JavaScript</a><a href="#ends">Front and back end</a><a href="#cookies">Cookies</a><a href="#a11y">Accessibility</a><a href="#tools">Tools and next steps</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#journey">What the browser does</a><a href="#html">HTML</a><a href="#css">CSS</a><a href="#editor">Live editor</a><a href="#js">JavaScript</a><a href="#ends">Front and back end</a><a href="#cookies">Cookies</a><a href="#a11y">Accessibility</a><a href="#tools">Tools and next steps</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -56,6 +57,7 @@ input[type=color]{width:60px;height:44px;padding:2px}
 </div></section>
 
 <section class="band pale" id="journey"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
 <h2>What your browser does with a page</h2>
 <p>The Networks lesson followed a request to the server and back. Here's what happens after the HTML arrives.</p>
 <div class="flow" id="jFlow"></div>
@@ -87,6 +89,7 @@ input[type=color]{width:60px;height:44px;padding:2px}
 </div></section>
 
 <section class="band pale" id="css"><div class="in">
+<span class="lv">Intermediate: how it works</span>
 <h2>CSS: rules for how things look</h2>
 <div class="two">
 <div>
@@ -221,7 +224,21 @@ btn.addEventListener(<span class="s">"click"</span>, () =&gt; {
 </div>
 </div></section>
 
-<section class="band" id="quiz-sec"><div class="in">
+<section class="band" id="deeper"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>How browsers draw a page, and what slows it down</h2>
+<p>The browser turns HTML into a tree of parts, adds the CSS rules, works out where everything goes, and then paints it. If a script changes a size, the browser may have to work out the layout again. Many small changes in a row can make a page stutter.</p>
+<p>Many large sites build pages with JavaScript in the browser, so the first page can stay blank until the script has arrived. Others build the page on the server, so that people see something at once. Lots of sites now do both.</p>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>Build the page on the server</td><td>Something to read at once, also on slow phones</td><td>The server has more to do</td></tr>
+<tr><td>Build the page in the browser</td><td>Moving between screens feels quick</td><td>A slow start, and nothing works without the script</td></tr>
+<tr><td>Use a framework, such as React</td><td>Large apps stay in order</td><td>More code to download and learn</td></tr>
+<tr><td>Load pictures only when needed</td><td>A faster start and less data</td><td>Pictures can pop in late</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Go further with <a href="designing-for-people.html">Designing for people</a>, <a href="backend.html">Backend development</a> and <a href="secure-code.html">Writing secure code</a>.</p>
+</div></section>
+
+<section class="band pale" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>

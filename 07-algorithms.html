@@ -174,6 +174,7 @@ nav.jump .scroll{overflow-x:auto}
 <h1>Algorithms</h1>
 <p>An <a class="term" href="#words" data-g="algo">algorithm</a> is a clear, step-by-step recipe for solving a problem. This lesson looks at two jobs computers do all day: <b>sorting</b> (putting things in order) and <b>searching</b> (finding one thing).</p>
 <p>The big idea: <b>how</b> you do a job matters more than how fast your computer is. In a sorted list of one billion items, a smart search needs at most <b>30 checks</b>. Checking one by one could need a billion.</p>
+<div class="lvs"><a href="#what">Beginner</a><a href="#searching">Intermediate</a><a href="#deeper">Advanced</a></div>
 </div>
 <div class="recipe" aria-label="A sorting recipe running on five numbers">
 <ol id="heroSteps">
@@ -185,7 +186,7 @@ nav.jump .scroll{overflow-x:auto}
 <div class="tiles" id="heroTiles"></div>
 </div>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What it is</a><a href="#bigo">Speed (Big O)</a><a href="#sorting">Sorting</a><a href="#compare">Compare sorts</a><a href="#searching">Searching</a><a href="#guess">Guessing game</a><a href="#hash">Hashing</a><a href="#maps">Maps</a><a href="#think">Thinking skills</a><a href="#recursion">Recursion</a><a href="#strategies">Strategies</a><a href="#mistakes">Mistakes</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What it is</a><a href="#bigo">Speed (Big O)</a><a href="#sorting">Sorting</a><a href="#compare">Compare sorts</a><a href="#searching">Searching</a><a href="#guess">Guessing game</a><a href="#hash">Hashing</a><a href="#maps">Maps</a><a href="#think">Thinking skills</a><a href="#recursion">Recursion</a><a href="#strategies">Strategies</a><a href="#mistakes">Mistakes</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
 
 <section class="band" id="words"><div class="in">
 <h2>Words you'll need</h2>
@@ -195,6 +196,7 @@ nav.jump .scroll{overflow-x:auto}
 </div></section>
 
 <section class="band pale" id="what"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
 <h2>An algorithm is a recipe a computer can follow exactly</h2>
 <div class="two">
 <div>
@@ -297,6 +299,7 @@ END</pre>
 </div></section>
 
 <section class="band pale" id="searching"><div class="in">
+<span class="lv">Intermediate: how it works</span>
 <h2>Searching: one by one, or by halves</h2>
 <p>Both methods search the same sorted list of 10 numbers. Pick a number to find, then press <b>Next check</b> to race them.</p>
 <div class="row" id="tBtns"></div>
@@ -465,7 +468,21 @@ factorial(4)   # 4 × 3 × 2 × 1 = 24</pre>
 </div>
 </div></section>
 
-<section class="band" id="quiz-sec"><div class="in">
+<section class="band" id="deeper"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>What Big O leaves out</h2>
+<p>Big O says how the work grows. It doesn't say how long one step takes. For a list of ten items, a simple method often beats a clever one, because the clever one has more to set up. Real sorting programs mix the two: they split a big list cleverly, then sort the small pieces the simple way.</p>
+<p>There's also a floor. A method that sorts only by comparing two items at a time can't do better than about n × log n comparisons in the worst case. Nobody will ever invent one that does, and that has been proven. You can only go faster if you know something extra, such as that every value is a whole number from 1 to 100.</p>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
+<tr><td>Sort first, then search by halves</td><td>Every later search is very quick</td><td>Sorting takes time, so it isn't worth it for one search</td></tr>
+<tr><td>Use a hash table</td><td>Finds an item in about one step</td><td>Uses more memory, and doesn't keep items sorted</td></tr>
+<tr><td>Remember earlier answers</td><td>No work is done twice</td><td>The answers take up memory</td></tr>
+<tr><td>Accept a good answer, not the best</td><td>Finishes in time</td><td>You may not know how far off it is</td></tr>
+</tbody></table>
+<p style="margin-top:16px">Go further with <a href="problem-patterns.html">Problem-solving patterns</a>, <a href="hard-problems.html">Hard problems</a> and <a href="proof.html">Proof and discrete math</a>.</p>
+</div></section>
+
+<section class="band pale" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Tap an answer to check it. <span id="score">0 of 12</span></p>
 <p class="muted" id="scoreMsg"></p>
