@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project: exchange health data safely</title>
-<meta name="claude:search" content="Part of a beginner computer science course: a hands-on project with invented patients. In seven checked steps you write a Python program that receives test results from another lab: read the message, find what's missing, convert units, match the right patient, ignore repeats, handle corrections, and control who may look.">
+<meta name="claude:search" content="Part of a beginner computer science course: a hands-on project with invented patients. In eight checked steps you write a Python program that receives test results from another lab: read the message, find what's missing, convert units, refuse what can't be right, match the right patient, ignore repeats, handle corrections, and control who may look.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -140,6 +140,9 @@ def receive(text):
     problems = missing(message)
     if problems:
         return "rejected: missing " + ", ".join(problems)
+    wrong = problem(message)
+    if wrong:
+        return "rejected: " + wrong
     if message["id"] in seen:
         return "duplicate"
     value = to_mg(message["value"], message["unit"])
@@ -182,6 +185,27 @@ def read_message(text):
     if unit == "mmol/L":
         return round(value * 18.016, 1)
     return None`]],w:"Without this step, 5.5 would land next to 99, and a healthy person would look very ill."},
+{n:"Can it be right?",t:'<p>Everything can be there and still be wrong. Write <code>problem(message)</code>. It returns a text for the first thing that\'s wrong, or <code>None</code> if all is well. Check in this order:</p><ol><li><code>"id must be text"</code></li><li><code>"patient needs a name and a birth date"</code>, if the patient isn\'t a dictionary, or if <code>name</code> or <code>born</code> isn\'t there, is empty or isn\'t text</li><li><code>"unknown test"</code>, if the test isn\'t in <code>TESTS</code></li><li><code>"value must be a number"</code>. <code>True</code> and <code>False</code> aren\'t numbers here</li><li><code>"value is impossible"</code>, if it isn\'t from 0 to 10,000</li></ol>',
+ add:[["TESTS",'TESTS = ["glucose"]'],["problem",`def problem(message):
+    return None`]],
+ k:[[`print(problem(${G("lab-1")}))`,"None"],[`m = ${G("lab-1")}\nfor patient in ["Ana Silva", {"name": "Ana Silva"}, {"name": "", "born": "1980-04-02"}, {"name": 7, "born": "1980-04-02"}]:\n    m["patient"] = patient\n    print(problem(m))`,Array(4).fill("patient needs a name and a birth date").join("\n")],[`m = ${G("lab-1")}\nfor value in ["high", True, [5.5], -5, 99999, float("nan"), 0]:\n    m["value"] = value\n    print(problem(m))`,"value must be a number\nvalue must be a number\nvalue must be a number\nvalue is impossible\nvalue is impossible\nvalue is impossible\nNone"],[`m = ${G("lab-1")}\nm["test"] = "iron"\nprint(problem(m))\nm["id"] = ["lab-1"]\nprint(problem(m))`,"unknown test\nid must be text"]],
+ h:["type(x) == str is True only for text, and type(x) == dict only for a dictionary. For numbers: type(x) in (int, float).","Find out that the patient is a dictionary before you look inside it.","nan means \"not a number\", and comparing it with anything gives False. So ask \"if not 0 <= value <= 10000\", which catches it too."],
+ a:[["TESTS",'TESTS = ["glucose"]'],["problem",`def problem(message):
+    if type(message["id"]) != str:
+        return "id must be text"
+    patient = message["patient"]
+    if type(patient) != dict:
+        return "patient needs a name and a birth date"
+    for key in ["name", "born"]:
+        if type(patient.get(key)) != str or patient[key].strip() == "":
+            return "patient needs a name and a birth date"
+    if message["test"] not in TESTS:
+        return "unknown test"
+    if type(message["value"]) not in (int, float):
+        return "value must be a number"
+    if not 0 <= message["value"] <= 10000:
+        return "value is impossible"
+    return None`]],w:"Your program now refuses messages that would have crashed it, and values that no blood sample can have."},
 {n:"Whose result is it?",t:"<p>There are two patients called Ana Silva. Write <code>match(patients, name, born)</code>. It returns the patient's number if <b>exactly one</b> has this name and this birth date. If none or several do, return <code>None</code>. Capital letters and spaces at the ends of the name shouldn't matter.</p>",
  add:[["patients",PAT],["match",`def match(patients, name, born):
     return None`]],
@@ -193,21 +217,21 @@ def read_message(text):
         if p["name"].lower() == name.strip().lower() and p["born"] == born:
             found.append(p["number"])
     return found[0] if len(found) == 1 else None`]],w:"When it isn't certain, a person decides. The program doesn't guess."},
-{n:"Receive, once",t:'<p>Put it together. <code>receive(text)</code> uses your functions in this order and returns an answer for the lab:</p><ol><li><code>"rejected: not readable"</code></li><li><code>"rejected: missing patient, unit"</code> (whatever is missing)</li><li><code>"duplicate"</code> if a message with this id was already stored</li><li><code>"rejected: unknown unit"</code></li><li><code>"rejected: no single patient"</code></li><li><code>"stored"</code>, after adding <code>{"id", "patient", "test", "value"}</code> to <code>results</code>. The patient is the number, and the value is in mg/dL.</li></ol>',
+{n:"Receive, once",t:'<p>Put it together. <code>receive(text)</code> uses your functions in this order and returns an answer for the lab:</p><ol><li><code>"rejected: not readable"</code></li><li><code>"rejected: missing patient, unit"</code> (whatever is missing)</li><li><code>"rejected: "</code> and the text from <code>problem</code></li><li><code>"duplicate"</code> if a message with this id was already stored</li><li><code>"rejected: unknown unit"</code></li><li><code>"rejected: no single patient"</code></li><li><code>"stored"</code>, after adding <code>{"id", "patient", "test", "value"}</code> to <code>results</code>. The patient is the number, and the value is in mg/dL.</li></ol>',
  add:[["results",`results = []
 seen = {}
 
 def receive(text):
     return "rejected: not readable"`]],
- k:[[`print(receive(${M(G("lab-1"))}))\nprint(results)`,"stored\n[{'id': 'lab-1', 'patient': 1, 'test': 'glucose', 'value': 99.1}]"],[`receive(${M(G("lab-1"))})\nprint(receive(${M(G("lab-1"))}), len(results))`,"duplicate 1"],['print(receive("oops"))\nprint(receive(\'{"id": "x", "test": "glucose", "value": 5}\'))',"rejected: not readable\nrejected: missing patient, unit"],[`m = ${G("lab-7")}\nm["unit"] = "cups"\nprint(receive(json.dumps(m)))\nm["unit"] = "mg/dL"\nm["patient"]["born"] = "1900-01-01"\nprint(receive(json.dumps(m)), len(results))`,"rejected: unknown unit\nrejected: no single patient 0"]],
+ k:[[`print(receive(${M(G("lab-1"))}))\nprint(results)`,"stored\n[{'id': 'lab-1', 'patient': 1, 'test': 'glucose', 'value': 99.1}]"],[`receive(${M(G("lab-1"))})\nprint(receive(${M(G("lab-1"))}), len(results))`,"duplicate 1"],['print(receive("oops"))\nprint(receive(\'{"id": "x", "test": "glucose", "value": 5}\'))',"rejected: not readable\nrejected: missing patient, unit"],[`m = ${G("lab-7")}\nm["unit"] = "cups"\nprint(receive(json.dumps(m)))\nm["unit"] = "mg/dL"\nm["patient"]["born"] = "1900-01-01"\nprint(receive(json.dumps(m)), len(results))`,"rejected: unknown unit\nrejected: no single patient 0"],[`m = ${G("lab-8")}\nm["value"] = "high"\nprint(receive(json.dumps(m)))\nm["value"] = -5\nprint(receive(json.dumps(m)))\nm["patient"] = "Ana Silva"\nprint(receive(json.dumps(m)), len(results))`,"rejected: value must be a number\nrejected: value is impossible\nrejected: patient needs a name and a birth date 0"]],
  h:["Each check returns straight away. What's left at the end is a good message.",'"rejected: missing " + ", ".join(problems) makes that text.',"Remember the id only when the result was stored. A rejected message may be fixed and sent again."],
- a:[["results",RCV("")]],w:"Every message that has the agreed layout now gets an answer. Some bad ones still crash it: a patient without a birth date, or a value that's a word. Can you add those checks?"},
-{n:"Corrections",t:'<p>The lab made a mistake and sends a new message with <code>"replaces": "lab-1"</code>. Never delete the old result. In <code>receive</code>, copy <code>replaces</code> into the stored result if it\'s there.</p><p>Then write <code>current(number)</code>. It returns the results of one patient that <b>haven\'t</b> been replaced by another one.</p>',
+ a:[["results",RCV("")]],w:"Bad messages get an answer too, and none of these stops the program."},
+{n:"Corrections",t:'<p>The lab made a mistake and sends a new message with <code>"replaces": "lab-1"</code>. Never delete the old result.</p><p>First write <code>current(number)</code>. It returns the results of one patient that <b>haven\'t</b> been replaced by another one.</p><p>Then change <code>receive</code>. If the message has <code>replaces</code>, it must name a current result of the <b>same patient</b> and the same test. If it doesn\'t, return <code>"rejected: nothing to correct"</code>. Otherwise one patient\'s correction could hide another patient\'s result. If all is well, copy <code>replaces</code> into the stored result.</p>',
  add:[["current",`def current(number):
     return []`]],
- k:[[`receive(${M(G("lab-1"))})\nm = ${G("lab-2",', "replaces": "lab-1"')}\nm["value"] = 6.0\nprint(receive(json.dumps(m)), len(results))\nprint([(r["id"], r["value"]) for r in current(1)])`,"stored 2\n[('lab-2', 108.1)]"],[`receive(${M(G("lab-1"))})\nreceive(${M(G("lab-3"))})\nprint([r["id"] for r in current(1)], current(3))`,"['lab-1', 'lab-3'] []"]],
- h:["Make the result a variable first, then: if message.get(\"replaces\"): result[\"replaces\"] = ...","In current, first collect the ids that have been replaced: [r.get(\"replaces\") for r in results]"],
- a:[["results",RCV("").replace('    results.append({"id": message["id"], "patient": number, "test": message["test"], "value": value})','    result = {"id": message["id"], "patient": number, "test": message["test"], "value": value}\n    if message.get("replaces"):\n        result["replaces"] = message["replaces"]\n    results.append(result)')],["current",`def current(number):
+ k:[[`receive(${M(G("lab-1"))})\nm = ${G("lab-2",', "replaces": "lab-1"')}\nm["value"] = 6.0\nprint(receive(json.dumps(m)), len(results))\nprint([(r["id"], r["value"]) for r in current(1)])`,"stored 2\n[('lab-2', 108.1)]"],[`receive(${M(G("lab-1"))})\nreceive(${M(G("lab-3"))})\nprint([r["id"] for r in current(1)], current(3))`,"['lab-1', 'lab-3'] []"],[`receive(${M(G("lab-1"))})\nm = ${G("lab-4",', "replaces": "lab-1"')}\nm["patient"] = {"name": "Bo Chen", "born": "1975-01-15"}\nprint(receive(json.dumps(m)))\nprint([r["id"] for r in current(1)], current(3))`,"rejected: nothing to correct\n['lab-1'] []"],[`receive(${M(G("lab-1"))})\nprint(receive(${M(G("lab-2",', "replaces": "lab-1"'))}))\nprint(receive(${M(G("lab-3",', "replaces": "lab-1"'))}))\nprint(receive(${M(G("lab-5",', "replaces": "lab-99"'))}))`,"stored\nrejected: nothing to correct\nrejected: nothing to correct"]],
+ h:["In receive, make the result a variable first. Then: if \"replaces\" in message:","In current, first collect the ids that have been replaced: [r.get(\"replaces\") for r in results]","The ids it may replace: [r[\"id\"] for r in current(number) if r[\"test\"] == message[\"test\"]]"],
+ a:[["results",RCV("").replace('    results.append({"id": message["id"], "patient": number, "test": message["test"], "value": value})','    result = {"id": message["id"], "patient": number, "test": message["test"], "value": value}\n    if "replaces" in message:\n        allowed = [r["id"] for r in current(number) if r["test"] == message["test"]]\n        if message["replaces"] not in allowed:\n            return "rejected: nothing to correct"\n        result["replaces"] = message["replaces"]\n    results.append(result)')],["current",`def current(number):
     replaced = [r.get("replaces") for r in results]
     return [r for r in results if r["patient"] == number and r["id"] not in replaced]`]]},
 {n:"Who may look?",t:"<p>Write <code>view(who, number)</code>. If <code>who</code> is on the patient's <code>team</code>, return the current results. If not, or if there's no such patient, return <code>None</code>.</p><p>Either way, add <code>(who, number, True or False)</code> to <code>log</code>. True means that access was given.</p>",
@@ -222,7 +246,7 @@ def receive(text):
             allowed = True
     log.append((who, number, allowed))
     return current(number) if allowed else None`]],w:"The result got to the right place, once, in one unit, and you can show who looked at it."}];
-const P={key:"health",steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
+const P={key:"health",v:2,steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
 PROJECT.decide($("dc"),[
 ["A name is spelled \"Bo Chan\" in the message and \"Bo Chen\" in the record. The birth date matches.",[["Match it automatically",0,"It's probably the same person. Probably isn't enough when a wrong match can harm someone."],["Put it on a list for a person to check",1,"It takes someone's time each day, but a human looks at the doubtful ones. Many hospitals work this way."],["Throw it away",0,"A result that someone is waiting for vanishes, and nobody knows."]]],
 ["In an emergency, a doctor who isn't on the team needs the record.",[["Refuse, because rules are rules",0,"The patient could come to harm while someone looks for permission."],["Let them in, ask for a reason, and check it later",1,"This is often called \"breaking the glass\". It only works if someone really reads those log entries afterward."],["Let every doctor see everything",0,"It's simple, and it opens the door to curiosity. Famous patients and neighbors get looked up."]]],

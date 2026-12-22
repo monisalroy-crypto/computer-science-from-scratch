@@ -578,5 +578,17 @@ function mount(el,o={}){const id="py"+(++uid);
  /* Enter keeps the indent, and adds one after a colon. Tab is left alone so the keyboard can still leave the box. */
  ta.addEventListener("keydown",e=>{if(e.key=="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();go();return}if(e.key!="Enter"||e.shiftKey||e.isComposing)return;const s=ta.selectionStart,l=ta.value.slice(ta.value.lastIndexOf("\n",s-1)+1,s),pad=/^ */.exec(l)[0]+(/:\s*(#.*)?$/.test(l)?"    ":"");if(pad){e.preventDefault();ta.setRangeText("\n"+pad,s,ta.selectionEnd,"end");ta.dispatchEvent(new Event("input"))}});
  const api={set(c,i){first=c;ta.value=c;if(inp&&i!=null){firstIn=i;inp.value=i}clear()},load(c){ta.value=c},get:()=>ta.value,run:go,first(c){first=c}};api.set(first,firstIn);return api}
-window.PY={run,tokens,parse,mount,KW};
+/* Do two printed results mean the same? The order inside {...} is free, for dictionaries and sets; everything else must match. */
+const same=(a,b)=>{const tidy=t=>{
+  const group=i=>{const L=[];let o="";const close={"[":"]","(":")"},st=[];
+   for(;i<t.length;i++){const c=t[i];
+    if(c=="'"||c=='"'){let j=i+1;while(j<t.length&&t[j]!=c)j+=t[j]=="\\"?2:1;if(j>=t.length)return null;o+=t.slice(i,j+1);i=j}
+    else if(c=="{"){const g=group(i+1);if(!g)return null;o+=g[0];i=g[1]}
+    else if(c=="}"){if(st.length)return null;if(o.trim()||L.length)L.push(o.trim());return["{"+L.sort().join(", ")+"}",i]}
+    else if(c==","&&!st.length){L.push(o.trim());o=""}
+    else{if(close[c])st.push(close[c]);else if(c==st.at(-1))st.pop();o+=c}}
+   return null};
+  let o="";for(let i=0;i<t.length;i++){const g=t[i]=="{"?group(i+1):null;if(g){o+=g[0];i=g[1]}else o+=t[i]}return o};
+ return a===b||tidy(a)===tidy(b)};
+window.PY={same,run,tokens,parse,mount,KW};
 }

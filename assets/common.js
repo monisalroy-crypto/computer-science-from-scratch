@@ -117,7 +117,7 @@ const TOPICS=[
  ["project-search.html","Project: a small search engine","Words, an index and ranking, until your own search box works.","Write it in seven checked steps, then search with your own code.","projects"],
  ["project-model.html","Project: train and test a model","A model that guesses whether an avocado is ripe, and an honest test.","Build it from lists and loops in seven checked steps.","projects"],
  ["project-distributed.html","Project: an app that survives failures","Messages get lost and servers stop, and the app keeps the right count.","Lose messages, copy the data, stop a server, and let it catch up.","projects"],
- ["project-health-data.html","Project: exchange health data safely","Test results from another lab, for invented patients, without mix-ups.","Check, convert, match and protect results in seven checked steps.","projects"],
+ ["project-health-data.html","Project: exchange health data safely","Test results from another lab, for invented patients, without mix-ups.","Check, convert, match and protect results in eight checked steps.","projects"],
  ["calculus.html","Calculus","Speed right now, adding up tiny pieces, and rolling downhill.","Shrink a time gap, walk down a valley, and see where computers must be careful.","optional"],
  ["eigenvectors.html","Eigenvectors and SVD","The directions a matrix doesn't turn, and the patterns hidden in a table.","Hunt for the arrows that don't turn, and rebuild a picture from a few layers.","optional"],
  ["analyzing-algorithms.html","Analyzing algorithms","What Big O means exactly, and how to prove that a loop is right.","Find a limit that holds, unfold merge sort, and count the copies of a growing list.","optional"],
@@ -203,7 +203,7 @@ const PRINTS={"01-what-is-a-computer.html":["1805438186"],
  "maths-you-use.html":["677367915","337320013"],
  "mobile-apps.html":["1713642964","-1672588394"],
  "money.html":["189165074"],
- "more-graph-algorithms.html":["203066082"],
+ "more-graph-algorithms.html":["1676945952"],
  "networks-in-depth.html":["-677090572","-163358925"],
  "neural-networks.html":["-1053158408","-826883976"],
  "privacy.html":["-921832123","-593490082"],
@@ -216,7 +216,7 @@ const PRINTS={"01-what-is-a-computer.html":["1805438186"],
  "project-distributed.html":["-1348855128"],
  "project-expenses.html":["658278120"],
  "project-health-data.html":["721466966"],
- "project-model.html":["173446047"],
+ "project-model.html":["-620902925"],
  "project-search.html":["-674329494"],
  "proof.html":["1040669753","625215306"],
  "proving.html":["1700599111","-51395417"],
@@ -249,7 +249,7 @@ const quizzes=()=>{const all=read("cs-quiz");for(const [f,q] of Object.entries(a
 /* Progress as a file, to carry to another device. Loading adds to what is here and never lowers a score.
    The file comes from outside, so only known lessons and plain numbers are taken from it. */
 const APP="computer-science-from-scratch";
-const pack=()=>({app:APP,version:1,saved:new Date().toISOString(),visited:read("cs-visited"),quiz:read("cs-quiz"),last:read("cs-last"),practice:read("cs-prac"),habits:read("cs-security-habits"),projects:read("cs-proj")});
+const pack=()=>({app:APP,version:1,saved:new Date().toISOString(),visited:Object.fromEntries(COURSE.TOPICS.filter(t=>read("cs-visited")[t[0]]).map(t=>[t[0],1])),quiz:read("cs-quiz"),last:read("cs-last"),practice:read("cs-prac"),habits:read("cs-security-habits"),projects:read("cs-proj")});
 const unpack=text=>{
  let d;try{d=JSON.parse(text)}catch(e){return null}
  if(!d||d.app!==APP||d.version!==1)return null;
@@ -269,7 +269,7 @@ const unpack=text=>{
  write("cs-visited",seen);write("cs-quiz",quiz);mix("cs-prac",d.practice,/^[\w-]{1,20}$/);mix("cs-security-habits",d.habits,/^\d{1,2}$/);
  const proj=read("cs-proj"),flags=x=>Object.fromEntries(Object.entries(obj(x)).filter(([k,v])=>/^\d{1,2}$/.test(k)&&v).map(([k])=>[k,true]));
  for(const [k,v] of Object.entries(obj(d.projects))){if(!/^[a-z-]{1,30}$/.test(k))continue;if(k.endsWith("-list")){proj[k]={...flags(v),...flags(proj[k])};continue}
-  const n=obj(v);if(typeof n.code!="string"||n.code.length>60000||!Array.isArray(n.done))continue;const done=n.done.filter(num);if(!proj[k]||done.length>(proj[k].done||[]).length)proj[k]={code:n.code,done,at:num(n.at)?n.at:0}}
+  const n=obj(v);if(typeof n.code!="string"||n.code.length>60000||!Array.isArray(n.done))continue;const done=n.done.filter(num);if(!proj[k]||done.length>(proj[k].done||[]).length)proj[k]={code:n.code,done,now:[],at:num(n.at)?n.at:0,v:num(n.v)?n.v:1}}
  write("cs-proj",proj);
  if(known.has(obj(d.last).file))write("cs-last",{file:d.last.file});
  return{opened,scores}};

@@ -108,7 +108,7 @@
 </div>
 <div class="panel"><svg id="tpS" viewBox="0 0 340 270" role="img"></svg></div>
 </div>
-<p style="margin-top:16px">This trick is called temperature scaling. One number, chosen on the validation data, divides the model's inner scores. The order of its answers stays the same, so the most likely answer doesn't change. Only the confidence becomes honest.</p>
+<p style="margin-top:16px">This trick is called temperature scaling. One number, chosen on the validation data, divides the model's inner scores. The order of its answers stays the same, so the most likely answer doesn't change. Only the confidence changes, and it usually becomes more honest. That isn't guaranteed: if new data differs from the data you tuned it on, the model can be too sure of itself again.</p>
 </div></section>
 
 <section class="band" id="unc"><div class="in">
@@ -147,7 +147,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Random tries beat a grid when few settings matter.<span><a href="https://www.jmlr.org/papers/v13/bergstra12a.html">Random Search for Hyper-Parameter Optimization</a>, Bergstra and Bengio, 2012.</span></li><li>Temperature scaling makes confidence honest.<span><a href="https://arxiv.org/abs/1706.04599">On Calibration of Modern Neural Networks</a>, Guo and others, 2017.</span></li><li>Keep groups together, and test only on later data.<span><a href="https://scikit-learn.org/stable//modules/cross_validation.html">Cross-validation</a>, scikit-learn.</span></li></ul>
+<ul><li>Random tries beat a grid when few settings matter.<span><a href="https://www.jmlr.org/papers/v13/bergstra12a.html">Random Search for Hyper-Parameter Optimization</a>, Bergstra and Bengio, 2012.</span></li><li>Temperature scaling can make confidence more honest.<span><a href="https://arxiv.org/abs/1706.04599">On Calibration of Modern Neural Networks</a>, Guo and others, 2017.</span></li><li>Keep groups together, and test only on later data.<span><a href="https://scikit-learn.org/stable//modules/cross_validation.html">Cross-validation</a>, scikit-learn.</span></li><li>Good calibration on old data is no guarantee for new data.<span><a href="https://arxiv.org/pdf/1906.02530">Can You Trust Your Model&#x27;s Uncertainty?</a>, Ovadia and others, 2019.</span></li></ul>
 <div class="srckeep"><p class="src">All data in this lesson is invented, and the demos work out every result live on your device. Comparing grids with random tries: <a href="https://www.jmlr.org/papers/v13/bergstra12a.html">Bergstra and Bengio, 2012</a>. Temperature scaling: <a href="https://arxiv.org/abs/1706.04599">Guo and others, 2017</a>.</p></div></div><!--/sources-->
 </div></section>
 

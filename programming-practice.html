@@ -187,7 +187,7 @@ const FIX=[
 const norm=s=>s.replace(/[ \t]+$/gm,"").trim();
 /* runs every check and returns [passed, html] */
 function check(x,src){const rows=[];let ok=true,first=null;
- const one=(s,[call,inp,want],hidden)=>{const r=PY.run(s+(call?"\n"+call:""),{input:inp,echo:false}),got=norm(r.out),good=!r.err&&got==want;if(!good){ok=false;first=first||r}
+ const one=(s,[call,inp,want],hidden)=>{const r=PY.run(s+(call?"\n"+call:""),{input:inp,echo:false}),got=norm(r.out),good=!r.err&&PY.same(got,want);if(!good){ok=false;first=first||r}
   const what=hidden?"With other values":call?call.replace(/^print\((.*)\)$/,"$1"):inp?`Typing ${inp}`:"What it prints";
   rows.push(`<div><b class="${good?"ok":"no"}">${good?"Pass":"Not yet"}</b> · ${esc(what)}: should give <code>${esc(want).replace(/\n/g,", ")||"nothing"}</code>${good?"":r.err?`, but it stopped with <code>${esc(r.err.type)}</code>${r.err.type!="Stopped"?" on line "+r.err.line:""}`:`, but gave <code>${esc(got).replace(/\n/g,", ").slice(0,120)||"nothing"}</code>`}</div>`)};
  x.k.forEach(k=>one(src,k));if(ok&&x.k2){const s2=x.pre(src);if(s2!=src)x.k2.forEach(k=>one(s2,k,true))}

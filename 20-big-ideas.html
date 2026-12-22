@@ -254,7 +254,7 @@ function tmStep(){if(tm.halt)return;const c=tm.tape[tm.pos];tm.steps++;
  tm.rule=c=="0"?3:4;tm.tape[tm.pos]="1";tm.halt=true;if(tm.pos==0){tm.tape.unshift("_");tm.pos=1}
  const res=tm.tape.join("").replace(/_/g,"");tmDraw(`Wrote 1 and halted. Answer: ${res} = ${parseInt(res,2)}. Every program your computer runs breaks down into steps this simple.`)}
 $("tmStep").addEventListener("click",()=>{clearInterval(timer);$("tmPlay").textContent="Play";tmStep()});
-$("tmPlay").addEventListener("click",()=>{if(timer){clearInterval(timer);timer=null;$("tmPlay").textContent="Play";return}if(tm.halt)tmInit();$("tmPlay").textContent="Pause";timer=setInterval(()=>{tmStep();if(tm.halt){clearInterval(timer);timer=null;$("tmPlay").textContent="Play"}},RM?50:700)});
+$("tmPlay").addEventListener("click",()=>{if(timer){clearInterval(timer);timer=null;$("tmPlay").textContent="Play";return}if(tm.halt)tmInit();$("tmPlay").textContent="Pause";timer=setInterval(()=>{tmStep();if(tm.halt){clearInterval(timer);timer=null;$("tmPlay").textContent="Play"}},700)});
 $("tmReset").addEventListener("click",()=>{clearInterval(timer);timer=null;$("tmPlay").textContent="Play";tmInit()});
 $("tmIn").addEventListener("change",()=>{clearInterval(timer);timer=null;$("tmPlay").textContent="Play";tmInit()});
 

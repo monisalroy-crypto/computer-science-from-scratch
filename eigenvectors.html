@@ -70,6 +70,7 @@
 <h2>Work it out instead of searching</h2>
 <p>In symbols, "the matrix only stretches this arrow" looks like this. The stretch is written with the Greek letter λ (lambda):</p>
 <p class="big">M v = λ v</p>
+<p>The arrow v must have a length. The zero arrow [0, 0] doesn't count, because every matrix leaves it at zero. But λ may be 0: then the matrix squashes that arrow to nothing, and it can't be undone.</p>
 <div class="two">
 <div>
 <p>For a 2 by 2 matrix with the numbers a, b, c and d, the stretches are the answers to one equation:</p>
@@ -141,7 +142,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Squaring the table loses digits of the small singular values.<span><a href="https://www.netlib.org/utk/people/JackDongarra/etemplates/node196.html">Which Singular Values and Vectors Are Desired?</a>, Netlib.</span></li><li>PageRank: readers click links, and sometimes jump at random.<span><a href="http://infolab.stanford.edu/~backrub/google.html">The Anatomy of a Large-Scale Hypertextual Web Search Engine</a>, Sergey Brin and Lawrence Page, 1998.</span></li></ul>
+<ul><li>Squaring the table loses digits of the small singular values.<span><a href="https://www.netlib.org/utk/people/JackDongarra/etemplates/node196.html">Which Singular Values and Vectors Are Desired?</a>, Netlib.</span></li><li>PageRank: readers click links, and sometimes jump at random.<span><a href="http://infolab.stanford.edu/~backrub/google.html">The Anatomy of a Large-Scale Hypertextual Web Search Engine</a>, Sergey Brin and Lawrence Page, 1998.</span></li><li>The zero arrow doesn&#x27;t count as an eigenvector.<span><a href="https://textbooks.math.gatech.edu/ila/eigenvectors.html">Eigenvalues and Eigenvectors</a>, Interactive Linear Algebra, Georgia Tech.</span></li></ul>
 <div class="srckeep"><p class="src">The demos calculate everything live on your device. The picture is made for this lesson. PageRank's idea was described by Sergey Brin and Larry Page in 1998.</p></div></div><!--/sources-->
 </div></section>
 
@@ -151,8 +152,8 @@
 <script>
 window.PAGE={file:"eigenvectors.html",
 gl:[
-["ev","Eigenvector","An arrow that a matrix makes longer or shorter, or flips, but doesn't turn off its line.","The grain in a piece of wood.","[1, 1] for the matrix [[2, 1], [1, 2]]"],
-["el","Eigenvalue","How many times longer an eigenvector becomes.","The zoom level in that one direction.","3 means three times as long, −1 means flipped"],
+["ev","Eigenvector","An arrow, not the zero arrow, that a matrix makes longer or shorter, or flips, but doesn't turn off its line.","The grain in a piece of wood.","[1, 1] for the matrix [[2, 1], [1, 2]]"],
+["el","Eigenvalue","How many times longer an eigenvector becomes.","The zoom level in that one direction.","3 means three times as long, −1 means flipped, 0 means squashed to nothing"],
 ["pi","Power iteration","Multiplying again and again until the direction settles.","Stirring until the color is even.","How page scores can be found"],
 ["svd","Singular value decomposition (SVD)","Splitting any matrix into turn, stretch, turn.","Taking a song apart into its instruments.","Layers of a picture"],
 ["sv","Singular value","How strong one layer of an SVD is. It's never negative.","The volume of one instrument.","Large: a main pattern. Tiny: a detail"],
