@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database theory</title>
+<meta name="claude:search" content="Part of a beginner computer science course: optional theory for everyone. The small set of operations behind every database question, how one fact decides another, when a table should be split and when that goes wrong, and how a database picks the cheapest plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.big{font:700 19px/1.5 var(--mono);margin:0 0 12px;overflow-wrap:anywhere}
+.tb{overflow-x:auto}.tb table{margin:0 0 10px}
+.tw{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.tw h4{margin:0 0 6px;font-size:16px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="optional">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Database theory</h1>
+<p>You ask a database a question, and it answers in a moment, though it holds millions of rows. It isn't guessing. Behind it sits a small piece of math from 1970, with rules so exact that the computer can rearrange your question by itself.</p>
+<p>This lesson is optional. No other lesson depends on it. It builds on <a href="database-design.html">Database design</a> and <a href="advanced-sql.html">Advanced SQL</a>.</p>
+<div class="lvs"><a href="#links">Beginner</a><a href="#fd">Intermediate</a><a href="#plan">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 10px">Three ideas</p><p style="margin:0 0 8px"><b>Algebra:</b> tables go in, a table comes out.</p><p style="margin:0 0 8px"><b>Dependencies:</b> which fact decides which?</p><p style="margin:0"><b>Plans:</b> many ways to one answer. Pick a cheap one.</p></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#links">Where it's used</a><a href="#alg">Table algebra</a><a href="#fd">Facts decide facts</a><a href="#nf">When to split</a><a href="#plan">Pick a plan</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="links"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Where you'll meet it</h2>
+<p>With numbers, you know that 3 × (4 + 5) is the same as 3 × 4 + 3 × 5. Tables have rules like that too. That's why a database may swap your slow way for a fast one, and still be right.</p>
+<div class="cards">
+<div class="card"><h3>Every SQL question</h3><p>It's turned into the operations below before it runs. See <a href="14-databases.html">Databases</a>.</p></div>
+<div class="card"><h3>Spreadsheets</h3><p>Filter rows, hide columns, look something up: the same three operations by hand. See <a href="18-data-analysis.html">Data analysis</a>.</p></div>
+<div class="card"><h3>Big data</h3><p>The same algebra splits work over many computers. See <a href="data-engineering.html">Data engineering</a>.</p></div>
+<div class="card"><h3>Compilers</h3><p>They too rewrite your work into something faster that means the same. See <a href="types-compilers-memory.html">Types, compilers and memory</a>.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="alg"><div class="in">
+<h2>Three operations that do most of the work</h2>
+<div class="two">
+<div>
+<p>A library has a table of books and one of loans. <a class="term" href="#words" data-g="ra">Relational algebra</a> has a sign for each operation:</p>
+<ul>
+<li><b>σ (select):</b> keep some <b>rows</b>.</li>
+<li><b>π (project):</b> keep some <b>columns</b>. Doubles disappear.</li>
+<li><b>⋈ (join):</b> put rows together that belong together.</li>
+</ul>
+<p>Switch them on and off. Which readers have a garden book?</p>
+<div class="row" id="alB"></div>
+</div>
+<div class="panel"><p class="big" id="alX"></p><div class="tb" id="alT" aria-live="polite"></div><p class="msg" id="alM" style="margin:0"></p></div>
+</div>
+<p style="margin-top:16px">Each result is a table again, so you can put operations inside each other, like brackets in a sum. The other basic ones are union (either table), difference (in the first but not in the second), and renaming. <b>One difference to SQL:</b> SQL keeps doubles unless you write <code>DISTINCT</code>.</p>
+</div></section>
+
+<section class="band pale" id="fd"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Which fact decides which?</h2>
+<div class="two">
+<div>
+<p>If you know the ZIP code of a letter, do you know the street? No. If you know the order number, do you know the customer? Yes. You write that as order → customer, and call it a <a class="term" href="#words" data-g="fd">functional dependency</a>.</p>
+<p>A shop keeps one big table. Tick what you know, and see everything that follows. If all six follow, and none of your ticks was needless, you've found a <a class="term" href="#words" data-g="key">key</a>.</p>
+<div class="row" id="fdB"></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>The shop's rules</b></p><ul id="fdR" style="margin:0 0 14px"></ul><p class="msg" id="fdM" aria-live="polite" style="margin:0"></p></div>
+</div>
+<p style="margin-top:16px">The rules come from the real world, not from the data. A table with ten rows can look as if each city had only one customer. That doesn't make it a rule.</p>
+</div></section>
+
+<section class="band" id="nf"><div class="in">
+<h2>When should a table be split?</h2>
+<p>In the big table, a customer's city is stored again with every order. Change it in one place and forget another, and the table contradicts itself. The <a class="term" href="#words" data-g="nf">normal forms</a> say when a table is free of such repeats:</p>
+<table><thead><tr><th>Form</th><th>In plain words</th></tr></thead><tbody>
+<tr><td>First</td><td>One value in each box, no lists</td></tr>
+<tr><td>Second</td><td>And nothing depends on only a part of a key</td></tr>
+<tr><td>Third</td><td>And no fact depends on another fact that isn't a key</td></tr>
+<tr><td>Boyce-Codd</td><td>Whatever decides something must decide the whole row</td></tr>
+</tbody></table>
+<h3 style="margin-top:26px">Split it the right way</h3>
+<div class="two">
+<div>
+<p>A split is only good if you can join the parts and get back exactly what you had. Try both.</p>
+<div class="row" id="spB"></div>
+<p class="msg" id="spM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel tb" id="spT"></div>
+</div>
+<p style="margin-top:16px"><b>The rule:</b> the column that both parts share must decide everything else in at least one of them. Then the split is <a class="term" href="#words" data-g="los">lossless</a>.</p>
+<div class="note"><b>You can't always have everything.</b> Students, subjects and teachers: each teacher teaches one subject, and a student has one teacher for each subject. Split this fully to Boyce-Codd form, and no single table can check the second rule anymore. Third normal form keeps that check, and accepts some repeats. Many designers stop there.</div>
+</div></section>
+
+<section class="band pale" id="plan"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>How the database picks a plan</h2>
+<div class="two">
+<div>
+<p>"Show all loans of readers in one town." There are 10,000 readers and 1,000,000 loans. All three plans below give the same answer. How many readers live in that town?</p>
+<div class="ctl"><label>Readers in that town: <span id="plV"></span><input type="range" id="pl" min="0" max="12" value="4"></label></div>
+<p class="msg" id="plM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><div class="bars" id="plS" style="margin-top:0"></div><p style="margin:14px 0 0;font-size:15px">The bars show cost points: 1 for each row read in order or passed on, and 4 for each row fetched through an index, because that means jumping around. Real databases use a similar, finer count.</p></div>
+</div>
+<p style="margin-top:16px">With few readers, the index wins easily. With many, jumping around costs more than reading everything once. So a database that ignores your index isn't always wrong.</p>
+<h3 style="margin-top:26px">Guessing the sizes</h3>
+<p>The database can't count the rows before it starts, so it estimates from <a class="term" href="#words" data-g="sta">statistics</a> it has collected. A classic trap: 1% of all people live in Lyon, and 5% live in France. If it thinks these have nothing to do with each other, it expects 1% × 5% = 0.05% for "Lyon and France". In truth it's 1%, twenty times as many. One wrong guess at the start can lead to a poor plan.</p>
+<p>With many tables, the order of the joins matters too. You can line up 10 tables in 10! = 3,628,800 ways. Databases use dynamic programming to avoid trying them all, and beyond some size they settle for a good plan, not the best one.</p>
+<h3 style="margin-top:26px">Try it in Python</h3>
+<p>This works out everything that follows from what you know, as in the demo above. Change the start to <code>{"order"}</code>.</p>
+<div id="dE"></div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<div class="srckeep"><p class="src">The library, the shop and the percentages are invented examples. The idea of relational tables comes from <a href="https://dl.acm.org/doi/10.1145/362384.362685">E. F. Codd's paper of 1970</a>. How a real database estimates sizes: <a href="https://www.postgresql.org/docs/current/planner-stats.html">PostgreSQL, statistics used by the planner</a>.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"database-theory.html",
+gl:[
+["ra","Relational algebra","A small set of operations that turn tables into tables.","Plus and times, but for tables.","σ keeps rows, π keeps columns, ⋈ joins"],
+["fd","Functional dependency","If you know one thing, another is certain.","A license plate tells you the owner.","order → customer"],
+["key","Key","The smallest set of columns that decides the whole row.","A seat number together with the date.","order and product"],
+["nf","Normal form","A test that a table has to pass so that no fact is stored twice.","One place for each thing in the kitchen.","Third normal form"],
+["los","Lossless split","Join the parts, and you get exactly the old table.","A jigsaw that fits together in only one way.","Share a column that is a key in one part"],
+["sta","Statistics (of a database)","Notes about how many rows there are and which values are common.","A shopkeeper who knows roughly what sells.","1% of the readers live in Lyon"]
+],
+quiz:[
+["What does σ (select) do?",["It keeps some columns","It keeps some rows","It joins two tables","It sorts"],1,"Careful: SQL's word SELECT picks columns. In the algebra that's π."],
+["Why may a database change the order of your question's steps?",["The rules guarantee the same answer","It doesn't matter if it's a bit wrong","It has to use all its memory","You asked it to"],0,"Like 3 × (4 + 5) and 3 × 4 + 3 × 5."],
+["order → customer and customer → city. What follows?",["city → order","customer → order","order → city","Nothing"],2,"If the order tells you the customer, and the customer tells you the city, you know the city."],
+["In the shop, what's a key of the big table?",["order alone","product alone","city and price","order and product together"],3,"Together they decide all six columns, and neither is enough alone."],
+["In a table of 10 rows, every city appears once. Can you conclude city → customer?",["Yes, the data proves it","No, the next row could break it","Only if the table is sorted","Yes, if there's an index"],1,"Data can disprove a rule, but not prove it. Rules come from the real world."],
+["You split a table and join it again. There are more rows than before. What went wrong?",["Nothing, more is better","The computer is too slow","The shared column didn't decide either part, so false rows appeared","The table was too small"],2,"The extra rows are wrong, and you can't tell which. So more rows means less information."],
+["A filter leaves nearly all rows. Should the database use the index?",["Probably not: reading everything once is cheaper","Always","Only at night","Yes, indexes are never slower"],0,"Jumping to each row costs more than reading them in order."],
+["The database thinks 50 rows will match, but there are 50,000. What's the risk?",["The answer is wrong","The table is deleted","Nothing at all","It picks a plan that's far too slow"],3,"The answer stays right. Only the time suffers. Fresh statistics often help."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$}=SITE,F=x=>Math.round(x).toLocaleString("en-US");
+const table=(h,r)=>`<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${r.map(q=>`<tr class="${q.bad?"no":""}">${q.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+/* algebra */
+const BK=[[1,"Roses","garden"],[2,"Stars","science"],[3,"Herbs","garden"]],LN=[["Ana",1],["Ana",3],["Bo",2],["Cy",3],["Bo",2]],al={j:false,s:false,p:false};
+const AN=[["j","⋈ Join with loans"],["s","σ Only garden books"],["p","π Only one column"]];
+$("alB").innerHTML=AN.map(([k,n])=>`<button type="button" data-k="${k}">${n}</button>`).join("");$("alB").addEventListener("click",e=>{const b=e.target.closest("button");if(b){al[b.dataset.k]=!al[b.dataset.k];algebra()}});
+function algebra(){let h=["book","title","topic"],r=BK.map(x=>x.slice()),x="books";for(const b of $("alB").children){const on=al[b.dataset.k];b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}
+ if(al.s){r=r.filter(q=>q[2]=="garden");x="σ topic = garden (books)"}
+ if(al.j){r=r.flatMap(q=>LN.filter(l=>l[1]==q[0]).map(l=>[...q,l[0]]));h=[...h,"reader"];x=`${x} ⋈ loans`}
+ let n=r.length;if(al.p){const c=al.j?"reader":"title",i=h.indexOf(c);h=[c];r=[...new Set(r.map(q=>q[i]))].map(v=>[v]);x=`π ${c} (${x})`}
+ $("alX").textContent=x;$("alT").innerHTML=table(h,r);$("alM").innerHTML=`${r.length} rows.`+(al.p&&n>r.length?` There were ${n}, but doubles disappear.`:"")+(al.j&&al.s&&al.p?' <span class="ok">That\'s the answer:</span> Ana and Cy.':"")+(!al.j&&!al.s&&!al.p?` The loans table has ${LN.length} rows, each with a reader and a book number.`:"")}
+/* what follows from what */
+const AT=["order","customer","city","product","price","amount"],FD=[[["order"],"customer"],[["customer"],"city"],[["product"],"price"],[["order","product"],"amount"]],kn=new Set(["order"]);
+$("fdR").innerHTML=FD.map(([a,b])=>`<li><b>${a.join(" + ")} → ${b}</b></li>`).join("");$("fdB").innerHTML=AT.map(a=>`<button type="button" data-a="${a}">${a}</button>`).join("");
+$("fdB").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const a=b.dataset.a;kn.has(a)?kn.delete(a):kn.add(a);follow()});
+const clo=S=>{const c=new Set(S),st=[];for(let go=true;go;){go=false;for(const [a,b] of FD)if(!c.has(b)&&a.every(x=>c.has(x))){c.add(b);st.push(`${a.join(" and ")} ${a.length>1?"give":"gives"} <b>${b}</b>`);go=true}}return[c,st]};
+function follow(){for(const b of $("fdB").children){const on=kn.has(b.dataset.a);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}const [c,st]=clo(kn),all=c.size==6,ex=all?[...kn].filter(a=>clo([...kn].filter(x=>x!=a))[0].size==6):[];
+ $("fdM").innerHTML=!kn.size?"You know nothing yet. Tick a column.":`You know: ${[...kn].join(", ")}.<br>${st.length?"Then "+st.join(", then ")+".":"Nothing more follows."}<br>${all?ex.length?`That's everything, but you don't need <b>${ex[0]}</b>. A key has nothing needless in it.`:'<span class="ok">That\'s everything, and you need every tick. It\'s a key.</span>':`Still unknown: ${AT.filter(a=>!c.has(a)).join(", ")}.`}`}
+/* splits */
+const OR=[["1","Ana","Lyon"],["2","Bo","Lyon"],["3","Ana","Lyon"]];let sp=0;
+$("spB").innerHTML=["Split at customer","Split at city"].map((n,i)=>`<button type="button" data-i="${i}">${n}</button>`).join("");$("spB").addEventListener("click",e=>{const b=e.target.closest("button");if(b){sp=+b.dataset.i;split()}});
+const uq=r=>[...new Map(r.map(q=>[q.join("|"),q])).values()];
+function split(){[...$("spB").children].forEach((b,i)=>{b.classList.toggle("on",i==sp);b.setAttribute("aria-pressed",i==sp)});const H=["order","customer","city"],A=sp?[0,2]:[0,1],B=sp?[1,2]:[1,2],k=sp?2:1,pa=uq(OR.map(r=>A.map(i=>r[i]))),pb=uq(OR.map(r=>B.map(i=>r[i]))),J=[];for(const a of pa)for(const b of pb){const va=a[A.indexOf(k)],vb=b[B.indexOf(k)];if(va==vb){const r=[];A.forEach((i,x)=>r[i]=a[x]);B.forEach((i,x)=>r[i]=b[x]);r.bad=!OR.some(o=>o.join()==r.join());J.push(r)}}
+ $("spT").innerHTML=`<h4 style="margin:0 0 6px">Before</h4>${table(H,OR)}<div class="tw"><div><h4>Part 1</h4>${table(A.map(i=>H[i]),pa)}</div><div><h4>Part 2</h4>${table(B.map(i=>H[i]),pb)}</div></div><h4 style="margin:6px 0">Joined again</h4>${table(H,J)}`;const bad=J.filter(r=>r.bad).length;
+ $("spM").innerHTML=bad?`<span class="no">${J.length} rows, and ${bad} of them are false</span> (in red). The city doesn't tell you the customer, so every order in Lyon is paired with every customer there.`:'<span class="ok">Exactly the old table.</span> The customer decides the city, so each order finds one matching row. And Ana\'s city is now stored only once.'}
+/* plans */
+const PLN=[1,3,10,30,50,100,200,300,500,1000,2500,5000,10000];
+function plan(){const n=PLN[+$("pl").value],o=n*100,C=[["Join everything, then filter",1e4+1e6+1e6+o],["Filter readers, then join",1e4+n+1e6+o],["Filter, then use the index",1e4+n+o*4]],mx=Math.max(...C.map(c=>c[1])),b=C.reduce((a,c)=>c[1]<a[1]?c:a);$("plV").textContent=F(n)+` of 10,000`;
+ $("plS").innerHTML=C.map(c=>`<div class="bar"><b>${c[0]}</b><div class="track"><div class="fill" style="width:${Math.max(.6,c[1]/mx*100)}%"></div><em>${F(c[1])}</em></div></div>`).join("");
+ $("plM").innerHTML=`Each reader has about 100 loans, so the answer has ${F(o)} rows. The cheapest plan: <b>${b[0].toLowerCase()}</b>.${b==C[2]?` It costs ${F(C[0][1]/b[1])==="1"?"a little less than":`about ${F(C[0][1]/b[1])} times less than`} the first plan.`:" Now the index isn't worth it."}`}
+$("pl").addEventListener("input",plan);
+PY.mount($("dE"),{code:`rules = [({"order"}, "customer"),
+         ({"customer"}, "city"),
+         ({"product"}, "price"),
+         ({"order", "product"}, "amount")]
+
+def follows(known):
+    result = set(known)
+    changed = True
+    while changed:
+        changed = False
+        for left, right in rules:
+            if left <= result and right not in result:
+                result.add(right)
+                changed = True
+    return result
+
+print(sorted(follows({"order", "product"})))`,rows:19,step:true});
+SITE.boot(()=>{algebra();follow();split();plan()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

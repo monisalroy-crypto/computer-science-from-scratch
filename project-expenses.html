@@ -84,6 +84,8 @@
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>In Python, 0.1 + 0.2 gives 0.30000000000000004.<span><a href="https://docs.python.org/3/tutorial/floatingpoint.html">Floating-Point Arithmetic: Issues and Limitations</a>, Python documentation.</span></li></ul>
 <div class="srckeep"><p class="src">Every answer in this project was run in the full Python as well as in the small version on this page.</p></div></div><!--/sources-->
 </div></section>
 
@@ -171,13 +173,13 @@ print(by_kind(e))`,"{'food': 1100, 'travel': 250}"],["print(by_kind([]))","{}"]]
     # "12.50" -> 1250, and None if it isn't an amount
     return None`]],
  k:[['print(parse_money("12.50"), parse_money("4"), parse_money("4.5"), parse_money(" $3.05 "))',"1250 400 450 305"],['print(parse_money("abc"), parse_money(""), parse_money("-3"))',"None None None"],['print(parse_money("1.999"), parse_money("1.2.3"), parse_money("5."))',"None None None"]],
- h:['Clean it first: text = text.strip().replace("$", "")','whole, dot, part = text.partition(".") splits it at the point. Without a point, dot and part are empty.',"isdigit() is True only if every character is a digit. part can have one or two digits, but not three.",'(part + "00")[:2] turns "5" into "50" and "" into "00".'],
+ h:['Clean it first: text = text.strip().replace("$", "")','whole, dot, part = text.partition(".") splits it at the point. Without a point, dot and part are empty.',"isdecimal() is True only if every character is an ordinary digit. (isdigit() also accepts signs such as ², which int() refuses.) part can have one or two digits, but not three.",'(part + "00")[:2] turns "5" into "50" and "" into "00".'],
  a:[["parse_money",`def parse_money(text):
     text = text.strip().replace("$", "")
     whole, dot, part = text.partition(".")
-    if not whole.isdigit() or len(part) > 2:
+    if not whole.isdecimal() or len(part) > 2:
         return None
-    if dot and not part.isdigit():
+    if dot and not part.isdecimal():
         return None
     return int(whole) * 100 + int((part + "00")[:2])`]],w:"Bad input now stops at the door."},
 {n:"The report",t:"<p>Write <code>report</code>. It returns text with one line for each kind, <b>the biggest first</b>, then the total, then how it compares with the budget:</p><pre>food $11.00\ntravel $2.50\nTotal $13.50\nLeft $6.50</pre><p>If they spent too much, the last line is <code>Over by $3.50</code>. Exactly on budget is <code>Left $0.00</code>.</p>",

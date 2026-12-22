@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculus</title>
+<meta name="claude:search" content="Part of a beginner computer science course: optional math for everyone. Speed at one moment, slopes, adding up tiny pieces, rolling downhill with many knobs, and why computers must be careful with tiny numbers. With pictures and demos before every formula.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.panel svg{width:100%;height:auto;display:block;max-width:460px;margin-inline:auto}
+.big{font:700 22px var(--mono);margin:12px 0}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="optional">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Calculus</h1>
+<p>A car's speedometer shows how fast you're going <b>right now</b>. A water meter adds up every drop that has <b>ever</b> passed. Calculus is the math of those two instruments.</p>
+<p>This lesson is optional. No other lesson depends on it. You only need plus, minus, times and divide.</p>
+<div class="lvs"><a href="#links">Beginner</a><a href="#slope">Intermediate</a><a href="#grad">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 10px">Two questions, and they undo each other</p><p style="margin:0 0 8px"><b>Speedometer:</b> how fast is it changing?</p><p style="margin:0"><b>Meter:</b> how much is it altogether?</p></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#links">Where it's used</a><a href="#now">Speed right now</a><a href="#slope">Slope everywhere</a><a href="#sum">Adding up</a><a href="#grad">Many knobs</a><a href="#chain">Linked changes</a><a href="#tiny">Careful with tiny</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="links"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Where you'll meet it</h2>
+<p>Whenever something changes smoothly, a computer that works with it uses these two ideas.</p>
+<div class="cards">
+<div class="card"><h3>AI that learns</h3><p>Training turns millions of knobs a little, each in the direction that makes the mistakes smaller. Slopes tell it which way. See <a href="training-models.html">Training and testing models</a>.</p></div>
+<div class="card"><h3>Games and films</h3><p>Speed adds up to position, frame after frame, as in <a href="games.html">How games work</a>.</p></div>
+<div class="card"><h3>Robots and drones</h3><p>They react to how fast an error is changing, not only to its size. See <a href="robots.html">Robots and drones</a>.</p></div>
+<div class="card"><h3>Weather and bridges</h3><p>Simulations move ahead in tiny steps of time, as in <a href="simulation.html">Simulation and scientific computing</a>.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="now"><div class="in">
+<h2>How fast is it, right now?</h2>
+<div class="two">
+<div>
+<p>A cart rolls down a ramp. After 1 second it has gone 1 meter, after 2 seconds 4 meters, after 3 seconds 9 meters. It keeps getting faster. How fast is it at exactly 2 seconds?</p>
+<p>You can measure an average: distance divided by time, from 2 seconds until a little later. Now make "a little later" shorter and shorter.</p>
+<div class="ctl"><label>Measure for: <span id="nhV"></span><input type="range" id="nh" min="0" max="6" value="0"></label></div>
+<p class="msg" id="nM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="nS" viewBox="0 0 340 270" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">The averages close in on one number: 4 meters a second. That number is the <a class="term" href="#words" data-g="der">derivative</a> at 2 seconds. In the picture, it's the steepness of the curve at that point.</p>
+</div></section>
+
+<section class="band pale" id="slope"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>The slope at every point</h2>
+<div class="two">
+<div>
+<p>Move the point along the curve. The straight line that just touches the curve shows its steepness there. Uphill is positive, downhill is negative, and flat is zero.</p>
+<div class="row" id="sB"></div>
+<div class="ctl"><label>Point: x = <span id="sxV"></span><input type="range" id="sx" min="-20" max="20" value="10"></label></div>
+<p class="msg" id="sM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="sS" viewBox="0 0 340 270" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">You don't have to measure each point. There are short rules:</p>
+<table><thead><tr><th>Curve</th><th>Its slope at x</th><th>In words</th></tr></thead><tbody>
+<tr><td>5</td><td>0</td><td>A flat line never climbs</td></tr>
+<tr><td>3x</td><td>3</td><td>A straight line climbs evenly</td></tr>
+<tr><td>x²</td><td>2x</td><td>Bring the 2 to the front, and take one off the power</td></tr>
+<tr><td>x³</td><td>3x²</td><td>The same rule with a 3</td></tr>
+<tr><td>x² + 3x</td><td>2x + 3</td><td>Add the slopes of the parts</td></tr>
+</tbody></table>
+<div class="panel" style="margin-top:20px"><h3 style="margin-top:0">Where does 2x come from?</h3><p>Do what you did with the cart. Go from x to x + h, and divide the climb by h:</p><p class="big">((x + h)² − x²) / h = 2x + h</p><p style="margin-bottom:0">Now let h shrink toward 0. What's left is 2x. Mathematicians write this as a <a class="term" href="#words" data-g="lim">limit</a>.</p></div>
+</div></section>
+
+<section class="band" id="sum"><div class="in">
+<h2>Adding up tiny pieces</h2>
+<div class="two">
+<div>
+<p>Now the other way round. You only know the cart's <b>speed</b>: 2 meters a second after 1 second, 4 after 2 seconds, and so on. How far did it go in 4 seconds?</p>
+<p>Cut the time into short pieces. In each piece, pretend the speed stays the same. Speed times time gives a small distance, and that's the area of one bar. Add all the bars.</p>
+<div class="ctl"><label>Number of pieces: <span id="inV"></span><input type="range" id="in" min="0" max="7" value="1"></label></div>
+<p class="msg" id="iM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="iS" viewBox="0 0 340 270" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">The total area under the curve is the <a class="term" href="#words" data-g="int">integral</a>. Here it's 16 meters, which is 4². The distance was time², its slope is 2 × time, and adding up 2 × time gives time² back. <b>Finding slopes and adding up undo each other.</b></p>
+</div></section>
+
+<section class="band pale" id="grad"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Downhill, with more than one knob</h2>
+<div class="two">
+<div>
+<p>You stand on a hillside in thick fog and want to reach the bottom. You feel with your foot which way is down, take a step, and feel again.</p>
+<p>This map shows a valley from above. Each ring joins points of the same height. Its height is x² + 3y². Take the slope for each knob while you hold the other one still. Those are the <a class="term" href="#words" data-g="par">partial derivatives</a>: 2x and 6y. Together they make the <a class="term" href="#words" data-g="gra">gradient</a>, an arrow that points steepest <b>up</b>. So you walk the opposite way.</p>
+<div class="ctl"><label>Step size: <span id="grV"></span><input type="range" id="gr" min="1" max="36" value="5"></label></div>
+<div class="row" style="margin-top:12px"><button type="button" class="primary" id="gGo">Take a step</button><button type="button" id="gTen">Take 10 steps</button><button type="button" id="gNew">Start again</button></div>
+<p class="msg" id="gM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="gS" viewBox="0 0 340 270" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">Try a step size of 0.05, then 0.16, then 0.35. Too small is slow. Too big jumps across the valley and climbs out on the other side. This is <a class="term" href="#words" data-g="gd">gradient descent</a>, and an AI model does the same with millions or billions of knobs.</p>
+<div class="cards">
+<div class="card"><h3>Momentum</h3><p>Keep some of the last step's direction, like a rolling ball. It smooths out the zigzag.</p></div>
+<div class="card"><h3>Newton's method</h3><p>Also look at how the slope itself changes. It needs far fewer steps, but each one is much more work when there are many knobs.</p></div>
+<div class="card"><h3>Local valleys</h3><p>A real landscape can have many valleys. Walking downhill finds one near you, not always the deepest.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="chain"><div class="in">
+<h2>When one change drives another</h2>
+<p>Turn gear A once, and gear B turns 3 times. For each turn of B, gear C turns 2 times. So one turn of A gives 3 × 2 = 6 turns of C. Changes that are linked in a row <b>multiply</b>. That's the <a class="term" href="#words" data-g="cha">chain rule</a>.</p>
+<div class="two">
+<div><p>A neural network is a long row of such gears. The mistake comes out at the end. To find out how much each knob at the start is to blame, the computer walks back through the row and multiplies the slopes. This is called backpropagation.</p>
+<p>An example: y = (3x + 1)². The inside, 3x + 1, changes 3 times as fast as x. The square changes 2 × (3x + 1) times as fast as the inside. Together: 6 × (3x + 1). At x = 1, that's 24.</p></div>
+<div class="panel"><p style="margin-top:0"><b>If 100 slopes are multiplied</b></p><p>All of them 0.9: the result is about 0.00003. The first knobs hardly learn.</p><p style="margin-bottom:0">All of them 1.1: about 13,781. The steps explode.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="tiny"><div class="in">
+<h2>Why computers can't go all the way to zero</h2>
+<div class="two">
+<div>
+<p>On paper, h can shrink forever. A computer keeps only about 16 digits of a number. If h is tiny, (2 + h)² and 2² agree in almost every digit, and subtracting them leaves mostly rounding error.</p>
+<p>This is worked out on your device now. The true slope of x² at 2 is exactly 4.</p>
+<div class="ctl"><label>h = <span id="thV"></span><input type="range" id="th" min="1" max="17" value="3"></label></div>
+<p class="msg" id="tM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="tS" viewBox="0 0 340 270" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">So a smaller step isn't always better. A method is called <a class="term" href="#words" data-g="sta">numerically stable</a> if small rounding errors stay small. Serious programs use tested libraries, and training software works out exact rules for slopes instead of using a tiny h.</p>
+<h3 style="margin-top:26px">Try it in Python</h3>
+<p>This finds the lowest point of (x − 3)² + 1 by walking downhill. Change the step size to 1.1 and see what happens.</p>
+<div id="cE"></div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<div class="srckeep"><p class="src">The cart is an invented example, with friction and air left out. The demos calculate everything live on your device.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"calculus.html",
+gl:[
+["der","Derivative","How fast something is changing at one moment. In a picture, the steepness of the curve.","The speedometer.","The slope of x² at x = 2 is 4"],
+["lim","Limit","The number you get closer and closer to.","Walking half of the rest of the way to a door, again and again.","2x + h gets close to 2x as h shrinks"],
+["int","Integral","The total you get by adding up very many tiny pieces.","The water meter.","Adding up speed gives distance"],
+["par","Partial derivative","The slope for one knob while the others stay still.","Turning only the hot tap and feeling the change.","For x² + 3y², the slope for y is 6y"],
+["gra","Gradient","All the slopes together, one for each knob. It points steepest uphill.","The direction that makes you puff the most.","[2x, 6y]"],
+["gd","Gradient descent","Finding a low point by taking step after step downhill.","Walking down a hill in the fog.","How most AI models are trained"],
+["cha","Chain rule","Slopes that are linked in a row are multiplied.","Gears.","3 times, then 2 times, makes 6 times"],
+["sta","Numerically stable","Small rounding errors stay small.","A table that doesn't tip when you lean on it.","Adding small numbers before large ones often helps"]
+],
+quiz:[
+["What does a derivative tell you?",["How much there is altogether","How fast something is changing at one moment","The highest value","The average of all values"],1,"It's the speedometer, not the meter."],
+["The slope of x² is 2x. How steep is it at x = 5?",["25","5","10","2"],2,"2 × 5 = 10."],
+["At the very bottom of a smooth valley, what's the slope?",["Zero","The largest it can be","Always 1","Negative"],0,"At the lowest point, the curve is flat for a moment. That's how you recognize it."],
+["You add up speed × time for very many short moments. What do you get?",["The top speed","The time","The slope","The distance"],3,"That's an integral: the area under the speed curve."],
+["The gradient points steepest uphill. You want the lowest point. What do you do?",["Follow it","Step the opposite way","Stand still","Turn left"],1,"Hence the minus sign in gradient descent."],
+["Your training run gets worse with every step, faster and faster. What's a likely cause?",["The step size is too big","The step size is too small","There are too few colors","The valley is too flat"],0,"Each step jumps over the valley and lands higher on the other side."],
+["A makes B change 4 times as fast, and B makes C change 5 times as fast. How does A affect C?",["9 times","1 time","20 times","45 times"],2,"The chain rule multiplies: 4 × 5."],
+["Why does the measured slope get worse again when h is extremely small?",["The curve changes","The computer gets tired","The formula is wrong","The two numbers are nearly equal, so rounding errors take over"],3,"Only the last digits differ, and those are the rounded ones."],
+["Height is x² + 3y². What's the slope for y alone?",["2x","6y","3y","2x + 6y"],1,"x stays still, so x² doesn't change. The slope of 3y² is 3 × 2y."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,esc}=SITE,m1=(x,d=2)=>{const k=10**d;return String(Math.round(x*k)/k).replace("-","−")},F=x=>x.toLocaleString("en-US");
+const W=340,H=270;
+const axes=(x0,x1,y0,y1,xs,ys,xl,yl)=>{const X=x=>38+(x-x0)/(x1-x0)*(W-52),Y=y=>H-36-(y-y0)/(y1-y0)*(H-70);const g=xs.map(x=>`<path d="M${X(x)} ${Y(y0)}V${Y(y1)}" stroke="var(--line)"/><text x="${X(x)}" y="${H-18}" text-anchor="middle" font-size="14" fill="currentColor">${m1(x)}</text>`).join("")+ys.map(y=>`<path d="M${X(x0)} ${Y(y)}H${X(x1)}" stroke="var(--line)"/><text x="${X(x0)-6}" y="${Y(y)+5}" text-anchor="end" font-size="14" fill="currentColor">${m1(y)}</text>`).join("")+`<text x="${X(x1)}" y="${H-2}" text-anchor="end" font-size="14" fill="currentColor">${xl}</text><text x="4" y="14" font-size="14" fill="currentColor">${yl}</text>`;return{X,Y,g}};
+const curve=(p,f,a,b)=>{let d="";for(let i=0;i<=80;i++){const x=a+(b-a)*i/80;d+=(i?"L":"M")+p.X(x).toFixed(1)+" "+p.Y(f(x)).toFixed(1)}return `<path d="${d}" fill="none" stroke="var(--blue)" stroke-width="3.5"/>`};
+/* average speed closing in */
+const HH=[2,1,.5,.2,.1,.01,.001];
+function now(){const h=HH[+$("nh").value],a=4+h,p=axes(0,4,0,16,[0,1,2,3,4],[0,4,8,12,16],"seconds","meters");$("nhV").textContent=h+(h==1?" second":" seconds");
+ const y=x=>4+a*(x-2),x1=Math.min(4,2+12/a),x0=Math.max(0,2-4/a);
+ $("nS").innerHTML=p.g+curve(p,x=>x*x,0,4)+`<path d="M${p.X(x0)} ${p.Y(y(x0))}L${p.X(x1)} ${p.Y(y(x1))}" stroke="var(--bad)" stroke-width="3"/><circle cx="${p.X(2)}" cy="${p.Y(4)}" r="6" fill="currentColor"/><circle cx="${p.X(2+h)}" cy="${p.Y((2+h)**2)}" r="6" fill="var(--hi)" stroke="currentColor" stroke-width="2"/>`;$("nS").setAttribute("aria-label",`Distance over time. A line joins the points at 2 seconds and ${2+h} seconds. Its steepness is ${m1(a,3)}.`);
+ $("nM").innerHTML=`From 2 to ${m1(2+h,3)} seconds, the cart goes from 4 to ${m1((2+h)**2,6)} meters. That's ${m1(4*h+h*h,6)} meters in ${h} s: <b>${m1(a,3)} meters a second</b>.`}
+$("nh").addEventListener("input",now);
+/* tangent */
+const FN=[["x²",x=>x*x,x=>2*x,-1,4],["x³ ÷ 3 − x",x=>x**3/3-x,x=>x*x-1,-2,2],["a straight line, 0.5x + 1",x=>.5*x+1,()=>.5,-1,3]];let fi=0;
+$("sB").innerHTML=FN.map((f,i)=>`<button type="button" data-i="${i}">${f[0]}</button>`).join("");$("sB").addEventListener("click",e=>{const b=e.target.closest("button");if(b){fi=+b.dataset.i;slope()}});
+function slope(){const [n,f,d,a,b]=FN[fi],x=+$("sx").value/10,s=d(x),y=f(x),p=axes(-2,2,a,b,[-2,-1,0,1,2],Array.from({length:b-a+1},(_,i)=>a+i),"x","height");$("sxV").textContent=m1(x);[...$("sB").children].forEach((q,i)=>{q.classList.toggle("on",i==fi);q.setAttribute("aria-pressed",i==fi)});
+ const k=1/Math.hypot(1,s*(b-a?4/(b-a):1))*.9;const x0=x-k,x1=x+k;$("sS").innerHTML=p.g+`<svg aria-hidden="true" x="0" y="0" width="${W}" height="${H-34}" viewBox="0 0 ${W} ${H-34}">${curve(p,f,-2,2)}<path d="M${p.X(x0)} ${p.Y(y-k*s)}L${p.X(x1)} ${p.Y(y+k*s)}" stroke="var(--bad)" stroke-width="3.5"/><circle cx="${p.X(x)}" cy="${p.Y(y)}" r="6" fill="currentColor"/></svg>`;$("sS").setAttribute("aria-label",`The curve ${n} with a touching line at x = ${x}. The slope is ${m1(s)}.`);
+ $("sM").innerHTML=`At x = ${m1(x)}, the slope is <b>${m1(s)}</b>. ${Math.abs(s)<.005?"It's flat here: a top, a bottom, or a short rest.":s>0?"Going right, the curve climbs.":"Going right, the curve falls."}`}
+$("sx").addEventListener("input",slope);
+/* bars under the speed line */
+function area(){const n=2**+$("in").value,w=4/n,p=axes(0,4,0,8,[0,1,2,3,4],[0,2,4,6,8],"seconds","meters a second");let t=0,g="";for(let i=0;i<n;i++){const v=2*i*w;t+=v*w;g+=`<rect x="${p.X(i*w)}" y="${p.Y(v)}" width="${p.X(w)-p.X(0)}" height="${p.Y(0)-p.Y(v)}" fill="var(--g)" stroke="currentColor" stroke-width="${n>32?0:1}"/>`}
+ $("inV").textContent=n;$("iS").innerHTML=p.g+g+curve(p,x=>2*x,0,4);$("iS").setAttribute("aria-label",`${n} bars under the speed line. Their total area is ${m1(t,3)}.`);
+ $("iM").innerHTML=`${n} ${n==1?"bar":"bars"}, each ${m1(w,4)} seconds wide. Total: <b>${m1(t,3)} meters</b>. The exact answer is 16.${n==1?" With one bar, the starting speed of 0 is used for the whole time.":""}`}
+$("in").addEventListener("input",area);
+/* valley */
+const S0=[4,2];let path=[S0.slice()];
+function valley(){const X=x=>170+x*32,Y=y=>135-y*32,r=+$("gr").value/100,[x,y]=path.at(-1),h=x*x+3*y*y,far=Math.abs(x)>5.2||Math.abs(y)>4;$("grV").textContent=r.toFixed(2);
+ let g="";for(const c of [1,4,9,16,25])g+=`<ellipse cx="170" cy="135" rx="${Math.sqrt(c)*32}" ry="${Math.sqrt(c/3)*32}" fill="none" stroke="var(--soft)" stroke-width="1.5"/>`;
+ const q=path.slice(-60);g+=`<path d="${q.map(([a,b],i)=>(i?"L":"M")+X(a).toFixed(1)+" "+Y(b).toFixed(1)).join("")}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>`+q.map(([a,b])=>`<circle cx="${X(a).toFixed(1)}" cy="${Y(b).toFixed(1)}" r="4" fill="var(--blue)"/>`).join("")+`<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="7" fill="var(--hi)" stroke="currentColor" stroke-width="2"/><text x="170" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">+</text>`;
+ $("gS").innerHTML=g;$("gS").setAttribute("aria-label",`A valley seen from above. You're at ${m1(x)}, ${m1(y)}, at height ${m1(h)}.`);
+ const n=path.length-1;$("gM").innerHTML=`${n?`After ${n} ${n==1?"step":"steps"}`:"Start"}: x = ${m1(x)}, y = ${m1(y)}, height <b>${far?F(Math.round(h)):m1(h,3)}</b>. ${h<.01?'<span class="ok">You\'re practically at the bottom.</span>':far?'<span class="no">You\'ve left the valley.</span> The step is too big. Start again with a smaller one.':`The gradient is [${m1(2*x)}, ${m1(6*y)}], so the next step moves by [${m1(-2*x*r)}, ${m1(-6*y*r)}].`}`;
+ $("gGo").disabled=$("gTen").disabled=far&&h>1e4}
+const step=n=>{const r=+$("gr").value/100;while(n--){const [x,y]=path.at(-1);if(x*x+3*y*y>1e4)break;path.push([x-r*2*x,y-r*6*y])}valley()};
+$("gGo").addEventListener("click",()=>step(1));$("gTen").addEventListener("click",()=>step(10));$("gNew").addEventListener("click",()=>{path=[S0.slice()];valley()});$("gr").addEventListener("input",valley);
+/* tiny h */
+const er=k=>{const h=10**-k,d=((2+h)*(2+h)-4)/h;return[h,d,Math.abs(d-4)]};
+function tiny(){const k=+$("th").value,[h,d,e]=er(k),X=k=>38+(k-1)/16*288,Y=e=>28+(Math.log10(4)-Math.log10(Math.max(e,1e-9)))/(Math.log10(4)+9)*200;const pt=Array.from({length:17},(_,i)=>[i+1,er(i+1)[2]]);
+ $("thV").textContent="0."+"0".repeat(k-1)+"1";$("tS").innerHTML=`<text x="4" y="14" font-size="14" fill="currentColor">bigger error</text><text x="4" y="250" font-size="14" fill="currentColor">smaller error</text><text x="336" y="266" text-anchor="end" font-size="14" fill="currentColor">smaller h</text>`+pt.slice(1).map(([a,b],i)=>`<path d="M${X(a-1)} ${Y(pt[i][1])}L${X(a)} ${Y(b)}" stroke="var(--blue)" stroke-width="2.5"/>`).join("")+pt.map(([a,b])=>`<circle cx="${X(a)}" cy="${Y(b)}" r="${a==k?8:4}" fill="${a==k?"var(--hi)":"var(--blue)"}" stroke="currentColor" stroke-width="${a==k?2:0}"/>`).join("");$("tS").setAttribute("aria-label","The error first falls as h shrinks, is smallest near the middle, and then grows again.");
+ $("tM").innerHTML=`Measured slope: <b>${String(d)}</b><br>Error: ${e==0?"0":e<1e-4?e.toExponential(1).replace("e-"," × 10 to the power −"):m1(e,5)}. ${k>=16?"2 + h was rounded back to exactly 2, so the slope looks like 0.":k>8?"Rounding now does more harm than the smaller step does good.":"Still getting better."}`}
+$("th").addEventListener("input",tiny);
+PY.mount($("cE"),{code:`def height(x):
+    return (x - 3) ** 2 + 1
+
+def slope(x):
+    return 2 * (x - 3)
+
+x = 0
+step = 0.2
+for i in range(12):
+    x = x - step * slope(x)
+    print(i + 1, round(x, 4), round(height(x), 4))`,rows:12,step:true});
+SITE.boot(()=>{now();slope();area();valley();tiny()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

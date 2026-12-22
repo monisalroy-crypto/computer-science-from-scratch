@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eigenvectors and SVD</title>
+<meta name="claude:search" content="Part of a beginner computer science course: optional math for everyone. Find the directions a matrix doesn't turn, see how that ranks web pages, and squeeze a picture into a few layers with the singular value decomposition.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.panel svg{width:100%;height:auto;display:block;max-width:440px;margin-inline:auto}
+.big{font:700 22px var(--mono);margin:12px 0}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.pics p{margin:0 0 6px;font-weight:600}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="optional">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Eigenvectors and SVD</h1>
+<p>Pull a sheet of rubber sideways. Most arrows drawn on it now point somewhere new. A few only got longer or shorter, and still lie along the same line. Those few tell you nearly everything about the pull.</p>
+<p>This lesson is optional. No other lesson depends on it. It builds on <a href="linear-algebra.html">Linear algebra</a>, so read that one first.</p>
+<div class="lvs"><a href="#links">Beginner</a><a href="#calc">Intermediate</a><a href="#pca">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 10px">The same trick, three times</p><p style="margin:0 0 8px">Which web page matters most?</p><p style="margin:0 0 8px">What do 1,000 people's film tastes have in common?</p><p style="margin:0">Which parts of a picture can you throw away?</p></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#links">Where it's used</a><a href="#find">Find one</a><a href="#calc">Work it out</a><a href="#again">Again and again</a><a href="#svd">Turn, stretch, turn</a><a href="#pca">Finding patterns</a><a href="#limits">In practice</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="links"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Where you'll meet it</h2>
+<p>Big tables of numbers often hide a few simple patterns. These two tools find them.</p>
+<div class="cards">
+<div class="card"><h3>Search</h3><p>The original PageRank score of a web page comes from an eigenvector. See <a href="search-engines.html">How search engines work</a>.</p></div>
+<div class="card"><h3>Statistics</h3><p>A table with 100 columns can often be drawn with 2, by looking along the directions where the data spreads most. See <a href="statistics.html">Statistics for computing</a>.</p></div>
+<div class="card"><h3>AI</h3><p>Large tables of model weights can be stored or adjusted as thinner ones. See <a href="running-ai.html">Running AI</a>.</p></div>
+<div class="card"><h3>Engineering</h3><p>The ways a bridge or a guitar string likes to vibrate are eigenvectors too.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="find"><div class="in">
+<h2>Find the arrows that don't turn</h2>
+<div class="two">
+<div>
+<p>The blue arrow goes in. The matrix changes it, and the red arrow comes out. Turn the blue arrow until both lie on the same line. Then you've found an <a class="term" href="#words" data-g="ev">eigenvector</a>.</p>
+<div class="row" id="fB"></div>
+<div class="ctl"><label>Direction of the blue arrow: <span id="faV"></span><input type="range" id="fa" min="0" max="175" step="5" value="15"></label></div>
+<p class="msg" id="fM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="fS" viewBox="0 0 340 280" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">How many times longer the arrow gets is its <a class="term" href="#words" data-g="el">eigenvalue</a>. "Eigen" is German for "own": these are the matrix's own directions. A quarter turn has none that you can draw, because it turns every arrow.</p>
+</div></section>
+
+<section class="band pale" id="calc"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Work it out instead of searching</h2>
+<p>In symbols, "the matrix only stretches this arrow" looks like this. The stretch is written with the Greek letter λ (lambda):</p>
+<p class="big">M v = λ v</p>
+<div class="two">
+<div>
+<p>For a 2 by 2 matrix with the numbers a, b, c and d, the stretches are the answers to one equation:</p>
+<p class="big">λ² − (a + d) λ + (ad − bc) = 0</p>
+<p>Two checks come free. The eigenvalues add up to a + d. Multiplied, they give the determinant.</p>
+</div>
+<div id="cS"></div>
+</div>
+</div></section>
+
+<section class="band" id="again"><div class="in">
+<h2>What happens if you repeat it?</h2>
+<div class="two">
+<div>
+<p>Three web pages link to each other. A reader clicks a random link on each page. A links to B and C. B links to C. C links to A. Where do readers end up in the long run?</p>
+<p>Each click is one multiplication by the same matrix. Keep clicking.</p>
+<div class="row" style="margin-top:12px"><button type="button" class="primary" id="pGo">One click each</button><button type="button" id="pTen">10 clicks</button><button type="button" id="pNew">Start again</button></div>
+<p class="msg" id="pM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><div class="bars" id="pB" style="margin-top:0"></div></div>
+</div>
+<p style="margin-top:16px">The shares settle at 40%, 20% and 40%. One more click changes nothing. So this list is an eigenvector, with an eigenvalue of exactly 1. Repeating a multiplication until it settles is called <a class="term" href="#words" data-g="pi">power iteration</a>. The real PageRank adds one thing: now and then the reader jumps to any page at random, so that nobody gets stuck.</p>
+</div></section>
+
+<section class="band pale" id="svd"><div class="in">
+<h2>Every matrix is turn, stretch, turn</h2>
+<p>Not every matrix has directions that stay put. But something else is true of <b>every</b> matrix, even one that isn't square: it does the same as a turn (or a flip), then a stretch along straight axes, then another turn. Splitting it up like this is the <a class="term" href="#words" data-g="svd">singular value decomposition</a>, or SVD.</p>
+<p>The stretches are called <a class="term" href="#words" data-g="sv">singular values</a>, sorted from the largest to the smallest. A large one is a strong pattern in the table. A tiny one is a detail you may not miss.</p>
+<h3 style="margin-top:26px">Squeeze a picture</h3>
+<div class="two">
+<div>
+<p>A gray picture is a table of brightness numbers. This one is 16 by 16. SVD writes it as a stack of layers, with the strongest first. Each layer needs only one row, one column and one number.</p>
+<div class="ctl"><label>Layers to keep: <span id="kV"></span><input type="range" id="k" min="1" max="16" value="1"></label></div>
+<p class="msg" id="kM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><div class="pics"><div><p>Original</p><svg id="kA" viewBox="0 0 160 160" role="img" aria-label="A small gray picture of a house under a sun"></svg></div><div><p>Your layers</p><svg id="kB" viewBox="0 0 160 160" role="img"></svg></div></div><h3 style="margin:18px 0 8px;font-size:17px">Strength of each layer</h3><svg id="kC" viewBox="0 0 340 110" role="img" aria-label="Bars that show the singular values, from the largest to the smallest"></svg></div>
+</div>
+<p style="margin-top:16px">Photo files such as JPEG use another method, which works better for pictures. SVD shines with tables: ratings, measurements, word counts.</p>
+</div></section>
+
+<section class="band" id="pca"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>From 100 columns to 2</h2>
+<p>Think of a table of people with their height, arm length and shoe size. The three go together: tall people tend to have longer arms and bigger feet. So one number, "overall size", already says a lot. <a class="term" href="#words" data-g="pca">Principal component analysis</a> finds such directions. You subtract the average from each column, run an SVD, and keep the strongest directions.</p>
+<div class="cards">
+<div class="card"><h3>It helps</h3><p>Drawing data you couldn't draw before, removing noise, and making later steps faster.</p></div>
+<div class="card"><h3>It can mislead</h3><p>Columns in large units win. Meters or centimeters? The answer changes, so people usually scale the columns first.</p></div>
+<div class="card"><h3>It has no names</h3><p>It finds a direction, not a meaning. "Overall size" is what we call it. The math doesn't know.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="limits"><div class="in">
+<h2>How computers really do it</h2>
+<p>For large tables, nobody solves the equation from above. Programs repeat careful steps that move closer and closer to the answer. Two warnings:</p>
+<ul>
+<li>You can get singular values from the eigenvalues of the table multiplied by its own mirror image. But squaring numbers squares the spread between large and small, and about half of the digits of the small ones can be lost. Good libraries avoid that route.</li>
+<li>If you only need the strongest few patterns of a huge table, there are much faster methods that find just those. Some of them use randomness on purpose.</li>
+</ul>
+<h3 style="margin-top:26px">Try it in Python</h3>
+<p>Power iteration in a few lines. It finds the strongest direction of [[2, 1], [1, 2]] and how much it stretches.</p>
+<div id="eE"></div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<div class="srckeep"><p class="src">The demos calculate everything live on your device. The picture is made for this lesson. PageRank's idea was described by Sergey Brin and Larry Page in 1998.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"eigenvectors.html",
+gl:[
+["ev","Eigenvector","An arrow that a matrix makes longer or shorter, or flips, but doesn't turn off its line.","The grain in a piece of wood.","[1, 1] for the matrix [[2, 1], [1, 2]]"],
+["el","Eigenvalue","How many times longer an eigenvector becomes.","The zoom level in that one direction.","3 means three times as long, −1 means flipped"],
+["pi","Power iteration","Multiplying again and again until the direction settles.","Stirring until the color is even.","How page scores can be found"],
+["svd","Singular value decomposition (SVD)","Splitting any matrix into turn, stretch, turn.","Taking a song apart into its instruments.","Layers of a picture"],
+["sv","Singular value","How strong one layer of an SVD is. It's never negative.","The volume of one instrument.","Large: a main pattern. Tiny: a detail"],
+["pca","Principal component analysis (PCA)","Finding the few directions along which data varies most.","Choosing the best angle for a group photo.","Height, arms and feet become \"overall size\""]
+],
+quiz:[
+["What's special about an eigenvector?",["It's the longest arrow","It stays on its own line when the matrix is applied","It's always [1, 0]","It has no length"],1,"It can get longer, shorter or flipped, but it doesn't turn off its line."],
+["A matrix turns [1, 1] into [3, 3]. What's the eigenvalue?",["1","6","3","9"],2,"The arrow became 3 times as long, in the same direction."],
+["Why has a quarter turn no eigenvector you can draw?",["It turns every arrow off its line","It's too small","It has too many","It squashes everything flat"],0,"After a quarter turn, no arrow lies on its old line."],
+["A matrix has the rows [2, 1] and [1, 2]. The eigenvalues are 3 and 1. What do they add up to?",["The determinant","Always 1","The number of rows","a + d, which is 4"],3,"That's a quick check on your answer. Multiplied, they give the determinant, 3."],
+["You keep multiplying a list of page shares by the same matrix, and it stops changing. What have you found?",["A mistake","An eigenvector with eigenvalue 1","The slowest page","A singular value of 0"],1,"One more multiplication gives the same list back."],
+["Which matrices have an SVD?",["Only square ones","Only those with whole numbers","All of them","Only those without zeros"],2,"That's one reason why it's so useful: real tables are rarely square."],
+["You keep 3 layers of a 16 by 16 picture. Each layer needs 16 + 16 + 1 numbers. How many do you store?",["99","256","48","33"],0,"3 × 33 = 99, instead of 256."],
+["In a PCA, one column is in grams and the others are between 0 and 1. What's the risk?",["The computer stops","Nothing","The table gets longer","The grams dominate, only because the numbers are large"],3,"So people usually scale the columns first, as you'd do for nearest neighbors."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,stepper}=SITE,m1=(x,d=2)=>{const k=10**d;return String(Math.round(x*k)/k+0).replace("-","−")};
+/* arrows */
+const MT=[["Pull along the diagonal",[2,1,1,2]],["Stretch sideways",[2.5,0,0,1]],["Slant",[1,1,0,1]],["Quarter turn",[0,-1,1,0]],["Flip",[-1,0,0,1]]];let mi=0;
+$("fB").innerHTML=MT.map((m,i)=>`<button type="button" data-i="${i}">${m[0]}</button>`).join("");$("fB").addEventListener("click",e=>{const b=e.target.closest("button");if(b){mi=+b.dataset.i;find()}});
+const arrow=(x,y,c,w)=>{const a=170,b=140,e=a+x*42,f=b-y*42,L=Math.hypot(e-a,f-b);if(L<1)return "";const u=(e-a)/L,v=(f-b)/L,k=Math.min(14,L);return `<path d="M${a} ${b}L${e-u*k*.7} ${f-v*k*.7}" stroke="${c}" stroke-width="${w}"/><path d="M${e} ${f}L${e-u*k-v*k*.5} ${f-v*k+u*k*.5}L${e-u*k+v*k*.5} ${f-v*k-u*k*.5}Z" fill="${c}"/>`};
+function find(){const [,[a,b,c,d]]=MT[mi],t=+$("fa").value,r=t*Math.PI/180,x=Math.cos(r),y=Math.sin(r),X=a*x+b*y,Y=c*x+d*y,cross=x*Y-y*X,dot=x*X+y*Y,hit=Math.abs(cross)<1e-9;$("faV").textContent=t+"°";[...$("fB").children].forEach((q,i)=>{q.classList.toggle("on",i==mi);q.setAttribute("aria-pressed",i==mi)});
+ let ring="";for(let i=0;i<=72;i++){const q=i*Math.PI/36,u=Math.cos(q),v=Math.sin(q);ring+=(i?"L":"M")+(170+42*(a*u+b*v)).toFixed(1)+" "+(140-42*(c*u+d*v)).toFixed(1)}
+ $("fS").innerHTML=`<path d="M170 0V280M0 140H340" stroke="var(--line)"/><circle cx="170" cy="140" r="42" fill="none" stroke="var(--soft)" stroke-dasharray="5 4"/><path d="${ring}" fill="none" stroke="var(--soft)" stroke-width="1.5"/>${hit?`<path d="M${170-x*300} ${140+y*300}L${170+x*300} ${140-y*300}" stroke="var(--hi)" stroke-width="12" opacity=".6"/>`:""}`+arrow(X,Y,"var(--bad)",4)+arrow(x,y,"var(--blue)",5);$("fS").setAttribute("aria-label",`A blue arrow at ${t} degrees. The red result is ${hit?"on the same line":"on another line"}.`);
+ const off=Math.abs(Math.atan2(cross,dot))*180/Math.PI;$("fM").innerHTML=hit?`<span class="ok">Found one.</span> The red arrow lies on the same line. It's <b>${m1(dot)} times</b> the blue one${dot<0?", so it points the other way":dot==1?", so nothing changes":""}.`:`The matrix turns this arrow by ${m1(off,0)}°. Keep looking.${mi==3?" (You can stop: a quarter turn moves every arrow off its line.)":""}`}
+$("fa").addEventListener("input",find);
+stepper("cS",[{t:"Take the matrix from the first button: a = 2, b = 1, c = 1, d = 2."},{t:"a + d = 4, and ad − bc = 4 − 1 = 3. So the equation is <b>λ² − 4λ + 3 = 0</b>."},{t:"Which two numbers add up to 4 and multiply to 3? <b>3 and 1</b>. Those are the eigenvalues."},{t:"For λ = 3: which arrow [x, y] gets three times as long? 2x + y = 3x means y = x. So <b>[1, 1]</b>, at 45°."},{t:"For λ = 1: 2x + y = x means y = −x. So <b>[1, −1]</b>. It's the same line as 135° in the demo above."}],()=>{});
+/* clicks */
+let sh=[1,0,0],ck=0;const clk=()=>{const [a,b,c]=sh;sh=[c,a/2,a/2+b];ck++};
+function pages(){$("pB").innerHTML=["A","B","C"].map((n,i)=>`<div class="bar"><b>Page ${n}</b><div class="track"><div class="fill" style="width:${sh[i]*100}%"></div><em>${(sh[i]*100).toFixed(1)}%</em></div></div>`).join("");const ok=Math.max(...sh.map((v,i)=>Math.abs(v-[.4,.2,.4][i])))<.0005;$("pM").innerHTML=ck?`After ${ck} ${ck==1?"click":"clicks"}. ${ok?'<span class="ok">It has settled.</span> Another click hardly changes anything.':"The shares are still moving."}`:"All readers start on page A."}
+$("pGo").addEventListener("click",()=>{clk();pages()});$("pTen").addEventListener("click",()=>{for(let i=0;i<10;i++)clk();pages()});$("pNew").addEventListener("click",()=>{sh=[1,0,0];ck=0;pages()});
+/* picture and its SVD: one-sided Jacobi, which turns pairs of columns until all are at right angles */
+const N=16,IM=Array.from({length:N},(_,r)=>Array.from({length:N},(_,c)=>{const sun=Math.hypot(r-3,c-12.5);if(sun<2.4)return 1;if(r>=13)return .25;if(r>=8&&c>=3&&c<=10)return r>=10&&c>=6&&c<=7?.1:r==9&&(c==4||c==9)?.95:.6;if(r>=4&&r<8&&Math.abs(c-6.5)<=(r-3)*1.15)return .35;return .8-.02*r}));
+const svd=A=>{const U=A.map(r=>r.slice()),V=A.map((_,i)=>A.map((_,j)=>+(i==j)));for(let s=0;s<40;s++){let big=0;for(let p=0;p<N;p++)for(let q=p+1;q<N;q++){let a=0,b=0,g=0;for(let i=0;i<N;i++){a+=U[i][p]**2;b+=U[i][q]**2;g+=U[i][p]*U[i][q]}if(Math.abs(g)<1e-14)continue;big=Math.max(big,Math.abs(g));const z=(b-a)/(2*g),t=(z<0?-1:1)/(Math.abs(z)+Math.hypot(1,z)),c=1/Math.hypot(1,t),n=c*t;for(const M of [U,V])for(let i=0;i<N;i++){const x=M[i][p],y=M[i][q];M[i][p]=c*x-n*y;M[i][q]=n*x+c*y}}if(!big)break}
+ return Array.from({length:N},(_,j)=>{const s=Math.sqrt(U.reduce((t,r)=>t+r[j]**2,0));return{s,u:U.map(r=>s>1e-12?r[j]/s:0),v:V.map(r=>r[j])}}).sort((a,b)=>b.s-a.s)};
+const L=svd(IM);window.SVDT={IM,L};
+const pic=A=>A.map((r,y)=>r.map((v,x)=>{const g=Math.round(255*Math.min(1,Math.max(0,v)));return `<rect x="${x*10}" y="${y*10}" width="10.3" height="10.3" fill="rgb(${g},${g},${g})"/>`}).join("")).join("");$("kA").innerHTML=pic(IM);
+function layers(){const k=+$("k").value,B=IM.map((r,y)=>r.map((_,x)=>{let t=0;for(let i=0;i<k;i++)t+=L[i].s*L[i].u[y]*L[i].v[x];return t}));$("kV").textContent=k;$("kB").innerHTML=pic(B);$("kB").setAttribute("aria-label",`The picture rebuilt from ${k} ${k==1?"layer":"layers"}`);
+ const e=Math.sqrt(L.slice(k).reduce((t,l)=>t+l.s**2,0)/L.reduce((t,l)=>t+l.s**2,0))*100,n=k*33;$("kC").innerHTML=L.map((l,i)=>{const h=Math.max(1.5,l.s/L[0].s*78);return `<rect x="${6+i*21}" y="${84-h}" width="16" height="${h}" fill="${i<k?"var(--blue)":"var(--soft)"}"/>`+(i%5==0||i==15?`<text x="${14+i*21}" y="104" text-anchor="middle" font-size="14" fill="currentColor">${i+1}</text>`:"")}).join("");
+ $("kM").innerHTML=`${k} × 33 = <b>${n} numbers</b> instead of 256. Error: <b>${e<.05?"practically 0":m1(e,1)+"%"}</b>. ${n>256?"You now store more than the picture itself, so that's no saving.":k==1?"One layer only catches light and dark areas.":k<4?"You can guess what it is.":"It's hard to see a difference."}`}
+$("k").addEventListener("input",layers);
+PY.mount($("eE"),{code:`import math
+
+M = [[2, 1],
+     [1, 2]]
+v = [1, 0]
+
+for i in range(10):
+    x = M[0][0] * v[0] + M[0][1] * v[1]
+    y = M[1][0] * v[0] + M[1][1] * v[1]
+    length = math.sqrt(x * x + y * y)
+    v = [x / length, y / length]
+    print(i + 1, round(v[0], 4), round(v[1], 4), "stretch", round(length, 4))`,rows:14,step:true});
+SITE.boot(()=>{find();pages();layers()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

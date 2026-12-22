@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>More graph algorithms</title>
+<meta name="claude:search" content="Part of a beginner computer science course: optional theory for everyone. Put tasks in a working order, find the cheapest route when some steps give something back, and find groups in one-way streets. With demos to click and code to run.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}
+.panel svg{width:100%;height:auto;display:block;max-width:480px;margin-inline:auto}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="optional">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>More graph algorithms</h1>
+<p>You can't put on your shoes before your socks. That one sentence is a graph: two dots, and an arrow from socks to shoes. Give a computer a few thousand such arrows, and it can still tell you what to do first.</p>
+<p>This lesson is optional. No other lesson depends on it. It builds on <a href="graph-theory.html">Graph theory</a>.</p>
+<div class="lvs"><a href="#links">Beginner</a><a href="#bell">Intermediate</a><a href="#cost">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 10px">Three questions about arrows</p><p style="margin:0 0 8px"><b>Order:</b> what has to come first?</p><p style="margin:0 0 8px"><b>Cost:</b> what if a step gives something back?</p><p style="margin:0"><b>Groups:</b> from where can you get there and back?</p></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#links">Where it's used</a><a href="#topo">What comes first?</a><a href="#bell">When steps pay back</a><a href="#scc">There and back</a><a href="#cost">Which one?</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="links"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Where you'll meet it</h2>
+<p>Whenever things depend on each other, there's a graph with arrows underneath.</p>
+<div class="cards">
+<div class="card"><h3>Installing software</h3><p>A library must be there before the ones that use it. See <a href="libraries.html">Libraries and packages</a>.</p></div>
+<div class="card"><h3>Spreadsheets</h3><p>A cell can only be worked out after the cells in its formula. That's the same order question.</p></div>
+<div class="card"><h3>The internet</h3><p>Some routers find paths by telling their neighbors what they know, round after round. See <a href="networks-in-depth.html">Networks in depth</a>.</p></div>
+<div class="card"><h3>Stuck programs</h3><p>Two programs that wait for each other form a circle of arrows. See <a href="threads-and-locks.html">Threads and locks</a>.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="topo"><div class="in">
+<h2>Put tasks in an order that works</h2>
+<div class="two">
+<div>
+<p>You're making pizza. An arrow means "must be done before". Click a task that's ready, one after another. A task is ready when nothing points to it anymore.</p>
+<div class="row" id="tB"></div>
+<div class="row" style="margin-top:12px"><button type="button" id="tR">Start again</button><button type="button" id="tC" aria-pressed="false">Add a circle</button></div>
+<p class="msg" id="tM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="tS" viewBox="0 0 380 260" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">What you just did is called <a class="term" href="#words" data-g="top">topological sorting</a>. There can be several right orders. If the arrows form a circle, there's none, because each task waits for another. The computer notices: tasks are left over, but none is ready.</p>
+</div></section>
+
+<section class="band pale" id="bell"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>The cheapest route when a step gives something back</h2>
+<div class="two">
+<div>
+<p>An electric car uses energy on the way up, and gets some back on the way down. So one road has a <b>negative</b> cost. Dijkstra's method, from Graph theory, assumes that never happens. Here it would say the shop costs 7.</p>
+<p><a class="term" href="#words" data-g="bf">Bellman-Ford</a> doesn't assume anything. It looks at every road and asks: "Is it cheaper to go this way?" Then it does all of that again.</p>
+<div id="bS"></div>
+</div>
+<div class="panel"><svg id="bG" viewBox="0 0 340 260" role="img"></svg><div style="overflow-x:auto" id="bT"></div></div>
+</div>
+<p style="margin-top:16px">Why does it stop? The cheapest route between 4 places uses at most 3 roads, and each round gets at least one more road right. So with V places, V − 1 rounds are enough. If something still gets cheaper after that, there's a <a class="term" href="#words" data-g="neg">negative cycle</a>: a loop that pays you each time. Then there's no cheapest route at all.</p>
+<div class="note"><b>Not with money, usually.</b> People use the same check to search for loops of currency exchanges that end with more than they started with. In practice, fees and quick competitors leave little to find.</div>
+</div></section>
+
+<section class="band" id="scc"><div class="in">
+<h2>Groups you can walk around in</h2>
+<div class="two">
+<div>
+<p>All the streets in this town are one-way. From which squares can you go somewhere <b>and</b> come back? Click a square.</p>
+<div class="row" id="sB"></div>
+<p class="msg" id="sM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="sS" viewBox="0 0 340 260" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">Such a group is a <a class="term" href="#words" data-g="scc">strongly connected component</a>. The simple way is what the demo does: find everything you can reach, find everything that can reach you, and keep what's in both. Doing that for each square takes long on a big map. Two clever methods, by Tarjan and by Kosaraju, find all the groups in one or two walks through the graph.</p>
+<h3 style="margin-top:26px">Shrink each group to one dot</h3>
+<p>Then no circles are left, because any circle would have been one group. So you can put the groups in a topological order. That's how the two ideas on this page fit together. Tools use this to find programs whose parts depend on each other in a circle.</p>
+</div></section>
+
+<section class="band pale" id="cost"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Which one, and what does it cost?</h2>
+<p>V is the number of dots, and E the number of arrows.</p>
+<table><thead><tr><th>Question</th><th>Method</th><th>Work</th><th>Watch out</th></tr></thead><tbody>
+<tr><td>Which order works?</td><td>Topological sort</td><td>O(V + E)</td><td>Only without circles</td></tr>
+<tr><td>Cheapest route, no negative costs</td><td>Dijkstra, with a heap</td><td>O((V + E) log V)</td><td>Can be wrong with a negative cost</td></tr>
+<tr><td>Cheapest route, negative costs allowed</td><td>Bellman-Ford</td><td>O(V × E)</td><td>Slower, but it finds negative cycles</td></tr>
+<tr><td>Cheapest route, no circles at all</td><td>Topological sort, then one pass</td><td>O(V + E)</td><td>Negative costs are fine here</td></tr>
+<tr><td>Groups with a way there and back</td><td>Tarjan or Kosaraju</td><td>O(V + E)</td><td>Deep recursion can hit a limit</td></tr>
+</tbody></table>
+<h3 style="margin-top:26px">Try it in Python</h3>
+<p>The pizza, as a program. Add <code>("bake", "dough")</code> to the list to make a circle, and run it again.</p>
+<div id="gE"></div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<div class="srckeep"><p class="src">The car, the town and the pizza are invented examples. The demos work out every result live on your device.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"more-graph-algorithms.html",
+gl:[
+["top","Topological sorting","Putting things in a line so that every arrow points forward.","Getting dressed: socks before shoes.","dough, sauce, topping, bake"],
+["bf","Bellman-Ford","Finds the cheapest routes by checking every road again and again. Negative costs are allowed.","Neighbors who keep passing on better tips.","At most V − 1 rounds"],
+["neg","Negative cycle","A loop whose total cost is below zero.","A staircase that goes down forever.","Costs 2, −4 and 1 add up to −1"],
+["scc","Strongly connected component","A group in which you can get from every dot to every other, and back.","An old town with one-way streets where you can always drive home.","Squares A, B and C"],
+["dag","Graph without circles (DAG)","Arrows that never lead back to where you started.","A family tree.","Tasks and what they depend on"]
+],
+quiz:[
+["When is a task ready in a topological sort?",["When it's the shortest","When everything it depends on is done","When it's first in the alphabet","Always"],1,"No arrow from an unfinished task points to it."],
+["Tasks are left, but none is ready. What does it mean?",["The computer is too slow","You're finished","There's exactly one order","There's a circle of tasks that wait for each other"],3,"That's how the method finds circles."],
+["Can there be more than one right order?",["Yes, often","No, never","Only with 2 tasks","Only with a circle"],0,"Sauce first or dough first: both work, as long as every arrow points forward."],
+["Why can Dijkstra go wrong with a negative cost?",["It can't subtract","It only works on maps","It treats a place as finished, though a later road could still make it cheaper","It's too fast"],2,"It relies on routes only getting more expensive as they get longer."],
+["There are 10 places. How many rounds does Bellman-Ford need at most?",["9","10","100","1"],0,"The cheapest route visits each place at most once, so it has at most 9 roads."],
+["After V − 1 rounds, a cost still drops. What have you found?",["A shorter map","A mistake in the computer","A negative cycle","The best route"],2,"You can go around it forever and get cheaper each time."],
+["From A you can reach D, but not get back. Are they in the same strongly connected component?",["Yes","No","Only if D is next to A","It depends on the size"],1,"You have to be able to go both ways."],
+["You shrink every such group to one dot. What's certain about the new graph?",["It has no arrows","It's larger","It's one big circle","It has no circles"],3,"Dots on a circle could all reach each other, so they'd have been one group already."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,stepper}=SITE;
+const line=(x1,y1,x2,y2,r,c,w=2.5,r2=r)=>{const L=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/L,v=(y2-y1)/L,a=x1+u*r,b=y1+v*r,e=x2-u*r2,f=y2-v*r2;return `<path d="M${a} ${b}L${e-u*7} ${f-v*7}" stroke="${c}" stroke-width="${w}"/><path d="M${e} ${f}L${e-u*11-v*6} ${f-v*11+u*6}L${e-u*11+v*6} ${f-v*11-u*6}Z" fill="${c}"/>`};
+/* an arrow between two boxes, from edge to edge */
+const arr=(x1,y1,x2,y2,c)=>{const L=Math.hypot(x2-x1,y2-y1),r=Math.min(L*52/(Math.abs(x2-x1)||1e-9),L*21/(Math.abs(y2-y1)||1e-9));return line(x1,y1,x2,y2,r,c)};
+/* pizza */
+const T=[["dough","Make dough",52,40],["sauce","Cook sauce",52,130],["cheese","Grate cheese",52,220],["roll","Roll out",190,40],["top","Add topping",190,150],["heat","Heat oven",328,40],["bake","Bake",328,150]],E=[["dough","roll"],["roll","top"],["sauce","top"],["cheese","top"],["top","bake"],["heat","bake"]];let done=[],circ=false,said="";
+const Es=()=>circ?[...E,["bake","roll"]]:E,wait=t=>Es().filter(e=>e[1]==t&&!done.includes(e[0])).map(e=>T.find(q=>q[0]==e[0])[1]);
+$("tB").innerHTML=T.map(t=>`<button type="button" data-t="${t[0]}">${t[1]}</button>`).join("");
+function topo(){const pos=Object.fromEntries(T.map(t=>[t[0],t]));$("tS").innerHTML=Es().map(([a,b])=>{const A=pos[a],B=pos[b],o=done.includes(a),back=a=="bake";return back?`<path d="M328 170C328 262 122 262 122 160C122 110 150 80 166 64" fill="none" stroke="var(--bad)" stroke-width="2.5"/><path d="M172 58l-14 5 9 9Z" fill="var(--bad)"/>`:arr(A[2],A[3],B[2],B[3],o?"var(--line)":"currentColor")}).join("")+T.map(([k,n,x,y])=>{const d=done.includes(k),r=!d&&!wait(k).length;return `<rect x="${x-50}" y="${y-18}" width="100" height="36" rx="9" fill="${d?"var(--line)":r?"var(--hi)":"var(--card)"}" stroke="currentColor" stroke-width="${r?2.5:1.2}"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="600" fill="${r?"#15161c":"currentColor"}">${n}</text>`}).join("");$("tS").setAttribute("aria-label","Pizza tasks with arrows for what must come first. Done: "+(done.join(", ")||"nothing yet"));
+ [...$("tB").children].forEach(b=>b.disabled=done.includes(b.dataset.t));$("tC").setAttribute("aria-pressed",circ);$("tC").textContent=circ?"Take the circle away":"Add a circle";
+ const left=T.filter(t=>!done.includes(t[0])),ready=left.filter(t=>!wait(t[0]).length);
+ $("tM").innerHTML=(said?said+" ":"")+(!left.length?`<span class="ok">Every arrow points forward.</span> Your order: ${done.map(d=>pos[d][1].toLowerCase()).join(", ")}.`:!ready.length?`<span class="no">Nothing is ready, but ${left.length} tasks are left.</span> They wait for each other in a circle: roll out, add topping, bake, and back.`:`${done.length} of 7 done. Yellow tasks are ready.`)}
+$("tB").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const w=wait(b.dataset.t);if(w.length)said=`<span class="no">Not yet.</span> First: ${w.join(", ").toLowerCase()}.`;else{done.push(b.dataset.t);said=""}topo()});
+$("tR").addEventListener("click",()=>{done=[];said="";topo()});$("tC").addEventListener("click",()=>{circ=!circ;done=[];said="";topo()});
+/* electric car */
+const PL={H:["Home",50,130],U:["Hilltop",165,45],V:["Valley",165,215],S:["Shop",290,130]},RD=[["V","S",3],["U","V",-2],["H","U",5],["H","V",4],["U","S",9]],INF=Infinity;
+const BF=(()=>{const d={H:0,U:INF,V:INF,S:INF},out=[{d:{...d},ch:[]}];for(let r=1;r<=4;r++){const ch=[];for(const [a,b,w] of RD)if(d[a]+w<d[b]){d[b]=d[a]+w;ch.push([a,b])}out.push({d:{...d},ch})}return out})();
+const BTX=["Home costs 0. Everything else counts as unknown (∞). The roads are checked in this order: valley to shop, hilltop to valley, home to hilltop, home to valley, hilltop to shop.","<b>Round 1.</b> The first two roads start at unknown places, so they don't help yet. Then: hilltop 5, valley 4. Over the hilltop, the shop costs 5 + 9 = 14.","<b>Round 2.</b> Now valley to shop: 4 + 3 = 7. And the hilltop road down to the valley gives energy back: 5 − 2 = 3, which is cheaper than 4.","<b>Round 3.</b> The valley is cheaper now, so the shop is too: 3 + 3 = <b>6</b>. Not 7, as Dijkstra would say.","<b>One extra round, as a check.</b> Nothing changes. So there's no negative cycle, and the answers are final."];
+stepper("bS",BTX.map(t=>({t})),(k,i)=>{const s=BF[i],f=v=>v==INF?"∞":v;$("bG").innerHTML=RD.map(([a,b,w])=>{const A=PL[a],B=PL[b],on=s.ch.some(c=>c[0]==a&&c[1]==b),x=(A[1]+B[1])/2,y=(A[2]+B[2])/2;return line(A[1],A[2],B[1],B[2],27,on?"var(--blue)":"var(--soft)",on?5:2.5)+`<rect x="${x-17}" y="${y-13}" width="34" height="26" rx="6" fill="var(--card)" stroke="${w<0?"var(--bad)":"var(--line)"}" stroke-width="1.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="700" fill="${w<0?"var(--bad)":"currentColor"}">${String(w).replace("-","−")}</text>`}).join("")+Object.entries(PL).map(([q,[n,x,y]])=>`<circle cx="${x}" cy="${y}" r="25" fill="var(--g)" stroke="currentColor" stroke-width="2"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">${f(s.d[q])}</text><text x="${x}" y="${y<60?y-31:y+42}" text-anchor="middle" font-size="14" fill="currentColor">${n}</text>`).join("");$("bG").setAttribute("aria-label","Costs from home so far: "+Object.entries(PL).map(([q,[n]])=>n+" "+(s.d[q]==INF?"unknown":s.d[q])).join(", "));
+ $("bT").innerHTML=`<table style="margin:10px 0 0"><thead><tr><th>Round</th><th>Hilltop</th><th>Valley</th><th>Shop</th></tr></thead><tbody>${BF.slice(0,i+1).map((r,j)=>`<tr><td>${j==0?"Start":j==4?"Check":j}</td>${["U","V","S"].map(q=>`<td>${j&&r.d[q]!=BF[j-1].d[q]?`<b>${f(r.d[q])}</b>`:f(r.d[q])}</td>`).join("")}</tr>`).join("")}</tbody></table>`});
+/* one-way town */
+const Q={A:[50,60],B:[140,40],C:[95,135],D:[215,95],E:[300,55],F:[290,150],G:[190,215]},ST=[["A","B"],["B","C"],["C","A"],["B","D"],["D","E"],["E","F"],["F","D"],["C","G"],["G","F"]];let at="A";
+const reach=(s,rev)=>{const S=new Set([s]),q=[s];while(q.length){const v=q.pop();for(const [a,b] of ST){const [x,y]=rev?[b,a]:[a,b];if(x==v&&!S.has(y)){S.add(y);q.push(y)}}}return S};
+$("sB").innerHTML=Object.keys(Q).map(k=>`<button type="button" data-k="${k}">Square ${k}</button>`).join("");$("sB").addEventListener("click",e=>{const b=e.target.closest("button");if(b){at=b.dataset.k;town()}});
+function town(){const f=reach(at),b=reach(at,true),g=[...f].filter(x=>b.has(x)).sort(),L=s=>[...s].filter(x=>x!=at).sort().join(", ")||"nowhere else";[...$("sB").children].forEach(x=>{const on=x.dataset.k==at;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});
+ $("sS").innerHTML=ST.map(([a,c])=>line(...Q[a],...Q[c],22,g.includes(a)&&g.includes(c)?"var(--blue)":"var(--soft)",g.includes(a)&&g.includes(c)?4:2.5)).join("")+Object.entries(Q).map(([k,[x,y]])=>`<circle cx="${x}" cy="${y}" r="20" fill="${g.includes(k)?"var(--hi)":f.has(k)?"var(--g)":"var(--card)"}" stroke="currentColor" stroke-width="${k==at?4:1.5}"/><text x="${x}" y="${y+6}" text-anchor="middle" font-size="16" font-weight="700" fill="${g.includes(k)?"#15161c":"currentColor"}">${k}</text>`).join("");$("sS").setAttribute("aria-label",`Seven squares with one-way streets. The group of ${at}: ${g.join(", ")}.`);
+ $("sM").innerHTML=`From ${at} you can reach: ${L(f)}.<br>These can reach ${at}: ${L(b).replace("nowhere else","none")}.<br>In both lists: ${g.length>1?`<b>${g.join(", ")}</b>. In this group you can always get back.`:`<b>only ${at}</b>. It's a group of its own.`}`}
+PY.mount($("gE"),{code:`before = [("dough", "roll"), ("roll", "topping"), ("sauce", "topping"),
+          ("cheese", "topping"), ("topping", "bake"), ("heat oven", "bake")]
+
+def order(before):
+    waiting = {}
+    for first, then in before:
+        waiting.setdefault(first, 0)
+        waiting[then] = waiting.get(then, 0) + 1
+    ready = [t for t in waiting if waiting[t] == 0]
+    result = []
+    while ready:
+        task = ready.pop(0)
+        result.append(task)
+        for first, then in before:
+            if first == task:
+                waiting[then] = waiting[then] - 1
+                if waiting[then] == 0:
+                    ready.append(then)
+    if len(result) < len(waiting):
+        return "There's a circle!"
+    return result
+
+print(order(before))`,rows:25,step:true});
+SITE.boot(()=>{topo();town()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

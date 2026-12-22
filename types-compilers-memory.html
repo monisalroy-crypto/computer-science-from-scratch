@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Types, compilers and memory</title>
+<meta name="claude:search" content="Part of a beginner computer science course: optional theory for everyone. How a language works out types by itself, what a program means step by step, how a compiler makes code faster without changing the answer, which memory page to throw out, and why two processor cores can disagree.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.big{font:700 21px/1.4 var(--mono);margin:12px 0}
+.pg{overflow-x:auto}.pg table{margin:0;width:auto}.pg td,.pg th{text-align:center;padding:6px 10px;font-family:var(--mono)}.pg th:first-child{text-align:left;font-family:inherit}.pg .f{background:var(--hi);color:#15161c;font-weight:700}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="optional">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Types, compilers and memory</h1>
+<p>You write one line of code. Before it runs, a tool may check it, rewrite it and move parts of it around. While it runs, the computer swaps memory in and out behind its back. And the answer still has to be right.</p>
+<p>This lesson is optional. No other lesson depends on it. It looks one floor deeper than <a href="how-languages-work.html">How languages work</a>.</p>
+<div class="lvs"><a href="#links">Beginner</a><a href="#mean">Intermediate</a><a href="#cons">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 10px">Four promises to your program</p><p style="margin:0 0 8px"><b>Types:</b> nonsense is caught early.</p><p style="margin:0 0 8px"><b>Meaning:</b> each line has one clear effect.</p><p style="margin:0 0 8px"><b>Speed:</b> faster, but the same answer.</p><p style="margin:0"><b>Memory:</b> what you wrote is what you read. Mostly.</p></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#links">Where it's used</a><a href="#types">Work out types</a><a href="#mean">What it means</a><a href="#opt">Make it faster</a><a href="#page">What to throw out</a><a href="#cons">Two cores disagree</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="links"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Where you'll meet it</h2>
+<p>A good restaurant kitchen changes the order of work all evening, and your meal still arrives as you ordered it. The tools below your program do the same.</p>
+<div class="cards">
+<div class="card"><h3>Fewer crashes</h3><p>Editors underline mistakes before you run anything. They work out types, as you'll do here. See <a href="ways-to-program.html">Ways to program</a>.</p></div>
+<div class="card"><h3>Faster apps</h3><p>The same code can run several times faster after a compiler has worked on it. See <a href="assembly.html">Assembly language</a>.</p></div>
+<div class="card"><h3>A slow laptop</h3><p>With too many programs open, it keeps swapping memory. See <a href="06-operating-systems.html">Operating systems</a>.</p></div>
+<div class="card"><h3>Strange, rare bugs</h3><p>Two cores can see changes in a different order. See <a href="threads-and-locks.html">Threads and locks</a>.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="types"><div class="in">
+<h2>A detective who works out types</h2>
+<div class="two">
+<div>
+<p>Someone says: "I put it in my coffee and stirred." You know it's sugar or milk, not a chair. The word "stirred" told you. Some languages find types in the same way, from how a value is used. It's called <a class="term" href="#words" data-g="inf">type inference</a>.</p>
+<p>Pick a line and follow the clues.</p>
+<div class="row" id="tyB"></div>
+</div>
+<div class="panel"><p class="big" id="tyC" style="margin-top:0"></p><ol id="tyS" style="margin:0 0 12px;padding-left:22px"></ol><p id="tyR" class="msg" aria-live="polite" style="margin:0"></p></div>
+</div>
+<p style="margin-top:16px">Haskell, OCaml and, inside functions, Rust work like this. Python checks only while it runs, though extra tools can check it before. This demo uses the strict rules of such a language, not Python's.</p>
+<div class="panel"><h3 style="margin-top:0">Written as a rule</h3><p>If a is a number and b is a number, then a + b is a number:</p><p class="big">a : number &nbsp; b : number<br>⟹ a + b : number</p><p style="margin-bottom:0">A <a class="term" href="#words" data-g="tys">type system</a> is a list of such rules. It's called <b>sound</b> if a program that passes can never go wrong in the ways the rules forbid. The price: it also refuses some programs that would have been fine.</p></div>
+</div></section>
+
+<section class="band pale" id="mean"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>What does a program mean, exactly?</h2>
+<div class="two">
+<div>
+<p>A recipe that says "add eggs and milk, beaten" leaves a doubt. A programming language can't afford that. <a class="term" href="#words" data-g="sem">Formal semantics</a> writes down what each piece does, as small steps from one state to the next.</p>
+<div id="seS"></div>
+</div>
+<div class="panel"><p class="big" id="seP" style="margin:0"></p></div>
+</div>
+<p style="margin-top:16px">It looks obvious here. Now take <code>f() + g()</code>, where both functions print something. Which prints first? Python's rules say left to right. C leaves the choice to the compiler, so the same program may print in a different order elsewhere. With exact rules, people have even proved that a whole compiler keeps the meaning of the programs it translates. One of them is called CompCert.</p>
+</div></section>
+
+<section class="band" id="opt"><div class="in">
+<h2>Be the compiler</h2>
+<div class="two">
+<div>
+<p>This loop does a lot of needless work. Apply the tricks that compilers use, in any order you like. The answer must stay the same.</p>
+<div class="row" id="opB"></div>
+<p class="msg" id="opM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><pre id="opC" style="margin:0;white-space:pre-wrap" tabindex="0"></pre></div>
+</div>
+<p style="margin-top:16px">The rule for all of them: change how, never what. That's harder than it sounds. With decimal numbers, (a + b) + c can differ from a + (b + c) in the last digit, so a careful compiler won't swap them unless you allow it.</p>
+</div></section>
+
+<section class="band pale" id="page"><div class="in">
+<h2>Memory is full. What goes out?</h2>
+<div class="two">
+<div>
+<p>Your desk holds only a few books. Each time you need another one, you walk to the shelf, and one book has to go back. Which one?</p>
+<p>The operating system has the same problem with pages of memory. A trip to the disk is called a <a class="term" href="#words" data-g="pf">page fault</a>, and it's slow.</p>
+<div class="row" id="pgB"></div>
+<div class="ctl"><label>Places on the desk: <span id="pgV"></span><input type="range" id="pgN" min="2" max="5" value="3"></label></div>
+<p class="msg" id="pgM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel pg" id="pgS" tabindex="0" role="region" aria-label="Table of pages in memory"></div>
+</div>
+<p style="margin-top:16px">Try "Oldest first" with 3 places, then with 4. <b>More memory, and more faults!</b> This surprise is known as Bélády's anomaly. "Longest unused" never has it. Real systems use cheaper versions of that idea, because noting the time of every single access would cost too much. "Perfect" needs to know the future, so it's only a yardstick.</p>
+</div></section>
+
+<section class="band" id="cons"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>When two cores disagree</h2>
+<div class="two">
+<div>
+<p>Two cooks share a board with two boxes, x and y, both 0. Each cook writes 1 into one box, then reads the other one.</p>
+<table><thead><tr><th>Cook A</th><th>Cook B</th></tr></thead><tbody><tr><td><code>x = 1</code></td><td><code>y = 1</code></td></tr><tr><td><code>read y</code></td><td><code>read x</code></td></tr></tbody></table>
+<p style="margin-top:16px">Can both read 0? If everybody sees every change at once: no. Whoever reads last must see a 1. But real cores first write on a small notepad of their own, and copy it to the board a moment later.</p>
+<div class="row" id="coB"></div>
+<div class="row" style="margin-top:12px"><button type="button" class="primary" id="coGo">Run it 1,000 times</button></div>
+</div>
+<div class="panel"><div class="bars" id="coS" style="margin-top:0"></div><p class="msg" id="coM" aria-live="polite" style="margin:14px 0 0"></p></div>
+</div>
+<p style="margin-top:16px">What a language or a processor allows here is its <a class="term" href="#words" data-g="mem">memory model</a>. Common processors, in laptops and phones, do allow "both read 0" unless the program asks for a <a class="term" href="#words" data-g="fen">fence</a>. You rarely write one yourself: locks bring their own. That's one more reason to use locks and not clever tricks.</p>
+<h3 style="margin-top:26px">Try it in Python</h3>
+<p>"Longest unused", in a few lines. Compare the number of faults with the demo.</p>
+<div id="lE"></div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<div class="srckeep"><p class="src">The demos work out every result live on your device. The cooks are a simulation, not a measurement of your processor. More about the proved compiler: <a href="https://compcert.org/">CompCert</a>.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"types-compilers-memory.html",
+gl:[
+["inf","Type inference","Working out what kind of value something is, from how it's used.","\"I stirred it in\" tells you it wasn't a chair.","x + 1 means that x is a number"],
+["tys","Type system","Rules for which kinds of values may go where.","Plugs that only fit the right socket.","number + number gives number"],
+["sem","Formal semantics","An exact description of what each part of a program does.","The rule book of chess.","(2 + 3) × 4 becomes 5 × 4"],
+["pf","Page fault","The program needs a piece of memory that isn't there and has to be fetched.","Walking to the shelf for a book.","Much slower than a normal read"],
+["mem","Memory model","The rules for what one core may see of another core's changes, and when.","House rules for a shared notice board.","May both cooks read 0?"],
+["fen","Fence","An instruction that says: finish my writes before I go on.","Posting the letter before you phone about it.","Locks contain them"]
+],
+quiz:[
+["A function returns x + 1. What can a detective language work out?",["Nothing","x is a number, and so is the result","x is a text","x is always 1"],1,"In this small language, + 1 only works with numbers."],
+["A type system refuses a program that would have run fine. What does that show?",["It's broken","The program was wrong","The computer is too slow","It's careful: it only accepts what it can be sure about"],3,"It can't try out every case, so it says no when it isn't certain."],
+["Why move a calculation out of a loop?",["Its result is the same every round, so once is enough","Loops can't calculate","To use more memory","To make it easier to read"],0,"1,000 rounds then share one calculation."],
+["What may an optimizer never change?",["The number of lines","The names of variables","What the program does","The order of anything"],2,"It may change how the work is done, but not the result you can see."],
+["What does \"longest unused\" throw out?",["The oldest page","The page nobody has touched for the longest time","A random page","The largest page"],1,"A page that was used a moment ago will probably be needed again."],
+["You add memory, and there are more page faults than before. Is that possible?",["Never","Only on old computers","Yes, with \"oldest first\"","Only if the memory is broken"],2,"Bélády's anomaly. You saw it with 3 and 4 places."],
+["Why isn't the \"perfect\" method used?",["It needs to know which pages will be needed later","It's too simple","It causes more faults","It's a secret"],0,"But you can work it out afterward, to see how good the others were."],
+["Two cores each write, then read the other's box, and both read the old value. How can that be?",["One core is broken","The program has a typing mistake","It can't happen","Each core kept its write on its own notepad for a moment"],3,"The write was done from the core's own view, but not visible to the other one yet."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,stepper}=SITE;
+const pick=(id,L,get,set)=>{$(id).innerHTML=L.map((n,i)=>`<button type="button" data-i="${i}">${n}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)set(+b.dataset.i)});return()=>[...$(id).children].forEach((b,i)=>{b.classList.toggle("on",i==get());b.setAttribute("aria-pressed",i==get())})};
+/* types */
+const TY=[["f(x) = x + 1",["1 is a number.","+ joins two numbers, so x must be a number.","The result of + is a number."],"<b>f takes a number and gives a number.</b> Nobody had to write that down."],
+["g(s) = length(s) > 3",["length takes a text and gives a number. So s is a text.","&gt; compares two numbers: fine.","The result of &gt; is yes or no."],"<b>g takes a text and gives yes or no.</b>"],
+['"5" + 1',['"5" is a text, because of the quotation marks.',"1 is a number.","+ wants two numbers here, or two texts."],'<span class="no">Refused.</span> No rule fits a text and a number.'],
+['if rain then 3 else "no"',["One branch gives a number.","The other gives a text.","What type does the whole thing have? It depends on the weather."],'<span class="no">Refused.</span> Both branches must have the same type, even if it never rains.'],
+["same(x) = x",["x is used, but never in a way that gives a clue.","So any type will do.","What goes in comes out, so the result has the type of x."],"<b>same takes any type, and gives the same type back.</b> One function for texts, numbers and everything else. This is called a generic, or polymorphic, function."]];let ty=0;
+const tyOn=pick("tyB",["f","g","Text + number","Two branches","same"],()=>ty,i=>{ty=i;types()});
+function types(){const [c,s,r]=TY[ty];tyOn();$("tyC").textContent=c;$("tyS").innerHTML=s.map(x=>`<li>${x}</li>`).join("");$("tyR").innerHTML=r}
+/* small steps */
+const SE=["(2 + 3) × (10 − 4)","<mark>5</mark> × (10 − 4)","5 × <mark>6</mark>","<mark>30</mark>"];
+stepper("seS",[{t:"The start. The rule for × says: first work out the left side, then the right side, then multiply."},{t:"The left side is 2 + 3. One step turns it into 5. Nothing else changes."},{t:"The left side is a plain number now. So the right side takes a step: 10 − 4 becomes 6."},{t:"Both sides are plain numbers. One last step multiplies them. 30 can't go any further, so that's the meaning of the program."}],(k,i)=>{$("seP").innerHTML=SE.slice(0,i+1).join("<br>→ ")});
+/* optimizer */
+const OP=[["fold","Work out fixed numbers now"],["dead","Remove what nobody uses"],["out","Move it out of the loop"],["math","See the pattern"]],os={};
+$("opB").innerHTML=OP.map(([k,n])=>`<button type="button" data-k="${k}">${n}</button>`).join("")+'<button type="button" data-k="new">Start again</button>';
+$("opB").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.k=="new")for(const k in os)delete os[k];else os[b.dataset.k]=true;opt()});
+function opt(){const {fold,dead,out,math}=os,done=math&&fold&&dead;let pre=[],loop=[],m=0,a=1,once=0;
+ if(!done){if(!(fold&&dead))pre.push("hours = 24");const day=fold?"day = 86400":"day = hours * 60 * 60";
+  if(!(fold&&dead)){if(out){pre.push(day);if(!fold)once+=2}else{loop.push(day);if(!fold)m+=2}}
+  if(!dead){loop.push("unused = i * 2");m++}
+  if(fold)loop.push("total = total + 172800");else if(out){pre.push("two = day * 2");once++;loop.push("total = total + two")}else{loop.push("total = total + day * 2");m++}}
+ $("opC").textContent=done?"total = n * 172800":[...pre,"total = 0","for i in range(n):",...loop.map(l=>"    "+l)].join("\n");
+ const N=done?1:once+1000*(m+a);for(const b of $("opB").children){const k=b.dataset.k;if(k!="new"){b.classList.toggle("on",!!os[k]);b.setAttribute("aria-pressed",!!os[k])}}
+ $("opM").innerHTML=`For n = 1,000, that's <b>${N.toLocaleString("en-US")} ${N==1?"calculation":"calculations"}</b>. The total is 172,800,000 every time. ${done?'<span class="ok">The whole loop is gone.</span> Good compilers for languages such as C really can do this with whole numbers.':math?"The pattern only shows once the fixed numbers are worked out and the unused line is gone.":""}`}
+/* pages */
+const REF=[1,2,3,4,1,2,5,1,2,3,4,5];let pm=0;const PM=["Oldest first","Longest unused","Perfect"];const pgOn=pick("pgB",PM,()=>pm,i=>{pm=i;pagesim()});
+const sim=(mode,n)=>{let m=[],F=0;const out=[];REF.forEach((p,t)=>{const hit=m.includes(p);if(!hit){F++;if(m.length>=n){let v;if(mode==2){const nx=q=>{const i=REF.indexOf(q,t+1);return i<0?99:i};v=m.reduce((a,b)=>nx(b)>nx(a)?b:a)}else v=m[0];m=m.filter(q=>q!=v)}m=[...m,p]}else if(mode==1)m=[...m.filter(q=>q!=p),p];out.push({p,hit,m:m.slice()})});return{F,out}};
+function pagesim(){const n=+$("pgN").value,r=sim(pm,n);pgOn();$("pgV").textContent=n;/* keep each page in its own place on the desk */let slot=Array(n).fill(null);const cols=r.out.map(o=>{slot=slot.map(q=>o.m.includes(q)?q:null);if(!slot.includes(o.p))slot[slot.indexOf(null)]=o.p;return slot.slice()});
+ $("pgS").innerHTML=`<table><tbody><tr><th scope="row">Needed</th>${REF.map(p=>`<td><b>${p}</b></td>`).join("")}</tr>${Array.from({length:n},(_,s)=>`<tr><th scope="row">Place ${s+1}</th>${cols.map((c,t)=>`<td class="${!r.out[t].hit&&c[s]==r.out[t].p?"f":""}">${c[s]??"·"}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+ $("pgM").innerHTML=`"${PM[pm]}" with ${n} places: <b>${r.F} page faults</b> for 12 requests (yellow). All three methods: ${PM.map((q,i)=>`${q.toLowerCase()} ${sim(i,n).F}`).join(", ")}.`}
+$("pgN").addEventListener("input",pagesim);
+/* two cooks */
+let cm=1;const coOn=pick("coB",["Everybody sees it at once","With notepads","Notepads and a fence"],()=>cm,i=>{cm=i;coOn();$("coS").innerHTML="";$("coM").textContent="Press Run to try it."});
+const once=()=>{const mem=[0,0],c=[0,1].map(()=>({pc:0,buf:false,r:null}));while(c.some(q=>q.pc<2)){const ops=[];c.forEach((q,i)=>{if(q.pc==0)ops.push(()=>{if(cm==0)mem[i]=1;else q.buf=true;q.pc=1});if(q.pc==1&&!(cm==2&&q.buf))ops.push(()=>{q.r=mem[1-i];q.pc=2});if(q.buf)ops.push(()=>{mem[i]=1;q.buf=false})});ops[Math.floor(Math.random()*ops.length)]()}return c.map(q=>q.r).join("")};
+$("coGo").addEventListener("click",()=>{const n={"11":0,"10":0,"01":0,"00":0};for(let i=0;i<1000;i++)n[once()]++;$("coS").innerHTML=[["11","Both read 1"],["10","A reads 1, B 0"],["01","A reads 0, B 1"],["00","Both read 0"]].map(([k,t])=>`<div class="bar"><b>${t}</b><div class="track"><div class="fill" style="width:${n[k]/10}%${k=="00"?";background:var(--bad)":""}"></div><em>${n[k]}</em></div></div>`).join("");
+ $("coM").innerHTML=n["00"]?`<b>${n["00"]} times, both cooks read 0.</b> Each had written, but only on the notepad. On a real processor it's much rarer, which makes it harder to find.`:cm==0?"Both reading 0 never happens. This simple picture is called sequential consistency.":"With a fence, each cook copies the notepad to the board before reading. Both reading 0 never happens."});
+PY.mount($("lE"),{code:`def faults(requests, places):
+    memory = []
+    count = 0
+    for page in requests:
+        if page in memory:
+            memory.remove(page)
+        else:
+            count = count + 1
+            if len(memory) == places:
+                memory.pop(0)
+        memory.append(page)
+    return count
+
+requests = [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5]
+for places in [2, 3, 4, 5]:
+    print(places, "places:", faults(requests, places), "faults")`,rows:18,step:true});
+SITE.boot(()=>{types();opt();pagesim();coOn();$("coM").textContent="Press Run to try it."});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

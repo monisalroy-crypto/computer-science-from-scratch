@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyzing algorithms</title>
+<meta name="claude:search" content="Part of a beginner computer science course: optional theory for everyone. What Big O means exactly, how to count the work of a function that calls itself, the master theorem, why a growing list is cheap on average, and how to prove that a loop is right.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.panel svg{width:100%;height:auto;display:block;max-width:460px;margin-inline:auto}
+.big{font:700 21px/1.4 var(--mono);margin:12px 0}
+.piles{display:grid;gap:6px}.piles>div{display:flex;gap:4px}.piles i{font:600 14px var(--mono);font-style:normal;flex:1;min-width:0;text-align:center;background:var(--g);border-radius:6px;padding:5px 0;overflow:hidden}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="optional">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Analyzing algorithms</h1>
+<p>Your program sorts 1,000 names in a blink. Will it still work with 100 million? You could buy the computers and try. Or you could take a pencil and know in advance.</p>
+<p>This lesson is optional. No other lesson depends on it. It takes the ideas from <a href="07-algorithms.html">Algorithms</a> and makes them exact.</p>
+<div class="lvs"><a href="#links">Beginner</a><a href="#rec">Intermediate</a><a href="#right">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 10px">Three questions about any algorithm</p><p style="margin:0 0 8px"><b>1.</b> How does the work grow?</p><p style="margin:0 0 8px"><b>2.</b> What does it cost in the long run?</p><p style="margin:0"><b>3.</b> How do you know that it's right?</p></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#links">Where it's used</a><a href="#exact">Big O, exactly</a><a href="#rec">Calls itself</a><a href="#master">Master theorem</a><a href="#amo">Cheap on average</a><a href="#right">Prove it</a><a href="#real">Paper and reality</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="links"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Where you'll meet it</h2>
+<p>Think of planning a party. For each guest you need one chair, but if every guest shakes hands with every other guest, the handshakes run away from you. Analysis finds out which kind of cost you have.</p>
+<div class="cards">
+<div class="card"><h3>Databases</h3><p>They compare the cost of several plans before they run your question. See <a href="advanced-sql.html">Advanced SQL</a>.</p></div>
+<div class="card"><h3>Security</h3><p>A code is safe if breaking it takes too much work, and that has to be counted. See <a href="cryptography.html">Cryptography</a>.</p></div>
+<div class="card"><h3>Everyday lists</h3><p>Python's lists grow by a trick you'll measure below. See <a href="09-data-structures.html">Data structures</a>.</p></div>
+<div class="card"><h3>Hard problems</h3><p>Some problems have no known fast answer at all. See <a href="hard-problems.html">Hard problems</a>.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="exact"><div class="in">
+<h2>What Big O really promises</h2>
+<div class="two">
+<div>
+<p>A program takes 3n + 20 steps for n names. People say "that's O(n)". It's a promise with two parts: from some size on, the work stays under a straight line.</p>
+<p>Find a line that works. Move the steepness c, and the starting size.</p>
+<div class="ctl"><label>Steepness c: <span id="ecV"></span><input type="range" id="ec" min="1" max="8" value="3"></label><label>Counts from n = <span id="enV"></span><input type="range" id="en" min="1" max="20" value="2"></label></div>
+<p class="msg" id="eM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="eS" viewBox="0 0 340 270" role="img"></svg></div>
+</div>
+<div class="panel" style="margin-top:20px"><h3 style="margin-top:0">In one line</h3><p>f(n) is O(g(n)) if there are numbers c and n₀ so that</p><p class="big">f(n) ≤ c × g(n) for every n ≥ n₀</p><p style="margin-bottom:0">You only need to find <b>one</b> pair that works. That's why constants such as 3 and 20 don't show up in Big O.</p></div>
+<table style="margin-top:20px"><thead><tr><th>Sign</th><th>It says</th><th>Like</th></tr></thead><tbody>
+<tr><td>O (big O)</td><td>It grows at most this fast</td><td>"At most 20 minutes"</td></tr>
+<tr><td>Ω (omega)</td><td>It grows at least this fast</td><td>"At least 10 minutes"</td></tr>
+<tr><td>Θ (theta)</td><td>Both at once</td><td>"Between 10 and 20 minutes"</td></tr>
+</tbody></table>
+<p style="margin-top:16px"><b>A common mix-up:</b> O isn't the same as "worst case". You can give an upper limit for the best, the average or the worst case. They're two separate questions.</p>
+</div></section>
+
+<section class="band pale" id="rec"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Counting work that calls itself</h2>
+<div class="two">
+<div>
+<p>Merge sort cuts a pile in two, sorts each half the same way, and then merges them. For n cards, merging takes about n steps. You can write that as a <a class="term" href="#words" data-g="rec">recurrence</a>: a rule that uses itself.</p>
+<p class="big">T(n) = 2 T(n/2) + n</p>
+<p>Don't solve it. Draw it. Each row below shows the piles at one level.</p>
+<div class="ctl"><label>Cards: <span id="rnV"></span><input type="range" id="rn" min="1" max="5" value="3"></label></div>
+<p class="msg" id="rM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><div class="piles" id="rS"></div></div>
+</div>
+<p style="margin-top:16px">Every row adds up to n. Doubling n adds only one more row. So the total is n times the number of rows: about <b>n log₂ n</b>.</p>
+</div></section>
+
+<section class="band" id="master"><div class="in">
+<h2>One rule for many recurrences</h2>
+<p>Many algorithms have the same shape: split a problem into <b>a</b> smaller ones, each <b>b</b> times smaller, and spend about <b>n to the power d</b> on splitting and joining.</p>
+<div class="two">
+<div>
+<p>Is most of the work at the top, at the bottom, or spread evenly? That's all the <a class="term" href="#words" data-g="mas">master theorem</a> asks. From one row to the next, the work changes by a ÷ bᵈ.</p>
+<div class="row" id="mB"></div>
+<div class="ctl"><label>Pieces, a = <span id="maV"></span><input type="range" id="ma" min="1" max="9" value="2"></label><label>Each is b times smaller, b = <span id="mbV"></span><input type="range" id="mb" min="2" max="4" value="2"></label><label>Splitting and joining costs n to the power d = <span id="mdV"></span><input type="range" id="md" min="0" max="3" value="1"></label></div>
+</div>
+<div class="panel"><div class="bars" id="mS" style="margin-top:0"></div><p class="msg" id="mM" aria-live="polite" style="margin:14px 0 0"></p></div>
+</div>
+<p style="margin-top:16px">This simple form covers costs that are a plain power of n. Other shapes, such as pieces of unequal size, need other tools.</p>
+</div></section>
+
+<section class="band pale" id="amo"><div class="in">
+<h2>Expensive now and then, cheap on average</h2>
+<div class="two">
+<div>
+<p>A list sits in a row of boxes. When the row is full, the computer finds a longer row and copies everything over. That one step is slow. Is adding to a list slow, then?</p>
+<p>Compare two ways to pick the new length.</p>
+<div class="row" style="margin-top:12px"><button type="button" class="primary" data-n="1">Add 1</button><button type="button" data-n="100">Add 100</button><button type="button" data-n="1000">Add 1,000</button><button type="button" data-n="0">Start again</button></div>
+<p class="msg" id="aM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel" id="aS"></div>
+</div>
+<p style="margin-top:16px">With doubling, the copies never add up to more than twice the number of items. So spread over all the adds, each costs a fixed amount. That's its <a class="term" href="#words" data-g="amo">amortized</a> cost: O(1). It isn't luck and it isn't an average over different inputs. It holds for every long row of adds. Still, a single add can be slow, which matters in a pacemaker or a game.</p>
+</div></section>
+
+<section class="band" id="right"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>How do you know a loop is right?</h2>
+<p>Tests show that something works for the cases you tried. A proof covers all of them. For a loop, find a sentence that's true before the first round, and stays true in each round. It's called a <a class="term" href="#words" data-g="inv">loop invariant</a>.</p>
+<div class="two">
+<div><p>Binary search looks for a number in a sorted list by halving. Its invariant: <b>"If the number is in the list, it's between low and high."</b></p><div id="pS"></div></div>
+<div class="panel"><pre style="margin:0;white-space:pre-wrap" tabindex="0">low, high = 0, len(a) - 1
+while low <= high:
+    mid = (low + high) // 2
+    if a[mid] == x:
+        return mid
+    if a[mid] < x:
+        low = mid + 1
+    else:
+        high = mid - 1
+return None</pre></div>
+</div>
+</div></section>
+
+<section class="band pale" id="real"><div class="in">
+<h2>What the paper leaves out</h2>
+<ul>
+<li><b>Small sizes.</b> For 10 items, a "slow" n² sort is often the fastest. Python's own sort uses a simple method on short stretches for that reason.</li>
+<li><b>Memory.</b> Reading boxes that lie side by side can be many times faster than jumping around, though both count as one step on paper.</li>
+<li><b>Lower limits.</b> Any sort that only compares pairs needs at least about n log₂ n comparisons in the worst case. There are n! possible orders, and each comparison can at best halve them.</li>
+</ul>
+<h3 style="margin-top:26px">Try it in Python</h3>
+<p>This counts the comparisons of merge sort, next to n × log₂ n. Does the paper agree with the machine?</p>
+<div id="xE"></div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<div class="srckeep"><p class="src">The counts in the demos are worked out live on your device. For Python's sort, see the note <a href="https://github.com/python/cpython/blob/main/Objects/listsort.txt">listsort.txt</a> in Python's own source code.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"analyzing-algorithms.html",
+gl:[
+["rec","Recurrence","A rule that describes something with a smaller copy of itself.","A box that holds a smaller box.","T(n) = 2 T(n/2) + n"],
+["mas","Master theorem","A shortcut that solves many recurrences at a glance.","A price table instead of working out each bill.","Merge sort: n log n"],
+["amo","Amortized cost","The cost of one step when you spread the rare slow ones over all the steps.","A yearly ticket, divided by the number of rides.","Adding to a Python list"],
+["inv","Loop invariant","A sentence that stays true in every round of a loop.","\"All the cards in my left hand are sorted.\"","\"If x is there, it's between low and high\""],
+["low","Lower limit","Proof that no method of a certain kind can be faster.","You can't weigh 100 bags one at a time in fewer than 100 weighings.","About n log n comparisons for sorting"]
+],
+quiz:[
+["What does \"this takes O(n) steps\" promise?",["It takes exactly n steps","From some size on, it stays under c × n for some fixed c","It takes under one second","It's the fastest way"],1,"It's an upper limit on growth. The constant c can be large."],
+["Is 5n + 100 in O(n²)?",["Yes: n² is an upper limit too, only a loose one","No, it must be O(n)","No, because of the 100","Only for odd n"],0,"\"At most 3 hours\" is true for a trip of 10 minutes. It just isn't very helpful. Θ(n) says more."],
+["Merge sort: how many rows of piles are there for 8 cards?",["8","3","4","16"],2,"8, 4, 2, 1. That's log₂ 8 + 1 = 4 rows. Each merging row handles 8 cards."],
+["T(n) = 4 T(n/2) + n. Where is most of the work?",["At the top","Spread evenly","Nowhere","At the bottom, with the many small pieces"],3,"Each row does 4 ÷ 2 = 2 times the work of the row above. The total is about n²."],
+["Why is it cheap to add to a list that doubles when it's full?",["Copying is free","The copies add up to less than 2 for each item added","The list never gets full","It's only cheap with luck"],1,"Large copies are rare. Spread over all the adds, the cost stays fixed."],
+["The list grows by 10 boxes each time instead. What happens to the total copying?",["It grows like n²","It stays the same","It grows like log n","It disappears"],0,"There are n ÷ 10 copies, and they get longer and longer."],
+["What does a loop invariant do in a proof?",["It counts the rounds","It makes the loop faster","It's true at the start and after each round, so it's true at the end","It replaces all tests"],2,"Together with the reason why the loop stops, it gives you the result."],
+["The invariant holds, but the loop never ends. Is the algorithm correct?",["Yes","Only for small inputs","It depends on the computer","No: you also have to show that it stops"],3,"In binary search, the range gets smaller in every round. So it can't go on forever."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,stepper}=SITE,F=x=>x.toLocaleString("en-US");
+/* c and n0 */
+function exact(){const c=+$("ec").value,n0=+$("en").value,X=n=>38+n*14.4,Y=v=>232-v/160*196;$("ecV").textContent=c;$("enV").textContent=n0;let bad=null;for(let n=n0;n<=1000;n++)if(3*n+20>c*n){bad=n;break}const need=c>3?Math.ceil(20/(c-3)):null,xe=Math.min(20,160/c);
+ $("eS").innerHTML=[0,50,100,150].map(v=>`<path d="M38 ${Y(v)}H326" stroke="var(--line)"/><text x="32" y="${Y(v)+5}" text-anchor="end" font-size="14" fill="currentColor">${v}</text>`).join("")+[0,5,10,15,20].map(n=>`<text x="${X(n)}" y="250" text-anchor="middle" font-size="14" fill="currentColor">${n}</text>`).join("")+`<text x="326" y="267" text-anchor="end" font-size="14" fill="currentColor">size n</text><text x="4" y="14" font-size="14" fill="currentColor">steps</text><rect x="${X(n0)}" y="36" width="${X(20)-X(n0)}" height="196" fill="var(--g)" opacity=".5"/><path d="M${X(0)} ${Y(20)}L${X(20)} ${Y(80)}" stroke="var(--blue)" stroke-width="4"/><path d="M${X(0)} ${Y(0)}L${X(xe)} ${Y(c*xe)}" stroke="var(--bad)" stroke-width="3" stroke-dasharray="7 4"/>`;$("eS").setAttribute("aria-label",`The program's line 3n + 20 and the limit ${c}n`);
+ $("eM").innerHTML=bad===null?`<span class="ok">The promise holds.</span> From n = ${n0} on, 3n + 20 stays at or under ${c}n (dashed). So 3n + 20 is O(n).`:`<span class="no">Not yet.</span> At n = ${bad}, the program takes ${3*bad+20} steps, and the limit is only ${c*bad}. ${c<=3?"With this steepness, no starting size will ever work.":`With c = ${c}, it works from n = ${need}.`}`}
+["ec","en"].forEach(i=>$(i).addEventListener("input",exact));
+/* tree of piles */
+function tree(){const k=+$("rn").value,n=2**k;$("rnV").textContent=n;$("rS").innerHTML=Array.from({length:k+1},(_,i)=>`<div>${Array.from({length:2**i},()=>`<i>${n/2**i}</i>`).join("")}</div>`).join("");
+ $("rM").innerHTML=`${k+1} rows, and each adds up to ${n}: ${n} × ${k+1} = <b>${n*(k+1)} steps</b>. Comparing every pair of cards would take ${n*(n-1)/2}.${n<16?" For small piles, the simple way isn't worse.":""}`}
+$("rn").addEventListener("input",tree);
+/* master theorem */
+const EX=[["Merge sort",2,2,1],["Binary search",1,2,0],["Simple matrix split",8,2,2],["Strassen's matrix trick",7,2,2],["Take the middle, one side",1,2,1]];
+$("mB").innerHTML=EX.map((e,i)=>`<button type="button" data-i="${i}">${e[0]}</button>`).join("");$("mB").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const x=EX[b.dataset.i];["ma","mb","md"].forEach((k,i)=>$(k).value=x[i+1]);mast()});
+const pw=(s,e)=>{const t=Number.isInteger(e)?e:e.toFixed(2);return e==0?"1":e==1?s:`${s}<sup>${t}</sup>`};
+function mast(){const a=+$("ma").value,b=+$("mb").value,d=+$("md").value,q=a/b**d,raw=Math.log(a)/Math.log(b),e=Math.abs(raw-Math.round(raw))<1e-9?Math.round(raw):raw;$("maV").textContent=a;$("mbV").textContent=b;$("mdV").textContent=d;[...$("mB").children].forEach((x,i)=>{const on=EX[i][1]==a&&EX[i][2]==b&&EX[i][3]==d;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});
+ const R=[0,1,2,3,4].map(i=>q**i),mx=Math.max(...R);$("mS").innerHTML=R.map((v,i)=>`<div class="bar"><b>Row ${i+1}</b><div class="track"><div class="fill" style="width:${Math.max(.6,v/mx*100)}%"></div><em>${v>=10?F(Math.round(v)):+v.toPrecision(2)}</em></div></div>`).join("");
+ $("mM").innerHTML=(a==b**d?`Every row does the <b>same</b> work. So multiply by the number of rows: <b>Θ(${d?pw("n",d)+" ":""}log n)</b>.`:q<1?`The work <b>shrinks</b> from row to row (× ${+q.toPrecision(2)}). The top row decides: <b>Θ(${pw("n",d)})</b>.`:`The work <b>grows</b> from row to row (× ${+q.toPrecision(3)}). The bottom row decides: <b>Θ(${pw("n",e)})</b>, where ${e==Math.round(e)?e:e.toFixed(2)} is log<sub>${b}</sub> ${a}.`)+" The first row counts as 1."}
+["ma","mb","md"].forEach(i=>$(i).addEventListener("input",mast));
+/* growing lists */
+let G;const g0=()=>G={n:0,A:{cap:1,cp:0,last:0},B:{cap:10,cp:0,last:0}};g0();
+const add=()=>{for(const [k,f] of [["A",c=>c*2],["B",c=>c+10]]){const s=G[k];s.last=0;if(G.n==s.cap){s.cp+=G.n;s.last=G.n;s.cap=f(s.cap)}}G.n++};
+function grow(){const row=(t,s)=>`<p style="margin:0 0 4px"><b>${t}</b></p><p style="margin:0 0 14px">${F(s.cap)} ${s.cap==1?"box":"boxes"}, ${F(s.cp)} copies so far. For each item: <b>${G.n?(s.cp/G.n).toFixed(2):"0"}</b>.</p>`;$("aS").innerHTML=row("Twice as long each time",G.A)+row("10 boxes longer each time",G.B);
+ $("aM").innerHTML=G.n?`${F(G.n)} ${G.n==1?"item":"items"} in the list. ${G.A.last||G.B.last?`The last add was a slow one: ${[G.A.last&&`the doubling list copied ${F(G.A.last)}`,G.B.last&&`the other copied ${F(G.B.last)}`].filter(Boolean).join(", and ")}.`:"The last add needed no copying."}`:"Both lists are empty."}
+document.querySelectorAll("#amo [data-n]").forEach(b=>b.addEventListener("click",()=>{const n=+b.dataset.n;if(!n)g0();else if(G.n+n<=2e5)for(let i=0;i<n;i++)add();grow()}));
+stepper("pS",[{t:"<b>Before the first round.</b> low is the first place and high is the last. So \"between low and high\" is the whole list. The sentence is true."},{t:"<b>In a round, a[mid] is too small.</b> The list is sorted, so everything to the left of mid is too small as well. x can't be there. Setting low to mid + 1 loses nothing, and the sentence stays true."},{t:"<b>In a round, a[mid] is too big.</b> The same thing, mirrored. The sentence stays true."},{t:"<b>It stops.</b> Each round takes away at least the place mid. The range can't shrink forever."},{t:"<b>At the end,</b> low is larger than high, so nothing is left between them. The sentence is still true: if x were in the list, it would be in an empty range. So x isn't there, and None is right."}],()=>{});
+PY.mount($("xE"),{code:`import math
+
+count = 0
+
+def merge_sort(a):
+    global count
+    if len(a) <= 1:
+        return a
+    middle = len(a) // 2
+    left = merge_sort(a[:middle])
+    right = merge_sort(a[middle:])
+    result = []
+    while left and right:
+        count = count + 1
+        if left[0] <= right[0]:
+            result.append(left.pop(0))
+        else:
+            result.append(right.pop(0))
+    return result + left + right
+
+for n in [8, 64, 256]:
+    count = 0
+    data = [(i * 37) % n for i in range(n)]
+    merge_sort(data)
+    print(n, "cards:", count, "comparisons. n log n =", round(n * math.log2(n)))`,rows:27,step:true});
+SITE.boot(()=>{exact();tree();mast();grow()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

@@ -82,6 +82,8 @@
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Majorities overlap, and the highest version is the newest.<span><a href="https://web.mit.edu/6.033/2005/wwwdocs/quorum_note.html">Quorum Consensus</a>, MIT 6.033, 2005.</span></li><li>Wait longer after each failed try, plus a small random extra.<span><a href="https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter">Timeouts, retries, and backoff with jitter</a>, Amazon Web Services.</span></li><li>A number on each request makes repeats safe.<span><a href="https://docs.stripe.com/api/idempotent_requests">Idempotent requests</a>, Stripe.</span></li><li>A cash machine that is cut off may still pay out.<span><a href="https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed">CAP Twelve Years Later</a>, Eric Brewer, 2012.</span></li></ul>
 <div class="srckeep"><p class="src">Every answer in this project was run in the full Python as well as in the small version on this page.</p></div></div><!--/sources-->
 </div></section>
 
@@ -103,7 +105,7 @@ quiz:[
 ["You sent \"add 1\" and got no answer. What do you know?",["It wasn't done","It was done","The server is broken","Nothing for certain: it may or may not have been done"],3,"A lost request and a lost answer look the same from your side."],
 ["Why does each request carry its own number?",["So the server can tell a repeat from a new one","To count the servers","To make it secret","To sort them by size"],0,"The server remembers the numbers it has handled, and answers a repeat without doing the work again."],
 ["Why wait longer after each failed try?",["Computers get tired","It's required by law","So thousands of retries don't pile onto a server in trouble","To save electricity"],2,"If everyone retries at once, a slow server gets buried. Real systems also add a random bit, so that they don't all come back together."],
-["Three servers, and two saved the new value. Can it count as saved?",["No, all three are needed","Yes, two is a majority","Only if the third says no","Yes, one would do too"],1,"Any later majority includes at least one of those two, so the new value can always be found."],
+["Three servers, and two saved the new value. Can it count as saved?",["No, all three are needed","Yes, two is a majority","Only if the third says no","Yes, one would do too"],1,"Any later majority includes at least one of those two, so the new value can always be found, as long as each change gets a new, higher version number."],
 ["You read (version 3, 40) from A and (version 5, 42) from B. Which is right?",["42, because its version is newer","40, because A comes first","41, the average","Neither"],0,"A missed some changes. The version number shows which copy is the latest."],
 ["Two of three servers are down. What should saving do?",["Save on the one that's left and say it's fine","Refuse, and say so","Save nothing and say it's fine","Delete the data"],1,"With only one copy, a later majority might never see the change. Refusing is honest."],
 ["Server C was off for an hour. What must happen before you rely on it?",["It must be painted","Its name must change","It must count from 0 again","It must catch up with the newest version"],3,"Until then its data is old. That's what step 7 does."]
@@ -174,7 +176,7 @@ const S=[
             return self.done[request_id]
         self.count = self.count + n
         self.done[request_id] = self.count
-        return self.count`]],w:"Now trying again is always safe. The word for that is idempotent."},
+        return self.count`]],w:"Now trying again is safe, for as long as the server remembers the number. The word for that is idempotent."},
 {n:"Wait politely",t:"<p>A server in trouble doesn't need 1,000 phones knocking non-stop. Write <code>waits(tries, most)</code>. It returns the list of seconds to wait <b>between</b> tries: 1, 2, 4, 8 and so on, but never more than <code>most</code>. For 5 tries, there are 4 waits.</p>",
  add:[["waits",`def waits(tries, most):
     return []`]],
@@ -202,7 +204,7 @@ const S=[
             r.version = version
             r.value = value
             taken = taken + 1
-    return taken * 2 > len(replicas)`]],w:"When it returns False, one copy may still hold the new value. So False means \"not certain\", not \"nothing happened\"."},
+    return taken * 2 > len(replicas)`]],w:"When it returns False, one copy may still hold the new value. So False means \"not certain\", not \"nothing happened\". Never use that version number again for another value: two copies would then disagree, and nothing would show which is right."},
 {n:"Read the newest",t:"<p>Server C was off during a save, and now it's back with old data. Write <code>load(replicas)</code>. It looks at all the replicas that are up. If they aren't more than half, it returns <code>None</code>. If they are, it returns the value with the <b>highest version</b>.</p>",
  add:[["load",`def load(replicas):
     return None`]],
@@ -233,7 +235,7 @@ const S=[
     return fixed`]],w:"The app now survives lost messages, lost answers and a stopped server."}];
 const P={key:"distributed",steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
 PROJECT.decide($("dc"),[
-["The network splits. One gate can only reach one of the three servers. What should it do?",[["Stop counting until the network is back",1,"The count is never wrong, but the gate stands still. That's right for bank balances, and hard to explain to a queue in the rain."],["Keep counting, and merge later",1,"The queue moves. For a while, nobody knows the exact total. Visitor counts add up well afterward, but two people buying the same seat wouldn't."],["Pretend everything is fine",0,"The gate shows a number that may be wrong, and nobody is told. Whatever you choose, say so on the screen."]]],
+["The network splits. One gate can only reach one of the three servers. What should it do?",[["Stop counting until the network is back",1,"The count is never wrong, but the gate stands still. That's right when a mistake can't be undone, and hard to explain to a queue in the rain."],["Keep counting, and merge later",1,"The queue moves. For a while, nobody knows the exact total. Visitor counts add up well afterward, but two people buying the same seat wouldn't. Banks often choose this too: a cash machine that's cut off may still pay out small amounts, and the bank settles up later."],["Pretend everything is fine",0,"The gate shows a number that may be wrong, and nobody is told. Whatever you choose, say so on the screen."]]],
 ["How long should the server remember request numbers?",[["Forever",0,"It's safe, but the list grows without end."],["For a day",1,"Nobody retries a gate scan after a day. You have to pick a time that's longer than any retry, and write it down."],["For one second",0,"A phone that comes back after a minute gets counted twice. That's the bug you've just fixed."]]],
 ["Does your school club's sign-up page need three servers?",[["Yes, always",0,"Three servers cost more, and there's more to go wrong and to understand. Most small sites never need it."],["No, one server and a good backup",1,"If it's down for an hour, people sign up later. Test the backup now and then. Add machines when a real need appears."]]]]);
 PROJECT.rubric($("rb"),"distributed",["I tested a lost request and a lost answer, apart from each other.","Trying anything twice has the same effect as doing it once.","When the app can't be sure, it says so.","I stopped each server once, and the app gave no wrong answer.","I can explain why more than half is enough, and exactly half isn't.","The seven steps above still pass."]);

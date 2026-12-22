@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Careful machine learning</title>
+<meta name="claude:search" content="Part of a beginner computer science course: optional theory for everyone. Test a model on every part of the data, keep it from learning noise, search for good settings, check whether 80% sure really means 80%, and make results that others can repeat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.panel svg{width:100%;height:auto;display:block;max-width:460px;margin-inline:auto}
+.fold{display:grid;gap:6px}.fold div{display:grid;grid-template-columns:4.6em repeat(5,1fr);gap:4px;align-items:center;font-size:15px}.fold i{font-style:normal;text-align:center;padding:6px 0;border-radius:6px;background:var(--g)}.fold i.t{background:var(--hi);color:#15161c;font-weight:700}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="optional">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Careful machine learning</h1>
+<p>Anyone can train a model that looks brilliant. The hard question is whether it's still any good next Tuesday, with people it has never seen. This lesson is about not fooling yourself.</p>
+<p>It's optional. No other lesson depends on it. It builds on <a href="training-models.html">Training and testing models</a>.</p>
+<div class="lvs"><a href="#links">Beginner</a><a href="#reg">Intermediate</a><a href="#cal">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 10px">Five honest questions</p><p style="margin:0 0 6px">Was the test lucky?</p><p style="margin:0 0 6px">Did it learn the pattern, or the noise?</p><p style="margin:0 0 6px">How did you pick the settings?</p><p style="margin:0 0 6px">When it says 80%, is it right 80% of the time?</p><p style="margin:0">Can someone else repeat it?</p></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#links">Where it's used</a><a href="#cross">Test on everything</a><a href="#reg">Don't learn the noise</a><a href="#hyper">Pick the settings</a><a href="#cal">Is 80% really 80%?</a><a href="#unc">How sure are you?</a><a href="#rep">Repeat it</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="links"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Where you'll meet it</h2>
+<p>Think of a weather forecaster. You trust one who has been checked on many days, and who says "70%" only when it rains on 7 of 10 such days. We can ask the same of a model.</p>
+<div class="cards">
+<div class="card"><h3>Medicine</h3><p>A model that's too sure of itself can do harm. See <a href="health.html">Computers in health care</a>.</p></div>
+<div class="card"><h3>Chatbots</h3><p>They too can sound certain and be wrong. See <a href="language-models.html">How language models work</a>.</p></div>
+<div class="card"><h3>Science</h3><p>The same care keeps any study honest. See <a href="statistics.html">Statistics for computing</a>.</p></div>
+<div class="card"><h3>Your own project</h3><p>You split data once in <a href="project-model.html">Train and test a model</a>. Here you go further.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="cross"><div class="in">
+<h2>Let every example be the test once</h2>
+<div class="two">
+<div>
+<p>With one split, luck decides which examples land in the test. So cut the data into five parts. Train on four, test on the fifth. Then let the next part be the test, until each has had its turn. The average of the five scores is steadier than any single one.</p>
+<p>That's <a class="term" href="#words" data-g="cv">cross-validation</a>. It costs five trainings and not one.</p>
+<p><b>Careful:</b> parts must be truly separate. Five photos of the same dog belong in the same part, or the model just recognizes the dog. With data over time, test only on what came later.</p>
+</div>
+<div class="panel"><div class="fold" id="cvS" role="img" aria-label="Five rounds. In each round another fifth of the data is the test part."></div></div>
+</div>
+</div></section>
+
+<section class="band pale" id="reg"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Learn the pattern, not the noise</h2>
+<div class="two">
+<div>
+<p>These 20 points follow a smooth wave, plus some random jitter. A very bendy curve can chase the jitter. It then looks great on the points it has seen, and bad on new ones.</p>
+<div class="ctl"><label>How bendy the curve may be: <span id="dgV"></span><input type="range" id="dg" min="1" max="12" value="1"></label><label>Penalty for wild curves: <span id="laV"></span><input type="range" id="la" min="0" max="6" value="0"></label></div>
+<p class="msg" id="rgM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="rgS" viewBox="0 0 340 260" role="img"></svg><div class="bars" id="rgB"></div></div>
+</div>
+<p style="margin-top:16px">Turn the first slider up to 12, then add some penalty. The curve calms down. This is <a class="term" href="#words" data-g="reg">regularization</a>: the model pays for large numbers inside it, so it uses them only if they really help. Too much penalty, and it misses the pattern too.</p>
+<ul>
+<li><b>Ridge</b> (used here) charges for the squares of the numbers. They all get smaller.</li>
+<li><b>Lasso</b> charges for their size. Many become exactly 0, so the model drops those inputs.</li>
+<li><b>Dropout</b> switches off random parts of a neural network during training, so that it can't lean on any single one.</li>
+<li><b>Stopping early</b> ends the training when the score on the validation data stops getting better.</li>
+</ul>
+</div></section>
+
+<section class="band" id="hyper"><div class="in">
+<h2>Searching for good settings</h2>
+<div class="two">
+<div>
+<p>How bendy? How much penalty? Such settings, chosen before training, are <a class="term" href="#words" data-g="hyp">hyperparameters</a>. Each try takes a full training, so you can't try everything.</p>
+<p>Here you have 9 tries for two settings. In truth only the one from left to right matters much, but you don't know that. Compare a tidy grid with random picks.</p>
+<div class="row"><button type="button" class="primary" id="hyR">9 random tries</button><button type="button" id="hyG">A 3 by 3 grid</button></div>
+<p class="msg" id="hyM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="hyS" viewBox="0 0 340 260" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">The grid tries only 3 different values of the setting that matters. Random picks try 9. Smarter methods also learn from the tries so far. But the more settings you try, the more likely it is that the winner was partly lucky. So the final test data stays locked away until the end.</p>
+</div></section>
+
+<section class="band pale" id="cal"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>When it says 80%, is it right 80% of the time?</h2>
+<div class="two">
+<div>
+<p>Collect all the times the model said "about 80% sure". Was it right in about 80 of 100? If so, it's <a class="term" href="#words" data-g="cal">calibrated</a>. This pretend model is a show-off: it says 90% and 95% far too often.</p>
+<p>Turn down its confidence until the bars reach the dashed line.</p>
+<div class="ctl"><label>Turn down by: <span id="tpV"></span><input type="range" id="tp" min="10" max="45" value="10"></label></div>
+<p class="msg" id="tpM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="tpS" viewBox="0 0 340 270" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">This trick is called temperature scaling. One number, chosen on the validation data, divides the model's inner scores. The order of its answers stays the same, so the most likely answer doesn't change. Only the confidence becomes honest.</p>
+</div></section>
+
+<section class="band" id="unc"><div class="in">
+<h2>How sure are you about the score itself?</h2>
+<div class="two">
+<div>
+<p>A test with 50 examples, 45 right. That's 90%. With 50 other examples it might have been 84% or 96%. To see how much luck plays a part, draw 50 results from your own list again and again, putting each one back. Then look at how the scores spread. It's called the <a class="term" href="#words" data-g="boo">bootstrap</a>.</p>
+<div class="ctl"><label>Size of the test: <span id="bnV"></span><input type="range" id="bn" min="0" max="4" value="1"></label></div>
+<p class="msg" id="bnM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="bnS" viewBox="0 0 340 220" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">So "our model has 91%, theirs has 90%" says nothing if each test had 50 examples. A model can be unsure for two reasons: the world is noisy, or it hasn't seen enough. More data helps only with the second.</p>
+</div></section>
+
+<section class="band pale" id="rep"><div class="in">
+<h2>Could someone else repeat it?</h2>
+<p>A result that nobody can repeat is a rumor. Keep these together, and anyone can check your work, including you in a year:</p>
+<div class="cards">
+<div class="card"><h3>The code</h3><p>The exact version, saved with Git, not "the latest one".</p></div>
+<div class="card"><h3>The data</h3><p>Which version, how it was cleaned, and what was left out.</p></div>
+<div class="card"><h3>The tools</h3><p>A list of the libraries and their versions.</p></div>
+<div class="card"><h3>The seed</h3><p>The start number for all random choices. Then try several seeds, and report them all, not just the best.</p></div>
+</div>
+<p style="margin-top:16px">Even so, two graphics chips can add numbers in a different order and end up with slightly different results. Report the spread, and it won't matter.</p>
+<h3 style="margin-top:26px">Try it in Python</h3>
+<p>Five-fold cross-validation from scratch. The "model" guesses the average of its k nearest neighbors. Which k does best?</p>
+<div id="mE"></div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<div class="srckeep"><p class="src">All data in this lesson is invented, and the demos work out every result live on your device. Comparing grids with random tries: <a href="https://www.jmlr.org/papers/v13/bergstra12a.html">Bergstra and Bengio, 2012</a>. Temperature scaling: <a href="https://arxiv.org/abs/1706.04599">Guo and others, 2017</a>.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"careful-machine-learning.html",
+gl:[
+["cv","Cross-validation","Each part of the data gets one turn as the test, and the scores are averaged.","Every player gets one turn as the goalkeeper.","5 parts, 5 trainings"],
+["reg","Regularization","Anything that keeps a model simple, so that it doesn't learn noise.","A word limit for an essay.","A penalty for large numbers inside the model"],
+["hyp","Hyperparameter","A setting you choose before training.","The oven temperature, not the cake.","How bendy a curve may be"],
+["cal","Calibrated","When it says 80%, it's right about 80% of the time.","A forecaster whose \"70% rain\" comes true on 7 of 10 days.","A model you can plan with"],
+["boo","Bootstrap","Drawing again and again from your own results, to see how much a score wobbles.","Shuffling and dealing the same cards many times.","90%, but anywhere from 80% to 98%"],
+["seed","Seed","The start number of a random generator. The same seed gives the same \"random\" numbers.","A page number in a book of dice rolls.","seed = 42"]
+],
+quiz:[
+["What's the point of five-fold cross-validation?",["It makes the model five times better","Every example is used for testing once, so one lucky split matters less","It needs no training","It hides the data"],1,"You pay with five trainings."],
+["Five photos of the same dog are spread over training and test. What's the problem?",["The dog gets bored","The files are too big","There's no problem","The model can recognize this dog, so the score is too good"],3,"The test should show how it does with new dogs. Keep groups together."],
+["Training error falls, but the error on new data rises. What's happening?",["The model is learning noise","The model is too simple","The data is perfect","The computer is too slow"],0,"That's overfitting. Try a simpler model, a penalty, or more data."],
+["What does a penalty for large numbers do?",["It deletes data","It makes training random","It keeps the curve calm unless wild bends really pay off","It always makes the model better"],2,"Too much of it is bad as well: then it misses the pattern."],
+["You have 9 tries for two settings, and only one matters much. Why do random picks often do better than a grid?",["They're cheaper","They try 9 different values of the setting that matters, not 3","They know the answer","Grids are forbidden"],1,"In a 3 by 3 grid, each value is used three times."],
+["A model says \"90% sure\" 200 times, and is right 140 times. What is it?",["Calibrated","Not sure enough","Too sure of itself","Perfect"],2,"140 of 200 is 70%, not 90%."],
+["Temperature scaling changes the confidence. What does it do to the most likely answer?",["Nothing: it stays the same","It becomes the least likely","It becomes random","It's removed"],0,"All inner scores are divided by the same number, so their order stays."],
+["Two models score 90% and 91% on 50 examples. What do you conclude?",["The second one is better","The first one is better","Both are bad","The test is too small to tell them apart"],3,"One more or one fewer right answer already changes the score by 2 points."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$}=SITE,m1=(x,d=2)=>{const k=10**d;return String(Math.round(x*k)/k+0).replace("-","−")};
+$("cvS").innerHTML=Array.from({length:5},(_,r)=>`<div><span>Round ${r+1}</span>${Array.from({length:5},(_,c)=>`<i class="${r==c?"t":""}">${r==c?"test":"train"}</i>`).join("")}</div>`).join("");
+/* a repeatable random generator, so everyone sees the same points */
+const rng=s=>()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const R=rng(12),gs=()=>Math.sqrt(-2*Math.log(1-R()))*Math.cos(2*Math.PI*R()),tr=x=>Math.sin(3*x),P=Array.from({length:20},(_,i)=>{const x=-1+2*(i+.5)/20+(R()-.5)*.06;return[x,tr(x)+gs()*.3]});
+const FO=P.map((_,i)=>(i*7+Math.floor(i/5))%5);
+/* least squares with a penalty, by solving the normal equations */
+const fit=(D,d,l)=>{const n=d+1,A=Array.from({length:n},()=>Array(n+1).fill(0));for(const [x,y] of D){const p=Array.from({length:n},(_,i)=>x**i);for(let i=0;i<n;i++){for(let j=0;j<n;j++)A[i][j]+=p[i]*p[j];A[i][n]+=p[i]*y}}for(let i=1;i<n;i++)A[i][i]+=l;
+ for(let i=0;i<n;i++){let b=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[b][i]))b=r;[A[i],A[b]]=[A[b],A[i]];for(let r=0;r<n;r++)if(r!=i){const f=A[r][i]/A[i][i];for(let c=i;c<=n;c++)A[r][c]-=f*A[i][c]}}return A.map((r,i)=>r[n]/r[i])};
+const ev=(w,x)=>w.reduceRight((s,c)=>s*x+c,0),err=(w,D)=>D.reduce((s,[x,y])=>s+(ev(w,x)-y)**2,0);
+const LA=[0,1e-4,1e-3,.01,.1,1,10],cvErr=(d,l)=>Math.sqrt([0,1,2,3,4].reduce((s,k)=>s+err(fit(P.filter((_,i)=>FO[i]!=k),d,l),P.filter((_,i)=>FO[i]==k)),0)/P.length);window.CML={P,FO,fit,err,cvErr,LA};
+function bend(){const d=+$("dg").value,l=LA[+$("la").value],w=fit(P,d,l),t=Math.sqrt(err(w,P)/P.length),v=cvErr(d,l),X=x=>170+x*160,Y=y=>130-y*72;$("dgV").textContent=d==1?"1, a straight line":d;$("laV").textContent=l?m1(l,4):"none";
+ const line=(f,c,x)=>{let q="";for(let i=0;i<=160;i++){const a=-1+i/80,y=Math.max(-40,Math.min(300,Y(f(a))));q+=(i?"L":"M")+X(a).toFixed(1)+" "+y.toFixed(1)}return `<path d="${q}" fill="none" stroke="${c}" stroke-width="3" ${x}/>`};
+ $("rgS").innerHTML=line(tr,"var(--soft)",'stroke-dasharray="6 5"')+line(a=>ev(w,a),"var(--blue)","")+P.map(([x,y])=>`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="var(--hi)" stroke="currentColor" stroke-width="1.5"/>`).join("")+'<text x="8" y="18" font-size="14" fill="currentColor">dashed: the true wave</text>';$("rgS").setAttribute("aria-label",`20 points with a fitted curve of bendiness ${d}`);
+ $("rgB").innerHTML=[["Seen points",t],["New points",v]].map(([n,e])=>`<div class="bar"><b>${n}</b><div class="track"><div class="fill" style="width:${Math.min(100,e/1.2*100)}%"></div><em>${e>1000?"over 1,000":m1(e)}</em></div></div>`).join("");
+ $("rgM").innerHTML=`Typical error on points it has seen: <b>${m1(t)}</b>. On new points, by cross-validation: <b>${v>1000?"over 1,000":m1(v)}</b>. ${v>.55&&t>.5?"Too stiff: it misses the pattern.":v>t*1.9?'<span class="no">It has learned the noise.</span>':v<.36?'<span class="ok">A good fit.</span> The jitter itself is about 0.3, so it can\'t get much better.':"Not bad. Try the neighbors of this setting."}`}
+["dg","la"].forEach(i=>$(i).addEventListener("input",bend));
+/* grid or random */
+const good=(x,y)=>100*Math.exp(-(((x-.68)/.13)**2))*.9+8*(1-Math.abs(y-.4));let tries=[],hist=[];
+function hyper(grid){tries=grid?[1/6,.5,5/6].flatMap(x=>[1/6,.5,5/6].map(y=>[x,y])):Array.from({length:9},()=>[Math.random(),Math.random()]);const b=tries.reduce((a,c)=>good(...c)>good(...a)?c:a),s=good(...b);if(!grid)hist.push(s);const X=x=>20+x*300,Y=y=>210-y*140;let c="";for(let i=0;i<=100;i++)c+=(i?"L":"M")+X(i/100)+" "+(60-good(i/100,.4)*.5).toFixed(1);
+ $("hyS").innerHTML=`<path d="${c}" fill="none" stroke="var(--soft)" stroke-width="2.5"/><text x="20" y="28" font-size="14" fill="currentColor">how good</text><rect x="20" y="70" width="300" height="140" fill="none" stroke="var(--soft)"/>${tries.map(([x,y])=>`<path d="M${X(x)} 70V210" stroke="var(--line)" stroke-dasharray="3 3"/><circle cx="${X(x)}" cy="${Y(y)}" r="${x==b[0]&&y==b[1]?9:6}" fill="${x==b[0]&&y==b[1]?"var(--hi)":"var(--blue)"}" stroke="currentColor" stroke-width="1.5"/>`).join("")}<text x="170" y="232" text-anchor="middle" font-size="14" fill="currentColor">the setting that matters</text>`;$("hyS").setAttribute("aria-label",`Nine tries. The best score is ${Math.round(s)}.`);
+ const G=Math.max(...[1/6,.5,5/6].map(x=>good(x,.5)));$("hyM").innerHTML=grid?`The grid's best score: <b>${Math.round(s)}</b> of 98. It gives the same result every time.`:`Best of these 9 random tries: <b>${Math.round(s)}</b> of 98. The grid gets ${Math.round(G)}. ${hist.length>1?`Random picks beat it in ${hist.filter(h=>h>G).length} of your ${hist.length} rounds.`:"Try again a few times."}`}
+$("hyR").addEventListener("click",()=>hyper(false));$("hyG").addEventListener("click",()=>hyper(true));
+/* calibration: the true chance is s(z), the model claims s(2.5 z) */
+const s=z=>1/(1+Math.exp(-z)),Z=Array.from({length:2000},(_,i)=>(i+.5)/2000*3);
+function temp(){const T=+$("tp").value/10,B=Array.from({length:5},()=>[0,0,0]);for(const z of Z){const p=s(2.5*z/T),k=Math.min(4,Math.floor((p-.5)*10));B[k][0]++;B[k][1]+=p;B[k][2]+=s(z)}const gap=B.reduce((a,b)=>a+(b[0]?Math.abs(b[1]-b[2]):0),0)/Z.length*100,X=i=>50+i*56,Y=p=>230-(p-.5)*400;$("tpV").textContent=m1(T,1)+(T==1?" (not at all)":"");
+ $("tpS").innerHTML=[50,60,70,80,90,100].map(v=>`<path d="M44 ${Y(v/100)}H332" stroke="var(--line)"/><text x="38" y="${Y(v/100)+5}" text-anchor="end" font-size="14" fill="currentColor">${v}</text>`).join("")+B.map((b,i)=>b[0]?`<rect x="${X(i)}" y="${Y(b[2]/b[0])}" width="48" height="${230-Y(b[2]/b[0])}" fill="var(--blue)"/><path d="M${X(i)-3} ${Y(b[1]/b[0])}h54" stroke="var(--bad)" stroke-width="4" stroke-dasharray="8 4"/>`:"").join("")+B.map((_,i)=>`<text x="${X(i)+24}" y="248" text-anchor="middle" font-size="14" fill="currentColor">${50+i*10}s</text>`).join("")+`<text x="332" y="266" text-anchor="end" font-size="14" fill="currentColor">how sure it says it is, in %</text><text x="4" y="16" font-size="14" fill="currentColor">how often it's right, in %</text>`;$("tpS").setAttribute("aria-label",`Bars show how often the model is right. The average gap to what it claims is ${m1(gap,1)} points.`);
+ $("tpM").innerHTML=`The average gap between what it claims (dashed) and what happens is <b>${m1(gap,1)} points</b>. ${T<2.3?"It's still too sure of itself.":T>2.7?"Now it's too modest.":'<span class="ok">Its words match the facts.</span>'}`}
+$("tp").addEventListener("input",temp);
+/* bootstrap */
+const BN=[20,50,200,1000,5000];
+function boot(){const n=BN[+$("bn").value],r=rng(n),c=[];for(let i=0;i<1000;i++){let k=0;if(n>1000){const u=Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r());k=Math.round(n*.9+u*Math.sqrt(n*.09))}else for(let j=0;j<n;j++)k+=r()<.9;c.push(k/n*100)}c.sort((a,b)=>a-b);const lo=c[25],hi=c[974],H=Array(31).fill(0);for(const v of c){const b=Math.round(v)-70;if(b>=0)H[b]++}const mx=Math.max(...H);$("bnV").textContent=n.toLocaleString("en-US")+" examples";
+ $("bnS").innerHTML=H.map((h,i)=>`<rect x="${16+i*10}" y="${180-h/mx*150}" width="8.5" height="${h/mx*150}" fill="${i+70>=Math.round(lo)&&i+70<=Math.round(hi)?"var(--blue)":"var(--soft)"}"/>`).join("")+`<path d="M12 180H330" stroke="currentColor"/>`+[70,80,90,100].map(v=>`<text x="${20+(v-70)*10}" y="200" text-anchor="middle" font-size="14" fill="currentColor">${v}%</text>`).join("");$("bnS").setAttribute("aria-label",`Scores of 1,000 repeats spread from about ${m1(lo,1)} to ${m1(hi,1)} percent.`);
+ $("bnM").innerHTML=`The score is 90%. In 1,000 repeats, 95 of 100 land between <b>${m1(lo,1)}% and ${m1(hi,1)}%</b>. ${n<=50?"That's a wide range.":n>=1000?"Now one point of difference starts to mean something.":"Better, but still several points wide."}`}
+$("bn").addEventListener("input",boot);
+PY.mount($("mE"),{code:`# (hours of sun, liters of lemonade sold)
+data = [(1, 12), (9, 58), (4, 27), (7, 49), (2, 15), (6, 36), (10, 57),
+        (3, 26), (8, 45), (5, 35), (0, 9), (11, 66), (4, 31), (7, 40), (2, 20)]
+
+def guess(train, x, k):
+    near = sorted(train, key=lambda row: abs(row[0] - x))[:k]
+    return sum(row[1] for row in near) / len(near)
+
+def cross_validate(k, folds=5):
+    total = 0
+    for f in range(folds):
+        test = [r for i, r in enumerate(data) if i % folds == f]
+        train = [r for i, r in enumerate(data) if i % folds != f]
+        for x, y in test:
+            total = total + abs(guess(train, x, k) - y)
+    return total / len(data)
+
+for k in [1, 2, 3, 5, 8, 12]:
+    print("k =", k, "  average error:", round(cross_validate(k), 2), "liters")`,rows:21,step:true});
+SITE.boot(()=>{bend();hyper(true);temp();boot()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

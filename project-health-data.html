@@ -80,6 +80,8 @@
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Glucose weighs 180.16 grams per mole.<span><a href="https://www.kegg.jp/entry/C00267">C00267: alpha-D-Glucose</a>, KEGG.</span></li><li>Emergency access is logged and reviewed later.<span><a href="https://hipaa.yale.edu/security/break-glass-procedure-granting-emergency-access-critical-ephi-systems">Break Glass Procedure</a>, Yale University.</span></li><li>Staff check doubtful patient matches by hand.<span><a href="https://www.gao.gov/products/GAO-19-197">Health Information Technology: patient record matching (GAO-19-197)</a>, US Government Accountability Office, 2019.</span></li></ul>
 <div class="srckeep"><p class="src">The number 18.016 comes from the weight of the glucose molecule: 180.16 grams per mole. Real systems often round it to 18. Every answer in this project was run in the full Python as well as in the small version on this page.</p></div></div><!--/sources-->
 </div></section>
 
@@ -199,7 +201,7 @@ def receive(text):
     return "rejected: not readable"`]],
  k:[[`print(receive(${M(G("lab-1"))}))\nprint(results)`,"stored\n[{'id': 'lab-1', 'patient': 1, 'test': 'glucose', 'value': 99.1}]"],[`receive(${M(G("lab-1"))})\nprint(receive(${M(G("lab-1"))}), len(results))`,"duplicate 1"],['print(receive("oops"))\nprint(receive(\'{"id": "x", "test": "glucose", "value": 5}\'))',"rejected: not readable\nrejected: missing patient, unit"],[`m = ${G("lab-7")}\nm["unit"] = "cups"\nprint(receive(json.dumps(m)))\nm["unit"] = "mg/dL"\nm["patient"]["born"] = "1900-01-01"\nprint(receive(json.dumps(m)), len(results))`,"rejected: unknown unit\nrejected: no single patient 0"]],
  h:["Each check returns straight away. What's left at the end is a good message.",'"rejected: missing " + ", ".join(problems) makes that text.',"Remember the id only when the result was stored. A rejected message may be fixed and sent again."],
- a:[["results",RCV("")]],w:"Every message now gets an answer, and nothing disappears quietly."},
+ a:[["results",RCV("")]],w:"Every message that has the agreed layout now gets an answer. Some bad ones still crash it: a patient without a birth date, or a value that's a word. Can you add those checks?"},
 {n:"Corrections",t:'<p>The lab made a mistake and sends a new message with <code>"replaces": "lab-1"</code>. Never delete the old result. In <code>receive</code>, copy <code>replaces</code> into the stored result if it\'s there.</p><p>Then write <code>current(number)</code>. It returns the results of one patient that <b>haven\'t</b> been replaced by another one.</p>',
  add:[["current",`def current(number):
     return []`]],

@@ -89,7 +89,9 @@
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
-<div class="srckeep"><p class="src">Sources: <a href="https://www.rfc-editor.org/rfc/rfc9110.html">HTTP Semantics, RFC 9110</a> for status codes. Every answer in this project was run in the full Python as well as in the small version on this page.</p></div></div><!--/sources-->
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>429 means too many requests in a certain time.<span><a href="https://datatracker.ietf.org/doc/html/rfc6585">RFC 6585: Additional HTTP Status Codes</a>, IETF.</span></li><li>Check who owns each thing that is asked for.<span><a href="https://owasp.org/projects/api-security-project">OWASP API Security Project</a>, OWASP. This can change. Next check due: December 2027.</span></li></ul>
+<div class="srckeep"><p class="src">Sources: <a href="https://www.rfc-editor.org/rfc/rfc9110.html">HTTP Semantics, RFC 9110</a> for status codes, and <a href="https://datatracker.ietf.org/doc/html/rfc6585">RFC 6585</a> for 429. Every answer in this project was run in the full Python as well as in the small version on this page.</p></div></div><!--/sources-->
 </div></section>
 
 </main>
@@ -110,7 +112,7 @@ quiz:[
 ["Ana asks for Bo's note. Why does this API say 404 and not 403?",["403 doesn't exist","404 is shorter","So that Ana doesn't learn that the note exists","The note was deleted"],2,"403 would say \"it's there, but you can't have it\". 404 gives nothing away. Both are used in practice."],
 ["Who should decide which notes Ana may see?",["The app on her phone","The server, for each request","The person who wrote the app's text","Nobody"],1,"Anyone can send requests without the app. Only the server's own check counts."],
 ["The new note comes with \"owner\": \"bo\" in its data, but Ana's token. Whose note is it?",["Bo's, because the data says so","Nobody's","Both","Ana's, because the token says so"],3,"The owner is taken from the token. Data in the request can claim anything."],
-["What does a rate limit help against?",["Someone trying thousands of guesses, or flooding the server","Spelling mistakes","Slow screens","Notes that are too short"],0,"It slows down guessing and protects the server. It doesn't replace good passwords."],
+["What does a rate limit help against?",["Someone trying thousands of guesses, or flooding the server","Spelling mistakes","Slow screens","Notes that are too short"],0,"It slows down guessing and protects the server. The limit in this project counts only people who are logged in, so guessing tokens would need a second limit, for example for each address. It doesn't replace good passwords."],
 ["Your handler crashes on strange data. Which code do users normally see?",["201","204","500","429"],2,"500 means that the server went wrong. Strange data should get a 400 instead, so check it first."],
 ["Why run the attack list again after each change?",["Attacks change the code","A change can reopen a hole that was closed","It makes the API faster","The law says so"],1,"That's why teams turn known attacks into tests that run each time."]
 ]};
@@ -133,7 +135,7 @@ const LIST0=`    if method == "GET" and path == "/notes":
         return 200, list(notes.values())`;
 const FIND=`def find(path):
     part = path[len("/notes/"):]
-    if not path.startswith("/notes/") or not part.isdigit():
+    if not path.startswith("/notes/") or not part.isdecimal():
         return None
     return notes.get(int(part))`;
 const WHO=`    user = tokens.get(token)
@@ -180,7 +182,7 @@ const S=[
     # "/notes/2" -> note 2, or None
     return None`]],
  k:[['print(handle("GET", "/notes/2", "key-bo"))',"(200, {'id': 2, 'owner': 'bo', 'text': 'Call Di'})"],['print(handle("GET", "/notes/99", "key-bo"))',"(404, 'not found')"],['print(handle("GET", "/notes/cat", "key-bo")[0], handle("GET", "/notes/", "key-bo")[0])',"404 404"]],
- h:['path.startswith("/notes/") tells you whether it\'s about one note.','path[len("/notes/"):] is the part after it. Use isdigit() before int().',"notes.get(number) gives None if it isn't there."],
+ h:['path.startswith("/notes/") tells you whether it\'s about one note.','path[len("/notes/"):] is the part after it. Use isdecimal() before int(). (isdigit() also accepts signs such as ², which int() refuses.)',"notes.get(number) gives None if it isn't there."],
  a:[["find",FIND],["handle",H(LIST0+"\n"+ONE)]]},
 {n:"Who are you?",t:'<p>Now lock the door. <code>tokens</code> says which token belongs to whom. If the token is missing or unknown, return <code>401</code> and <code>"log in first"</code>, for <b>every</b> request.</p>',
  add:[["tokens",TOK]],
@@ -191,7 +193,7 @@ const S=[
  k:[['print([n["id"] for n in handle("GET", "/notes", "key-ana")[1]])',"[1, 3]"],['print([n["id"] for n in handle("GET", "/notes", "key-bo")[1]])',"[2]"],['print(handle("GET", "/notes/2", "key-ana"))',"(404, 'not found')"]],
  h:['Compare note["owner"] with the user you found from the token.','A list with a condition: [n for n in notes.values() if n["owner"] == user]',"If the note isn't theirs, treat it as if you never found it: note = None"],
  a:[["handle",H(WHO+"\n"+MINE+"\n"+ONEM)]],w:"That was authorization: may you?"},
-{n:"Add a note",t:'<p><code>POST /notes</code> with data such as <code>{"text": "Feed the cat"}</code> makes a new note and returns <code>201</code> and the note. Its number is one more than the highest so far. The owner comes from the token, <b>never</b> from the data.</p><p>Return <code>400</code> and a reason if the text is missing, isn\'t text, is empty, or is longer than 100 characters. Remove spaces at both ends.</p>',
+{n:"Add a note",t:'<p><code>POST /notes</code> with data such as <code>{"text": "Feed the cat"}</code> makes a new note and returns <code>201</code> and the note. Its number is one more than the highest one in the list. The owner comes from the token, <b>never</b> from the data.</p><p>Return <code>400</code> and a reason if the text is missing, isn\'t text, is empty, or is longer than 100 characters. Remove spaces at both ends.</p>',
  add:[["check",`def check(data):
     # return None if all is well, or a reason
     return None`]],

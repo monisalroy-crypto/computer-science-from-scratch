@@ -80,6 +80,8 @@
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>The most common label among the k nearest examples wins.<span><a href="https://nlp.stanford.edu/IR-book/html/htmledition/k-nearest-neighbor-1.html">k nearest neighbor</a>, Introduction to Information Retrieval, Stanford.</span></li><li>Split the data into training, validation and test sets.<span><a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets">Datasets: Dividing the original dataset</a>, Google.</span></li></ul>
 <div class="srckeep"><p class="src">The method is called k-nearest neighbors. The 60 avocados are invented. Every answer in this project was run in the full Python as well as in the small version on this page.</p></div></div><!--/sources-->
 </div></section>
 
@@ -141,7 +143,7 @@ const S=[
     return right / len(rows)`],["most_common",`def most_common(rows):
     ones = sum(row[-1] for row in rows)
     return 1 if ones * 2 > len(rows) else 0`]],w:"The third line above shows what the lazy guess scores on the validation data. Any model has to beat that."},
-{n:"Make features comparable",t:"<p>Weight goes up to 320, softness only to 10. If you measure distance now, weight wins every time. So scale each feature to run from 0 to 1.</p><p><code>limits(rows)</code> returns the smallest and largest value for each feature, such as <code>[(0, 10), (0, 10), (140, 320)]</code>. <code>scaled(row, lim)</code> returns the scaled features of one row, without the label: <code>(value - smallest) / (largest - smallest)</code>. No feature has the same value in every row here.</p>",
+{n:"Make features comparable",t:"<p>Weight goes up to 320, softness only to 10. If you measure distance now, weight drowns out the rest. So scale each feature to run from 0 to 1.</p><p><code>limits(rows)</code> returns the smallest and largest value for each feature, such as <code>[(0, 10), (0, 10), (140, 320)]</code>. <code>scaled(row, lim)</code> returns the scaled features of one row, without the label: <code>(value - smallest) / (largest - smallest)</code>. No feature has the same value in every row here.</p>",
  add:[["limits",`def limits(rows):
     # (smallest, largest) for each feature, not for the label
     return []`],["scaled",`def scaled(row, lim):
