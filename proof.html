@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof and discrete maths</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how to be certain that something is always true. You find a pattern that breaks, solve a famous card puzzle, knock over dominoes, sieve out the prime numbers, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.panel svg{width:100%;height:auto;display:block}
+.wc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.wc button{font:700 34px var(--mono);padding:26px 0;border:2px solid var(--ink);background:var(--card);color:var(--ink)}.wc button.on,.wc button.on:hover:not(:disabled){background:var(--hi);color:#15161c}
+.sv{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;font:600 14px var(--mono);text-align:center}.sv div{padding:7px 0;border:1px solid var(--line);border-radius:6px;background:var(--card)}.sv .out{background:none;color:var(--soft);text-decoration:line-through;border-color:transparent}.sv .pr{background:var(--hi);color:#15161c;border-color:#15161c}
+.pf{font:600 17px/1.7 var(--mono);white-space:pre-wrap;margin:0}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="foundations">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Proof and discrete maths</h1>
+<p>You tested your program a thousand times and it worked every time. Will it always work? Testing can't tell you. A <a class="term" href="#words" data-g="proof">proof</a> can.</p>
+<p><a class="term" href="#words" data-g="disc">Discrete maths</a> is the maths of separate things: whole numbers, yes or no, who is linked to whom. Computers are made of separate things, so this is the maths they run on.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#why">When testing isn't enough</a><a href="#ifthen">If this, then that</a><a href="#direct">Two ways to prove it</a><a href="#induct">Falling dominoes</a><a href="#rel">How things are linked</a><a href="#primes">Sieving for primes</a><a href="#code">Proving code right</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="why"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>A pattern that works, until it doesn't</h2>
+<div class="two">
+<div>
+<p>Take a whole number, multiply it by itself, add the number, then add 41. So 1 gives 1 + 1 + 41 = 43. The answer seems to be a <a class="term" href="#words" data-g="prime">prime number</a> every time.</p>
+<p>Move the slider. How long would you test before you believed it?</p>
+<div class="ctl"><label>Number: <span id="whV"></span><input type="range" id="whN" min="0" max="45" value="5"></label></div>
+</div>
+<div class="panel"><p class="msg" id="whM" aria-live="polite" style="margin:0"></p></div>
+</div>
+<p style="margin-top:18px">It works forty times in a row, from 0 to 39, and then fails. One failure is enough to sink the whole claim. It's called a <a class="term" href="#words" data-g="counter">counterexample</a>, and finding one is often what a good software tester does all day.</p>
+</div></section>
+
+<section class="band" id="ifthen"><div class="in">
+<h2>If this, then that</h2>
+<div class="two">
+<div>
+<p>Each card has a letter on one side and a number on the other. Someone claims:</p>
+<div class="note"><b>If a card has a vowel on one side, then it has an even number on the other.</b></div>
+<p>Which cards must you turn over to check the claim? Pick only the ones you need.</p>
+<div class="row"><button type="button" class="primary" id="wcC">Check my choice</button></div>
+<p class="msg" id="wcM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><div class="wc" id="wcB"></div></div>
+</div>
+<table class="stack" style="margin-top:22px"><thead><tr><th>Statement</th><th>Example</th><th>Is it true?</th></tr></thead><tbody>
+<tr><td>If A, then B</td><td>If it's a dog, it's an animal</td><td>True</td></tr>
+<tr><td>Turned round: if B, then A</td><td>If it's an animal, it's a dog</td><td>False. It could be a cat</td></tr>
+<tr><td>Turned round, with "not": if not B, then not A</td><td>If it's not an animal, it's not a dog</td><td>Always the same as the first one</td></tr>
+</tbody></table>
+<p>Mixing up the first two causes real bugs. "If you're an admin, you can see this page" doesn't mean that everyone who can see the page is an admin.</p>
+</div></section>
+
+<section class="band pale" id="direct"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Two ways to prove something</h2>
+<div class="two">
+<div>
+<h3>Build it up, one step at a time</h3>
+<p><b>Claim: an odd number plus an odd number is always even.</b> There are endless odd numbers, so you can't test them all. Look at their shape instead.</p>
+<div id="odS"></div>
+</div>
+<div class="panel"><svg id="odP" viewBox="0 0 340 130" role="img"></svg></div>
+</div>
+<h3 style="margin-top:26px">Suppose it's false, and watch it fall apart</h3>
+<p><b>Claim: there is no biggest whole number.</b> Suppose there were one. Call it Big. Now add 1. You have a whole number that's bigger than Big, so Big wasn't the biggest. The idea defeats itself, so it must be wrong. This is called <a class="term" href="#words" data-g="contra">proof by contradiction</a>.</p>
+</div></section>
+
+<section class="band" id="induct"><div class="in">
+<h2>Falling dominoes: proving endless cases</h2>
+<div class="two">
+<div>
+<p>How do you prove something for 1, 2, 3 and on forever? Think of a line of dominoes. You need only two facts:</p>
+<ol><li>The <b>first</b> one falls.</li><li>Whenever one falls, it knocks over the <b>next</b>.</li></ol>
+<p>Then they all fall, however many there are. This is <a class="term" href="#words" data-g="ind">induction</a>. Switch off either fact and see what happens.</p>
+<div class="row" id="dmB"></div>
+<p class="msg" id="dmM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="dmS" viewBox="0 0 340 120" role="img"></svg></div>
+</div>
+<div class="two" style="margin-top:26px">
+<div>
+<h3>Use it: add up 1 + 2 + 3 + ...</h3>
+<p>The claim is that the total up to n is <code>n × (n + 1) ÷ 2</code>. The picture shows why: two copies of the staircase make a rectangle.</p>
+<p><b>First domino:</b> for 1, the rule gives 1 × 2 ÷ 2 = 1. Right.</p>
+<p><b>Next domino:</b> suppose it's right up to n. Add the next number, n + 1. That's the same as adding one more step to each staircase, which gives a rectangle one bigger each way. So it's right for n + 1 too.</p>
+<div class="ctl"><label>Count up to: <span id="stV"></span><input type="range" id="stN" min="1" max="12" value="5"></label></div>
+</div>
+<div class="panel"><svg id="stS" viewBox="0 0 340 320" role="img"></svg><p class="msg" id="stM" aria-live="polite" style="margin:8px 0 0"></p></div>
+</div>
+<p style="margin-top:16px">Programmers use this thinking for loops and for functions that call themselves: it's right at the start, and each step keeps it right.</p>
+</div></section>
+
+<section class="band pale" id="rel"><div class="in">
+<h2>Relations: how things are linked</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="rel">relation</a> says which things are linked to which. "Follows" is a relation between people. "Is smaller than" is one between numbers. Three questions tell you how a relation behaves.</p>
+<ul><li><b>Reflexive:</b> is everything linked to itself?</li><li><b>Symmetric:</b> if A is linked to B, is B always linked to A?</li><li><b>Transitive:</b> if A links to B and B links to C, does A always link to C?</li></ul>
+<div class="row" id="rlB"></div>
+</div>
+<div class="panel"><div class="big" id="rlG"></div><p class="msg" id="rlM" aria-live="polite" style="margin:12px 0 0"></p></div>
+</div>
+<p style="margin-top:16px"><b>Why it matters.</b> Sorting only works if "comes before" is transitive. On a social network, "friends" is stored once for both people, but "follows" needs a direction.</p>
+</div></section>
+
+<section class="band" id="primes"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Sieving for primes</h2>
+<div class="two">
+<div>
+<p>A prime can only be divided exactly by 1 and itself. To find them all up to 100, cross out the multiples of 2, then 3, then 5, then 7. Whatever is left is prime. The idea is more than 2,000 years old and is called the Sieve of Eratosthenes.</p>
+<div id="svS"></div>
+<p style="margin-top:14px"><b>Why stop at 7?</b> If a number up to 100 splits into two parts, they can't both be bigger than 10, because 10 × 10 = 100. So one of its divisors has already been tried.</p>
+</div>
+<div class="panel"><div class="sv" id="svG" role="img"></div></div>
+</div>
+<div class="cards">
+<div class="card"><h3>They never run out</h3><p>Suppose you had a full list of primes. Multiply them all and add 1. Dividing by any prime on the list leaves 1 over, so some prime is missing from your list.</p></div>
+<div class="card"><h3>Every number has one recipe</h3><p>60 is 2 × 2 × 3 × 5, and no other set of primes makes 60. Every whole number above 1 has exactly one recipe like this.</p></div>
+<div class="card"><h3>They guard secrets</h3><p>Multiplying two huge primes is quick. Finding them again from the answer is very slow with every method known for ordinary computers. RSA encryption relies on that.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="code"><div class="in">
+<h2>Proving that code is right</h2>
+<div class="two">
+<div>
+<p>What's the biggest number that divides both 48 and 18? Euclid wrote down a method around 300 BC: swap the pair for the smaller number and the remainder, and repeat until the remainder is 0.</p>
+<p>Two facts prove it's right:</p>
+<ol><li><b>Each step keeps the answer the same.</b> Anything that divides both numbers also divides the remainder, and the other way round. A fact that stays true on every lap is a <a class="term" href="#words" data-g="inv">loop invariant</a>.</li><li><b>It must stop.</b> The remainder gets smaller every lap and can't go below 0.</li></ol>
+<p>Press <b>Run step by step</b> and watch the pair shrink.</p>
+</div>
+<div id="gcE"></div>
+</div>
+<div class="note" style="margin-top:20px"><b>Can a computer check a proof?</b> Yes. Programs called proof assistants, such as Lean and Rocq, check each step. People use them for hard theorems and for software that must not fail, such as the CompCert C compiler. <b>The limit:</b> a proof shows that the code matches its description. If the description is wrong, the code will be too.</div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://mathworld.wolfram.com/Prime-GeneratingPolynomial.html">MathWorld, prime-generating polynomial</a>; <a href="https://lean-lang.org/">Lean</a>; <a href="https://compcert.org/">CompCert</a>. The card puzzle was devised by the psychologist Peter Wason in 1966.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"proof.html",
+gl:[
+["proof","Proof","A chain of steps that shows something must always be true.","Showing your working so that nobody can disagree.","Odd + odd is always even"],
+["disc","Discrete maths","The maths of separate, countable things.","Stairs, not a ramp.","Whole numbers, logic, networks"],
+["prime","Prime number","A whole number above 1 that only divides exactly by 1 and itself.","A brick that can't be split.","2, 3, 5, 7, 11, 13"],
+["counter","Counterexample","One case that shows a claim is false.","One black swan ends \"all swans are white\".","40, in the pattern on this page"],
+["contra","Proof by contradiction","Suppose the claim is false, and show that this can't work.","\"If I'd been at home, I'd have got wet. I'm dry, so I wasn't.\"","There's no biggest number"],
+["ind","Induction","Prove the first case, and prove that each case leads to the next.","A line of falling dominoes.","1 + 2 + ... + n"],
+["rel","Relation","A rule that says which things are linked.","A list of who follows whom.","Is smaller than, is a friend of"],
+["inv","Loop invariant","A fact that's true before a loop and after every lap.","However you deal the cards, there are still 52.","The answer stays the same in Euclid's method"]
+],
+quiz:[
+["You test a rule on a million numbers and it always works. What do you know?",["It's proved","It hasn't failed yet","It's false","It works for negative numbers"],1,"The next number could still break it."],
+["How many counterexamples do you need to show that a claim is false?",["One","Ten","Half of the cases","All of them"],0,"\"Always\" fails as soon as one case fails."],
+["\"If it's a dog, it's an animal.\" Which of these must also be true?",["If it's an animal, it's a dog","If it's not a dog, it's not an animal","If it's not an animal, it's not a dog","Dogs are the only animals"],2,"Turn it round and put \"not\" on both parts."],
+["Why is odd + odd always even?",["Someone checked them all","The two leftover ones make a pair","Odd numbers are small","It isn't always"],1,"Each odd number is pairs with one left over."],
+["What are the two parts of induction?",["Guess and check","The first case, and each case leads to the next","The biggest and the smallest case","Two examples"],1,"Like knocking over dominoes."],
+["Which relation is symmetric?",["Is taller than","Follows on social media","Has the same birthday as","Is the parent of"],2,"If you share my birthday, I share yours."],
+["Which of these is prime?",["21","27","29","33"],2,"21 = 3 × 7, 27 = 3 × 9 and 33 = 3 × 11."],
+["To find every prime up to 100, why can you stop after crossing out multiples of 7?",["7 is lucky","Any non-prime up to 100 has a divisor of 10 or less","There are no primes above 7","It saves paper"],1,"The primes up to 10 are 2, 3, 5 and 7."],
+["What is a loop invariant?",["A loop that never ends","A fact that stays true on every lap","A variable that can't change","The last line of a loop"],1,"It's what lets you prove that a loop gives the right answer."],
+["A program is proved to match its description. What could still be wrong?",["Nothing at all","The description itself","The proof was too long","The name of the program"],1,"A proof can't tell you that you asked for the wrong thing."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+const T=(x,y,t,a="middle",c="currentColor")=>`<text x="${x}" y="${y}" font-size="14" text-anchor="${a}" fill="${c}">${t}</text>`;
+const div=n=>{for(let d=2;d*d<=n;d++)if(n%d==0)return d;return 0};
+
+/* pattern */
+function why(){const n=+$("whN").value,v=n*n+n+41,d=div(v);$("whV").textContent=n;$("whM").innerHTML=`${n} × ${n} + ${n} + 41 = <b style="font-size:30px">${v.toLocaleString("en-GB")}</b><br>${d?`<span class="no">Not prime.</span> It's ${d} × ${v/d}. The claim is false.`:`<span class="ok">Prime.</span> ${n<40?"The pattern holds so far.":"This one works, but 40 already broke the claim."}`}`}
+$("whN").addEventListener("input",why);
+
+/* four cards */
+const WC=["E","K","4","7"],wsel=new Set();
+const wdraw=()=>{$("wcB").innerHTML=WC.map((c,i)=>`<button type="button" data-i="${i}" class="${wsel.has(i)?"on":""}" aria-pressed="${wsel.has(i)}" aria-label="Card ${c}">${c}</button>`).join("")};
+$("wcB").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;wsel.has(i)?wsel.delete(i):wsel.add(i);wdraw();$("wcM").textContent=""});
+$("wcC").addEventListener("click",()=>{const s=[...wsel].sort().join("");const m=[];if(!s){$("wcM").textContent="Tap at least one card first.";return}
+ if(!wsel.has(0))m.push("You need <b>E</b>. If there's an odd number behind it, the claim is false.");if(!wsel.has(3))m.push("You need <b>7</b>. If there's a vowel behind it, the claim is false. Most people miss this one.");if(wsel.has(2))m.push("You don't need <b>4</b>. The claim never said that even numbers need a vowel.");if(wsel.has(1))m.push("You don't need <b>K</b>. The claim says nothing about K.");
+ $("wcM").innerHTML=s=="03"?'<span class="ok">Right: E and 7.</span> Those are the only cards that could prove the claim false.':`<span class="no">Not quite.</span> ${m.join(" ")}`});
+
+/* odd + odd */
+const OD=[{t:"Here are 7 and 5. Put the dots in pairs. An odd number always has <b>one left over</b>."},{t:"Put the two numbers side by side. The pairs are still pairs."},{t:"The two leftover dots make <b>a pair of their own</b>. Now everything is in pairs, so the total is even."},{t:"Nothing here depended on 7 or 5. <b>Any</b> odd number is pairs plus one, so it works for all of them. That's the proof."}];
+stepper("odS",OD,(k,i)=>{const p=(x,n,f)=>{let h="";for(let j=0;j<n;j++){const lone=j==n-1&&n%2;h+=`<circle cx="${x+(j>>1)*30}" cy="${j%2?80:50}" r="10" fill="${lone?"var(--hi)":f}" stroke="currentColor" stroke-width="2"/>`}return h};
+ let h=p(30,7,"var(--fill)");h+=i==0?p(210,5,"var(--fill)")+T(75,115,"7")+T(240,115,"5"):i==1?p(180,5,"var(--fill)")+T(160,115,"7 + 5"):`${p(30,6,"var(--fill)")}<circle cx="120" cy="80" r="10" fill="var(--hi)" stroke="currentColor" stroke-width="2"/>${[0,1,2,3].map(j=>`<circle cx="${150+(j>>1)*30}" cy="${j%2?80:50}" r="10" fill="var(--fill)" stroke="currentColor" stroke-width="2"/>`).join("")}`+T(105,115,"6 pairs = 12");
+ $("odP").innerHTML=h;$("odP").setAttribute("aria-label",OD[i].t.replace(/<[^>]+>/g,""))});
+
+/* dominoes */
+const DM=[["Both facts true",1,1,"Every domino falls, however long the line is. The claim is true for every number."],["The first doesn't fall",0,1,"Each one <b>would</b> knock over the next, but nothing starts. You've proved nothing."],["One doesn't reach the next",1,0,"The first few fall, then it stops. The claim is only true up to there."]];
+function dom(i){on("dmB",i);const [,a,b,m]=DM[i];let h=`<path d="M10 100H330" stroke="currentColor" stroke-width="2"/>`;for(let k=0;k<10;k++){const x=24+k*30+(b||k<4?0:14),f=a&&(b||k<4);h+=`<rect x="${x}" y="50" width="9" height="50" rx="2" fill="${f?"var(--hi)":"var(--fill)"}" stroke="currentColor" ${f?`transform="rotate(${k==9||(!b&&k==3)?80:38} ${x+9} 100)"`:""}/>`+T(x+4,117,k+1)}$("dmS").innerHTML=h;$("dmS").setAttribute("aria-label",m.replace(/<[^>]+>/g,""));$("dmM").innerHTML=m}
+btns("dmB",DM.map(d=>d[0]),dom);
+
+/* staircase */
+function stair(){const n=+$("stN").value,c=Math.min(26,300/(n+1)),x0=170-(n+1)*c/2;let h="";for(let r=0;r<n;r++)for(let k=0;k<=n;k++)h+=`<rect x="${x0+k*c}" y="${8+r*c}" width="${c-2}" height="${c-2}" rx="2" fill="${k<=r?"var(--hi)":"var(--fill)"}" stroke="currentColor" stroke-width="1"/>`;$("stS").innerHTML=h;$("stS").setAttribute("viewBox",`0 0 340 ${Math.ceil(n*c+14)}`);$("stS").setAttribute("aria-label",`Two staircases making a rectangle ${n} by ${n+1}`);$("stV").textContent=n;$("stM").innerHTML=`The rectangle has ${n} × ${n+1} = ${n*(n+1)} squares. One staircase is half of that: <b>${n*(n+1)/2}</b>.`}
+$("stN").addEventListener("input",stair);
+
+/* relations */
+const RL=[["Is smaller than",0,0,1,"3 isn't smaller than 3. If 2 is smaller than 5, then 5 isn't smaller than 2. But 2 < 5 and 5 < 9 does give 2 < 9."],["Has the same birthday as",1,1,1,"All three are yes, so it splits people neatly into groups, one for each date. This is called an equivalence relation."],["Follows",0,0,0,"You can follow someone who doesn't follow you, and following Ann doesn't mean you follow everyone Ann follows. (Most apps don't let you follow yourself.)"],["Is a friend of",0,1,0,"Friendship goes both ways on most networks, but a friend of a friend isn't always your friend."]];
+function rel(i){on("rlB",i);const r=RL[i];$("rlG").innerHTML=["Reflexive","Symmetric","Transitive"].map((n,k)=>`<div><span>${n}</span><b>${r[k+1]?"Yes":"No"}</b></div>`).join("");$("rlM").textContent=r[4]}
+btns("rlB",RL.map(r=>r[0]),rel);
+
+/* sieve */
+const SP=[2,3,5,7];stepper("svS",[{t:"Start with every number from 2 to 100. The number 1 doesn't count as a prime."},{t:"Keep <b>2</b>. Cross out every other multiple of 2. Half the numbers go at once."},{t:"The next number left is <b>3</b>. Keep it, and cross out its other multiples."},{t:"4 has gone already. Keep <b>5</b>, and cross out its other multiples."},{t:"Keep <b>7</b>. Only three new numbers go: 49, 77 and 91."},{t:"Done. The <b>25</b> numbers left are all the primes up to 100."}],(k,i)=>{let h="",left=0;for(let n=1;n<=100;n++){const out=n==1||SP.slice(0,i).some(p=>n>p&&n%p==0),pr=!out&&(i==5||SP.slice(0,i).includes(n));if(!out)left++;h+=`<div class="${out?"out":pr?"pr":""}">${n}</div>`}$("svG").innerHTML=h;$("svG").setAttribute("aria-label",`Numbers 1 to 100, ${left} still in`)});
+
+PY.mount($("gcE"),{code:`a = 48
+b = 18
+
+while b != 0:
+    print(a, b)
+    a, b = b, a % b
+
+print("Biggest shared divisor:", a)`,rows:9,step:true});
+SITE.boot(()=>{why();wdraw();dom(0);stair();rel(0)});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

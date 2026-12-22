@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear algebra</title>
+<meta name="claude:search" content="Part of a beginner computer science course: vectors and matrices, the maths behind 3D games, film recommendations and AI. You drag arrows, compare film tastes, turn and stretch a house with four numbers, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.panel svg{width:100%;height:auto;display:block;max-width:440px;margin-inline:auto}
+.mx{display:inline-grid;grid-template-columns:repeat(2,auto);gap:4px 18px;font:700 22px var(--mono);padding:8px 14px;border-inline:3px solid currentColor;border-radius:8px;text-align:right}
+.mx i{font-style:normal;padding:4px 6px;border-radius:6px}.mx .hit{background:var(--hi);color:#15161c}.mx.v{grid-template-columns:auto}
+.eq{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font:700 22px var(--mono)}
+.films{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="foundations">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Linear algebra</h1>
+<p>How does a game turn a whole castle when you move the mouse? How does an app find a film you'd like? How does a chatbot work out that "cat" is close to "kitten"?</p>
+<p>All three use lists of numbers called <a class="term" href="#words" data-g="vec">vectors</a> and grids of numbers called <a class="term" href="#words" data-g="mat">matrices</a>. The name sounds hard. The sums are only multiplying and adding.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#vec">A list that's an arrow</a><a href="#add">Adding and stretching</a><a href="#dot">How alike are two lists?</a><a href="#mat">Four numbers move a house</a><a href="#mul">One move after another</a><a href="#undo">Can you undo it?</a><a href="#fast">Why AI needs so much of it</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="vec"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>A list of numbers is also an arrow</h2>
+<div class="two">
+<div>
+<p>"Go 3 across and 2 up" is a vector. You can write it as a list, <code>[3, 2]</code>, or draw it as an arrow. They're the same thing.</p>
+<p>Its length comes from Pythagoras: square each number, add them, and take the square root.</p>
+<div class="ctl"><label>Across: <span id="vxV"></span><input type="range" id="vx" min="-5" max="5" value="3"></label><label>Up: <span id="vyV"></span><input type="range" id="vy" min="-4" max="4" value="2"></label></div>
+<p class="msg" id="vM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="vS" viewBox="0 0 340 280" role="img"></svg></div>
+</div>
+<div class="cards">
+<div class="card"><h3>A colour is a vector</h3><p>Three numbers for red, green and blue: <code>[255, 204, 0]</code> is yellow.</p></div>
+<div class="card"><h3>A song can be one</h3><p>Speed, loudness, how much singing: each fact is one number in the list.</p></div>
+<div class="card"><h3>A word can be one</h3><p>AI systems turn words into lists of hundreds or thousands of numbers. You can't draw them, but the sums stay the same.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="add"><div class="in">
+<h2>Adding and stretching arrows</h2>
+<div class="two">
+<div>
+<p><b>Adding</b> two vectors means following one arrow, then the other. Add the matching numbers: <code>[2, 1] + [1, 3] = [3, 4]</code>.</p>
+<p><b>Multiplying by a number</b> stretches the arrow. A minus sign turns it round. Can you reach the yellow target by mixing the two arrows?</p>
+<div class="ctl"><label>How much of the blue arrow [2, 1]: <span id="aAV"></span><input type="range" id="aA" min="-3" max="3" value="1"></label><label>How much of the red arrow [−1, 1]: <span id="aBV"></span><input type="range" id="aB" min="-3" max="3" value="0"></label></div>
+<div class="row" style="margin-top:12px"><button type="button" id="aN">New target</button></div>
+<p class="msg" id="aM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="aS" viewBox="0 0 340 280" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="dot"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>How alike are two lists?</h2>
+<div class="two">
+<div>
+<p>The <a class="term" href="#words" data-g="dot">dot product</a> turns two vectors into one number. Multiply the matching pairs and add them all up. If the arrows point roughly the same way, the answer is big. If they point opposite ways, it's negative.</p>
+<p>Here, −5 means "hated it" and 5 means "loved it". Change your scores and see whose taste is closest to yours.</p>
+<div class="films ctl" id="dF"></div>
+</div>
+<div class="panel"><div class="bars" id="dB" style="margin-top:0"></div><p class="msg" id="dM" aria-live="polite" style="margin:14px 0 0"></p></div>
+</div>
+<p style="margin-top:16px">The percentage divides the dot product by the two lengths, so that someone who gives high scores to everything doesn't win every time. That's called <a class="term" href="#words" data-g="cos">cosine similarity</a>. Recommendation systems and AI search both use it, usually beside other methods.</p>
+</div></section>
+
+<section class="band" id="mat"><div class="in">
+<h2>Four numbers that move a whole house</h2>
+<div class="two">
+<div>
+<p>A matrix is a grid of numbers. Multiply a point by it and you get a new point. Do that to every corner of a drawing, and the whole drawing moves. Games do this for every corner in the scene, many times a second.</p>
+<div class="row" id="mB"></div>
+<div class="ctl films"><label>a: <span id="m0V"></span><input type="range" id="m0" min="-20" max="20" value="10"></label><label>b: <span id="m1V"></span><input type="range" id="m1" min="-20" max="20" value="0"></label><label>c: <span id="m2V"></span><input type="range" id="m2" min="-20" max="20" value="0"></label><label>d: <span id="m3V"></span><input type="range" id="m3" min="-20" max="20" value="10"></label></div>
+<p class="msg" id="mM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="mS" viewBox="0 0 340 280" role="img"></svg><div class="eq" id="mE" style="justify-content:center;margin-top:12px"></div></div>
+</div>
+<p style="margin-top:16px"><b>How to read it.</b> The first column says where the arrow [1, 0] ends up. The second column says where [0, 1] ends up. Those two decide everything else.</p>
+</div></section>
+
+<section class="band pale" id="mul"><div class="in">
+<h2>One move after another</h2>
+<div class="two">
+<div>
+<p>Turn, then stretch. That's two matrices. Multiply them, and <b>one</b> matrix does both jobs. Each number in the answer is a dot product: a row from the first grid with a column from the second.</p>
+<div id="mlS"></div>
+</div>
+<div class="panel"><div class="eq" id="mlP"></div><p class="msg" id="mlM" style="margin:16px 0 0"></p></div>
+</div>
+<div class="note" style="margin-top:20px"><b>Order matters.</b> With ordinary numbers, 2 × 3 is the same as 3 × 2. With matrices it usually isn't. Put on socks and then shoes, or shoes and then socks: you don't end up the same.</div>
+</div></section>
+
+<section class="band" id="undo"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Can you undo it?</h2>
+<p>A quarter turn left is undone by a quarter turn right. The matrix that undoes another is its <a class="term" href="#words" data-g="invm">inverse</a>. But if a matrix squashes the house flat onto a line, different points land on the same spot, and nothing can pull them apart again.</p>
+<p>One number tells you which case you have. For a 2 by 2 grid the <a class="term" href="#words" data-g="det">determinant</a> is <code>a × d − b × c</code>. It says how many times bigger the area gets. A minus sign means the drawing was flipped over. <b>Zero means it was squashed flat, so there's no way back.</b> Try the "Squash flat" button in the house demo above.</p>
+</div></section>
+
+<section class="band pale" id="fast"><div class="in">
+<h2>Why AI needs so many multiplications</h2>
+<div class="two">
+<div>
+<p>One layer of a neural network takes a vector in, multiplies it by a big matrix, and passes on the result. A chatbot does this over and over for each piece of a word it writes.</p>
+<p>Multiplying two square grids the simple way takes size × size × size multiplications. Double the size, and there's eight times the work.</p>
+<div class="ctl"><label>Size of each grid: <span id="fV"></span><input type="range" id="fN" min="1" max="13" value="7"></label></div>
+<p class="msg" id="fM" aria-live="polite" style="margin-top:12px"></p>
+<p>Each answer in the grid can be worked out without waiting for the others. So chips with thousands of small calculators, such as graphics processors, are a very good fit.</p>
+</div>
+<div id="fE"></div>
+</div>
+<div class="note" style="margin-top:20px"><b>Limits.</b> Computers store most fractions as rounded numbers, and tiny errors can grow over millions of steps. That's why people use well-tested libraries such as NumPy for serious work. They're also far quicker than a loop you write yourself in Python.</div>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://numpy.org/doc/stable/user/absolute_beginners.html">NumPy, the absolute basics for beginners</a>; <a href="https://developer.mozilla.org/docs/Web/API/WebGL_API/Matrix_math_for_the_web">MDN, matrix maths for the web</a>; <a href="https://www.3blue1brown.com/topics/linear-algebra">3Blue1Brown, Essence of linear algebra</a>, which is a good next step.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"linear-algebra.html",
+gl:[
+["vec","Vector","A list of numbers, which you can also picture as an arrow.","Directions: 3 streets east, 2 streets north.","[3, 2] or a colour [255, 204, 0]"],
+["mat","Matrix","A grid of numbers. More than one are called matrices.","A page of a spreadsheet.","2 rows and 2 columns that turn a drawing"],
+["dot","Dot product","Multiply matching numbers in two lists and add the results.","A shopping bill: amounts × prices, added up.","[1, 2] · [3, 4] = 3 + 8 = 11"],
+["cos","Cosine similarity","How closely two arrows point the same way, from −1 to 1.","Two people pointing at the same star, or away from it.","1 means the same direction"],
+["det","Determinant","A number that says how much a matrix changes area.","The zoom setting on a photocopier.","2 means twice the area, 0 means squashed flat"],
+["invm","Inverse","The matrix that undoes another one.","The undo button.","Turn left, then turn right"]
+],
+quiz:[
+["What is [2, 1] + [1, 3]?",["[3, 4]","[2, 3]","7","[3, 3]"],0,"Add the matching numbers."],
+["How long is the arrow [3, 4]?",["7","5","12","25"],1,"9 + 16 = 25, and the square root of 25 is 5."],
+["What is the dot product of [1, 2] and [3, 4]?",["10","[3, 8]","11","24"],2,"1 × 3 + 2 × 4 = 3 + 8."],
+["Two people's film scores have a large negative dot product. What does it suggest?",["They like the same films","They like opposite films","They haven't seen any films","A mistake"],1,"One loved what the other hated."],
+["What does a matrix do to a drawing?",["Adds colour","Moves every point by the same rule","Deletes the corners","Counts the points"],1,"It can turn, stretch, flip or slant it."],
+["What does the first column of a 2 by 2 matrix tell you?",["Where [1, 0] ends up","The area","The colour","How many points there are"],0,"The second column does the same for [0, 1]."],
+["Does the order matter when you multiply two matrices?",["Never","Usually, yes","Only on Mondays","Only for big ones"],1,"Turning then stretching isn't the same as stretching then turning."],
+["A matrix has a determinant of 0. What does that mean?",["It does nothing","It squashes shapes flat and can't be undone","It doubles the area","It's a perfect turn"],1,"Different points land in the same place."],
+["You double the size of two square grids. How much more work is it to multiply them the simple way?",["Twice","Four times","Eight times","The same"],2,"2 × 2 × 2 = 8."],
+["Why do graphics processors suit this work?",["They have better colours","Many answers can be worked out at the same time","They never round numbers","They use no power"],1,"Each number in the result is a separate small sum."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE,m1=x=>String(Math.round(x*100)/100).replace("-","−");
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* a grid with 0,0 in the middle; u is the width of one square */
+const plot=(u)=>{const X=x=>170+x*u,Y=y=>140-y*u;let g="";for(let i=-12;i<=12;i++){const x=X(i),y=Y(i);if(x>=0&&x<=340)g+=`<path d="M${x} 0V280" stroke="var(--line)" stroke-width="${i?1:0}"/>`;if(y>=0&&y<=280)g+=`<path d="M0 ${y}H340" stroke="var(--line)" stroke-width="${i?1:0}"/>`}g+=`<path d="M170 0V280M0 140H340" stroke="var(--soft)" stroke-width="1.5"/>`;
+ const arrow=(x1,y1,x2,y2,c)=>{const a=X(x1),b=Y(y1),e=X(x2),f=Y(y2),L=Math.hypot(e-a,f-b);if(L<1)return `<circle cx="${a}" cy="${b}" r="5" fill="${c}"/>`;const ux=(e-a)/L,uy=(f-b)/L,k=Math.min(14,L);return `<path d="M${a} ${b}L${e-ux*k*.7} ${f-uy*k*.7}" stroke="${c}" stroke-width="4"/><path d="M${e} ${f}L${e-ux*k-uy*k*.5} ${f-uy*k+ux*k*.5}L${e-ux*k+uy*k*.5} ${f-uy*k-ux*k*.5}Z" fill="${c}"/>`};return{X,Y,g,arrow}};
+
+/* one vector */
+function vec(){const x=+$("vx").value,y=+$("vy").value,p=plot(30);$("vxV").textContent=m1(x);$("vyV").textContent=m1(y);$("vS").innerHTML=p.g+`<path d="M${p.X(0)} ${p.Y(0)}H${p.X(x)}V${p.Y(y)}" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>`+p.arrow(0,0,x,y,"var(--blue)");$("vS").setAttribute("aria-label",`An arrow ${x} across and ${y} up`);
+ const s=x*x+y*y,l=Math.sqrt(s);$("vM").innerHTML=`<b>[${m1(x)}, ${m1(y)}]</b> Length: √(${x*x} + ${y*y}) = √${s} ${Number.isInteger(l)?"=":"≈"} <b>${m1(l)}</b>${x<0||y<0?". A minus means left or down.":""}`}
+["vx","vy"].forEach(i=>$(i).addEventListener("input",vec));
+
+/* mixing two */
+let tg=[1,2];function mix(){const a=+$("aA").value,b=+$("aB").value,x=2*a-b,y=a+b,p=plot(24),hit=x==2*tg[0]-tg[1]&&y==tg[0]+tg[1],tx=2*tg[0]-tg[1],ty=tg[0]+tg[1];$("aAV").textContent=m1(a);$("aBV").textContent=m1(b);
+ $("aS").innerHTML=p.g+`<circle cx="${p.X(tx)}" cy="${p.Y(ty)}" r="11" fill="var(--hi)" stroke="currentColor" stroke-width="2"/>`+(a?p.arrow(0,0,2*a,a,"var(--blue)"):"")+(b?p.arrow(2*a,a,x,y,"var(--bad)"):"")+`<circle cx="${p.X(x)}" cy="${p.Y(y)}" r="5" fill="currentColor"/>`;$("aS").setAttribute("aria-label",`You're at ${x}, ${y}. The target is at ${tx}, ${ty}.`);
+ $("aM").innerHTML=`${m1(a)} × [2, 1] + ${m1(b)} × [−1, 1] = <b>[${m1(x)}, ${m1(y)}]</b>. ${hit?'<span class="ok">You reached it.</span> These two arrows can reach any point if you allow fractions too.':`The target is [${m1(tx)}, ${m1(ty)}].`}`}
+["aA","aB"].forEach(i=>$(i).addEventListener("input",mix));$("aN").addEventListener("click",()=>{let n;do{n=[Math.floor(Math.random()*5)-2,Math.floor(Math.random()*5)-2]}while((n[0]==tg[0]&&n[1]==tg[1])||(!n[0]&&!n[1])||(n[0]==+$("aA").value&&n[1]==+$("aB").value));tg=n;mix()});
+
+/* film tastes */
+const FM=["Space film","Love story","Scary film","Cartoon"],PP=[["Amir",[5,-3,4,-1]],["Bea",[-4,5,-5,3]],["Chen",[2,2,-2,5]]],my=[4,-2,3,1];
+$("dF").innerHTML=FM.map((f,i)=>`<label>${f}: <span id="df${i}V"></span><input type="range" id="df${i}" min="-5" max="5" value="${my[i]}"></label>`).join("");
+function taste(){const v=FM.map((_,i)=>{const x=+$("df"+i).value;$(`df${i}V`).textContent=m1(x);return x}),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),L=a=>Math.sqrt(dot(a,a)),r=PP.map(([n,w])=>[n,w,dot(v,w),L(v)?dot(v,w)/L(v)/L(w):0]),best=r.slice().sort((a,b)=>b[3]-a[3])[0];
+ $("dB").innerHTML=r.map(([n,w,d,c])=>`<div class="bar"><b>${n}</b><div class="track"><div class="fill" style="width:${Math.abs(c)*100}%;background:${c<0?"var(--bad)":"var(--fill)"}"></div><em>${Math.round(Math.abs(c)*100)}% ${c<0?"opposite":"alike"}</em></div></div>`).join("");
+ const b=best;$("dM").innerHTML=!L(v)?"All your scores are 0, so there's no direction to compare.":`Your closest match is <b>${b[0]}</b>, whose scores are [${b[1].map(m1).join(", ")}].<br>Dot product: ${v.map((x,i)=>`${m1(x)}×${m1(b[1][i])}`).join(" + ")} = <b>${m1(b[2])}</b>`}
+FM.forEach((_,i)=>$("df"+i).addEventListener("input",taste));
+
+/* the house */
+const HS=[[0,0],[2,0],[2,2],[1,3],[0,2]],DR=[[.7,0],[.7,1],[1.3,1],[1.3,0]],PR=[["Leave it",[1,0,0,1]],["Quarter turn",[0,-1,1,0]],["Twice as big",[2,0,0,2]],["Flip",[-1,0,0,1]],["Slant",[1,1,0,1]],["Squash flat",[1,1,.5,.5]]];
+const mget=()=>[0,1,2,3].map(i=>+$("m"+i).value/10);
+function house(){const [a,b,c,d]=mget(),p=plot(24),f=([x,y])=>[a*x+b*y,c*x+d*y],path=q=>q.map(([x,y],i)=>(i?"L":"M")+p.X(x)+" "+p.Y(y)).join("")+"Z",D=Math.round((a*d-b*c)*100)/100;[a,b,c,d].forEach((v,i)=>$(`m${i}V`).textContent=m1(v));
+ $("mS").innerHTML=p.g+`<path d="${path(HS)}" fill="none" stroke="var(--soft)" stroke-width="2" stroke-dasharray="5 4"/><path d="${path(HS.map(f))}" fill="var(--g)" stroke="currentColor" stroke-width="3"/><path d="${path(DR.map(f))}" fill="var(--card)" stroke="currentColor" stroke-width="2"/>`+p.arrow(0,0,a,c,"var(--blue)")+p.arrow(0,0,b,d,"var(--bad)");$("mS").setAttribute("aria-label",`A house changed by the matrix ${a}, ${b}, ${c}, ${d}`);
+ $("mE").innerHTML=`<span class="mx"><i style="color:var(--blue)">${m1(a)}</i><i style="color:var(--bad)">${m1(b)}</i><i style="color:var(--blue)">${m1(c)}</i><i style="color:var(--bad)">${m1(d)}</i></span>`;
+ $("mM").innerHTML=`The blue arrow [1, 0] goes to [${m1(a)}, ${m1(c)}]. The red arrow [0, 1] goes to [${m1(b)}, ${m1(d)}]. ${D==0?'<span class="no">The house is squashed flat.</span> There\'s no way back.':`The area is <b>${m1(Math.abs(D))} times</b> what it was${D<0?", and the house is flipped over":""}.`}`;on("mB",PR.findIndex(q=>q[1].every((v,i)=>v==[a,b,c,d][i])))}
+btns("mB",PR.map(p=>p[0]),i=>{PR[i][1].forEach((v,k)=>$("m"+k).value=v*10);house()});[0,1,2,3].forEach(i=>$("m"+i).addEventListener("input",house));
+
+/* multiplying: stretch × turn, so the turn happens first */
+const A=[2,0,0,1],B=[0,-1,1,0],MS=[[0,0],[0,1],[1,0],[1,1]],R=MS.map(([r,c])=>A[r*2]*B[c]+A[r*2+1]*B[2+c]);
+const grid=(m,h)=>`<span class="mx">${m.map((v,i)=>`<i class="${h.includes(i)?"hit":""}">${v===null?"?":m1(v)}</i>`).join("")}</span>`;
+stepper("mlS",MS.map(([r,c],i)=>({t:`${["Top left","Top right","Bottom left","Bottom right"][i]}: take row ${r+1} of the first grid and column ${c+1} of the second. ${m1(A[r*2])} × ${m1(B[c])} + ${m1(A[r*2+1])} × ${m1(B[2+c])} = <b>${m1(R[i])}</b>.`})).concat([{t:"Finished. This single grid turns the house <b>and then</b> doubles its width. It's read from right to left: the grid nearest the point goes first."}]),(k,i)=>{const [r,c]=MS[i]||[-9,-9];$("mlP").innerHTML=grid(A,[r*2,r*2+1])+"<span>×</span>"+grid(B,[c,c+2])+"<span>=</span>"+grid(R.map((v,j)=>j<=i?v:null),[i]);$("mlM").innerHTML=i<4?"First grid: twice as wide. Second grid: a quarter turn.":"The other way round gives <b>[0, −1, 2, 0]</b>, which stretches first and then turns. It's a different picture."});
+
+/* cost */
+function cost(){const n=2**+$("fN").value,w=n**3,s=w/1e9,F=x=>x.toLocaleString("en-GB");$("fV").textContent=`${F(n)} by ${F(n)}`;$("fM").innerHTML=`<b>${F(w)}</b> multiplications. At a billion a second, that's ${s<.001?"less than a thousandth of a second":s<1?"under a second":s<120?Math.round(s)+(Math.round(s)==1?" second":" seconds"):Math.round(s/60)+" minutes"}.`}
+$("fN").addEventListener("input",cost);
+PY.mount($("fE"),{code:`def dot(u, v):
+    total = 0
+    for i in range(len(u)):
+        total += u[i] * v[i]
+    return total
+
+def move(matrix, point):
+    return [dot(row, point) for row in matrix]
+
+quarter_turn = [[0, -1],
+                [1,  0]]
+
+print(move(quarter_turn, [3, 2]))`,rows:13,step:true});
+SITE.boot(()=>{vec();mix();taste();PR[1][1].forEach((v,k)=>$("m"+k).value=v*10);house();cost()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

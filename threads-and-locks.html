@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threads and locks</title>
+<meta name="claude:search" content="Part of a beginner computer science course: what happens when a computer does several things at once. You make two threads lose money from a bank account, fix it with a lock, get two robots stuck, see why more processors don't always help, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.panel svg{width:100%;height:auto;display:block}
+.thr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.thr ol{list-style:none;margin:8px 0;padding:0;display:grid;gap:5px}.thr li{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:15px;background:var(--card)}.thr li.dn{color:var(--soft);text-decoration:line-through}.thr li.nx{background:var(--hi);color:#15161c;border-color:#15161c}.thr button{width:100%}
+.bal{font:700 34px var(--mono);text-align:center;border:2px solid currentColor;border-radius:12px;padding:12px;margin-bottom:14px}.bal small{display:block;font:500 14px var(--body)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="system">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Threads and locks</h1>
+<p>Two people edit the same shopping list at the same moment. One change vanishes. Nobody did anything wrong, so what happened?</p>
+<p>Computers do several things at once all the time. Each line of work is called a <a class="term" href="#words" data-g="thread">thread</a>. They make programs quicker, and they cause some of the hardest bugs there are.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">Processes and threads</a><a href="#race">Lose some money</a><a href="#dead">Stuck forever</a><a href="#wait">Waiting without wasting</a><a href="#limit">Why ten cooks aren't ten times faster</a><a href="#build">How a lock is built</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="what"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Processes and threads</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="process">process</a> is a running program with its own memory. Think of a kitchen. A thread is a cook in that kitchen. Two cooks share the same fridge and the same worktop.</p>
+<p>Two processes are two separate kitchens. They can't knock over each other's soup, but passing something between them takes more effort.</p>
+</div>
+<div class="panel"><svg viewBox="0 0 340 190" role="img" aria-label="One process with two threads sharing memory, and a second process with one thread and its own memory"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="24" width="190" height="156" rx="12"/><rect x="216" y="24" width="118" height="156" rx="12"/></g><g font-size="14" fill="currentColor" text-anchor="middle"><text x="101" y="16" font-weight="700">Process 1</text><text x="275" y="16" font-weight="700">Process 2</text><rect x="20" y="40" width="74" height="54" rx="8" fill="var(--g)" stroke="currentColor"/><rect x="108" y="40" width="74" height="54" rx="8" fill="var(--g)" stroke="currentColor"/><rect x="236" y="40" width="78" height="54" rx="8" fill="var(--g)" stroke="currentColor"/><text x="57" y="72">Thread A</text><text x="145" y="72">Thread B</text><text x="275" y="72">Thread C</text><rect x="20" y="118" width="162" height="48" rx="8" fill="var(--card)" stroke="currentColor"/><rect x="236" y="118" width="78" height="48" rx="8" fill="var(--card)" stroke="currentColor"/><text x="101" y="147">Shared memory</text><text x="275" y="147">Memory</text><path d="M57 94V118M145 94V118M275 94V118" stroke="currentColor" stroke-width="2"/></g></svg></div>
+</div>
+<div class="cards">
+<div class="card"><h3>Taking turns</h3><p>One processor core can switch between threads so quickly that they seem to run together. This is <a class="term" href="#words" data-g="conc">concurrency</a>.</p></div>
+<div class="card"><h3>Really at once</h3><p>With several cores, threads can run at the very same moment. This is <a class="term" href="#words" data-g="par">parallelism</a>.</p></div>
+<div class="card"><h3>Who decides?</h3><p>The operating system does. It can pause a thread almost anywhere, and you can't predict where. That's the source of the trouble.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="race"><div class="in">
+<h2>Make the bank lose money</h2>
+<div class="two">
+<div>
+<p>An account has £100. Two threads each add £10, so it should end at £120. But "add £10" is really three steps: read the balance, add 10, and write it back.</p>
+<p><b>You decide who goes next.</b> Can you make the account end at £110?</p>
+<label class="sw"><input type="checkbox" id="rcL"> Use a lock</label>
+<div class="row"><button type="button" id="rcR">Start again</button><button type="button" id="rcS">Show me how it breaks</button></div>
+<p class="msg" id="rcM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><div class="bal" id="rcB"></div><div class="thr" id="rcT"></div></div>
+</div>
+<p style="margin-top:18px">When the result depends on who gets there first, it's a <a class="term" href="#words" data-g="racec">race condition</a>. It can work a thousand times and fail once, usually on a busy day. A <a class="term" href="#words" data-g="lock">lock</a> fixes it: only one thread can hold it, and the others wait. The steps between taking and releasing the lock can't be mixed up with anyone else's.</p>
+</div></section>
+
+<section class="band pale" id="dead"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Stuck forever</h2>
+<div class="two">
+<div>
+<p>Two robots each need a <b>pen</b> and a <b>ruler</b> to draw a line. There's one of each. Robot A picks up the pen first. Robot B picks up the ruler first.</p>
+<p>Give each robot one turn and see what happens. This is a <a class="term" href="#words" data-g="dead">deadlock</a>: each holds what the other needs, and neither lets go.</p>
+<label class="sw"><input type="checkbox" id="ddF"> Rule: everyone takes the pen first</label>
+<div class="row"><button type="button" id="ddR">Start again</button></div>
+<p class="msg" id="ddM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><div class="thr" id="ddT"></div></div>
+</div>
+<div class="cards">
+<div class="card"><h3>Agree on an order</h3><p>If everyone takes the locks in the same order, a circle of waiting can't form.</p></div>
+<div class="card"><h3>Give up after a while</h3><p>Try for a second. If you can't get the lock, put everything down and start again a bit later.</p></div>
+<div class="card"><h3>Let something referee</h3><p>Databases look for deadlocks. When they find one, they cancel one of the jobs so that the other can finish.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="wait"><div class="in">
+<h2>Waiting without wasting time</h2>
+<div class="two">
+<div>
+<p>Much of a program's time goes on <b>waiting</b>: for a website, a disk or a person. You don't need three cooks to watch three kettles. One cook can start them all and come back to each when it boils.</p>
+<p>That's <a class="term" href="#words" data-g="async">asynchronous</a> code. In Python and JavaScript you'll see the words <code>async</code> and <code>await</code>. Here are three downloads, done three ways.</p>
+<div class="row" id="asB"></div>
+<p class="msg" id="asM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel"><svg id="asS" viewBox="0 0 340 170" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band pale" id="limit"><div class="in">
+<h2>Why ten cooks aren't ten times faster</h2>
+<div class="two">
+<div>
+<p>Ten cooks can chop ten onions at once, but one cake still takes 40 minutes in the oven. The part that <b>can't be shared</b> sets a limit. This is <a class="term" href="#words" data-g="amd">Amdahl's law</a>.</p>
+<div class="ctl"><label>Work that can be shared: <span id="amPV"></span><input type="range" id="amP" min="0" max="100" step="5" value="80"></label><label>Processor cores: <span id="amNV"></span><input type="range" id="amN" min="0" max="10" value="3"></label></div>
+</div>
+<div class="panel"><svg id="amS" viewBox="0 0 340 120" role="img"></svg><p class="msg" id="amM" aria-live="polite" style="margin:10px 0 0"></p></div>
+</div>
+</div></section>
+
+<section class="band" id="build"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>How a lock is built</h2>
+<div class="two">
+<div>
+<p>Why not use an ordinary variable called <code>locked</code>? Because checking it and then setting it are two steps. Two threads could both check, both see "free", and both walk in. It's the same race again.</p>
+<p>So processors have special <a class="term" href="#words" data-g="atom">atomic</a> instructions. One of them says: "if this is still 0, make it 1, and tell me whether it worked", all in one go that nothing can interrupt. It's called <b>compare and swap</b>. Locks are built on top of it.</p>
+<p>If the lock is taken, the thread asks the operating system to put it to sleep and wake it later, so it doesn't burn power asking again and again.</p>
+</div>
+<div class="panel"><pre style="margin:0">from threading import Lock, Thread
+
+balance = 100
+lock = Lock()
+
+def pay_in(amount):
+    global balance
+    with lock:        # wait here if it's taken
+        balance = balance + amount
+    # the lock is released here
+
+a = Thread(target=pay_in, args=(10,))
+b = Thread(target=pay_in, args=(10,))
+a.start(); b.start()
+a.join();  b.join()
+print(balance)        # always 120</pre></div>
+</div>
+<h3 style="margin-top:26px">Other tools, and their costs</h3>
+<table class="stack"><thead><tr><th>Tool</th><th>What it does</th><th>What to watch for</th></tr></thead><tbody>
+<tr><td>Lock, also called a mutex</td><td>One thread at a time</td><td>If you hold it too long, everyone waits</td></tr>
+<tr><td>Semaphore</td><td>Up to a set number at a time, like a car park</td><td>Choosing the right number</td></tr>
+<tr><td>Queue</td><td>Threads hand work to each other instead of sharing it</td><td>It can fill up if the work arrives too fast</td></tr>
+<tr><td>Don't share</td><td>Each thread keeps its own copy, and they're combined at the end</td><td>More memory, and an extra step</td></tr>
+</tbody></table>
+<div class="note" style="margin-top:20px"><b>About Python.</b> The usual Python lets only one thread run Python code at a time, because of its global interpreter lock, or GIL. Threads still help with waiting. For heavy sums, people use several processes instead. Newer versions also come in a "free-threaded" build without that lock. Either way, you still need your own locks for shared data.</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://docs.python.org/3/library/threading.html">Python, threading</a>; <a href="https://docs.python.org/3/howto/free-threading-python.html">Python, free threading</a>; <a href="https://docs.python.org/3/library/asyncio.html">Python, asyncio</a>; <a href="https://www.postgresql.org/docs/current/explicit-locking.html">PostgreSQL, locks and deadlocks</a>.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"threads-and-locks.html",
+gl:[
+["process","Process","A running program with its own memory.","A kitchen.","Your browser, a game"],
+["thread","Thread","One line of work inside a process.","A cook in the kitchen.","One thread draws, another loads files"],
+["conc","Concurrency","Several jobs in progress over the same time, perhaps by taking turns.","One cook with three pans.","Many apps on one core"],
+["par","Parallelism","Several jobs running at the very same moment.","Three cooks, each with a pan.","Eight cores working on one video"],
+["racec","Race condition","A bug where the result depends on who gets there first.","Two people grabbing the last seat.","A lost bank payment"],
+["lock","Lock","Something only one thread can hold at a time.","The key to a single toilet in a café.","Also called a mutex"],
+["dead","Deadlock","Threads that wait for each other forever.","Two people in a doorway, each saying \"after you\".","Pen and ruler"],
+["async","Asynchronous","Starting something slow and doing other work until it's ready.","Putting the kettle on, then making toast.","async and await"],
+["amd","Amdahl's law","The part of a job that can't be shared limits how much faster it can go.","More cooks don't bake a cake faster.","If half can't be shared, at most twice as fast"],
+["atom","Atomic","Done in one go, so nothing can happen in the middle.","Flicking a light switch.","Compare and swap"]
+],
+quiz:[
+["What do two threads in the same process share?",["Nothing","Memory","A keyboard","A name"],1,"That's what makes them quick, and risky."],
+["Two threads each add £10 to £100, and it ends at £110. What happened?",["The bank took a fee","Both read £100 before either wrote","One thread crashed","A lock was used"],1,"The second write replaced the first."],
+["Why are race conditions hard to find?",["They only happen on old computers","They depend on timing, so they may appear rarely","They're always in the first line","They have no effect"],1,"The code can work a thousand times first."],
+["What does a lock do?",["Makes the program faster","Lets only one thread in at a time","Stops hackers","Saves the file"],1,"The others wait for their turn."],
+["What is a deadlock?",["A thread that finished","Threads waiting for each other forever","A broken lock","A slow disk"],1,"Each holds something the other needs."],
+["What's a simple way to prevent deadlock?",["Use more locks","Take the locks in the same order everywhere","Run it twice","Use a faster computer"],1,"Then a circle of waiting can't form."],
+["You need to download 50 web pages. What helps most?",["Async code or threads, because it's mostly waiting","A bigger screen","Nothing helps","A deadlock"],0,"While one page is on its way, you can ask for the next."],
+["Half of a job can't be shared. With endless cores, how much faster can it get?",["Twice as fast at most","Ten times","A hundred times","No limit"],0,"The half that can't be shared still takes as long as before."],
+["Why can't a lock be an ordinary variable that you check and then set?",["Variables are too small","Two threads could check it at the same moment","It uses too much memory","It can"],1,"Checking and setting must be one step."],
+["What does atomic mean here?",["Very powerful","Very small","Done in one go that can't be interrupted","Radioactive"],2,"Nothing can happen in the middle."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+const T=(x,y,t,a="start",c="currentColor")=>`<text x="${x}" y="${y}" font-size="14" text-anchor="${a}" fill="${c}">${t}</text>`;
+
+/* race: the learner is the scheduler */
+let rc;const RS=["read","add","write"];
+const rcReset=()=>{const l=$("rcL").checked;rc={bal:100,own:null,log:"",t:[0,1].map(()=>({pc:0,v:null,steps:l?["lock",...RS,"unlock"]:RS}))};rcDraw()};
+const rcCan=i=>{const t=rc.t[i],s=t.steps[t.pc];return s&&!(s=="lock"&&rc.own!==null)};
+function rcStep(i){if(!rcCan(i))return;const t=rc.t[i],s=t.steps[t.pc++],n="Thread "+"AB"[i];if(s=="lock"){rc.own=i;rc.log=`${n} takes the lock. The other one has to wait.`}else if(s=="unlock"){rc.own=null;rc.log=`${n} releases the lock.`}else if(s=="read"){t.v=rc.bal;rc.log=`${n} reads £${t.v} and keeps its own copy.`}else if(s=="add"){t.v+=10;rc.log=`${n} works out £${t.v}. The account hasn't changed yet.`}else{rc.bal=t.v;rc.log=`${n} writes £${t.v} into the account.`}rcDraw()}
+function rcDraw(){const L=s=>({lock:"Take the lock",read:"Read the balance",add:"Add £10 to my copy",write:"Write my copy back",unlock:"Release the lock"})[s],end=rc.t.every(t=>t.pc==t.steps.length);$("rcB").innerHTML=`<small>Account</small>£${rc.bal}${$("rcL").checked?`<small>Lock: ${rc.own===null?"free":"held by thread "+"AB"[rc.own]}</small>`:""}`;
+ $("rcT").innerHTML=rc.t.map((t,i)=>{const c=rcCan(i),d=t.pc==t.steps.length;return `<div><b>Thread ${"AB"[i]}</b> <span class="muted">copy: ${t.v===null?"none":"£"+t.v}</span><ol>${t.steps.map((s,k)=>`<li class="${k<t.pc?"dn":k==t.pc?"nx":""}">${L(s)}</li>`).join("")}</ol><button type="button" data-t="${i}" ${c?"":"disabled"}>${d?"Finished":c?`${"AB"[i]} takes a step`:"Waiting"}</button></div>`}).join("");
+ $("rcM").innerHTML=(rc.log||"Press a button under a thread.")+(end?rc.bal==120?` <span class="ok">£120. Correct.</span> ${$("rcL").checked?"With the lock, no order can break it.":"This order was safe. Another one isn't."}`:' <span class="no">£110. One payment has vanished.</span> Both threads read £100, so the second write wiped out the first.':"")}
+$("rcT").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(b)rcStep(+b.dataset.t)});$("rcR").addEventListener("click",rcReset);$("rcL").addEventListener("change",rcReset);$("rcS").addEventListener("click",()=>{$("rcL").checked=false;rcReset();[0,1,0,1,0,1].forEach(rcStep)});
+
+/* deadlock */
+let dd;const IT=["pen","ruler"];
+const ddReset=()=>{const f=$("ddF").checked;dd={own:[null,null],log:"",r:[{pc:0,want:[0,1]},{pc:0,want:f?[0,1]:[1,0]}]};ddDraw()};
+const ddCan=i=>{const r=dd.r[i];return r.pc<3&&(r.pc==2||dd.own[r.want[r.pc]]===null)};
+function ddStep(i){if(!ddCan(i))return;const r=dd.r[i],n="Robot "+"AB"[i];if(r.pc==2){dd.own=dd.own.map(o=>o===i?null:o);dd.log=`${n} draws the line and puts both things back.`}else{const w=r.want[r.pc];dd.own[w]=i;dd.log=`${n} picks up the ${IT[w]}.`}r.pc++;ddDraw()}
+function ddDraw(){const c=[ddCan(0),ddCan(1)],fin=dd.r.every(r=>r.pc==3),stuck=!fin&&!c[0]&&!c[1];$("ddT").innerHTML=dd.r.map((r,i)=>{const S=[...r.want.map(w=>`Pick up the ${IT[w]}`),"Draw, then put both back"],held=IT.filter((_,k)=>dd.own[k]===i);return `<div><b>Robot ${"AB"[i]}</b> <span class="muted">holding: ${held.join(" and ")||"nothing"}</span><ol>${S.map((s,k)=>`<li class="${k<r.pc?"dn":k==r.pc?"nx":""}">${s}</li>`).join("")}</ol><button type="button" data-t="${i}" ${c[i]?"":"disabled"}>${r.pc==3?"Finished":c[i]?`${"AB"[i]} takes a step`:"Waiting for the "+IT[r.want[r.pc]]}</button></div>`}).join("");
+ $("ddM").innerHTML=stuck?'<span class="no">Deadlock.</span> A has the pen and needs the ruler. B has the ruler and needs the pen. They\'ll wait forever.':fin?`<span class="ok">Both finished.</span> ${$("ddF").checked?"With the rule, no order of steps can get them stuck.":"You were lucky with the order. Try one step each."}`:dd.log||"Press a button under a robot."}
+$("ddT").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(b)ddStep(+b.dataset.t)});["ddR"].forEach(i=>$(i).addEventListener("click",ddReset));$("ddF").addEventListener("change",ddReset);
+
+/* three downloads: a little work, a long wait, a little work */
+const AS=[["One after another",[0,4.2,8.4],"Each one waits for the last to finish. Most of the time is spent doing nothing."],["Async, one thread",[0,.6,1.2],"One thread starts all three, then deals with each as it arrives. The waits overlap, so it takes about half the time."],["Three threads",[0,0,0],"They all start together. It's a little quicker still, but each thread needs its own memory, and you need locks if they share anything."]];
+function asy(i){on("asB",i);const s=AS[i][1],X=t=>30+t*23.5;let e=0,h="";s.forEach((t,k)=>{const y=28+k*36,back=i==1?4.2+k*.6:t+3.6;h+=T(6,y+16,k+1)+`<rect x="${X(t)}" y="${y}" width="${.6*23.5}" height="22" fill="var(--fill)"/><rect x="${X(t+.6)}" y="${y+7}" width="${(back-t-.6)*23.5}" height="8" fill="color-mix(in srgb,var(--ink) 20%,transparent)"/><rect x="${X(back)}" y="${y}" width="${.6*23.5}" height="22" fill="var(--fill)"/>`;e=Math.max(e,back+.6)});h+=`<path d="M${X(e)} 14V138" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>`+T(Math.min(330,X(e)+4),152,`done at ${e.toFixed(1)} s`,X(e)>250?"end":"start")+T(30,12,"Blue: working. Grey: waiting.");$("asS").innerHTML=h;$("asS").setAttribute("aria-label",`${AS[i][0]}: done after ${e.toFixed(1)} seconds`);$("asM").innerHTML=`<b>${e.toFixed(1)} seconds.</b> ${AS[i][2]}`}
+btns("asB",AS.map(a=>a[0]),asy);
+
+/* Amdahl */
+function amd(){const p=+$("amP").value/100,n=2**+$("amN").value,t=1-p+p/n,s=1/t;$("amPV").textContent=Math.round(p*100)+"%";$("amNV").textContent=n.toLocaleString("en-GB");const bar=(y,l,a,b)=>T(10,y-6,l)+`<rect x="10" y="${y}" width="${a*320}" height="22" fill="var(--bad)"/><rect x="${10+a*320}" y="${y}" width="${b*320}" height="22" fill="var(--fill)"/>`;$("amS").innerHTML=bar(24,"One core",1-p,p)+bar(82,`${n.toLocaleString("en-GB")} core${n>1?"s":""}`,1-p,p/n);$("amS").setAttribute("aria-label",`${s.toFixed(1)} times faster`);$("amM").innerHTML=`<b>${s.toFixed(1)} times faster</b> with ${n.toLocaleString("en-GB")} core${n>1?"s":""}. ${p==1?"Nothing gets in the way here, which is rare in real life.":p==0?"Nothing can be shared, so extra cores don't help at all.":`Even with endless cores, it could never be more than <b>${(1/(1-p)).toFixed(1).replace(".0","")} times</b> faster.`} Red can't be shared. Blue can.`}
+["amP","amN"].forEach(i=>$(i).addEventListener("input",amd));
+SITE.boot(()=>{rcReset();ddReset();asy(0);amd()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

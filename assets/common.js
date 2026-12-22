@@ -20,6 +20,8 @@ const TOPICS=[
  ["binary-and-logic.html","Binary and logic","How computers count with 0 and 1, and how true-or-false rules become wiring and code.","Light bulbs to make numbers, and see one rule as a circuit, a gate and an if.","foundations"],
  ["maths-you-use.html","Maths you actually use","Clock maths, doubling, groups and one-way sums, all in pictures.","Turn a clock, sort friends into groups, and share a secret in public.","foundations"],
  ["counting-and-chance.html","Counting and chance","How to count choices without listing them, and put a number on luck.","Flip coins, meet the birthday surprise, and see what a positive test really means.","foundations"],
+ ["proof.html","Proof and discrete maths","How to be certain that something is always true, not just usually.","Break a pattern, solve the four-card puzzle, and sieve out the primes.","foundations"],
+ ["linear-algebra.html","Linear algebra","Vectors and matrices: the maths behind 3D games, recommendations and AI.","Drag arrows, compare film tastes, and turn a house with four numbers.","foundations"],
  ["electricity.html","Electricity and switches","How electricity carries a 0 or a 1, and how a transistor works.","Save an LED from burning out, and add noise until the bits fail.","physical"],
  ["electronics.html","Electronics in the real world","How a small computer senses things and controls lights, locks and motors.","Connect a lock safely, turn heat into a number, and tune a thermostat.","physical"],
  ["gates-to-cpu.html","Gates to CPU","How logic gates stack up into a working computer.","Build an adder and step a tiny CPU through a program.","physical"],
@@ -27,6 +29,7 @@ const TOPICS=[
  ["06-operating-systems.html","Operating systems","How Windows, macOS, Android and Linux run everything else.","Juggle apps on a CPU, manage memory and files, try the command line.","system"],
  ["terminal.html","The terminal, scripts, SSH and cron","Control a computer by typing, even one that's far away, and set jobs on a timer.","Practise in a safe terminal, run a script, and build a cron timetable.","system"],
  ["looking-after.html","Looking after your computer","Spec sheets, backups and a calm way to fix things.","Solve mystery faults, read a spec sheet, test a backup plan against a fire.","system"],
+ ["threads-and-locks.html","Threads and locks","What happens when a computer does several things at once, and how it goes wrong.","Make a bank account lose money, fix it with a lock, and get two robots stuck.","system"],
  ["07-algorithms.html","Algorithms","Step-by-step recipes for sorting and searching, and why speed matters.","Race five sorting methods, play guess-my-number, fill hash drawers.","thinking"],
  ["08-programming.html","Programming basics","Variables, decisions, loops and functions, with Python you can run.","Watch variables change line by line, and run Python in a playground.","thinking"],
  ["programming-practice.html","Programming practice","Write your own programs, from one line to a small project, and fix broken ones.","Solve 12 checked exercises, repair 6 broken programs, build a quiz game.","thinking"],
@@ -51,6 +54,7 @@ const TOPICS=[
  ["16-security.html","Security","Passwords, encryption, scams and how to stay safe.","Test password strength, break a Caesar cipher, spot a phishing email.","trust"],
  ["19-ai-ml.html","AI and machine learning","How computers learn from examples, and how chatbots work.","Train a model to tell apples from lemons, tune a neuron, predict the next word.","smart"],
  ["20-big-ideas.html","Big ideas and history","The people who invented computing, and what computers can never do.","Run a Turing machine, unpick the halting problem, race a rule of thumb.","advanced"],
+ ["how-languages-work.html","How programming languages work","How the text you type becomes something a computer can do.","Type a sum and watch it become pieces, a tree and tiny instructions.","advanced"],
  ["tap-pay.html","What happens when you tap Pay","One tap, followed from your finger to the bank and back.","Follow one payment for twelve steps, then break it and compare two apps.","world"],
  ["tech-at-work.html","Technology at work","The systems almost every organisation runs on, from sensors to sign-in.","Visit six workplaces, tune a sensor alarm, decide who may see what.","world"],
  ["21-society.html","Computers and society","Privacy, bias, copyright, accessibility and the planet.","Follow a day's data trail, pick cookie settings, see bias in a hiring model.","world"]
@@ -95,7 +99,7 @@ new MutationObserver(askFit).observe(document,{childList:true,subtree:true});
 
 /* Many demos redraw themselves after a click, which drops keyboard focus. Put it back on the same control. */
 document.addEventListener("click",e=>{
- const b=e.target.closest?.("button");if(!b)return;
+ const b=e.target.closest?.("button");if(!b||!e.isTrusted)return;
  const box=b.parentElement?.closest("[id]"),sel=b.id?"#"+CSS.escape(b.id):null;
  const data=Object.entries(b.dataset).map(([k,v])=>`[data-${k.replace(/[A-Z]/g,c=>"-"+c.toLowerCase())}="${CSS.escape(v)}"]`).join("");
  const n=box?[...box.querySelectorAll("button")].indexOf(b):-1,boxId=box?.id;

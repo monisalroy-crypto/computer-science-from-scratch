@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How programming languages work</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how the text you type becomes something a computer can do. You type a sum and watch it turn into pieces, a tree and tiny instructions, then run them one by one, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.panel svg{width:100%;height:auto;display:block}
+.srcin{width:100%;font:600 20px var(--mono)}
+.toks{display:flex;flex-wrap:wrap;gap:8px}.toks span{border:1px solid var(--edge);border-radius:10px;padding:8px 10px;background:var(--card);font:600 18px var(--mono);text-align:center}.toks small{display:block;font:500 13px var(--body);color:var(--soft)}
+.vm{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}.vm ol{list-style:none;margin:0;padding:0;font:600 16px/1.3 var(--mono)}.vm li{padding:7px 10px;border-radius:8px}.vm li.hit{background:var(--hi);color:#15161c}
+.stk{display:flex;flex-direction:column-reverse;gap:6px;min-height:170px;border:2px solid currentColor;border-top:0;border-radius:0 0 10px 10px;padding:8px}.stk div{background:var(--fill);color:#fff;border-radius:6px;padding:8px;text-align:center;font:700 18px var(--mono)}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="advanced">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>How programming languages work</h1>
+<p>You type <code>2 + 3 * 4</code>. The processor has never seen a plus sign, and it can't read. Something has to turn your text into tiny instructions.</p>
+<p>That something is a program too: a <a class="term" href="#words" data-g="compiler">compiler</a> or an <a class="term" href="#words" data-g="interp">interpreter</a>. On this page you'll watch a small one do its job.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#path">From text to action</a><a href="#two">Translate first, or as you go?</a><a href="#make">Watch one work</a><a href="#types">When is a mistake found?</a><a href="#faster">Making it faster</a><a href="#real">What real languages do</a><a href="#quiz-sec">Quiz</a></div></nav>
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="path"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>The journey from text to action</h2>
+<div class="two">
+<div>
+<p>Reading code is a bit like reading a sentence. You spot the words, work out how they fit together, then do what it says. A language does the same in four steps.</p>
+<div id="ptS"></div>
+</div>
+<div class="panel"><div class="flow" id="ptF" style="margin:0"></div></div>
+</div>
+</div></section>
+
+<section class="band" id="two"><div class="in">
+<h2>Translate first, or as you go?</h2>
+<div class="two">
+<div>
+<p>Imagine a recipe in a language you can't read. You could have the <b>whole recipe translated</b> before you start. Or a friend could <b>stand beside you</b> and translate each line as you cook.</p>
+<p>A compiler is the first way. An interpreter is the second. Translating first costs time, but it pays off if you use the recipe often.</p>
+<div class="ctl"><label>How many times the program's main loop runs: <span id="twV"></span><input type="range" id="twN" min="0" max="6" value="2"></label></div>
+</div>
+<div class="panel"><div class="bars" id="twB" style="margin-top:0"></div><p class="msg" id="twM" aria-live="polite" style="margin:14px 0 0"></p></div>
+</div>
+<p class="muted">These times are made up to show the shape of the trade-off. Real programs vary a lot.</p>
+</div></section>
+
+<section class="band pale" id="make"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Watch one work</h2>
+<p>Type a sum. You can use whole numbers, <code>+ - * /</code>, brackets, and the names <code>price</code> (which is 5) and <code>count</code> (which is 3).</p>
+<div class="row" style="margin-bottom:10px" id="mkB"></div>
+<label for="mkI" class="muted" style="font-weight:600">Your code</label><input class="srcin" id="mkI" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="40">
+<p class="msg" id="mkE" aria-live="polite" style="margin:10px 0"></p>
+<h3>Step 1: cut it into pieces</h3>
+<p>The <a class="term" href="#words" data-g="lexer">lexer</a> reads one character at a time and groups them into <a class="term" href="#words" data-g="token">tokens</a>. Spaces are thrown away.</p>
+<div class="toks" id="mkT"></div>
+<div class="two" style="margin-top:28px">
+<div>
+<h3>Step 2: build a tree</h3>
+<p>The <a class="term" href="#words" data-g="parser">parser</a> works out what belongs to what, using the language's <a class="term" href="#words" data-g="gram">grammar</a>. Times and divide hold on more tightly than plus and minus, so they sit <b>lower</b> in the tree. The lowest parts are worked out first.</p>
+<p>Try <code>(2 + 3) * 4</code> and see how brackets change the shape.</p>
+</div>
+<div class="panel"><svg id="mkP" viewBox="0 0 340 220" role="img"></svg></div>
+</div>
+<div class="two" style="margin-top:28px">
+<div>
+<h3>Step 3: write tiny instructions</h3>
+<p>Walk the tree from the bottom up and write one instruction for each part. These are for a pretend machine with a pile of numbers, called a stack. This kind of code is called <a class="term" href="#words" data-g="byte">bytecode</a>.</p>
+<h3>Step 4: run them</h3>
+<p>PUSH puts a number on the pile. ADD takes the top two, adds them, and puts the answer back.</p>
+<div class="row"><button type="button" class="primary" id="vmN">Run one instruction</button><button type="button" id="vmR">Start again</button></div>
+<p class="msg" id="vmM" aria-live="polite" style="margin-top:12px"></p>
+</div>
+<div class="panel vm"><ol id="vmL" aria-label="Instructions"></ol><div><p class="muted" style="margin:0 0 6px">The stack</p><div class="stk" id="vmS"></div></div></div>
+</div>
+</div></section>
+
+<section class="band" id="types"><div class="in">
+<h2>When is a mistake found?</h2>
+<div class="two">
+<div>
+<p>A <a class="term" href="#words" data-g="type">type</a> says what kind of thing a value is: a number, some text, a list. Multiplying a price by the word "red" makes no sense. Languages differ on <b>when</b> they tell you.</p>
+<div class="row" id="tyB"></div>
+<p class="msg" id="tyM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><pre id="tyP" style="margin:0"></pre></div>
+</div>
+<div class="note" style="margin-top:20px"><b>Neither is simply better.</b> Checking first catches slips early, which helps large teams. Checking later is quick to write and easy to change. Python and JavaScript users can add type checks with extra tools, such as mypy and TypeScript.</div>
+</div></section>
+
+<section class="band pale" id="faster"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Making the result faster</h2>
+<div class="two">
+<div>
+<p>A good compiler doesn't translate word for word. It looks for work it can skip while keeping the same answer. This is called <a class="term" href="#words" data-g="opt">optimisation</a>. Pick a trick and compare.</p>
+<div class="row" id="opB"></div>
+<p class="msg" id="opM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p class="muted" style="margin:0 0 6px">What you wrote</p><pre id="opA" style="margin:0"></pre><p class="muted" style="margin:14px 0 6px">What it does instead</p><pre id="opZ" style="margin:0"></pre></div>
+</div>
+<p style="margin-top:18px">A <a class="term" href="#words" data-g="jit">JIT compiler</a> mixes both worlds. The program starts running straight away, and the parts that run most get compiled while it's going. That's how web browsers make JavaScript fast. <b>The trade-off:</b> it uses more memory, and the first moments are slower.</p>
+</div></section>
+
+<section class="band" id="real"><div class="in">
+<h2>What real languages do</h2>
+<table class="stack"><thead><tr><th>Language</th><th>What usually happens</th><th>Type checks</th></tr></thead><tbody>
+<tr><td>C and Rust</td><td>Compiled to machine code before you run it</td><td>Before it runs</td></tr>
+<tr><td>Java</td><td>Compiled to bytecode, then run by a virtual machine that compiles the busy parts</td><td>Mostly before it runs</td></tr>
+<tr><td>Python</td><td>Compiled to bytecode when you start it, then interpreted</td><td>While it runs</td></tr>
+<tr><td>JavaScript</td><td>Turned into bytecode in the browser, and the busy parts are compiled</td><td>While it runs</td></tr>
+</tbody></table>
+<p>So "Python is an interpreted language" is only half the story. Being compiled or interpreted belongs to the <b>tool</b>, not the language. The Python on this website is a small interpreter written in JavaScript.</p>
+<div class="cards">
+<div class="card"><h3>Why not write machine code?</h3><p>Each family of processors has its own. One C program can be compiled for a phone and for a laptop.</p></div>
+<div class="card"><h3>Who compiled the compiler?</h3><p>An older compiler. The very first ones were written by hand in low-level code. Now many compilers can compile themselves.</p></div>
+<div class="card"><h3>What it can't do</h3><p>A compiler can't tell you that you used the wrong formula. It checks that your code makes sense, not that it does what you wanted.</p></div>
+</div>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<p class="src">Sources: <a href="https://docs.python.org/3/library/dis.html">Python, the bytecode disassembler</a>; <a href="https://docs.python.org/3/glossary.html#term-bytecode">Python, glossary: bytecode</a>; <a href="https://v8.dev/docs">V8, the JavaScript engine in Chrome</a>; <a href="https://craftinginterpreters.com/">Crafting Interpreters</a>, a free book that's a good next step.</p>
+</div></section>
+
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"how-languages-work.html",
+gl:[
+["compiler","Compiler","A program that translates all your code into another form before it runs.","Having a whole book translated before you read it.","C and Rust tools"],
+["interp","Interpreter","A program that reads code and carries it out as it goes.","A friend translating a menu for you at the table.","The Python on this site"],
+["token","Token","The smallest meaningful piece of code.","A word in a sentence.","price, *, 3, ("],
+["lexer","Lexer","The part that cuts text into tokens.","Finding the words in a line with no gaps.","price*3 becomes 3 tokens"],
+["parser","Parser","The part that works out how the tokens fit together.","Working out who did what in a sentence.","It builds a tree"],
+["gram","Grammar","The rules for what counts as correct code.","The rules for a proper sentence.","\"2 + * 3\" breaks them"],
+["byte","Bytecode","Simple instructions for a pretend computer, which a program carries out.","Shorthand notes for a cook.","PUSH 2, PUSH 3, ADD"],
+["type","Type","What kind of thing a value is.","A label on a jar.","Number, text, list"],
+["opt","Optimisation","Changing code so that it does less work for the same answer.","Going to the shop once, not three times.","Working out 60 * 60 in advance"],
+["jit","JIT compiler","A compiler that works while the program is running. JIT means \"just in time\".","Memorising the steps you repeat most.","JavaScript in web browsers"]
+],
+quiz:[
+["What does a compiler do?",["Runs your code line by line","Translates your code before it runs","Fixes your bugs","Makes your computer faster"],1,"An interpreter is the one that carries out code as it goes."],
+["What does the lexer produce?",["A tree","Machine code","Tokens","An error"],2,"It cuts the text into its smallest meaningful pieces."],
+["In 2 + 3 * 4, which part is lowest in the tree?",["2 + 3","3 * 4","The 2","They're all level"],1,"Multiplying holds on more tightly, so it's worked out first."],
+["Which step notices that \"2 + * 3\" is wrong?",["The parser","The stack","The optimiser","The processor"],0,"All its tokens are fine, but they don't fit the grammar."],
+["The stack holds 2, then 12 on top. What does ADD do?",["Puts another 12 on","Takes both off and puts back 14","Removes the 2","Stops the program"],1,"It takes the top two and leaves the answer."],
+["When does Python notice that you tried to add a number to text?",["As you type it","Before the program starts","When it reaches that line","Never"],2,"Python checks types while the program runs."],
+["A compiler replaces 60 * 60 * 24 with 86400. Why?",["To hide the sum","So the program doesn't work it out every time","To save paper","Because the sum was wrong"],1,"Same answer, less work."],
+["What does a JIT compiler do?",["Compiles the busy parts while the program runs","Compiles only on Fridays","Never compiles anything","Checks spelling"],0,"It starts quickly and gets faster."],
+["How does standard Python run your code?",["It reads each letter as it goes","It compiles it to bytecode, then interprets that","It sends it to a website","It turns it into C first"],1,"The bytecode step is quick, so most people never notice it."],
+["Your code compiles without errors. What do you know?",["It gives the right answers","It follows the language's rules","It's fast","It has no bugs"],1,"You might still have used the wrong formula."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+
+const PF=[["Text","2 + 3 * 4"],["Tokens","2, +, 3, *, 4"],["Tree","3 * 4 goes under the +"],["Instructions","PUSH, PUSH, PUSH, MUL, ADD"],["Answer","14"]];
+stepper("ptS",[{t:"You write <b>text</b>. To the computer it's only a row of characters."},{t:"The lexer finds the <b>pieces</b>: numbers and signs."},{t:"The parser finds the <b>structure</b>: which part goes with which."},{t:"The structure becomes simple <b>instructions</b>, in the right order."},{t:"The instructions <b>run</b>, and you get your answer."}],(k,i)=>{$("ptF").innerHTML=PF.map((f,j)=>`<div class="box${j==i?" h":j<i?" d":""}"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("")});
+
+/* translate first or as you go: 400 ms to compile, then 1 against 20 for each lap */
+function race(){const n=10**+$("twN").value,c=400+n*.01,q=20+n*.5,m=Math.max(c,q),t=x=>x<1000?Math.round(x)+" ms":(x/1000).toFixed(1)+" s";$("twV").textContent=n.toLocaleString("en-GB");$("twB").innerHTML=[["Compiler",c],["Interpreter",q]].map(([a,x])=>`<div class="bar"><b>${a}</b><div class="track"><div class="fill" style="width:${Math.max(2,x/m*100)}%"></div><em>${t(x)}</em></div></div>`).join("");$("twM").innerHTML=c>q?"The interpreter has finished while the compiler is still translating. For a quick script, that's what you want.":"The translation has paid for itself. The more the code repeats, the bigger the gap."}
+$("twN").addEventListener("input",race);
+
+/* a tiny language: lexer, parser, code generator, stack machine */
+const VARS={price:5,count:3},NAME={"+":"ADD","-":"SUB","*":"MUL","/":"DIV"};
+function lex(s){const o=[];let i=0;while(i<s.length){const r=s.slice(i);let m;if(m=/^\s+/.exec(r));else if(m=/^\d+/.exec(r))o.push(["number",m[0]]);else if(m=/^[A-Za-z_]\w*/.exec(r))o.push(["name",m[0]]);else if(m=/^[-+*\/]/.exec(r))o.push(["sign",m[0]]);else if(m=/^[()]/.exec(r))o.push(["bracket",m[0]]);else throw{at:"lexer",m:`The lexer doesn't know the character "${r[0]}".`};i+=m[0].length}return o}
+function parse(T){let i=0;const see=v=>T[i]&&T[i][1]==v,bad=()=>{throw{at:"parser",m:T[i]?`The parser didn't expect "${T[i][1]}" there.`:"The parser ran out of code. Something is missing at the end."}};
+ const atom=()=>{const t=T[i];if(!t)bad();if(t[0]=="number"){i++;return{v:+t[1],s:t[1]}}if(t[0]=="name"){if(!(t[1]in VARS))throw{at:"names",m:`Nothing is called "${t[1]}". This page only knows price and count.`};i++;return{n:t[1],s:t[1]}}if(see("(")){i++;const e=sum();if(!see(")"))throw{at:"parser",m:"The parser is still waiting for a closing bracket."};i++;return e}bad()};
+ const lvl=(next,ops)=>()=>{let a=next();while(T[i]&&ops.includes(T[i][1])){const o=T[i++][1];a={o,a,b:next(),s:o}}return a},prod=lvl(atom,["*","/"]),sum=lvl(prod,["+","-"]);const e=sum();if(i<T.length)bad();return e}
+const gen=t=>t.o?[...gen(t.a),...gen(t.b),[NAME[t.o],t.o]]:t.n?[["LOAD",t.n]]:[["PUSH",t.v]];
+let code=[],pc=0,stack=[],done="";
+function tree(t){let leaf=0,dep=0;const place=(n,d)=>{dep=Math.max(dep,d);n.d=d;if(n.o){place(n.a,d+1);n.x=leaf++;place(n.b,d+1)}else n.x=leaf++};place(t,0);const W=Math.max(340,leaf*34+30),H=dep*56+60,X=n=>(n.x+.5)*W/leaf,Y=n=>28+n.d*56;let l="",c="";const draw=n=>{if(n.o)for(const k of[n.a,n.b]){l+=`<path d="M${X(n)} ${Y(n)}L${X(k)} ${Y(k)}" stroke="currentColor" stroke-width="2"/>`;draw(k)}const w=Math.max(36,n.s.length*11+14);c+=`<rect x="${X(n)-w/2}" y="${Y(n)-17}" width="${w}" height="34" rx="${n.o?17:6}" fill="${n.o?"var(--hi)":"var(--card)"}" stroke="currentColor" stroke-width="2"/><text x="${X(n)}" y="${Y(n)+6}" font-size="17" font-weight="700" text-anchor="middle" fill="${n.o?"#15161c":"currentColor"}">${n.o=="*"?"×":esc(n.s)}</text>`};draw(t);$("mkP").setAttribute("viewBox",`0 0 ${W} ${H}`);$("mkP").innerHTML=l+c;const say=n=>n.o?`(${say(n.a)} ${n.o} ${say(n.b)})`:n.s;$("mkP").setAttribute("aria-label","Tree: "+say(t))}
+const show=x=>String(Math.round(x*100)/100);
+function vm(){$("vmL").innerHTML=code.map((c,i)=>`<li class="${i==pc?"hit":""}">${c[0]}${c[0]=="PUSH"||c[0]=="LOAD"?" "+c[1]:""}</li>`).join("");$("vmS").innerHTML=stack.map(v=>`<div>${show(v)}</div>`).join("");$("vmN").disabled=pc>=code.length;$("vmM").innerHTML=done||(code.length?"The yellow line runs next.":"Fix the code above first.")}
+function step(){const c=code[pc++];if(c[0]=="PUSH"){stack.push(c[1]);done=`Put ${c[1]} on the pile.`}else if(c[0]=="LOAD"){stack.push(VARS[c[1]]);done=`Looked up ${c[1]} and put ${VARS[c[1]]} on the pile.`}else{const b=stack.pop(),a=stack.pop();if(c[1]=="/"&&b==0){pc=code.length;done='<span class="no">You can\'t divide by zero.</span> The code was correct to read, but it failed while running.';vm();return}const r=c[1]=="+"?a+b:c[1]=="-"?a-b:c[1]=="*"?a*b:a/b;stack.push(r);done=`Took ${show(a)} and ${show(b)} off, and put ${show(r)} back.`}if(pc==code.length)done+=` <span class="ok">Finished. The answer is ${show(stack[0])}.</span>`;vm()}
+$("vmN").addEventListener("click",step);$("vmR").addEventListener("click",()=>{pc=0;stack=[];done="";vm()});
+function make(){const s=$("mkI").value;code=[];pc=0;stack=[];done="";let T=[];$("mkT").innerHTML="";$("mkP").innerHTML="";$("mkP").setAttribute("aria-label","No tree yet");try{T=lex(s);if(!T.length)throw{at:"",m:"Type a sum to start."};$("mkT").innerHTML=T.map(t=>`<span>${esc(t[1])}<small>${t[0]}</small></span>`).join("");const t=parse(T);tree(t);code=gen(t);$("mkE").innerHTML='<span class="ok">This makes sense.</span> Follow it through the steps below.'}catch(e){if(!e.m)throw e;$("mkE").innerHTML=`<span class="no">${esc(e.m)}</span>`}vm()}
+const MX=["2 + 3 * 4","(2 + 3) * 4","price * count + 2","2 + * 3","20 - 8 - 5"];btns("mkB",MX,i=>{on("mkB",i);$("mkI").value=MX[i];make()});$("mkI").addEventListener("input",()=>{on("mkB",-1);make()});
+
+/* types */
+const TY=[["Checked before it runs","// Java\nint price = 5;\nString colour = \"red\";\nint total = price - colour;\n\n// The compiler says:\n// bad operand types for binary operator '-'","This is <b>static typing</b>. The program is never even built, so nobody ever sees this mistake. In return, you usually have to say more about your values, or let the compiler work them out."],["Checked while it runs","# Python\nprice = 5\ncolour = \"red\"\nprint(\"Starting\")\ntotal = price - colour\n\n# It prints Starting, then:\n# TypeError: unsupported operand\n# type(s) for -: 'int' and 'str'","This is <b>dynamic typing</b>. The first lines run perfectly, and the mistake appears only when that line is reached. If the line is inside a rare <code>if</code>, it might hide for months."],["Quietly carries on","// JavaScript\nlet price = 5;\nlet colour = \"red\";\nlet total = price - colour;\n\n// No error. total is now NaN,\n// which means \"not a number\"","JavaScript is dynamic too, but here it <b>converts</b> the value and carries on. Nothing stops, and the wrong value travels through the program."]];
+btns("tyB",TY.map(t=>t[0]),i=>{on("tyB",i);$("tyP").textContent=TY[i][1];$("tyM").innerHTML=TY[i][2]});
+
+/* optimiser */
+const OP=[["Work it out early","seconds = 60 * 60 * 24","seconds = 86400","The answer never changes, so the compiler does the sum once. Python's own compiler does this one too."],["Drop dead code","if False:\n    print(\"never\")\nprint(\"hello\")","print(\"hello\")","That line could never run, so it's left out."],["Move work out of the loop","for item in basket:\n    rate = base * 1.2\n    total += item * rate","rate = base * 1.2\nfor item in basket:\n    total += item * rate","The rate is the same on every lap, so work it out once. Compilers for C and Rust often do this. Standard Python doesn't, so there it's up to you."]];
+btns("opB",OP.map(o=>o[0]),i=>{on("opB",i);$("opA").textContent=OP[i][1];$("opZ").textContent=OP[i][2];$("opM").textContent=OP[i][3]});
+SITE.boot(()=>{race();$("mkB").children[0].click();$("tyB").children[0].click();$("opB").children[0].click()});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>
