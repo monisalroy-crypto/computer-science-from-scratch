@@ -12,7 +12,7 @@
 .ctl{display:grid;gap:12px;margin-top:14px}
 .tw{overflow-x:auto}.tw table{font-size:15px;width:100%;border-collapse:collapse;margin:0}.tw th,.tw td{padding:7px 9px;text-align:left}.tw caption{text-align:left;font-weight:700;padding:4px 0}.tw .hl{background:var(--hi);color:#15161c;font-weight:700}.tw .nul{color:var(--soft);font-style:italic}.tw .off td{color:var(--soft);text-decoration:line-through}.tw .g2 td:not(.hl){background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(max-width:560px){#rcT .pair,#jnA{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){#rcT .pair{grid-template-columns:minmax(0,1fr)}}
 .sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px}
 pre{margin:0}
 </style>
@@ -83,9 +83,12 @@ pre{margin:0}
 <div class="two">
 <div>
 <p>A join matches rows from two tables. The kinds differ in one thing only: <b>what happens to rows with no partner</b>. Here, Cal has never ordered, and order 13 was placed by a guest.</p>
+<p>The two columns that must match face each other. Follow the lines.</p>
 <div class="row" id="jnB"></div>
 <p class="msg" id="jnM" aria-live="polite" style="margin-top:14px"></p>
-<div class="pair tw" id="jnA" style="margin-top:14px"></div>
+<div class="tw" id="jnA" style="margin-top:14px"></div>
+<p class="muted" id="jnK"></p>
+<p>You may have seen joins drawn as two overlapping circles. Circles hide something important: <b>rows can repeat</b>. Sam has two orders, so two lines start at Sam, and Sam is in the result twice.</p>
 </div>
 <div class="panel"><pre id="jnP"></pre><div class="tw" id="jnT" style="margin-top:14px"></div></div>
 </div>
@@ -142,7 +145,7 @@ SELECT name, level FROM team;</pre><div class="tw" id="rcT" style="margin-top:14
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>WITH names a step that you can use below.<span><a href="https://www.postgresql.org/docs/current/queries-with.html">WITH Queries (Common Table Expressions)</a>, PostgreSQL documentation.</span></li><li>A window function keeps every row.<span><a href="https://www.postgresql.org/docs/current/tutorial-window.html">Window Functions</a>, PostgreSQL documentation.</span></li></ul>
+<ul><li>WITH names a step that you can use below.<span><a href="https://www.postgresql.org/docs/current/queries-with.html">WITH Queries (Common Table Expressions)</a>, PostgreSQL documentation.</span></li><li>The picture of joins, with lines between matching rows, follows an idea in this book.<span><a href="https://r4ds.hadley.nz/joins.html">R for Data Science, chapter 19: Joins</a>, Hadley Wickham, Mine Çetinkaya-Rundel and Garrett Grolemund.</span></li><li>Overlapping circles hide repeated rows.<span><a href="https://towardsdatascience.com/you-should-use-this-to-visualize-sql-joins-instead-of-venn-diagrams-ede15f9583fc/">You should use this to visualize SQL joins instead of Venn diagrams</a>, Andreas Martinson, 2022.</span></li><li>A window function keeps every row.<span><a href="https://www.postgresql.org/docs/current/tutorial-window.html">Window Functions</a>, PostgreSQL documentation.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://www.postgresql.org/docs/current/tutorial-window.html">PostgreSQL, window functions</a>; <a href="https://www.postgresql.org/docs/current/queries-with.html">PostgreSQL, WITH queries</a>; <a href="https://www.sqlite.org/lang_select.html">SQLite, SELECT</a>. Small details of SQL differ between databases.</p></div></div><!--/sources-->
 </div></section>
 
@@ -173,6 +176,7 @@ quiz:[
 ]};
 </script>
 <script src="assets/site.js"></script>
+<script src="assets/joins.js"></script>
 <script>
 {
 const {$,RM,esc,stepper}=SITE;
@@ -194,10 +198,25 @@ let wi=0;function win(){const p=$("wnC").checked,w=WN[wi],srt=(a,b)=>(w[3]=="nam
 btns("wnB",WN.map(w=>w[0]),i=>{wi=i;win()});$("wnC").addEventListener("change",win);
 
 /* joins */
-const CU=[[1,"Sam"],[2,"Bea"],[3,"Cal"]],OD=[[10,"Mug",1],[11,"Pen",1],[12,"Hat",2],[13,"Bag",null]];
-$("jnA").innerHTML=table(["id","name"],CU,{cap:"customers"})+table(["id","item","customer_id"],OD,{cap:"orders"});
-const JH=(k)=>`SELECT c.name, o.item\nFROM customers AS c\n${k} JOIN orders AS o\n  ON o.customer_id = c.id\nORDER BY o.id;`,JN=[["INNER",JH("INNER"),[["Sam","Mug"],["Sam","Pen"],["Bea","Hat"]],"Only rows with a partner on both sides. Cal and the guest's bag both vanish."],["LEFT",JH("LEFT"),[["Cal",null],["Sam","Mug"],["Sam","Pen"],["Bea","Hat"]],"Every row from the <b>first</b> table, partner or not. Cal is kept, with NULL for the item. RIGHT JOIN does the same for the second table."],["FULL",JH("FULL"),[["Cal",null],["Sam","Mug"],["Sam","Pen"],["Bea","Hat"],[null,"Bag"]],"Everything from both sides. It's good for finding mismatches between two lists."],["Never ordered","SELECT c.name\nFROM customers AS c\nLEFT JOIN orders AS o\n  ON o.customer_id = c.id\nWHERE o.id IS NULL;",[["Cal"]],"Keep everyone with a LEFT JOIN, then keep only the rows with no partner. This is often called an anti-join."],["With itself","SELECT a.name, b.name AS same_sales\nFROM staff AS a\nJOIN staff AS b\n  ON a.sales = b.sales\n AND a.name < b.name;",[["Bea","Cal"]],"One table, used twice under two names. The last line stops people from being matched with themselves, and stops each pair from appearing twice."]];
-function join(i){on("jnB",i);const j=JN[i];$("jnP").textContent=j[1];$("jnT").innerHTML=table(i==3?["name"]:i==4?["name","same_sales"]:["name","item"],j[2]);$("jnM").innerHTML=j[3]+(i==1||i==2?" <span class=\"muted\">Some databases put NULLs last when sorting, so the order may differ.</span>":"")}btns("jnB",JN.map(j=>j[0]),join);
+const CU=[["Sam",1],["Bea",2],["Cal",3]],OD=[[1,10,"Mug"],[1,11,"Pen"],[2,12,"Hat"],[null,13,"Bag"]];
+const JH=k=>`SELECT c.id, c.name, o.item\nFROM customers AS c\n${k} JOIN orders AS o\n  ON o.customer_id = c.id\nORDER BY o.id;`;
+/* lines: [customer row, order row], in the order of the result. Row 3 of customers and row 4 of orders are the NULL rows. */
+const M=[[0,0],[0,1],[1,2]],CAL=[2,4],BAG=[3,3];
+const JN=[["INNER",JH("INNER"),M,"Only rows with a partner on both sides. Cal and the guest's bag are both left out."],
+["LEFT",JH("LEFT"),[CAL,...M],"Every row from the <b>first</b> table, partner or not. Cal is kept, with NULL for the item."],
+["RIGHT",JH("RIGHT"),[...M,BAG],"Every row from the <b>second</b> table, partner or not. The guest's bag is kept, with NULL for the customer. Many people swap the tables and write a LEFT JOIN instead."],
+["FULL",JH("FULL"),[CAL,...M,BAG],"Everything from both sides. It's good for finding mismatches between two lists."],
+["CROSS","SELECT c.id, c.name, o.item\nFROM customers AS c\nCROSS JOIN orders AS o\nORDER BY c.id, o.id;",CU.flatMap((c,i)=>OD.map((o,j)=>[i,j])),"Every row with every row, without looking at the keys: 3 customers × 4 orders = 12 rows. It's useful for making all combinations, such as every size in every color. By mistake, it can make a huge result."],
+["Never ordered","SELECT c.id, c.name\nFROM customers AS c\nLEFT JOIN orders AS o\n  ON o.customer_id = c.id\nWHERE o.id IS NULL;",[CAL],"Keep everyone with a LEFT JOIN, then keep only the rows with no partner. This is often called an anti-join."],
+["With itself","SELECT a.name, b.name AS same_sales\nFROM staff AS a\nJOIN staff AS b\n  ON a.sales = b.sales\n AND a.name < b.name;",null,"One table, used twice under two names. The last line stops people from being matched with themselves, and stops each pair from appearing twice."]];
+function join(i){on("jnB",i);const [name,sql,L,why]=JN[i],cross=name=="CROSS",anti=name=="Never ordered";$("jnP").textContent=sql;
+ $("jnK").hidden=!L;
+ if(!L){$("jnA").innerHTML=table(SC,ST,{cap:"staff"});$("jnT").innerHTML=table(["name","same_sales"],[["Bea","Cal"]])}
+ else{const say=([c,o])=>`${CU[c]?.[0]??"NULL"} with ${OD[o]?.[2]??"NULL"}`;
+  JOINS.draw($("jnA"),{left:{name:"customers",cols:[["name",48],["id",40]],rows:CU,ghost:L.some(l=>l[0]==3)},right:{name:"orders",cols:[["customer_id",82],["id",40],["item",42]],rows:OD,ghost:L.some(l=>l[1]==4)},lines:L.map((l,k)=>[...l,cross?null:k+1]),label:cross?"Each of the 3 customers has a line to each of the 4 orders: 12 lines.":`Lines between customers and orders: ${L.map(say).join(", ")}.`});
+  $("jnK").innerHTML=cross?"One line makes one row of the result.":"One line makes one row of the result, with the same number."+(["INNER","LEFT","RIGHT","Never ordered"].includes(name)?" Crossed-out rows are left out.":"");
+  $("jnT").innerHTML=`<table><thead><tr>${cross?"":"<th>line</th>"}<th>id</th><th>name</th>${anti?"":"<th>item</th>"}</tr></thead><tbody>${L.map(([c,o],k)=>{const C=CU[c]||[null,null],v=x=>x==null?'<td class="nul">NULL</td>':`<td>${x}</td>`;return `<tr>${cross?"":`<td>${k+1}</td>`}${C[1]==null?v(null):`<td class="jk" data-group="${JOINS.colour(C[1])}">${C[1]}</td>`}${v(C[0])}${anti?"":v(OD[o]?.[2])}</tr>`}).join("")}</tbody></table>`}
+ $("jnM").innerHTML=why+(["LEFT","FULL"].includes(name)?" <span class=\"muted\">Some databases put NULLs last when sorting, so the order may differ.</span>":"")}btns("jnB",JN.map(j=>j[0]),join);
 
 /* logical order */
 const OQ=["SELECT shop, SUM(sales) AS total","FROM staff","WHERE sales > 1","GROUP BY shop","HAVING SUM(sales) > 10","ORDER BY total DESC","LIMIT 1;"],OS=[[1,"<b>FROM</b> comes first: fetch the table. Seven rows.",()=>table(SC,ST)],[2,"<b>WHERE</b> drops rows one at a time. Gus sold 1, so that row goes. Six are left.",()=>table(SC,ST,{row:r=>r[2]>1?"":"off"})],[3,"<b>GROUP BY</b> puts the rest into groups. Six rows become two.",()=>table(["shop","rows in group"],[["North","Ann, Bea, Cal, Dev"],["South","Eve, Fay"]])],[4,"<b>HAVING</b> drops whole groups. It's like WHERE, but it runs after grouping, so it can use totals. Both shops pass.",()=>table(["shop","SUM(sales)"],[["North",27],["South",14]])],[0,"<b>SELECT</b> now picks the columns and gives them names. Window functions are worked out here too.",()=>table(["shop","total"],[["North",27],["South",14]])],[5,"<b>ORDER BY</b> sorts. It runs after SELECT, so it can use the name <code>total</code>.",()=>table(["shop","total"],[["North",27],["South",14]])],[6,"<b>LIMIT</b> cuts the list short. That's the answer: North, with 27.",()=>table(["shop","total"],[["North",27]])]];

@@ -156,6 +156,8 @@
 <div id="jStep"></div>
 </div>
 <div>
+<div id="jPic"></div>
+<p class="muted">One line makes one row of the result. Ben has two orders, so Ben is in the result twice. The <a href="advanced-sql.html#join">Advanced SQL lesson</a> shows what happens to rows with no partner.</p>
 <div class="scroll"><table class="tbl" id="jOut"></table></div>
 </div>
 </div>
@@ -282,6 +284,7 @@ quiz:[
 ]};
 </script>
 <script src="assets/site.js"></script>
+<script src="assets/joins.js"></script>
 <script>
 {
 const {$,RM,esc,st,stepper}=SITE;const P=st.p;
@@ -313,7 +316,7 @@ function build(){const cols=$("bCols").value,wc=$("bWc").value,op=$("bOp").value
 /* join stepper */
 const JS=OR.map((o,i)=>{const c=CU.find(c=>c.id==o.customer_id);return {t:`Order ${o.id} has customer_id <b>${o.customer_id}</b>. Look in customers for id ${o.customer_id}: that's <b>${c.name}</b>. Add the row "${c.name}, ${o.item}".`,n:i+1}});
 JS.unshift({t:"Start with an empty result. We'll go through orders one at a time.",n:0});
-stepper("jStep",JS,k=>{const rows=OR.slice(0,k.n).map(o=>({"customers.name":CU.find(c=>c.id==o.customer_id).name,"orders.item":o.item}));table("jOut",rows.length?rows:[{"customers.name":"…","orders.item":"…"}],["customers.name","orders.item"],(r,i)=>i==k.n-1?"h":"")});
+stepper("jStep",JS,k=>{const L=OR.slice(0,k.n).map((o,i)=>[i,CU.findIndex(c=>c.id==o.customer_id),i+1]);JOINS.draw($("jPic"),{off:false,at:.16,left:{name:"orders",cols:[["item",94],["customer_id",84]],rows:OR.map(o=>[o.item,o.customer_id])},right:{name:"customers",cols:[["id",32],["name",42]],rows:CU.map(c=>[c.id,c.name])},lines:L,label:L.length?`Lines from orders to customers: ${L.map(([a,b])=>OR[a].item+" to "+CU[b].name).join(", ")}.`:"Two tables, orders and customers. No lines yet."});const rows=OR.slice(0,k.n).map(o=>({"customers.name":CU.find(c=>c.id==o.customer_id).name,"orders.item":o.item}));table("jOut",rows.length?rows:[{"customers.name":"…","orders.item":"…"}],["customers.name","orders.item"],(r,i)=>i==k.n-1?"h":"")});
 
 /* index */
 const RS=[100,1000,10000,1e6,1e8,1e9];
