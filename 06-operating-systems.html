@@ -389,7 +389,7 @@ nav.jump .scroll{overflow-x:auto}
 </div>
 <div>
 <div class="row" role="group" aria-label="Method" style="margin-bottom:10px"><button id="irOn" class="on">Doorbell (interrupts)</button><button id="irOff">Keep checking (polling)</button></div>
-<div class="row"><button id="irKey" class="primary">Press a key</button><button id="irReset">Reset</button></div>
+<div class="row"><button id="irKey" class="primary">Press a key</button><button id="irPause">Pause</button><button id="irReset">Reset</button></div>
 <div class="meter"><div><b id="irWork">0</b><span>useful work done</span></div><div><b id="irWaste">0</b><span>checks wasted</span></div><div><b id="irWait">–</b><span>wait for last key</span></div></div>
 <ol class="log" id="irLog" aria-live="polite"></ol>
 </div>
@@ -765,7 +765,9 @@ function paintIr(){
  $("irWork").textContent=st.ir.work;$("irWaste").textContent=st.ir.waste;$("irWait").textContent=st.ir.lastWait==null?"–":st.ir.lastWait==0?"instant":st.ir.lastWait+" ticks";
  $("irLog").innerHTML=st.ir.log.map(([t,c])=>`<li class="${c}">${esc(t)}</li>`).join("");
 }
+let irStop=RM;$("irPause").textContent=irStop?"Resume":"Pause";$("irPause").addEventListener("click",()=>{irStop=!irStop;$("irPause").textContent=irStop?"Resume":"Pause"});
 function irTick(){
+ if(irStop)return;
  const r=st.ir;r.t++;
  if(r.mode=="poll"&&r.t%3==0){
   if(r.pending!=null){r.lastWait=r.t-r.pending;r.pending=null;irLog("Checked keyboard: key found! Dealing with it now.","k")}

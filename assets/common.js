@@ -298,7 +298,7 @@ addEventListener("DOMContentLoaded",()=>{
 let finding=0;
 const find=()=>{if(window.openSearch)return openSearch();if(finding)return;finding=1;const s=document.createElement("script");s.src="assets/search.js";s.onload=()=>openSearch();s.onerror=()=>{finding=0;s.remove()};document.head.append(s)};
 document.addEventListener("click",e=>{if(e.target.closest?.("[data-find]"))find()});
-document.addEventListener("keydown",e=>{if((e.key=="/"&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest?.("input,textarea,select,[contenteditable],.tty")||e.key.toLowerCase()=="k"&&(e.ctrlKey||e.metaKey))&&!document.querySelector("dialog[open]")){e.preventDefault();find()}});
+document.addEventListener("keydown",e=>{if(e.key.toLowerCase()=="k"&&(e.ctrlKey||e.metaKey)&&!document.querySelector("dialog[open]")){e.preventDefault();find()}});
 /* a search result for a word opens that word's card */
 const openWord=()=>{const k=/^#word-([\w-]+)$/.exec(location.hash)?.[1],b=k&&document.querySelector(`#terms button[data-g="${k}"]`);if(!b)return;b.click();const c=document.getElementById("gcard");c.tabIndex=-1;c.focus({preventScroll:true});c.scrollIntoView({block:"center"})};
 addEventListener("load",openWord);addEventListener("hashchange",openWord);
@@ -330,6 +330,7 @@ document.addEventListener("click",e=>{
   const root=boxId?document.getElementById(boxId):null,all=root?[...root.querySelectorAll("button")]:[];
   let t=(sel&&document.querySelector(sel))||(b.isConnected?b:null)||(data&&root?.querySelector("button"+data))||all[n];
   if(t?.disabled)t=[...(t.parentElement?.querySelectorAll("button")||[])].find(x=>!x.disabled)||all.find(x=>!x.disabled);
+  if(!t||t.disabled){const at=b.isConnected?b:root;t=at&&[...(at.closest("section,header")?.querySelectorAll("button:not(:disabled)")||[])].find(x=>at.compareDocumentPosition(x)&4&&x.checkVisibility())}
   t?.focus({preventScroll:true});
  },0);
 },true);
@@ -384,4 +385,29 @@ window.mountQuiz=(Q,get,file)=>{
  $("qReset")?.addEventListener("click",()=>{get().quiz={};save();mix();paint();$("quiz").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
  return paint;
 };
+}
+
+/* What a control looks like, it must also say to a screen reader. Runs after every change on the page. */
+{
+const STATE="[aria-pressed],[aria-selected],[aria-current],[aria-expanded],[aria-checked]";
+const keys=b=>Object.keys(b.dataset).filter(k=>k!="press").join();
+const speak=()=>{
+ /* chosen buttons: the chosen one says "pressed", the others of its group say "not pressed" */
+ for(const b of document.querySelectorAll("button.on"))if(!b.dataset.press&&!b.matches(STATE)){b.dataset.press=1;
+  for(const s of b.parentElement.children)if(s!=b&&s.tagName=="BUTTON"&&!s.dataset.press&&!s.matches(STATE+",.primary")&&(keys(b)?keys(s)==keys(b):s.id.slice(0,2)==b.id.slice(0,2)&&!/reset|clear/i.test(s.id)))s.dataset.press=1}
+ for(const b of document.querySelectorAll("button[data-press]")){const v=String(b.classList.contains("on"));if(b.getAttribute("aria-pressed")!=v)b.setAttribute("aria-pressed",v)}
+ /* sliders: say "10 TB", as the label shows, not the slider's own number. Or give the slider a data-unit. */
+ for(const r of document.querySelectorAll("input[type=range]")){const l=r.labels?.[0];let v="";
+  if(r.dataset.unit)v=r.value+r.dataset.unit;else if(l){const s=[...l.querySelectorAll("[id]")].find(e=>e!=r&&e.textContent.trim());for(let n=s;n&&n!=r;n=n.nextSibling)v+=n.textContent}
+  v=v.replace(/\s+/g," ").trim();if(v&&r.getAttribute("aria-valuetext")!=v)r.setAttribute("aria-valuetext",v)}
+ /* a box with a label needs a role, or the label is ignored */
+ for(const e of document.querySelectorAll("div[aria-label]:not([role]),pre[aria-label]:not([role]),p[aria-label]:not([role])"))e.setAttribute("role","group");
+ /* small question cards outside the quiz: tie the answers to their question */
+ for(const q of document.querySelectorAll(".q:not([role])")){const h=q.querySelector("h3");if(!h)continue;h.id||="qh"+Math.random().toString(36).slice(2,8);q.setAttribute("role","group");q.setAttribute("aria-labelledby",h.id)}
+};
+let asked=0;const ask=()=>{if(!asked)asked=requestAnimationFrame(()=>{asked=0;speak()})};
+addEventListener("load",ask);document.addEventListener("input",ask);
+new MutationObserver(ask).observe(document,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:["class"]});
+/* keep the section link that has focus in view inside its sideways-scrolling bar */
+document.addEventListener("focusin",e=>{if(e.target.closest?.("nav.jump"))e.target.scrollIntoView({block:"nearest",inline:"nearest"})});
 }

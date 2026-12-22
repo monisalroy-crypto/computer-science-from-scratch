@@ -329,7 +329,7 @@ const G=[["Keyboard","inp"],["Monitor","out"],["CPU chip","cpu"],["Microphone","
 const BK=["inp","cpu","ram","sto","out"];
 const BN={inp:"Input",cpu:"Processing",ram:"Memory",sto:"Storage",out:"Output"};
 function paintSort(){
- $("tray").innerHTML=G.map(([g],i)=>st.sorted[i]?"":`<button class="item${sel===i?" sel":""}" data-i="${i}">${g}</button>`).join("");
+ $("tray").innerHTML=G.map(([g],i)=>st.sorted[i]?"":`<button aria-pressed="${sel===i}" class="item${sel===i?" sel":""}" data-i="${i}">${g}</button>`).join("");
  $("buckets").innerHTML=BK.map(b=>`<button class="bucket" data-b="${b}"><b>${BN[b]}</b><span class="got">${G.map(([g],i)=>st.sorted[i]==b?`<span>${g}</span>`:"").join("")}</span></button>`).join("");
  const done=Object.keys(st.sorted).length;
  if(done==G.length)$("sortMsg").textContent="All sorted. Nice work.";

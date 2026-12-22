@@ -14,7 +14,7 @@
 .crack{font:700 clamp(26px,5vw,40px) Gabarito,Figtree,sans-serif}
 .stage .crack{color:#fff}
 .hash{font:14px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;background:#0b0c10;color:#9be38f;border-radius:10px;padding:10px;min-height:3.4em}
-.hash b{color:#ff9e7a;font-weight:400}
+.hash b{color:#ff9e7a;font-weight:400;text-decoration:underline 2px;text-underline-offset:3px}
 .mail{background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:16px;font-size:15px}
 .mail .flag{cursor:pointer;border-bottom:2px dashed var(--soft);padding:1px 2px;border-radius:4px}
 .mail .flag.found{background:var(--hi);color:#0b0d14;border-bottom-color:transparent}
@@ -180,7 +180,7 @@
 <div class="panel">
 <label for="hIn" class="muted">Text to hash</label>
 <input id="hIn" value="hello" style="width:100%" spellcheck="false">
-<p class="muted" style="margin-top:10px">SHA-256 hash (64 hexadecimal characters = 256 bits). Characters that changed since your last edit are in orange.</p>
+<p class="muted" style="margin-top:10px">SHA-256 hash (64 hexadecimal characters = 256 bits). Characters that changed since your last edit are orange and underlined.</p>
 <div class="hash" id="hOut" aria-live="polite"></div>
 </div>
 </div>
@@ -596,7 +596,7 @@ $("ddLayers").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)ret
 
 /* log hunt */
 const LG=[["01:00 backup ok     size=380 GB",0],["02:57 login FAILED  user=admin   from=185.220.x.x  (x40 in 2 min)",1,"40 failed admin logins in two minutes from an unknown address at night: someone guessing passwords."],["02:59 login ok      user=admin   from=185.220.x.x",1,"Straight after the failures, a success from the same address. The guess worked: the account is now in an attacker's hands."],["03:05 user created  user=support2 role=admin by=admin",1,"A brand-new admin account at 3am is a classic way to keep access (persistence)."],["03:20 antivirus scan finished, 0 threats",0],["03:40 upload 4.2 GB to unknown-host.example by=support2",1,"A huge upload to an unknown server in the middle of the night: data being stolen (exfiltration)."],["08:02 login ok      user=maria   from=office",0],["08:15 file read     user=maria   file=sales.xlsx",0],["09:30 print job     user=tom     pages=4",0],["10:11 password changed user=tom (by tom)",0]];
-function lg(show){P.lg=P.lg||[];$("lgList").innerHTML=LG.map(([l,b],i)=>{const s=P.lg.includes(i);let c=s?"sel":"";if(show){c=s&&b?"hit":s&&!b?"sel":!s&&b?"miss":""}return `<button data-i="${i}" class="${c}" aria-pressed="${s}">${esc(l)}</button>`}).join("")}
+function lg(show){P.lg=P.lg||[];$("lgList").innerHTML=LG.map(([l,b],i)=>{const s=P.lg.includes(i);let c=s?"sel":"";if(show){c=s&&b?"hit":s&&!b?"sel":!s&&b?"miss":""}return `<button data-i="${i}" class="${c}" aria-pressed="${s}">${c=="hit"?"<b>Found:</b> ":c=="miss"?"<b>Missed:</b> ":show&&s?"<b>Harmless:</b> ":""}${esc(l)}</button>`}).join("")}
 $("lgList").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;P.lg=P.lg.includes(i)?P.lg.filter(x=>x!=i):[...P.lg,i];lg(false);$("lgMsg").textContent=""});
 $("lgCheck").addEventListener("click",()=>{lg(true);const bad=LG.map((x,i)=>x[1]?i:-1).filter(i=>i>=0);const hit=bad.filter(i=>P.lg.includes(i)).length,wrong=P.lg.filter(i=>!LG[i][1]).length;
  $("lgMsg").innerHTML=`You found <b>${hit} of ${bad.length}</b>${wrong?`, plus ${wrong} normal line${wrong>1?"s":""} (fine: analysts check lots of false alarms)`:""}.<br>`+bad.map(i=>`<b>${LG[i][0].slice(0,5)}:</b> ${LG[i][2]}`).join("<br>")});

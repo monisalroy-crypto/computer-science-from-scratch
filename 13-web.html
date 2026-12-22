@@ -210,6 +210,7 @@ btn.addEventListener(<span class="s">"click"</span>, () =&gt; {
 <h3>Contrast checker</h3>
 <div class="row"><label class="muted" for="cFg">Text</label><input type="color" id="cFg" value="#9aa0b0"><label class="muted" for="cBg">Background</label><input type="color" id="cBg" value="#ffffff"></div>
 <div class="swatch" id="cSw" style="margin-top:10px">The quick brown fox jumps over the lazy dog.</div>
+<p class="muted" style="margin:8px 0 0">The sample says: The quick brown fox jumps over the lazy dog.</p>
 <div class="big"><div><b id="cRatio"></b><span>contrast ratio</span></div><div><b id="cPass"></b><span>WCAG level AA, normal text</span></div></div>
 </div>
 </div>
@@ -313,7 +314,7 @@ const EX={
  "Card":['<div class="card">\n  <h2>Lemon cake</h2>\n  <p>Fresh today. Only <b>$3</b>.</p>\n  <button>Add to cart</button>\n</div>','.card { border: 2px solid #ccc; border-radius: 12px; padding: 16px; max-width: 260px; font-family: sans-serif; }\nh2 { margin-top: 0; }\nbutton { background: #0b7a3e; color: white; border: none; padding: 10px; border-radius: 8px; }'],
  "Blank":['<h1>Hello!</h1>\n<p>Edit me.</p>','body { font-family: sans-serif; }']};
 /* What you type is drawn in a sealed frame: no scripts, no forms, no loading from other sites */
-const fr=document.createElement("iframe");fr.setAttribute("sandbox","");fr.title="Preview of your page";$("ePrev").append(fr);
+const fr=document.createElement("iframe");fr.setAttribute("sandbox","");fr.title="Preview of your page";$("ePrev").append(fr);addEventListener("blur",()=>setTimeout(()=>{fr.style.outline=document.activeElement==fr?"3px solid var(--blue)":""}));addEventListener("focus",()=>{fr.style.outline=""});
 function walk(n,d){let s="";for(const c of n.children){s+="  ".repeat(d)+`<span class="tg">${c.tagName.toLowerCase()}</span>`+(c.children.length?"":(c.textContent.trim()?` "${esc(c.textContent.trim().slice(0,30))}"`:""))+"\n"+walk(c,d+1)}return s}
 function render(){const h=$("eHtml").value.slice(0,4000),c=$("eCss").value.slice(0,4000);P.eh=h;P.ec=c;
  const doc=new DOMParser().parseFromString(h,"text/html");

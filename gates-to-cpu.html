@@ -376,7 +376,7 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 <h3>One addition, four views</h3>
 <p class="muted">Real output from GCC 13.3 on x86-64, without optimization.</p>
 <div class="row"><button class="primary" id="pnNext">Next view</button><button id="pnReset">Start over</button></div>
-<div class="panels" id="panels"></div>
+<div class="panels" id="panels"></div><p class="vh" id="pnS" role="status"></p>
 <p class="muted" style="margin-top:10px">In Python, <code>x = a + b</code> inside a function becomes bytecode including <code>BINARY_OP +</code>. Running that takes many machine instructions, one of which is a hardware add. That's why interpreted code is usually slower.</p>
 </div>
 </div>
@@ -559,7 +559,7 @@ function alu(a,b){
 }
 function paintAlu(){
  const a=st.alA,b=st.alB,op=st.c1*2+st.c0,R=alu(a,b);$("alA").value=a;$("alB").value=b;
- $("c1").textContent=st.c1;$("c0").textContent=st.c0;$("c1").classList.toggle("on",!!st.c1);$("c0").classList.toggle("on",!!st.c0);
+ $("c1").textContent=st.c1;$("c1").setAttribute("aria-label","Control bit, first: "+st.c1);$("c0").textContent=st.c0;$("c0").setAttribute("aria-label","Control bit, second: "+st.c0);$("c1").classList.toggle("on",!!st.c1);$("c0").classList.toggle("on",!!st.c0);
  $("opName").textContent=`${st.c1}${st.c0} = ${OPS[op]}`;
  $("alu").innerHTML=OPS.map((o,i)=>`<div class="${i==op?"pick":""}"><small>${o}</small><b>${bin(R.r[i],4)}</b><small>${i==op?"← let out":"computed too"}</small></div>`).join("");
  const res=R.r[op],act=[res==0?1:0,res>>3&1,R.C[op],R.V[op]];
@@ -593,7 +593,7 @@ $("fD").addEventListener("click",()=>{st.D^=1;paintFF(`D is now ${st.D}, but Q s
 $("fTick").addEventListener("click",()=>{st.FQ=st.D;st.wave.push({d:st.D,q:st.FQ});if(st.wave.length>10)st.wave.shift();paintFF(`Tick! Q copied D and now holds ${st.FQ}.`)});
 function paintGrid(){
  const a=st.addr,r=a>>2,c=a&3;
- $("addrBits").innerHTML=[3,2,1,0].map(i=>`<button class="tog${a>>i&1?" on":""}" data-i="${i}" style="min-width:56px">${a>>i&1}</button>`).join("")+`<span>address ${bin(a,4)} = ${a}: row ${bin(r,2)}, column ${bin(c,2)}</span>`;
+ $("addrBits").innerHTML=[3,2,1,0].map(i=>`<button class="tog${a>>i&1?" on":""}" data-i="${i}" aria-label="Address bit worth ${2**i}: ${a>>i&1}" style="min-width:56px">${a>>i&1}</button>`).join("")+`<span>address ${bin(a,4)} = ${a}: row ${bin(r,2)}, column ${bin(c,2)}</span>`;
  document.querySelectorAll("#addrBits button").forEach(b=>b.addEventListener("click",()=>{st.addr^=1<<+b.dataset.i;paintGrid()}));
  let s=`<span></span>`+[0,1,2,3].map(j=>`<span class="${j==c?"on":""}">${bin(j,2)}</span>`).join("");
  for(let i=0;i<4;i++)s+=`<span class="${i==r?"on":""}">row ${bin(i,2)}</span>`+[0,1,2,3].map(j=>`<i class="${i==r&&j==c?"x":i==r?"r":""}"></i>`).join("");
@@ -663,7 +663,7 @@ function paintLat(){
 const PN=[["Rung 12 · C source","return a + b;","What the programmer writes."],["Rung 11 · assembly","add %edx,%eax","The compiler picks an instruction: add two registers."],["Rung 11 · bytes (hex)","01 d0","The assembler encodes it as two bytes in the program file."],["Rungs 1 and 9 · bits","00000001 11010000","What sits in memory and what the CPU's decoder reads, as high and low voltages."]];
 function paintPanels(){
  $("panels").innerHTML=PN.map((p,i)=>`<div class="${i<=st.pn?"show":""}${i==st.pn?" now":""}"><small>${p[0]}</small><b>${p[1]}</b><p>${p[2]}</p></div>`).join("");
- $("pnNext").disabled=st.pn>=3;
+ $("pnNext").disabled=st.pn>=3;$("pnS").textContent=`View ${st.pn+1} of ${PN.length}. ${PN[st.pn].join(". ")}`;
 }
 $("pnNext").addEventListener("click",()=>{if(st.pn<3)st.pn++;paintPanels()});$("pnReset").addEventListener("click",()=>{st.pn=0;paintPanels()});
 /* ---------- traces ---------- */

@@ -415,7 +415,7 @@ function paintCirc(){
   s+=`<text x="134" y="12" font-size="14" font-weight="700" fill="currentColor">A</text><text x="134" y="100" font-size="14" font-weight="700" fill="currentColor">B</text>`;
  }
  s+=`<circle cx="320" cy="90" r="18" fill="${on?"#ffcc00":"none"}" stroke="currentColor" stroke-width="4"/><text x="290" y="94" text-anchor="end" font-size="12" fill="currentColor">lamp ${on?"ON":"off"}</text>`;
- $("circ").innerHTML=s;
+ $("circ").innerHTML=s;$("circ").setAttribute("aria-label",`Battery, switches A and B, and a lamp that is ${on?"on":"off"}`);
  $("sA").textContent="Switch A: "+(A?"closed (1)":"open (0)");$("sB").textContent="Switch B: "+(B?"closed (1)":"open (0)");
  $("sA").classList.toggle("on",!!A);$("sB").classList.toggle("on",!!B);
  const seen=st["seen"+st.wire]||(st["seen"+st.wire]=[]);const k=A*2+B;if(!seen.includes(k))seen.push(k);

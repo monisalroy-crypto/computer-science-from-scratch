@@ -166,7 +166,7 @@ quiz:[
 <script>
 {
 const {$}=SITE,F=x=>Math.round(x).toLocaleString("en-US");
-const table=(h,r)=>`<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${r.map(q=>`<tr class="${q.bad?"no":""}">${q.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+const table=(h,r)=>`<table><thead><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${r.map(q=>`<tr class="${q.bad?"no":""}">${q.map((x,i)=>`<td>${x}${q.bad&&!i?" (false)":""}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 /* algebra */
 const BK=[[1,"Roses","garden"],[2,"Stars","science"],[3,"Herbs","garden"]],LN=[["Ana",1],["Ana",3],["Bo",2],["Cy",3],["Bo",2]],al={j:false,s:false,p:false};
 const AN=[["j","⋈ Join with loans"],["s","σ Only garden books"],["p","π Only one column"]];
@@ -189,7 +189,7 @@ $("spB").innerHTML=["Split at customer","Split at city"].map((n,i)=>`<button typ
 const uq=r=>[...new Map(r.map(q=>[q.join("|"),q])).values()];
 function split(){[...$("spB").children].forEach((b,i)=>{b.classList.toggle("on",i==sp);b.setAttribute("aria-pressed",i==sp)});const H=["order","customer","city"],A=sp?[0,2]:[0,1],B=sp?[1,2]:[1,2],k=sp?2:1,pa=uq(OR.map(r=>A.map(i=>r[i]))),pb=uq(OR.map(r=>B.map(i=>r[i]))),J=[];for(const a of pa)for(const b of pb){const va=a[A.indexOf(k)],vb=b[B.indexOf(k)];if(va==vb){const r=[];A.forEach((i,x)=>r[i]=a[x]);B.forEach((i,x)=>r[i]=b[x]);r.bad=!OR.some(o=>o.join()==r.join());J.push(r)}}
  $("spT").innerHTML=`<h4 style="margin:0 0 6px">Before</h4>${table(H,OR)}<div class="tw"><div><h4>Part 1</h4>${table(A.map(i=>H[i]),pa)}</div><div><h4>Part 2</h4>${table(B.map(i=>H[i]),pb)}</div></div><h4 style="margin:6px 0">Joined again</h4>${table(H,J)}`;const bad=J.filter(r=>r.bad).length;
- $("spM").innerHTML=bad?`<span class="no">${J.length} rows, and ${bad} of them are false</span> (in red). The city doesn't tell you the customer, so every order in Lyon is paired with every customer there.`:'<span class="ok">Exactly the old table.</span> The customer decides the city, so each order finds one matching row. And Ana\'s city is now stored only once.'}
+ $("spM").innerHTML=bad?`<span class="no">${J.length} rows, and ${bad} of them are false</span>, marked in the table. The city doesn't tell you the customer, so every order in Lyon is paired with every customer there.`:'<span class="ok">Exactly the old table.</span> The customer decides the city, so each order finds one matching row. And Ana\'s city is now stored only once.'}
 /* plans */
 const PLN=[1,3,10,30,50,100,200,300,500,1000,2500,5000,10000];
 function plan(){const n=PLN[+$("pl").value],o=n*100,C=[["Join everything, then filter",1e4+1e6+1e6+o],["Filter readers, then join",1e4+n+1e6+o],["Filter, then use the index",1e4+n+o*4]],mx=Math.max(...C.map(c=>c[1])),b=C.reduce((a,c)=>c[1]<a[1]?c:a);$("plV").textContent=F(n)+` of 10,000`;

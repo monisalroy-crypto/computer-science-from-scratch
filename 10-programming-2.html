@@ -204,9 +204,9 @@ roll = random.randint(<span class="n">1</span>, <span class="n">6</span>)   <spa
 </div>
 <div class="panel">
 <form class="form" id="vForm" novalidate>
-<label>Username<input id="vUser" autocomplete="off"><span class="err" id="vUserE"></span></label>
-<label>Age<input id="vAge" inputmode="numeric" autocomplete="off"><span class="err" id="vAgeE"></span></label>
-<label>Email<input id="vMail" autocomplete="off"><span class="err" id="vMailE"></span></label>
+<label>Username<input id="vUser" aria-describedby="vUserE" autocomplete="username"></label><span class="err" id="vUserE"></span>
+<label>Age<input id="vAge" aria-describedby="vAgeE" inputmode="numeric" autocomplete="off"></label><span class="err" id="vAgeE"></span>
+<label>Email<input id="vMail" aria-describedby="vMailE" autocomplete="email"></label><span class="err" id="vMailE"></span>
 <button class="primary" type="submit">Sign up</button>
 </form>
 <p class="msg" id="vMsg" aria-live="polite"></p>
@@ -362,7 +362,7 @@ $("eGo").addEventListener("click",()=>{const a=$("ea").value.trim(),b=$("eb").va
  $("eOut").style.color=err&&!on?"#ff7b70":"#9be38f"});
 
 /* validation */
-$("vForm").addEventListener("submit",e=>{e.preventDefault();const u=$("vUser").value.trim(),a=$("vAge").value.trim(),m=$("vMail").value.trim();let ok=true;const set=(id,msg)=>{$(id).textContent=msg;if(msg)ok=false};
+$("vForm").addEventListener("submit",e=>{e.preventDefault();const u=$("vUser").value.trim(),a=$("vAge").value.trim(),m=$("vMail").value.trim();let ok=true;const set=(id,msg)=>{$(id).textContent=msg;$(id.slice(0,-1)).setAttribute("aria-invalid",!!msg);if(msg)ok=false};
  set("vUserE",!u?"Presence check failed: please enter a username.":u.length<3||u.length>15?"Length check failed: 3 to 15 characters.":/[^A-Za-z0-9_]/.test(u)?"Format check failed: letters, numbers and _ only.":"");
  set("vAgeE",!a?"Presence check failed.":!/^\d+$/.test(a)?"Type check failed: whole numbers only.":+a<13||+a>120?"Range check failed: must be 13 to 120.":"");
  set("vMailE",!m?"Presence check failed.":!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)?"Format check failed: needs something@something.something":"");

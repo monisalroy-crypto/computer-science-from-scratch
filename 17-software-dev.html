@@ -286,7 +286,7 @@ const COLS=["To do","Doing","Done"];
 const T0=[["Design menu page",0],["Add card payments",0],["Fix price rounding",1],["Write tests for cart",0],["Set up login",2]];
 function board(){P.bd=P.bd||T0.map(t=>t.slice());$("heroBoard").innerHTML=COLS.map((c,ci)=>`<div class="colm"><h2>${c}</h2>${P.bd.map((t,i)=>t[1]==ci?`<div class="tk"><span>${esc(t[0])}</span>${ci<2?`<button data-t="${i}" aria-label="Move ${esc(t[0])} on">→</button>`:""}</div>`:"").join("")}</div>`).join("");
  const d=P.bd.filter(t=>t[1]==2).length;$("heroMsg").textContent=d==P.bd.length?"Sprint complete. Time for the demo and a review of what went well.":`${d} of ${P.bd.length} tasks done this sprint. Tap → to move a card.`}
-$("heroBoard").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;P.bd[b.dataset.t][1]++;board()});
+$("heroBoard").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;const t=P.bd[b.dataset.t];t[1]++;board();$("heroMsg").insertAdjacentHTML("afterbegin",`${esc(t[0])} moved to ${COLS[t[1]]}. `)});
 
 /* life cycle */
 const CY=[["Plan","Gather requirements"],["Design","Screens and structure"],["Build","Write the code"],["Test","Check it works"],["Release","Ship to users"],["Maintain","Fix, improve, repeat"]];

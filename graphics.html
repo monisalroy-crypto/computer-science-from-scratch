@@ -56,7 +56,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="two">
 <div>
 <p>Solid objects in games are hollow shells made of flat triangles. A set of them is called a <a class="term" href="#words" data-g="mesh">mesh</a>. Why triangles? Three points always lie on one flat surface, so a triangle can never be bent. That keeps the sums simple.</p>
-<div class="ctl"><label>Triangles: <span id="msV"></span><input type="range" id="msR" min="3" max="24" value="6"></label><label>Turn it<input type="range" id="msT" min="0" max="360" value="30"></label></div>
+<div class="ctl"><label>Triangles: <span id="msV"></span><input type="range" id="msR" min="3" max="24" value="6"></label><label>Turn it<input type="range" data-unit=" degrees" id="msT" min="0" max="360" value="30"></label></div>
 <p class="msg" id="msM" aria-live="polite" style="margin-top:14px"></p>
 </div>
 <div class="panel"><canvas id="msC" width="560" height="420" role="img" aria-label="A ball made of triangles"></canvas></div>
@@ -69,7 +69,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="two">
 <div>
 <p>How do you flatten a solid world onto glass? Divide by the distance. A corner that is 2 meters to the right and 4 meters away appears at 2 ÷ 4 = 0.5. Move it 8 meters away, and it appears at 0.25: nearer the middle, so it looks smaller. That's <a class="term" href="#words" data-g="persp">perspective</a>.</p>
-<div class="ctl"><label>Distance: <span id="psV"></span><input type="range" id="psD" min="25" max="120" value="40"></label><label>Turn it<input type="range" id="psT" min="0" max="360" value="35"></label></div>
+<div class="ctl"><label>Distance: <span id="psV"></span><input type="range" id="psD" min="25" max="120" value="40"></label><label>Turn it<input type="range" data-unit=" degrees" id="psT" min="0" max="360" value="35"></label></div>
 <label class="sw"><input type="checkbox" id="psC" checked> Divide by the distance</label>
 <p class="msg" id="psM" aria-live="polite" style="margin-top:8px"></p>
 </div>
@@ -96,7 +96,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div>
 <p>Why does one side of a ball look brighter? Because it <b>faces</b> the light. For each dot, ask how closely the surface points toward the lamp. Straight at it gives 1, and sideways gives 0. The dot product from the Linear algebra lesson gives you that number, if both arrows have length 1.</p>
 <p>A small program that works out the color of a dot is called a <a class="term" href="#words" data-g="shader">shader</a>.</p>
-<div class="ctl"><label>Move the lamp<input type="range" id="shA" min="0" max="360" value="215"></label><label>Shine<input type="range" id="shS" min="0" max="10" value="6"></label></div>
+<div class="ctl"><label>Move the lamp<input type="range" data-unit=" degrees" id="shA" min="0" max="360" value="215"></label><label>Shine<input type="range" id="shS" min="0" max="10" value="6"></label></div>
 <label class="sw"><input type="checkbox" id="shT"> Cartoon style: only 3 shades</label>
 </div>
 <div class="panel"><canvas id="shC" width="280" height="210" role="img" aria-label="A lit ball"></canvas><pre style="margin:14px 0 0">light = dot(surface, to_lamp)

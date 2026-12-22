@@ -97,13 +97,13 @@
 <span class="lv">Advanced: how it's built</span>
 <h2>Which one, and what does it cost?</h2>
 <p>V is the number of dots, and E the number of arrows.</p>
-<table><thead><tr><th>Question</th><th>Method</th><th>Work</th><th>Watch out</th></tr></thead><tbody>
+<div class="scroll"><table><thead><tr><th>Question</th><th>Method</th><th>Work</th><th>Watch out</th></tr></thead><tbody>
 <tr><td>Which order works?</td><td>Topological sort</td><td>O(V + E)</td><td>Only without circles</td></tr>
 <tr><td>Cheapest route, no negative costs</td><td>Dijkstra, with a heap</td><td>O((V + E) log V)</td><td>Can be wrong with a negative cost</td></tr>
 <tr><td>Cheapest route, negative costs allowed</td><td>Bellman-Ford</td><td>O(V × E)</td><td>Slower, but it finds negative cycles</td></tr>
 <tr><td>Cheapest route, no circles at all</td><td>Topological sort, then one pass</td><td>O(V + E)</td><td>Negative costs are fine here</td></tr>
 <tr><td>Groups with a way there and back</td><td>Tarjan or Kosaraju</td><td>O(V + E)</td><td>Deep recursion can hit a limit</td></tr>
-</tbody></table>
+</tbody></table></div>
 <h3 style="margin-top:26px">Try it in Python</h3>
 <p>The pizza, as a program. Add <code>("bake", "dough")</code> to the list to make a circle, and run it again.</p>
 <div id="gE"></div>

@@ -63,7 +63,7 @@ button.primary,button.primary:hover:not(:disabled){background:var(--fill);color:
 button.primary:hover:not(:disabled){background:color-mix(in srgb,var(--fill) 86%,#000)}
 .stage button.on,.stage button.on:hover:not(:disabled){background:var(--hi);color:#15161c;border-color:transparent}
 :is(button,a,input,select,textarea,summary,iframe,[tabindex="0"]):focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-:is(header,footer,.sitebar) :is(a,button):focus-visible{outline-color:currentColor}
+:is(header,footer,.sitebar) :is(a,button):focus-visible{outline-color:var(--ink)}
 input,select,textarea{border:1px solid var(--edge);border-radius:10px;font-family:var(--body)}
 textarea{font:15px/1.6 var(--mono)}
 input[type=range],input[type=checkbox]{accent-color:var(--fill)}
@@ -148,7 +148,7 @@ body{overflow-wrap:break-word}.msg,.pkt,.panel p,.panel b,.stage p{overflow-wrap
 /* keyboard and screen readers */
 main:focus{outline:none}
 html{scroll-padding-bottom:84px}
-.skip{position:absolute;left:12px;top:-80px;z-index:80;background:#fff;color:#15161c;font:600 16px var(--body);padding:13px 18px;border-radius:0 0 10px 10px}
+.skip{color-scheme:light;position:absolute;left:12px;top:-80px;z-index:80;background:#fff;color:#15161c;font:600 16px var(--body);padding:13px 18px;border-radius:0 0 10px 10px}
 .skip:focus{top:0;outline:3px solid var(--blue);outline-offset:-3px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .srcbox{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;max-width:760px}
@@ -182,3 +182,21 @@ html{scroll-padding-bottom:84px}
 .sres .sw{display:block;font-size:14px;color:var(--soft)}
 .sres mark{background:var(--hi);color:#15161c;border-radius:3px;padding:0 2px}
 .smore{margin-top:12px}
+
+/* focus rings that must show against what is around them (3:1 or more) */
+body #homeFab :is(a,button):focus-visible{outline-color:var(--blue)}
+.homepage header :is(.cta,.hfind):focus-visible{outline-color:#fff}
+.homepage header .strata a:focus-visible{outline-color:#15161c;outline-offset:-5px}
+/* dark boxes on a light page: one blue that shows on both */
+:is(pre,textarea,.pyln,.tty,.tty *,.log,#tForm *,#tbV *,#huC *,#quX *):focus-visible{outline-color:#4d6ff0}
+/* a section link that has focus is never left half outside the bar */
+nav.jump a{scroll-margin-inline:24px}
+nav.jump a:focus-visible{outline-offset:-3px}
+/* room for a finger on the links in the sources box */
+.srcbox li a{display:inline-block;padding:3px 0}
+/* bar labels grow with wider letter spacing instead of being cut off */
+.track{height:auto;min-height:36px;display:flex;align-items:center;padding:4px 10px}
+.track .fill{position:absolute;left:0;top:0;bottom:0;height:auto}
+.track em{position:relative;left:0;top:0;transform:none}
+/* Windows high contrast mode drops background colors, so chosen buttons need their own sign */
+@media(forced-colors:active){button.on,button[aria-pressed=true]{forced-color-adjust:none;background:Highlight;color:HighlightText}}

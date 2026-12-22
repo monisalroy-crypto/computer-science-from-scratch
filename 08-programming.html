@@ -138,7 +138,7 @@ input[type=range]{width:100%;min-height:44px;padding:0;border:0;accent-color:var
 <div>
 <p>An <a class="term" href="#words" data-g="if">if statement</a> lets a program choose. It checks a <a class="term" href="#words" data-g="cond">condition</a>, which is a question with a true or false answer. Drag the slider and watch which line of code runs.</p>
 <label for="tempIn" class="muted">Temperature outside</label>
-<input type="range" id="tempIn" min="-10" max="40" value="18">
+<input type="range" data-unit=" °C" id="tempIn" min="-10" max="40" value="18">
 <div class="temp" id="tempShow"></div>
 <div class="wear" id="wear"></div>
 <p class="muted">Comparison signs: <code>&lt;</code> less than, <code>&gt;</code> greater than, <code>&lt;=</code> less than or equal, <code>==</code> is equal to (two signs, because one <code>=</code> already means "put into the box"), <code>!=</code> is not equal.</p>
@@ -301,7 +301,7 @@ let hk=0;
 function hero(){const s=HS[hk];$("heroCode").innerHTML=line(HC,hk);$("heroVars").innerHTML=box(s[0],s[1]);$("heroOut").textContent=s[2]?"> "+s[2]:"> ";hk=(hk+1)%HS.length}
 hero();
 {const b=document.createElement("button");b.type="button";b.style.marginTop="12px";let t=null;
-const go=on=>{clearInterval(t);t=on?setInterval(hero,1600):null;b.textContent=on?"Pause":"Play"};
+const go=on=>{clearInterval(t);t=on?setInterval(hero,1600):null;b.textContent=on?"Pause":"Play";$("heroOut").setAttribute("aria-live",on?"off":"polite")};
 b.addEventListener("click",()=>go(!t));document.querySelector("header .stage").append(b);go(!RM)}
 
 /* languages */
