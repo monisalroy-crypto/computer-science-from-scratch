@@ -213,7 +213,7 @@ nav.jump .scroll{overflow-x:auto}
 <p>The operating system is the manager that sits between your apps and the <a class="term" href="#words" data-g="hardware">hardware</a>. Windows, macOS, Android and iOS are all operating systems.</p>
 <div class="lvs"><a href="#kernel">Beginner</a><a href="#cpu">Intermediate</a><a href="#deeper">Advanced</a></div>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#kernel">Kernel</a><a href="#layers">Layers</a><a href="#jobs-sec">Six jobs</a><a href="#cpu">Taking turns</a><a href="#memory">Memory</a><a href="#files-sec">Files</a><a href="#boot">Start-up</a><a href="#cli">Command line</a><a href="#accounts">Accounts</a><a href="#install">Installs and updates</a><a href="#interrupts">Interrupts</a><a href="#power">Battery</a><a href="#network">Getting online</a><a href="#vm">Virtual machines</a><a href="#concurrency">Two things at once</a><a href="#oses-sec">Windows, macOS…</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#kernel">Kernel</a><a href="#layers">Layers</a><a href="#jobs-sec">Six jobs</a><a href="#cpu">Taking turns</a><a href="#turns">Who goes next?</a><a href="#memory">Memory</a><a href="#files-sec">Files</a><a href="#boot">Start-up</a><a href="#cli">Command line</a><a href="#accounts">Accounts</a><a href="#install">Installs and updates</a><a href="#interrupts">Interrupts</a><a href="#power">Battery</a><a href="#network">Getting online</a><a href="#vm">Virtual machines</a><a href="#concurrency">Two things at once</a><a href="#oses-sec">Windows, macOS…</a><a href="#deeper">Going deeper</a><a href="#quiz-sec">Quiz</a></div></nav>
 <main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
@@ -288,6 +288,18 @@ nav.jump .scroll{overflow-x:auto}
 <div class="timeline" id="tl"></div>
 <div class="row"><button id="speed">Slow motion: on</button><button id="pause">Pause</button></div>
 </div>
+</div></section>
+<section class="band" id="turns"><div class="in">
+<h2>Who goes next? Four ways to decide</h2>
+<div class="two">
+<div>
+<p>The part of the system that picks the next task is called the <b>scheduler</b>. You know its problem from the copy shop: Ann needs 8 minutes, Ben needs 1, and Cleo needs 2. All three come in at the same time, Ann just ahead of the others. There's one copier.</p>
+<div class="row" id="scB" role="group" aria-label="Ways to decide"></div>
+<p class="msg" id="scM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="scS" viewBox="0 0 340 190" role="img" style="width:100%;height:auto;display:block"></svg></div>
+</div>
+<p style="margin-top:16px">No method wins at everything. If you only watch the average, short jobs should go first. If people sit in front of the screen, everybody should get a turn soon. Real systems mix the methods. They give each task a priority, take turns, and slowly raise the priority of tasks that have waited too long, so that nobody <b>starves</b>.</p>
 </div></section>
 
 <section class="band pale" id="memory"><div class="in two">
@@ -481,7 +493,8 @@ nav.jump .scroll{overflow-x:auto}
 <div id="quiz"></div>
 <div class="panel"><div id="score">0 of 16</div><p class="muted" id="scoreMsg" style="margin:0 0 10px">Answer every question to see how you did.</p><button id="qReset">Try again</button></div>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
-<p>Facts last checked: <b>December 2026</b>. This lesson teaches common textbook ideas, so it has no single source to list.</p>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>First come, shortest first and round robin, and what each is good at.<span><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf">Scheduling: Introduction</a>, Operating Systems: Three Easy Pieces.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>
@@ -876,6 +889,7 @@ $("kYes").addEventListener("click",()=>{st.kern=true;paintK()});
 
 /* ---------- quiz ---------- */
 const Q=[
+["Ann's job takes 8 minutes, and Ben's takes 1. Which method keeps Ben waiting when Ann came first?",["Shortest job first","First come, first served","Taking turns","None of them"],1,"The long job blocks the short one behind it."],
 ["What is the kernel?",["The screen's backlight","The core of the operating system, the only part that controls the hardware directly","A type of app you download","The case around the computer"],1,"The kernel is the hidden core. Apps and the rest of the OS ask it to use the hardware."],
 ["How does an app ask the kernel to do something, like save a file?",["It makes a system call","It restarts the device","It talks to the hardware directly","It sends an email"],0,"A system call is the app's request to the kernel, like passing an order slip into the kitchen."],
 ["An app crashes. What usually happens?",["The whole device stops","Only that app closes, and the kernel keeps everything else running","All your files are deleted","The kernel is uninstalled"],1,"Apps run fenced in (user mode), so a crash stays inside the app. Only a kernel crash stops the whole device."],
@@ -918,6 +932,17 @@ $("xcNext").addEventListener("click",()=>{k++;draw()});$("xcReset").addEventList
 })();
 </script>
 
+<script>
+{
+/* one copier, three customers: [name, minutes] */
+const $=i=>document.getElementById(i),J=[["Ann",8,"var(--fill)","#fff"],["Ben",1,"var(--hi)","#15161c"],["Cleo",2,"var(--good)","var(--bg)"]];
+const W=[["First come, first served",()=>[[0,8],[1,1],[2,2]],"Fair in the order of arrival, and very simple. But Ben waits 8 minutes for a job of 1 minute."],["Shortest job first",()=>[[1,1],[2,2],[0,8]],"The best average there is when all come at once. But the system has to know or guess how long each job takes. And if short jobs keep coming, Ann never gets her turn."],["Taking turns (round robin)",()=>{const l=J.map(j=>j[1]),o=[];while(l.some(x=>x))l.forEach((x,i)=>{if(x){o.push([i,1]);l[i]--}});return o},"Everybody gets a minute, again and again. All of them get started quickly. That's what your phone needs, so that no app seems frozen. In a real system, each switch costs a little time."],["By importance (priority)",()=>[[2,2],[0,8],[1,1]],"Cleo's copies are for the emergency room, so Cleo goes first. Then Ann, then Ben. The important one is happy, and Ben waits longest."]];
+const go=n=>{[...$("scB").children].forEach((b,k)=>{b.classList.toggle("on",k==n);b.setAttribute("aria-pressed",k==n)});const o=W[n][1](),end=[0,0,0],st=[];let t=0,h="";const X=v=>10+v*29;for(const [i,m] of o){if(st[i]==null)st[i]=t;h+=`<rect x="${X(t)}" y="16" width="${m*29-2}" height="46" fill="${J[i][2]}"/><text x="${X(t)+m*14.5-1}" y="45" font-size="16" font-weight="700" text-anchor="middle" fill="${J[i][3]}">${J[i][0][0]}</text>`;t+=m;end[i]=t}
+h+=[0,2,4,6,8,10].map(v=>`<text x="${X(v)}" y="82" font-size="14" text-anchor="${v?"middle":"start"}" fill="currentColor">${v}</text>`).join("")+J.map((j,i)=>`<text x="10" y="${116+i*26}" font-size="15" font-weight="700" fill="currentColor">${j[0]}: starts at ${st[i]}, done at ${end[i]}</text>`).join("");
+$("scS").innerHTML=h;const av=a=>((a[0]+a[1]+a[2])/3).toFixed(1).replace(".0","");$("scS").setAttribute("aria-label",J.map((j,i)=>`${j[0]} starts at minute ${st[i]} and is done at minute ${end[i]}`).join(". "));$("scM").innerHTML=`On average, they <b>start after ${av(st)}</b> minutes and are <b>done after ${av(end)}</b>. ${W[n][2]}`};
+$("scB").innerHTML=W.map((w,i)=>`<button type="button" data-i="${i}">${w[0]}</button>`).join("");$("scB").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(+b.dataset.i)});go(0);
+}
+</script>
 <script src="assets/home.js"></script>
 </body>
 </html>

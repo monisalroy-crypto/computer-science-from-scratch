@@ -29,7 +29,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>Will the storm hit the coast? How does this protein fold? Would the new engine survive ten years? For some questions, a single computer would need centuries.</p>
 <p>So you let thousands of them work on the <b>same</b> question. That sounds simple. The hard part is that they have to talk to each other all the time.</p>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What is it?</a><a href="#top">The fastest</a><a href="#cut">Cut it up</a><a href="#scale">More isn't always faster</a><a href="#gpu">Processor or graphics chip?</a><a href="#queue">Wait your turn</a><a href="#fail">Something's always broken</a><a href="#power">Power and heat</a><a href="#you">And you?</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What is it?</a><a href="#top">The fastest</a><a href="#cut">Cut it up</a><a href="#tree">Add up like a tournament</a><a href="#scale">More isn't always faster</a><a href="#gpu">Processor or graphics chip?</a><a href="#queue">Wait your turn</a><a href="#fail">Something's always broken</a><a href="#power">Power and heat</a><a href="#you">And you?</a><a href="#quiz-sec">Quiz</a></div></nav>
 <main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
@@ -76,7 +76,22 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 </div></section>
 
-<section class="band" id="scale"><div class="in">
+<section class="band" id="tree"><div class="in">
+<h2>Add up like a tournament</h2>
+<div class="two">
+<div>
+<p>Each of eight nodes has a number, and you want the total. If one node collects them all, it has to add seven times, one after another. The others watch.</p>
+<p>A tournament is quicker. Pairs add at the same time, then the winners meet, and so on. This is called a <a class="term" href="#words" data-g="reduce">reduction</a>.</p>
+<div id="trS"></div>
+</div>
+<div class="panel"><svg id="trD" viewBox="0 0 340 220" role="img"></svg></div>
+</div>
+<div class="ctl" style="max-width:640px"><label>Nodes: <span id="trV"></span><input type="range" id="trR" min="1" max="14"></label></div>
+<p class="msg" id="trM" aria-live="polite" style="margin-top:14px"></p>
+<p>Two numbers describe such a plan. The <b>work</b> is how many additions there are in all. The <b>span</b> is how many must happen one after another. More helpers can shorten the time down to the span, and no further.</p>
+</div></section>
+
+<section class="band pale" id="scale"><div class="in">
 <h2>When more helpers don't help</h2>
 <div class="two">
 <div>
@@ -89,7 +104,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 </div></section>
 
-<section class="band pale" id="gpu"><div class="in">
+<section class="band" id="gpu"><div class="in">
 <h2>A few experts, or thousands of apprentices</h2>
 <div class="two">
 <div>
@@ -100,7 +115,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 </div></section>
 
-<section class="band" id="queue"><div class="in">
+<section class="band pale" id="queue"><div class="in">
 <h2>Nobody sits in front of it</h2>
 <div class="two">
 <div>
@@ -119,7 +134,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 </div></section>
 
-<section class="band pale" id="fail"><div class="in">
+<section class="band" id="fail"><div class="in">
 <span class="lv">Advanced: how it's built</span>
 <h2>With 10,000 nodes, something breaks every day</h2>
 <div class="two">
@@ -132,7 +147,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 </div></section>
 
-<section class="band" id="power"><div class="in">
+<section class="band pale" id="power"><div class="in">
 <h2>As much electricity as a town</h2>
 <div class="two">
 <div>
@@ -144,7 +159,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 </div></section>
 
-<section class="band pale" id="you"><div class="in">
+<section class="band" id="you"><div class="in">
 <h2>You can use the same ideas</h2>
 <div class="cards">
 <div class="card"><h3>At home</h3><p>Your laptop has several cores and a graphics chip. The same rules apply, only smaller.</p></div>
@@ -155,7 +170,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div></section>
 
 
-<section class="band" id="quiz-sec"><div class="in">
+<section class="band pale" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
@@ -179,7 +194,8 @@ gl:[
 ["sched","Scheduler","Decides which job runs when, and where.","The head waiter who gives out the tables.","Slurm"],
 ["check","Checkpoint","A saved state that you can continue from after a breakdown.","Saving in a game.","Every hour"],
 ["strong","Strong scaling","The same task on more nodes, to finish sooner.","More people for the same pile of dishes.","From 10 hours to 2"],
-["weak","Weak scaling","A bigger task on more nodes, in the same time.","More people for a bigger party.","A finer weather map"]
+["weak","Weak scaling","A bigger task on more nodes, in the same time.","More people for a bigger party.","A finer weather map"],
+["reduce","Reduction","Many values become one, in rounds that run at the same time.","A tennis tournament: 8 players, 3 rounds, 1 winner.","Total, largest, smallest"]
 ],
 quiz:[
 ["What makes many computers into a supercomputer?",["A giant screen","The very fast network, and one shared task","A golden case","A single huge processor"],1,"They have to talk to each other all the time."],
@@ -189,7 +205,8 @@ quiz:[
 ["What suits a graphics chip?",["Many decisions, one after the other","The same calculation on millions of numbers","Reading a small file","Waiting for a person"],1,"All of them do the same thing at once."],
 ["What does the scheduler do?",["It writes the program","It shares out the machine among the jobs","It cools the hall","It repairs nodes"],1,"Small jobs often slip into a gap."],
 ["Why does a long program save its state?",["For the tax office","A node will certainly break down at some point","It gets faster","It's prettier"],1,"Then only the last bit is lost."],
-["A machine is the fastest on the list. What does that tell you?",["It's the best for every task","It's the fastest at one particular test","It's the most economical","It's the newest"],1,"Real work often looks quite different."]
+["A machine is the fastest on the list. What does that tell you?",["It's the best for every task","It's the fastest at one particular test","It's the most economical","It's the newest"],1,"Real work often looks quite different."],
+["1,024 nodes add up their numbers like a tournament. How many rounds does it take?",["1,023","512","10","1"],2,"Each round halves the number: 1,024, 512, 256 and so on, ten times."]
 ]};
 </script>
 <script src="assets/site.js"></script>
@@ -211,7 +228,9 @@ const QU=[["#!/bin/bash","An ordinary shell script. The lines with #SBATCH are m
 function bf(){const c=+$("bfR").value,ok=c<=3,st=ok?0:7,X=h=>40+h*22,R=(h,y,w,n,t,f,k)=>`<rect x="${X(h)}" y="${10+y*34}" width="${w*22-2}" height="${n*34-3}" rx="4" fill="${f}" stroke="currentColor"/><text x="${X(h)+w*11}" y="${10+y*34+n*17+4}" font-size="16" text-anchor="middle" style="fill:${k}">${t}</text>`;$("bfV").textContent=c+(c>1?" hours":" hour");$("bfD").innerHTML=R(0,0,3,2,"B","var(--blue)","var(--card)")+R(3,0,4,4,"A","var(--g)","currentColor")+R(st,2,c,2,"C",...HI)+[0,3,7,10].map(h=>`<text x="${X(h)}" y="166" font-size="14" text-anchor="middle">${h}</text>`).join("")+'<text x="190" y="185" font-size="14" text-anchor="middle">hours from now, on 4 nodes</text>';$("bfD").setAttribute("aria-label",ok?"C fits into the gap":"C has to wait until A is finished");$("bfM").innerHTML=ok?'<span class="ok">Yes.</span> C fits into the gap, and A still starts at the same time. That\'s called backfilling. So short jobs are often started sooner.':'<span class="no">No.</span> C would still be running when A wants to start. So it has to wait until A is finished.'}$("bfR").addEventListener("input",bf);
 const FN=[1,100,1000,10000,50000],FB=[5,15,30,60,120,240,480,1440],hrs=h=>h<1.5?Math.round(h*60)+" minutes":h<48?h.toFixed(h<10?1:0)+" hours":h<8766*2?Math.round(h/24).toLocaleString("en-US")+" days":(h/8766).toFixed(0)+" years";function fail(){const n=FN[+$("faA").value],m=FB[+$("faB").value]/60,M=87660/n,C=5/60,a=C/m,b=m/2/M,t=a+b,best=FB.map(x=>[C/(x/60)+x/120/M,x]).sort((p,q)=>p[0]-q[0])[0][1],l=x=>x<60?x+" minutes":x==60?"hour":x/60+" hours",w=v=>Math.min(320,v*320);$("faAV").textContent=n.toLocaleString("en-US");$("faBV").textContent=l(m*60);$("faD").innerHTML=`<text x="10" y="24" font-size="15">Lost by saving: ${(a*100).toFixed(1)}%</text><rect x="10" y="32" width="${w(a)}" height="26" fill="var(--blue)"/><text x="10" y="92" font-size="15">Lost by breakdowns: ${b*100<.1?"under 0.1":b>1?"everything":(b*100).toFixed(1)}${b>1?"":"%"}</text><rect x="10" y="100" width="${w(b)}" height="26" fill="var(--bad)"/><path d="M10 140H330" stroke="currentColor" stroke-width="2"/><text x="330" y="160" font-size="14" text-anchor="end">all of the time</text>`;$("faD").setAttribute("aria-label",`${Math.round(t*100)}% lost`);$("faM").innerHTML=`On average, a node breaks down every <b>${hrs(M)}</b>. Saving takes 5 minutes here. `+(m*60==best?'<span class="ok">This is the best of these choices.</span>':m*60<best?"You could save less often.":"You should save more often.")}["faA","faB"].forEach(i=>$(i).addEventListener("input",fail));
 function po(){const p=+$("poA").value,c=+$("poB").value,y=p*1000*8766*c/100;$("poAV").textContent=p+" megawatt"+(p>1?"s":"");$("poBV").textContent="$0."+String(c).padStart(2,"0");$("poM").innerHTML=`About <b>$${y>=1e6?(y/1e6).toFixed(1)+" million":Math.round(y/1000)+",000"} a year</b>, as much electricity as about ${(Math.round(p*1000*8766/10800/100)*100).toLocaleString("en-US")} homes use (at 10,800 kilowatt-hours a year each, the US average).${p>=42?" That's the size of LineShine.":""}`}["poA","poB"].forEach(i=>$(i).addEventListener("input",po));
-SITE.boot(()=>{$("flR").value=1;fl();$("cuR").value=2;cu();$("scR").value=5;sc();qu(2);$("bfR").value=2;bf();$("faA").value=3;$("faB").value=5;fail();$("poA").value=30;$("poB").value=10;po()});
+const TV=[[3,1,4,1,5,9,2,6],[4,5,14,8],[9,22],[31]];stepper("trS",["Eight nodes, eight numbers. Nobody has added anything yet.","Round 1: four pairs add at the same moment. Four numbers are left.","Round 2: two pairs. Two numbers are left.","Round 3: the last pair. The total is 31. Three rounds, although there were seven additions."].map(t=>({t})),(_,s)=>{let h="";TV.forEach((r,k)=>{const y=14+k*54,X=i=>170+(i-(r.length-1)/2)*(320/r.length);r.forEach((v,i)=>{if(k<=s){if(k){const p=TV[k-1].length,q=j=>170+(j-(p-1)/2)*(320/p);h=`<path d="M${q(2*i)} ${y-22}L${X(i)} ${y}L${q(2*i+1)} ${y-22}" fill="none" stroke="currentColor" stroke-width="2"/>`+h}h+=`<rect x="${X(i)-17}" y="${y}" width="34" height="32" rx="8" fill="${k==s?"var(--hi)":"var(--card)"}" stroke="currentColor" stroke-width="2"/><text x="${X(i)}" y="${y+22}" font-size="16" text-anchor="middle"${k==s?' style="fill:#15161c"':""}>${v}</text>`}})});$("trD").innerHTML=h;$("trD").setAttribute("aria-label",`After round ${s}: ${TV[s].join(", ")}`)});
+function trn(){const r=+$("trR").value,n=2**r,f=v=>v.toLocaleString("en-US");$("trV").textContent=f(n);$("trM").innerHTML=`One node alone: <b>${f(n-1)}</b> addition${n>2?"s":""} in a row. As a tournament: <b>${r} round${r>1?"s":""}</b>. The work is the same, ${f(n-1)} addition${n>2?"s":""}. Only the span is shorter.`}$("trR").addEventListener("input",trn);
+SITE.boot(()=>{$("trR").value=10;trn();$("flR").value=1;fl();$("cuR").value=2;cu();$("scR").value=5;sc();qu(2);$("bfR").value=2;bf();$("faA").value=3;$("faB").value=5;fail();$("poA").value=30;$("poB").value=10;po()});
 }
 </script>
 <script src="assets/home.js"></script>

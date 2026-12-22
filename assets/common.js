@@ -130,7 +130,7 @@ const TOPICS=[
  ["database-theory.html","Database theory","The math that lets a database rearrange your question.","Build a query from three operations, find a key, and pick the cheapest plan.","optional"]
 ];
 /* about how many minutes each lesson takes, made by site-tools/minutes.js */
-const MINUTES={"01-what-is-a-computer.html":10,"05-media.html":25,"06-operating-systems.html":55,"07-algorithms.html":35,"08-programming.html":30,"09-data-structures.html":25,"10-programming-2.html":25,"11-json.html":25,"12-networks.html":25,"13-web.html":20,"14-databases.html":30,"15-cloud.html":25,"16-security.html":50,"17-software-dev.html":25,"18-data-analysis.html":35,"19-ai-ml.html":25,"20-big-ideas.html":25,"21-society.html":25,"advanced-sql.html":20,"analyzing-algorithms.html":20,"apps-talk.html":30,"arduino.html":20,"assembly.html":20,"attacks.html":25,"backend.html":25,"bell-curve.html":25,"binary-and-logic.html":25,"building-with-ai.html":25,"calculus.html":20,"careful-machine-learning.html":20,"coding-setup.html":25,"computational-thinking.html":20,"containers.html":20,"counting-and-chance.html":25,"cryptography.html":20,"data-engineering.html":20,"data-structures-2.html":15,"database-design.html":15,"database-theory.html":15,"databases-at-scale.html":20,"debugging.html":20,"defending.html":20,"designing-for-people.html":20,"distributed-systems.html":20,"eigenvectors.html":20,"electricity.html":20,"electronics.html":20,"email-live.html":20,"games.html":25,"gates-to-cpu.html":40,"graph-theory.html":20,"graphics.html":20,"hard-problems.html":20,"health.html":25,"how-languages-work.html":20,"information-theory.html":25,"inside-the-box.html":20,"kinds-of-database.html":25,"language-models.html":20,"libraries.html":25,"linear-algebra.html":20,"linux.html":20,"looking-after.html":25,"machines-and-languages.html":15,"maps.html":25,"maths-you-use.html":20,"mobile-apps.html":20,"money.html":25,"more-graph-algorithms.html":15,"networks-in-depth.html":25,"neural-networks.html":15,"one-tap.html":10,"privacy.html":20,"problem-patterns.html":20,"processors.html":25,"program-memory.html":20,"programming-practice.html":90,"project-api.html":90,"project-database.html":90,"project-distributed.html":90,"project-expenses.html":90,"project-health-data.html":90,"project-model.html":90,"project-search.html":90,"proof.html":25,"proving.html":20,"quantum.html":20,"regex.html":15,"right-and-wrong.html":25,"robots.html":25,"running-ai.html":25,"running-well.html":25,"search-engines.html":15,"secure-code.html":25,"signals.html":20,"simulation.html":20,"software-architecture.html":20,"statistics.html":20,"supercomputers.html":20,"system-design.html":20,"tap-pay.html":20,"tech-at-work.html":25,"terminal.html":25,"threads-and-locks.html":15,"training-models.html":20,"types-compilers-memory.html":20,"vpn-and-proxies.html":20,"ways-to-program.html":25,"who-can-do-what.html":20,"wireless.html":20,"working-in-tech.html":30};
+const MINUTES={"01-what-is-a-computer.html":10,"05-media.html":25,"06-operating-systems.html":55,"07-algorithms.html":35,"08-programming.html":30,"09-data-structures.html":25,"10-programming-2.html":25,"11-json.html":25,"12-networks.html":25,"13-web.html":20,"14-databases.html":30,"15-cloud.html":25,"16-security.html":50,"17-software-dev.html":25,"18-data-analysis.html":35,"19-ai-ml.html":25,"20-big-ideas.html":25,"21-society.html":25,"advanced-sql.html":20,"analyzing-algorithms.html":20,"apps-talk.html":30,"arduino.html":20,"assembly.html":20,"attacks.html":25,"backend.html":25,"bell-curve.html":25,"binary-and-logic.html":25,"building-with-ai.html":25,"calculus.html":20,"careful-machine-learning.html":20,"coding-setup.html":25,"computational-thinking.html":20,"containers.html":20,"counting-and-chance.html":25,"cryptography.html":20,"data-engineering.html":20,"data-structures-2.html":15,"database-design.html":15,"database-theory.html":15,"databases-at-scale.html":20,"debugging.html":20,"defending.html":20,"designing-for-people.html":20,"distributed-systems.html":25,"eigenvectors.html":20,"electricity.html":20,"electronics.html":20,"email-live.html":20,"games.html":25,"gates-to-cpu.html":40,"graph-theory.html":20,"graphics.html":20,"hard-problems.html":20,"health.html":25,"how-languages-work.html":20,"information-theory.html":25,"inside-the-box.html":20,"kinds-of-database.html":25,"language-models.html":20,"libraries.html":25,"linear-algebra.html":20,"linux.html":20,"looking-after.html":25,"machines-and-languages.html":15,"maps.html":25,"maths-you-use.html":20,"mobile-apps.html":20,"money.html":25,"more-graph-algorithms.html":15,"networks-in-depth.html":25,"neural-networks.html":15,"one-tap.html":10,"privacy.html":20,"problem-patterns.html":20,"processors.html":35,"program-memory.html":20,"programming-practice.html":90,"project-api.html":90,"project-database.html":90,"project-distributed.html":90,"project-expenses.html":90,"project-health-data.html":90,"project-model.html":90,"project-search.html":90,"proof.html":25,"proving.html":20,"quantum.html":20,"regex.html":15,"right-and-wrong.html":25,"robots.html":25,"running-ai.html":25,"running-well.html":25,"search-engines.html":15,"secure-code.html":25,"signals.html":20,"simulation.html":20,"software-architecture.html":25,"statistics.html":20,"supercomputers.html":25,"system-design.html":20,"tap-pay.html":20,"tech-at-work.html":25,"terminal.html":25,"threads-and-locks.html":20,"training-models.html":20,"types-compilers-memory.html":20,"vpn-and-proxies.html":20,"ways-to-program.html":30,"who-can-do-what.html":20,"wireless.html":20,"working-in-tech.html":30};
 /* Suggestions on the home page. Nothing depends on them: every lesson can be opened at any time. */
 const ROUTES=[
  {key:"start",name:"The basics",why:"Five short lessons with ideas that many other lessons use.",files:["01-what-is-a-computer.html","binary-and-logic.html","computational-thinking.html","08-programming.html","12-networks.html"]},
@@ -148,7 +148,7 @@ const PASS=.7,passed=q=>q?.best!=null&&q.best/q.bestOf>=PASS;
    The second code is the older kind, kept only for quizzes that haven't changed since, so those scores stay. */
 const PRINTS={"01-what-is-a-computer.html":["1805438186"],
  "05-media.html":["-1705214862"],
- "06-operating-systems.html":["-1126174538","143809370"],
+ "06-operating-systems.html":["-1853319774"],
  "07-algorithms.html":["1226723970","-1794410947"],
  "08-programming.html":["-704299956"],
  "09-data-structures.html":["-1809671501","-501425012"],
@@ -189,7 +189,7 @@ const PRINTS={"01-what-is-a-computer.html":["1805438186"],
  "debugging.html":["-2144889906","1542005569"],
  "defending.html":["-1367539706","2037579547"],
  "designing-for-people.html":["-2012841464","176156833"],
- "distributed-systems.html":["632437184","1899626299"],
+ "distributed-systems.html":["-1974714979"],
  "eigenvectors.html":["-1641918696"],
  "electricity.html":["-141171256","1461324675"],
  "electronics.html":["1047996731","-597411054"],
@@ -207,7 +207,7 @@ const PRINTS={"01-what-is-a-computer.html":["1805438186"],
  "language-models.html":["-753369464","-653615182"],
  "libraries.html":["-1086476258","-2139746201"],
  "linear-algebra.html":["127175412","-595881730"],
- "linux.html":["-644492487","-113367155"],
+ "linux.html":["220538899"],
  "looking-after.html":["624945131","1113025584"],
  "machines-and-languages.html":["1508975755","-1928606698"],
  "maps.html":["1740366134","1161155792"],
@@ -220,7 +220,7 @@ const PRINTS={"01-what-is-a-computer.html":["1805438186"],
  "one-tap.html":["-404867199"],
  "privacy.html":["-921832123","-593490082"],
  "problem-patterns.html":["289091961","254436970"],
- "processors.html":["1066500265","-2123610950"],
+ "processors.html":["-776802391"],
  "program-memory.html":["577345201","1593835398"],
  "programming-practice.html":["341286214"],
  "project-api.html":["1142042731"],
@@ -242,18 +242,18 @@ const PRINTS={"01-what-is-a-computer.html":["1805438186"],
  "secure-code.html":["-1781175720","442713117"],
  "signals.html":["354437830"],
  "simulation.html":["-697860258","473890404"],
- "software-architecture.html":["-30932803","2110285584"],
+ "software-architecture.html":["913086134"],
  "statistics.html":["1306727335"],
- "supercomputers.html":["1373252416","1963865778"],
+ "supercomputers.html":["1242574336"],
  "system-design.html":["-1274788102"],
  "tap-pay.html":["-1245196122","1498502184"],
  "tech-at-work.html":["-1145645026","-1526927159"],
  "terminal.html":["-181130181","732662470"],
- "threads-and-locks.html":["-22077559","-889270173"],
+ "threads-and-locks.html":["-1189437390"],
  "training-models.html":["1038036809","534650704"],
  "types-compilers-memory.html":["1793864812"],
  "vpn-and-proxies.html":["-466935780","-1395590657"],
- "ways-to-program.html":["1624388205","1985784896"],
+ "ways-to-program.html":["1521161161"],
  "who-can-do-what.html":["1630448937","1579641812"],
  "wireless.html":["709722659","920679878"],
  "working-in-tech.html":["1585158111","-1707311442"]};
@@ -436,6 +436,7 @@ document.addEventListener("focusin",e=>{if(e.target.closest?.("nav.jump"))e.targ
    Made by site-tools/aging.py from fact-check/aging-facts.json. The note shows only once the month of the next check is over,
    by the clock of the reader's device, so it works offline too. */
 const AGING={"16-security.html":[["2028-12","2026-12","Broken access control is number 1 on the 2025 OWASP Top 10","https://top10.owasp.org/2025/0x00_2025-Introduction/"],["2027-12","2026-12","The UK's cyber agency recommends passkeys as the first choice","https://www.ncsc.gov.uk/news/ncsc-leave-passwords-in-the-past-passkeys-are-the-future?pubDate=20260423"]],
+ "18-data-analysis.html":[["2027-12","2026-12","Google's free dashboard tool is called Data Studio",""]],
  "21-society.html":[["2027-11","2026-12","About 2 billion people were still offline in 2026","https://www.itu.int/en/mediacentre/Pages/PR-2026-11-03-Facts-and-Figures.aspx"],["2027-06","2026-12","Data centers used 485 TWh in 2025, perhaps 950 TWh by 2030","https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary"],["2027-06","2026-12","EU rules for high-risk AI, such as in hiring, start in December 2027","https://ai-act-service-desk.ec.europa.eu/en/ai-act/eu-ai-act-implementation-timeline"],["2027-06","2026-12","62 million metric tons of e-waste in 2022, with 22.3% documented as recycled","https://unitar.org/about/news-stories/press/global-e-waste-monitor-2024-electronic-waste-rising-five-times-faster-documented-e-waste-recycling"]],
  "apps-talk.html":[["2027-01","2026-12","US rules require health plan data-sharing APIs, mostly from January 2027","https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f"],["2027-12","2026-12","Stripe keeps retrying a webhook for up to three days","https://docs.stripe.com/webhooks"]],
  "attacks.html":[["2027-02","2026-12","Google's Project Zero gives 90 days, then 60 from February 2027, then 30 from January 2028","https://projectzero.google/vulnerability-disclosure-policy.html"],["2027-01","2026-12","The US list of exploited holes had 1,484 entries at the end of 2025","https://www.securityweek.com/cisa-kev-catalog-expanded-20-in-2025-topping-1480-entries/"]],
@@ -452,7 +453,7 @@ const AGING={"16-security.html":[["2028-12","2026-12","Broken access control is 
  "money.html":[["2027-04","2026-12","Bitcoin uses about 138 terawatt-hours a year, 0.5% of the world's electricity","https://www.jbs.cam.ac.uk/2025/cambridge-study-sustainable-energy-rising-in-bitcoin-mining/"]],
  "privacy.html":[["2027-12","2026-12","UK rules: report a risky breach within 72 hours","https://www.nibusinessinfo.co.uk/content/reporting-serious-breaches-personal-data"],["2027-12","2026-12","HIPAA: the people affected must be told within 60 days at the latest","https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html"],["2027-12","2026-12","Every US state has its own rules about telling people of a breach","https://ncsl.org/research/telecommunications-and-information-technology/security-breach-notification-laws.aspx"],["2027-12","2026-12","Californians can see, correct and delete data that many larger companies hold","https://oag.ca.gov/ccpa"],["2027-12","2026-12","HIPAA doesn't cover many health apps, but other rules may","https://www.ftc.gov/business-guidance/resources/mobile-health-apps-interactive-tool"]],
  "processors.html":[["2027-09","2026-12","macOS 27 is the last version with full support for Rosetta 2","https://developer.apple.com/news/?id=w5ngl9k2"],["2027-12","2026-12","Some newer Intel chips are designed without Hyper-Threading","https://www.intel.com/content/www/us/en/support/articles/000100363.html"]],
- "quantum.html":[["2027-06","2026-12","A 2026 paper: under 100,000 qubits might break RSA-2048","https://arxiv.org/pdf/2602.11457"],["2027-06","2026-12","The 2025 estimate: under one million qubits, down from 20 million","https://arxiv.org/abs/2505.15917"],["2027-12","2026-12","Willow's errors halved each time the group of qubits got larger","https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/"],["2027-12","2026-12","AES is expected to stay secure against quantum computers","https://csrc.nist.gov/projects/post-quantum-cryptography/faqs"]],
+ "quantum.html":[["2027-06","2026-12","A 2026 paper: under 100,000 qubits might break RSA-2048","https://arxiv.org/pdf/2602.11457"],["2027-06","2026-12","The 2025 estimate: under one million qubits, down from 20 million","https://arxiv.org/abs/2505.15917"],["2027-12","2026-12","Willow's errors halved each time the group of qubits got larger","https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/"],["2027-12","2026-12","AES is expected to stay secure against quantum computers","https://csrc.nist.gov/projects/post-quantum-cryptography/faqs"],["2027-06","2026-12","No quantum computer that could break RSA-2048 has been built","https://arxiv.org/pdf/2602.11457"]],
  "running-ai.html":[["2027-08","2026-12","A typical short text question took Google's assistant 0.24 watt-hours","https://cloud.google.com/blog/products/infrastructure/measuring-the-environmental-impact-of-ai-inference"],["2027-12","2026-12","An average US home uses roughly 30 kWh of electricity a day","https://www.eia.gov/tools/faqs/faq.php?id=97&t=3"]],
  "secure-code.html":[["2028-12","2026-12","Access control is 1st, supply chain 3rd, injection 5th in OWASP's 2025 list","https://top10.owasp.org/2025/0x00_2025-Introduction/"]],
  "supercomputers.html":[["2027-06","2026-12","The fastest three, and the most economical, in November 2026","https://hpcwire.com/off-the-wire/top500-leadership-holds-steady-as-new-system-turnover-falls-to-a-historic-low"],["2027-12","2026-12","An average US home uses about 10,800 kWh of electricity a year","https://www.eia.gov/tools/faqs/faq.php?id=97&t=3"]],
@@ -468,6 +469,6 @@ addEventListener("DOMContentLoaded",()=>{
  a.className="aging";a.setAttribute("aria-label","Facts that may be out of date");
  el("p",L.length==1?"One fact in this lesson may be out of date. Its next check is overdue.":`${L.length} facts in this lesson may be out of date. Their next check is overdue.`,a);
  const d=el("details","",a);el("summary",L.length==1?"Show the fact":"Show the facts",d);const u=el("ul","",d);
- for(const [,seen,claim,url] of L){const li=el("li",`${claim}. Last checked in ${MONTH(seen)}. `,u),k=el("a","Open the source",li);k.href=url;k.setAttribute("aria-label","Open the source: "+claim)}
+ for(const [,seen,claim,url] of L){const li=el("li",`${claim}. Last checked in ${MONTH(seen)}. `,u);if(url){const k=el("a","Open the source",li);k.href=url;k.setAttribute("aria-label","Open the source: "+claim)}}
  main.prepend(a)});
 }

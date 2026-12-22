@@ -27,7 +27,7 @@
 <p>Two people edit the same shopping list at the same moment. One change vanishes. Nobody did anything wrong, so what happened?</p>
 <p>Computers do several things at once all the time. Each line of work is called a <a class="term" href="#words" data-g="thread">thread</a>. They make programs quicker, and they cause some of the hardest bugs there are.</p>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">Processes and threads</a><a href="#race">Lose some money</a><a href="#dead">Stuck forever</a><a href="#wait">Waiting without wasting</a><a href="#limit">Why ten cooks aren't ten times faster</a><a href="#build">How a lock is built</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">Processes and threads</a><a href="#race">Lose some money</a><a href="#dead">Stuck forever</a><a href="#wait">Waiting without wasting</a><a href="#limit">Why ten cooks aren't ten times faster</a><a href="#meet">Wait for everyone</a><a href="#send">Share or send?</a><a href="#detect">Find the race</a><a href="#build">How a lock is built</a><a href="#quiz-sec">Quiz</a></div></nav>
 <main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
@@ -113,8 +113,44 @@
 </div>
 </div></section>
 
-<section class="band" id="build"><div class="in">
+<section class="band" id="meet"><div class="in">
+<h2>Wait until everyone is here</h2>
+<div class="two">
+<div>
+<p>Four friends hike together. At each hut, they wait until everyone has arrived, and only then set off again. In a program, such a meeting point is called a <a class="term" href="#words" data-g="barrier">barrier</a>. A weather program needs one: nobody may calculate 2 o'clock until everybody has finished 1 o'clock.</p>
+<p>The price is waiting. Make one thread slower and see who pays.</p>
+<div class="ctl"><label>Thread D needs, for each round: <span id="baV"></span> seconds<input type="range" id="baR" min="2" max="8"></label></div>
+<p class="msg" id="baM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="baS" viewBox="0 0 340 190" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">So it's worth cutting the work into equal parts, or giving a thread that finishes early another piece.</p>
+</div></section>
+
+<section class="band pale" id="send"><div class="in">
+<h2>Share the memory, or send a message?</h2>
+<p>Threads have to pass things to each other. There are two ways, and you've met both in an office.</p>
+<table class="stack"><thead><tr><th>Question</th><th>Shared memory: one whiteboard for all</th><th>Messages: a note in the tray</th></tr></thead><tbody>
+<tr><td data-label="Question"><b>How?</b></td><td data-label="Shared memory">Everyone reads and writes the same place</td><td data-label="Messages">The sender puts a message in a <a class="term" href="#words" data-g="queue">queue</a>, the receiver takes it out</td></tr>
+<tr><td data-label="Question"><b>Good</b></td><td data-label="Shared memory">Quick, because nothing is copied</td><td data-label="Messages">Each part works only on its own data, so nobody can write in between</td></tr>
+<tr><td data-label="Question"><b>Bad</b></td><td data-label="Shared memory">You need locks, and you can forget one</td><td data-label="Messages">Copying and waiting take time, and the tray can overflow</td></tr>
+<tr><td data-label="Question"><b>Works between two computers?</b></td><td data-label="Shared memory">Not directly</td><td data-label="Messages">Yes. That's how all networks work</td></tr>
+</tbody></table>
+<p style="margin-top:16px">A common piece of advice for beginners: send messages where you can, and share memory only where you must.</p>
+</div></section>
+
+<section class="band" id="detect"><div class="in">
 <span class="lv">Advanced: how it's built</span>
+<h2>Tools that find a race</h2>
+<p>A race may show up once in a million runs, never while you're looking. So people let a tool look. A <a class="term" href="#words" data-g="raced">race detector</a> watches the program while it runs. It notes which thread touches which place in memory, and whether anything puts the two in order, such as a lock.</p>
+<div class="cards">
+<div class="card"><h3>What it reports</h3><p>"Thread A wrote here, thread B read here, and nothing kept them apart." It names both lines, even if the result was right this time.</p></div>
+<div class="card"><h3>What it can't see</h3><p>It only watches code that really runs. If your tests never reach a line, the race there stays hidden.</p></div>
+<div class="card"><h3>What it costs</h3><p>The makers of the Go language say that a program typically runs 2 to 20 times slower with theirs. So it's switched on for tests, not for customers.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="build"><div class="in">
 <h2>How a lock is built</h2>
 <div class="two">
 <div>
@@ -150,14 +186,14 @@ print(balance)        # always 120</pre></div>
 </div></section>
 
 
-<section class="band pale" id="quiz-sec"><div class="in">
+<section class="band" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Python can now be built without its global lock.<span><a href="https://docs.python.org/3/howto/free-threading-python.html">Python support for free threading</a>, Python documentation. This can change. Next check due: October 2027.</span></li><li>Deadlock: each side holds what the other needs.<span><a href="https://www.postgresql.org/docs/current/explicit-locking.html">Explicit Locking</a>, PostgreSQL documentation.</span></li></ul>
+<ul><li>Python can now be built without its global lock.<span><a href="https://docs.python.org/3/howto/free-threading-python.html">Python support for free threading</a>, Python documentation. This can change. Next check due: October 2027.</span></li><li>Deadlock: each side holds what the other needs.<span><a href="https://www.postgresql.org/docs/current/explicit-locking.html">Explicit Locking</a>, PostgreSQL documentation.</span></li><li>Go&#x27;s race detector slows programs 2 to 20 times and sees only code that runs.<span><a href="https://go.dev/doc/articles/race_detector">Data Race Detector</a>, Go documentation.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://docs.python.org/3/library/threading.html">Python, threading</a>; <a href="https://docs.python.org/3/howto/free-threading-python.html">Python, free threading</a>; <a href="https://docs.python.org/3/library/asyncio.html">Python, asyncio</a>; <a href="https://www.postgresql.org/docs/current/explicit-locking.html">PostgreSQL, locks and deadlocks</a>.</p></div></div><!--/sources-->
 </div></section>
 
@@ -176,7 +212,10 @@ gl:[
 ["dead","Deadlock","Threads that wait for each other forever.","Two people in a doorway, each saying \"after you\".","Pen and ruler"],
 ["async","Asynchronous","Starting something slow and doing other work until it's ready.","Putting the kettle on, then making toast.","async and await"],
 ["amd","Amdahl's law","The part of a job that can't be shared limits how much faster it can go.","More cooks don't bake a cake faster.","If half can't be shared, at most twice as fast"],
-["atom","Atomic","Done in one go, so nothing can happen in the middle.","Flicking a light switch.","Compare and swap"]
+["atom","Atomic","Done in one go, so nothing can happen in the middle.","Flicking a light switch.","Compare and swap"],
+["barrier","Barrier","A point where every thread waits until all have arrived.","Hikers who meet at each hut.","After each hour in a weather program"],
+["queue","Message queue","A line of messages from one part of a program to another.","The tray for notes on a desk.","\"Please resize photo 12\""],
+["raced","Race detector","A tool that watches a running program and reports unprotected sharing.","A referee who sees two people reach for the same ball.","go test -race"]
 ],
 quiz:[
 ["What do two threads in the same process share?",["Nothing","Memory","A keyboard","A name"],1,"That's what makes them quick, and risky."],
@@ -188,7 +227,9 @@ quiz:[
 ["You need to download 50 web pages. What helps most?",["Async code or threads, because it's mostly waiting","A bigger screen","Nothing helps","A deadlock"],0,"While one page is on its way, you can ask for the next."],
 ["Half of a job can't be shared. With endless cores, how much faster can it get?",["Twice as fast at most","Ten times","A hundred times","No limit"],0,"The half that can't be shared still takes as long as before."],
 ["Why can't a lock be an ordinary variable that you check and then set?",["Variables are too small","Two threads could check it at the same moment","It uses too much memory","It can"],1,"Checking and setting must be one step."],
-["What does atomic mean here?",["Very powerful","Very small","Done in one go that can't be interrupted","Radioactive"],2,"Nothing can happen in the middle."]
+["What does atomic mean here?",["Very powerful","Very small","Done in one go that can't be interrupted","Radioactive"],2,"Nothing can happen in the middle."],
+["Four threads meet at a barrier. Three need 2 seconds, one needs 8. When do they all go on?",["After 2 seconds","After 3.5 seconds","After 8 seconds","Never"],2,"The barrier opens when the last one arrives."],
+["A race detector finds nothing. What does that prove?",["There are no races","No race showed up in the code that ran","The program is fast","The locks are too many"],1,"It can't judge lines that were never reached."]
 ]};
 </script>
 <script src="assets/site.js"></script>
@@ -226,7 +267,10 @@ btns("asB",AS.map(a=>a[0]),asy);
 /* Amdahl */
 function amd(){const p=+$("amP").value/100,n=2**+$("amN").value,t=1-p+p/n,s=1/t;$("amPV").textContent=Math.round(p*100)+"%";$("amNV").textContent=n.toLocaleString("en-US");const bar=(y,l,a,b)=>T(10,y-6,l)+`<rect x="10" y="${y}" width="${a*320}" height="22" fill="var(--bad)"/><rect x="${10+a*320}" y="${y}" width="${b*320}" height="22" fill="var(--fill)"/>`;$("amS").innerHTML=bar(24,"One core",1-p,p)+bar(82,`${n.toLocaleString("en-US")} core${n>1?"s":""}`,1-p,p/n);$("amS").setAttribute("aria-label",`${s.toFixed(1)} times faster`);$("amM").innerHTML=`<b>${s.toFixed(1)} times faster</b> with ${n.toLocaleString("en-US")} core${n>1?"s":""}. ${p==1?"Nothing gets in the way here, which is rare in real life.":p==0?"Nothing can be shared, so extra cores don't help at all.":`Even with endless cores, it could never be more than <b>${(1/(1-p)).toFixed(1).replace(".0","")} times</b> faster.`} Red can't be shared. Blue can.`}
 ["amP","amN"].forEach(i=>$(i).addEventListener("input",amd));
-SITE.boot(()=>{rcReset();ddReset();asy(0);amd()});
+/* barrier: three threads need 2, 3 and 4 seconds, the fourth is up to the learner */
+function bar4(){const d=+$("baR").value,W=[2,3,4,d],m=Math.max(...W),X=278/16;$("baV").textContent=d;let h="";W.forEach((w,k)=>{const y=26+k*34;h+=T(4,y+16,"ABCD"[k]);[0,m].forEach(o=>{h+=`<rect x="${26+o*X}" y="${y}" width="${w*X-2}" height="22" fill="var(--fill)"/>`;if(m>w)h+=`<rect x="${26+(o+w)*X}" y="${y+7}" width="${(m-w)*X-2}" height="8" fill="color-mix(in srgb,var(--ink) 20%,transparent)"/>`})});[m,2*m].forEach(o=>h+=`<path d="M${25+o*X} 18V164" stroke="currentColor" stroke-width="3"/>`);h+=T(26,12,"Blue: working. Gray: waiting. Line: barrier.")+T(26,184,`Two rounds: ${2*m} seconds`);$("baS").innerHTML=h;const idle=2*W.reduce((a,w)=>a+m-w,0);$("baS").setAttribute("aria-label",`Each round takes ${m} seconds. Together, the threads wait ${idle} seconds.`);$("baM").innerHTML=`Each round takes <b>${m} seconds</b>, as long as the slowest thread. In two rounds, the four threads wait ${idle} seconds altogether.`+(d>4?" One slow thread holds up everybody.":"")}
+$("baR").addEventListener("input",bar4);
+SITE.boot(()=>{$("baR").value=7;bar4();rcReset();ddReset();asy(0);amd()});
 }
 </script>
 <script src="assets/home.js"></script>

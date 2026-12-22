@@ -25,7 +25,7 @@
 <p>When you open a big website, you aren't using one computer. Hundreds or thousands may take part, and from outside they look like one.</p>
 <p>That's a <a class="term" href="#words" data-g="ds">distributed system</a>. It can serve far more people, and it keeps going when a machine dies. But it brings problems that a single computer never has. This lesson is about those problems, and the clever answers to them.</p>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#why">Why it's hard</a><a href="#dead">Dead, or just slow?</a><a href="#once">Did it arrive?</a><a href="#cap">When the network splits</a><a href="#vote">Agreeing by vote</a><a href="#clock">Which came first?</a><a href="#guard">Staying up</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#why">Why it's hard</a><a href="#dead">Dead, or just slow?</a><a href="#once">Did it arrive?</a><a href="#cap">When the network splits</a><a href="#vote">Agreeing by vote</a><a href="#clock">Which came first?</a><a href="#lie">Parts that lie</a><a href="#guard">Staying up</a><a href="#quiz-sec">Quiz</a></div></nav>
 <main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
@@ -118,7 +118,21 @@
 <p style="margin-top:16px">Leslie Lamport described this kind of counter, a <a class="term" href="#words" data-g="lamp">logical clock</a>, in 1978. It doesn't tell you the time. It tells you what could have caused what, and that's often what matters.</p>
 </div></section>
 
-<section class="band pale" id="guard"><div class="in">
+<section class="band pale" id="lie"><div class="in">
+<h2>What if one of them lies?</h2>
+<div class="two">
+<div>
+<p>So far, a broken server was simply silent. It can be worse: a faulty or hacked one may tell one server "yes" and another "no". That's called a <a class="term" href="#words" data-g="byz">Byzantine fault</a>, after a famous puzzle about generals.</p>
+<p>Here it's ships. The first captain sends an order. Then the others tell each other what they heard. One of the captains lies. Can <b>captain 2</b> work out what to do?</p>
+<p><b>How many captains?</b></p><div class="row" role="group" aria-label="How many captains" id="lyN"></div>
+<p style="margin-top:16px"><b>Who lies?</b></p><div class="row" role="group" aria-label="Who lies" id="lyW"></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>What captain 2 hears</b></p><ul id="lyL" style="margin-bottom:0"></ul><p class="msg" id="lyM" aria-live="polite" style="margin-bottom:0"></p></div>
+</div>
+<p style="margin-top:16px">The general rule, proved in 1982: with plain messages like these, more than two thirds must be honest. So one liar needs four captains, and two liars need seven. If nobody can fake or change what another captain has signed, the problem becomes much easier. Most company systems trust their own servers and guard only against silence. Some blockchains and aircraft computers also guard against lies.</p>
+</div></section>
+
+<section class="band" id="guard"><div class="in">
 <h2>How big systems stay up</h2>
 <div class="two">
 <div>
@@ -136,14 +150,14 @@
 </div></section>
 
 
-<section class="band" id="quiz-sec"><div class="in">
+<section class="band pale" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Servers don&#x27;t vote for a candidate whose list is older than theirs.<span><a href="https://web.stanford.edu/~ouster/cgi-bin/cs190-winter21/lecture.php?topic=raft">The Raft Consensus Algorithm</a>, John Ousterhout, Stanford University.</span></li><li>The CAP theorem: a trade-off when the network splits.<span><a href="https://dspace.mit.edu/handle/1721.1/79112">Perspectives on the CAP Theorem</a>, Seth Gilbert and Nancy Lynch, 2012.</span></li></ul>
+<ul><li>Servers don&#x27;t vote for a candidate whose list is older than theirs.<span><a href="https://web.stanford.edu/~ouster/cgi-bin/cs190-winter21/lecture.php?topic=raft">The Raft Consensus Algorithm</a>, John Ousterhout, Stanford University.</span></li><li>The CAP theorem: a trade-off when the network splits.<span><a href="https://dspace.mit.edu/handle/1721.1/79112">Perspectives on the CAP Theorem</a>, Seth Gilbert and Nancy Lynch, 2012.</span></li><li>With plain messages, more than two thirds must be honest.<span><a href="https://lamport.azurewebsites.net/pubs/byz.pdf">The Byzantine Generals Problem</a>, Lamport, Shostak and Pease, 1982.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://www.cs.princeton.edu/courses/archive/spring22/cos418/papers/raft.pdf">Ongaro and Ousterhout, Raft</a>; <a href="https://dspace.mit.edu/handle/1721.1/79112">Gilbert and Lynch, Perspectives on the CAP Theorem</a>. The voting demo is simplified: real systems wait a short, random time before electing a new leader.</p></div></div><!--/sources-->
 </div></section>
 
@@ -161,7 +175,8 @@ gl:[
 ["cons","Consensus","A way for several computers to agree on one answer, even if some fail.","A committee that needs more than half the votes.","Raft, Paxos"],
 ["leader","Leader","The server that's in charge of ordering changes for now.","The person who chairs the meeting.","If it dies, the others elect a new one"],
 ["lamp","Logical clock","A counter that keeps track of order, not time.","Page numbers in a shared notebook.","The reply's number is always higher than the question's"],
-["breaker","Circuit breaker","A guard that stops calling a service while it's failing.","The switch that trips in your fuse box.","Show \"reviews unavailable\" instead of waiting"]
+["breaker","Circuit breaker","A guard that stops calling a service while it's failing.","The switch that trips in your fuse box.","Show \"reviews unavailable\" instead of waiting"],
+["byz","Byzantine fault","A part that doesn't just fail but gives wrong or different answers to different partners.","A colleague who tells everyone something else.","One liar needs at least four in all"]
 ],
 quiz:[
 ["A server doesn't answer. What do you know for certain?",["It's dead","Only that you haven't had an answer yet","The cable is cut","It refused you"],1,"Slow, dead and cut off all look the same from outside."],
@@ -173,7 +188,8 @@ quiz:[
 ["Why not use 4 servers instead of 3?",["Four is unlucky","You still can lose only one, because 3 of the 4 must agree","Four is too slow to start","You can't have even numbers"],1,"You pay for another machine and gain no extra safety."],
 ["Two copies differ for a second, then match. What is that called?",["Eventual consistency","A crash","Consensus","A timeout"],0,"It's fine for likes, and not for the last seat on a plane."],
 ["Why not simply sort messages by phone time?",["Phones have no clocks","Clocks on different devices disagree","It takes too long","Time zones are secret"],1,"A reply could appear before its question."],
-["What does a circuit breaker do?",["Repairs the service","Stops calling a failing service for a while","Cuts the power","Deletes the queue"],1,"It gives the service room to recover, and you get a quick answer."]
+["What does a circuit breaker do?",["Repairs the service","Stops calling a failing service for a while","Cuts the power","Deletes the queue"],1,"It gives the service room to recover, and you get a quick answer."],
+["Three servers, and one of them may lie. Can the two honest ones always agree on the right order with plain messages?",["Yes, by majority","No. For one liar, you need at least four","Yes, if they're fast","Only at night"],1,"With three, both kinds of lie look the same to an honest server."]
 ]};
 </script>
 <script src="assets/site.js"></script>
@@ -223,7 +239,10 @@ stepper("ckS",CK.map(c=>({t:c[2]})),(s,i)=>{$("ckH").textContent=i<2?"Phone time
 /* circuit breaker */
 const BR=[["Closed",1,1,"<b>Closed.</b> The word comes from electricity: the circuit is complete, so requests flow. The shop page asks the reviews service, and it answers."],["Closed",1,0,"The reviews service starts failing. Each request waits 5 seconds, then gives up. Pages become slow, and waiting requests pile up."],["Open",0,0,"<b>Open.</b> After 5 failures in a row, the breaker trips. Requests are turned back at once. The shop page loads quickly and says \"Reviews aren't available right now\"."],["Half open",.5,1,"<b>Half open.</b> After 30 seconds, it lets one request through as a test."],["Closed",1,1,"The test worked, so the breaker closes and everything flows again. If it had failed, the breaker would have opened for another 30 seconds."]];
 stepper("brS",BR.map(b=>({t:b[3]})),(s,i)=>{const b=BR[i];$("brD").innerHTML=box(6,56,86,56,"Shop","var(--g)")+box(248,56,86,56,"Reviews",b[2]?"var(--g)":"var(--pale)",b[2]?"":'stroke-dasharray="5 5"')+`<path d="M92 84H140M200 84H248" stroke="currentColor" stroke-width="4"/><circle cx="140" cy="84" r="6" fill="currentColor"/><circle cx="200" cy="84" r="6" fill="currentColor"/><path d="M140 84L${b[1]==1?200:b[1]?196:184} ${b[1]==1?84:b[1]?66:42}" stroke="${b[1]?"currentColor":"var(--bad)"}" stroke-width="6"/><text x="170" y="150" font-size="17" text-anchor="middle">${b[0]}</text>`+(b[2]?"":`<text x="291" y="136" font-size="14" text-anchor="middle">failing</text>`);$("brD").setAttribute("aria-label","Circuit breaker "+b[0])});
-SITE.boot(()=>{tmo();once();creset();vreset()});
+let ln=0,lw=0;function lies(){on("lyN",ln);on("lyW",lw);const four=ln==1,H=lw==0?[["Captain 1 to you","sail"],["Captain 3: \"I was told\"","wait"]]:[["Captain 1 to you","sail"],["Captain 3: \"I was told\"","wait"]];if(four)H.push(["Captain 4: \"I was told\"","sail"]);$("lyL").innerHTML=H.map(([a,b])=>`<li>${a}: <b>${b}</b></li>`).join("");
+$("lyM").innerHTML=(four?`<span class="ok">Two against one: sail.</span> `+(lw==0?"Captain 1 told the others different things. But all three compare the same three answers, come to the same result and stay together.":"Captain 3 lies, but captain 4 confirms the real order. The lie loses the vote."):`<span class="no">One says sail, one says wait.</span> `+(lw==0?"This time captain 1 lied, and told captain 3 to wait.":"This time captain 3 lied. The order was to sail.")+" Now switch who lies. <b>Captain 2 hears exactly the same</b>, so there's no way to tell.")}
+btns("lyN",["Three","Four"],i=>{ln=i;lies()});btns("lyW",["Captain 1, who gives the order","Captain 3"],i=>{lw=i;lies()});
+SITE.boot(()=>{lies();tmo();once();creset();vreset()});
 }
 </script>
 <script src="assets/home.js"></script>

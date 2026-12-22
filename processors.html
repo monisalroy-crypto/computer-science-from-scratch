@@ -30,7 +30,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>In the shop, they say: "This laptop has an 8-core Arm CPU, a 10-core GPU and an NPU." Is that good? Do you need it?</p>
 <p>No processor is best at everything. A racing car is fast, but it's a poor way to move house. This lesson shows who's good at what, and why.</p>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#four">Four workers</a><a href="#cores">More cores</a><a href="#lang">x86, Arm, RISC-V</a><a href="#risc">Short or long orders?</a><a href="#big">Big and small cores</a><a href="#simd">One order for many</a><a href="#guess">The guessing chip</a><a href="#wave">The factory line</a><a href="#buy">What do I need?</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#four">Four workers</a><a href="#cores">More cores</a><a href="#lang">x86, Arm, RISC-V</a><a href="#risc">Short or long orders?</a><a href="#big">Big and small cores</a><a href="#simd">One order for many</a><a href="#guess">The guessing chip</a><a href="#shelf">Where does it go?</a><a href="#step">Two copies, one truth</a><a href="#time">How fast is it really?</a><a href="#wave">The factory line</a><a href="#buy">What do I need?</a><a href="#quiz-sec">Quiz</a></div></nav>
 <main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
@@ -141,7 +141,57 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p style="margin-top:16px">Real predictors also remember patterns, and in ordinary programs they're nearly always right. In 2018, researchers showed that these guesses can leave traces that reveal secrets. The attack is called Spectre. Even a guess that was thrown away had left footprints in the cache.</p>
 </div></section>
 
-<section class="band" id="wave"><div class="in">
+<section class="band" id="shelf"><div class="in">
+<h2>A small shelf: where does the data go?</h2>
+<div class="two">
+<div>
+<p>Next to each core is a small, very fast memory, the <a class="term" href="#words" data-g="cache">cache</a>. It holds copies of what was used a moment ago. If the data is there, that's a <b>hit</b>. If not, that's a <b>miss</b>, and the core has to wait for the slow main memory.</p>
+<p>But which place may a piece of data take? With a fixed place for each, the chip finds it at once. With a free choice, it has to look everywhere. Our cache has only four places.</p>
+<p><b>The rule:</b></p><div class="row" role="group" aria-label="The rule" id="caB"></div>
+<p style="margin-top:16px"><b>The program asks for:</b></p><div class="row" role="group" aria-label="What the program asks for" id="caP"></div>
+<p class="msg" id="caM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>What happens</b> (number: which piece of data)</p><div class="sq" id="caS"></div><p class="muted" style="margin-bottom:0" id="caE"></p></div>
+</div>
+<p style="margin-top:16px">Real chips mostly choose the middle way: a small group of places for each piece of data, often 4 to 16. And they never fetch a single number. They fetch a whole strip of neighbors, often 64 bytes. That's why going through a list in order is so quick.</p>
+</div></section>
+
+<section class="band pale" id="step"><div class="in">
+<h2>Two cores, two copies, one truth</h2>
+<div class="two">
+<div>
+<p>Each core has its own cache. So the same price can be in three places: in the memory, and as a copy in each core. What if one core changes its copy?</p>
+<p>The chip has a rule for that, called <a class="term" href="#words" data-g="coher">cache coherence</a>: <b>before you write, cross out everyone else's copy.</b> Try it.</p>
+<div class="row"><button type="button" id="ccA">A reads</button><button type="button" id="ccB">B reads</button><button type="button" id="ccC">A adds $1</button><button type="button" id="ccD">B adds $1</button><button type="button" id="ccR">Start again</button></div>
+<p class="msg" id="ccM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="ccS" viewBox="0 0 340 210" role="img"></svg></div>
+</div>
+<p style="margin-top:16px">Crossing out takes time. If two cores keep changing the same strip of memory in turn, it flies back and forth, and the program gets slower with two cores than with one. The rule keeps each single place in step. It doesn't replace a lock: "read, add, write" is still three steps.</p>
+</div></section>
+
+<section class="band" id="time"><div class="in">
+<h2>How fast is it really?</h2>
+<div class="two">
+<div>
+<p>"5 GHz" means five billion beats a second. But how much gets done in each beat? A program's time depends on three things:</p>
+<p><b>time = number of instructions × beats for each instruction ÷ beats per second</b></p>
+<p>The middle one is known as <a class="term" href="#words" data-g="cpi">CPI</a>, cycles per instruction. The program below has 10 billion instructions. Build a chip that beats the other one.</p>
+<div class="ctl"><label>Your chip's clock: <span id="cpG"></span> GHz<input type="range" id="cpA" min="10" max="60" step="5"></label><label>Beats for each instruction: <span id="cpI"></span><input type="range" id="cpB" min="1" max="12"></label></div>
+<p class="msg" id="cpM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div class="panel"><svg id="cpS" viewBox="0 0 340 160" role="img"></svg></div>
+</div>
+<h3 style="margin-top:28px">Four mistakes in speed tests</h3>
+<div class="cards">
+<div class="card"><h3>Only one run</h3><p>Other programs get in the way at times. Run it often, and show how much the results differ.</p></div>
+<div class="card"><h3>Counting the warm-up</h3><p>The first run fills the caches and is slower. Decide whether you want to measure that, and say so.</p></div>
+<div class="card"><h3>The wrong job</h3><p>A tiny test fits into the cache, and your real data doesn't. Test with what you really do.</p></div>
+<div class="card"><h3>Unequal rivals</h3><p>One laptop is plugged in, the other runs on battery. Change only one thing at a time.</p></div>
+</div>
+</div></section>
+
+<section class="band pale" id="wave"><div class="in">
 <h2>How the factory line works</h2>
 <div class="two">
 <div>
@@ -153,7 +203,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p style="margin-top:16px">Google's first TPU had 256 by 256 such cells, so 65,536 in all. The same idea with less precise numbers makes it thriftier still. More about that is in the lesson Assembly language and floating point.</p>
 </div></section>
 
-<section class="band pale" id="buy"><div class="in">
+<section class="band" id="buy"><div class="in">
 <h2>So what do you need?</h2>
 <table class="stack"><thead><tr><th>You want to</th><th>Look at</th><th>Not so important</th></tr></thead><tbody>
 <tr><td data-label="You want to">Write, browse, learn to code</td><td data-label="Look at">Enough memory and an SSD. Almost any new CPU will do</td><td data-label="Not so important">The number of cores</td></tr>
@@ -165,7 +215,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div></section>
 
 
-<section class="band" id="quiz-sec"><div class="in">
+<section class="band pale" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
@@ -191,7 +241,10 @@ gl:[
 ["isa","Instruction set","The list of commands that a processor understands.","The language a cook speaks.","x86-64, Arm, RISC-V"],
 ["risc","RISC and CISC","Two styles: many simple commands, or fewer, more powerful ones.","\"Take, cut, put\" or \"make a salad\".","Arm is RISC, x86 comes from CISC"],
 ["simd","SIMD","One command works on several numbers at once.","A cutter with eight blades.","Brightening a photo"],
-["branch","Branch predictor","Guesses which way an \"if\" will go.","A waiter who brings your usual coffee before you order.","Right in most cases"]
+["branch","Branch predictor","Guesses which way an \"if\" will go.","A waiter who brings your usual coffee before you order.","Right in most cases"],
+["cache","Cache","A small, very fast memory next to the core, with copies of what was used recently.","The spices next to the stove, not in the cellar.","A hit is quick, a miss has to wait"],
+["coher","Cache coherence","The rule that keeps the copies in several cores in step.","Crossing out old copies of a plan before you change it.","Before writing, make the other copies invalid"],
+["cpi","CPI","Cycles per instruction: how many beats of the clock one instruction needs on average.","Steps for each dish. Fewer steps can beat faster feet.","Below 1, if several instructions finish in each beat"]
 ],
 quiz:[
 ["Which processor is best for thousands of equal, simple jobs?",["The CPU","The GPU","The hard disk","The keyboard"],1,"A hall full of helpers."],
@@ -202,7 +255,9 @@ quiz:[
 ["What does SIMD do?",["It cools the chip","One order works on several numbers","It deletes files","It guesses"],1,"Like a cutter with eight blades."],
 ["What happens when a chip guesses an \"if\" wrongly?",["The program crashes","It throws away the work it started and goes the other way","Nothing, it doesn't matter","It asks the user"],1,"The result is right in the end. Only time is lost."],
 ["What's a TPU made for?",["Printing","Multiplying and adding, as AI needs it","Storing photos","Wi-Fi"],1,"It can do little else, but it does this very well."],
-["Your laptop is slow when you write letters. Would a 32-core processor help?",["Yes, 32 times","Hardly. Writing doesn't need many cores","Yes, but only at night","It would get slower"],1,"First look at memory and disk."]
+["Your laptop is slow when you write letters. Would a 32-core processor help?",["Yes, 32 times","Hardly. Writing doesn't need many cores","Yes, but only at night","It would get slower"],1,"First look at memory and disk."],
+["Chip A has 5 GHz and needs 2 beats for each instruction. Chip B has 3 GHz and needs 1. Which is faster for the same instructions?",["A, because 5 is more than 3","B","Both the same","You can't tell without the color"],1,"A does 2.5 billion instructions a second, and B does 3 billion."],
+["Core A changes a value that core B has in its cache. What does the chip do?",["Nothing","It makes B's copy invalid, so B must fetch the new value","It stops core B for good","It adds both values"],1,"Otherwise B would go on working with the old value."]
 ]};
 </script>
 <script src="assets/site.js"></script>
@@ -231,7 +286,19 @@ const SI=[1,2,4,8,16];function sim(){const w=SI[+$("siR").value],n=Math.ceil(16/
 const GU=[["Nearly always yes","YYYYYYYNYYYYYYYN"],["Yes and no in turn","YNYNYNYNYNYNYNYN"],["A coin","r"],["First no, then yes","NNNNNNNNYYYYYYYY"]];function gu(i){on("guB",i);let h=GU[i][1];if(h=="r")h=[...Array(16)].map(()=>Math.random()<.5?"Y":"N").join("");let c=2,ok=0;$("guS").innerHTML=[...h].map(x=>{const g=c>=2?"Y":"N",r=g==x;if(r)ok++;c=x=="Y"?Math.min(3,c+1):Math.max(0,c-1);return`<span class="${r?"y":"n"}">${x}<span class="vh"> ${r?"guessed right":"guessed wrong"}</span></span>`}).join("");$("guM").innerHTML=`<b>${ok} of 16 right.</b> ${ok<16?"Crossed out: guessed wrong. ":""}`+["That's how loops look: again, again, again, and then done. One mistake at the end of each round is hard to avoid.","For this simple guesser, it's a trap. Better ones notice the pattern at once.","Nobody can guess a coin. Unsorted data feels like this to a chip, so the same program can be quicker on a sorted list.","It takes two mistakes before it changes its mind. Then it's sure again."][i]}btns("guB",GU.map(g=>g[0]),gu);
 
 const WT=["The grid already holds the fixed numbers, the weights. Now new numbers come in from the left.","In the first beat, only the corner works. It multiplies, passes the result <b>down</b> and its input <b>to the right</b>.","The wave spreads. Nobody has to fetch anything from memory, because each number comes from the neighbor.","Now most of the cells work at the same time, each on its own small sum.","The first finished results fall out at the bottom, and from now on more follow with every beat."];stepper("waS",WT.map(t=>({t})),(_,s)=>{let h="";for(let r=0;r<4;r++)for(let c=0;c<4;c++){const o=s>0&&r+c<=(s-1)*2;h+=`<rect x="${70+c*62}" y="${14+r*52}" width="48" height="40" rx="8" fill="${o?"var(--hi)":"var(--card)"}" stroke="currentColor" stroke-width="2"/><text x="${94+c*62}" y="${39+r*52}" font-size="14" text-anchor="middle"${o?' style="fill:#15161c"':""}>× +</text>`}for(let r=0;r<4;r++)h+=ar(24,34+r*52,62,34+r*52,"var(--blue)",4);if(s==4)for(let c=0;c<4;c++)h+=ar(94+c*62,218,94+c*62,246,"var(--good)",4);$("waD").innerHTML=h;$("waD").setAttribute("aria-label","Step "+(s+1)+" of the wave")});
-SITE.boot(()=>{fo(0);$("coN").value=3;$("coP").value=80;cor();la(0);ri(0);$("siR").value=0;sim();gu(0)});
+/* a cache with four places */
+const CB=[["A fixed place",1],["Two to choose from",2],["Any place",4]],CP=[["0 4 0 4 0 4",[0,4,0,4,0,4]],["0 1 2 3 0 1 2 3",[0,1,2,3,0,1,2,3]],["0 2 4 0 2 4",[0,2,4,0,2,4]]];let ca=0,cq=0;
+function cache(){on("caB",ca);on("caP",cq);const w=CB[ca][1],n=4/w,S=[...Array(n)].map(()=>[]);let hits=0;$("caS").innerHTML=CP[cq][1].map(a=>{const g=S[a%n],k=g.indexOf(a),hit=k>=0;if(hit){hits++;g.splice(k,1)}else if(g.length==w)g.shift();g.push(a);return`<span class="${hit?"y":"n"}" style="text-decoration:none">${a}<span class="vh"> ${hit?"hit":"miss"}</span></span>`}).join("");const N=CP[cq][1].length;$("caE").textContent="Green: hit. Red: miss. In order: "+[...$("caS").children].map(e=>e.className=="y"?"hit":"miss").join(", ")+".";
+$("caM").innerHTML=`<b>${hits} of ${N} are hits.</b> `+[["Pieces 0 and 4 have the same fixed place, so they keep throwing each other out. The other places stay empty.","Each of the four has its own place. The second time round, everything is there.","Pieces 0 and 4 share a place. Only 2 is left in peace."],["Now 0 and 4 fit side by side in the same group.","Two in each group. That fits exactly.","Bad luck: all three belong to the same group of two, so the oldest is thrown out each time. Here the fixed place was better."],["They sit side by side. But the chip had to look in all four places.","All four fit.","All three fit. The free choice wins, but searching everywhere costs time and power in a large cache."]][ca][cq]}
+btns("caB",CB.map(c=>c[0]),i=>{ca=i;cache()});btns("caP",CP.map(c=>c[0]),i=>{cq=i;cache()});
+/* two copies of one price */
+let cc;function ccd(m){const c=(i,x)=>{const v=cc.c[i],o=cc.old[i];return box(x,20,130,70,"Core "+"AB"[i]+"|"+(v!=null?"copy: $"+v:o!=null?"crossed out":"no copy"),v!=null?(cc.dirty==i?"var(--hi)":"var(--g)"):"var(--card)",v!=null&&cc.dirty==i?"#15161c":0)};$("ccS").innerHTML=c(0,10)+c(1,200)+box(90,136,160,60,"Memory|$"+cc.m+(cc.dirty!=null?" (out of date)":""))+`<path d="M75 90V112H265V90M170 112V136" fill="none" stroke="currentColor" stroke-width="2.5"/>`;$("ccS").setAttribute("aria-label",[0,1].map(i=>`Core ${"AB"[i]}: ${cc.c[i]!=null?"$"+cc.c[i]:"no valid copy"}`).join(". ")+`. Memory: $${cc.m}`);$("ccM").innerHTML=m}
+const get=i=>{const o=1-i;if(cc.c[i]!=null)return"";let t;if(cc.dirty==o){cc.m=cc.c[o];cc.dirty=null;t=`Core ${"AB"[o]} has the newest price, so it hands it over, and the memory is brought up to date.`}else t="It comes from the memory.";cc.c[i]=cc.m;cc.old[i]=null;return t},ccr=()=>{cc={m:5,c:[null,null],old:[null,null],dirty:null};ccd("The price is $5. Nobody has a copy yet. Let both cores read, then let one of them write.")};
+const rd=i=>{const t=get(i);ccd(t?`<b>Core ${"AB"[i]} gets $${cc.c[i]}.</b> ${t}`:`<b>A hit.</b> Core ${"AB"[i]} already has the right price, $${cc.c[i]}.`)},wr=i=>{const t=get(i),o=1-i,had=cc.c[o]!=null;if(had){cc.old[o]=cc.c[o];cc.c[o]=null}cc.c[i]++;cc.dirty=i;ccd(`<b>Core ${"AB"[i]} writes $${cc.c[i]}.</b> ${t?"First it had to fetch the price. ":""}${had?`Core ${"AB"[o]}'s copy is crossed out, so nobody can use the old price.`:"Nobody else has a copy, so there's nothing to cross out."} The memory gets the new price later.`)};
+$("ccA").addEventListener("click",()=>rd(0));$("ccB").addEventListener("click",()=>rd(1));$("ccC").addEventListener("click",()=>wr(0));$("ccD").addEventListener("click",()=>wr(1));$("ccR").addEventListener("click",ccr);
+/* time = instructions x CPI / clock */
+function cpi(){const g=+$("cpA").value/10,c=+$("cpB").value/4,t=10*c/g,o=10*1/3;$("cpG").textContent=g;$("cpI").textContent=c;const m=Math.max(t,o),W=v=>Math.max(4,v/m*320),f=v=>v.toFixed(v<1?2:1)+" s";$("cpS").innerHTML=[["Your chip",t,"var(--blue)"],["The other chip: 3 GHz, 1 beat",o,"var(--g)"]].map(([n,v,k],i)=>`<text x="10" y="${22+i*74}" font-size="15">${n}: ${f(v)}</text><rect x="10" y="${32+i*74}" width="${W(v)}" height="30" rx="4" fill="${k}" stroke="currentColor"/>`).join("");$("cpS").setAttribute("aria-label",`Your chip ${f(t)}, the other ${f(o)}`);$("cpM").innerHTML=`10 × ${c} ÷ ${g} = <b>${f(t)}</b>. `+(Math.abs(t-o)<.01?"Exactly as fast as the other one.":t<o?'<span class="ok">Yours is faster.</span>'+(g<3?" And with a slower clock!":""):`<span class="no">The other one is faster.</span>${g>3?" Your clock is quicker, but each instruction takes too many beats.":""}`)}["cpA","cpB"].forEach(k=>$(k).addEventListener("input",cpi));
+SITE.boot(()=>{cache();ccr();$("cpA").value=50;$("cpB").value=8;cpi();fo(0);$("coN").value=3;$("coP").value=80;cor();la(0);ri(0);$("siR").value=0;sim();gu(0)});
 }
 </script>
 <script src="assets/home.js"></script>

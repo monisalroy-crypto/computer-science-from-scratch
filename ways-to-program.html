@@ -30,7 +30,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>Ask three cooks for tomato soup and you'll get three good soups, made in three different ways. Programs are the same. The computer doesn't care about style. The people who have to read and change the program care very much.</p>
 <p>You already know the building blocks: loops, functions and objects. This lesson is about the <b>ways of thinking</b> behind them, and about the hundreds of languages that grew from them.</p>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#three">Three styles</a><a href="#fit">Which one fits?</a><a href="#say">What, not how</a><a href="#pure">Side effects</a><a href="#pipe">A pipeline</a><a href="#same">One order, many answers</a><a href="#types">When you notice</a><a href="#strong">Strict or helpful</a><a href="#inherit">Family or toolbox?</a><a href="#speed">Quick to write or run</a><a href="#choose">Your first language</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#three">Three styles</a><a href="#fit">Which one fits?</a><a href="#say">What, not how</a><a href="#pure">Side effects</a><a href="#pipe">A pipeline</a><a href="#remember">Functions with a memory</a><a href="#same">One order, many answers</a><a href="#types">When you notice</a><a href="#strong">Strict or helpful</a><a href="#inherit">Family or toolbox?</a><a href="#speed">Quick to write or run</a><a href="#choose">Your first language</a><a href="#quiz-sec">Quiz</a></div></nav>
 <main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
@@ -98,7 +98,21 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 </div></section>
 
-<section class="band" id="same"><div class="in">
+<section class="band" id="remember"><div class="in">
+<h2>Functions that remember, and work that waits</h2>
+<div class="two">
+<div>
+<p>Two more tricks come from the functional style. Python, JavaScript and many other languages have them too.</p>
+<p><b>A function that remembers.</b> A function can make another function and hand it over. The new one keeps the values that were around when it was made, like a waiter who remembers your table. It's called a <a class="term" href="#words" data-g="closure">closure</a>.</p>
+<p><b>Work that waits.</b> With <a class="term" href="#words" data-g="lazy">lazy evaluation</a>, a value is worked out only when somebody asks for it. A toaster makes the next slice when you want one, not all the slices of the year at breakfast. So even an endless list is no problem.</p>
+<div class="row" id="reB"></div>
+<p class="msg" id="reM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div id="reE"></div>
+</div>
+</div></section>
+
+<section class="band pale" id="same"><div class="in">
 <h2>One order, many answers</h2>
 <div class="two">
 <div>
@@ -110,7 +124,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 </div></section>
 
-<section class="band pale" id="types"><div class="in">
+<section class="band" id="types"><div class="in">
 <h2>When do you notice the mistake?</h2>
 <div class="two">
 <div>
@@ -122,7 +136,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 </div></section>
 
-<section class="band" id="strong"><div class="in">
+<section class="band pale" id="strong"><div class="in">
 <span class="lv">Advanced: how it's built</span>
 <h2>What's 3 plus "4"?</h2>
 <div class="two">
@@ -135,7 +149,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 </div></section>
 
-<section class="band pale" id="inherit"><div class="in">
+<section class="band" id="inherit"><div class="in">
 <h2>A family tree or a toolbox?</h2>
 <div class="two">
 <div>
@@ -147,7 +161,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p style="margin-top:16px">The rule of thumb: use inheritance if something really <b>is</b> a kind of the other. If it only <b>has</b> or <b>can do</b> something, put it in as a part. This is known as "composition over inheritance".</p>
 </div></section>
 
-<section class="band" id="speed"><div class="in">
+<section class="band pale" id="speed"><div class="in">
 <h2>Quick to write, or quick to run?</h2>
 <p>The lesson How programming languages work shows how compilers and interpreters do their job. Here's what that means for your choice.</p>
 <table class="stack"><thead><tr><th>Language</th><th>Types are checked</th><th>Usually</th><th>Often used for</th></tr></thead><tbody>
@@ -161,7 +175,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </tbody></table>
 </div></section>
 
-<section class="band pale" id="choose"><div class="in">
+<section class="band" id="choose"><div class="in">
 <h2>What do you want to do?</h2>
 <div class="two">
 <div>
@@ -174,7 +188,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div></section>
 
 
-<section class="band" id="quiz-sec"><div class="in">
+<section class="band pale" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
@@ -200,7 +214,9 @@ gl:[
 ["side","Side effect","A change outside the function.","Asking for the time and getting the clock moved.","Saving, printing, changing a list"],
 ["poly","Polymorphism","The same order, carried out differently by different objects.","\"Speak!\" The dog barks, the cat meows.","shape.area()"],
 ["static","Static types","The kinds of data are checked before the program runs.","Tickets checked before boarding.","Java, C, Rust, TypeScript"],
-["dynamic","Dynamic types","The kinds of data are checked while it runs.","Tickets checked during the journey.","Python, JavaScript"]
+["dynamic","Dynamic types","The kinds of data are checked while it runs.","Tickets checked during the journey.","Python, JavaScript"],
+["closure","Closure","A function that keeps the values that were around when it was made.","A waiter who remembers your table.","A counter that knows its own number"],
+["lazy","Lazy evaluation","Working something out only when it's needed.","Toasting the next slice when somebody wants it.","An endless list, read one item at a time"]
 ],
 quiz:[
 ["What's the main idea of the object-oriented style?",["Everything in one long list","Data and its actions belong together","No functions","Only numbers"],1,"The object looks after its own data."],
@@ -211,11 +227,13 @@ quiz:[
 ["Python says that 3 + \"4\" is an error. What does JavaScript say?",["7","\"34\"","An error as well","Nothing"],1,"It turns the 3 into text and joins them."],
 ["A car has an engine. Should Car inherit from Engine?",["Yes, always","No. A car isn't a kind of engine, so the engine should be a part","Only if it's fast","Only in Java"],1,"\"Has a\" means a part. \"Is a\" can mean inheritance."],
 ["Why are pure functions easy to test?",["They're short","You only have to compare input and output","They're written in Python","They never have bugs"],1,"There's no hidden state that you'd have to prepare."],
-["Which language must you learn first?",["C, always","The hardest one","None in particular: choose one that fits your goal","Haskell"],2,"The ideas carry over to the next one."]
+["Which language must you learn first?",["C, always","The hardest one","None in particular: choose one that fits your goal","Haskell"],2,"The ideas carry over to the next one."],
+["A list of all whole numbers never ends. How can a program use it anyway?",["It can't","With lazy evaluation, it only makes the numbers that are asked for","It needs endless memory","It sorts the list first"],1,"Nothing is worked out until somebody asks."]
 ]};
 </script>
 <script src="assets/site.js"></script>
 <script src="assets/py.js"></script>
+<script src="assets/sql.js"></script>
 <script>
 {
 const {$,RM,esc,stepper}=SITE;
@@ -236,7 +254,8 @@ const SR=[["Python",'>>> 3 + "4"\nTypeError: unsupported operand type(s)\nfor +:
 const HI=["var(--hi)","#15161c"],box=(x,y,w,h,t,f,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${f||"var(--card)"}" stroke="currentColor" stroke-width="2"/>${String(t).split("|").map((s,i,a)=>`<text x="${x+w/2}" y="${y+h/2+5+(i-(a.length-1)/2)*17}" font-size="14" text-anchor="middle"${c?` style="fill:${c}"`:""}>${s}</text>`).join("")}`,ar=(x1,y1,x2,y2,c,w,d)=>{const l=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/l,v=(y2-y1)/l;return`<path d="M${x1} ${y1}L${x2} ${y2}M${x2-u*10-v*6} ${y2-v*10+u*6}L${x2} ${y2}L${x2-u*10+v*6} ${y2-v*10-u*6}" fill="none" stroke="${c||"currentColor"}" stroke-width="${w||2.5}"${d?` stroke-dasharray="${d}"`:""}/>`};
 stepper("ihS",["A small game. Bird has a method fly(). Eagle and Sparrow inherit it. Wonderful, written only once.","Now a penguin joins. It's a bird, so it inherits fly(). Penguins fly through the picture, and the players laugh.","A quick repair: FlyingBird and SwimmingBird. But the duck can do both. Which branch does it belong to?","The other way: a bird simply gets parts. The duck has wings and flippers. The penguin has only flippers. Any mix is possible, without a family tree."].map(t=>({t})),(s,i)=>{let h="";if(i<2){h=box(110,20,120,46,"Bird|fly()",...HI)+box(10,140,96,44,"Eagle")+box(122,140,96,44,"Sparrow")+ar(170,66,58,138)+ar(170,66,170,138);if(i)h+=box(234,140,96,44,"Penguin","var(--bad)","var(--bg)")+ar(170,66,282,138,"var(--bad)",3)}else if(i==2)h=box(120,14,100,40,"Bird")+box(20,96,130,44,"FlyingBird")+box(190,96,140,44,"SwimmingBird")+ar(170,54,85,94)+ar(170,54,260,94)+box(120,184,100,44,"Duck ?","var(--bad)","var(--bg)")+ar(85,140,150,182,"var(--bad)",3)+ar(260,140,190,182,"var(--bad)",3);else h=[["Eagle",1,0],["Penguin",0,1],["Duck",1,1]].map((r,k)=>box(10,16+k*74,100,50,r[0])+(r[1]?box(126,16+k*74,90,50,"Wings",...HI):"")+(r[2]?box(232,16+k*74,98,50,"Flippers",...HI):"")).join("");$("ihD").innerHTML=h;$("ihD").setAttribute("aria-label",s.t)});
 const CH=[["Work with data or AI","<b>Python.</b> Nearly all the tools exist for it. Add SQL soon."],["Build websites","<b>JavaScript</b>, together with HTML and CSS. HTML and CSS describe the page, JavaScript makes it do things. It runs in every browser. Later, TypeScript."],["Make a phone app","<b>Kotlin</b> for Android, <b>Swift</b> for the iPhone. Or one language for both, such as Dart with Flutter."],["Make games","<b>C#</b> with Unity, <b>C++</b> with Unreal, or <b>GDScript</b> with Godot, which resembles Python."],["Program small devices","<b>C or C++</b> on an Arduino, or <b>MicroPython</b> on slightly larger boards."],["Get a job in a large company","Often <b>Java</b> or <b>C#</b>, and always <b>SQL</b>. Look at job ads near you."],["I don't know yet","<b>Python.</b> It's easy to read, and it's useful almost everywhere. You've already begun."]];function ch(i){on("chB",i);$("chM").innerHTML=CH[i][1]}btns("chB",CH.map(c=>c[0]),ch);
-SITE.boot(()=>{ste=PY.mount($("stE"),{rows:13,code:ST[0][1]});btns("stB",ST.map(s=>s[0]),st);st(0);sa(0);pur();pi();ty(0);sr(0);ch(6)});
+let ree;const RE=[["A function that remembers",'def make_counter():\n    n = 0\n    def press():\n        nonlocal n\n        n = n + 1\n        return n\n    return press\n\ndoor_a = make_counter()\ndoor_b = make_counter()\nprint("door A:", door_a())\nprint("door A:", door_a())\nprint("door B:", door_b())',"<b>Each counter has its own n.</b> The function <code>make_counter</code> finished long ago, but <code>press</code> still remembers its n. The word <code>nonlocal</code> says: change that n, don't make a new one."],["Work that waits",'def numbers():\n    n = 1\n    while True:\n        print("making", n)\n        yield n\n        n = n + 1\n\nfor x in numbers():\n    if x * x > 50:\n        print("found:", x)\n        break',"<b>The loop in <code>numbers</code> never ends, but the program does.</b> The word <code>yield</code> hands over one number and then waits. After 8, nobody asks for more, so 9 is never made."]];function re2(i){on("reB",i);$("reM").innerHTML=RE[i][2];ree.set(RE[i][1]);ree.run()}
+SITE.boot(()=>{ree=PY.mount($("reE"),{rows:14,code:RE[0][1]});btns("reB",RE.map(r=>r[0]),re2);re2(0);ste=PY.mount($("stE"),{rows:13,code:ST[0][1]});btns("stB",ST.map(s=>s[0]),st);st(0);sa(0);pur();pi();ty(0);sr(0);ch(6)});
 }
 </script>
 <script src="assets/home.js"></script>

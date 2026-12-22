@@ -31,7 +31,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>You may never have seen Linux on a desk. But you use it every day: it's inside Android phones, most web servers, many routers and TVs. In 2017, it was running on every one of the 500 fastest computers in the world.</p>
 <p>If you work with servers, the cloud or a Raspberry Pi, you'll meet it sooner or later. This lesson gets you ready for that first meeting. For the commands themselves, see the Terminal lesson.</p>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What it is</a><a href="#tree">One tree of folders</a><a href="#rights">Who may do what</a><a href="#boss">The all-powerful user</a><a href="#pack">Installing programs</a><a href="#serv">Services</a><a href="#fix">The website is down</a><a href="#start">How to start</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What it is</a><a href="#tree">One tree of folders</a><a href="#rights">Who may do what</a><a href="#boss">The all-powerful user</a><a href="#pack">Installing programs</a><a href="#serv">Services</a><a href="#kinds">Large or small engine?</a><a href="#fix">The website is down</a><a href="#start">How to start</a><a href="#quiz-sec">Quiz</a></div></nav>
 <main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
@@ -122,7 +122,20 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 </div></section>
 
-<section class="band pale" id="fix"><div class="in">
+<section class="band pale" id="kinds"><div class="in">
+<h2>Large engine or small engine? Ways to build a kernel</h2>
+<div class="two">
+<div>
+<p>Everything inside the kernel may do anything. That's quick, but a mistake there can stop the whole computer. So how much should be inside? There are two schools, and a middle way.</p>
+<div class="row" id="kiB"></div>
+<p class="msg" id="kiM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="kiC">Let the printer driver crash</button></div>
+</div>
+<div class="panel"><svg id="kiS" viewBox="0 0 340 250" role="img"></svg></div>
+</div>
+</div></section>
+
+<section class="band" id="fix"><div class="in">
 <h2>A real task: the website is down</h2>
 <div class="two">
 <div>
@@ -133,7 +146,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 </div></section>
 
-<section class="band" id="start"><div class="in">
+<section class="band pale" id="start"><div class="in">
 <h2>How to try it yourself</h2>
 <div class="cards">
 <div class="card"><h3>On Windows</h3><p>Install WSL, "Windows Subsystem for Linux", from Microsoft. You get a real Linux in a window.</p></div>
@@ -145,14 +158,14 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div></section>
 
 
-<section class="band pale" id="quiz-sec"><div class="in">
+<section class="band" id="quiz-sec"><div class="in">
 <h2>Quick quiz</h2>
 <p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Linux ran all 500 of the fastest computers in 2017.<span><a href="https://www.linuxfoundation.org/blog/blog/linux-runs-all-of-the-worlds-fastest-supercomputers">Linux Runs All of the World&#x27;s Fastest Supercomputers</a>, Linux Foundation.</span></li></ul>
+<ul><li>Linux ran all 500 of the fastest computers in 2017.<span><a href="https://www.linuxfoundation.org/blog/blog/linux-runs-all-of-the-worlds-fastest-supercomputers">Linux Runs All of the World&#x27;s Fastest Supercomputers</a>, Linux Foundation.</span></li><li>In a microkernel, drivers and file systems run outside the kernel.<span><a href="https://sel4.systems/About/FAQ.html">Frequently Asked Questions</a>, seL4 Foundation.</span></li></ul>
 <div class="srckeep"><p class="src">The server and its messages are simplified and made up. Real output is longer. The 2017 figure comes from the <a href="https://www.linuxfoundation.org/blog/blog/linux-runs-all-of-the-worlds-fastest-supercomputers">Linux Foundation</a>.</p></div></div><!--/sources-->
 </div></section>
 
@@ -171,7 +184,8 @@ gl:[
 ["pkg","Package manager","Installs, updates and removes programs from a trusted store.","An app store you talk to by typing.","apt, dnf, apk"],
 ["service","Service","A program that runs in the background, without a window.","The fridge: nobody looks at it, but it always runs.","Web server, database"],
 ["systemd","systemd","Starts services and restarts them when needed.","The stage manager of a theater.","systemctl start shop"],
-["log","Log","A diary in which programs write what they do.","A ship's logbook.","journalctl, /var/log"]
+["log","Log","A diary in which programs write what they do.","A ship's logbook.","journalctl, /var/log"],
+["micro","Microkernel","A kernel that does as little as possible. Drivers and file systems run outside it.","A small office that only hands out keys. The workshops are across the road.","seL4, QNX"]
 ],
 quiz:[
 ["What is Linux, strictly speaking?",["A website","The kernel, the core of an operating system","A brand of computer","A word processor"],1,"The rest comes from the distribution."],
@@ -182,7 +196,8 @@ quiz:[
 ["Why not work as root all the time?",["It's slower","One slip can destroy the whole system","It's not allowed by law","It uses more memory"],1,"Borrow the power only when needed."],
 ["You started a service, but after a restart of the computer it's gone. What was missing?",["A longer cable","Enable","A new disk","A password"],1,"Start is for now. Enable is for every start."],
 ["Something doesn't work on a server. What's the best first step?",["Reinstall everything","Read the status and the log","Delete some files","Give all rights to everybody"],1,"The diary usually says what's wrong."],
-["Where do programs normally come from on Linux?",["Any website","The package manager's trusted store","An email","A DVD"],1,"With everything they need, and updates later."]
+["Where do programs normally come from on Linux?",["Any website","The package manager's trusted store","An email","A DVD"],1,"With everything they need, and updates later."],
+["What's the main advantage of a small kernel?",["It's always faster","A crash in a driver doesn't take the whole system with it","It needs no drivers","It has better pictures"],1,"The driver runs outside, so it can be started again."]
 ]};
 </script>
 <script src="assets/site.js"></script>
@@ -215,7 +230,12 @@ btns("seB",SA,i=>{let m;if(i==0){m=sv.r?"It was already running.":"The shop is o
 
 const FX=[["systemctl status shop","Is the service running?","shop.service - the web shop\n  Active: failed\n  shop: cannot write session file","It stopped, and there's a first hint: it couldn't <b>write</b> something. Why not?"],["journalctl -u shop -n 3","What does its diary say?","09:12 order saved\n09:13 write failed:\n      No space left on device\n09:13 shop stopped","That's clear: the disk is full. But with what?"],["df -h","How full are the disks?","Filesystem  Size  Used  Use%\n/dev/sda1    40G   40G  100%","100%. Now find the big eater."],["du -sh /var/*","Which folder is so big?","1.2G  /var/lib\n 36G  /var/log\n 12K  /var/tmp","The diaries themselves! One program has been writing the same line over and over."],["chmod -R 777 /","Give all rights to everybody","(please don't)","<span class=\"no\">Not quite.</span> It doesn't make any room, and it breaks the protection of the whole system. Many services refuse to work afterwards."],["Tidy the log, then start","Make room, and start the shop","$ sudo logrotate -f /etc/logrotate.conf\n$ sudo systemctl start shop\n  Active: active (running)",""]];let fs=new Set();
 $("fxB").innerHTML=FX.map((f,i)=>`<button type="button" data-i="${i}">${f[1]}</button>`).join("");$("fxB").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i;on("fxB",i);if(i==5&&!(fs.has(3)&&(fs.has(1)||fs.has(2)))){$("fxX").textContent="(not yet)";$("fxM").innerHTML='<span class="no">Not quite.</span> Do you already know what\'s wrong, and which folder is the problem? Look first.';return}fs.add(i);$("fxX").textContent=(i<5?"$ "+FX[i][0]+"\n":"")+FX[i][2];$("fxM").innerHTML=i==5?'<span class="ok">The shop is open again.</span> You squeezed the old diaries and deleted the oldest. Now the job for tomorrow: make sure logs are limited, and set an alarm at 80% full, so it never comes to this again.':FX[i][3]});
-SITE.boot(()=>{di(0);ft(0);rwd();sed("The shop is installed, but it isn't running.");$("fxX").textContent="$ ssh you@shop.example\nWelcome."});
+let ki=0,kc=0;const KI=[["One large kernel","Drivers, files and network all run <b>inside</b>. The parts can call each other directly, which is quick. Linux is built like this. It can load and remove parts while it runs, but once loaded, they're inside too.","The driver was inside the kernel, with all its rights. In the worst case, it writes over something important and <b>the whole computer stops</b>."],["A small kernel","A <b>microkernel</b> only shares out processor and memory and carries messages. Everything else runs <b>outside</b>, like an ordinary program. seL4 and QNX are built like this, and they're used where a failure would be dangerous. The price: more messages back and forth.","The driver was only a program outside the kernel. <b>The rest carries on</b>, and the system can start the driver again."],["In between","Some parts are inside for speed, and others are outside for safety. Windows and macOS are often called <b>hybrid</b> kernels. Where exactly the line runs differs, and people argue about the word.","It depends on which side the driver is. Here it's outside, so <b>the rest carries on</b>. A graphics driver inside could still stop everything."]];
+function kin(){on("kiB",ki);const P=["Files","Network","Printer driver"],ins=[[1,1,1],[0,0,0],[1,1,0]][ki],dead=kc&&ins[2],top=ki==0?66:ki==1?176:120,B=(x,y,w,t,f,c)=>`<rect x="${x}" y="${y}" width="${w}" height="38" rx="8" fill="${f||"var(--card)"}" stroke="currentColor" stroke-width="2"/><text x="${x+w/2}" y="${y+24}" font-size="14" text-anchor="middle"${c?` style="fill:${c}"`:""}>${t}</text>`;let h=`<rect x="6" y="${top}" width="328" height="${244-top}" rx="12" fill="${dead?"var(--bad)":"var(--g)"}" stroke="currentColor" stroke-width="2"/>`,li=0,lo=0;h+=B(20,10,140,"App 1")+B(180,10,140,"App 2");
+P.forEach((n,k)=>{const bad=kc&&k==2,t=n+(bad?": crashed":""),w=k==2?(ki==2?190:300):140,x=k==2?20:20+k*160,y=k==2?(ki==0?128:ki==1?124:68):(ki==0?80:ki==1?76:134);h+=B(x,y,w,t,bad?"var(--bad)":"",bad?"var(--bg)":0)});
+h+=`<text x="170" y="${ki==0?194:ki==1?206:200}" font-size="15" text-anchor="middle"${dead?' style="fill:var(--bg)"':""}>${dead?"Kernel: stopped":"Kernel: processor, memory, messages"}</text>`;$("kiS").innerHTML=h;$("kiS").setAttribute("aria-label",KI[ki][0]+(kc?dead?": the whole kernel has stopped":": only the driver has crashed":": "+(ki==0?"everything inside":ki==1?"files, network and driver outside":"files and network inside, printer driver outside")));$("kiM").innerHTML=KI[ki][1+kc];$("kiC").textContent=kc?"Start again":"Let the printer driver crash"}
+btns("kiB",KI.map(k=>k[0]),i=>{ki=i;kc=0;kin()});$("kiC").addEventListener("click",()=>{kc^=1;kin()});
+SITE.boot(()=>{kin();di(0);ft(0);rwd();sed("The shop is installed, but it isn't running.");$("fxX").textContent="$ ssh you@shop.example\nWelcome."});
 }
 </script>
 <script src="assets/home.js"></script>
