@@ -75,6 +75,13 @@ input[type=range]{width:100%}
 </div>
 <div class="panel"><div class="mach" id="fnM" aria-live="polite"></div><p class="msg" id="fnT"></p><pre id="fnP" style="margin:0"></pre></div>
 </div>
+<h3 id="pairs" style="margin-top:28px">One-to-one, and why it matters</h3>
+<p>Give each guest a coat hook. If no two guests share a hook, the function from guests to hooks is <b>one-to-one</b>. If no hook stays empty, it's <b>onto</b>. If both are true, guests and hooks match up exactly, and you can go back from the hook to the guest.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Function</th><th>One-to-one?</th><th>So</th></tr></thead><tbody>
+<tr><td data-label="Function">Person to birthday</td><td data-label="One-to-one?">No, two people can share one</td><td data-label="So">You can't tell the person from the birthday</td></tr>
+<tr><td data-label="Function">Encrypting with a fixed key</td><td data-label="One-to-one?">Yes, it must be</td><td data-label="So">Otherwise nobody could decrypt it</td></tr>
+<tr><td data-label="Function">Fingerprint of a file (a hash)</td><td data-label="One-to-one?">No, there are more files than fingerprints</td><td data-label="So">You can't get the file back</td></tr>
+</tbody></table>
 </div></section>
 
 <section class="band pale" id="double"><div class="in">
@@ -114,6 +121,10 @@ input[type=range]{width:100%}
 <div class="panel"><svg id="vnS" viewBox="0 0 400 210" role="img"></svg><pre id="vnP" style="margin:10px 0 0"></pre></div>
 </div>
 <p style="margin-top:14px">Did you notice the words <b>and</b>, <b>or</b> and <b>not</b>? They're the same rules as in the Binary and logic lesson. Databases use them too, to match up two lists.</p>
+<h3 id="sizes" style="margin-top:28px">Are two groups the same size?</h3>
+<p>You don't have to count to compare. If every guest has a chair and no chair is empty, there are as many chairs as guests. Pair them up, and you're done. The size of a set is called its <b>cardinality</b>.</p>
+<p>Now try that with sets that never end. Pair 1 with 2, 2 with 4, 3 with 6, and so on. Every whole number gets an even partner, and no even number is left out. So there are <b>as many even numbers as whole numbers</b>, although the even ones seem to be only half.</p>
+<p>But not all endless sets are the same size. Georg Cantor showed in the 1870s that the numbers between 0 and 1, with endlessly many decimal places allowed, can't be paired with the whole numbers. However you try, some are left over. This matters for computers. Every program is a finite text, so programs can be numbered 1, 2, 3 and so on. The yes-or-no questions that can be asked about every whole number, such as "Is it even?" or "Is it prime?", can't be. So there must be questions that <b>no program</b> can answer.</p>
 </div></section>
 
 <section class="band pale" id="logs"><div class="in">
@@ -156,7 +167,7 @@ input[type=range]{width:100%}
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Two people can agree on a secret in public, as shown in 1976.<span><a href="https://ee.stanford.edu/~hellman/publications/24.pdf">New Directions in Cryptography</a>, Whitfield Diffie and Martin Hellman, 1976.</span></li><li>In Python, % gives the remainder.<span><a href="https://docs.python.org/3/reference/expressions.html">Expressions</a>, Python documentation.</span></li></ul>
+<ul><li>Two people can agree on a secret in public, as shown in 1976.<span><a href="https://ee.stanford.edu/~hellman/publications/24.pdf">New Directions in Cryptography</a>, Whitfield Diffie and Martin Hellman, 1976.</span></li><li>In Python, % gives the remainder.<span><a href="https://docs.python.org/3/reference/expressions.html">Expressions</a>, Python documentation.</span></li><li>Cantor showed in 1873 that some endless sets are larger than others.<span><a href="https://mathshistory.st-andrews.ac.uk/DSB/Cantor.pdf">Cantor, Georg</a>, Dictionary of Scientific Biography, at MacTutor.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://docs.python.org/3/reference/expressions.html#binary-arithmetic-operations">Python documentation, the % operator</a>; <a href="https://docs.python.org/3/tutorial/datastructures.html#sets">Python tutorial, sets</a>; <a href="https://ee.stanford.edu/~hellman/publications/24.pdf">Diffie and Hellman, New Directions in Cryptography (1976)</a>; <a href="https://www.nist.gov/pqcrypto">NIST, post-quantum cryptography</a>.</p></div></div><!--/sources-->
 </div></section>
 

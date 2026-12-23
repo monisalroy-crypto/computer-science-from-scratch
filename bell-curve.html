@@ -133,6 +133,14 @@
 <p style="margin-top:18px"><b>Check it in Python.</b> <code>random.gauss(10, 1)</code> gives one number from a bell curve with average 10 and standard deviation 1. Change the numbers and run it again.</p>
 <div id="pyE"></div>
 <div class="note" style="margin-top:20px"><b>One exact value has a chance of 0.</b> A battery can last 10 hours, 10.01 or 10.0137. There's no end to the possible values, so no single one gets a share. That's why you ask about a <b>range</b>, such as "between 9 and 11". The chance is the area under that part of the curve.</div>
+<h3 id="density" style="margin-top:28px">When any value is possible</h3>
+<p>A bus comes every 10 minutes, and you arrive at a random moment. What's the chance that you wait <b>exactly</b> 4 minutes, not a millionth of a second more or less? It's 0. There are endlessly many possible times, so each single one has no chance worth naming. Still, you'll wait <b>some</b> time.</p>
+<p>So with such numbers, you ask about a range instead. The chance of waiting between 2 and 5 minutes is 3 of the 10 minutes, so 30%. In a picture, it's an <b>area</b>:</p>
+<ul>
+<li>Draw a line at the height 1/10, from 0 to 10 minutes. The whole area under it is 10 × 1/10 = 1. One of the times must happen.</li>
+<li>The part from 2 to 5 has the area 3 × 1/10 = 0.3.</li>
+</ul>
+<p>The height of the line is called the <b>density</b>. It isn't a chance itself, but it says where the chances are crowded together. For the bus, the line is flat. For heights of people, it's roughly a bell, high in the middle and low at the edges. The rule is the same for both: chance = area.</p>
 </div></section>
 
 <section class="band pale" id="settle"><div class="in">

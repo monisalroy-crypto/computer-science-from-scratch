@@ -297,6 +297,14 @@ END</pre>
 <div class="card"><h3>Rust</h3><p><b>Driftsort</b> for its stable sort.</p></div>
 </div>
 <p class="src">Sources: Wikipedia "Sorting algorithm", Harvard CS50, University of Liverpool, V8 blog, Java SE 21 docs, Go 1.19 release notes, Rust source docs.</p>
+<h3 id="stable" style="margin-top:28px">What happens to equals?</h3>
+<p>Sort a list of people by name. Then sort it again by city. Are the people within each city still in order of their names? Only if the sorting method is <b>stable</b>: items that count as equal keep the order they had before.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Before (by name)</th><th>Stable, by city</th><th>Not stable, by city</th></tr></thead><tbody>
+<tr><td data-label="Before (by name)">Ana, Rome</td><td data-label="Stable, by city">Cem, Oslo</td><td data-label="Not stable, by city">Cem, Oslo</td></tr>
+<tr><td data-label="Before (by name)">Ben, Rome</td><td data-label="Stable, by city">Ana, Rome</td><td data-label="Not stable, by city">Ben, Rome</td></tr>
+<tr><td data-label="Before (by name)">Cem, Oslo</td><td data-label="Stable, by city">Ben, Rome</td><td data-label="Not stable, by city">Ana, Rome</td></tr>
+</tbody></table>
+<p>Insertion sort and merge sort are stable if they're written with care. Quicksort and selection sort usually aren't. Python's own <code>sorted()</code> promises to be stable, so you can sort by the less important thing first and by the more important one last.</p>
 </div></section>
 
 <section class="band pale" id="searching"><div class="in">
@@ -482,6 +490,14 @@ factorial(4)   # 4 × 3 × 2 × 1 = 24</pre>
 </tbody></table>
 <p style="margin-top:16px">Go further with <a href="problem-patterns.html">Problem-solving patterns</a>, <a href="hard-problems.html">Hard problems</a> and <a href="proof.html">Proof and discrete math</a>.</p>
 <p style="margin-top:24px"><b>Curious?</b> An optional lesson goes further: <a href="analyzing-algorithms.html">Analyzing algorithms</a>.</p>
+<h3 id="slow-costs" style="margin-top:28px">What a slow program costs</h3>
+<p>A program that takes 2 seconds too long is no drama. But say that 10,000 people in a company use it 20 times a day. That's 400,000 seconds of waiting, or 111 hours, <b>every day</b>.</p>
+<ul>
+<li><b>Money:</b> the company pays for people who wait, or for more servers that hide the problem.</li>
+<li><b>People left out:</b> on an old phone or a slow connection, "a bit slow" becomes "doesn't work".</li>
+<li><b>Energy:</b> a busy processor uses more power than an idle one. Twice the steps means roughly twice the time at work, and close to twice the energy for that job. The society lesson has a <a href="21-society.html#planet">calculator for wasteful code</a>.</li>
+</ul>
+<p>So choosing a good algorithm is also a question of fairness and of the environment. But don't polish everything. A script that runs once a month may be slow. Look for the code that runs a million times.</p>
 </div></section>
 
 <section class="band pale" id="quiz-sec"><div class="in">
@@ -492,7 +508,7 @@ factorial(4)   # 4 × 3 × 2 × 1 = 24</pre>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Even a binary search proved correct later failed on huge lists.<span><a href="https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/">Nearly All Binary Searches and Mergesorts are Broken</a>, Joshua Bloch, Google Research.</span></li></ul>
+<ul><li>Even a binary search proved correct later failed on huge lists.<span><a href="https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/">Nearly All Binary Searches and Mergesorts are Broken</a>, Joshua Bloch, Google Research.</span></li><li>Python promises stable sorting.<span><a href="https://docs.python.org/3/howto/sorting.html">Sorting Techniques</a>, Python documentation.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>

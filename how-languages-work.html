@@ -48,6 +48,10 @@
 </div>
 <div class="panel"><div class="flow" id="ptF" style="margin:0"></div></div>
 </div>
+<h3 id="link" style="margin-top:28px">The last two steps: joining and loading</h3>
+<p>A large program is translated in many separate pieces. In one of them it says "call <code>print_invoice</code>", but that function is in another piece. The <b>linker</b> joins the pieces, and fills in where everything is. If something is missing, you get a message such as "undefined reference".</p>
+<p>Then you start the program. Now the <b>loader</b>, a part of the operating system, copies it from the disk into memory, and jumps to its first instruction.</p>
+<p>Parts that many programs need, such as the code for opening windows, can be joined in two ways. They're copied into your program, which makes it larger but independent. Or they stay in a shared file that's joined when the program starts. Then one update repairs all programs at once, and one missing file can stop them all.</p>
 </div></section>
 
 <section class="band" id="two"><div class="in">
@@ -93,6 +97,16 @@
 </div>
 <div class="panel vm"><ol id="vmL" aria-label="Instructions"></ol><div><p class="muted" style="margin:0 0 6px">The stack</p><div class="stk" id="vmS"></div></div></div>
 </div>
+<h3 id="bnf" style="margin-top:28px">The grammar on one card</h3>
+<p>How does the computer know that <code>2 + 3</code> is allowed and <code>2 + + 3</code> isn't, in a tiny language for sums? Somebody wrote the grammar down. The usual way is called <b>BNF</b>:</p>
+<pre>&lt;sum&gt;    ::= &lt;number&gt; | &lt;sum&gt; "+" &lt;number&gt;
+&lt;number&gt; ::= &lt;digit&gt; | &lt;number&gt; &lt;digit&gt;
+&lt;digit&gt;  ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"</pre>
+<p>Read <code>::=</code> as "is" and <code>|</code> as "or". So a sum is a number, or a sum, a plus sign and a number. The rule uses itself, and that's how three lines describe sums of any length.</p>
+<p>A longer form, extended BNF, has signs for "as often as you like" and "if you want". With it, the first two rules get shorter:</p>
+<pre>sum    = number { "+" number }
+number = digit { digit }</pre>
+<p>Real languages are described like this too. Python's own grammar is published in a similar form.</p>
 </div></section>
 
 <section class="band" id="types"><div class="in">
@@ -137,6 +151,12 @@
 <div class="card"><h3>What it can't do</h3><p>A compiler can't tell you that you used the wrong formula. It checks that your code makes sense, not that it does what you wanted.</p></div>
 </div>
 <p style="margin-top:24px"><b>Curious?</b> An optional lesson goes further: <a href="types-compilers-memory.html">Types, compilers and memory</a>.</p>
+<h3 id="cross" style="margin-top:28px">Translating for somebody else</h3>
+<p>Usually, a compiler makes programs for the kind of computer it runs on. Two relatives don't.</p>
+<ul>
+<li>A <b>cross compiler</b> runs on one kind of computer and makes programs for another. The tiny chip on an Arduino board is far too small to run a compiler. So your laptop translates, and sends over the finished program. Phone apps are made in the same way.</li>
+<li>A <b>transpiler</b> translates from one programming language into another. TypeScript becomes JavaScript, because browsers run JavaScript, not TypeScript. People can still read the result, more or less.</li>
+</ul>
 </div></section>
 
 

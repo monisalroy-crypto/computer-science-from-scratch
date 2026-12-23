@@ -116,6 +116,19 @@
 <h2>Can you undo it?</h2>
 <p>A quarter turn left is undone by a quarter turn right. The matrix that undoes another is its <a class="term" href="#words" data-g="invm">inverse</a>. But if a matrix squashes the house flat onto a line, different points land on the same spot, and nothing can pull them apart again.</p>
 <p>One number tells you which case you have. For a 2 by 2 grid the <a class="term" href="#words" data-g="det">determinant</a> is <code>a × d − b × c</code>. It says how many times bigger the area gets. A minus sign means the drawing was flipped over. <b>Zero means it was squashed flat, so there's no way back.</b> Try the "Squash flat" button in the house demo above.</p>
+<h3 id="solve" style="margin-top:28px">Many equations at once</h3>
+<p>Two coffees and one cake cost $11. One coffee and one cake cost $7. What does each cost? Take the second bill away from the first, and one coffee is left: $4. So the cake costs $3.</p>
+<p>Written with a matrix, the two bills look like this:</p>
+<pre> A        x          b
+[2 1]   [coffee]   [11]
+[1 1] × [cake  ] = [ 7]</pre>
+<p>This is written <b>Ax = b</b>. The matrix A says what's on each bill, b holds the totals, and x is what you're looking for. Seen as a movement: A moves the arrow x to b. Which arrow landed there? If A can be undone, there's exactly one answer: x = A<sup>−1</sup>b.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>What can happen</th><th>With bills</th></tr></thead><tbody>
+<tr><td data-label="What can happen">Exactly one answer</td><td data-label="With bills">The bills tell you different things</td></tr>
+<tr><td data-label="What can happen">Endlessly many</td><td data-label="With bills">The second bill is just the first one twice, so it tells you nothing new</td></tr>
+<tr><td data-label="What can happen">None at all</td><td data-label="With bills">The bills contradict each other: the same order for $11 and for $12</td></tr>
+</tbody></table>
+<p>Computers solve this in the way you just did: take one line away from another until only one unknown is left, then work back. It's called <b>Gaussian elimination</b>. Weather models, bridges and 3D graphics lead to such systems, some with millions of unknowns.</p>
 </div></section>
 
 <section class="band pale" id="fast"><div class="in">

@@ -62,6 +62,15 @@
 </div>
 <p style="margin-top:16px">Haskell, OCaml and, inside functions, Rust work like this. Python checks only while it runs, though extra tools can check it before. This demo uses the strict rules of such a language, not Python's.</p>
 <div class="panel"><h3 style="margin-top:0">Written as a rule</h3><p>If a is a number and b is a number, then a + b is a number:</p><p class="big">a : number &nbsp; b : number<br>⟹ a + b : number</p><p style="margin-bottom:0">A <a class="term" href="#words" data-g="tys">type system</a> is a list of such rules. It's called <b>sound</b> if a program that passes can never go wrong in the ways the rules forbid. The price: it also refuses some programs that would have been fine.</p></div>
+<h3 id="poly" style="margin-top:28px">One name, many types</h3>
+<p>A box for shoes holds only shoes. A shopping bag takes anything. Code can be like the bag. The word for it is <b>polymorphism</b>, "many shapes", and there are four kinds that are easy to mix up:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Kind</th><th>Example</th><th>What happens</th></tr></thead><tbody>
+<tr><td data-label="Kind">Generic types (parametric)</td><td data-label="Example">A list of numbers, a list of names, a list of anything</td><td data-label="What happens">The same code for every type, because it never looks inside</td></tr>
+<tr><td data-label="Kind">Subtypes</td><td data-label="Example">A Dog where a Pet is asked for</td><td data-label="What happens">The object brings its own version</td></tr>
+<tr><td data-label="Kind">Overloading</td><td data-label="Example"><code>3 + 4</code> and <code>"a" + "b"</code></td><td data-label="What happens">One name, but different code. The types decide which</td></tr>
+<tr><td data-label="Kind">Conversion (coercion)</td><td data-label="Example"><code>3 + 0.5</code></td><td data-label="What happens">One value is changed first: 3 becomes 3.0</td></tr>
+</tbody></table>
+<p>Generic types are the ones that prevent mistakes without copying code. In Java, <code>List&lt;String&gt;</code> means "a list of texts". Put a number in, and the compiler refuses. And what you take out is certainly a text. The list itself was written only once, for all types.</p>
 </div></section>
 
 <section class="band pale" id="mean"><div class="in">

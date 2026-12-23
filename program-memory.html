@@ -78,6 +78,15 @@
 
 print(fact(4))</pre><svg id="clD" viewBox="0 0 340 210" role="img"></svg></div>
 </div>
+<h3 id="jumps" style="margin-top:28px">Loops and calls, seen from below</h3>
+<p>A processor knows no <code>while</code>. It knows "compare" and "jump". So a compiler turns every loop into jumps:</p>
+<pre>while n &gt; 0:            again: compare n with 0
+    n = n - 1                  if not greater, jump to done
+                               subtract 1 from n
+                               jump to again
+                        done:</pre>
+<p>An <code>if</code> is the same without the jump back. A call does a little more: it puts the inputs in place, notes where to go on afterward, and jumps to the function. The function gets its own area on the stack, its <b>activation record</b>: its inputs, its own variables, and the way back.</p>
+<p>There's a neat trick for a special case. If the very last thing a function does is call another one, nobody needs its area any more. So the new call can simply take it over. This is a <b>tail call</b>. With it, a function that calls itself a million times needs no more room than a loop. Some languages promise to do this, such as Scheme. Python doesn't, so there a very deep chain of calls ends with an error.</p>
 </div></section>
 
 <section class="band" id="count"><div class="in">
@@ -119,6 +128,24 @@ print(fact(4))</pre><svg id="clD" viewBox="0 0 340 210" role="img"></svg></div>
 <div class="panel"><pre id="ptP" style="margin:0 0 14px"></pre><div class="cells" id="ptC"></div></div>
 </div>
 <p class="muted" style="margin-top:12px">Simplified: a real whole number usually takes four boxes, and nothing promises what comes after the list.</p>
+<h3 id="reach" style="margin-top:28px">Three ways to reach a value</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way</th><th>Like</th><th>What the machine does</th></tr></thead><tbody>
+<tr><td data-label="Way">Direct</td><td data-label="Like">"Go to house 1000"</td><td data-label="What the machine does">Reads the box with this fixed number</td></tr>
+<tr><td data-label="Way">Indirect</td><td data-label="Like">"The address is on this note"</td><td data-label="What the machine does">Reads the note first, then goes to the address on it</td></tr>
+<tr><td data-label="Way">Indexed</td><td data-label="Like">"The fourth house from the corner"</td><td data-label="What the machine does">Calculates: start + position × size</td></tr>
+</tbody></table>
+<p>The third way is why lists are so quick. A list of 4-byte numbers starts at address 1000. Item 3 is at 1000 + 3 × 4 = 1012. One small sum, and it doesn't matter whether the list has ten items or ten million. It's also why most languages start counting at 0: the first item is 0 steps away from the start.</p>
+<h3 id="layout" style="margin-top:28px">How a record lies in memory</h3>
+<p>A record such as "product: number, price, in stock" is stored as one block. Each field has a fixed distance from the start. In C, on a typical 64-bit computer, it looks like this:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Field</th><th>Size</th><th>Starts at</th></tr></thead><tbody>
+<tr><td data-label="Field">number (whole number)</td><td data-label="Size">4 bytes</td><td data-label="Starts at">0</td></tr>
+<tr><td data-label="Field"><i>empty</i></td><td data-label="Size">4 bytes</td><td data-label="Starts at">4</td></tr>
+<tr><td data-label="Field">price (decimal number)</td><td data-label="Size">8 bytes</td><td data-label="Starts at">8</td></tr>
+<tr><td data-label="Field">in stock (yes or no)</td><td data-label="Size">1 byte</td><td data-label="Starts at">16</td></tr>
+<tr><td data-label="Field"><i>empty</i></td><td data-label="Size">7 bytes</td><td data-label="Starts at">17</td></tr>
+</tbody></table>
+<p>That's 24 bytes for 13 bytes of data. The gaps are there because processors read an 8-byte number best at an address that can be divided by 8. Put the large fields first, and the same record needs only 16.</p>
+<p>A list of records is just one block after another. A linked list or a tree is made of records with an address inside. In many languages, an object is a record too, plus a hidden field that says which class it belongs to. That's how the right method is found.</p>
 </div></section>
 
 <section class="band pale" id="ways"><div class="in">
@@ -149,7 +176,7 @@ print(fact(4))</pre><svg id="clD" viewBox="0 0 340 210" role="img"></svg></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>About 70% of Microsoft&#x27;s recorded security holes each year were memory mistakes.<span><a href="https://www.microsoft.com/en-us/msrc/blog/2019/07/a-proactive-approach-to-more-secure-code">A proactive approach to more secure code</a>, Microsoft, 2019.</span></li><li>Rust keeps memory safe without a garbage collector.<span><a href="https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html">Understanding Ownership</a>, The Rust Programming Language.</span></li><li>Python counts references, and a collector handles circles.<span><a href="https://docs.python.org/3/library/gc.html">gc: Garbage Collector interface</a>, Python documentation.</span></li><li>Languages, running time and energy.<span><a href="https://arxiv.org/html/2410.05460v4">It&#x27;s Not Easy Being Green: On the Energy Efficiency of Programming Languages</a>, arXiv 2410.05460.</span></li><li>Fetching from main memory costs far more energy than calculating.<span><a href="https://www.gwern.net/doc/cs/hardware/2014-horowitz-2.pdf">Computing&#x27;s Energy Problem</a>, Mark Horowitz, 2014.</span></li></ul>
+<ul><li>About 70% of Microsoft&#x27;s recorded security holes each year were memory mistakes.<span><a href="https://www.microsoft.com/en-us/msrc/blog/2019/07/a-proactive-approach-to-more-secure-code">A proactive approach to more secure code</a>, Microsoft, 2019.</span></li><li>Rust keeps memory safe without a garbage collector.<span><a href="https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html">Understanding Ownership</a>, The Rust Programming Language.</span></li><li>Python counts references, and a collector handles circles.<span><a href="https://docs.python.org/3/library/gc.html">gc: Garbage Collector interface</a>, Python documentation.</span></li><li>Languages, running time and energy.<span><a href="https://arxiv.org/html/2410.05460v4">It&#x27;s Not Easy Being Green: On the Energy Efficiency of Programming Languages</a>, arXiv 2410.05460.</span></li><li>Fetching from main memory costs far more energy than calculating.<span><a href="https://www.gwern.net/doc/cs/hardware/2014-horowitz-2.pdf">Computing&#x27;s Energy Problem</a>, Mark Horowitz, 2014.</span></li><li>Scheme must handle tail calls without using more room.<span><a href="https://people.csail.mit.edu/jaffer/r5rs/Proper-tail-recursion.html">Proper tail recursion, R5RS</a>, Scheme standard.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://docs.python.org/3/library/gc.html">Python, the garbage collector</a>; <a href="https://developer.mozilla.org/docs/Web/JavaScript/Guide/Memory_management">MDN, memory management</a>; <a href="https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html">The Rust book, ownership</a>; <a href="https://www.microsoft.com/en-us/msrc/blog/2019/07/a-proactive-approach-to-more-secure-code">Microsoft, a proactive approach to more secure code (2019)</a>.</p></div></div><!--/sources-->
 </div></section>
 

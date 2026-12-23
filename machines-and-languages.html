@@ -55,6 +55,17 @@
 <div class="card"><h3>A game character</h3><p>Patrol, chase, attack, run away. Seeing you is the event.</p></div>
 <div class="card"><h3>An online order</h3><p>Cart, paid, packed, delivered. "Delivered" can't go back to "cart", and drawing it shows you that.</p></div>
 </div>
+<h3 id="everywhere" style="margin-top:28px">Your computer is one too</h3>
+<p>Two computers that talk over a network follow the same idea. A connection is always in one state, and each message moves it to another.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>State now</th><th>What happens</th><th>Next state</th></tr></thead><tbody>
+<tr><td data-label="State now">Closed</td><td data-label="What happens">"I'd like to talk" is sent</td><td data-label="Next state">Waiting for an answer</td></tr>
+<tr><td data-label="State now">Waiting for an answer</td><td data-label="What happens">"Yes, me too" arrives</td><td data-label="Next state">Open</td></tr>
+<tr><td data-label="State now">Waiting for an answer</td><td data-label="What happens">Nothing comes for a while</td><td data-label="Next state">Closed</td></tr>
+<tr><td data-label="State now">Open</td><td data-label="What happens">"Goodbye" is sent</td><td data-label="Next state">Closing</td></tr>
+<tr><td data-label="State now">Closing</td><td data-label="What happens">"Goodbye" arrives</td><td data-label="Next state">Closed</td></tr>
+</tbody></table>
+<p>This is a simplified form of TCP, the rules behind most web pages. A table like this leaves no gaps: for each state, somebody had to decide what every message means.</p>
+<p>A whole computer can be seen in this way too. Its state is everything in its memory and registers. With each tick of the clock, it moves to the next state. There's a limited number of bits, so there's a limited number of states, but it's a number far beyond imagination.</p>
 </div></section>
 
 <section class="band" id="accept"><div class="in">
@@ -100,6 +111,10 @@
 <div class="panel"><svg id="phD" viewBox="0 0 350 150" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">This is called the <a class="term" href="#words" data-g="pigeon">pigeonhole principle</a>. It works for a million states too: just type a million brackets. The other steps of the ladder below have proofs like this, each showing one thing that the machine can't keep apart.</p>
+<h3 id="nfa" style="margin-top:28px">A machine that takes several ways at once</h3>
+<p>You're in a maze with a group of friends. At every fork, you split up. If just one of you finds the exit, the group has made it. A machine can work like that too. It's called a <b>nondeterministic finite automaton</b>, or NFA. The kind with exactly one way for each letter is a DFA.</p>
+<p>Take the rule "the text ends in <b>ab</b>". At each a, the NFA splits. One copy bets that this is the last a. The other goes on waiting. If a copy lost its bet, it simply disappears.</p>
+<p>Is the NFA more powerful? Surprisingly, no. You can always build a DFA that does the same: its states stand for "which copies are alive now". But the DFA can need many more states: up to 2<sup>n</sup> instead of n. That's why people like to write rules as an NFA, and programs often translate them.</p>
 </div></section>
 
 <section class="band pale" id="gram"><div class="in">
@@ -131,6 +146,15 @@ name     = "Ann" | "Bob" | "the cat"</pre><p class="muted" style="margin:12px 0 
 <p style="margin-top:16px">The linguist Noam Chomsky set out this ladder of grammars in the 1950s, and it became a foundation of programming languages.</p>
 <p><b>Why does a stack fail at "equally many a, b and c"?</b> Pile up one plate for each a. Take one off for each b. That checks a against b, but now the pile is empty, and nothing is left to check c. With a tape, you can cross off one a, one b and one c, walk back, and start again. Grammars at this step are called <a class="term" href="#words" data-g="csg">context-sensitive</a>: a rule may depend on what stands next to the word.</p>
 <p><b>Here's the odd part.</b> Above the Turing machine, there's no next step. Extra tapes, more speed or more memory let it finish sooner, but nobody has found a machine that can work out something a Turing machine can't. Quantum computers don't change this either: they may be faster at some jobs, but they can't answer the impossible ones.</p>
+<h3 id="steps-names" style="margin-top:28px">The four machines by name</h3>
+<p>Each step of the ladder has a machine that fits it. They differ in just one thing: <b>what they can remember</b>.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Machine</th><th>Its memory</th><th>It can check, for example</th></tr></thead><tbody>
+<tr><td data-label="Machine">Finite automaton</td><td data-label="Its memory">Only which state it's in</td><td data-label="It can check, for example">Does the text end in "ing"?</td></tr>
+<tr><td data-label="Machine">Pushdown automaton</td><td data-label="Its memory">A stack: it sees only the top</td><td data-label="It can check, for example">Does every bracket have a partner? As many a's as b's, as in aaabbb</td></tr>
+<tr><td data-label="Machine">Linear bounded automaton</td><td data-label="Its memory">A tape that's only as long as the input (or a fixed number of times as long)</td><td data-label="It can check, for example">As many a's as b's as c's, as in aabbcc</td></tr>
+<tr><td data-label="Machine">Turing machine</td><td data-label="Its memory">A tape without an end</td><td data-label="It can check, for example">Anything a computer can work out</td></tr>
+</tbody></table>
+<p>A stack is enough for aabb: put down a plate for each a, and take one away for each b. For aabbcc it isn't, because after the b's all the plates are gone, and nobody remembers how many c's there should be.</p>
 </div></section>
 
 <section class="band pale" id="never"><div class="in">
@@ -151,7 +175,7 @@ name     = "Ann" | "Bob" | "the cat"</pre><p class="muted" style="margin:12px 0 
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>No program can always tell whether another program will stop.<span><a href="https://plato.stanford.edu/entries/turing-machine/">Turing Machines</a>, Stanford Encyclopedia of Philosophy.</span></li><li>Chomsky&#x27;s ladder of grammars, 1956.<span><a href="https://historyofinformation.com/detail.php?entryid=958">Chomsky&#x27;s Hierarchy of Syntactic Forms</a>, History of Information.</span></li></ul>
+<ul><li>No program can always tell whether another program will stop.<span><a href="https://plato.stanford.edu/entries/turing-machine/">Turing Machines</a>, Stanford Encyclopedia of Philosophy.</span></li><li>Chomsky&#x27;s ladder of grammars, 1956.<span><a href="https://historyofinformation.com/detail.php?entryid=958">Chomsky&#x27;s Hierarchy of Syntactic Forms</a>, History of Information.</span></li><li>What a linear bounded automaton can recognize.<span><a href="https://www.inf.ed.ac.uk/teaching/courses/inf2a/slides2017/inf2a_L30_slides.pdf">Informatics 2A, lecture 30</a>, University of Edinburgh, 2017.</span></li><li>A DFA can need exponentially more states than an NFA.<span><a href="https://www.cs.columbia.edu/~tal/3261/sp18/expdfa.pdf">An exponential blow-up from NFA to DFA</a>, Columbia University, COMS 3261, 2018.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://plato.stanford.edu/entries/turing-machine/">Stanford Encyclopedia of Philosophy, Turing machines</a>. The machines on this page are simplified versions of the usual textbook ones.</p></div></div><!--/sources-->
 </div></section>
 

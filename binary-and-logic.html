@@ -308,6 +308,16 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 <tr><td>De Morgan</td><td>not (A and B) = (not A) or (not B)</td><td>"Not both" means at least one is missing</td></tr>
 </tbody></table>
 <div class="two" style="margin-top:22px"><div id="algStep"></div><div class="panel"><p class="muted" style="margin:0 0 6px">The rule now</p><pre id="algR" style="margin:0;white-space:pre-wrap"></pre></div></div>
+<h3 id="normal" style="margin-top:28px">Two standard forms, and smaller circuits</h3>
+<p>A lamp has two switches, A and B, at the two ends of a hallway. It's on when exactly one of them is on. Any rule like this can be written in two standard forms:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Form</th><th>How to read it</th><th>The hallway lamp</th></tr></thead><tbody>
+<tr><td data-label="Form">OR of ANDs (disjunctive normal form)</td><td data-label="How to read it">List each case in which it's on</td><td data-label="The hallway lamp">(A AND NOT B) OR (NOT A AND B)</td></tr>
+<tr><td data-label="Form">AND of ORs (conjunctive normal form)</td><td data-label="How to read it">List each thing that mustn't go wrong</td><td data-label="The hallway lamp">(A OR B) AND (NOT A OR NOT B)</td></tr>
+</tbody></table>
+<p>The first form comes straight from the truth table: take each row that ends in 1, and write it down. So <b>every</b> truth table can be built from NOT, AND and OR. Programs that search for a solution to many conditions at once usually want the second form.</p>
+<p>The straight way isn't always the shortest. Take this rule, with four gates:</p>
+<pre>(A AND B) OR (A AND NOT B)</pre>
+<p>B can be on or off, and both cases are listed. So B doesn't matter, and the whole rule is just <b>A</b>. No gate is needed at all. That's the trick behind most simplifying: find two cases that differ in only one input, and drop that input. For up to about four inputs, people do it on paper with a small grid, a Karnaugh map, in which such cases lie next to each other. For chips, programs do it. Fewer gates mean a chip that's smaller, cheaper and cooler.</p>
 </div></section>
 
 <section class="band" id="limit"><div class="in">

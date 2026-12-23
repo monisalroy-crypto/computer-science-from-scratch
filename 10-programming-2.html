@@ -282,6 +282,33 @@ nums.even_total()</pre></div>
 <tr><td>Save to a plain text file</td><td>Anyone can open and read it</td><td>Two programs writing at once can damage it</td></tr>
 </tbody></table>
 <p style="margin-top:16px">Go further with <a href="software-architecture.html">Software architecture</a>, <a href="regex.html">Finding text with patterns</a> and <a href="ways-to-program.html">Ways to program</a>.</p>
+<h3 id="inside-method" style="margin-top:28px">Inside an object, it's still step by step</h3>
+<p>Objects don't replace the programming you know. Look into any method, and you'll find the same steps as before: set a variable, check with <code>if</code>, repeat with a loop. Step-by-step programming is called <b>imperative</b>. Objects add a layer on top: they decide <b>where</b> the steps live, and which data they may touch. It's like a company with departments. Inside each one, people still work through their lists.</p>
+<h3 id="dispatch" style="margin-top:28px">Which speak() is meant?</h3>
+<pre>for pet in [Dog("Biscuit"), Cat("Mia")]:
+    print(pet.speak())      # Woof!  then  Meow.</pre>
+<p>The line <code>pet.speak()</code> is the same both times, but different code runs. Python decides at the moment of the call. It looks at the object, finds its class, and searches there for <code>speak</code>. If the class has none, it goes on to the parent class. That's called <b>dynamic dispatch</b>.</p>
+<p>The gain is large. Add a <code>Parrot</code> class next year, and this loop works with it without a change. Languages such as Java and C++ usually do it with a small table for each class, so finding the method takes hardly any time.</p>
+<h3 id="hiding" style="margin-top:28px">What others may see</h3>
+<p>A coffee machine has buttons on the outside and hot pipes on the inside. You may press the buttons. The pipes are behind a cover, for your sake and for the machine's. Classes have covers too.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Kind</th><th>Who may use it</th><th>In Python</th><th>In Java</th></tr></thead><tbody>
+<tr><td data-label="Kind">Public</td><td data-label="Who may use it">Everybody</td><td data-label="In Python"><code>name</code></td><td data-label="In Java"><code>public</code></td></tr>
+<tr><td data-label="Kind">Private</td><td data-label="Who may use it">Only the class itself</td><td data-label="In Python"><code>_name</code>: a polite sign that says "please don't"</td><td data-label="In Java"><code>private</code>: the compiler refuses</td></tr>
+</tbody></table>
+<p>Some classes only make a promise and leave the work to others. An <b>interface</b> lists which methods there must be, and usually nothing more. An <b>abstract class</b> can bring some finished methods too, but you can't make an object from it directly:</p>
+<pre>from abc import ABC, abstractmethod
+
+class Pet(ABC):
+    @abstractmethod
+    def speak(self):
+        ...                 # every kind of pet must write this
+    def greet(self):
+        return "Hello! " + self.speak()</pre>
+<p><code>Pet()</code> gives an error. A <code>Dog</code> with its own <code>speak</code> works, and gets <code>greet</code> for free.</p>
+<h3 id="standin" style="margin-top:28px">One type standing in for another</h3>
+<p>A recipe asks for oil. Olive oil will do, because it's a kind of oil. In a program, a <code>Dog</code> will do wherever a <code>Pet</code> is asked for. Dog is then a <b>subtype</b> of Pet.</p>
+<p>That has two sides. The <b>outside</b> can be checked by the language: are all the methods there? Java does that before the program runs, Python only when a method is called. But nobody checks the <b>behavior</b> for you. If <code>feed()</code> on a new kind of pet makes it hungrier, everything still runs, and the program is wrong. A good subtype keeps the promises of the type it stands in for.</p>
+<p>It's not quite the same as inheritance. Inheritance is about <b>reusing code</b>. Being a subtype is about <b>fitting in</b>. In Python, a class that inherits nothing from Pet still fits, as long as it has the methods that are used. People call this duck typing: if it walks like a duck and quacks like a duck, it will do.</p>
 </div></section>
 
 <section class="band" id="quiz-sec"><div class="in">

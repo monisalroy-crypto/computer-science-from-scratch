@@ -87,6 +87,16 @@
 <div class="card"><h3>Give up after a while</h3><p>Try for a second. If you can't get the lock, put everything down and start again a bit later.</p></div>
 <div class="card"><h3>Let something referee</h3><p>Databases look for deadlocks. When they find one, they cancel one of the jobs so that the other can finish.</p></div>
 </div>
+<h3 id="promises" style="margin-top:28px">Two kinds of promise</h3>
+<p>Think of the traffic lights at a crossing. There are two things they must get right:</p>
+<ul>
+<li><b>Safety:</b> nothing bad ever happens. Two directions are never green at the same time.</li>
+<li><b>Liveness:</b> something good happens in the end. Everybody who waits gets green at some point.</li>
+</ul>
+<p>You need both. Lights that are always red everywhere are perfectly safe, and useless. A race condition breaks safety. A deadlock breaks liveness: nothing wrong is done, but nothing is ever done again. When you fix one, check that you didn't break the other. More locks make a program safer, and can make it stand still.</p>
+<h3 id="livelock" style="margin-top:28px">Busy, but getting nowhere</h3>
+<p>Two people meet in a narrow hallway. Both step to the left. Both step to the right. Both are very polite, both keep moving, and nobody gets past. In a program, that's a <b>livelock</b>. Each thread notices the other, gives way and tries again, always at the same moment.</p>
+<p>It's harder to spot than a deadlock, because the processor is busy and everything looks alive. The cure is a little chance: each waits a <b>random</b> time before trying again. Then one of them goes first. If a thread never gets its turn because others always push ahead, that's called <b>starvation</b>. A fair queue helps there.</p>
 </div></section>
 
 <section class="band" id="wait"><div class="in">
@@ -111,6 +121,29 @@
 </div>
 <div class="panel"><svg id="amS" viewBox="0 0 340 120" role="img"></svg><p class="msg" id="amM" aria-live="polite" style="margin:10px 0 0"></p></div>
 </div>
+<h3 id="order-free" style="margin-top:28px">When the order doesn't matter</h3>
+<p>Ten people count the coins in a big jar, each a handful, and call out their results in any order. The total is right anyway. Adding doesn't care about order. Such steps are called <b>commutative</b>. Each single step still has to be done in one go: two threads that add to the same total at the same moment can lose one of the two, as in the bank example.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Two steps on a price of $100</th><th>One order</th><th>The other order</th><th>Order doesn't matter?</th></tr></thead><tbody>
+<tr><td data-label="Two steps on a price of $100">Add $5, add $3</td><td data-label="One order">$108</td><td data-label="The other order">$108</td><td data-label="Safe to mix?">Yes</td></tr>
+<tr><td data-label="Two steps on a price of $100">Add $5, add 10%</td><td data-label="One order">$115.50</td><td data-label="The other order">$115</td><td data-label="Safe to mix?">No</td></tr>
+</tbody></table>
+<p>There's an even better case: steps that don't touch the same data at all. They're <b>independent</b>, and can run side by side without any lock. So before you add locks, try to cut the work into independent pieces, and join the results with a step in which order doesn't matter. That's the plan behind most big data tools.</p>
+<h3 id="tiny" style="margin-top:28px">Pieces that are too small</h3>
+<p>Four friends paint a fence. If you explain the job again for every single board, you'll talk more than they paint. Starting a piece of work costs something too. Say there's 1 second of work for 4 cores, and starting each piece costs a tenth of a millisecond (numbers made up):</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Cut into</th><th>Work for each core</th><th>Starting costs for each core</th><th>Finished after</th></tr></thead><tbody>
+<tr><td data-label="Cut into">1 piece</td><td data-label="Work for each core">1 s for one, 0 for the others</td><td data-label="Starting costs for each core">Hardly anything</td><td data-label="Finished after">1.00 s</td></tr>
+<tr><td data-label="Cut into">4 pieces</td><td data-label="Work for each core">0.25 s</td><td data-label="Starting costs for each core">Hardly anything</td><td data-label="Finished after">0.25 s</td></tr>
+<tr><td data-label="Cut into">400 pieces</td><td data-label="Work for each core">0.25 s</td><td data-label="Starting costs for each core">0.01 s</td><td data-label="Finished after">0.26 s</td></tr>
+<tr><td data-label="Cut into">100,000 pieces</td><td data-label="Work for each core">0.25 s</td><td data-label="Starting costs for each core">2.5 s</td><td data-label="Finished after">2.75 s</td></tr>
+</tbody></table>
+<p>With pieces that are too small, four cores are slower than one. With only four large ones, there's another risk: if one piece takes longer than the others, three cores stand around. A middle size usually works best. The word for this is <b>granularity</b>.</p>
+<p>There are several ways to start work, and they cost differently:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way</th><th>Good for</th></tr></thead><tbody>
+<tr><td data-label="Way">A new thread for each job</td><td data-label="Good for">A few long jobs</td></tr>
+<tr><td data-label="Way">A pool: a fixed team of threads takes jobs from a list</td><td data-label="Good for">Many short jobs, such as requests to a server</td></tr>
+<tr><td data-label="Way">Split and join: cut in halves, and those in halves again</td><td data-label="Good for">Sorting, and other work on large lists</td></tr>
+<tr><td data-label="Way">One thread that switches while it waits (async)</td><td data-label="Good for">Thousands of jobs that mostly wait for the network</td></tr>
+</tbody></table>
 </div></section>
 
 <section class="band" id="meet"><div class="in">
@@ -137,6 +170,12 @@
 <tr><td data-label="Question"><b>Works between two computers?</b></td><td data-label="Shared memory">Not directly</td><td data-label="Messages">Yes. That's how all networks work</td></tr>
 </tbody></table>
 <p style="margin-top:16px">A common piece of advice for beginners: send messages where you can, and share memory only where you must.</p>
+<h3 id="tools-together" style="margin-top:28px">More ways to work together</h3>
+<ul>
+<li><b>Monitor:</b> a room with the data inside, and one door. Whoever is inside is alone. The lock is built into the object, so whoever uses it can't forget it. In Java, that's what <code>synchronized</code> methods do.</li>
+<li><b>Channel:</b> a conveyor belt between two threads. One puts things on, the other takes them off. If the belt is empty, the taker waits. Go is built around this idea.</li>
+<li><b>Guard:</b> a condition at the door. "Take a cake only <b>when</b> there's a cake." Until then, the thread sleeps, and is woken when something changes. When it wakes, it has to look again, because another thread may have been faster.</li>
+</ul>
 </div></section>
 
 <section class="band" id="detect"><div class="in">
@@ -183,6 +222,21 @@ print(balance)        # always 120</pre></div>
 <tr><td>Don't share</td><td>Each thread keeps its own copy, and they're combined at the end</td><td>More memory, and an extra step</td></tr>
 </tbody></table>
 <div class="note" style="margin-top:20px"><b>About Python.</b> The usual Python lets only one thread run Python code at a time, because of its global interpreter lock, or GIL. Threads still help with waiting. For heavy sums, people use several processes instead. Newer versions also come in a "free-threaded" build without that lock. Either way, you still need your own locks for shared data.</div>
+<h3 id="before" style="margin-top:28px">What comes before what?</h3>
+<p>You put a letter in a box and raise the flag. Your neighbor sees the flag and opens the box. Is the letter in there? In real life, yes. Between two threads, not necessarily. The compiler and the processor may change the order of your two steps, because for your own thread it makes no difference.</p>
+<pre># thread 1            # thread 2
+letter = "Hi"         while not flag: wait
+flag = True           read(letter)     # may be empty in some languages!</pre>
+<p>That's why languages have a rule called <b>happens before</b>. Giving a lock back happens before the next thread takes the same lock. So everything the first one wrote is visible to the second one. The same is true for starting a thread, and for waiting until it ends. If no such rule connects two steps, and one of them writes, don't rely on any order. <a href="types-compilers-memory.html#cons">Two cores disagree</a> lets you watch it.</p>
+<h3 id="spin" style="margin-top:28px">Wait in a loop, or go to sleep?</h3>
+<p>The bathroom is locked. If you know it'll take five seconds, you stay at the door and keep trying the handle. If it takes an hour, you go and do something else. Threads have the same choice.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>What matters</th><th>Spin lock</th><th>Sleeping lock</th></tr></thead><tbody>
+<tr><td data-label="What matters">How it waits</td><td data-label="Spin lock">Asks again and again in a loop</td><td data-label="Sleeping lock">Goes to sleep, and is woken</td></tr>
+<tr><td data-label="What matters">Costs</td><td data-label="Spin lock">Keeps a core busy doing nothing</td><td data-label="Sleeping lock">Two switches between threads</td></tr>
+<tr><td data-label="What matters">Good for</td><td data-label="Spin lock">A very short wait, with several cores</td><td data-label="Sleeping lock">Everything else</td></tr>
+</tbody></table>
+<p>On a computer with a single core, spinning makes little sense: while you ask, the owner of the lock can't run, and so can't give it back. That's one reason why systems for many processors are built differently.</p>
+<p>A second trap: a function is interrupted in the middle, and the same function is started again from the start. Will both runs come out right? If so, it's called <b>reentrant</b>. It works if the function keeps its notes in its own variables, and not in one shared place. In the same way, a thread that already holds a lock and asks for it again would wait for itself forever, unless the lock is a reentrant one, which keeps count.</p>
 </div></section>
 
 
@@ -193,7 +247,7 @@ print(balance)        # always 120</pre></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Python can now be built without its global lock.<span><a href="https://docs.python.org/3/howto/free-threading-python.html">Python support for free threading</a>, Python documentation. This can change. Next check due: October 2027.</span></li><li>Deadlock: each side holds what the other needs.<span><a href="https://www.postgresql.org/docs/current/explicit-locking.html">Explicit Locking</a>, PostgreSQL documentation.</span></li><li>Go&#x27;s race detector slows programs 2 to 20 times and sees only code that runs.<span><a href="https://go.dev/doc/articles/race_detector">Data Race Detector</a>, Go documentation.</span></li></ul>
+<ul><li>Python can now be built without its global lock.<span><a href="https://docs.python.org/3/howto/free-threading-python.html">Python support for free threading</a>, Python documentation. This can change. Next check due: October 2027.</span></li><li>Deadlock: each side holds what the other needs.<span><a href="https://www.postgresql.org/docs/current/explicit-locking.html">Explicit Locking</a>, PostgreSQL documentation.</span></li><li>Go&#x27;s race detector slows programs 2 to 20 times and sees only code that runs.<span><a href="https://go.dev/doc/articles/race_detector">Data Race Detector</a>, Go documentation.</span></li><li>Which steps come before which: locks, starting and waiting for threads.<span><a href="https://docs.oracle.com/javase/specs/jls/se24/html/jls-17.html">Java Language Specification, chapter 17</a>, Oracle.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://docs.python.org/3/library/threading.html">Python, threading</a>; <a href="https://docs.python.org/3/howto/free-threading-python.html">Python, free threading</a>; <a href="https://docs.python.org/3/library/asyncio.html">Python, asyncio</a>; <a href="https://www.postgresql.org/docs/current/explicit-locking.html">PostgreSQL, locks and deadlocks</a>.</p></div></div><!--/sources-->
 </div></section>
 

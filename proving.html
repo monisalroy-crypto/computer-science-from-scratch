@@ -100,6 +100,14 @@ while i &lt; n:
 <div class="panel"><div id="moX" aria-live="polite"></div></div>
 </div>
 <p style="margin-top:16px">Amazon has used such a tool (TLA+) for its cloud. In one database, it found an error that could have lost data. It took <b>35 steps in exactly the right order</b>. All the tests and reviews had missed it.</p>
+<h3 id="always" style="margin-top:28px">"Always" and "in the end"</h3>
+<p>To check such promises by machine, you have to write them down exactly. <b>Temporal logic</b> is ordinary logic with two extra words about time.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Word</th><th>Sign</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Word">Always</td><td data-label="Sign">□</td><td data-label="Example">□ not (north is green and east is green)</td></tr>
+<tr><td data-label="Word">Eventually (at some point)</td><td data-label="Sign">◇</td><td data-label="Example">◇ the download is finished</td></tr>
+<tr><td data-label="Word">Both together</td><td data-label="Sign">□ (… → ◇ …)</td><td data-label="Example">Always: if someone is waiting, they'll get green at some point</td></tr>
+</tbody></table>
+<p>The first line is a safety promise. If it's broken, there's a moment you can point to. The third is a promise that things go on. To break it, you need a run that goes on forever without it, for example one that goes around in a circle. A model checker looks for both: for a bad state, and for a bad circle.</p>
 </div></section>
 
 <section class="band pale" id="lambda"><div class="in">
@@ -115,6 +123,16 @@ while i &lt; n:
 <div class="panel"><div class="lam" id="laX" aria-live="polite"></div></div>
 </div>
 <p style="margin-top:16px">It can do exactly as much as a Turing machine. Python's <code>lambda</code> got its name from it. And because it's so small, you can prove things about it. Many proof tools are built on it.</p>
+<h3 id="order" style="margin-top:28px">Which part first?</h3>
+<p>What's <code>double(3 + 4)</code>, if <code>double(x)</code> is <code>x + x</code>? There are two ways to get there.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Inside first</th><th>Outside first</th></tr></thead><tbody>
+<tr><td data-label="Inside first">double(3 + 4)</td><td data-label="Outside first">double(3 + 4)</td></tr>
+<tr><td data-label="Inside first">double(7)</td><td data-label="Outside first">(3 + 4) + (3 + 4)</td></tr>
+<tr><td data-label="Inside first">7 + 7</td><td data-label="Outside first">7 + 7</td></tr>
+<tr><td data-label="Inside first">14</td><td data-label="Outside first">14</td></tr>
+</tbody></table>
+<p>Both give 14. That's not luck. With pure functions, whenever both ways come to an end, they give the same answer. But one can take longer, as here: outside first adds 3 + 4 twice.</p>
+<p>Sometimes only one of them ends. Say <code>first(a, b)</code> just gives back <code>a</code>. Then in <code>first(5, endless())</code>, inside first gets stuck working out something nobody needs. Outside first throws it away and answers 5. Python works inside first. Haskell works outside first, and remembers results so that it doesn't do anything twice.</p>
 </div></section>
 
 <section class="band" id="how"><div class="in">

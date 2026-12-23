@@ -151,6 +151,15 @@ cd ../sam
 git pull</pre>
 <p style="margin-top:12px">Git warns that the project is empty when you clone it. That's fine. Now both folders have the recipe. Change the line in both, commit in both, and push from each. The second push is refused, so pull, and settle the conflict. Nothing can break except your two practice folders.</p>
 <p><b>How it links to the rest:</b> hash functions come back in <a href="cryptography.html">Cryptography</a>. The history of commits is a <a href="graph-theory.html">graph</a>. What happens after the merge is in <a href="working-in-tech.html">Working in a tech company</a>.</p>
+<h3 id="branches" style="margin-top:28px">Long branches, or one main line?</h3>
+<p>Two authors write a book. They could each write for three months and then join the chapters. Or they could join them every evening. The first is quieter, but the last day is awful. Teams have the same choice with their branches.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>What matters</th><th>Long-lived branches</th><th>One main line (trunk-based)</th></tr></thead><tbody>
+<tr><td data-label="What matters">How</td><td data-label="Long-lived branches">Separate branches for development, for the next release and for repairs</td><td data-label="One main line (trunk-based)">Everybody merges small changes into main, often every day</td></tr>
+<tr><td data-label="What matters">Good for</td><td data-label="Long-lived branches">Programs with several versions in use at once, such as something you install</td><td data-label="One main line (trunk-based)">Websites that are updated all the time</td></tr>
+<tr><td data-label="What matters">Hard part</td><td data-label="Long-lived branches">Large merges with many conflicts</td><td data-label="One main line (trunk-based)">Main must always work, so you need good automatic tests</td></tr>
+<tr><td data-label="What matters">Unfinished work</td><td data-label="Long-lived branches">Waits in its branch</td><td data-label="One main line (trunk-based)">Goes in, but switched off</td></tr>
+</tbody></table>
+<p>There are mixtures too, such as one main line plus a branch for each release. Whatever a team chooses, the settings and the exact versions of all libraries belong in Git as well. Then anybody can build the same program again, even two years later.</p>
 </div></section>
 
 

@@ -131,6 +131,18 @@ print(total([5, [3, 2], [[10]]]))               # 20</pre>
 <div id="evE"></div>
 <div id="evR" aria-live="polite" style="margin-top:12px"></div>
 <p style="margin-top:16px">You'll meet this everywhere: buttons on a web page, games, smart homes, a server that waits for requests. In JavaScript, <code>addEventListener</code> adds a handler to such a list, and the browser runs the loop for you.</p>
+<h3 id="reactive" style="margin-top:28px">Giving orders, or reacting</h3>
+<p>A step-by-step program is like a cook with a recipe: it decides what comes next. A <b>reactive</b> program is like a waiter: the guests decide when something happens. For a screen with ten buttons, the first style would have to ask all the time, "Is it button 1? Button 2?" The second simply says for each button what should happen, and then rests until something does.</p>
+<p>A spreadsheet goes one step further. You write once that C1 is A1 + B1. Whenever A1 changes, C1 follows by itself. Nobody has to remember to work it out again. Many tools for web pages work in this way: change the data, and the screen follows.</p>
+<p>The price: the order of things is harder to follow, because no single place in the program shows it from start to finish.</p>
+<h3 id="memory-or-not" style="margin-top:28px">Does it remember what came before?</h3>
+<p>A doorbell rings when you press it. It doesn't matter what happened earlier. It's <b>stateless</b>. A light with one button is different: the same press turns it on or off, depending on how it was. It has <b>state</b>.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Event: "button pressed"</th><th>State before</th><th>What happens</th><th>State after</th></tr></thead><tbody>
+<tr><td data-label="Event: &quot;button pressed&quot;">Doorbell</td><td data-label="State before">It has none</td><td data-label="What happens">It rings</td><td data-label="State after">It has none</td></tr>
+<tr><td data-label="Event: &quot;button pressed&quot;">Light</td><td data-label="State before">Off</td><td data-label="What happens">It goes on</td><td data-label="State after">On</td></tr>
+<tr><td data-label="Event: &quot;button pressed&quot;">Light</td><td data-label="State before">On</td><td data-label="What happens">It goes off</td><td data-label="State after">Off</td></tr>
+</tbody></table>
+<p>Programs without state are easier to test and to repeat, and ten servers can share their work. When you do need state, write down a table like this one. It shows the cases you forgot. What happens if the button is pressed while the light is still fading? <a href="machines-and-languages.html#fsm">Machines and languages</a> has more of these machines.</p>
 </div></section>
 
 <section class="band pale" id="remember"><div class="in">

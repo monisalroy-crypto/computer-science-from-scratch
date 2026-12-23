@@ -104,6 +104,14 @@
 def test_half_price():
     assert price_after_discount(80, 50) == 40</pre>
 <p>You could write a clever loop instead. But when one of these fails, its name and its one line tell you the whole story. So a little repetition is fine in a test if it makes the test easier to read. Programmers have two nicknames for this: DRY for programs ("don't repeat yourself") and DAMP for tests ("descriptive and meaningful phrases").</p>
+<h3 id="first" style="margin-top:28px">The test first</h3>
+<p>Some programmers write the test <b>before</b> the code. It sounds upside down, like writing the exam before the lesson. But it helps you to think about what the function should do while you're still free. It's called <b>test-driven development</b>, and goes around in three small steps:</p>
+<ul>
+<li><b>Red:</b> write a test for something that doesn't work yet. Run it, and see it fail.</li>
+<li><b>Green:</b> write just enough code to make it pass.</li>
+<li><b>Tidy:</b> clean up. The tests tell you at once if you break something.</li>
+</ul>
+<p>Try it with a function that says whether a year is a leap year. Write the tests first: 2024 yes, 2023 no, 1900 no, 2000 yes. The last two are the ones you'd forget if you started with the code.</p>
 </div></section>
 
 <section class="band" id="tidy"><div class="in">
@@ -124,6 +132,23 @@ def test_half_price():
 <tr><td data-label="Sign">Code that nothing uses any more</td><td data-label="Why it matters">Everybody reads it, and nobody dares to delete it</td></tr>
 </tbody></table>
 <p style="margin-top:16px">A smell isn't a bug, and there can be a good reason for it. But look twice.</p>
+<h3 id="describe" style="margin-top:28px">Say what it does, before how</h3>
+<p>Before you write a function, write one or two sentences about it. "Sorts the list" isn't enough. Up or down? What about an empty list? Is the old list changed, or do you get a new one? Good words answer these questions:</p>
+<pre>def price_after_discount(price, percent):
+    """Return the price after a discount.
+
+    price: in dollars, 0 or more.
+    percent: from 0 to 100.
+    The result is rounded to cents. Nothing is changed or saved.
+    Raises ValueError if percent is outside 0 to 100.
+    """</pre>
+<p>In Python, a text like this right below <code>def</code> is called a docstring. <code>help(price_after_discount)</code> shows it. It's an agreement: what the caller has to bring, and what they can rely on. A file can have one at the top too: what's in here, and where should a reader start?</p>
+<p>Comments inside the code have another job. They say <b>why</b>.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Comment</th><th>Worth it?</th></tr></thead><tbody>
+<tr><td data-label="Comment"><code>i = i + 1  # add 1 to i</code></td><td data-label="Worth it?">No. The code says so already</td></tr>
+<tr><td data-label="Comment"><code>days = 30  # the tax office counts every month as 30 days</code></td><td data-label="Worth it?">Yes. Nobody could guess that (the rule is made up)</td></tr>
+<tr><td data-label="Comment"><code># careful: must run before the names are sorted</code></td><td data-label="Worth it?">Yes. It prevents a mistake</td></tr>
+</tbody></table>
 </div></section>
 
 

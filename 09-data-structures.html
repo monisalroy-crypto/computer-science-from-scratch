@@ -102,6 +102,13 @@ svg.tree,svg.graph{width:100%;height:auto;display:block;max-width:640px}
 </div>
 </div>
 <div class="note"><b>Linked lists</b> are the other way to make a list. Each item holds its value plus an arrow (a <a class="term" href="#words" data-g="pointer">pointer</a>) to the next item, like a treasure hunt where each clue says where the next one is. Inserting is quick (just change two arrows), but reaching item 1,000 means following 1,000 arrows.</div>
+<h3 id="doubly" style="margin-top:28px">Lists linked both ways, and in a circle</h3>
+<p>In a simple linked list, each item knows only the next one, like a treasure hunt where each note leads to the next. You can't go back. Two variations help.</p>
+<ul>
+<li><b>Doubly linked:</b> each item also knows the one before it. A music player can go forward and back. Removing an item is easy too, because it knows both neighbors. The price is one more address for each item.</li>
+<li><b>Circular:</b> the last item points to the first again. That suits things that go around, such as players taking turns, or a playlist on repeat. Be careful: a loop that waits for the end would never stop.</li>
+</ul>
+<p>On today's computers, ordinary lists that lie side by side in memory are often faster. Linked lists are still worth knowing, because the same idea of "boxes with addresses" is inside trees and graphs.</p>
 </div></section>
 
 <section class="band pale" id="stack"><div class="in">
@@ -147,6 +154,15 @@ svg.tree,svg.graph{width:100%;height:auto;display:block;max-width:640px}
 <p class="msg" id="qMsg"></p>
 </div>
 </div>
+<h3 id="deque" style="margin-top:28px">A queue that's open at both ends</h3>
+<p>A <b>deque</b> (say "deck") lets you add and remove at the front and at the back. Think of a line where somebody with a small child may join at the front, and the person at the end may give up and leave. Python has one ready to use:</p>
+<pre>from collections import deque
+line = deque(["Ana", "Ben"])
+line.append("Cem")        # joins at the back
+line.appendleft("Dia")    # joins at the front
+print(line.popleft())     # Dia
+print(line.pop())         # Cem</pre>
+<p>All four steps are quick, however long the line is. A browser can keep its last 50 pages like this: new pages go in at one end, and the oldest drop out at the other.</p>
 </div></section>
 
 <section class="band pale" id="dict"><div class="in">
@@ -223,6 +239,15 @@ svg.tree,svg.graph{width:100%;height:auto;display:block;max-width:640px}
 <tr><td>Binary search tree</td><td>No positions</td><td class="ok">Fast if balanced</td><td class="ok">Fast if balanced</td><td>Sorted data that changes often</td></tr>
 <tr><td>Graph</td><td>No positions</td><td>Needs a search</td><td class="ok">Fast</td><td>Maps, social networks</td></tr>
 </tbody></table></div>
+<h3 id="adt" style="margin-top:28px">What it can do, and how it's built</h3>
+<p>You can use a TV remote without knowing what's inside. The buttons are a promise: this one makes it louder. A data structure can be described in the same way, by what you can do with it. That description is called an <b>abstract data type</b>.</p>
+<p>A dictionary, for example, promises three things: store a value under a key, find it again, and remove it. How it does that isn't part of the promise.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Promise</th><th>Could be built with</th><th>What changes</th></tr></thead><tbody>
+<tr><td data-label="Promise">Dictionary: store, find, remove</td><td data-label="Could be built with">A hash table</td><td data-label="What changes">Very quick, in no useful order</td></tr>
+<tr><td data-label="Promise">The same dictionary</td><td data-label="Could be built with">A balanced tree</td><td data-label="What changes">A little slower, but always sorted</td></tr>
+<tr><td data-label="Promise">Stack: put on top, take from the top</td><td data-label="Could be built with">A list, or linked boxes</td><td data-label="What changes">Nothing you'd notice in a small program</td></tr>
+</tbody></table>
+<p>The advantage: a program that uses only the promise keeps working when somebody swaps the inside for a better one.</p>
 </div></section>
 
 <section class="band pale" id="game"><div class="in">

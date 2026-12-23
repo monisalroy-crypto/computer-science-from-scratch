@@ -124,6 +124,25 @@
 <div class="panel"><pre id="scP" style="margin:0"></pre></div>
 <div><div id="scStep"></div><h3 style="margin-top:20px">Run it</h3><div class="row" id="scB"></div><pre id="scO" aria-live="polite" style="margin-top:12px;min-height:80px"></pre></div>
 </div>
+<h3 id="fail" style="margin-top:28px">When a step goes wrong</h3>
+<p>A script doesn't stop by itself when something fails. It just goes on to the next line. That can be dangerous: if the backup fails and the next line deletes the original, both are gone.</p>
+<p>Every command leaves a number behind. 0 means "all went well", anything else means trouble. You can use that:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>You write</th><th>It means</th></tr></thead><tbody>
+<tr><td data-label="You write"><code>cp notes.txt backup/ &amp;&amp; echo "Done"</code></td><td data-label="It means">Go on only if the copy worked</td></tr>
+<tr><td data-label="You write"><code>cp notes.txt backup/ &#124;&#124; echo "Failed!"</code></td><td data-label="It means">Do this only if it failed</td></tr>
+<tr><td data-label="You write"><code>echo $?</code></td><td data-label="It means">Show the number of the last command</td></tr>
+<tr><td data-label="You write"><code>set -e</code></td><td data-label="It means">At the top of a script: stop at the first command that fails, with a few exceptions</td></tr>
+<tr><td data-label="You write"><code>cp a.txt b/ 2&gt; errors.txt</code></td><td data-label="It means">Write error messages to a file</td></tr>
+</tbody></table>
+<h3 id="lists" style="margin-top:28px">A list in a script</h3>
+<p>In Bash, a list is written in round brackets, with spaces and no commas:</p>
+<pre>files=("notes.txt" "my plan.txt" "photo.jpg")
+echo "${#files[@]} files"          # 3 files
+echo "First: ${files[0]}"          # First: notes.txt
+for f in "${files[@]}"; do
+  echo "Saving $f"
+done</pre>
+<p>The quotation marks matter. Without them, "my plan.txt" would fall apart into two pieces. If a script needs more than a list or two, it's usually time to switch to Python.</p>
 </div></section>
 
 <section class="band pale" id="cron"><div class="in">
@@ -173,7 +192,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>cron&#x27;s five time slots.<span><a href="https://man7.org/linux/man-pages/man5/crontab.5.html">crontab(5)</a>, Linux manual pages.</span></li><li>SSH checks your private key against the public key on the server.<span><a href="https://man.openbsd.org/ssh.1">ssh(1)</a>, OpenBSD manual pages.</span></li><li>WSL runs Linux inside Windows.<span><a href="https://learn.microsoft.com/windows/wsl/install">How to install Linux on Windows with WSL</a>, Microsoft. This can change. Next check due: December 2027.</span></li></ul>
+<ul><li>cron&#x27;s five time slots.<span><a href="https://man7.org/linux/man-pages/man5/crontab.5.html">crontab(5)</a>, Linux manual pages.</span></li><li>SSH checks your private key against the public key on the server.<span><a href="https://man.openbsd.org/ssh.1">ssh(1)</a>, OpenBSD manual pages.</span></li><li>WSL runs Linux inside Windows.<span><a href="https://learn.microsoft.com/windows/wsl/install">How to install Linux on Windows with WSL</a>, Microsoft. This can change. Next check due: December 2027.</span></li><li>What set -e does, and its exceptions.<span><a href="https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html">The Set Builtin</a>, Bash manual, GNU.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://www.gnu.org/software/bash/manual/bash.html">GNU Bash manual</a>; <a href="https://www.gnu.org/software/coreutils/manual/coreutils.html">GNU Coreutils manual</a>; <a href="https://swcarpentry.github.io/shell-novice/">Software Carpentry, The Unix Shell</a>; <a href="https://learn.microsoft.com/windows/wsl/install">Microsoft, install WSL</a>; <a href="https://man.openbsd.org/ssh.1">OpenSSH manual</a>; <a href="https://man7.org/linux/man-pages/man5/crontab.5.html">crontab manual</a>. The practice terminal is a small imitation with about 25 commands.</p></div></div><!--/sources-->
 </div></section>
 

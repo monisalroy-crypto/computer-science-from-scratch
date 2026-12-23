@@ -83,6 +83,16 @@ svg.git{width:100%;height:auto;display:block}
 <p><b>Scrum</b> is a popular agile method: work happens in fixed <a class="term" href="#words" data-g="sprint">sprints</a> (often two weeks), with a short daily stand-up meeting, a demo at the end, and a review of how to work better. <b>Kanban</b> is another: a board of cards flowing through columns, like the one at the top.</p>
 </div>
 </div>
+<h3 id="estimate" style="margin-top:28px">How long will it take?</h3>
+<p>People are bad at this, and usually too hopeful. Some habits help.</p>
+<ul>
+<li><b>Cut it up.</b> "The shop" can't be estimated. "A button that empties the cart" can.</li>
+<li><b>Compare.</b> "It's about twice as much as the login page." Comparing is easier than counting hours. Many teams give points instead of hours.</li>
+<li><b>Ask everybody, at the same time.</b> Each person writes down a number in secret, and all show it together. If one says 2 and another 13, one of them knows something the others don't. Talk about that.</li>
+<li><b>Say a range.</b> "Two to four days" is more honest than "three".</li>
+<li><b>Look back.</b> How long did similar things really take? That beats any feeling.</li>
+</ul>
+<p>An estimate isn't a promise. Say so, and tell people early when it changes.</p>
 </div></section>
 
 <section class="band pale" id="roles"><div class="in">
@@ -98,6 +108,17 @@ svg.git{width:100%;height:auto;display:block}
 <div class="card"><h3>Cloud / IT support</h3><p>Keeps systems, networks and devices running (see the Operating systems, Networks and Cloud lessons).</p></div>
 </div>
 <p class="muted" style="margin-top:10px">Other computing careers include machine learning engineer, game developer, embedded systems engineer (code inside cars, appliances and medical devices), technical writer and UX researcher. Most roles value problem-solving and clear communication as much as any one language.</p>
+<h3 id="together" style="margin-top:28px">Two people, one keyboard</h3>
+<p>In <b>pair programming</b>, two people write one piece of code. One types, the other thinks ahead and asks questions, like a rally driver and the co-driver with the map. After a while, they swap. It seems to cost double. But mistakes are found while they're being made, and afterward two people know the code instead of one. It's especially useful for tricky parts, and for showing a new colleague around.</p>
+<p>Sometimes the whole team works on one problem together. That's called swarming. It makes sense when something is urgent, or when everybody's knowledge is needed. For simple work, one person and a <a href="#review">code review</a> are usually enough.</p>
+<h3 id="risks" style="margin-top:28px">What a team makes harder</h3>
+<p>Teams can build what no single person could. They have different strengths, and nobody is lost when one person is ill. But they also bring troubles of their own.</p>
+<ul>
+<li><b>More talking.</b> With 3 people, there are 3 pairs who may need to agree. With 10 people, there are 45. The sum is n × (n − 1) ÷ 2.</li>
+<li><b>Gaps.</b> "I thought you were doing it." So write one name next to each task.</li>
+<li><b>Knowledge in one head.</b> If only one person understands the payments, their vacation becomes a risk.</li>
+<li><b>Late help.</b> New people have to be shown everything first. In 1975, Fred Brooks put it like this: adding people to a late software project makes it later.</li>
+</ul>
 </div></section>
 
 <section class="band" id="git"><div class="in">
@@ -157,6 +178,21 @@ svg.git{width:100%;height:auto;display:block}
 </tbody></table>
 <p style="margin-top:16px">Most teams have many unit tests, because they're quick and show exactly what broke. They have fewer end-to-end tests, because those are slow and break more easily. You need both: every part can be fine on its own while the whole still fails.</p>
 <p>There's one more difference. In a <b>black-box test</b>, you only know what the program should do, and you try it from outside. In a <b>white-box test</b>, you read the code and make sure that each branch of every "if" gets its turn. And no kind of test can prove that there are no mistakes left. Tests can only find some.</p>
+<h3 id="rightthing" style="margin-top:28px">Built right, or the right thing?</h3>
+<p>You order a bookcase. It arrives, perfectly straight, exactly as in the drawing. But it doesn't fit through your door. It was built right, and it's the wrong thing. Software has two checks for this, with names that are easy to mix up:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Check</th><th>Question</th><th>How</th></tr></thead><tbody>
+<tr><td data-label="Check"><b>Verification</b></td><td data-label="Question">Are we building it right? Does it do what we wrote down?</td><td data-label="How">Tests, code review</td></tr>
+<tr><td data-label="Check"><b>Validation</b></td><td data-label="Question">Did we build the right thing? Does it help the people who use it?</td><td data-label="How">Watching real users, trying it early</td></tr>
+</tbody></table>
+<p>All tests can be green, and nobody wants the program. That's why teams show unfinished versions so early.</p>
+<h3 id="bigtests" style="margin-top:28px">From one function to the customer</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Test</th><th>What it looks at</th><th>Example for an online store</th></tr></thead><tbody>
+<tr><td data-label="Test">Unit test</td><td data-label="What it looks at">One small piece</td><td data-label="Example for an online store">Is the tax worked out correctly?</td></tr>
+<tr><td data-label="Test">Integration test</td><td data-label="What it looks at">Pieces that work together</td><td data-label="Example for an online store">Does the store really save the order in the database?</td></tr>
+<tr><td data-label="Test">System test</td><td data-label="What it looks at">The whole program, as a user sees it</td><td data-label="Example for an online store">Search, put in the cart, pay, get the email</td></tr>
+<tr><td data-label="Test">Acceptance test</td><td data-label="What it looks at">The customer decides</td><td data-label="Example for an online store">The owner of the store tries a real working day: "Yes, I can use this"</td></tr>
+</tbody></table>
+<p>The further down, the closer to real life, but also the slower, and the harder it is to find the cause. So most teams have many small tests and only a few large ones. Besides "is it correct?", there are other questions to test: is it fast enough, safe, and easy to use?</p>
 </div></section>
 
 <section class="band" id="review"><div class="in">
@@ -249,7 +285,7 @@ svg.git{width:100%;height:auto;display:block}
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>A CRM is about customers, an ERP about running the company.<span><a href="https://www.ibm.com/think/topics/erp-vs-crm">ERP vs CRM: What&#x27;s the Difference?</a>, IBM.</span></li></ul>
+<ul><li>A CRM is about customers, an ERP about running the company.<span><a href="https://www.ibm.com/think/topics/erp-vs-crm">ERP vs CRM: What&#x27;s the Difference?</a>, IBM.</span></li><li>Adding people to a late project makes it later, and the number of pairs in a team.<span><a href="https://en.wikipedia.org/wiki/The_Mythical_Man-Month">The Mythical Man-Month</a>, Wikipedia.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>

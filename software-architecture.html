@@ -74,6 +74,10 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <tr><td data-label="Question"><b>What helps</b></td><td data-label="A small program">Clear names and short functions</td><td data-label="A large program">Firm borders, written agreements between the parts, automatic tests, and a plan for when a part fails</td></tr>
 </tbody></table>
 <p style="margin-top:16px">So the habits in this lesson would be too much for a 50-line script. They pay off when many people work on the same program for a long time.</p>
+<h3 id="secret" style="margin-top:28px">Every part keeps a secret</h3>
+<p>When you order in a restaurant, you don't care whether the kitchen cooks with gas or electricity. So the kitchen can change its stove without telling a single guest. In software, this is called <b>information hiding</b>: every part shows what it can do, and hides how.</p>
+<p>The question to ask is: <b>what is likely to change?</b> The file format, the payment company, the way prices are rounded? Put each of these inside one part, and let nobody else know about it. Then a change stays in one place. David Parnas described this in 1972, and it's still among the best advice there is.</p>
+<p>A test for your own design: if you replace a part from the inside, how many other files do you have to touch? The best answer is none.</p>
 </div></section>
 
 <section class="band pale" id="solid"><div class="in">
@@ -166,7 +170,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Start with one program, and split it later if needed.<span><a href="https://martinfowler.com/bliki/MonolithFirst.html">Monolith First</a>, Martin Fowler, 2015.</span></li></ul>
+<ul><li>Start with one program, and split it later if needed.<span><a href="https://martinfowler.com/bliki/MonolithFirst.html">Monolith First</a>, Martin Fowler, 2015.</span></li><li>Hide the decisions that are likely to change.<span><a href="https://cse.sc.edu/~mgv/csce330f24/ParnasCriteria.pdf">On the Criteria To Be Used in Decomposing Systems into Modules</a>, David Parnas, 1972.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://martinfowler.com/bliki/MonolithFirst.html">Martin Fowler, Monolith First</a>. SOLID comes from Robert C. Martin's work, and the pattern names from the book "Design Patterns" by Gamma, Helm, Johnson and Vlissides (1994).</p></div></div><!--/sources-->
 </div></section>
 
