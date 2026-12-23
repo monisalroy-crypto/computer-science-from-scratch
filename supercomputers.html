@@ -74,6 +74,14 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><svg id="cuD" viewBox="0 0 340 340" role="img"></svg></div>
 </div>
+<h3 id="places" style="margin-top:28px">Who does what, and where?</h3>
+<p>In a moving company, each truck has a number, and each worker has a name. Otherwise nobody could say "truck 3, bring the piano". Programs that run in many places need the same:</p>
+<ul>
+<li><b>The place</b> has a name: a computer's address, or the number of a graphics chip.</li>
+<li><b>The worker</b> has one too: a process or thread number. On supercomputers, the processes are numbered from 0, and that number is called the <b>rank</b>.</li>
+</ul>
+<p>From its rank, each process works out its own share. With 4 processes and 1,000 rows, process 2 takes rows 500 to 749: it starts at 2 × 250.</p>
+<p>A place doesn't have to be real hardware. One core can play several by taking turns, and one computer can play several with virtual machines. Your program still runs, but it doesn't get faster than the real cores allow. And some places aren't yours at all: a customer's phone, or another company's server. You can't rely on those to be there, or to be honest.</p>
 </div></section>
 
 <section class="band" id="tree"><div class="in">

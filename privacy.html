@@ -65,6 +65,25 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><p style="margin-top:0"><b>If this list is stolen tomorrow</b></p><p class="msg" id="leM" aria-live="polite" style="margin-bottom:0"></p></div>
 </div>
 <p style="margin-top:16px">This is <a class="term" href="#words" data-g="min">data minimization</a>. Data you never collected can't leak, needn't be protected, and nobody can ask you to delete it.</p>
+<h3 id="bydesign" style="margin-top:28px">Built in from the start</h3>
+<p>Seat belts are planned into a car. Nobody glues them on after the first crash. <b>Privacy by design</b> asks for the same: think about personal data before the first line of code. European law (the GDPR, Article 25) requires it, together with <b>privacy by default</b>: if you change nothing, only the data that's really needed is used, and it isn't open to everybody.</p>
+<p>In practice, that means:</p>
+<ul>
+<li>Every field on the form has a reason, or it goes.</li>
+<li>Sharing is off until somebody turns it on.</li>
+<li>Each kind of data has an end date, and a program really deletes it.</li>
+<li>Names are swapped for codes before the data goes to people who don't need names.</li>
+<li>Somebody can answer "what do you know about me?" without a week of searching.</li>
+</ul>
+<p>If you add these later, you have to rebuild tables, copies and backups. At the start, it's a few decisions.</p>
+<h3 id="goals" style="margin-top:28px">Privacy as a goal of the building plan</h3>
+<p>Security asks: can a stranger get in? Privacy also asks: what do <b>we</b> do with the data, and would the person be surprised? Engineers in this field often use three goals:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Goal</th><th>The question</th><th>What you can build</th></tr></thead><tbody>
+<tr><td data-label="Goal">Predictable</td><td data-label="The question">Do people know what happens with their data?</td><td data-label="What you can build">Plain words at the right moment, no surprises</td></tr>
+<tr><td data-label="Goal">Manageable</td><td data-label="The question">Can it be changed, corrected, deleted?</td><td data-label="What you can build">A settings page that works, and a way to delete in all copies</td></tr>
+<tr><td data-label="Goal">Not linked</td><td data-label="The question">Can we do the job without knowing who it is?</td><td data-label="What you can build">Counts instead of names, codes instead of addresses</td></tr>
+</tbody></table>
+<p>Then the goals become ordinary tasks with ordinary tests. For example: "When an account is deleted, no table contains the email address after 30 days." A program can check that every night. A sentence in a privacy policy can't.</p>
 </div></section>
 
 <section class="band pale" id="rules"><div class="in">
@@ -82,6 +101,16 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="card"><h3>The processor helps</h3><p>A company that handles the data on the controller's orders, such as a firm that sends the emails. There must be a contract.</p></div>
 <div class="card"><h3>The person has rights</h3><p>To see their data, have it corrected, often have it deleted, and object to some uses. An answer is normally due within one month. For complicated requests, it can take up to two months longer.</p></div>
 </div>
+<h3 id="owner" style="margin-top:28px">Whose data is it?</h3>
+<p>You leave your coat at a cloakroom. It's still yours. The cloakroom has to look after it, and mustn't lend it to somebody else. With data, people often say the same, but it's less simple: data can be copied, and in many countries the law doesn't treat facts about you as your property. It gives you <b>rights</b> instead, such as seeing them, correcting them and, in many cases, having them deleted.</p>
+<p>Inside an organization, the jobs are usually split:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Role</th><th>What it means</th></tr></thead><tbody>
+<tr><td data-label="Role">Data owner</td><td data-label="What it means">A person who decides what the data is for, and who may see it</td></tr>
+<tr><td data-label="Role">Data steward</td><td data-label="What it means">Looks after quality and meaning: what does "active customer" mean?</td></tr>
+<tr><td data-label="Role">Data custodian</td><td data-label="What it means">Runs the systems: storage, backups, access rights</td></tr>
+<tr><td data-label="Role">The person it's about</td><td data-label="What it means">Has rights, whoever holds the data</td></tr>
+</tbody></table>
+<p>The people with the technical keys, the custodians, can often open everything. That doesn't mean they may. Looking up a neighbor out of curiosity is a breach, even if the system lets you.</p>
 </div></section>
 
 <section class="band" id="mask"><div class="in">
@@ -161,7 +190,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>UK rules: report a risky breach within 72 hours.<span><a href="https://www.nibusinessinfo.co.uk/content/reporting-serious-breaches-personal-data">Reporting serious breaches of personal data</a>, nibusinessinfo.co.uk. This can change. Next check due: December 2027.</span></li><li>HIPAA: the people affected must be told within 60 days at the latest.<span><a href="https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html">Breach Notification Rule</a>, US Department of Health and Human Services. This can change. Next check due: December 2027.</span></li><li>Every US state has its own rules about telling people of a breach.<span><a href="https://ncsl.org/research/telecommunications-and-information-technology/security-breach-notification-laws.aspx">Security Breach Notification Laws</a>, National Conference of State Legislatures. This can change. Next check due: December 2027.</span></li><li>Californians can see, correct and delete data that many larger companies hold.<span><a href="https://oag.ca.gov/ccpa">California Consumer Privacy Act (CCPA)</a>, California Attorney General. This can change. Next check due: December 2027.</span></li><li>HIPAA doesn&#x27;t cover many health apps, but other rules may.<span><a href="https://www.ftc.gov/business-guidance/resources/mobile-health-apps-interactive-tool">Mobile Health Apps Interactive Tool</a>, US Federal Trade Commission. This can change. Next check due: December 2027.</span></li><li>The seven principles of UK data protection law.<span><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/">A guide to the data protection principles</a>, UK Information Commissioner&#x27;s Office.</span></li></ul>
+<ul><li>UK rules: report a risky breach within 72 hours.<span><a href="https://www.nibusinessinfo.co.uk/content/reporting-serious-breaches-personal-data">Reporting serious breaches of personal data</a>, nibusinessinfo.co.uk. This can change. Next check due: December 2027.</span></li><li>HIPAA: the people affected must be told within 60 days at the latest.<span><a href="https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html">Breach Notification Rule</a>, US Department of Health and Human Services. This can change. Next check due: December 2027.</span></li><li>Every US state has its own rules about telling people of a breach.<span><a href="https://ncsl.org/research/telecommunications-and-information-technology/security-breach-notification-laws.aspx">Security Breach Notification Laws</a>, National Conference of State Legislatures. This can change. Next check due: December 2027.</span></li><li>Californians can see, correct and delete data that many larger companies hold.<span><a href="https://oag.ca.gov/ccpa">California Consumer Privacy Act (CCPA)</a>, California Attorney General. This can change. Next check due: December 2027.</span></li><li>HIPAA doesn&#x27;t cover many health apps, but other rules may.<span><a href="https://www.ftc.gov/business-guidance/resources/mobile-health-apps-interactive-tool">Mobile Health Apps Interactive Tool</a>, US Federal Trade Commission. This can change. Next check due: December 2027.</span></li><li>The seven principles of UK data protection law.<span><a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/">A guide to the data protection principles</a>, UK Information Commissioner&#x27;s Office.</span></li><li>Three goals for privacy in the building plan.<span><a href="https://csrc.nist.gov/files/pubs/shared/itlb/itlbul2017-04.pdf">Dramatically Reducing Privacy Risk: privacy engineering, ITL Bulletin, April 2017</a>, NIST.</span></li><li>Privacy by design and by default.<span><a href="https://www.legislation.gov.uk/eur/2016/679/article/25/adopted/data.htm">GDPR, Article 25, original text</a>, legislation.gov.uk.</span></li></ul>
 <div class="srckeep"><p class="src">General information, not legal advice. Rules differ by country. The seven principles follow the <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/">UK data protection authority</a>, and the 72 hours follow <a href="https://www.nibusinessinfo.co.uk/content/reporting-serious-breaches-personal-data">official UK guidance for businesses</a>. On the census, see the <a href="https://www.census.gov/content/dam/Census/library/factsheets/2021/differential-privacy-and-the-2020-census.pdf">US Census Bureau</a>. All people and lists here are made up.</p></div></div><!--/sources-->
 </div></section>
 

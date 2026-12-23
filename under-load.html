@@ -61,6 +61,16 @@
 <p class="msg" id="kiM" aria-live="polite" style="margin-top:12px"></p>
 <div class="row"><button type="button" class="primary" id="kiW">What's wrong with this server?</button></div>
 <p class="msg" id="kiA" aria-live="polite" style="margin-top:12px"></p>
+<h3 id="bench" style="margin-top:28px">Comparing computers fairly</h3>
+<p>Which car is best? That depends: for a race, or for moving house? With computers it's the same. A <b>workload</b> is the job you really have. A <b>benchmark</b> is a standard job, so that different computers can be compared.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Kind</th><th>Example</th><th>Watch out</th></tr></thead><tbody>
+<tr><td data-label="Kind">A tiny test</td><td data-label="Example">Adding numbers in a loop</td><td data-label="Watch out">Says little about real programs</td></tr>
+<tr><td data-label="Kind">A set of real programs</td><td data-label="Example">SPEC CPU</td><td data-label="Watch out">Closer to life, but is it your life?</td></tr>
+<tr><td data-label="Kind">A whole business task</td><td data-label="Example">TPC tests for databases</td><td data-label="Watch out">Costly to run</td></tr>
+<tr><td data-label="Kind">One hard problem</td><td data-label="Example">LINPACK, for the list of the fastest supercomputers</td><td data-label="Watch out">Only one kind of math</td></tr>
+</tbody></table>
+<p>A few rules help. Choose the test before you see the results. Run it several times, and give the spread, not just the best run. Say exactly what was tested. And be careful with averages of ratios. If program A runs twice as fast and program B half as fast, the ordinary average of 2 and 0.5 is 1.25, as if you'd gained. The <b>geometric mean</b>, √(2 × 0.5) = 1, doesn't have this problem: it gives the same verdict whichever computer you compare with. SPEC uses it for that kind of average. But it doesn't say how long your own work will take. For that, add up the real times.</p>
+<p>Benchmarks also tempt people. Some makers have tuned their products for the test and not for the customer. The best test is still your own work.</p>
 </div></section>
 
 <section class="band pale" id="fair"><div class="in">
@@ -157,7 +167,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Little&#x27;s law, and when it holds.<span><a href="https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf">Little&#x27;s Law as Viewed on Its 50th Anniversary</a>, John Little, 2011.</span></li><li>Coordinated omission, and testing at a fixed rate.<span><a href="https://raw.githubusercontent.com/giltene/wrk2/master/README.md">wrk2</a>, Gil Tene.</span></li><li>What the width of a block in a flame graph means.<span><a href="https://www.brendangregg.com/flamegraphs.html">Flame Graphs</a>, Brendan Gregg.</span></li></ul>
+<ul><li>Little&#x27;s law, and when it holds.<span><a href="https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf">Little&#x27;s Law as Viewed on Its 50th Anniversary</a>, John Little, 2011.</span></li><li>Coordinated omission, and testing at a fixed rate.<span><a href="https://raw.githubusercontent.com/giltene/wrk2/master/README.md">wrk2</a>, Gil Tene.</span></li><li>What the width of a block in a flame graph means.<span><a href="https://www.brendangregg.com/flamegraphs.html">Flame Graphs</a>, Brendan Gregg.</span></li><li>What SPEC CPU measures, and its geometric mean.<span><a href="https://www.spec.org/cpu2017/docs/overview.html">SPEC CPU 2017 Overview</a>, SPEC.</span></li></ul>
 <div class="srckeep"><p class="src">The servers, the page and all times are invented, and the demos are simplified models that run on your device. Little's law: <a href="https://doi.org/10.1287/opre.9.3.383">Little, 1961</a>. Flame graphs: <a href="https://www.brendangregg.com/flamegraphs.html">Brendan Gregg</a>.</p></div></div><!--/sources-->
 </div></section>
 

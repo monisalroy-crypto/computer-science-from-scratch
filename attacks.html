@@ -97,6 +97,14 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><p class="msg" id="fiM" aria-live="polite" style="margin:0">Choose two, and then see how the night goes.</p></div>
 </div>
 <p style="margin-top:16px">A US government agency keeps a public list of holes that are <b>known to be in use</b> by attackers. At the end of 2025, it had 1,484 entries. That's a tiny part of all known holes, and a very good place to start.</p>
+<h3 id="famous" style="margin-top:28px">Famous holes in operating systems</h3>
+<p>Every large system has had serious holes. Looking at old ones shows what to watch for.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Name</th><th>Year</th><th>What was wrong</th><th>What it teaches</th></tr></thead><tbody>
+<tr><td data-label="Name">EternalBlue (Windows)</td><td data-label="Year">2017</td><td data-label="What was wrong">A mistake in file sharing let strangers run code over the network. WannaCry used it</td><td data-label="What it teaches">The fix was out about two months before. Install updates</td></tr>
+<tr><td data-label="Name">Dirty COW (Linux)</td><td data-label="Year">2016</td><td data-label="What was wrong">Two actions at just the wrong moment let normal users change protected files</td><td data-label="What it teaches">Timing mistakes can hide for years: this one was about nine years old</td></tr>
+<tr><td data-label="Name">Meltdown and Spectre</td><td data-label="Year">2018</td><td data-label="What was wrong">The processor's guessing left readable traces</td><td data-label="What it teaches">Sometimes the hole is in the hardware</td></tr>
+</tbody></table>
+<p>Most of the holes fall into a few groups: memory handled wrongly, a missing check, bad timing, and rights that are too wide. That's why systems are built in layers. If one wall has a hole, the next should hold.</p>
 </div></section>
 
 <section class="band pale" id="parts"><div class="in">
@@ -108,6 +116,15 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><p style="margin-top:0"><b>Where you can catch it</b></p><p class="msg" id="maM" aria-live="polite" style="margin-bottom:0"></p></div>
 </div>
+<h3 id="hog" style="margin-top:28px">Attacks on sharing</h3>
+<p>An operating system shares one machine among many programs. Whoever wants to do harm can attack the sharing itself.</p>
+<ul>
+<li><b>Take everything.</b> A program that starts copies of itself, which start copies too, soon fills the list of running programs. It's called a <b>fork bomb</b>. The defense is a limit for each user.</li>
+<li><b>Push ahead.</b> If a program can talk the system into giving it more turns or a higher priority, the others get slow. On rented servers, a loud neighbor can have the same effect without meaning to.</li>
+<li><b>Listen at the wall.</b> Two programs on the same processor share its caches. By timing its own memory, one can sometimes tell what the other is doing. That's a <b>side channel</b>.</li>
+<li><b>Slip in between.</b> The system checks a file, and a moment later opens it. If somebody swaps the file in that moment, the check was for nothing.</li>
+</ul>
+<p>The defenses have a pattern: set limits, keep programs apart, and do the check and the action in one step.</p>
 </div></section>
 
 <section class="band" id="detect"><div class="in">
@@ -175,7 +192,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Google&#x27;s team gives 90 days, then 60 from February 2027, then 30 from January 2028.<span><a href="https://projectzero.google/vulnerability-disclosure-policy.html">Vulnerability Disclosure Policy</a>, Google Project Zero. This can change. Next check due: February 2027.</span></li><li>The US list of exploited holes had 1,484 entries at the end of 2025.<span><a href="https://www.securityweek.com/cisa-kev-catalog-expanded-20-in-2025-topping-1480-entries/">CISA KEV Catalog Expanded 20% in 2025, Topping 1,480 Entries</a>, SecurityWeek. This can change. Next check due: January 2027.</span></li><li>WannaCry hit at least 81 of 236 hospital trusts in England.<span><a href="https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/">Investigation: WannaCry cyber attack and the NHS</a>, UK National Audit Office.</span></li></ul>
+<ul><li>Google&#x27;s team gives 90 days, then 60 from February 2027, then 30 from January 2028.<span><a href="https://projectzero.google/vulnerability-disclosure-policy.html">Vulnerability Disclosure Policy</a>, Google Project Zero. This can change. Next check due: February 2027.</span></li><li>The US list of exploited holes had 1,484 entries at the end of 2025.<span><a href="https://www.securityweek.com/cisa-kev-catalog-expanded-20-in-2025-topping-1480-entries/">CISA KEV Catalog Expanded 20% in 2025, Topping 1,480 Entries</a>, SecurityWeek. This can change. Next check due: January 2027.</span></li><li>WannaCry hit at least 81 of 236 hospital trusts in England.<span><a href="https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/">Investigation: WannaCry cyber attack and the NHS</a>, UK National Audit Office.</span></li><li>The update against EternalBlue was out before WannaCry.<span><a href="https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks">Customer Guidance for WannaCrypt attacks</a>, Microsoft, 2017.</span></li><li>What Dirty COW was, and how long it was there.<span><a href="https://en.wikipedia.org/wiki/Dirty_COW">Dirty COW</a>, Wikipedia.</span></li></ul>
 <div class="srckeep"><p class="src">The computers, holes and nights here are made up. The score uses the public formula of CVSS 3.1 with a few of its questions. Version 4.0 is newer and calculates differently. Sources: <a href="https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/">UK National Audit Office on WannaCry</a>, <a href="https://www.securityweek.com/cisa-kev-catalog-expanded-20-in-2025-topping-1480-entries/">SecurityWeek on the list of used holes</a>, <a href="https://projectzero.google/vulnerability-disclosure-policy.html">Google Project Zero's rules</a>. General information, not legal advice.</p></div></div><!--/sources-->
 </div></section>
 

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice: probability</title>
+<meta name="claude:search" content="Part of a beginner computer science course: optional math practice. Solve probability problems step by step: counting, dice, at least one, conditional probability, Bayes' rule, expected value, variance and the binomial distribution. Then take a test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.nw{white-space:nowrap}.mp p{margin:0 0 10px}.mp code,.mq code,.ws code,.mo code,.mr code{font-size:.95em}
+.mx{display:inline-grid;grid-template-columns:auto auto;gap:2px 14px;padding:4px 10px;margin:2px 4px;border:solid var(--ink);border-width:0 2px;border-radius:8px;text-align:right;font-weight:600;vertical-align:middle;line-height:1.35}.mxs{display:flex;flex-wrap:wrap;gap:10px 24px}
+.mt{width:auto;margin:4px 0 12px}.mt caption{text-align:left;font-size:14px;color:var(--soft);padding-bottom:4px}.mt th,.mt td{padding:6px 10px}
+.pl{display:block;width:100%;max-width:280px;height:auto;margin:4px 0 12px}.dt,.bl{display:block;width:100%;max-width:380px;height:auto;margin:4px 0 12px}
+.tree2{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:420px;margin:4px 0 14px}.tree2 div{border:1px solid var(--edge);border-radius:10px;padding:8px 12px;font-size:15px;line-height:1.35}.tree2 b{display:block;font:700 22px var(--display)}.tree2 .al{background:var(--g)}
+.ws{padding-left:1.4em;margin:0 0 14px}.ws li{margin-bottom:12px}.wa{margin-top:3px}.wa b{margin-right:.5em}.wa span{color:var(--soft)}.wa .mx span{color:var(--ink)}
+.mq{font-weight:600;margin:0 0 10px}.mq:focus{outline:none}.mq .stepno{display:block;margin:0 0 2px}
+.mi{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.mi label{font-weight:600;font-size:15px}.mi label input{display:block;margin-top:4px}.mi input{width:9.5em;max-width:100%}.mi input[aria-invalid=true]{border:2px solid var(--bad)}.mn{margin:-4px 0 12px}
+.mo{display:grid;gap:8px;margin-bottom:12px}.mo button{text-align:left;font-weight:500}
+.mr{display:grid;gap:2px;margin-bottom:12px}.mr label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.mr input{width:22px;height:22px;min-height:0;flex:none;margin:0}
+.mm{margin-top:12px;min-height:3em}.half{display:grid;gap:24px;margin-top:18px}@media(min-width:900px){.half{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}}
+.half h3{margin-bottom:12px}.how{list-style:none;padding:0;margin:0}.how li{margin:0 0 10px}
+.tr details{margin:8px 0}.tr summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--blue);text-decoration:underline}.tres{margin:16px 0}#tForm2:not(:empty){margin-top:20px}.tres li a{display:inline-block;padding:4px 0}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="optional">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Practice: probability</h1>
+<p>How likely is it that a server fails, that an alarm is real, or that a message gets lost? Here you practice putting numbers on luck, one small step at a time.</p>
+<p>It's optional. No other lesson depends on it. It goes with <a href="counting-and-chance.html">Counting and chance</a> and <a href="bell-curve.html">Random numbers and the bell curve</a>.</p>
+<div class="lvs"><a href="#choose">Beginner</a><a href="#given">Intermediate</a><a href="#average">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 10px">How this page works</p><ol class="how"><li><p style="margin:0"><b>1. Look:</b> one example is worked out for you.</p></li><li><p style="margin:0"><b>2. Try:</b> solve one like it, a step at a time. Hints are free.</p></li><li><p style="margin:0"><b>3. Repeat:</b> get new numbers as often as you like.</p></li><li><p style="margin:0"><b>4. Test yourself:</b> the same kinds of problem, without the steps.</p></li></ol><p style="margin:12px 0 0">A chance goes from 0 (never) to 1 (always). You can type 1/4, 0.25 or 25%. They're the same.</p></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#choose">Counting</a><a href="#dice">Count the squares</a><a href="#atleast">At least one</a><a href="#given">Knowing more</a><a href="#alarm">A real alarm?</a><a href="#average">On average</a><a href="#exactly">Exactly this many</a><a href="#test">Test yourself</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="choose"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>How many ways are there?</h2>
+<p>Pack a bag: 3 shirts and 2 pairs of pants make 3 × 2 = 6 outfits. Counting choices means multiplying. Then ask one more thing: is "Ann and Ben" the same as "Ben and Ann"? For a race it isn't. For a taxi it is.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="choose"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="choose"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> if the order matters, multiply n × (n − 1) and so on, once for each place. That's a <a class="term" href="#words" data-g="perm">permutation</a>. If it doesn't, divide by the number of orders. That's a <a class="term" href="#words" data-g="comb">combination</a>.</p>
+<p><b>Behind the screen:</b> the number of possible passwords, keys and routes is counted like this. It decides whether a computer can try them all. See <a href="counting-and-chance.html#order">Picking from a group</a>.</p>
+</div></section>
+
+<section class="band" id="dice"><div class="in">
+<h2>Count the squares</h2>
+<p>Two dice can land in 36 ways. Put them all in a table, and a chance is nothing more than a share of the squares.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="dice"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="dice"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> when all results are equally likely, the chance is the number of results that count, divided by the number of all results. The list of all results is the <a class="term" href="#words" data-g="space">sample space</a>.</p>
+<p><b>Behind the screen:</b> a game that throws dice, and a bank that makes a random code, both rely on every result being equally likely. See <a href="counting-and-chance.html#random">How a computer makes luck</a>.</p>
+</div></section>
+
+<section class="band pale" id="atleast"><div class="in">
+<h2>At least one</h2>
+<p>One smoke detector may fail. Will at least one of three work? Listing all the ways is a lot of work. It's much easier to ask how likely it is that <b>none</b> of them does.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="atleast"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="atleast"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> if events are <a class="term" href="#words" data-g="indep">independent</a>, multiply their chances. And the chance of "at least one" is 1 minus the chance of "none".</p>
+<p><b>Behind the screen:</b> one disk rarely fails. In a data center with tens of thousands of them, a broken disk is an ordinary event. That's why important data is kept in more than one copy, or with spare pieces from which a lost part can be worked out again. See <a href="file-systems.html">File systems, recovery and disks</a>.</p>
+</div></section>
+
+<section class="band" id="given"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>When you know a little more</h2>
+<p>How likely is it that a passer-by carries an umbrella? And if it's raining? A piece of news makes you look at only some of the cases.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="given"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="given"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> the <a class="term" href="#words" data-g="cond">conditional probability</a> of A given B looks only at the cases where B is true, and asks for the share of A among them. If that's the same as before, the two are <a class="term" href="#words" data-g="indep">independent</a>.</p>
+<p><b>Behind the screen:</b> a shop that guesses what you want to buy does this with every click. Each one leaves fewer kinds of visitor you could be.</p>
+</div></section>
+
+<section class="band pale" id="alarm"><div class="in">
+<h2>When the alarm goes off</h2>
+<p>A dog barks at every burglar, and sometimes at the mail carrier. It barks now. Is it a burglar? That depends on how often burglars come by, and how often the mail does.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="alarm"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="alarm"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> count everybody who sets off the alarm, and ask what share is real. In symbols that's <a class="term" href="#words" data-g="bayes">Bayes' rule</a>: P(bad | alarm) = P(alarm | bad) × P(bad) ÷ P(alarm).</p>
+<p><b>Behind the screen:</b> virus scanners, spam filters and fraud checks all live with this. If the bad case is rare, even a good alarm is often wrong. See <a href="counting-and-chance.html#test">When a test says yes</a>.</p>
+</div></section>
+
+<section class="band" id="average"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>What to expect on average</h2>
+<p>A bus comes after 0, 5 or 20 minutes. Nobody can say what happens today. But over a year of mornings you can say how long you wait on average, and how much the days differ.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="average"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="average"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> the <a class="term" href="#words" data-g="ev">expected value</a> is each result times its chance, all added up. The <a class="term" href="#words" data-g="var">variance</a> does the same with the squared distances from it. Its square root is the standard deviation.</p>
+<p><b>Behind the screen:</b> that's how a company knows how many servers it needs on an ordinary day, and how much more on a bad one. See <a href="bell-curve.html#ev">What it comes to in the long run</a>.</p>
+</div></section>
+
+<section class="band pale" id="exactly"><div class="in">
+<h2>Exactly this many</h2>
+<p>Three coins are thrown. Exactly one shows heads. Which one? It could be the first, the second or the third. So one case isn't enough: you have to count all the ways it can happen.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="exactly"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="exactly"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> the <a class="term" href="#words" data-g="binom">binomial distribution</a>: the chance of exactly k out of n is C(n, k) × pᵏ × (1 − p)ⁿ⁻ᵏ. In words: the number of ways, times the chance of each.</p>
+<p><b>Behind the screen:</b> this tells engineers how many spare parts, disks or repeated messages they need. See <a href="signals.html">Signals</a> and <a href="networks-in-depth.html">Networks in depth</a>.</p>
+</div></section>
+
+<section class="band" id="test"><div class="in">
+<h2>Test yourself</h2>
+<p>One question of each kind, without steps or hints. Paper and a calculator are fine. You see all solutions at the end, and you can take as many tests as you like. Each one has new numbers.</p>
+<div id="test-box"></div>
+<p style="margin-top:20px">The other practice pages: <a href="practice-logic.html">Logic and proof</a>, <a href="practice-statistics.html">Statistics</a>, <a href="practice-matrices.html">Vectors and matrices</a>. Results stay in this browser. Nothing is sent anywhere.</p>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>How many disks fail in a year in a large data center.<span><a href="https://www.backblaze.com/blog/backblaze-drive-stats-for-2025/">Backblaze Drive Stats for 2025</a>, Backblaze.</span></li></ul>
+<div class="srckeep"><p class="src">All stories and numbers on this page are invented.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"practice-probability.html",
+gl:[
+[
+"perm",
+"Permutation",
+"A choice in which the order matters.",
+"First, second and third place in a race.",
+"3 places, 8 runners: 8 × 7 × 6 = 336"
+],
+[
+"comb",
+"Combination",
+"A choice in which the order doesn't matter.",
+"Three friends who share a taxi.",
+"3 of 8 friends: 336 ÷ 6 = 56"
+],
+[
+"space",
+"Sample space",
+"The list of everything that could happen.",
+"A menu: whatever you order, it's on it.",
+"Two dice: 36 results"
+],
+[
+"indep",
+"Independent",
+"One thing tells you nothing about the other.",
+"A coin doesn't remember its last throw.",
+"Two servers in different cities"
+],
+[
+"cond",
+"Conditional probability",
+"The chance of something when you already know something else.",
+"The chance of an umbrella, now that it rains.",
+"P(bought | phone)"
+],
+[
+"bayes",
+"Bayes' rule",
+"How to get from \"how often does the alarm find it\" to \"how often is the alarm right\".",
+"The dog barks. Is it a burglar, or the mail?",
+"Spam filters, medical tests"
+],
+[
+"ev",
+"Expected value",
+"The average result over a great many tries.",
+"What a raffle ticket is worth in the long run.",
+"One die: 3.5"
+],
+[
+"var",
+"Variance",
+"How far results spread around the average, in squares.",
+"Two buses with the same average, and only one you can rely on.",
+"Its square root is the standard deviation."
+],
+[
+"binom",
+"Binomial distribution",
+"How likely each number of hits is, when you try the same thing several times.",
+"How many of 4 coins show heads?",
+"Lost messages, broken disks"
+]
+],
+quiz:[
+[
+"You choose 2 of 10 photos for the first and second page of a book. How do you count?",
+[
+"10 + 9",
+"10 × 9",
+"10 × 9 ÷ 2",
+"2 × 10"
+],
+1,
+"First and second page are different, so the order matters. You don't divide."
+],
+[
+"A coin showed heads five times in a row. How likely is heads next?",
+[
+"Less than one half",
+"More than one half",
+"One half",
+"It can't happen"
+],
+2,
+"The coin doesn't remember. The throws are independent."
+],
+[
+"What's the easiest way to the chance of \"at least one of 5 disks fails\"?",
+[
+"5 times the chance of one",
+"1 minus the chance that none fails",
+"The chance that all fail",
+"It can't be worked out"
+],
+1,
+"\"None\" is a single, simple case. (The disks must fail independently of each other.)"
+],
+[
+"An alarm finds 99% of all break-ins. It goes off. Is it a break-in with a chance of 99%?",
+[
+"Yes, that's what 99% means",
+"No, it's always less than 1%",
+"Yes, if it's new",
+"You can't tell without knowing how rare break-ins and false alarms are"
+],
+3,
+"99% is the share of break-ins that it finds. It isn't the share of alarms that are real."
+],
+[
+"The expected value of a die is 3.5. What does that mean?",
+[
+"The next throw is about 3 or 4",
+"The average of a great many throws is close to 3.5",
+"3.5 is the most likely result",
+"The die is broken"
+],
+1,
+"No single throw ever shows 3.5. It's about the long run."
+],
+[
+"Why isn't 0.1 × 0.9 × 0.9 the full answer to \"exactly one of 3 messages gets lost\"?",
+[
+"It could be any of the three, so there are 3 such cases",
+"The numbers must be added",
+"The messages aren't independent",
+"It is the full answer"
+],
+0,
+"You have worked out one particular case. Multiply by the number of cases: 3."
+]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/practice.js"></script>
+<script>
+{
+SITE.boot(()=>PRACTICE.mount("probability",{"choose": [2, 1], "dice": [1, 6], "atleast": [2, 5], "given": [1, 5], "alarm": [2, 4], "average": [1, 2], "exactly": [1, 4]}));
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

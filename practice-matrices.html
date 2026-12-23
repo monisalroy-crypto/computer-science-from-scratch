@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice: vectors and matrices</title>
+<meta name="claude:search" content="Part of a beginner computer science course: optional math practice. Solve linear algebra problems step by step: adding vectors, dot product and cosine similarity, moving points with a matrix, multiplying matrices, determinants and inverses, systems of equations, and independent vectors. Then take a test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.nw{white-space:nowrap}.mp p{margin:0 0 10px}.mp code,.mq code,.ws code,.mo code,.mr code{font-size:.95em}
+.mx{display:inline-grid;grid-template-columns:auto auto;gap:2px 14px;padding:4px 10px;margin:2px 4px;border:solid var(--ink);border-width:0 2px;border-radius:8px;text-align:right;font-weight:600;vertical-align:middle;line-height:1.35}.mxs{display:flex;flex-wrap:wrap;gap:10px 24px}
+.mt{width:auto;margin:4px 0 12px}.mt caption{text-align:left;font-size:14px;color:var(--soft);padding-bottom:4px}.mt th,.mt td{padding:6px 10px}
+.pl{display:block;width:100%;max-width:280px;height:auto;margin:4px 0 12px}.dt,.bl{display:block;width:100%;max-width:380px;height:auto;margin:4px 0 12px}
+.tree2{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:420px;margin:4px 0 14px}.tree2 div{border:1px solid var(--edge);border-radius:10px;padding:8px 12px;font-size:15px;line-height:1.35}.tree2 b{display:block;font:700 22px var(--display)}.tree2 .al{background:var(--g)}
+.ws{padding-left:1.4em;margin:0 0 14px}.ws li{margin-bottom:12px}.wa{margin-top:3px}.wa b{margin-right:.5em}.wa span{color:var(--soft)}.wa .mx span{color:var(--ink)}
+.mq{font-weight:600;margin:0 0 10px}.mq:focus{outline:none}.mq .stepno{display:block;margin:0 0 2px}
+.mi{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.mi label{font-weight:600;font-size:15px}.mi label input{display:block;margin-top:4px}.mi input{width:9.5em;max-width:100%}.mi input[aria-invalid=true]{border:2px solid var(--bad)}.mn{margin:-4px 0 12px}
+.mo{display:grid;gap:8px;margin-bottom:12px}.mo button{text-align:left;font-weight:500}
+.mr{display:grid;gap:2px;margin-bottom:12px}.mr label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.mr input{width:22px;height:22px;min-height:0;flex:none;margin:0}
+.mm{margin-top:12px;min-height:3em}.half{display:grid;gap:24px;margin-top:18px}@media(min-width:900px){.half{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}}
+.half h3{margin-bottom:12px}.how{list-style:none;padding:0;margin:0}.how li{margin:0 0 10px}
+.tr details{margin:8px 0}.tr summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--blue);text-decoration:underline}.tres{margin:16px 0}#tForm2:not(:empty){margin-top:20px}.tres li a{display:inline-block;padding:4px 0}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="optional">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Practice: vectors and matrices</h1>
+<p>Games, maps, search and AI all work with lists and grids of numbers. Here you practice the few moves that everything else is made of.</p>
+<p>It's optional. No other lesson depends on it. It goes with <a href="linear-algebra.html">Linear algebra</a> and <a href="eigenvectors.html">Eigenvectors and SVD</a>.</p>
+<div class="lvs"><a href="#arrows">Beginner</a><a href="#two">Intermediate</a><a href="#reach">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 10px">How this page works</p><ol class="how"><li><p style="margin:0"><b>1. Look:</b> one example is worked out for you.</p></li><li><p style="margin:0"><b>2. Try:</b> solve one like it, a step at a time. Hints are free.</p></li><li><p style="margin:0"><b>3. Repeat:</b> get new numbers as often as you like.</p></li><li><p style="margin:0"><b>4. Test yourself:</b> the same kinds of problem, without the steps.</p></li></ol><p style="margin:12px 0 0">All you need is adding, multiplying and minus signs. Remember: minus times minus is plus.</p></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#arrows">Adding arrows</a><a href="#alike">How alike?</a><a href="#move">Move a point</a><a href="#two">One after another</a><a href="#undo">Undo it</a><a href="#solve">Two unknowns</a><a href="#reach">How far?</a><a href="#test">Test yourself</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="arrows"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Adding arrows</h2>
+<p>"Three blocks east, then four blocks north." Each part is an arrow. Put the second at the tip of the first, and you see where you end up.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="arrows"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="arrows"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> a <a class="term" href="#words" data-g="vec">vector</a> is a list of numbers. Add two by adding number by number. Stretch one by multiplying every number. The length is √(x² + y²).</p>
+<p><b>Behind the screen:</b> in a game, a character's place, speed and gravity are arrows, added up again for every picture. See <a href="games.html">Games</a>.</p>
+</div></section>
+
+<section class="band" id="alike"><div class="in">
+<h2>How alike are two lists?</h2>
+<p>Two people point at the sky. Do they point at the same star? You don't care how long their arms are. You care about the direction.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="alike"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="alike"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> the <a class="term" href="#words" data-g="dot">dot product</a> multiplies number by number, and adds up. Divide it by both lengths, and you get the <a class="term" href="#words" data-g="cos">cosine similarity</a>, from −1 to 1.</p>
+<p><b>Behind the screen:</b> this is one way for a film site to find people with your taste, and for an AI to find texts that mean something similar. There, the arrows have hundreds of numbers instead of two. See <a href="linear-algebra.html#dot">How alike are two lists?</a></p>
+</div></section>
+
+<section class="band pale" id="move"><div class="in">
+<h2>Move a point with a matrix</h2>
+<p>Draw a picture on a rubber sheet, and pull the sheet. You need to know only where two arrows go: one step right, and one step up. Everything else follows along.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="move"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="move"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> the columns of a <a class="term" href="#words" data-g="mat">matrix</a> are the places where [1, 0] and [0, 1] end up. The point [x, y] goes to x × the first column plus y × the second. That's a <a class="term" href="#words" data-g="lin">linear transformation</a>.</p>
+<p><b>Behind the screen:</b> your screen does this for every corner of every shape when you turn a map or a game figure. See <a href="linear-algebra.html#mat">Four numbers that move a whole house</a>.</p>
+</div></section>
+
+<section class="band" id="two"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>One move after another</h2>
+<p>Put on your socks, then your shoes. Now try it the other way round. With moves, the order matters.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="two"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="two"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> B × A means "first A, then B". Each number of the result is a row of the left matrix with a column of the right one: multiply in pairs, and add up.</p>
+<p><b>Behind the screen:</b> a graphics chip multiplies many moves into a single matrix, and then uses that one for thousands of points. Training an AI is mostly this too, which is why both use the same kind of chip. See <a href="linear-algebra.html#fast">Why AI needs so many multiplications</a>.</p>
+</div></section>
+
+<section class="band pale" id="undo"><div class="in">
+<h2>Can you undo it?</h2>
+<p>You can unroll a rolled-up poster. But a drawing that was squashed flat onto a line stays lost. One number tells you which case you have.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="undo"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="undo"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> for a 2 by 2 matrix, the <a class="term" href="#words" data-g="det">determinant</a> is a × d − b × c. If it isn't 0, there's an <a class="term" href="#words" data-g="inv">inverse</a>: swap a and d, change the signs of b and c, and divide everything by the determinant.</p>
+<p><b>Behind the screen:</b> when you tap on a turned map, the app runs the move backward to find which place you touched.</p>
+</div></section>
+
+<section class="band" id="solve"><div class="in">
+<h2>Two unknown numbers</h2>
+<p>Two bills from the same café, and no price list. Neither bill alone tells you what a coffee costs. Together they do, if you compare them cleverly.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="solve"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="solve"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> this is a <a class="term" href="#words" data-g="sys">system of linear equations</a>. Multiply one line until something matches, then subtract, so that one unknown disappears. Done step by step for many unknowns, it's called Gaussian elimination. In short it's written A x = b.</p>
+<p><b>Behind the screen:</b> a location receiver, a bridge simulation and the best line through many dots all end in such equations, sometimes with millions of unknowns. See <a href="linear-algebra.html#solve">the part on such equations in Linear algebra</a>.</p>
+</div></section>
+
+<section class="band pale" id="reach"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>How far can two arrows take you?</h2>
+<p>With "north" and "east" you can get anywhere in a city. With "north" and "two blocks north" you only ever go up and down the same street. The second one brings nothing new.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="reach"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="reach"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> everything you can reach by stretching and adding some vectors is their <a class="term" href="#words" data-g="span">span</a>. If none of them can be made from the others, they're <a class="term" href="#words" data-g="indv">linearly independent</a>. A space in which you can always add and stretch without leaving it is a vector space.</p>
+<p><b>Behind the screen:</b> if one column of a table can be worked out from the others, it holds no new information. Finding such columns makes data smaller. See <a href="eigenvectors.html#pca">From 100 columns to 2</a>.</p>
+</div></section>
+
+<section class="band" id="test"><div class="in">
+<h2>Test yourself</h2>
+<p>One question of each kind, without steps or hints. Paper and a calculator are fine. You see all solutions at the end, and you can take as many tests as you like. Each one has new numbers.</p>
+<div id="test-box"></div>
+<p style="margin-top:20px">The other practice pages: <a href="practice-logic.html">Logic and proof</a>, <a href="practice-probability.html">Probability</a>, <a href="practice-statistics.html">Statistics</a>. Results stay in this browser. Nothing is sent anywhere.</p>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>.</p>
+<div class="srckeep"><p class="src">All stories and numbers on this page are invented.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"practice-matrices.html",
+gl:[
+[
+"vec",
+"Vector",
+"A list of numbers. With two of them, you can draw it as an arrow.",
+"\"Three steps right, four steps up.\"",
+"[3, 4], or a color as [red, green, blue]"
+],
+[
+"dot",
+"Dot product",
+"Multiply two lists number by number, and add up.",
+"A shopping bill: amounts times prices, added up.",
+"[1, 2] and [3, 4]: 1 × 3 + 2 × 4 = 11"
+],
+[
+"cos",
+"Cosine similarity",
+"How much two arrows point the same way, from −1 to 1, whatever their length.",
+"Two people pointing at the sky.",
+"1: same direction. 0: right angle. −1: opposite."
+],
+[
+"mat",
+"Matrix",
+"A grid of numbers. It can stand for a move of all points at once.",
+"Instructions for how to pull a rubber sheet.",
+"Turning a map by a quarter turn"
+],
+[
+"lin",
+"Linear transformation",
+"A move that keeps straight lines straight and evenly spaced, and leaves the start in place.",
+"Stretching or turning a sheet with a grid on it.",
+"Turning, stretching, mirroring"
+],
+[
+"det",
+"Determinant",
+"How many times bigger a matrix makes every area. A minus means that it's also mirrored.",
+"The zoom of a copy machine, for areas.",
+"0 means squashed flat."
+],
+[
+"inv",
+"Inverse",
+"The matrix that undoes another one.",
+"A quarter turn left undoes a quarter turn right.",
+"It exists only if the determinant isn't 0."
+],
+[
+"sys",
+"System of linear equations",
+"Several facts about the same unknown numbers.",
+"Two café bills, and no price list.",
+"2x + 3y = 19 and 4x + 4y = 28"
+],
+[
+"span",
+"Span",
+"Everything you can reach by stretching some vectors and adding them.",
+"All the places you can walk to with the moves you're allowed.",
+"Two arrows along the same line: just that line"
+],
+[
+"indv",
+"Linearly independent",
+"None of the vectors can be made from the others.",
+"\"North\" and \"east\". Neither can replace the other.",
+"[1, 0] and [0, 1]"
+]
+],
+quiz:[
+[
+"What does multiplying an arrow by 3 do?",
+[
+"It turns the arrow",
+"It makes it three times as long, in the same direction",
+"It adds 3 to its length",
+"It makes three copies side by side"
+],
+1,
+"Every number is multiplied, so the direction stays the same."
+],
+[
+"The dot product of two arrows is 0, and neither has length 0. What does that mean?",
+[
+"They're the same",
+"They're opposite",
+"One is longer",
+"They're at a right angle"
+],
+3,
+"They have nothing in common in direction."
+],
+[
+"What does the first column of a 2 by 2 matrix tell you?",
+[
+"Where [1, 0] ends up",
+"How big the picture gets",
+"Which point moves first",
+"Where [0, 1] ends up"
+],
+0,
+"The second column does the same for [0, 1]."
+],
+[
+"You want to turn first, with T, and then stretch, with S. Which product is it?",
+[
+"T × S",
+"T + S",
+"S × T",
+"It makes no difference"
+],
+2,
+"The first move stands on the right, next to the point."
+],
+[
+"A matrix has the determinant 0. What happened to the picture?",
+[
+"Nothing",
+"It was mirrored",
+"It was squashed flat, and that can't be undone",
+"It got twice as big"
+],
+2,
+"Different points land on the same place, so nobody can tell them apart afterwards."
+],
+[
+"You may walk along [1, 2] and [2, 4]. Where can you get to?",
+[
+"Everywhere",
+"Only to points on one line",
+"Nowhere",
+"Only to two points"
+],
+1,
+"The second arrow is just the first one, twice as long."
+]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/practice.js"></script>
+<script>
+{
+SITE.boot(()=>PRACTICE.mount("matrices",{"arrows": [1, 3], "alike": [3, 1], "move": [3, 1], "two": [1, 3], "undo": [1, 2], "solve": [1, 3], "reach": [2, 1]}));
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

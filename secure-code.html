@@ -155,6 +155,24 @@ WHERE code = ? AND used = 0</pre>
 <div class="panel"><p style="margin-top:0"><b>The server's memory</b> (yellow is sent back)</p><pre class="scr" id="blX"></pre></div>
 </div>
 <p style="margin-top:16px">The real bug could give away up to 64 KB with each question, and it left hardly a trace in the logs. The repair was, in essence, one missing comparison. Many newer languages, such as Rust, Go, Java and Python, check such limits by themselves. That's called <a class="term" href="#words" data-g="memsafe">memory safety</a>.</p>
+<h3 id="types" style="margin-top:28px">How types keep doors shut</h3>
+<p>A plug that doesn't fit the socket is a safety feature. In programming, <b>types</b> can do the same. They say what kind of thing a value is, and the language refuses to mix them up.</p>
+<ul>
+<li>In a <b>type-safe</b> language, you can't take a number and use it as an address in memory. Whole groups of attacks are gone.</li>
+<li>The language checks each step into a list. Item 12 of a list of 10 gives an error, and not somebody else's data.</li>
+<li>You can make types of your own. If text from a stranger has the type "unchecked", and the database accepts only "checked", nobody can forget the check. In a language that checks types before the program runs, a program with that mistake won't even start.</li>
+</ul>
+<p>C and C++ allow tricks that go around the types. It makes them quick and close to the machine, and it's why reading too far is possible there. Python, Java and Rust don't allow it in normal code. Each has a side door for special cases, and that's where to look closely.</p>
+<p>Types don't help against everything. A program can be perfectly typed, and still show one customer the bill of another.</p>
+<h3 id="toobig" style="margin-top:28px">When a number doesn't fit</h3>
+<p>An old car's mileage counter goes from 99,999 back to 00,000. In many languages, whole numbers do the same. With 8 bits, the largest number is 255. Add 1, and you get 0. That's an <b>integer overflow</b>.</p>
+<p>Why is it dangerous? Say a program wants to open a picture. It has 40,000 by 40,000 pixels, with 4 bytes each. The program multiplies, but its 32-bit number has a largest value:</p>
+<pre>needed:    6,400,000,000 bytes
+largest:   4,294,967,295
+it gets:   2,105,032,704 bytes</pre>
+<p>So it reserves far too little, and then writes the whole picture. The rest runs over the edge into other data. If the overrun reaches the place where a function has noted where to go back to, an attacker can send the program somewhere else. This is called <b>smashing the stack</b>.</p>
+<p>What protects: check the size <b>before</b> you multiply, use larger numbers for sizes, and refuse pictures that can't be real. The system helps too. It puts a secret value next to the return address and looks whether it's still there, and it forbids running data as a program.</p>
+<p>Python's whole numbers simply grow, so this can't happen with them. But the libraries underneath are often written in C.</p>
 </div></section>
 
 <section class="band" id="nets"><div class="in">

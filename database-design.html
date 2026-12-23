@@ -91,6 +91,15 @@
 <tr><td>UNIQUE</td><td>No two rows may have the same value</td></tr>
 <tr><td>CHECK</td><td>The value must pass a test, such as being above 0</td></tr>
 </tbody></table>
+<h3 id="keys" style="margin-top:28px">Every kind of key</h3>
+<p>Which columns are enough to point to exactly one person? Take a table of students with a student number, an email address, a name and a city. No two students share a number, and no two share an email address.</p>
+<ul>
+<li>A <b>superkey</b> is any set of columns that's never the same for two rows. The student number is one. The number and the name together are one too, though the name adds nothing.</li>
+<li>A <b>candidate key</b> is a superkey with nothing to spare: take a column away, and it no longer works. Here there are two, the number and the email address.</li>
+<li>The <b>primary key</b> is the candidate key you choose. The student number is better, because people change their email address.</li>
+</ul>
+<p>Two rules follow. <b>Entity integrity:</b> a primary key may never be empty, because otherwise you couldn't point to that row. <b>Referential integrity:</b> a foreign key must be empty or point to a row that really exists.</p>
+<p>A warning: you can't prove a key by looking at today's rows. Perhaps no two students have the same name now. A key is a rule about every row that will ever come.</p>
 </div></section>
 
 <section class="band pale" id="plan"><div class="in">
@@ -106,6 +115,15 @@
 <div class="panel"><pre id="plP" style="margin:0"></pre><p class="msg" id="plM" aria-live="polite" style="margin:14px 0 0"></p></div>
 </div>
 <p style="margin-top:16px"><b>Why not index everything?</b> Each index takes space, and every insert has to update it too. Add one for the columns you often search or join on. A plan can also ignore your index, for example when most of the rows match anyway.</p>
+<h3 id="indep" style="margin-top:28px">Change the inside, keep the outside</h3>
+<p>You can rearrange a store's stockroom overnight, and in the morning the customers notice nothing. Databases are built so that this works too. There are three levels:</p>
+<ul>
+<li><b>What each user sees:</b> for example a view that shows names and cities, but no salaries.</li>
+<li><b>The tables:</b> which columns there are, and how they belong together.</li>
+<li><b>The storage:</b> files, pages and indexes.</li>
+</ul>
+<p>If you add an index, or move the data to another disk, no query has to be rewritten. That's <b>physical data independence</b>. If you split a table in two, and a view still shows the old shape, programs that read from the view keep working. That's <b>logical data independence</b>. It's harder to reach, above all when programs also write.</p>
+<p>The reason it works is that SQL says <b>what</b> you want, and not where it is or how to fetch it.</p>
 </div></section>
 
 <section class="band" id="bend"><div class="in">

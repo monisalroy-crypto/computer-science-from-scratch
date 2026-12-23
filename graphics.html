@@ -58,6 +58,17 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <tr><td data-label="What matters"><b>Good for</b></td><td data-label="Keep the finished picture">What many people look at, and what rarely changes</td><td data-label="Draw it again each time">What changes all the time, or is seldom needed</td></tr>
 </tbody></table>
 <p style="margin-top:16px">Most programs mix the two. A game can work out in advance how light falls on walls that never move, and keep the result. The moving figures are drawn again for every frame. A map app can keep the last few pieces of the map, so that going back is instant.</p>
+<h3 id="output" style="margin-top:28px">Screens, printers and film</h3>
+<p>A picture has to come out somewhere, and each place has its own rules.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Where</th><th>How it makes a picture</th><th>How fine</th></tr></thead><tbody>
+<tr><td data-label="Where">LCD screen</td><td data-label="How it makes a picture">A lamp behind, and tiny shutters with color filters</td><td data-label="How fine">Pixels per inch: a phone often has over 400</td></tr>
+<tr><td data-label="Where">OLED screen</td><td data-label="How it makes a picture">Each dot shines by itself, so black is truly dark</td><td data-label="How fine">The same measure</td></tr>
+<tr><td data-label="Where">Printer</td><td data-label="How it makes a picture">Tiny dots of ink. Lighter shades are made with fewer or smaller dots</td><td data-label="How fine">Dots per inch: often 600 or more</td></tr>
+<tr><td data-label="Where">Film</td><td data-label="How it makes a picture">Grains that change when light hits them</td><td data-label="How fine">No pixels, but the grain sets a limit</td></tr>
+</tbody></table>
+<p>The <b>aspect ratio</b> is the shape: width compared with height. Most TVs are 16 to 9, and many old ones were 4 to 3. Show a 16:9 film on a 4:3 screen, and you get black bars above and below. A bar appears because the only other ways are to cut something off or to squeeze the people thin.</p>
+<p>You can check a picture yourself. Is 1920 by 1080 really 16 to 9? 1920 ÷ 16 = 120, and 1080 ÷ 9 = 120. Yes.</p>
+<p>Size and resolution are two different things. A photo of 3,000 by 2,000 pixels, printed at 300 dots per inch, is 10 by 6.7 inches. Print it larger, and each pixel only gets bigger.</p>
 </div></section>
 
 <section class="band" id="eye"><div class="in">
@@ -73,6 +84,25 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <p style="margin-top:16px">A printer works the other way round. White paper reflects all light, and each ink <b>takes some away</b>. That's why printers mix cyan, magenta and yellow, and add black. Some bright screen colors can't be printed at all.</p>
 <p>In dim light, other sensors take over: about 120 million <a class="term" href="#words" data-g="rod">rods</a>. They're very sensitive but can't tell colors apart, so at night everything looks gray. And about 8% of men and 0.4% of women have trouble telling red from green. Never let color alone carry a message.</p>
+<h3 id="tricks" style="margin-top:28px">Where your eye fools you, and the screen too</h3>
+<ul>
+<li><b>Staircases.</b> A slanted line on square pixels has steps. The cure is to color the pixels at the edge partly, so that the eye sees a smooth line. That's <b>anti-aliasing</b>.</li>
+<li><b>Stripes that aren't there.</b> A finely striped shirt on video sometimes shows large moving waves. The camera has too few pixels for the stripes and mixes them up. The general name for this is <b>aliasing</b>.</li>
+<li><b>Bands at the edges.</b> Put gray strips next to each other, each a bit lighter. Each strip seems to have a brighter and a darker edge, though it's perfectly even. Your eye exaggerates differences. These are called <b>Mach bands</b>.</li>
+<li><b>Dots instead of shades.</b> With only black and white dots, well mixed, you see gray from a distance. That's <b>dithering</b>, and newspapers have long used the idea.</li>
+<li><b>Very bright next to very dark.</b> Your eye can handle a sunny window in a dark room. A screen can't show both. So a program squeezes the bright parts together until everything fits. That's <b>tone mapping</b>.</li>
+<li><b>Movement.</b> Show pictures quickly one after the other, and at some point you see movement instead of single pictures. That begins at about 10 to 12 pictures per second. Films commonly use 24, which looks smoother.</li>
+</ul>
+<p>Two eyes also give two slightly different pictures, and your brain turns the difference into depth. Not everyone sees with two eyes, and many people see some colors differently. So never let depth, color or flicker be the only way to find something out. Fast flashing can even cause seizures in some people.</p>
+<h3 id="inks" style="margin-top:28px">Mixing light, mixing ink</h3>
+<p>A screen starts black and <b>adds</b> light: red, green and blue. All three together give white. Paper starts white, and ink <b>takes light away</b>. So printers use the opposite colors:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Ink</th><th>Takes away</th><th>Leaves</th></tr></thead><tbody>
+<tr><td data-label="Ink">Cyan</td><td data-label="Takes away">Red</td><td data-label="Leaves">Green and blue</td></tr>
+<tr><td data-label="Ink">Magenta</td><td data-label="Takes away">Green</td><td data-label="Leaves">Red and blue</td></tr>
+<tr><td data-label="Ink">Yellow</td><td data-label="Takes away">Blue</td><td data-label="Leaves">Red and green</td></tr>
+</tbody></table>
+<p>Yellow and cyan ink together take away blue and red. What's left is green. All three should give black, but real inks give a muddy brown. So black gets its own ink, the K in <b>CMYK</b>. It also saves the expensive colors. A screen can show some bright colors that ink can't, and that's why a print can look duller than you hoped.</p>
+<p>For people who choose colors, neither is handy. Try to make a color "a bit paler" with red, green and blue! So there's a third way, <b>HSV</b>: the <b>hue</b> (where on the rainbow circle, 0 to 360 degrees), the <b>saturation</b> (how strong) and the <b>value</b> (how bright). Pure red is hue 0, saturation 100 percent, value 100 percent. Pink is the same hue with less saturation. The color pickers in many drawing programs work this way.</p>
 </div></section>
 
 <section class="band pale" id="tri"><div class="in">
@@ -85,6 +115,11 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><canvas id="msC" width="560" height="420" role="img" aria-label="A ball made of triangles"></canvas></div>
 </div>
+<h3 id="where" style="margin-top:28px">Where is zero?</h3>
+<p>In math class, zero is at the bottom left, and up is more. On most screens, zero is at the <b>top left</b>, and down is more. The reason is history: old screens drew their lines from top to bottom, as we read. If your first drawing is upside down, that's why.</p>
+<p>You can say where something is in two ways. "At 5 Main Street" is <b>absolute</b>. "Two doors to the right of the bakery" is <b>relative</b>. If the bakery moves, the second one moves along.</p>
+<p>In graphics, relative is worth a lot. A car's wheel is placed relative to the car, and the car relative to the street. Then you move only the car, and the wheels follow. The computer adds it up: if the car is at (100, 40) and the wheel is at (10, 20) inside the car, the wheel is at (110, 60) on the street.</p>
+<p>A 3D scene goes through several such systems: the object's own, the world's, the camera's, and at last the screen's. Each step is a change of viewpoint, and the math for it is in <a href="linear-algebra.html">vectors and matrices</a>.</p>
 </div></section>
 
 <section class="band" id="persp"><div class="in">
@@ -171,7 +206,7 @@ shine = dot(mirror, to_eye) ** 40
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>The main steps of the graphics pipeline, in order.<span><a href="https://wikis.khronos.org/opengl/Rendering_Pipeline">Rendering Pipeline Overview</a>, Khronos Group.</span></li><li>Cones, rods, and how common red-green color blindness is.<span><a href="https://openstax.org/books/introduction-behavioral-neuroscience/pages/6-2-the-retina">Introduction to Behavioral Neuroscience, 6.2 The Retina</a>, OpenStax.</span></li><li>Some bright screen colors can&#x27;t be printed.<span><a href="https://helpx.adobe.com/creative-cloud/apps/colors/understand-color-modes.html">About color modes</a>, Adobe.</span></li></ul>
+<ul><li>The main steps of the graphics pipeline, in order.<span><a href="https://wikis.khronos.org/opengl/Rendering_Pipeline">Rendering Pipeline Overview</a>, Khronos Group.</span></li><li>Cones, rods, and how common red-green color blindness is.<span><a href="https://openstax.org/books/introduction-behavioral-neuroscience/pages/6-2-the-retina">Introduction to Behavioral Neuroscience, 6.2 The Retina</a>, OpenStax.</span></li><li>Some bright screen colors can&#x27;t be printed.<span><a href="https://helpx.adobe.com/creative-cloud/apps/colors/understand-color-modes.html">About color modes</a>, Adobe.</span></li><li>From how many pictures per second we see movement.<span><a href="https://en.wikipedia.org/wiki/Frame_rate">Frame rate</a>, Wikipedia.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://wikis.khronos.org/opengl/Rendering_Pipeline">Khronos, rendering pipeline overview</a>. The pictures are drawn by simple programs on this page. Real game engines follow the same ideas with far more detail.</p></div></div><!--/sources-->
 </div></section>
 

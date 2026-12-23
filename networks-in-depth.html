@@ -59,6 +59,10 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <tr><td><b>2</b> Data link</td><td>Which device on this cable or Wi-Fi?</td><td>MAC addresses, switches</td></tr>
 <tr><td><b>1</b> Physical</td><td>How does a bit look on the way?</td><td>Voltage, light, radio</td></tr>
 </tbody></table>
+<h3 id="hour" style="margin-top:28px">The narrow middle</h3>
+<p>Draw the layers of the internet, and make each as wide as the number of things that can go there. You get an hourglass. At the top are thousands of apps. At the bottom are many kinds of connection: cable, fiber, Wi-Fi, mobile, satellite. In the middle there's just one thing that everybody shares: the <b>Internet Protocol</b>, IP.</p>
+<p>That narrow middle is the secret. A new app only has to know how to use IP, and runs over every kind of connection. A new kind of connection only has to carry IP, and every app works on it at once. With 1,000 apps and 10 kinds of connection, you'd otherwise need 10,000 adapters. With a shared middle, 1,010 are enough.</p>
+<p>The price: what everybody shares is hard to change. The newer version, IPv6, was first published in the 1990s, and both versions are still in use side by side.</p>
 </div></section>
 
 <section class="band" id="dhcp"><div class="in">
@@ -128,6 +132,16 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><svg id="tcD" viewBox="0 0 340 300" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">TCP also feels its way. It starts slowly, sends more and more, and slows down as soon as packets get lost. If everybody sent at full speed, the network would choke. UDP does none of this. For a phone call, a lost moment is better than a late one.</p>
+<h3 id="jam" style="margin-top:28px">When the network is busy</h3>
+<p>A router is like a toll booth. If data arrives faster than it can leave, it waits in a line, the <b>queue</b>. If the line is full, new packets are simply thrown away.</p>
+<p>Say a line can send 1,000 packets per second. For a simple model of random arrivals, the average time at the booth is 1 ÷ (1,000 − arrivals) seconds:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Arrivals per second</th><th>Average time</th></tr></thead><tbody>
+<tr><td data-label="Arrivals per second">500</td><td data-label="Average time">2 milliseconds</td></tr>
+<tr><td data-label="Arrivals per second">900</td><td data-label="Average time">10 milliseconds</td></tr>
+<tr><td data-label="Arrivals per second">990</td><td data-label="Average time">100 milliseconds</td></tr>
+</tbody></table>
+<p>So the last few percent are what hurts. That's why engineers leave room, and why your video call stutters although the connection is "only" 95 percent full.</p>
+<p>Three answers help. The senders slow down when packets get lost (<b>congestion control</b> in TCP). Urgent packets, such as a call, may go to the front of the line (<b>quality of service</b>). And lines are kept short on purpose, because a very long line only turns loss into delay. Contracts with a provider often promise numbers for exactly this: the most delay, and the most loss.</p>
 </div></section>
 
 <section class="band pale" id="route"><div class="in">
@@ -141,6 +155,25 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><table class="nt"><thead><tr><th>Street</th><th>Send it to</th></tr></thead><tbody id="rtT"></tbody></table></div>
 </div>
 <p style="margin-top:16px">Inside a company, routers tell each other about cable failures and find new ways by themselves. Between companies, they use <a class="term" href="#words" data-g="bgp">BGP</a>: each network announces, "you can reach these addresses through me". It's built on trust. A wrong announcement can make a large website vanish for hours, and it has happened.</p>
+<h3 id="owners" style="margin-top:28px">Who runs the internet?</h3>
+<p>Nobody owns the internet. It's many separate networks that have agreed to pass on each other's data, a little like countries that deliver each other's mail.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Who</th><th>What they do</th></tr></thead><tbody>
+<tr><td data-label="Who">You, with your devices</td><td data-label="What they do">The ends of the network, called <b>hosts</b></td></tr>
+<tr><td data-label="Who">Your internet provider (ISP)</td><td data-label="What they do">Connects homes and offices in a region</td></tr>
+<tr><td data-label="Who">Large carriers</td><td data-label="What they do">Connect providers with each other over long distances</td></tr>
+<tr><td data-label="Who">Exchange points</td><td data-label="What they do">Buildings where many networks plug into each other</td></tr>
+<tr><td data-label="Who">Content providers</td><td data-label="What they do">Run the big services, often with networks of their own</td></tr>
+<tr><td data-label="Who">Content delivery networks</td><td data-label="What they do">Keep copies close to you</td></tr>
+</tbody></table>
+<p>Each large network under one management is called an <b>autonomous system</b> and has its own number. Between them, they use a protocol called BGP to tell each other: "you can reach these addresses through me".</p>
+<p>And these are the boxes on the way:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Box</th><th>What it does</th></tr></thead><tbody>
+<tr><td data-label="Box">Hub</td><td data-label="What it does">Old and simple: repeats everything to everybody. Hardly used today</td></tr>
+<tr><td data-label="Box">Switch</td><td data-label="What it does">Sends data only to the right device in the same network</td></tr>
+<tr><td data-label="Box">Access point</td><td data-label="What it does">Connects Wi-Fi devices to the wired network</td></tr>
+<tr><td data-label="Box">Router</td><td data-label="What it does">Passes data from one network to another</td></tr>
+</tbody></table>
+<p>The box at home is often a router, a switch and an access point in one case.</p>
 </div></section>
 
 <section class="band" id="fault"><div class="in">
@@ -166,7 +199,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Three address ranges are set aside for private networks.<span><a href="https://www.rfc-editor.org/rfc/rfc1918">RFC 1918: Address Allocation for Private Internets</a>, IETF.</span></li></ul>
+<ul><li>Three address ranges are set aside for private networks.<span><a href="https://www.rfc-editor.org/rfc/rfc1918">RFC 1918: Address Allocation for Private Internets</a>, IETF.</span></li><li>IPv6 was first published in 1995.<span><a href="https://www.rfc-editor.org/info/rfc1883/">RFC 1883</a>, RFC Editor.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://www.rfc-editor.org/rfc/rfc1918">RFC 1918, private addresses</a>. The public addresses on this page come from ranges that are kept for examples. The switch, router and connection are simplified.</p></div></div><!--/sources-->
 </div></section>
 

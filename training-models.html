@@ -53,6 +53,16 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><svg id="gdD" viewBox="0 0 340 230" role="img"></svg></div>
 </div>
+<h3 id="lunch" style="margin-top:28px">No method wins everywhere</h3>
+<p>Which shoes are best? For running, for a wedding, for snow? There's no best shoe for everything. The same has been proved for learning methods, and it has a funny name: the <b>no free lunch</b> theorem. Averaged over every problem one could possibly think up, no method is better than any other.</p>
+<p>Real problems aren't "every possible problem", though. They have patterns: nearby houses cost about the same, and tomorrow is often like today. A method is good when its assumptions fit the problem. So the useful question isn't "which is the best?", but "what do I know about this problem?". Then try two or three, and compare.</p>
+<p>Where do the remaining mistakes come from?</p>
+<ul>
+<li><b>Too simple:</b> a straight line can't follow a curve.</li>
+<li><b>Too nervous:</b> the model learned the accidents in your few examples.</li>
+<li><b>Noise:</b> two equal houses sell for different prices. No model can know why.</li>
+</ul>
+<p>The third part stays, whatever you do. And there's an outer limit too: some questions can't be answered by any program at all. <a href="20-big-ideas.html#halting">Big ideas</a> shows one.</p>
 </div></section>
 
 <section class="band" id="fit"><div class="in">
@@ -67,6 +77,16 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><svg id="ftD" viewBox="0 0 340 250" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">A chatbot learns in the same way. It just has billions of numbers instead of two, so its "valley" has billions of directions.</p>
+<h3 id="curve" style="margin-top:28px">A curve from a method for straight lines</h3>
+<p>A line can't follow a curve. But there's a neat trick: give the method one more column. Next to x, write x squared.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>x</th><th>x squared</th><th>What we want</th></tr></thead><tbody>
+<tr><td data-label="x">1</td><td data-label="x squared">1</td><td data-label="What we want">1</td></tr>
+<tr><td data-label="x">2</td><td data-label="x squared">4</td><td data-label="What we want">4</td></tr>
+<tr><td data-label="x">3</td><td data-label="x squared">9</td><td data-label="What we want">9</td></tr>
+</tbody></table>
+<p>The method still only looks for a sum: some number times the first column, plus some number times the second. With 0 and 1, it fits perfectly, and the result drawn over x is a curve. Nothing about the method changed. Only the way we describe the data did.</p>
+<p>All the models that a method could possibly end up with are called its <b>hypothesis space</b>. For straight lines, that's every line you could draw. With the extra column, every parabola joins them. A bigger space can fit more, but it can also fit accidents. With ten points and ten free numbers, you can hit every point and still have learned nothing.</p>
+<p>In a <a href="neural-networks.html">neural network</a>, nobody has to think up the extra columns. The layers in the middle learn useful ones by themselves. That's their great strength, and also why it's hard to say what they mean.</p>
 </div></section>
 
 <section class="band pale" id="group"><div class="in">
@@ -108,6 +128,17 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><p style="margin-top:0"><b>The question to ask:</b> at the moment when we need the prediction, would we really know this?</p><p style="margin-bottom:0">And be suspicious of a score that's too good. In real projects, 99.9% usually means a leak, not a genius.</p></div>
 </div>
+<h3 id="prepare" style="margin-top:28px">Getting the data ready</h3>
+<p>Real data is untidy: empty fields, words where you need numbers, and one column in grams while another is in tons. Each repair is a decision that changes the result.</p>
+<p><b>Words into numbers.</b> A model calculates, so "red", "green" and "blue" have to become numbers. Calling them 1, 2 and 3 looks easy. But then blue is three times red, which is nonsense. Better: one column for each color, with a 1 in the right one. That's <b>one-hot encoding</b>. For small, medium and large, 1, 2 and 3 is fine, because there's a real order.</p>
+<p><b>Empty fields.</b> There are three ways:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way</th><th>Good when</th><th>Danger</th></tr></thead><tbody>
+<tr><td data-label="Way">Leave the row out</td><td data-label="Good when">Only a few are missing, and by accident</td><td data-label="Danger">You may lose a whole group of people</td></tr>
+<tr><td data-label="Way">Fill in a typical value</td><td data-label="Good when">The number matters little</td><td data-label="Danger">It looks more certain than it is</td></tr>
+<tr><td data-label="Way">Fill in, and add a column "was missing"</td><td data-label="Good when">The gap itself says something</td><td data-label="Danger">One more column</td></tr>
+</tbody></table>
+<p>The third is often the wise one. If people leave "income" empty, that may mean something. A quietly filled gap would hide it.</p>
+<p><b>The same scale.</b> If one column goes from 0 to 1 and another from 0 to 1,000,000, the second can drown the first. So people often subtract the average and divide by the usual spread. The average has to come from the training data only. Otherwise the test has already helped with learning.</p>
 </div></section>
 
 <section class="band" id="four"><div class="in">

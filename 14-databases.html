@@ -269,6 +269,18 @@
 <tr><td>Read from a copy</td><td>The main database has less to do</td><td>The copy can be a moment behind</td></tr>
 </tbody></table>
 <p style="margin-top:16px">Go further with <a href="database-design.html">Database design</a>, <a href="advanced-sql.html">Advanced SQL</a> and <a href="databases-at-scale.html">Databases at scale</a>.</p>
+<h3 id="inside" style="margin-top:28px">What's inside a database?</h3>
+<p>Think of a restaurant. You order a dish, and don't see who does what in the kitchen. A database program also has a team:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Part</th><th>Its job</th><th>In the restaurant</th></tr></thead><tbody>
+<tr><td data-label="Part">Parser</td><td data-label="Its job">Reads your SQL, and checks that it makes sense</td><td data-label="In the restaurant">The waiter who takes the order</td></tr>
+<tr><td data-label="Part">Planner</td><td data-label="Its job">Chooses the cheapest way to get the answer</td><td data-label="In the restaurant">The head chef who decides the order of work</td></tr>
+<tr><td data-label="Part">Executor</td><td data-label="Its job">Carries out the plan, step by step</td><td data-label="In the restaurant">The cooks</td></tr>
+<tr><td data-label="Part">Access methods</td><td data-label="Its job">Fetch rows through an index, or by reading the whole table</td><td data-label="In the restaurant">The people who know the pantry</td></tr>
+<tr><td data-label="Part">Buffer manager</td><td data-label="Its job">Keeps often-used pages in memory</td><td data-label="In the restaurant">The counter, so nobody runs to the pantry every time</td></tr>
+<tr><td data-label="Part">Transaction manager</td><td data-label="Its job">Makes sure that all of a change happens, or none of it</td><td data-label="In the restaurant">The one who cancels a half-finished order cleanly</td></tr>
+<tr><td data-label="Part">Storage and log</td><td data-label="Its job">Write to disk so that nothing is lost</td><td data-label="In the restaurant">The pantry and the order book</td></tr>
+</tbody></table>
+<p>The buffer manager is a good example of design. Data lies on disk in pages of a few kilobytes, for example 8. A page that's needed is copied into memory and stays there for a while. If memory is full, a page has to leave. If it was changed, it has to be written to disk first. But before that, the note about the change must be safe in the log. That one rule, <b>log first</b>, is what lets a database recover after a power cut.</p>
 </div></section>
 
 <section class="band" id="quiz-sec"><div class="in">

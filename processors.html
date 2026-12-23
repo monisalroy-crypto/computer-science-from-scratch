@@ -125,6 +125,15 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><svg id="siD" viewBox="0 0 340 170" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">A GPU takes this idea further: large groups of threads carry out the same order at the same time. If half of them need something else ("if the dot is dark…"), the others wait. So GPUs like simple, equal work.</p>
+<h3 id="flynn" style="margin-top:28px">Four kinds of computer</h3>
+<p>In a kitchen, there are two questions: how many recipes are being followed, and how many dishes are being made? In 1966 Michael Flynn sorted computers in the same way, by streams of orders and streams of data:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Name</th><th>Orders and data</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Name">SISD</td><td data-label="Orders and data">One order, one piece of data</td><td data-label="Example">One simple core</td></tr>
+<tr><td data-label="Name">SIMD</td><td data-label="Orders and data">One order, many pieces of data</td><td data-label="Example">The orders for many numbers on this page</td></tr>
+<tr><td data-label="Name">MISD</td><td data-label="Orders and data">Many orders, the same data</td><td data-label="Example">Rare. Some count computers that check each other</td></tr>
+<tr><td data-label="Name">MIMD</td><td data-label="Orders and data">Many orders, many pieces of data</td><td data-label="Example">Several cores, or a room full of servers</td></tr>
+</tbody></table>
+<p>Your laptop is a mix. Its cores together are MIMD, and inside each core there are SIMD orders. MIMD is the most flexible, but the workers have to agree with each other. SIMD needs no talking, but everybody has to do the same thing at the same time.</p>
 </div></section>
 
 <section class="band pale" id="guess"><div class="in">
@@ -154,6 +163,16 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><p style="margin-top:0"><b>What happens</b> (number: which piece of data)</p><div class="sq" id="caS"></div><p class="muted" style="margin-bottom:0" id="caE"></p></div>
 </div>
 <p style="margin-top:16px">Real chips mostly choose the middle way: a small group of places for each piece of data, often 4 to 16. And they normally don't fetch a single number. They fetch a whole strip of neighbors, often 64 bytes. That's why going through a list in order is so quick.</p>
+<h3 id="cache" style="margin-top:28px">How a cache is organized</h3>
+<p>A cache is like a small table next to a large library. Four rules decide how well it works.</p>
+<ul>
+<li><b>Size of a piece.</b> The cache never fetches a single byte. It fetches a whole <b>line</b>, often 64 bytes, because you'll probably want the neighbors too. That's why walking through a list in order is quick.</li>
+<li><b>Where may it go?</b> If each line has exactly one possible place (<b>direct mapped</b>), looking is quick, but two lines may keep pushing each other out. If it may go anywhere (<b>fully associative</b>), that doesn't happen, but every place has to be checked. Most caches choose the middle: a few possible places, for example eight.</li>
+<li><b>Who has to leave?</b> Usually a line that hasn't been used for a while (close to "least recently used").</li>
+<li><b>When is a change written back?</b> Either to memory at once (<b>write-through</b>), or only when the line leaves (<b>write-back</b>). The second is quicker, but until then, memory holds an old value.</li>
+</ul>
+<p>And one more: <b>prefetching</b>. If you've read lines 1, 2 and 3, the processor fetches line 4 before you ask. If it guesses right, there's no wait. If it guesses wrong, it has wasted a trip, and perhaps pushed out something useful.</p>
+<p>The math is short. Say a hit takes 1 unit of time, a miss costs 100 more, and 95 out of 100 requests are hits. The average is 1 + 0.05 × 100 = 6. With 99 hits out of 100 it's 1 + 0.01 × 100 = 2. A few more hits make memory seem three times as fast.</p>
 </div></section>
 
 <section class="band pale" id="step"><div class="in">
@@ -189,6 +208,17 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="card"><h3>The wrong job</h3><p>A tiny test fits into the cache, and your real data doesn't. Test with what you really do.</p></div>
 <div class="card"><h3>Unequal rivals</h3><p>One laptop is plugged in, the other runs on battery. Change only one thing at a time.</p></div>
 </div>
+<h3 id="light" style="margin-top:28px">Light is too slow</h3>
+<p>Light travels about 30 centimeters (one foot) in a billionth of a second. A processor at 3 GHz takes three steps in that time. So during one step, light gets only about 10 centimeters (4 inches), and signals in a chip or a wire are slower still. That's why the fastest memory has to sit right next to the core. No invention will change that.</p>
+<p>Typical waiting times, in round numbers. The last column stretches one billionth of a second to one second:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Where the data is</th><th>Time</th><th>If a nanosecond were a second</th></tr></thead><tbody>
+<tr><td data-label="Where the data is">Closest cache</td><td data-label="Time">About 1 nanosecond</td><td data-label="If a nanosecond were a second">A second</td></tr>
+<tr><td data-label="Where the data is">Main memory</td><td data-label="Time">About 100 nanoseconds</td><td data-label="If a nanosecond were a second">Under 2 minutes</td></tr>
+<tr><td data-label="Where the data is">Another computer in the same building</td><td data-label="Time">About 500 microseconds, there and back</td><td data-label="If a nanosecond were a second">Nearly 6 days</td></tr>
+<tr><td data-label="Where the data is">Hard disk with moving parts</td><td data-label="Time">About 10 milliseconds</td><td data-label="If a nanosecond were a second">About 4 months</td></tr>
+<tr><td data-label="Where the data is">A server across an ocean</td><td data-label="Time">About 100 milliseconds, there and back</td><td data-label="If a nanosecond were a second">About 3 years</td></tr>
+</tbody></table>
+<p>Look at the third and fourth rows. Reading from another computer's memory in the same building can be quicker than reading from your own hard disk. That's why large websites keep popular data in the memory of extra servers. A good solid-state disk is much faster than a hard disk, at around a tenth of a millisecond.</p>
 </div></section>
 
 <section class="band pale" id="wave"><div class="in">
@@ -222,7 +252,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>macOS 27 is the last version with full support for Rosetta 2.<span><a href="https://developer.apple.com/news/?id=w5ngl9k2">Upcoming changes to Rosetta support for Intel-based macOS apps</a>, Apple. This can change. Next check due: September 2027.</span></li><li>Google&#x27;s first TPU had 256 by 256 cells, 65,536 in all.<span><a href="https://cloud.google.com/blog/products/ai-machine-learning/an-in-depth-look-at-googles-first-tensor-processing-unit-tpu">An in-depth look at Google&#x27;s first Tensor Processing Unit (TPU)</a>, Google Cloud.</span></li><li>Two threads on one core help, but far less than a second core.<span><a href="https://www.ecb.torontomu.ca/~courses/ee8207/intel7.pdf">Hyper-Threading Technology: Impact on Compute-Intensive Workloads</a>, Magro, Petersen and Shah, Intel, 2002.</span></li><li>Some newer Intel chips are designed without Hyper-Threading.<span><a href="https://www.intel.com/content/www/us/en/support/articles/000100363.html">No Hyper-Threading (HT) for Intel Core Ultra Processors (Series 2)</a>, Intel. This can change. Next check due: December 2027.</span></li></ul>
+<ul><li>macOS 27 is the last version with full support for Rosetta 2.<span><a href="https://developer.apple.com/news/?id=w5ngl9k2">Upcoming changes to Rosetta support for Intel-based macOS apps</a>, Apple. This can change. Next check due: September 2027.</span></li><li>Google&#x27;s first TPU had 256 by 256 cells, 65,536 in all.<span><a href="https://cloud.google.com/blog/products/ai-machine-learning/an-in-depth-look-at-googles-first-tensor-processing-unit-tpu">An in-depth look at Google&#x27;s first Tensor Processing Unit (TPU)</a>, Google Cloud.</span></li><li>Two threads on one core help, but far less than a second core.<span><a href="https://www.ecb.torontomu.ca/~courses/ee8207/intel7.pdf">Hyper-Threading Technology: Impact on Compute-Intensive Workloads</a>, Magro, Petersen and Shah, Intel, 2002.</span></li><li>Some newer Intel chips are designed without Hyper-Threading.<span><a href="https://www.intel.com/content/www/us/en/support/articles/000100363.html">No Hyper-Threading (HT) for Intel Core Ultra Processors (Series 2)</a>, Intel. This can change. Next check due: December 2027.</span></li><li>Four kinds of computer, and MISD as rare.<span><a href="https://en.wikipedia.org/wiki/Flynn%27s_taxonomy">Flynn&#x27;s taxonomy</a>, Wikipedia.</span></li><li>Typical waiting times, in round numbers.<span><a href="https://gist.github.com/jboner/2841832">Latency Numbers Every Programmer Should Know</a>, Jonas Bonér, after Jeff Dean and Peter Norvig, about 2012.</span></li></ul>
 <div class="srckeep"><p class="src">The race and the predictor are simplified models. The number of cells in the first TPU comes from <a href="https://cloud.google.com/blog/products/ai-machine-learning/an-in-depth-look-at-googles-first-tensor-processing-unit-tpu">Google's own description</a>.</p></div></div><!--/sources-->
 </div></section>
 

@@ -66,6 +66,16 @@ canvas.px{width:100%;height:auto;image-rendering:pixelated;border-radius:6px;dis
 <div class="card"><h3>The applied view</h3><p>Which lock fits this job, where is the key kept, and what happens if it's lost? Example: a messenger needs new keys all the time, a backup needs one that lasts for years.</p></div>
 </div>
 <p style="margin-top:16px">A method can be perfect in the first two views and still fail in the third, because somebody left the key lying around. This lesson moves between all three.</p>
+<h3 id="mac" style="margin-top:28px">A seal that only two can make</h3>
+<p>Encryption hides a message. It doesn't always notice if somebody changes it on the way. For that, there are three kinds of check:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Check</th><th>Who can make it</th><th>Who can check it</th><th>What it shows</th></tr></thead><tbody>
+<tr><td data-label="Check">Hash</td><td data-label="Who can make it">Anybody</td><td data-label="Who can check it">Anybody</td><td data-label="What it shows">It hasn't changed by accident</td></tr>
+<tr><td data-label="Check">MAC</td><td data-label="Who can make it">Those who share a secret key</td><td data-label="Who can check it">The same people</td><td data-label="What it shows">It comes from one of us, unchanged</td></tr>
+<tr><td data-label="Check">Signature</td><td data-label="Who can make it">Only the owner of the secret key</td><td data-label="Who can check it">Anybody</td><td data-label="What it shows">It comes from exactly this person, unchanged</td></tr>
+</tbody></table>
+<p>A plain hash doesn't stop an attacker. Whoever changes the message can make a new hash too. A <b>message authentication code</b> (MAC) mixes in a secret key, so nobody without it can make a matching one. A widely used way is <b>HMAC</b>, which uses an ordinary hash function twice.</p>
+<p>Both of you can make the same MAC. So you know it's from your partner, but you can't prove it to a judge, since it could have been you. A signature can do that.</p>
+<p>Modern encryption, such as AES-GCM, hides and seals in a single step. Use that, and you can't forget half of it.</p>
 </div></section>
 
 <section class="band" id="share"><div class="in">
@@ -93,6 +103,13 @@ canvas.px{width:100%;height:auto;image-rendering:pixelated;border-radius:6px;dis
 <div class="panel"><p style="margin-top:0"><b>Amy checks</b></p><p id="sgC"></p><p id="sgM" class="msg" aria-live="polite" style="margin-bottom:0"></p></div>
 </div>
 <p style="margin-top:16px">With numbers this small, about one change in 3,000 slips through, and anybody could work out the private key. Real keys have more than 600 digits.</p>
+<h3 id="euclid" style="margin-top:28px">Undoing a multiplication on the clock</h3>
+<p>Many keys rest on an old method, about 2,300 years old. <b>Euclid</b> showed how to find the largest number that divides two others: divide, keep the remainder, and repeat.</p>
+<pre>40 = 5 × 7 + 5
+ 7 = 1 × 5 + 2
+ 5 = 2 × 2 + 1      so the largest common divisor of 40 and 7 is 1</pre>
+<p>Read backward, the same lines answer another question: which number undoes "times 7", if we count around a clock with 40 hours? The answer is 23, because 7 × 23 = 161, and 161 is 4 × 40 + 1. So times 7 and then times 23 brings you back to where you started. In RSA, the open key and the secret key are such a pair. A computer finds the partner in a moment, even with hundreds of digits, but only if it knows the size of the clock. And that's the secret.</p>
+<p>If the size of the clock is a prime number, <b>every</b> number except 0 has such a partner. Then you can add, subtract, multiply and divide, and always stay on the clock. On a clock with 7 hours, 3 divided by 5 is 2, because 2 × 5 = 10, which is 3 on that clock. Mathematicians call this a <b>finite field</b>. AES calculates in one with 256 elements, one for each value of a byte. That one isn't a clock, because 256 isn't a prime number. It has its own rules for adding and multiplying bytes. The advantage: nothing gets rounded, and nothing grows too large.</p>
 </div></section>
 
 <section class="band" id="chain"><div class="in">
@@ -154,6 +171,17 @@ canvas.px{width:100%;height:auto;image-rendering:pixelated;border-radius:6px;dis
 <div class="card"><h3>Poor chance</h3><p>Keys must be impossible to guess. Ordinary random functions, for games, aren't good enough. Use the system's secure one.</p></div>
 <div class="card"><h3>A check switched off</h3><p>"The certificate gives an error, so I turned the check off." Now anybody can pretend to be the server.</p></div>
 </div>
+<h3 id="uses" style="margin-top:28px">Where you meet it</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Where</th><th>What cryptography does there</th></tr></thead><tbody>
+<tr><td data-label="Where">Websites (https)</td><td data-label="What cryptography does there">Makes a private channel, and checks who the server is</td></tr>
+<tr><td data-label="Where">Secure email</td><td data-label="What cryptography does there">Hides the text, and signs it</td></tr>
+<tr><td data-label="Where">Pairing headphones</td><td data-label="What cryptography does there">Agrees on a key. Comparing a number on both screens keeps out a stranger in the middle</td></tr>
+<tr><td data-label="Where">Digital cash</td><td data-label="What cryptography does there">Signs payments, and makes sure that no coin is spent twice</td></tr>
+<tr><td data-label="Where">Logging in with a passkey</td><td data-label="What cryptography does there">Proves that you have the key, without showing it</td></tr>
+<tr><td data-label="Where">Electronic voting</td><td data-label="What cryptography does there">Should let everybody check the count, without showing who voted for whom</td></tr>
+</tbody></table>
+<p>Voting is the hardest line. With a bank, you can look at your statement afterward, and complain. With a secret vote, nobody may know what you chose, so a mistake is hard to find. That's why many experts want a paper record as well.</p>
+<p>There's also a different idea: hiding <b>that</b> there's a message at all. That's <b>steganography</b>. In a photo, each color is a number from 0 to 255. Change only the last bit, say from 200 to 201, and no eye will see it. One photo with 1,000,000 pixels and three colors has room for 3,000,000 bits, about 375 kilobytes. But hidden isn't locked. Whoever suspects something can look for it. So encrypt first, and then hide.</p>
 </div></section>
 
 

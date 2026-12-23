@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice: statistics</title>
+<meta name="claude:search" content="Part of a beginner computer science course: optional math practice. Solve statistics problems step by step: mean and median, standard deviation, the bell curve, confidence intervals, comparing two versions, the best line, and false winners. Then take a test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.nw{white-space:nowrap}.mp p{margin:0 0 10px}.mp code,.mq code,.ws code,.mo code,.mr code{font-size:.95em}
+.mx{display:inline-grid;grid-template-columns:auto auto;gap:2px 14px;padding:4px 10px;margin:2px 4px;border:solid var(--ink);border-width:0 2px;border-radius:8px;text-align:right;font-weight:600;vertical-align:middle;line-height:1.35}.mxs{display:flex;flex-wrap:wrap;gap:10px 24px}
+.mt{width:auto;margin:4px 0 12px}.mt caption{text-align:left;font-size:14px;color:var(--soft);padding-bottom:4px}.mt th,.mt td{padding:6px 10px}
+.pl{display:block;width:100%;max-width:280px;height:auto;margin:4px 0 12px}.dt,.bl{display:block;width:100%;max-width:380px;height:auto;margin:4px 0 12px}
+.tree2{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:420px;margin:4px 0 14px}.tree2 div{border:1px solid var(--edge);border-radius:10px;padding:8px 12px;font-size:15px;line-height:1.35}.tree2 b{display:block;font:700 22px var(--display)}.tree2 .al{background:var(--g)}
+.ws{padding-left:1.4em;margin:0 0 14px}.ws li{margin-bottom:12px}.wa{margin-top:3px}.wa b{margin-right:.5em}.wa span{color:var(--soft)}.wa .mx span{color:var(--ink)}
+.mq{font-weight:600;margin:0 0 10px}.mq:focus{outline:none}.mq .stepno{display:block;margin:0 0 2px}
+.mi{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.mi label{font-weight:600;font-size:15px}.mi label input{display:block;margin-top:4px}.mi input{width:9.5em;max-width:100%}.mi input[aria-invalid=true]{border:2px solid var(--bad)}.mn{margin:-4px 0 12px}
+.mo{display:grid;gap:8px;margin-bottom:12px}.mo button{text-align:left;font-weight:500}
+.mr{display:grid;gap:2px;margin-bottom:12px}.mr label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.mr input{width:22px;height:22px;min-height:0;flex:none;margin:0}
+.mm{margin-top:12px;min-height:3em}.half{display:grid;gap:24px;margin-top:18px}@media(min-width:900px){.half{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}}
+.half h3{margin-bottom:12px}.how{list-style:none;padding:0;margin:0}.how li{margin:0 0 10px}
+.tr details{margin:8px 0}.tr summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--blue);text-decoration:underline}.tres{margin:16px 0}#tForm2:not(:empty){margin-top:20px}.tres li a{display:inline-block;padding:4px 0}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="optional">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Practice: statistics</h1>
+<p>You measured something. What does it tell you, and how sure can you be? Here you practice getting from a list of numbers to an honest answer.</p>
+<p>It's optional. No other lesson depends on it. It goes with <a href="statistics.html">Statistics for computing</a> and <a href="18-data-analysis.html">the lesson on data analysis</a>.</p>
+<div class="lvs"><a href="#middle">Beginner</a><a href="#range">Intermediate</a><a href="#line">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 10px">How this page works</p><ol class="how"><li><p style="margin:0"><b>1. Look:</b> one example is worked out for you.</p></li><li><p style="margin:0"><b>2. Try:</b> solve one like it, a step at a time. Hints are free.</p></li><li><p style="margin:0"><b>3. Repeat:</b> get new numbers as often as you like.</p></li><li><p style="margin:0"><b>4. Test yourself:</b> the same kinds of problem, without the steps.</p></li></ol><p style="margin:12px 0 0">A calculator helps. Your phone has one.</p></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#middle">Average and middle</a><a href="#spread">How far apart?</a><a href="#bell">The bell curve</a><a href="#range">How sure?</a><a href="#gap">Real, or luck?</a><a href="#line">The best line</a><a href="#many">Try often enough</a><a href="#test">Test yourself</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="middle"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>The average and the middle</h2>
+<p>Five people sit in a bus. A billionaire gets on. On average, everybody is now a millionaire many times over. But the people in the middle are hardly richer than before.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="middle"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="middle"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> the <a class="term" href="#words" data-g="mean">mean</a> is the total divided by how many there are. The <a class="term" href="#words" data-g="median">median</a> is the middle one, after sorting.</p>
+<p><b>Behind the screen:</b> most page visits are quick, and a few are awfully slow. So teams that care about speed look at the median and at the slowest few, not only at the mean. See <a href="statistics.html#percent">The slow visits an average hides</a>.</p>
+</div></section>
+
+<section class="band" id="spread"><div class="in">
+<h2>How far apart?</h2>
+<p>Two buses both take 20 minutes on average. One always takes about 20. The other takes 8 on some days and 35 on others. The average can't tell them apart. You also need a number for the <a class="term" href="#words" data-g="sd">spread</a>.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="spread"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="spread"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> square each distance from the mean, take the average of the squares (the variance), and then the square root. If your numbers are only a sample from something bigger, people usually divide by one less than the count, because a sample tends to look a little too calm.</p>
+<p><b>Behind the screen:</b> an app that is sometimes fast and sometimes slow feels worse than one that is always in between. See <a href="under-load.html">Testing under load</a>.</p>
+</div></section>
+
+<section class="band pale" id="bell"><div class="in">
+<h2>Reading a bell curve</h2>
+<p>Most people are of about average height. The further you go from the middle, the fewer you find. Many measurements pile up like this, in the shape of a bell.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="bell"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="bell"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> about 68% of results are within 1 standard deviation of the average, 95% within 2, and 99.7% within 3. Distances in standard deviations are called <a class="term" href="#words" data-g="z">z-scores</a>.</p>
+<p><b>Behind the screen:</b> a monitoring program can raise an alarm when a value is more than 3 standard deviations away. It works only if the values really follow a bell. See <a href="bell-curve.html#wrong">When the bell is the wrong picture</a>.</p>
+</div></section>
+
+<section class="band" id="range"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>How sure can you be?</h2>
+<p>You taste one spoonful to judge a whole pot of soup. If it's well stirred, that works. A bigger spoon makes you a little surer. And you'd better say "about right", not "exactly right".</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="range"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="range"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> the <a class="term" href="#words" data-g="se">standard error</a> is the standard deviation divided by √n. The average, give or take 2 standard errors, is roughly a 95% <a class="term" href="#words" data-g="ci">confidence interval</a>. (The exact number is 1.96, and somewhat more for small samples.)</p>
+<p><b>Behind the screen:</b> four times the data only halves the uncertainty. That's why the last bit of accuracy is so expensive, for polls and for AI. It also covers only luck. It can't fix a survey that asked the wrong people.</p>
+</div></section>
+
+<section class="band pale" id="gap"><div class="in">
+<h2>A real difference, or luck?</h2>
+<p>You throw 10 coins and get 6 heads. A friend gets 4. Is your hand better? Of course not. Any two results differ a little. The question is whether the gap is bigger than what luck does anyway.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="gap"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="gap"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> divide the gap by its standard error. Above about 2, luck alone would rarely do it. The <a class="term" href="#words" data-g="pv">p-value</a> says how rarely: how often a gap this big would turn up if there were no real difference.</p>
+<p><b>Behind the screen:</b> big websites test changes like this all the time, on some of their visitors. See <a href="statistics.html#ab">Did the change work, or was it luck?</a></p>
+</div></section>
+
+<section class="band" id="line"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>The best line through the dots</h2>
+<p>Lay a stick through three pebbles on the ground. It won't touch them all. The best place is where the misses are as small as possible, taken together.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="line"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="line"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> <a class="term" href="#words" data-g="lr">linear regression</a> picks the line with the smallest total of squared misses. It always goes through the point of both averages.</p>
+<p><b>Behind the screen:</b> this is the smallest example of a machine that learns from data. A neural network learns in a similar way, with millions of numbers or more instead of two. It can't work out the best ones directly, so it improves them in many small steps. See <a href="training-models.html">Training models</a>.</p>
+</div></section>
+
+<section class="band pale" id="many"><div class="in">
+<h2>Try often enough, and something will work</h2>
+<p>If enough people buy a lottery ticket, somebody wins. That doesn't make them good at choosing numbers. In the same way, test enough useless ideas, and one will look great.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="many"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="many"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> the chance of at least one false winner in n independent tests is 1 − 0.95ⁿ. A simple cure is the <a class="term" href="#words" data-g="bonf">Bonferroni correction</a>: divide the cut-off by the number of tests.</p>
+<p><b>Behind the screen:</b> when somebody tries hundreds of settings for a model and shows only the best one, part of that success is luck. See <a href="careful-machine-learning.html">Careful machine learning</a>.</p>
+</div></section>
+
+<section class="band" id="test"><div class="in">
+<h2>Test yourself</h2>
+<p>One question of each kind, without steps or hints. Paper and a calculator are fine. You see all solutions at the end, and you can take as many tests as you like. Each one has new numbers.</p>
+<div id="test-box"></div>
+<p style="margin-top:20px">The other practice pages: <a href="practice-logic.html">Logic and proof</a>, <a href="practice-probability.html">Probability</a>, <a href="practice-matrices.html">Vectors and matrices</a>. Results stay in this browser. Nothing is sent anywhere.</p>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>What a 95% range means, and dividing by the square root of the count.<span><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm">Confidence Limits for the Mean</a>, NIST/SEMATECH e-Handbook of Statistical Methods.</span></li></ul>
+<div class="srckeep"><p class="src">All stories and numbers on this page are invented.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"practice-statistics.html",
+gl:[
+[
+"mean",
+"Mean",
+"The total, divided by how many there are. Often just called the average.",
+"Sharing a bill equally.",
+"2, 3 and 10: the mean is 5"
+],
+[
+"median",
+"Median",
+"The middle value, after sorting.",
+"The person in the middle, when a class lines up by height.",
+"2, 3 and 10: the median is 3"
+],
+[
+"sd",
+"Standard deviation",
+"How far a typical value is from the average.",
+"How much you can rely on a bus.",
+"20 minutes, give or take 3"
+],
+[
+"z",
+"Z-score",
+"How many standard deviations a value is away from the average.",
+"\"Two steps above normal\", whatever is being measured.",
+"Average 10, deviation 2: the value 14 has a z-score of 2"
+],
+[
+"se",
+"Standard error",
+"How far the average of a sample is typically off.",
+"One guess can be wild. The average of many is steadier.",
+"Deviation 20, 100 people: 20 ÷ 10 = 2"
+],
+[
+"ci",
+"Confidence interval",
+"A range made by a method that catches the truth most of the time, often 95%.",
+"A net that catches the fish 95 times in 100.",
+"54%, give or take 5"
+],
+[
+"pv",
+"P-value",
+"How often luck alone would make a gap at least this big, if there were no real difference.",
+"How surprised should you be?",
+"0.01 means about 1 time in 100"
+],
+[
+"lr",
+"Linear regression",
+"Finding the straight line that misses the dots by the least.",
+"Laying a stick through pebbles.",
+"Sales = 2 + 4 × hours of sunshine"
+],
+[
+"bonf",
+"Bonferroni correction",
+"A stricter cut-off for each test, because you make many.",
+"The more keys you try, the less it means that one of them turns.",
+"10 tests: 5% ÷ 10 = 0.5%"
+]
+],
+quiz:[
+[
+"Nine visits take 1 second, and one takes 60. What do the mean and the median say?",
+[
+"Both say about 1",
+"The mean is about 7, and the median is 1",
+"The mean is 1, and the median is 60",
+"Both say about 7"
+],
+1,
+"The total is 69, so the mean is 6.9. The middle of the sorted list is still 1."
+],
+[
+"Two sets of numbers have the same average. What can still be very different?",
+[
+"Nothing",
+"Only the total for the same count",
+"How far the numbers are spread",
+"The unit"
+],
+2,
+"The average says nothing about the spread."
+],
+[
+"You want your range to be half as wide. How many people must you ask?",
+[
+"Twice as many in all",
+"Four times as many in all",
+"Ten more than before",
+"The same number as before"
+],
+1,
+"The standard error shrinks with the square root of the number of people."
+],
+[
+"A result has a p-value of 0.03. What does that say?",
+[
+"The result is 97% certain",
+"The effect is 3% big",
+"There's a 3% chance that it was luck",
+"If there were no real difference, a gap at least this big would turn up about 3 times in 100"
+],
+3,
+"It starts from \"no difference\", and says how surprising your data would be."
+],
+[
+"You find no clear difference between two versions. What follows?",
+[
+"They're proven to be equal",
+"The new one is worse",
+"You can't tell yet. There may be a small difference that you missed",
+"The test was wrong"
+],
+2,
+"Not finding something isn't the same as showing that it's not there."
+],
+[
+"Somebody tested 40 ideas and shows you the one that \"worked\". What should you ask for?",
+[
+"A bigger poster",
+"A second test of that one idea, with new data",
+"The names of the testers",
+"Nothing, it worked"
+],
+1,
+"Among 40 useless ideas, about 2 look like winners by luck. A real effect should show up again."
+]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/practice.js"></script>
+<script>
+{
+SITE.boot(()=>PRACTICE.mount("statistics",{"middle": [1, 3], "spread": [1, 2], "bell": [1, 6], "range": [1, 4], "gap": [1, 3], "line": [1, 2], "many": [1, 3]}));
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

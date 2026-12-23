@@ -80,6 +80,19 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><svg id="roD" viewBox="0 0 340 250" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">A chain is as fast as its slowest part. A quick disk in a slow socket is a slow disk.</p>
+<h3 id="dram" style="margin-top:28px">How a memory chip is arranged</h3>
+<p>A memory chip is like a huge sheet of squared paper. Each square holds one bit, as a tiny electric charge. To read, the chip opens a whole <b>row</b> into a waiting area, and then picks the <b>columns</b> you asked for.</p>
+<ul>
+<li>Reading more from the same row is quick, because the row is already open.</li>
+<li>Another row takes longer: the chip has to put the first one away, and open the new one.</li>
+<li>The charges leak. So every row is read and written again many times a second. That's called <b>refresh</b>, and it's why this kind of memory is called dynamic (DRAM).</li>
+</ul>
+<p>Two numbers describe the speed. <b>Latency</b> is how long you wait for the first byte. <b>Bandwidth</b> is how many bytes then arrive each second. A water pipe has both: how long until the first drop comes, and how much comes out per minute. The <b>cycle time</b> is how long until the same part can start the next request.</p>
+<p>Now a trick. While one group of rows (a <b>bank</b>) is recovering, another can already work. So neighboring data is spread over several banks and several memory sticks, in turn. This is called <b>interleaving</b>. It's why two matching memory sticks are often faster than one with the same total size: the bandwidth goes up, though the wait for the first byte stays about the same.</p>
+<h3 id="ecc" style="margin-top:28px">Memory that repairs itself</h3>
+<p>Now and then, a bit in memory flips by itself, for example when a particle from space hits the chip. On a home computer you may never notice. In a bank or a hospital, one wrong bit could matter.</p>
+<p>Servers therefore often use <b>ECC memory</b>. The letters stand for error-correcting code. For every 64 bits of data, it commonly stores 8 extra bits. These are worked out so cleverly that the memory controller can find one flipped bit and turn it back. If two bits have flipped, it can at least raise the alarm.</p>
+<p>Many such systems also read through the whole memory now and then, and repair single errors before a second one joins them. And if one memory stick needs more and more repairs, that's a warning to replace it. How the extra bits find the mistake is shown in <a href="information-theory.html#repair">information and compression</a>.</p>
 </div></section>
 
 <section class="band" id="addr"><div class="in">
@@ -105,6 +118,15 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><svg id="dmD" viewBox="0 0 340 200" role="img"></svg></div>
 </div>
+<h3 id="arbiter" style="margin-top:28px">Whose turn on the road?</h3>
+<p>A <b>bus</b> is a road that several parts share. Its rules, the <b>protocol</b>, say who may speak when, and what each signal means. But if two parts speak at once, nobody understands anything. So somebody has to decide.</p>
+<p>That decision is called <b>arbitration</b>. Common ways are:</p>
+<ul>
+<li><b>Fixed order:</b> the most important part always goes first. That's simple, but the last one may wait for a very long time.</li>
+<li><b>Taking turns:</b> whoever has just had the bus goes to the back of the line. That's fair to all.</li>
+<li><b>Settle it on the wire:</b> on the CAN bus in cars, everybody starts with their message number, and the lowest number wins. The others notice, stop, and try again later. No time is lost.</li>
+</ul>
+<p>The helper that carries data (DMA) also has to ask for the bus. While it's carrying, the processor may have to wait a moment for memory. Fast modern connections such as PCI Express avoid much of this: each device has its own lines, and a switch in the middle passes the data on.</p>
 </div></section>
 
 <section class="band" id="bell"><div class="in">
@@ -118,6 +140,16 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><svg id="blD" viewBox="0 0 340 170" role="img"></svg></div>
 </div>
+<h3 id="shake" style="margin-top:28px">Are you ready? Yes, go!</h3>
+<p>Before you pour coffee for somebody, you look whether they're holding the cup. Devices do the same. One side signals "I have something", and the other answers "I've got it". Only then comes the next piece. That's a <b>handshake</b>. A <b>buffer</b>, a small waiting area, helps when one side is quicker than the other.</p>
+<p>There are three ways to move data from a device:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way</th><th>What the processor does</th><th>Good for</th></tr></thead><tbody>
+<tr><td data-label="Way">Asking again and again (programmed I/O)</td><td data-label="What the processor does">Checks whether the device is ready, and carries every piece itself</td><td data-label="Good for">Very simple devices, very short waits</td></tr>
+<tr><td data-label="Way">Interrupts</td><td data-label="What the processor does">Does other work until the device rings</td><td data-label="Good for">Keyboards, mice</td></tr>
+<tr><td data-label="Way">A helper carries (DMA)</td><td data-label="What the processor does">Gives the order once, and gets one ring at the end</td><td data-label="Good for">Disks, networks, graphics</td></tr>
+</tbody></table>
+<p>What if two devices ring at the same time? Each kind of interrupt has a <b>priority</b>. A more urgent one may even interrupt the handling of a less urgent one. And how does the processor know what to do? Every interrupt has a number. The number points into a table, called the <b>interrupt vector table</b>, that says which piece of code answers. It's like a list by the phone: extension 3, call the kitchen.</p>
+<p>In short: the device rings, the processor finishes its current order, saves its place, and accepts the call (the <b>acknowledgment</b>). It looks up the number, runs the code, and goes back to where it was.</p>
 </div></section>
 
 <section class="band pale" id="heat"><div class="in">
@@ -150,7 +182,8 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
-<p>Facts last checked: <b>December 2026</b>.</p>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Memory that repairs one flipped bit and notices two.<span><a href="https://en.wikipedia.org/wiki/ECC_RAM">ECC memory</a>, Wikipedia.</span></li><li>On a CAN bus, the lowest number wins.<span><a href="https://www.hms-networks.com/tech-blog/blogpost/hms-blog/2024/06/18/what-is-can-arbitration-and-how-does-this-work">What is CAN arbitration and how does this work?</a>, HMS Networks, 2024.</span></li></ul>
 <div class="srckeep"><p class="src">The board is simplified. Speeds are rounded best cases in one direction: PCI Express 5.0 carries about 4 GB per second on each lane, and SATA about 0.55 GB per second. The temperatures come from a simple model, not from a real chip.</p></div></div><!--/sources-->
 </div></section>
 

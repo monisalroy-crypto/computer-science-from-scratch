@@ -221,6 +221,33 @@
 <tr><td>Split into many small services</td><td>Teams can work on their own</td><td>More messages, and more ways to fail</td></tr>
 </tbody></table>
 <p style="margin-top:16px">Go further with <a href="distributed-systems.html">Distributed systems</a>, <a href="system-design.html">System design</a> and <a href="who-can-do-what.html">Who can do what</a>.</p>
+<h3 id="sockets" style="margin-top:28px">How a program opens a connection</h3>
+<p>Underneath every website and every app, a program asks the operating system for a <b>socket</b>. That's one end of a connection, like a telephone in your hand. The server picks a number (the port) and waits. The client dials.</p>
+<p>Here are both sides in Python. The server sends back whatever it gets, in capital letters:</p>
+<pre># server.py
+import socket
+with socket.create_server(("127.0.0.1", 5000)) as s:
+    conn, who = s.accept()        # wait for a call
+    with conn:
+        data = conn.recv(1024)    # listen
+        conn.sendall(data.upper())</pre>
+<pre># client.py
+import socket
+with socket.create_connection(("127.0.0.1", 5000)) as c:
+    c.sendall(b"hello")
+    print(c.recv(1024))           # b'HELLO'</pre>
+<p>This works on your own computer, in two terminal windows: start the server first. The address 127.0.0.1 always means "this computer".</p>
+<p>This is TCP. It delivers everything in order, but as one long stream, without marks between messages. So real programs have to say where a message ends. With <b>UDP</b>, you send single packets with <code>sendto</code>. There's no call to set up, but also no promise that they arrive.</p>
+<h3 id="rpc" style="margin-top:28px">Calling a function on another machine</h3>
+<p>Sending bytes by hand is tiring. It would be nicer to write <code>price("book")</code>, and have the work done on another computer. That's a <b>remote procedure call</b>, RPC for short.</p>
+<p>Behind it, a helper on your side (the <b>stub</b>) packs the name and the values into a message and sends it. A helper on the other side unpacks it, calls the real function, and sends the answer back. It's like ordering through a waiter: you never enter the kitchen.</p>
+<p>It looks like an ordinary call, but it isn't one:</p>
+<ul>
+<li>It takes much longer, often many thousands of times.</li>
+<li>It can fail halfway. Then you don't know whether the work was done.</li>
+<li>The other side may have a different version of the function.</li>
+</ul>
+<p>So every remote call needs a time limit and a plan for failure. gRPC is a widely used tool for this. On supercomputers, programs mostly use <b>MPI</b> instead: every process has a number, and a message is sent to a process by its number.</p>
 </div></section>
 
 <section class="band pale" id="quiz-sec"><div class="in">

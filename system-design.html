@@ -73,6 +73,16 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><svg id="caD" viewBox="0 0 340 230" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">The hard part is the old copy. If you change a photo, the cache still has the previous one. You can delete it at each change, or let copies expire after a while. Ask: "how old may this be?" For a profile picture, an hour is fine. For a bank balance, no.</p>
+<h3 id="step" style="margin-top:28px">The same problem everywhere</h3>
+<p>As soon as there's a copy, it can be out of date. You'll meet that question at every level, and each has its own answer:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Where</th><th>What's copied</th><th>How it's kept right</th></tr></thead><tbody>
+<tr><td data-label="Where">Processor</td><td data-label="What&#x27;s copied">Memory lines, in each core</td><td data-label="How it&#x27;s kept right">The hardware tells the other cores when one writes</td></tr>
+<tr><td data-label="Where">Operating system</td><td data-label="What&#x27;s copied">Parts of files, in memory</td><td data-label="How it&#x27;s kept right">All programs see the same copy, and it's written to disk later</td></tr>
+<tr><td data-label="Where">Database</td><td data-label="What&#x27;s copied">Pages, in memory</td><td data-label="How it&#x27;s kept right">Log first, then write the page</td></tr>
+<tr><td data-label="Where">Many servers</td><td data-label="What&#x27;s copied">Rows and web pages</td><td data-label="How it&#x27;s kept right">A time limit, or a message that says "throw it away"</td></tr>
+<tr><td data-label="Where">Your browser</td><td data-label="What&#x27;s copied">Pictures and pages</td><td data-label="How it&#x27;s kept right">A time limit, or a question: "has this changed?"</td></tr>
+</tbody></table>
+<p>The closer together the copies are, the stricter the rule can be. Cores on one chip can agree in billionths of a second. Servers on two continents can't, so people often accept that a copy is a few seconds old. The question to ask is always the same: how bad is an old answer here? For a profile picture, not at all. For the last seat on a flight, very.</p>
 </div></section>
 
 <section class="band" id="share"><div class="in">

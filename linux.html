@@ -133,6 +133,14 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><svg id="kiS" viewBox="0 0 340 250" role="img"></svg></div>
 </div>
+<h3 id="build" style="margin-top:28px">Four ways to build a kernel</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way</th><th>Idea</th><th>Gain</th><th>Price</th></tr></thead><tbody>
+<tr><td data-label="Way">Monolithic</td><td data-label="Idea">Everything in one big program</td><td data-label="Gain">Quick: the parts call each other directly</td><td data-label="Price">A mistake in one part can stop everything</td></tr>
+<tr><td data-label="Way">Layered</td><td data-label="Idea">Each layer uses only the one below</td><td data-label="Gain">Easy to understand and test</td><td data-label="Price">Hard to divide cleanly, and extra steps</td></tr>
+<tr><td data-label="Way">Microkernel</td><td data-label="Idea">Only the bare minimum inside, and the rest as normal programs</td><td data-label="Gain">A broken driver can be restarted</td><td data-label="Price">More messages between the parts</td></tr>
+<tr><td data-label="Way">Unikernel</td><td data-label="Idea">One app and just the system parts it needs, in one piece</td><td data-label="Gain">Tiny, and starts very fast</td><td data-label="Price">Runs only that one app</td></tr>
+</tbody></table>
+<p>Then there's <b>modular</b>: parts that can be loaded while the system runs. Linux is monolithic and modular at once. It's one big kernel, but a driver can be added without a restart. Real systems are seldom pure. The kernel in Macs and iPhones, for example, mixes a microkernel design with large parts that run together for speed.</p>
 </div></section>
 
 <section class="band" id="fix"><div class="in">
@@ -165,7 +173,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Linux ran all 500 of the fastest computers in 2017.<span><a href="https://www.linuxfoundation.org/blog/blog/linux-runs-all-of-the-worlds-fastest-supercomputers">Linux Runs All of the World&#x27;s Fastest Supercomputers</a>, Linux Foundation.</span></li><li>In a microkernel, drivers and file systems run outside the kernel.<span><a href="https://sel4.systems/About/FAQ.html">Frequently Asked Questions</a>, seL4 Foundation.</span></li></ul>
+<ul><li>Linux ran all 500 of the fastest computers in 2017.<span><a href="https://www.linuxfoundation.org/blog/blog/linux-runs-all-of-the-worlds-fastest-supercomputers">Linux Runs All of the World&#x27;s Fastest Supercomputers</a>, Linux Foundation.</span></li><li>In a microkernel, drivers and file systems run outside the kernel.<span><a href="https://sel4.systems/About/FAQ.html">Frequently Asked Questions</a>, seL4 Foundation.</span></li><li>What the kernel in Macs is made of.<span><a href="https://developer.apple.com/library/content/documentation/Darwin/Conceptual/KernelProgramming/Architecture/Architecture.html">Kernel Architecture Overview</a>, Apple.</span></li></ul>
 <div class="srckeep"><p class="src">The server and its messages are simplified and made up. Real output is longer. The 2017 figure comes from the <a href="https://www.linuxfoundation.org/blog/blog/linux-runs-all-of-the-worlds-fastest-supercomputers">Linux Foundation</a>.</p></div></div><!--/sources-->
 </div></section>
 

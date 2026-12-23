@@ -237,6 +237,11 @@ flag = True           read(letter)     # may be empty in some languages!</pre>
 </tbody></table>
 <p>On a computer with a single core, spinning makes little sense: while you ask, the owner of the lock can't run, and so can't give it back. That's one reason why systems for many processors are built differently.</p>
 <p>A second trap: a function is interrupted in the middle, and the same function is started again from the start. Will both runs come out right? If so, it's called <b>reentrant</b>. It works if the function keeps its notes in its own variables, and not in one shared place. In the same way, a thread that already holds a lock and asks for it again would wait for itself forever, unless the lock is a reentrant one, which keeps count.</p>
+<h3 id="sharing" style="margin-top:28px">Two cores, one line</h3>
+<p>Two people work on different lists, but on the same sheet of paper. Although they never write on the same line, only one can have the sheet at a time. They keep pulling it back and forth.</p>
+<p>This happens in processors too. Caches don't move single numbers, but whole lines of often 64 bytes. If core A counts in one number and core B in the number next to it, both sit on the same line. Each time one writes, the other's copy becomes useless and has to be fetched again. The program is right, but slow. It's called <b>false sharing</b>.</p>
+<p>The cure is distance: give each thread its own line, or let each count in a variable of its own and add up once at the end.</p>
+<p>It also shows that "shared memory" isn't one thing. There are layers: caches of one core, caches for several cores, the main memory, and often separate memory on the graphics chip, to which data must be copied first. What's close is quick, and what's shared has to be kept in step. Even a single write is only safe to share if it happens in one piece. For large values, another thread may otherwise see half of the old one and half of the new one.</p>
 </div></section>
 
 

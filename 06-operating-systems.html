@@ -251,6 +251,18 @@ nav.jump .scroll{overflow-x:auto}
 <div class="mode"><h3>If the kernel crashes</h3><p>The whole device stops, because nothing is left in charge. On Windows this is the famous "blue screen". The device has to restart.</p></div>
 </div>
 <p style="margin-top:16px">Every operating system has a kernel. Windows uses one called the Windows NT kernel. macOS and iOS use one called XNU. Android is built on the Linux kernel, the same one used by Linux computers and most web servers.</p>
+<h3 id="trip" style="margin-top:28px">A trip into the kernel and back</h3>
+<p>What happens when an app wants to read a file? It isn't allowed to touch the disk. So it asks:</p>
+<ul>
+<li>The app puts a number in an agreed place. The number means "read". Next to it, it puts which file and how much.</li>
+<li>It runs a special order that says "kernel, please". The processor switches from <b>user mode</b> to <b>kernel mode</b> and jumps to one fixed place in the kernel. The app can't choose another.</li>
+<li>The kernel saves the app's place and its working values.</li>
+<li>It looks up the number in a table, and checks: has this app opened the file, and may it read it?</li>
+<li>It does the work. If the disk is slow, it lets another program run in the meantime.</li>
+<li>It puts the answer in the agreed place, brings back the saved values, and returns to user mode. The app goes on with its next line.</li>
+</ul>
+<p>It's like a bank counter. You can't walk into the vault. You fill in a slip, someone checks it, goes in for you, and comes back.</p>
+<p>An interrupt from a device takes nearly the same road. The difference is who started it: here the app asked, there the device rang. And a trip into the kernel isn't yet a change to another program. That's a second, bigger step.</p>
 </div></section>
 
 <section class="band" id="layers"><div class="in hero">
@@ -300,6 +312,24 @@ nav.jump .scroll{overflow-x:auto}
 <div class="panel"><svg id="scS" viewBox="0 0 340 190" role="img" style="width:100%;height:auto;display:block"></svg></div>
 </div>
 <p style="margin-top:16px">No method wins at everything. If you only watch the average, short jobs should go first. If people sit in front of the screen, everybody should get a turn soon. Real systems mix the methods. Many give each task a priority, take turns, and slowly raise the priority of tasks that have waited too long, so that nobody <b>starves</b>.</p>
+<h3 id="cost" style="margin-top:28px">What a change costs</h3>
+<p>Changing from one program to another is like changing desks. Packing up takes a moment. But the real loss comes after: on the new desk, nothing lies where you need it.</p>
+<ul>
+<li><b>The change itself:</b> saving one set of values and loading another often takes from one to a few millionths of a second.</li>
+<li><b>The cold start after it:</b> the caches hold the old program's data. The first requests of the new one have to go to slow memory.</li>
+</ul>
+<p>In 2018, researchers made <b>Spectre</b> and <b>Meltdown</b> public. They showed that a program could learn secrets from traces that the processor's guessing leaves behind. Part of the cure is to separate programs more strictly. On affected processors, some of the processor's notes are cleared or blocked at a change. That's safer, and it makes every change a little more expensive. How much depends on the processor and the job: programs that call the kernel all the time feel it most.</p>
+<p>The math shows why systems don't switch too often. Say a change costs 0.01 milliseconds in all, with the cold start. If a turn lasts 10 milliseconds, only about 0.1 percent is lost. With turns of 0.05 milliseconds, it would be about 17 percent.</p>
+<h3 id="names" style="margin-top:28px">The usual ways to share, by name</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Name</th><th>Rule</th><th>Everyday picture</th><th>Weak point</th></tr></thead><tbody>
+<tr><td data-label="Name">First come, first served</td><td data-label="Rule">In order of arrival</td><td data-label="Everyday picture">A bakery</td><td data-label="Weak point">One long job holds up everybody</td></tr>
+<tr><td data-label="Name">Shortest job first</td><td data-label="Rule">The quickest job first</td><td data-label="Everyday picture">"Go ahead, you only have one item"</td><td data-label="Weak point">Long jobs may wait forever, and you have to know the length</td></tr>
+<tr><td data-label="Name">Round robin</td><td data-label="Rule">Everybody gets a short turn, again and again</td><td data-label="Everyday picture">Taking turns on a swing</td><td data-label="Weak point">Many changes</td></tr>
+<tr><td data-label="Name">Priority</td><td data-label="Rule">The most important first</td><td data-label="Everyday picture">An emergency room</td><td data-label="Weak point">Unimportant jobs may starve</td></tr>
+<tr><td data-label="Name">Fair share</td><td data-label="Rule">Whoever has had the least goes next</td><td data-label="Everyday picture">Dividing a cake</td><td data-label="Weak point">More to keep track of</td></tr>
+</tbody></table>
+<p>There's a second question: may a running job be interrupted? If yes, it's called <b>preemptive</b>. Laptops and phones work like that, so one busy app can't freeze the rest. The same rules are used for printers, disks, networks and rented servers.</p>
+<p>Try the first two by hand. Three jobs take 10, 2 and 1 minutes, and arrive together. In that order they wait 0, 10 and 12 minutes, on average about 7.3. Shortest first, they wait 0, 1 and 3 minutes, on average about 1.3.</p>
 </div></section>
 
 <section class="band pale" id="memory"><div class="in two">
@@ -472,6 +502,17 @@ nav.jump .scroll{overflow-x:auto}
 <h2>Same jobs, different operating systems</h2>
 <p>They all do the six jobs above. They differ in which devices they run on, who makes them, and how they look.</p>
 <div class="oses" id="oses"></div>
+<h3 id="special" style="margin-top:28px">Systems for special jobs</h3>
+<p>Not every computer needs windows and icons. A washing machine has other wishes than a laptop.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Where</th><th>What the system has to be good at</th></tr></thead><tbody>
+<tr><td data-label="Where">Phone</td><td data-label="What the system has to be good at">Saving battery, and keeping apps apart</td></tr>
+<tr><td data-label="Where">Web or file server</td><td data-label="What the system has to be good at">Serving many people at once, for months, with no screen</td></tr>
+<tr><td data-label="Where">TV or media player</td><td data-label="What the system has to be good at">Steady picture and sound, with no stutter</td></tr>
+<tr><td data-label="Where">Small device, such as a thermostat</td><td data-label="What the system has to be good at">Very little memory, and years of work without help</td></tr>
+<tr><td data-label="Where">Car brakes, robot arms</td><td data-label="What the system has to be good at">An answer in time, every time (a <b>real-time</b> system)</td></tr>
+</tbody></table>
+<p>"Real-time" doesn't mean fast. It means on time: a brake that usually answers at once, and sometimes a second later, is useless.</p>
+<p>Even the start is a job of its own. A small program, the <b>boot loader</b>, finds the real system and starts it. On many devices, each step first checks the signature of the next one, so that nobody can slip in a changed system. More on that is in <a href="chip-security.html">security built into the chip</a>.</p>
 </div></section>
 
 <section class="band" id="deeper"><div class="in">
@@ -486,6 +527,28 @@ nav.jump .scroll{overflow-x:auto}
 <tr><td>Wait before writing to the disk</td><td>Saving feels instant</td><td>A power outage can lose the last few seconds</td></tr>
 </tbody></table>
 <p style="margin-top:16px">Go further with <a href="linux.html">Linux</a>, <a href="program-memory.html">How programs use memory</a>, <a href="threads-and-locks.html">Threads and locks</a> and <a href="containers.html">Virtual machines and containers</a>.</p>
+<h3 id="trade" style="margin-top:28px">Nothing is free</h3>
+<p>Whoever designs an operating system has to choose. You can't have the most of everything, just as no car is the fastest, the safest and the cheapest.</p>
+<ul>
+<li><b>Safe or fast:</b> checking every request costs a little time, each time. Systems check anyway, because one missed check can open the door.</li>
+<li><b>Flexible or fast:</b> a system that supports every device needs extra layers. A game console supports one, and can be tuned for it.</li>
+<li><b>Old or clean:</b> if programs from 20 years ago should still run, old mistakes have to stay too.</li>
+<li><b>Quick or saving power:</b> running at full speed drains the battery.</li>
+<li><b>Portable or tuned:</b> code that runs on many processors can't use every trick of a single one.</li>
+</ul>
+<p>There's no right answer for all. There's only a right answer for a certain job. That's why it helps to ask of any system: what was it built for?</p>
+<h3 id="history" style="margin-top:28px">Hardware and system changed each other</h3>
+<p>The two grew up together. Each time the hardware could do something new, the system got a new job, and each time the system needed help, the hardware got a new part.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>The hardware got</th><th>So the system could</th></tr></thead><tbody>
+<tr><td data-label="The hardware got">A timer that rings</td><td data-label="So the system could">Take the processor back, and let programs take turns</td></tr>
+<tr><td data-label="The hardware got">Two modes, for the kernel and for apps</td><td data-label="So the system could">Keep apps away from the machine itself</td></tr>
+<tr><td data-label="The hardware got">A part that translates addresses</td><td data-label="So the system could">Give each program its own memory</td></tr>
+<tr><td data-label="The hardware got">Several cores</td><td data-label="So the system could">Really run programs at the same time, and needed locks inside itself</td></tr>
+<tr><td data-label="The hardware got">Network cards</td><td data-label="So the system could">Talk to other computers, and had to defend itself against strangers</td></tr>
+<tr><td data-label="The hardware got">Graphics chips</td><td data-label="So the system could">Show smooth video, and share one more busy worker</td></tr>
+<tr><td data-label="The hardware got">Help for virtual machines</td><td data-label="So the system could">Run several whole systems on one computer</td></tr>
+</tbody></table>
+<p>It goes the other way too. Early virtual machines on PCs needed clumsy tricks in software. They were so useful that processor makers built in support for them.</p>
 </div></section>
 
 <section class="band pale" id="quiz-sec"><div class="in">
@@ -494,7 +557,7 @@ nav.jump .scroll{overflow-x:auto}
 <div class="panel"><div id="score">0 of 16</div><p class="muted" id="scoreMsg" style="margin:0 0 10px">Answer every question to see how you did.</p><button id="qReset">Try again</button></div>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>First come, shortest first and round robin, and what each is good at.<span><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf">Scheduling: Introduction</a>, Operating Systems: Three Easy Pieces.</span></li></ul>
+<ul><li>First come, shortest first and round robin, and what each is good at.<span><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf">Scheduling: Introduction</a>, Operating Systems: Three Easy Pieces.</span></li><li>What a change between programs costs.<span><a href="https://www.cs.rochester.edu/~kshen/papers/expcs2007.pdf">Quantifying The Cost of Context Switch</a>, University of Rochester, 2007.</span></li><li>The cost of the Meltdown cure depends on how often programs call the kernel.<span><a href="https://brendangregg.com/blog/2018-02-09/kpti-kaiser-meltdown-performance.html">KPTI/KAISER Meltdown Initial Performance Regressions</a>, Brendan Gregg, 2018.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>

@@ -58,6 +58,17 @@
 <tr><td data-label="Kind"><b>Learning</b></td><td data-label="It asks">What went badly last time?</td><td data-label="Everyday example">A thermostat that learns when you get up</td></tr>
 </tbody></table>
 <p style="margin-top:16px">Any of the first four can also learn. And a simple one isn't a bad one: for a door, a reflex is exactly right. The agents in the lesson Building with AI are of the third kind: a language model with a goal and tools.</p>
+<h3 id="level" style="margin-top:28px">How much may it do alone?</h3>
+<p>A new worker in a kitchen first watches, then helps, and one day runs the kitchen alone. With programs that act, it's also a question of steps, and of trust:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Step</th><th>Who decides</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Step">It suggests</td><td data-label="Who decides">You do, each time</td><td data-label="Example">Autocomplete while you write</td></tr>
+<tr><td data-label="Step">It asks first</td><td data-label="Who decides">It plans, and you say yes or no</td><td data-label="Example">"Shall I book this table?"</td></tr>
+<tr><td data-label="Step">It acts, and you watch</td><td data-label="Who decides">It does, and you can step in</td><td data-label="Example">A car that steers while the driver stays ready</td></tr>
+<tr><td data-label="Step">It acts alone</td><td data-label="Who decides">It does, within limits set before</td><td data-label="Example">A thermostat, or a spam filter</td></tr>
+</tbody></table>
+<p>When you and the program both take the lead, in turns, that's called <b>mixed initiative</b>. A map app does it: it proposes a new route, you ignore it, and it plans again from where you are.</p>
+<p>More independence isn't always better. Ask two things: how bad would a mistake be, and can it be undone? A thermostat that's wrong makes you cold for an hour. A program that sends money by mistake should ask first.</p>
+<p>Some agents have a body too: a robot has <b>sensors</b> to notice and <b>motors</b> to act. The world answers back at once. A floor is slippery, a door is closed, so it has to look again after every step.</p>
 </div></section>
 
 <section class="band" id="worlds"><div class="in">
@@ -106,6 +117,17 @@
 <tr><td data-label="Method"><b>A*</b></td><td data-label="Looks first at">The place where cost so far + guess is smallest</td><td data-label="Like">Both of the last two together</td></tr>
 </tbody></table>
 <p style="margin-top:16px">Uniform-cost search works the same way as Dijkstra's algorithm, which you can step through in <a href="graph-theory.html#short">Graph theory</a>. It only stops earlier: as soon as the goal itself is the cheapest place left. Just seeing the goal isn't enough, because a cheaper way to it may still turn up.</p>
+<h3 id="state" style="margin-top:28px">Writing a problem down as states</h3>
+<p>Before a computer can search, somebody has to say what it's searching through. You need four things. Take a farmer with a wolf, a goat and a cabbage, who wants to cross a river. The boat holds the farmer and one more. Left alone, the wolf eats the goat, and the goat eats the cabbage.</p>
+<ul>
+<li><b>State:</b> which side each of the four is on. That's four yes-or-no facts, so 2 × 2 × 2 × 2 = 16 states.</li>
+<li><b>Start:</b> all on the left.</li>
+<li><b>Goal:</b> all on the right.</li>
+<li><b>Moves:</b> the farmer crosses alone, or with one of the three, if nobody gets eaten.</li>
+</ul>
+<p>Of the 16 states, 10 are safe. Draw a dot for each safe state and a line for each move, and the story becomes a map. Now any of the search methods on this page can solve it. The shortest way has 7 crossings.</p>
+<p>With small problems, you can draw the whole map first. For chess you can't. There the program builds the map while it walks: it works out the neighbors of a state only when it gets there.</p>
+<p>What you leave out matters as much. The color of the boat isn't in the state, because it changes nothing. A good description is small, and still holds everything that decides what can happen next.</p>
 </div></section>
 
 <section class="band pale" id="hill"><div class="in">

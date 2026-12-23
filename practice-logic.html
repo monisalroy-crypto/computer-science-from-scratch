@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice: logic and proof</title>
+<meta name="claude:search" content="Part of a beginner computer science course: optional math practice. Solve logic and proof problems step by step: and, or, not, if-then, every and some, proofs, induction and recurrences. Then take a test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.nw{white-space:nowrap}.mp p{margin:0 0 10px}.mp code,.mq code,.ws code,.mo code,.mr code{font-size:.95em}
+.mx{display:inline-grid;grid-template-columns:auto auto;gap:2px 14px;padding:4px 10px;margin:2px 4px;border:solid var(--ink);border-width:0 2px;border-radius:8px;text-align:right;font-weight:600;vertical-align:middle;line-height:1.35}.mxs{display:flex;flex-wrap:wrap;gap:10px 24px}
+.mt{width:auto;margin:4px 0 12px}.mt caption{text-align:left;font-size:14px;color:var(--soft);padding-bottom:4px}.mt th,.mt td{padding:6px 10px}
+.pl{display:block;width:100%;max-width:280px;height:auto;margin:4px 0 12px}.dt,.bl{display:block;width:100%;max-width:380px;height:auto;margin:4px 0 12px}
+.tree2{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:420px;margin:4px 0 14px}.tree2 div{border:1px solid var(--edge);border-radius:10px;padding:8px 12px;font-size:15px;line-height:1.35}.tree2 b{display:block;font:700 22px var(--display)}.tree2 .al{background:var(--g)}
+.ws{padding-left:1.4em;margin:0 0 14px}.ws li{margin-bottom:12px}.wa{margin-top:3px}.wa b{margin-right:.5em}.wa span{color:var(--soft)}.wa .mx span{color:var(--ink)}
+.mq{font-weight:600;margin:0 0 10px}.mq:focus{outline:none}.mq .stepno{display:block;margin:0 0 2px}
+.mi{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.mi label{font-weight:600;font-size:15px}.mi label input{display:block;margin-top:4px}.mi input{width:9.5em;max-width:100%}.mi input[aria-invalid=true]{border:2px solid var(--bad)}.mn{margin:-4px 0 12px}
+.mo{display:grid;gap:8px;margin-bottom:12px}.mo button{text-align:left;font-weight:500}
+.mr{display:grid;gap:2px;margin-bottom:12px}.mr label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.mr input{width:22px;height:22px;min-height:0;flex:none;margin:0}
+.mm{margin-top:12px;min-height:3em}.half{display:grid;gap:24px;margin-top:18px}@media(min-width:900px){.half{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}}
+.half h3{margin-bottom:12px}.how{list-style:none;padding:0;margin:0}.how li{margin:0 0 10px}
+.tr details{margin:8px 0}.tr summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--blue);text-decoration:underline}.tres{margin:16px 0}#tForm2:not(:empty){margin-top:20px}.tres li a{display:inline-block;padding:4px 0}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="optional">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Practice: logic and proof</h1>
+<p>Every if in a program is a small piece of logic. Here you practice reading such rules, turning them round, and being certain that something always holds.</p>
+<p>It's optional. No other lesson depends on it. It goes with <a href="binary-and-logic.html">Binary and logic</a> and <a href="proof.html">Proof and discrete math</a>.</p>
+<div class="lvs"><a href="#rules">Beginner</a><a href="#every">Intermediate</a><a href="#induct">Advanced</a></div>
+</div>
+<div class="stage"><p style="font-weight:600;margin:0 0 10px">How this page works</p><ol class="how"><li><p style="margin:0"><b>1. Look:</b> one example is worked out for you.</p></li><li><p style="margin:0"><b>2. Try:</b> solve one like it, a step at a time. Hints are free.</p></li><li><p style="margin:0"><b>3. Repeat:</b> get new numbers as often as you like.</p></li><li><p style="margin:0"><b>4. Test yourself:</b> the same kinds of problem, without the steps.</p></li></ol><p style="margin:12px 0 0">You need no math beyond adding and multiplying.</p></div>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#rules">And, or, not</a><a href="#opposite">The opposite</a><a href="#ifthen">If, then</a><a href="#every">Every and some</a><a href="#keys">Which comes first?</a><a href="#build">Build a proof</a><a href="#induct">Falling dominoes</a><a href="#recur">Rules that call themselves</a><a href="#test">Test yourself</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="rules"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>Rules with and, or, not</h2>
+<p>Think of a door with a doorkeeper who follows a rule to the letter. "And" is strict: both things must be true. "Or" is generous: one is enough, and both are fine too. "Not" turns the answer round.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="rules"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="rules"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> with n true-or-false inputs there are 2ⁿ combinations. A list of all of them, with the result for each, is a <a class="term" href="#words" data-g="tt">truth table</a>.</p>
+<p><b>Behind the screen:</b> every login check and every search filter is such a rule. In a chip, <a href="binary-and-logic.html#r2">the same three words are wiring</a>.</p>
+</div></section>
+
+<section class="band" id="opposite"><div class="in">
+<h2>The opposite of a rule</h2>
+<p>"You need a key and a code." When does the door stay shut? As soon as <b>one</b> of them is missing. So the opposite of "and" is an "or". It also works the other way round.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="opposite"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="opposite"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> not (A and B) is the same as (not A) or (not B). And not (A or B) is the same as (not A) and (not B). These are <a class="term" href="#words" data-g="dm">De Morgan's laws</a>.</p>
+<p><b>Behind the screen:</b> programs often have to say "stop when this is no longer true". Getting that opposite wrong by one, with &lt; where &lt;= belongs, is one of the most common bugs. See <a href="debugging.html">Debugging</a>.</p>
+</div></section>
+
+<section class="band pale" id="ifthen"><div class="in">
+<h2>If this, then that</h2>
+<p>"If it rains, I take the bus." You see me on the bus. Is it raining? Maybe, or maybe I'm just tired. But if I'm <b>not</b> on the bus, you know for sure that it isn't raining.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="ifthen"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="ifthen"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> "if A, then B" is false in only one case: A is true and B is false. It says the same as "if not B, then not A", the <a class="term" href="#words" data-g="contra">contrapositive</a>. It does not say "if B, then A".</p>
+<p><b>Behind the screen:</b> "Admins can see this page" doesn't mean that everyone who sees it is an admin. Mixing up the two is a real security mistake. See <a href="who-can-do-what.html">Who can do what</a>.</p>
+</div></section>
+
+<section class="band" id="every"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>Every, and at least one</h2>
+<p>To show that "every light in the house is off" is wrong, you need only one light that's on. You don't need all of them. One such case is called a <a class="term" href="#words" data-g="cex">counterexample</a>.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="every"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="every"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> mathematicians write ∀ for "for every" and ∃ for "there is". The opposite of "∀ x: it holds" is "∃ x: it doesn't hold".</p>
+<p><b>Behind the screen:</b> a test program hunts for a counterexample. If it finds one, there's a bug. If it finds none, you still can't be sure, unless it tried <a href="proving.html#model">every case</a>.</p>
+</div></section>
+
+<section class="band pale" id="keys"><div class="in">
+<h2>For every room a key, or one key for every room?</h2>
+<p>"Everybody has a mother" is true. "There is somebody who is everybody's mother" is not. The same words, in another order, say something quite different.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="keys"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="keys"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> ∀ room ∃ key: each room may have its own key. ∃ key ∀ room: one key must do for all. The second always brings the first with it, never the other way round.</p>
+<p><b>Behind the screen:</b> "every file has a backup" and "one backup has every file" are different promises. So are "every user has a password" and "one password works for every user". Only one of those is a good idea.</p>
+</div></section>
+
+<section class="band" id="build"><div class="in">
+<h2>Build a proof, line by line</h2>
+<p>A proof is like a bridge. You start on firm ground, each plank rests on the one before, and you end where you wanted to be. Examples are only stones in the water: helpful, but nobody can walk across.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="build"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="build"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> three ways to build one. Directly: from what you know to what you want. By <a class="term" href="#words" data-g="contra">contrapositive</a>: prove the turned-round sentence instead. By <a class="term" href="#words" data-g="cd">contradiction</a>: suppose it's false, and watch it fall apart.</p>
+<p><b>Behind the screen:</b> the same kind of argument shows that a program never reads past the end of a list. See <a href="proving.html">Proving software correct</a>.</p>
+</div></section>
+
+<section class="band pale" id="induct"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>Falling dominoes</h2>
+<p>You can't push over endless dominoes one by one. But if the first falls, and each one always knocks over the next, then all of them fall.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="induct"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="induct"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> <a class="term" href="#words" data-g="ind">induction</a> needs two things. The start: it's true for 1. The step: whenever it's true for k, it's true for k + 1 as well.</p>
+<p><b>Behind the screen:</b> it's how you show that a loop is right after 10 rounds, or after 10 million. See <a href="proof.html#induct">Falling dominoes: proving endless cases</a> and <a href="analyzing-algorithms.html#right">How do you know a loop is right?</a></p>
+</div></section>
+
+<section class="band" id="recur"><div class="in">
+<h2>Rules that call themselves</h2>
+<p>How long does it take to wash up after a party for 16? As long as for 8, twice, plus carrying the piles together. And a party for 8? Again, two halves. In the end you reach a single plate.</p>
+<div class="half">
+<div><h3>Worked out for you</h3><div data-worked="recur"></div></div>
+<div class="panel"><h3>Your turn</h3><div data-drill="recur"></div></div>
+</div>
+<p style="margin-top:20px"><b>The math:</b> a <a class="term" href="#words" data-g="rec">recurrence</a> describes a number by smaller ones of the same kind. It needs a place to stop, such as T(1). Work up from there.</p>
+<p><b>Behind the screen:</b> this is how people predict how long a program will take before running it. The three kinds here are merge sort, binary search and the Tower of Hanoi puzzle. See <a href="analyzing-algorithms.html#rec">Counting work that calls itself</a>.</p>
+</div></section>
+
+<section class="band pale" id="test"><div class="in">
+<h2>Test yourself</h2>
+<p>One question of each kind, without steps or hints. Paper and a calculator are fine. You see all solutions at the end, and you can take as many tests as you like. Each one has new numbers.</p>
+<div id="test-box"></div>
+<p style="margin-top:20px">The other practice pages: <a href="practice-probability.html">Probability</a>, <a href="practice-statistics.html">Statistics</a>, <a href="practice-matrices.html">Vectors and matrices</a>. Results stay in this browser. Nothing is sent anywhere.</p>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>.</p>
+<div class="srckeep"><p class="src">All stories and numbers on this page are invented.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"practice-logic.html",
+gl:[
+[
+"tt",
+"Truth table",
+"A list of every possible combination of inputs, with the result for each.",
+"A price list that names every combination of size and topping.",
+"Two inputs: 4 rows. Three inputs: 8 rows."
+],
+[
+"dm",
+"De Morgan's laws",
+"How to turn round a rule with \"and\" or \"or\": turn each part round, and swap the two words.",
+"\"Not both\" means that at least one is missing.",
+"not (A and B) is (not A) or (not B)"
+],
+[
+"contra",
+"Contrapositive",
+"An if-then sentence turned round, with \"not\" in both parts. It always says the same as the first one.",
+"If it rains, I take the bus. So if I'm not on the bus, it isn't raining.",
+"If not B, then not A"
+],
+[
+"cex",
+"Counterexample",
+"One case that shows that \"every\" is wrong.",
+"One black swan is enough to end \"all swans are white\".",
+"2 is even and prime, so \"every prime is odd\" is false."
+],
+[
+"cd",
+"Contradiction",
+"Two things that can't both be true. If an idea leads to one, the idea is wrong.",
+"The suspect was in Rome and in Oslo at the same minute. Something in the story is false.",
+"A \"biggest number\", and that number plus 1"
+],
+[
+"ind",
+"Induction",
+"Proving something for 1, 2, 3 and on forever, with a start and a step.",
+"A line of dominoes: the first falls, and each knocks over the next.",
+"1 + 2 + ... + n = n × (n + 1) ÷ 2"
+],
+[
+"rec",
+"Recurrence",
+"A rule that works out a number from smaller ones of the same kind.",
+"Your place in line is one more than that of the person in front of you.",
+"T(n) = 2 × T(n ÷ 2) + n"
+]
+],
+quiz:[
+[
+"A search finds hotels where \"pool or gym\" is true. What do you get?",
+[
+"Only hotels with exactly one of the two",
+"Hotels with a pool, a gym, or both",
+"Only hotels with both",
+"Hotels with neither"
+],
+1,
+"In logic, \"or\" includes both."
+],
+[
+"What is the opposite of \"the file is big and old\"?",
+[
+"The file is small or new",
+"The file is small and new",
+"The file is big or old",
+"The file is old but not big"
+],
+0,
+"One missing part is enough to break an \"and\". (Here, small means \"not big\" and new means \"not old\".)"
+],
+[
+"If the battery is empty, the phone is off. The phone is off. What do you know?",
+[
+"The battery is empty",
+"The battery is full",
+"The phone is broken",
+"Nothing certain about the battery"
+],
+3,
+"Somebody may simply have switched it off. The rule works in one direction only."
+],
+[
+"A program gives the right answer in 1,000 tests. What does that show?",
+[
+"It's right in every case",
+"It's right in at least those 1,000 cases",
+"It's wrong somewhere",
+"Nothing at all"
+],
+1,
+"Examples make you more confident. Only a proof, or trying every case, makes you certain."
+],
+[
+"Which one always brings the other with it?",
+[
+"For every room there's a key. So one key opens every room.",
+"Neither ever does",
+"One key opens every room. So for every room there's a key.",
+"They say the same"
+],
+2,
+"One key for all is, in particular, a key for each."
+],
+[
+"In a proof by induction, you showed that each domino knocks over the next. What's still missing?",
+[
+"That the first one falls",
+"That there are endless dominoes",
+"An example with big numbers",
+"Nothing"
+],
+0,
+"If the first never falls, nothing happens."
+]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/practice.js"></script>
+<script>
+{
+SITE.boot(()=>PRACTICE.mount("logic",{"rules": [14, 15], "opposite": [1, 4], "ifthen": [2, 6], "every": [2, 9], "keys": [1, 4], "build": [2, 4], "induct": [1, 7], "recur": [2, 3]}));
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

@@ -117,6 +117,15 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><p style="margin-top:0;font:700 24px var(--mono);overflow-wrap:anywhere" id="flV"></p><div class="fb" id="flF"></div><p class="msg" id="flM" aria-live="polite" style="margin-bottom:0"></p></div>
 </div>
 <p style="margin-top:16px">The first bit (red): plus or minus. The next 8 (yellow): how large, the exponent. The last 23 (blue): the digits.</p>
+<h3 id="fixed" style="margin-top:28px">A decimal point that never moves</h3>
+<p>There's a simpler way to store decimals: decide once where the point goes, and never move it. A store does this when it counts cents. $12.34 is kept as the whole number 1234, and everybody knows that the last two digits are cents. That's a <b>fixed-point</b> number.</p>
+<p>In bits it works the same way. Take eight bits, four before the point and four after it. The places are worth 8, 4, 2, 1, and then a half, a quarter, an eighth and a sixteenth:</p>
+<pre>0101.1100  =  4 + 1 + 1/2 + 1/4  =  5.75</pre>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Kind</th><th>Good at</th><th>Weak at</th></tr></thead><tbody>
+<tr><td data-label="Kind">Fixed point</td><td data-label="Good at">Even steps, simple and quick, exact for cents</td><td data-label="Weak at">A small range: here nothing above 15.9375</td></tr>
+<tr><td data-label="Kind">Floating point</td><td data-label="Good at">Very large and very small numbers</td><td data-label="Weak at">Steps that grow with the number, and small rounding errors</td></tr>
+</tbody></table>
+<p>Fixed point is common in small devices without special decimal hardware, and in sound processing.</p>
 </div></section>
 
 <section class="band" id="gap"><div class="in">
