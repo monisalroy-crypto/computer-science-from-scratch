@@ -75,8 +75,8 @@
 <div>
 <div class="tag">A free, self-paced course for complete beginners</div>
 <h1>Computer science from scratch</h1>
-<p><span id="nL">Dozens of</span> lessons that take you from "what even is a computer?" all the way up to the cloud, security, AI and computing's effect on society. No experience needed. Almost every page starts by explaining its new words in plain language. Then you play with the idea, and it ends with a quick quiz.</p>
-<p>Each part is built on the ones below it. Start at the bottom, or jump straight to whatever you're curious about. Not sure? See <a href="#start" style="color:inherit">where to start</a>.</p>
+<p><span id="nL">Dozens of</span> lessons that take you from "what even is a computer?" all the way up to the cloud (other people's computers, used over the internet), security, AI (programs that learn from examples) and computing's effect on society. No experience needed. Almost every page starts by explaining its new words in plain language. Then you play with the idea, and it ends with a quick quiz.</p>
+<p>The parts go from basic to advanced, and later ones use ideas from earlier ones. If you're new, start at the bottom. You can also jump to whatever you're curious about, and go back if something is missing. Not sure? See <a href="#start" style="color:inherit">where to start</a>.</p>
 <button type="button" class="hfind" data-find><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Search all lessons</button>
 <div class="row" style="margin-top:16px"><a class="cta" id="go" href="01-what-is-a-computer.html">Start at lesson 1</a><a class="cta quiet" href="#topics">See all lessons</a></div>
 </div>
@@ -87,7 +87,7 @@
 <section class="band pale" id="start"><div class="in">
 <h2>Where to start</h2>
 <p>New to all this? Begin with the basics below. Then pick a route that fits what you want to do.</p>
-<p><b>These are only suggestions.</b> You don't need to study everything, and you can open any lesson in any order.</p>
+<p><b>These are only suggestions.</b> You don't need to study everything, and every lesson is open from the start.</p>
 <p><b>Want to see how it all fits together first?</b> <a href="one-tap.html">Follow one tap, all the way down</a>, from your finger to electricity and back.</p>
 <div id="routes"></div>
 </div></section>
@@ -95,7 +95,7 @@
 <section class="band" id="milestones"><div class="in">
 <h2>Three milestones</h2>
 <p>Nobody has to do every lesson. Each milestone is a good place to stop and be proud of what you know.</p>
-<p>They're optional, and you can do them in any order. You reach one when you've passed the quiz in each of its lessons, with 7 out of 10 or better. Programming foundations also asks you to finish its small project.</p>
+<p>They're optional, and none of them has to come first. You reach one when you've passed the quiz in each of its lessons, with at least 70 percent of the answers right. For Programming foundations, you also finish a small project.</p>
 <div id="miles"></div>
 </div></section>
 
@@ -103,10 +103,13 @@
 <h2>All lessons</h2>
 <p id="progTxt" class="muted"></p>
 <div class="prog"><div id="progBar"></div></div>
+<div id="keepHow"><p>To carry on with another device:</p>
+<ol><li>Press "Save my progress to a file" here. The file usually lands in your downloads.</li><li>Send it to the other device, for example by email to yourself.</li><li>Open this page there, press "Load progress from a file", and choose the file.</li></ol></div>
 <div class="row keep"><button type="button" id="keepSave">Save my progress to a file</button><button type="button" id="keepLoad">Load progress from a file</button><input type="file" id="keepFile" accept=".json,application/json" hidden></div>
-<p id="keepMsg" class="muted" role="status">To carry on with another device, save the file here, send it to that device, and load it there. No account needed.</p>
+<p id="keepMsg" class="muted" role="status">No account needed.</p>
 <details class="keeptext"><summary>Use text instead of a file</summary>
-<p>If no file appears on your device, copy your progress as text, and send it to yourself in a note or a message. On the other device, paste it here and load it.</p>
+<p>Use this if no file appears.</p>
+<ol><li>Press "Copy my progress", and send the text to yourself in a note or a message.</li><li>On the other device, open this page and this same part of it.</li><li>Paste the text into the box, and press "Load the text above".</li></ol>
 <label for="keepBox">Progress as text</label>
 <textarea id="keepBox" rows="4" autocomplete="off" autocapitalize="none" spellcheck="false"></textarea>
 <div class="row"><button type="button" id="keepCopy">Copy my progress</button><button type="button" id="keepPaste">Load the text above</button></div>
@@ -122,7 +125,7 @@
 <div><b>Connected</b>Pages point back to earlier lessons, so you see how each layer uses the ones below.</div>
 <div><b>Quiz at the end</b>A short quiz with explanations for every answer. Retake it as often as you like.</div>
 </div>
-<p class="muted" style="margin-top:18px">Works on phones, tablets, laptops and desktops. The pages you've opened and your quiz scores are saved only in this browser on this device, unless you save them to a file yourself. Lesson times are estimates for reading at a careful pace, trying the demos and taking the quiz.</p>
+<p class="muted" style="margin-top:18px">Made for phones, tablets, laptops and desktops. It's tested in Chrome at phone and desktop screen sizes, but not on every device. The pages you've opened, your answers and scores, and your project programs are saved in this browser on this device. The lessons don't send them anywhere. The one thing that the pages load from another company is their lettering, from Google Fonts. Lesson times are estimates for reading at a careful pace, trying the demos and taking the quiz.</p>
 <p>Want to know how far you can trust it? See <a href="about-corrections.html">what was wrong and has been corrected</a>, and <a href="about-learning-goals.html">how the lessons compare with university learning goals</a>.</p>
 </div></section>
 
@@ -185,7 +188,7 @@ $("keepCopy").addEventListener("click",async()=>{const d=SAVE.pack();if(!Object.
  say(ok?"Copied. Paste it into a note or message to yourself, then load it on your other device.":"Your progress is in the box and selected. Copy it from there.")});
 $("keepPaste").addEventListener("click",()=>load($("keepBox").value.trim(),"That isn't progress copied from this site, so nothing was changed. Paste all of the text, from the first { to the last }."));
 /* some viewers don't allow a page to save files: offer only the text there */
-if(window.claude){$("keepSave").hidden=true;document.querySelector(".keeptext").open=true}
+if(window.claude){$("keepSave").hidden=$("keepHow").hidden=true;document.querySelector(".keeptext").open=true}
 }
 </script>
 </body>
