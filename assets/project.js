@@ -2,13 +2,14 @@
    A step: n name, t task, add [[name, starting code]], k [[what to run, what it should give]], h hints, a [[name, answer code]].
    A name is a function's or variable's name (Python), or any text that marks the piece (SQL). A later piece with the same name replaces the earlier one.
    The learner's own code is kept on this device in "cs-proj": done = steps finished at some time, now = those that passed with the code as it is.
+   r counts changes to the checks. Give it a higher number when a check becomes stricter: finished steps then wait for a new check.
    v is the version of a project's steps. Give it a higher number when steps move, and old marks are dropped while the code stays. */
 {
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm=s=>s.replace(/[ \t]+$/gm,"").trim(),CUT="----- check -----";
 const LANG={
- py:{same:(a,b)=>PY.same(a,b),has:(c,n)=>new RegExp(`^(?:def|class) ${n}\\b|^${n} *=`,"m").test(c),
-  one:(code,call)=>{const r=PY.run(call?`${code}\nprint("${CUT}")\n${call}`:code,{input:"",echo:false}),i=r.out.lastIndexOf(CUT);return{got:norm(call?i<0?"":r.out.slice(i+CUT.length):r.out),err:r.err&&(r.err.type=="Unsupported"?"it uses something this small Python doesn't have":`${r.err.type}${r.err.msg?": "+r.err.msg:""}`)+(r.err.line<=code.split("\n").length&&r.err.type!="Unsupported"?`, line ${r.err.line}`:"")}},
+ py:{same:(a,b,k)=>PY.same(a,b,k),has:(c,n)=>new RegExp(`^(?:def|class) ${n}\\b|^${n} *=`,"m").test(c),
+  one:(code,call)=>{const r=PY.run(call?`${code}\nprint("${CUT}")\n${call}`:code,{input:"",echo:false}),last=t=>{const i=t.lastIndexOf(CUT);return norm(call?i<0?"":t.slice(i+CUT.length):t)};return{got:last(r.out),key:last(r.key),err:r.err&&(r.err.type=="Unsupported"?"it uses something this small Python doesn't have":`${r.err.type}${r.err.msg?": "+r.err.msg:""}`)+(r.err.line<=code.split("\n").length&&r.err.type!="Unsupported"?`, line ${r.err.line}`:"")}},
   ed:(el,o)=>PY.mount(el,{...o,label:"Your program",resetLabel:"Undo my changes to this step"})},
  sql:{same:(a,b)=>a===b,has:(c,n)=>c.includes(n),
   one:(code,call)=>{const d=SQL.open(),r=d.run(code);if(r.err)return{got:"",err:`line ${r.err.line}: ${r.err.msg}`};const q=call?d.run(call):r,x=q.results.filter(x=>!x.note).at(-1);return{got:q.err?"refused":x?SQL.text(x):"",none:!call&&!x,tip:r.results.concat(q.results).find(x=>x.tip)?.tip}},
@@ -19,17 +20,17 @@ const LANG={
 /* the whole program as it stands after step i, built from the answers */
 const answer=(P,i)=>{const m=new Map(P.start||[]);for(const s of P.steps.slice(0,i+1))for(const [n,c] of s.a)m.set(n,c);return[...m.values()].join(P.lang=="sql"?"\n\n":"\n\n\n")+"\n"};
 /* does step j still pass, in a program that has reached step top? A later step may replace an earlier one's tests (drops). */
-const holds=(P,j,top,code)=>{const L=LANG[P.lang||"py"];return P.steps.slice(j+1,top+1).some(s=>s.drops?.includes(j))||P.steps[j].k.every(([c,w])=>{if(!c)return true;const r=L.one(code,c);return!r.err&&L.same(r.got,w)})};
+const holds=(P,j,top,code)=>{const L=LANG[P.lang||"py"];return P.steps.slice(j+1,top+1).some(s=>s.drops?.includes(j))||P.steps[j].k.every(([c,w])=>{if(!c)return true;const r=L.one(code,c);return!r.err&&L.same(r.got,w,r.key)})};
 const check=(P,i,code)=>{const L=LANG[P.lang||"py"],rows=[];let ok=true;
- for(const [call,want] of P.steps[i].k){const r=L.one(code,call),good=!r.err&&!r.none&&L.same(r.got,want);ok=ok&&good;rows.push({call,want,good,...r})}
+ for(const [call,want] of P.steps[i].k){const r=L.one(code,call),good=!r.err&&!r.none&&L.same(r.got,want,r.key);ok=ok&&good;rows.push({call,want,good,...r})}
  const old=[];if(ok)for(let j=0;j<i;j++)if(!holds(P,j,i,code))old.push(j+1);
  return{ok:ok&&!old.length,rows,old}};
-function build(el,P){const L=LANG[P.lang||"py"],all=()=>SAVE.read("cs-proj"),me=()=>{const x=all()[P.key];if(!x||typeof x.code!="string"||!Array.isArray(x.done))return{code:"",done:[],now:[],at:0};if((x.v||1)!=(P.v||1))return{code:x.code,done:[],now:[],at:0};return{...x,now:Array.isArray(x.now)?x.now:[]}};
- const keep=x=>{const a=all();a[P.key]={...me(),...x,v:P.v||1};SAVE.write("cs-proj",a)};
+function build(el,P){const L=LANG[P.lang||"py"],all=()=>SAVE.read("cs-proj"),me=()=>{const x=all()[P.key];if(!x||typeof x.code!="string"||!Array.isArray(x.done))return{code:"",done:[],now:[],at:0};if((x.v||1)!=(P.v||1))return{code:x.code,done:[],now:[],at:0};return{...x,now:Array.isArray(x.now)&&(x.r||1)==(P.r||1)?x.now:[]}};
+ const keep=x=>{const a=all();a[P.key]={...me(),...x,v:P.v||1,r:P.r||1};SAVE.write("cs-proj",a)};
  const startOf=i=>{let c=me().code;if(!c.trim())c=(P.start||[]).map(x=>x[1]).join("\n\n\n");for(const [n,x] of P.steps[i].add||[])if(!L.has(c,n))c=c.replace(/\s*$/,"")+(c.trim()?P.lang=="sql"?"\n\n":"\n\n\n":"")+x+"\n";return c};
  let cur=0,ed=null,hint=0,sure=false;
  el.innerHTML=`<p class="muted prN" role="status"></p><div class="ex prB"></div><div class="panel prP"></div>`;const B=el.querySelector(".prB"),N=el.querySelector(".prN"),A=el.querySelector(".prP");
- const count=()=>{const {done:d,now}=me(),stale=d.filter(i=>!now.includes(i));N.textContent=`${now.length} of ${P.steps.length} steps done. `+(stale.length?`Step${stale.length>1?"s":""} ${stale.map(i=>i+1).join(", ")} worked before, but ${stale.length>1?"haven't":"hasn't"} passed since your program changed. "Check this step" tests all of them again.`:"Your program is saved on this device.");[...B.children].forEach((b,i)=>{b.classList.toggle("on",i==cur);b.classList.toggle("done",now.includes(i));b.classList.toggle("again",stale.includes(i));b.setAttribute("aria-pressed",i==cur)})};
+ const count=()=>{const {done:d,now}=me(),stale=d.filter(i=>!now.includes(i));N.textContent=`${now.length} of ${P.steps.length} steps done. `+(stale.length?`Step${stale.length>1?"s":""} ${stale.map(i=>i+1).join(", ")} worked before, but ${stale.length>1?"haven't":"hasn't"} passed since the program or its checks changed. "Check this step" tests all of them again.`:"Your program is saved on this device.");[...B.children].forEach((b,i)=>{b.classList.toggle("on",i==cur);b.classList.toggle("done",now.includes(i));b.classList.toggle("again",stale.includes(i));b.setAttribute("aria-pressed",i==cur)})};
  function open(i){cur=i;hint=0;sure=false;const s=P.steps[i],code=startOf(i);keep({code,at:i});
   A.innerHTML=`<h3>Step ${i+1}. ${s.n}</h3><div class="task">${s.t}</div><div class="edt"></div><div class="row" style="margin-top:14px"><button type="button" class="primary" data-p="check">Check this step</button><button type="button" data-p="hint">Give me a hint</button><button type="button" data-p="ans">Show an answer</button></div><div class="chk" aria-live="polite"></div><div class="hin" aria-live="polite"></div><div class="ans"></div><p style="margin:18px 0 0"><button type="button" data-p="reset">Start the whole project again</button></p>`;
   ed=L.ed(A.querySelector(".edt"),{code,rows:Math.min(26,Math.max(10,code.split("\n").length+2)),quiet:true,onEdit:c=>{const m=me();if(c!=m.code){keep({code:c,now:[]});if(m.now.length)count()}}});count()}

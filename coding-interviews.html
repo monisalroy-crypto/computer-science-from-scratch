@@ -25,7 +25,7 @@
 <div class="tag" id="lessonTag">Computer science from scratch</div>
 <h1>Coding interviews</h1>
 <p>Many companies ask you to solve a small programming problem while someone watches. It feels like cooking in a stranger's kitchen. They don't only taste the dish. They also want to see how you work.</p>
-<p>The same few ideas come back again and again. Here you'll learn them, and practice on the page. If you know Programming basics and Data structures, you can follow everything.</p>
+<p>The same few ideas come back again and again. Here you'll learn them, and practice on the page. It helps to know <a href="08-programming.html">functions</a>, <a href="09-data-structures.html">lists, dictionaries and stacks</a>, <a href="07-algorithms.html">Big O</a>, and for the later questions <a href="data-structures-2.html">trees and heaps</a> and <a href="problem-patterns.html">patterns for problems</a>.</p>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What they look for</a><a href="#fair">Is it a fair test?</a><a href="#way">A way through</a><a href="#warm">FizzBuzz</a><a href="#plan">How to prepare</a><a href="#book">The guest book</a><a href="#window">The moving window</a><a href="#bench">Twelve classics</a><a href="#which">What do you hear?</a><a href="#big">The bigger board</a><a href="#deeper">What experts add</a><a href="#quiz-sec">Quiz</a></div></nav>
 <main id="main" tabindex="-1">
@@ -57,9 +57,9 @@
 <h2>Is it a fair test?</h2>
 <p>Only partly, and it helps to know that before you take a "no" too hard.</p>
 <ul>
-<li><b>Being watched makes it harder.</b> In a small study from 2020, 48 computer science students solved a problem on a whiteboard. Half were watched and had to talk. The other half worked alone in a room. The watched group did only half as well. The researchers say that the group was too small for firm conclusions.</li>
+<li><b>Being watched makes it harder.</b> In a small study from 2020, 48 computer science students solved a problem on a whiteboard. One group was watched and had to talk. The other group worked alone in a room. The watched group did less than half as well. The researchers say that the group was too small for firm conclusions.</li>
 <li><b>Good people get turned down.</b> In 2015 Max Howell, who wrote Homebrew, a tool that many programmers use, posted that Google had said no after a question about turning a binary tree around. The post started a long argument about these interviews.</li>
-<li><b>No method is close to perfect.</b> A large review from 2022 compared ways to choose people. Structured interviews came out best on average, with a score of 0.42, though the results varied a lot from study to study. Here 0 means that the result says nothing about how well someone will do the job, and 1 would be a perfect prediction. Work samples scored 0.33.</li>
+<li><b>No method is close to perfect.</b> A large review from 2022 compared ways to choose people. Structured interviews came out best on average, with a score of 0.42, though the results varied a lot from study to study. Here 0 means that the result says nothing about how well someone will do the job, and 1 would be a perfect prediction. The score is a <b>correlation</b>, not a percentage: 0.42 doesn't mean that 42% of the choices are right. Work samples scored 0.33.</li>
 </ul>
 <div class="note">So a "no" says something about one hour, not about you. You can also ask beforehand what the interview will be like, and whether you may use your own computer. If you have a disability, you can ask for changes that make it fair, such as more time.</div>
 </div></section>
@@ -499,24 +499,25 @@ s:`def islands(grid):
     return count
 `,t:[['islands(["##..", "#..#", "...#"])',"2"],['islands(["#.", ".#"])',"2"],['islands(["###", "#.#", "###"])',"1"],['islands(["..."])',"0"],["islands([])","0"]],
 w:"Each square is handled a few times at most, so it's O(rows × columns). The paint bucket in a drawing program does the same thing."},
-{n:"Top k",q:"Numbers come past one at a time. Give the <b>k largest</b>, largest first. Keep no more than k of them at any moment.",
+{n:"Top k",q:"Numbers come past one at a time. Give the <b>k largest</b>, largest first. Store no more than k of them, plus the one that has just arrived.",
 c:`import heapq
 
 def top(numbers, k):
     # your code here
     return []
-`,h:["Of the k you keep, which one goes first when a larger one arrives? The smallest.","A heap keeps the smallest on top: heapq.heappush(heap, n) and heapq.heappop(heap).","Push each number. If the heap has more than k, pop once."],
+`,h:["Of the k you keep, which one goes first when a larger one arrives? The smallest.","A heap keeps the smallest on top: heapq.heappush(heap, n) and heapq.heappop(heap).","While you have fewer than k, push. After that, swap out the smallest with heapq.heapreplace(heap, n), but only if n is larger than it."],
 s:`import heapq
 
 def top(numbers, k):
     heap = []
     for n in numbers:
-        heapq.heappush(heap, n)
-        if len(heap) > k:
-            heapq.heappop(heap)
+        if len(heap) < k:
+            heapq.heappush(heap, n)
+        elif heap and n > heap[0]:
+            heapq.heapreplace(heap, n)
     return sorted(heap, reverse=True)
-`,t:[["top([5, 1, 9, 3, 7], 2)","[9, 7]"],["top([4, 4, 1], 2)","[4, 4]"],["top([2], 3)","[2]"],["top([], 3)","[]"]],
-w:"O(n log k). This version holds k + 1 numbers for a moment. The tests can't see how many you keep, so sorting the whole list passes too. An interviewer would notice."},
+`,t:[["top([5, 1, 9, 3, 7], 2)","[9, 7]"],["top([4, 4, 1], 2)","[4, 4]"],["top([2], 3)","[2]"],["top([], 3)","[]"],["top([3, 1], 0)","[]"]],
+w:"O(n log k) steps, and room for k numbers. \"heap and\" is there for k = 0. The tests look only at the answer. They can't see how many numbers you store, so sorting the whole list passes too. It's correct, but it doesn't do what was asked, and an interviewer would notice."},
 {n:"Mirror a tree",q:"Swap left and right <b>everywhere</b> in the tree. A tree is <code>None</code>, or a list <code>[left, value, right]</code>. Give back the mirrored tree.",
 c:`def mirror(tree):
     # your code here

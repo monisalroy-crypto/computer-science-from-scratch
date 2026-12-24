@@ -148,13 +148,13 @@
 <h2>Where a chip gets its luck</h2>
 <div class="two">
 <div>
-<p>Keys must be impossible to guess, so chips measure real noise, such as the jitter of a circuit. But noise is often lopsided, like a bent coin. An old trick by John von Neumann makes it fair: look at pairs. 01 counts as 0, 10 counts as 1. Throw away 00 and 11.</p>
+<p>Keys must be impossible to guess, so chips measure real noise, such as the jitter of a circuit. But noise is often lopsided, like a bent coin. An old trick by John von Neumann makes it fair, as long as the bend stays the same: look at pairs. 01 counts as 0, 10 counts as 1. Throw away 00 and 11.</p>
 <div class="ctl"><label>The coin shows 1 in <span id="noV"></span><input type="range" id="noR" min="5" max="95" step="5" value="70"></label></div>
 <div class="row" style="margin-top:10px"><button type="button" class="primary" id="noG">10,000 throws</button></div>
 </div>
 <div class="panel"><p class="mono" id="noO"></p><p class="msg" id="noM" aria-live="polite" style="margin-top:12px"></p></div>
 </div>
-<p style="margin-top:16px"><b>The math:</b> if 1 comes up with chance p, then 01 has the chance (1 − p) × p, and 10 has p × (1 − p). That's the same number, whatever p is. It works only if each throw is independent of the last one. Real chips use stronger methods, but the idea is the same.</p>
+<p style="margin-top:16px"><b>The math:</b> if 1 comes up with chance p, then 01 has the chance (1 − p) × p, and 10 has p × (1 − p). That's the same number, whatever p is. It works only if two things hold: no throw depends on the ones before, and p stays the same for every throw. If p changes, it goes wrong. Say the first bit is 1 with chance 0.2 and the second with chance 0.8. Then 01 has the chance 0.8 × 0.8 = 0.64, and 10 only 0.2 × 0.2 = 0.04. Real chips use stronger methods, but the idea is the same.</p>
 <h3 style="margin-top:26px">Compare without giving anything away, in Python</h3>
 <p>The first function stops at the first wrong digit. The second one goes through all the digits, whatever they are. XOR (<code>^</code>) is 0 only for equal numbers, and <code>|</code> remembers any difference.</p>
 <p>Both check the length first. That matters, because <code>zip</code> stops at the end of the shorter list. Without the check, <code>[4, 8, 2]</code> would open the lock, and so would an empty list.</p>
@@ -200,7 +200,7 @@ quiz:[
 ["Four digits are found one at a time by their timing. How many tries at most?",["40","4","10,000","5,040"],0,"Ten for each digit, instead of 10 × 10 × 10 × 10."],
 ["Memory tags have 4 bits and are picked at random. How often does a stray access have the right tag by chance?",["Never","1 time in 4","1 time in 16","Half of the time"],2,"There are 2 × 2 × 2 × 2 = 16 tags."],
 ["When you check a faraway computer, why do you send a fresh random number along?",["To make the message longer","To test the speed","To choose a computer","So that nobody can send you an old report again"],3,"The signed report must contain your number, so it has to be new."],
-["A bent coin shows heads 70% of the time. In von Neumann's trick, why are heads-tails and tails-heads equally likely?",["They aren't","Because 0.7 × 0.3 is the same as 0.3 × 0.7","Because coins have no memory of shape","Because half are thrown away"],1,"The order doesn't change the product."]
+["A bent coin shows heads 70% of the time. In von Neumann's trick, why are heads-tails and tails-heads equally likely? The coin never changes, and no throw affects the next.",["They aren't","Because 0.7 × 0.3 is the same as 0.3 × 0.7","Because coins have no memory of shape","Because half are thrown away"],1,"The order doesn't change the product."]
 ]};
 </script>
 <script src="assets/site.js"></script>

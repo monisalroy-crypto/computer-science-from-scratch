@@ -295,12 +295,12 @@ add("matrices","reach","How far can two arrows take you?",R=>{const k=R.pick([-2
   f:{q:"Which points can you reach?",o,a:0,why}}});
 
 /* ---------- reading what people type ---------- */
-/* a number, with an optional minus, thousands commas, a fraction such as 3/4, or a percent sign. null if it isn't one */
-function read(t){t=String(t).trim().replace(/[−–]/g,"-").replace(/^\$\s*/,"").replace(/\s+/g,"");const pc=t.endsWith("%");if(pc)t=t.slice(0,-1);
+/* a number, with an optional minus (spaces around it, around / and before % are fine, but none between digits), thousands commas, a fraction such as 3/4, or a percent sign. null if it isn't one */
+function read(t){t=String(t).trim().replace(/[−–]/g,"-").replace(/^\$\s*/,"").replace(/^-\s+/,"-").replace(/\s*\/\s*/g,"/").replace(/\s+%$/,"%");const pc=t.endsWith("%");if(pc)t=t.slice(0,-1);
  const N="-?(?:\\d{1,3}(?:,\\d{3})+|\\d+)?(?:\\.\\d+)?",m=new RegExp(`^(${N})(?:/(${N}))?$`).exec(t);if(!m||!/\d/.test(m[1])||m[2]!==undefined&&!/\d/.test(m[2]))return null;
  const g=x=>parseFloat(x.replace(/,/g,"")),v=m[2]===undefined?g(m[1]):g(m[1])/g(m[2]);return Number.isFinite(v)?{v,pc}:null}
 /* "ok", "no", or a sentence that says what to fix */
-function judge(st,vals){const A=st.f?st.a:[st.a];let ok=true;for(let i=0;i<A.length;i++){const where=st.f?` in "${st.f[i]}"`:"";if(!String(vals[i]??"").trim())return st.f?`Something is missing${where}.`:"Type a number first.";const r=read(vals[i]);if(!r)return `That isn't a number I can read${where}. Type something like 12, −3, 0.25 or 1/4.`;
+function judge(st,vals){const A=st.f?st.a:[st.a];let ok=true;for(let i=0;i<A.length;i++){const where=st.f?` in "${st.f[i]}"`:"";if(!String(vals[i]??"").trim())return st.f?`Something is missing${where}.`:"Type a number first.";const r=read(vals[i]);if(!r)return /\d\s+[\d.,]/.test(String(vals[i]))?`There's a space between the digits${where}. Did you mean one number? Write 1 1/2 as 1.5.`:`That isn't a number I can read${where}. Type something like 12, −3, 0.25 or 1/4.`;
   let v=r.v;if(r.pc&&!st.pc){if(!st.p)return `This isn't a percentage${where}. Leave out the % sign.`;v/=100}
   const tol=(st.tol??.0005)+1e-9;if(st.p&&!r.pc&&v>1&&Math.abs(v/100-A[i])<=tol)return `A chance is never more than 1. Did you mean ${num(v)}%? Then type the % sign too.`;
   if(st.pc&&!r.pc&&v<1&&Math.abs(v*100-A[i])<=tol&&Math.abs(v-A[i])>tol)return `The question asks for percent. Your number would be ${num(v*100)}%.`;
@@ -317,25 +317,26 @@ const byId=id=>SKILLS.find(s=>s.id==id),fresh=()=>1+Math.floor(Math.random()*2e9
 function worked(box,sk,seed){const p=sk.gen(rng(seed));box.innerHTML=`<div class="mp">${p.t}${figOf(p,p.s.length)}</div><ol class="ws">${p.s.map(s=>`<li>${s.q}<div class="wa"><b>${show(s)}</b><span>${s.why}</span></div></li>`).join("")}</ol>`}
 
 /* ---------- one step at a time ---------- */
-function drill(box,sk,seed){let p,i,order,tries;const id="d-"+sk.id;
+/* "On your own" means: no hint, no answer shown, and no second pick. Everything else counts as solved with help. */
+function drill(box,sk,seed){let p,i,order,tries,help;const id="d-"+sk.id;
  box.innerHTML=`<div class="mp"></div><ol class="ws"></ol><form novalidate><p class="mq" id="${id}-q" tabindex="-1"></p><div class="ma"></div><div class="row mb"></div></form><div class="mm" role="status"></div>`;
  const [mp,ol,form]=box.children,q=form.children[0],ma=form.children[1],mb=form.children[2],mm=box.children[3];
- const start=s=>{p=sk.gen(rng(s));i=0;order=null;ol.innerHTML="";mm.innerHTML="";step()};
+ const start=s=>{p=sk.gen(rng(s));i=0;help=false;order=null;ol.innerHTML="";mm.innerHTML="";step()};
  function step(f){tries=0;mp.innerHTML=p.t+figOf(p,i);const st=p.s[i];
-  if(!st){const n=(saved()[sk.id]|0)+1;save({[sk.id]:n});q.innerHTML=`<b>Solved.</b> ${n==1?"Do one more, to see whether it sticks.":n<4?`That's ${n} of this kind.`:`That's ${n} of this kind. You're ready for the test.`}`;ma.innerHTML="";mb.innerHTML=`<button type="button" class="primary" data-a="new">${sk.id=="build"?"Another proof":"Again, with new numbers"}</button>`;if(f)mb.firstChild.focus({preventScroll:true});return}
+  if(!st){const k=(help?"help-":"own-")+sk.id,o={...saved(),[k]:(saved()[k]|0)+1},own=o["own-"+sk.id]|0,hl=o["help-"+sk.id]|0;save({[k]:o[k]});q.innerHTML=`<b>${help?"Finished with help.":"Solved on your own."}</b> ${help?"That's a good way to learn. Now try one without hints.":own<3?"Do one more, to see whether it sticks.":"You're ready for the test."} <span class="muted">So far: ${own} on your own, ${hl} with help.</span>`;ma.innerHTML="";mb.innerHTML=`<button type="button" class="primary" data-a="new">${sk.id=="build"?"Another proof":"Again, with new numbers"}</button>`;if(f)mb.firstChild.focus({preventScroll:true});return}
   q.innerHTML=`<span class="stepno">Step ${i+1} of ${p.s.length}</span>${st.q}`;
   if(st.o){order=rng(p.seed||(p.seed=fresh())).sh(st.o.map((_,k)=>k));if(st.o.length==2&&/^(Yes|True)$/.test(st.o[0]))order=[0,1];ma.innerHTML=`<div class="mo" role="group" aria-labelledby="${id}-q">${order.map(k=>`<button type="button" data-o="${k}">${optT(st.o[k])}</button>`).join("")}</div>`}
   else ma.innerHTML=inputs(st,id,id+"-q");
   mb.innerHTML=(st.o?"":'<button type="submit" class="primary">Check</button>')+'<button type="button" data-a="hint">Hint</button><button type="button" data-a="show">Show me</button>';
   if(f)(ma.querySelector("input")||q).focus({preventScroll:true})}
  const next=(st,how)=>{ol.insertAdjacentHTML("beforeend",`<li>${st.q}<div class="wa"><b>${show(st)}</b><span>${st.why}</span></div></li>`);mm.innerHTML=how+" "+st.why;i++;step(1)};
- const wrong=t=>{tries++;mm.innerHTML=`<span class="no">Not quite.</span> ${t}`};
+ const wrong=t=>{tries++;if(p.s[i].o||tries>1)help=true;mm.innerHTML=`<span class="no">Not quite.</span> ${t}`};
  form.addEventListener("submit",e=>{e.preventDefault();const st=p.s[i];if(!st||st.o)return;const I=[...ma.querySelectorAll("input")],r=judge(st,I.map(x=>x.value));
   I.forEach(x=>x.setAttribute("aria-invalid",r=="ok"?"false":"true"));if(r=="ok")next(st,'<span class="ok">Right.</span>');else{if(r=="no")wrong(tries?st.hint:"Try again, or ask for a hint.");else mm.textContent=r;(I.find(x=>!read(x.value))||I[0]).focus({preventScroll:true})}});
  box.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const st=p.s[i];
   if(b.dataset.a=="new"){start(fresh());(ma.querySelector("input")||q).focus({preventScroll:true});box.scrollIntoView({block:"nearest"})}
-  else if(b.dataset.a=="hint")mm.innerHTML="<b>Hint:</b> "+st.hint;
-  else if(b.dataset.a=="show")next(st,`<b>The answer is ${show(st)}.</b>`);
+  else if(b.dataset.a=="hint"){help=true;mm.innerHTML="<b>Hint:</b> "+st.hint}
+  else if(b.dataset.a=="show"){help=true;next(st,`<b>The answer is ${show(st)}.</b>`)}
   else if(b.dataset.o){const k=+b.dataset.o;if(k==st.a)next(st,'<span class="ok">Right.</span>');else wrong(Array.isArray(st.o[k])?st.o[k][1]:st.hint)}});
  start(seed)}
 
