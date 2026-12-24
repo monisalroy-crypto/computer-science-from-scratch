@@ -115,6 +115,9 @@
 <p>You're in a maze with a group of friends. At every fork, you split up. If just one of you finds the exit, the group has made it. A machine can work like that too. It's called a <b>nondeterministic finite automaton</b>, or NFA. The kind with exactly one way for each letter is a DFA.</p>
 <p>Take the rule "the text ends in <b>ab</b>". At each a, the NFA splits. One copy bets that this is the last a. The other goes on waiting. If a copy lost its bet, it simply disappears.</p>
 <p>Is the NFA more powerful? Surprisingly, no. You can always build a DFA that does the same: its states stand for "which copies are alive now". But the DFA can need many more states: up to 2<sup>n</sup> instead of n. That's why people like to write rules as an NFA, and programs often translate them.</p>
+<h3 id="pump" style="margin-top:28px">The middle part can be repeated</h3>
+<p>A machine with 5 states reads 6 letters. So it was in one state twice. What it read in between is a loop. You can leave the loop out or run through it ten times, and the machine doesn't notice.</p>
+<p>That's the <b>pumping lemma</b>: in every long enough word, a middle part can be repeated, and the word is still accepted. Now take "as many a's as b's, first all the a's". Repeat a piece from the a's, and there are too many. So no machine with a fixed number of states can check this.</p>
 </div></section>
 
 <section class="band pale" id="gram"><div class="in">

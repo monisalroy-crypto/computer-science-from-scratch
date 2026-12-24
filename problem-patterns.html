@@ -96,6 +96,9 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>You're planning a round trip through 10 cities. The best trip so far is 900 kilometers. A new attempt has already used 850 after four cities, and the cities that are left need at least 100 more, even if everything goes perfectly. So it can't get below 950. Drop it, together with everything that would have come after.</p>
 <p>That's <b>branch and bound</b>. "Branch": split into cases. "Bound": work out quickly the best that a case could still reach. The better this guess, the more you can skip. It must never be too pessimistic, or you might throw away the best trip.</p>
 <p><b>Where it's used:</b> in route planning, in duty rosters, and in the programs that companies use to plan production.</p>
+<h3 id="csp" style="margin-top:28px">Fill in, following the rules</h3>
+<p>A sudoku, a school timetable and a seating plan have the same shape: there are <b>things to fill in</b>, <b>allowed values</b> for each, and <b>rules</b> between them. This is a <b>constraint satisfaction</b> problem.</p>
+<p>The trick beyond trying and taking back: after each choice, <b>cross out</b> what's no longer possible elsewhere. If a box has nothing left, turn back at once, not ten steps later. And always fill the box with the fewest possibilities next. There, a mistake shows soonest.</p>
 </div></section>
 
 <section class="band pale" id="table"><div class="in">
@@ -110,6 +113,23 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><div class="gd" id="dpD" style="grid-template-columns:repeat(5,minmax(0,1fr));max-width:300px;margin:0 auto"></div></div>
 </div>
 <p style="margin-top:16px">In the table, each square holds the <b>best total for reaching it</b>. You need only the square above and the one on the left, and both are already known. That's <a class="term" href="#words" data-g="dp">dynamic programming</a>: solve each small question once, and write the answer down. Here there are 70 possible walks, but only 25 squares. With a 20 by 20 board, it's 35 thousand million walks against 400 squares.</p>
+<h3 id="lcs" style="margin-top:28px">What do two texts share?</h3>
+<p>You changed a file. Which lines are new, and which stayed? For that, find the <b>longest common subsequence</b>: the longest row of signs that appears in both in the same order, with gaps allowed. A table answers it, from small beginnings to the whole:</p>
+<pre>def lcs(a, b):
+    row = [""] * (len(b) + 1)
+    for x in a:
+        new = [""]
+        for i, y in enumerate(b):
+            w = row[i] + x
+            if x != y:
+                w = row[i+1]
+                o = new[i]
+                w = max(w, o, key=len)
+            new.append(w)
+        row = new
+    return row[-1]
+print(lcs("planet", "plate"))</pre>
+<p>It prints <code>plae</code>. (<code>plat</code> is just as long.) Each field asks: is the sign the same? Then add it to the best answer without it. If not, take the better of the two neighbors. Git shows you changes in a similar way, and biologists compare genes like that.</p>
 </div></section>
 
 <section class="band" id="right"><div class="in">

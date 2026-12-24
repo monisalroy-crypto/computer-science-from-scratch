@@ -89,6 +89,10 @@
 <div class="panel"><table class="stack" style="margin:0"><thead><tr><th>In the wedding</th><th>In the exams</th><th>In the graph</th></tr></thead><tbody id="rdT"></tbody></table></div>
 </div>
 <p style="margin-top:16px">The hardest problems in NP are called <a class="term" href="#words" data-g="npc">NP-complete</a>. <b>Every</b> problem in NP can be rewritten as any one of them. So a fast method for just one would be a fast method for them all. People have looked for more than 50 years.</p>
+<h3 id="first" style="margin-top:28px">The first hard problem</h3>
+<p>How do you show that a problem is among the hardest in NP? You turn a known one into it. But where did the first come from? In 1971, Stephen Cook proved it for this question, and Leonid Levin found much the same independently: <b>can this formula be made true?</b> For example: (a or b) and (not a or c).</p>
+<p>The idea: any program that checks an answer runs on a machine, step by step. You can write down each step as part of one huge formula. If the formula can be made true, there's an answer. So whoever solves formulas quickly solves everything in NP quickly. The problem is called <b>SAT</b>.</p>
+<p>Today, SAT programs solve many huge formulas from practice, although nobody knows a method that's always fast.</p>
 </div></section>
 
 <section class="band pale" id="cope"><div class="in">
@@ -128,6 +132,15 @@ worst = max(
 print(worst)</pre>
 <p>It prints 1.9. Whatever happens, you never pay more than 1.9 times what a person who knows the future would pay.</p>
 <p>Computers meet this all the time. Should a waiting task keep checking the lock, or go to sleep? Which page should make room in memory? Methods that must decide before they know everything are called <b>online algorithms</b>.</p>
+<h3 id="promise" style="margin-top:28px">Good, with a guarantee</h3>
+<p>"Pretty good" is nice. "Never more than twice as bad as the best" is better. Some quick methods come with such a promise. They're called <b>approximation algorithms</b>.</p>
+<p>Example: put guards on corners so that every hallway is watched, with as few guards as possible. Take any hallway without a guard, and put one at <b>both</b> ends. Repeat. Why is that never more than twice the best? The best solution, too, needs at least one guard for each of these hallways, and they don't share a corner.</p>
+<p>Other methods begin with some solution and <b>improve</b> it until nothing helps any more:</p>
+<ul>
+<li><b>Largest flow:</b> send as much water as possible through the pipes. Find a path with room left, send more along it, and stop when there's none.</li>
+<li><b>Simplex:</b> for the best mix under limits, such as costs and amounts, walk along the edges from corner to corner, always to a better one.</li>
+</ul>
+<p>For these two, the end is even the true best.</p>
 </div></section>
 
 <section class="band" id="luck"><div class="in">
@@ -143,6 +156,27 @@ print(worst)</pre>
 <div class="panel"><p class="msg" id="prM" aria-live="polite" style="margin:0"></p></div>
 </div>
 <p style="margin-top:16px">This is the Miller-Rabin test, and it's one of the ways that real security software finds the giant primes it needs. A method that uses luck is called a <a class="term" href="#words" data-g="prob">probabilistic algorithm</a>. After 20 witnesses, the chance of being fooled is less than one in a trillion.</p>
+<h3 id="dice" style="margin-top:28px">Throw dice to be faster</h3>
+<p>Which value is in the middle of a million numbers? You could sort them all. But that's too much work. Pick one at random and split the rest into smaller and larger. Then you know which side the middle is on, and you can forget the other side:</p>
+<pre>import random
+def kth(a, k):
+    p = random.choice(a)
+    low = [x for x in a if x &lt; p]
+    same = a.count(p)
+    if k &lt; len(low):
+        return kth(low, k)
+    if k &lt; len(low) + same:
+        return p
+    high = [x for x in a if x &gt; p]
+    return kth(high,
+               k-len(low)-same)
+print(kth([9, 1, 7, 3, 5], 2))</pre>
+<p>It always prints <code>5</code>. This is <b>quickselect</b>. On average, the work grows only as fast as the list. There are two kinds of random methods:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Kind</th><th>What's certain</th><th>What's left to chance</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Kind">Las Vegas</td><td data-label="What&#x27;s certain">The answer is right</td><td data-label="What&#x27;s left to chance">How long it takes</td><td data-label="Example">Quickselect</td></tr>
+<tr><td data-label="Kind">Monte Carlo</td><td data-label="What&#x27;s certain">It takes a fixed time</td><td data-label="What&#x27;s left to chance">The answer may be wrong, very rarely</td><td data-label="Example">Testing whether a huge number is prime</td></tr>
+</tbody></table>
+<p>Why chance at all? Because then no unlucky order can always slow you down, not even one that somebody has built on purpose.</p>
 </div></section>
 
 <section class="band pale" id="what"><div class="in">
@@ -153,6 +187,16 @@ print(worst)</pre>
 <div class="card"><h3>Beyond NP</h3><p>Some problems are harder still. "Can white always win from here?" on a huge chessboard is one: it has been proved that no fast method exists. And some have no method at all, as the Machines and languages lesson shows.</p></div>
 </div>
 <div class="note" style="margin-top:20px"><b>Why it's worth knowing at work:</b> if somebody asks for the perfect schedule for 200 staff, you can say, "The perfect one may take forever to find, but I can give you a very good one in a minute." That's often the right answer.</div>
+<h3 id="space" style="margin-top:28px">Memory can be scarce, too</h3>
+<p>So far, we've counted steps. You can count memory instead. One big difference: you can use memory again, but not time.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Class</th><th>What it means</th></tr></thead><tbody>
+<tr><td data-label="Class">L</td><td data-label="What it means">Hardly any memory, only a few counters</td></tr>
+<tr><td data-label="Class">P</td><td data-label="What it means">A sensible number of steps</td></tr>
+<tr><td data-label="Class">NP</td><td data-label="What it means">An answer can be checked in a sensible number of steps</td></tr>
+<tr><td data-label="Class">PSPACE</td><td data-label="What it means">A sensible amount of memory, and as much time as you like</td></tr>
+<tr><td data-label="Class">EXPTIME</td><td data-label="What it means">The number of steps may double with each additional item</td></tr>
+</tbody></table>
+<p>Each one contains those above it. P must be smaller than EXPTIME. That's been proved. But whether each step in between is a real one is still open. A typical PSPACE problem is a game of limited length: "Is there a move for me, so that for every move of yours, there's a move for me...?" You can go through all of it with little memory, but it takes very long. And <b>Savitch's theorem</b> says that lucky guessing hardly helps with memory: whatever a guessing machine can do, an ordinary one can do with at most the square of the memory.</p>
 </div></section>
 
 

@@ -91,6 +91,14 @@
 <tr><td data-label="Way">By need</td><td data-label="What the function gets">The same, but worked out once at most, and then remembered</td><td data-label="Where">Haskell</td></tr>
 </tbody></table>
 <p>What Python does is <a href="program-memory.html#passing">somewhere in between</a>.</p>
+<h3 id="same" style="margin-top:28px">When are two types the same?</h3>
+<p>One type is called Meters and holds a number. Another is called Dollars and holds a number, too. Are they the same?</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Rule</th><th>Answer</th><th>Languages</th></tr></thead><tbody>
+<tr><td data-label="Rule"><b>By name</b></td><td data-label="Answer">No, the names are different</td><td data-label="Languages">Java, Rust</td></tr>
+<tr><td data-label="Rule"><b>By shape</b></td><td data-label="Answer">Yes, both look the same inside</td><td data-label="Languages">TypeScript, Go for interfaces</td></tr>
+</tbody></table>
+<p>The first catches mix-ups. The second is more flexible.</p>
+<p>And when can you <b>trust</b> a type system? It's called <b>sound</b> if two things can be proved. <b>Progress:</b> a checked program is either finished or can take another step, so it's never stuck. <b>Preservation:</b> after each step, the types are still right. Together, that means a checked program never gets into a state where, say, a text is multiplied. Only the errors that the language allows for, such as dividing by zero, can still happen.</p>
 </div></section>
 
 <section class="band pale" id="mean"><div class="in">
@@ -171,6 +179,8 @@ for i in range(1, 4):
 print(b)
 print(a)</pre>
 <p>It prints <code>[2, 4, 6, 8]</code> and <code>[1, 3, 6, 10]</code>. In the first loop, each round is on its own, so four cores can do it. In the second, each round needs the one before. Finding out which case it is, is called <b>dependence analysis</b>. The same look at "who touches what, and when?" also finds <a href="threads-and-locks.html#detect">races between threads</a>.</p>
+<h3 id="unroll" style="margin-top:28px">Four rounds in one</h3>
+<p>In a loop that adds up a million numbers, the processor asks after each one: "Done yet?" With <b>loop unrolling</b>, the compiler writes four additions into one round. That's a quarter of the questions. And if the four don't depend on each other, the chip can do them side by side. The price: the program gets longer, and a few leftover rounds need extra care.</p>
 </div></section>
 
 <section class="band pale" id="page"><div class="in">

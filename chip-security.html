@@ -100,6 +100,9 @@
 <div class="panel"><p style="margin:0 0 8px"><b id="tiH"></b></p><div id="tiB"></div></div>
 </div>
 <p style="margin-top:16px">That's a <a class="term" href="#words" data-g="side">side channel</a>: the secret leaks through something nobody meant as an output. Time is one. Power use, heat, radio waves and even sound are others. Paul Kocher showed in 1996 that time can give away secret keys. The answer is to make the work take the same time whatever the secret is. Good crypto libraries and chips do that.</p>
+<h3 id="faults" style="margin-top:28px">Make the chip stumble</h3>
+<p>Somebody lowers a chip's voltage for a millionth of a second, exactly when it checks the PIN. It miscalculates, and the check is skipped. Or it makes a mistake while signing, and the wrong result gives away the key. These are <b>fault attacks</b>. A laser or a strong magnetic pulse can do it too.</p>
+<p>What chip makers do about it: calculate twice and compare, measure the voltage and stop when it's odd, and never give out a wrong result. Some devices also notice when they're <b>opened</b>. A fine wire net in the case breaks, and the chip deletes its keys at once. Payment terminals have to have such protection.</p>
 </div></section>
 
 <section class="band pale" id="tags"><div class="in">
@@ -142,6 +145,9 @@
 <div class="panel"><ol class="steps" id="atS" style="margin:0;padding-left:1.4em;line-height:1.7"></ol></div>
 </div>
 <p style="margin-top:16px">Some chips go further. They set up a closed room, an <a class="term" href="#words" data-g="tee">enclave</a>. Its memory is scrambled, so that not even the owner of the computer can read it. Phones use such a room for fingerprints, and clouds for private data. It isn't perfect: researchers have broken into several such rooms, some with the timing tricks from above.</p>
+<h3 id="trusted" style="margin-top:28px">Trusted isn't the same as trustworthy</h3>
+<p>In security, "trusted" only means: <b>if this part fails, everything falls</b>. You have to rely on it, whether it deserves it or not. <b>Trustworthy</b> means: there are good reasons to believe that it does what it should, such as tests, proofs and open plans.</p>
+<p>So aim for two things: as few trusted parts as possible, and each of them as trustworthy as possible. A small chip that does only one thing is easier to check than an operating system with millions of lines.</p>
 </div></section>
 
 <section class="band" id="noise"><div class="in">
@@ -162,6 +168,10 @@
 <div class="note" style="margin-top:16px"><p><b>This is a teaching example, not a real lock.</b> The same number of steps doesn't guarantee the same time: Python, the cache and the processor can still make one step slower than another. The length check also answers at once, so it gives away whether the length is right. Real programs should use a function that experts wrote for this job, such as <code>hmac.compare_digest</code> in Python. It compares texts or bytes, not lists of numbers.</p></div>
 <div class="note" style="margin-top:16px"><p><b>Hardware isn't magic.</b> Chips have bugs too, and they're harder to repair than programs. The same lock that keeps thieves out can also keep owners from repairing or changing their own device. And no chip helps if you type your password into a false website.</p></div>
 <p><b>How it links to the rest:</b> signatures are in <a href="cryptography.html">Cryptography</a>. Attacks and defenses are in <a href="attacks.html">Attacks and weak spots</a> and <a href="defending.html">Defending</a>. The cache and the guessing are in <a href="processors.html">Processors</a>.</p>
+<h3 id="puf" style="margin-top:28px">A fingerprint that nobody made</h3>
+<p>No two chips are exactly alike. In one, a tiny wire is a few atoms thicker than in the other. Usually that's a nuisance. But you can also use it: switch on a memory cell, and it falls to 0 or 1. Which one depends on these tiny differences, and for most cells it's the same each time.</p>
+<p>Thousands of such cells together give a pattern that belongs to this one chip. It's called a <b>PUF</b>, a "physically unclonable function". The nice thing: the key isn't stored anywhere. It appears when the chip is switched on, and it's gone when it's switched off. So a thief who opens the switched-off chip finds nothing to read.</p>
+<p>A few cells do tip over, because of heat or age. So extra bits are stored that repair the pattern, without giving away the key.</p>
 </div></section>
 
 

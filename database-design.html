@@ -100,6 +100,9 @@
 </ul>
 <p>Two rules follow. <b>Entity integrity:</b> a primary key may never be empty, because otherwise you couldn't point to that row. <b>Referential integrity:</b> a foreign key must be empty or point to a row that really exists.</p>
 <p>A warning: you can't prove a key by looking at today's rows. Perhaps no two students have the same name now. A key is a rule about every row that will ever come.</p>
+<h3 id="stored" style="margin-top:28px">Programs inside the database</h3>
+<p>A <b>stored procedure</b> is a small program that lives in the database: "book this order". It saves trips back and forth, and everyone follows the same rules. A <b>trigger</b> runs by itself when something happens: "whenever a price changes, note the old one".</p>
+<p>Both have a downside. They're easy to forget, because the app's code shows nothing of them. They're harder to test, and each database has a dialect of its own. So use them sparingly, for example to record changes.</p>
 </div></section>
 
 <section class="band pale" id="plan"><div class="in">

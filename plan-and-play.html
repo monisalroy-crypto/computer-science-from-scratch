@@ -78,6 +78,15 @@
 <tr><td data-label="Kind">Cognitive</td><td data-label="How it decides">Tries to copy how people think: short and long memory, attention, goals</td><td data-label="Example">Programs such as SOAR and ACT-R</td></tr>
 </tbody></table>
 <p>The last kind is called a <b>cognitive architecture</b>. Researchers use it less to build products than to test ideas about the human mind. If the program makes the same mistakes as people, and takes about as long, the idea may be on the right track.</p>
+<h3 id="bdi" style="margin-top:28px">Beliefs, wishes and plans</h3>
+<p>One way to build an agent follows how we talk about people. It's called <b>BDI</b>:</p>
+<ul>
+<li><b>Beliefs:</b> what it thinks is true. "The battery is at 15%." It can be wrong.</li>
+<li><b>Desires:</b> what it would like. "Clean the kitchen." "Don't run empty." They can contradict each other.</li>
+<li><b>Intentions:</b> what it has decided to do now. "Drive to the charger."</li>
+</ul>
+<p>Again and again, it looks around, corrects its beliefs, and checks whether its plan still makes sense. The hard question is how often. If it thinks everything over again at each step, it never gets anywhere. If it never does, it drives to a charger that somebody has moved.</p>
+<p>Several such agents can work together: they tell each other what they believe, share out tasks, or bargain.</p>
 </div></section>
 
 <section class="band" id="worlds"><div class="in">
@@ -137,6 +146,11 @@
 <p>Of the 16 states, 10 are safe. Draw a dot for each safe state and a line for each move, and the story becomes a map. Now any of the search methods on this page can solve it. The shortest way has 7 crossings.</p>
 <p>With small problems, you can draw the whole map first. For chess you can't. There the program builds the map while it walks: it works out the neighbors of a state only when it gets there.</p>
 <p>What you leave out matters as much. The color of the boat isn't in the state, because it changes nothing. A good description is small, and still holds everything that decides what can happen next.</p>
+<h3 id="both" style="margin-top:28px">Search from both ends</h3>
+<p>You're looking for a way from A to B. If you search only from A, the area you've seen grows in all directions. So also start from B at the same time, until the two areas meet. This is <b>bidirectional search</b>.</p>
+<p>Say each place leads to 3 new ones, and B is 10 steps away:</p>
+<pre>print(3**10, 2 * 3**5)</pre>
+<p>It prints <code>59049 486</code>. Two small circles hold far fewer places than one large one. The catch: you must know the goal exactly, and be able to go backward from it.</p>
 </div></section>
 
 <section class="band pale" id="hill"><div class="in">
@@ -152,6 +166,16 @@
 </div>
 <p style="margin-top:16px">A climber stops where every step leads down. That may be only a small hill: a <b>local</b> best. The highest top of all is the <b>global</b> best. From inside the fog, the two look the same. Two cures are common. Start again from many places, as the button does. Or allow a step down now and then, often at first and rarely later.</p>
 <p>The method is quick and needs hardly any memory, because it remembers only where it stands. Training a neural network uses the same idea upside down: step by step down into a valley of mistakes. <a href="calculus.html">Calculus</a> shows how.</p>
+<h3 id="climbers" style="margin-top:28px">Ways off the small hill</h3>
+<p>A climber who only ever goes up gets stuck on the first small hill. These methods help:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Method</th><th>Idea</th></tr></thead><tbody>
+<tr><td data-label="Method"><b>Simulated annealing</b></td><td data-label="Idea">Now and then, take a step down. Often at first, and more and more rarely. The name comes from metal that's cooled slowly</td></tr>
+<tr><td data-label="Method"><b>Tabu search</b></td><td data-label="Idea">Keep a list of recent places. You may not go straight back there</td></tr>
+<tr><td data-label="Method"><b>Beam search</b></td><td data-label="Idea">Follow several paths at once, but keep only the few best at each step. Some language models look for sentences in this way</td></tr>
+<tr><td data-label="Method"><b>Genetic algorithm</b></td><td data-label="Idea">Many answers at once. Mix two good ones, change a little at random, drop the bad ones, and repeat</td></tr>
+<tr><td data-label="Method"><b>Differential evolution</b></td><td data-label="Idea">Like that, for numbers. Take the difference between two answers and add part of it to a third. Keep the new one only if it's better</td></tr>
+</tbody></table>
+<p>None of them promises the best answer. They promise a good one in the time you have.</p>
 </div></section>
 
 <section class="band" id="cost"><div class="in">
@@ -168,6 +192,9 @@
 <tr><td data-label="Method">A*</td><td data-label="Time, at worst">Like uniform-cost. Far less with a good guess</td><td data-label="Memory, at worst">The same</td><td data-label="Sure to find the best way?">Yes, if the guess is never too high</td></tr>
 </tbody></table>
 <p style="margin-top:16px">Here <b>b</b> is the number of choices at each step, <b>d</b> is how many steps away the nearest goal is, and <b>m</b> is the length of the longest way. The table shows how the work grows, not exact counts. It's for searches where no place is reached twice. On a map with few squares, no method can store more than all the squares. With A*, memory usually runs out before time does, because it keeps every place it has found.</p>
+<h3 id="idastar" style="margin-top:28px">A* with little memory</h3>
+<p>A* remembers every place it has seen. On large maps, memory runs out before time does. <b>IDA*</b> remembers only the path it's on. Like A*, it adds the steps so far and the guess for the rest. It sets a limit for this sum, such as 20, and turns back wherever the sum goes over. Nothing found? It raises the limit to the smallest value that went over, and starts again.</p>
+<p>That sounds wasteful, because it repeats the beginning each time. But most places are at the far end, so the repeating often costs little. Puzzles with sliding tiles are solved in this way.</p>
 </div></section>
 
 <section class="band pale" id="game"><div class="in">
@@ -180,6 +207,12 @@
 <div class="panel"><svg id="mmD" viewBox="0 0 360 220" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">This is called <a class="term" href="#words" data-g="minimax">minimax</a>: you pick the largest number, and your opponent leaves you the smallest.</p>
+<h3 id="dice" style="margin-top:28px">When dice are part of the game</h3>
+<p>Against a person, you expect the best answer they have. Dice don't want to hurt you. So for a throw, take the <b>average</b>, weighted by the chances. This is called <b>expectimax</b>.</p>
+<pre>safe = 4
+risky = 1/6 * 30 + 5/6 * 0
+print(safe, round(risky, 1))</pre>
+<p>It prints <code>4 5.0</code>. The risky move wins only one time in six, but on average it's worth more. If you expected the worst throw each time, you'd never choose it.</p>
 </div></section>
 
 <section class="band" id="play"><div class="in">
@@ -217,6 +250,15 @@
 <div class="card"><h3>2016: Go</h3><p>Go has far more possible moves, and nobody could write down a good score. DeepMind's AlphaGo <b>learned</b> to judge positions, and still looked ahead. It beat Lee Sedol 4 to 1.</p></div>
 </div>
 <p style="margin-top:16px">So looking ahead and learning aren't rivals. The strongest programs do both.</p>
+<h3 id="horizon" style="margin-top:28px">What a program can't see</h3>
+<p>A chess program looks, say, 12 moves ahead. If it loses its queen on move 13, it notices nothing. Worse: it may make pointless moves just to push the loss beyond its view. That's the <b>horizon effect</b>. So good programs look further in wild positions, until things are calm.</p>
+<p>Three more helpers:</p>
+<ul>
+<li><b>Opening book:</b> the first moves are looked up, not calculated.</li>
+<li><b>Endgame tables:</b> for few pieces, every position has been worked out backward from the end. For chess, that's complete up to seven pieces.</li>
+<li><b>Trial games:</b> play a move to the end many times, partly at random, and see how often it wins. Good moves are tried more often. This is <b>Monte Carlo tree search</b>, and it helped computers win at Go.</li>
+</ul>
+<p>A game is <b>solved</b> when you know how it ends if both play perfectly. Tic-tac-toe is a draw, and so is checkers, as was shown in 2007. Chess isn't solved.</p>
 </div></section>
 
 <section class="band" id="know"><div class="in">
@@ -249,6 +291,9 @@
 <div class="panel"><svg viewBox="0 0 340 170" role="img" aria-label="Arrows from rain and from sprinkler to wet grass"><g fill="var(--g)" stroke="currentColor" stroke-width="2"><rect x="10" y="10" width="130" height="50" rx="10"/><rect x="200" y="10" width="130" height="50" rx="10"/><rect x="95" y="110" width="150" height="50" rx="10"/></g><path d="M85 60L140 106M130 104L141 107L138 95M255 60L200 106M202 95L199 107L210 104" fill="none" stroke="currentColor" stroke-width="3"/><text x="75" y="41" font-size="16" text-anchor="middle">Rain</text><text x="265" y="41" font-size="16" text-anchor="middle">Sprinkler</text><text x="170" y="141" font-size="16" text-anchor="middle">Wet grass</text></svg><p>Chance that it rained: <b id="bnV"></b></p><div class="bar2" aria-hidden="true"><i id="bnW"></i></div></div>
 </div>
 <p style="margin-top:16px">Boxes with arrows from causes to effects are called a <a class="term" href="#words" data-g="bnet">Bayesian network</a>. Notice what happened: a second explanation makes the first one less necessary. People reason like that too. The sum behind it is Bayes' rule, from Counting and chance. How to decide with such numbers is in <a href="deciding-with-doubt.html">Deciding when you can't be sure</a>.</p>
+<h3 id="hidden" style="margin-top:28px">Linked, and yet not linked</h3>
+<p>On days when many people eat ice cream, many get sunburned. The two are linked. But if you already know that it's a sunny day, the ice cream tells you nothing more about the sunburn. Both come from the sun.</p>
+<p>That's called <b>conditional independence</b>: independent <b>once you know a third thing</b>. It saves an enormous amount of work. A program doesn't have to store how everything depends on everything, only what each thing directly depends on.</p>
 </div></section>
 
 <section class="band" id="chain"><div class="in">
@@ -273,7 +318,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Deep Blue beat Kasparov 3.5 to 2.5, at 200 million positions a second.<span><a href="https://www.ibm.com/history/deep-blue">Deep Blue</a>, IBM.</span></li><li>AlphaGo learned to judge positions, and beat Lee Sedol 4 to 1.<span><a href="https://deepmind.google/research/alphago/">AlphaGo</a>, Google DeepMind.</span></li><li>About 30 moves in a chess position, and the piece values.<span><a href="https://fermatslibrary.com/s/programming-a-computer-for-playing-chess">Programming a Computer for Playing Chess</a>, Claude Shannon, 1950.</span></li><li>Most of Deep Blue&#x27;s scoring was made and tuned by hand.<span><a href="https://www.cefns.nau.edu/~edo/Classes/CS470-570_WWW/Readings/Campbell2002.pdf">Deep Blue</a>, Campbell, Hoane and Hsu, 2002.</span></li><li>Pruning can let a program look about twice as deep.<span><a href="https://ics.uci.edu/~eppstein/180a/970422.html">Lecture notes on alpha-beta search</a>, David Eppstein, UC Irvine.</span></li><li>Search engines use a web of facts for fact boxes.<span><a href="https://support.google.com/knowledgepanel/answer/9787176?hl=en">How Google&#x27;s Knowledge Graph works</a>, Google.</span></li><li>Banks and insurers use rule-based systems.<span><a href="https://www.ibm.com/think/topics/business-rules-management-system">Business rules management systems</a>, IBM.</span></li><li>A search stops when the goal is taken from the list, not when it is first seen.<span><a href="https://inst.eecs.berkeley.edu/~cs188/sp25/assets/lectures/cs188-sp25-lec03.pdf">CS 188, lecture 3: informed search</a>, University of California, Berkeley, 2025.</span></li><li>Time and memory of depth-first, breadth-first and uniform-cost search.<span><a href="https://inst.eecs.berkeley.edu/~cs188/su25/assets/lectures/cs188-su25-lec02.pdf">CS 188, lecture 2: uninformed search</a>, University of California, Berkeley, 2025.</span></li><li>Iterative deepening needs little memory.<span><a href="https://cseweb.ucsd.edu/~elkan/130/itdeep.html">Notes on iterative deepening</a>, Charles Elkan, UC San Diego.</span></li><li>Chess programs use iterative deepening to manage their time.<span><a href="https://www.chessprogramming.org/Iterative_Deepening">Iterative Deepening</a>, Chess Programming Wiki.</span></li><li>AlphaGo against Lee Sedol, 4 to 1.<span><a href="https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol">AlphaGo versus Lee Sedol</a>, Wikipedia.</span></li><li>A program that learned backgammon from its own games.<span><a href="https://en.wikipedia.org/wiki/TD-Gammon">TD-Gammon</a>, Wikipedia.</span></li><li>Two moves with a chance of 1 in 10,000.<span><a href="https://blog.google/technology/ai/what-we-learned-in-seoul-with-alphago/">What we learned in Seoul with AlphaGo</a>, Google, 2016.</span></li></ul>
+<ul><li>Deep Blue beat Kasparov 3.5 to 2.5, at 200 million positions a second.<span><a href="https://www.ibm.com/history/deep-blue">Deep Blue</a>, IBM.</span></li><li>AlphaGo learned to judge positions, and beat Lee Sedol 4 to 1.<span><a href="https://deepmind.google/research/alphago/">AlphaGo</a>, Google DeepMind.</span></li><li>About 30 moves in a chess position, and the piece values.<span><a href="https://fermatslibrary.com/s/programming-a-computer-for-playing-chess">Programming a Computer for Playing Chess</a>, Claude Shannon, 1950.</span></li><li>Most of Deep Blue&#x27;s scoring was made and tuned by hand.<span><a href="https://www.cefns.nau.edu/~edo/Classes/CS470-570_WWW/Readings/Campbell2002.pdf">Deep Blue</a>, Campbell, Hoane and Hsu, 2002.</span></li><li>Pruning can let a program look about twice as deep.<span><a href="https://ics.uci.edu/~eppstein/180a/970422.html">Lecture notes on alpha-beta search</a>, David Eppstein, UC Irvine.</span></li><li>Search engines use a web of facts for fact boxes.<span><a href="https://support.google.com/knowledgepanel/answer/9787176?hl=en">How Google&#x27;s Knowledge Graph works</a>, Google.</span></li><li>Banks and insurers use rule-based systems.<span><a href="https://www.ibm.com/think/topics/business-rules-management-system">Business rules management systems</a>, IBM.</span></li><li>A search stops when the goal is taken from the list, not when it is first seen.<span><a href="https://inst.eecs.berkeley.edu/~cs188/sp25/assets/lectures/cs188-sp25-lec03.pdf">CS 188, lecture 3: informed search</a>, University of California, Berkeley, 2025.</span></li><li>Time and memory of depth-first, breadth-first and uniform-cost search.<span><a href="https://inst.eecs.berkeley.edu/~cs188/su25/assets/lectures/cs188-su25-lec02.pdf">CS 188, lecture 2: uninformed search</a>, University of California, Berkeley, 2025.</span></li><li>Iterative deepening needs little memory.<span><a href="https://cseweb.ucsd.edu/~elkan/130/itdeep.html">Notes on iterative deepening</a>, Charles Elkan, UC San Diego.</span></li><li>Chess programs use iterative deepening to manage their time.<span><a href="https://www.chessprogramming.org/Iterative_Deepening">Iterative Deepening</a>, Chess Programming Wiki.</span></li><li>AlphaGo against Lee Sedol, 4 to 1.<span><a href="https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol">AlphaGo versus Lee Sedol</a>, Wikipedia.</span></li><li>A program that learned backgammon from its own games.<span><a href="https://en.wikipedia.org/wiki/TD-Gammon">TD-Gammon</a>, Wikipedia.</span></li><li>Two moves with a chance of 1 in 10,000.<span><a href="https://blog.google/technology/ai/what-we-learned-in-seoul-with-alphago/">What we learned in Seoul with AlphaGo</a>, Google, 2016.</span></li><li>How IDA* raises its limit.<span><a href="https://www.cs.utexas.edu/~novak/cs343100.html">Iterative Deepening A* (IDA*)</a>, University of Texas.</span></li><li>Checkers is a draw.<span><a href="https://www.cse.sc.edu/~mgv/csce580sp17/gradPres/schaeffer_CheckersIsSolved_Science2007.pdf">Checkers Is Solved</a>, Schaeffer and others, 2007.</span></li><li>Seven pieces are complete, eight are not.<span><a href="https://en.wikipedia.org/wiki/Endgame_tablebase">Endgame tablebase</a>, Wikipedia.</span></li></ul>
 <div class="srckeep"><p class="src">The robots, the map search, the game, the rules and the chances on this page are worked out live on your device. The room, the garden and the town are made up.</p></div></div><!--/sources-->
 </div></section>
 

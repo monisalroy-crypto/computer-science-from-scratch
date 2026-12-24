@@ -173,6 +173,10 @@ it gets:   2,105,032,704 bytes</pre>
 <p>So it reserves far too little, and then writes the whole picture. The rest runs over the edge into other data. If the overrun reaches the place where a function has noted where to go back to, an attacker can send the program somewhere else. This is called <b>smashing the stack</b>.</p>
 <p>What protects: check the size <b>before</b> you multiply, use larger numbers for sizes, and refuse pictures that can't be real. The system helps too. It puts a secret value next to the return address and looks whether it's still there, and it forbids running data as a program.</p>
 <p>Python's whole numbers simply grow, so this can't happen with them. But the libraries underneath are often written in C.</p>
+<h3 id="flow" style="margin-top:28px">Follow the secret</h3>
+<p>Nobody may see your salary. But a program says "your loan is approved" only from $5,000 on. So the answer gives away a bit of it. <b>Noninterference</b> is the strict rule: whatever outsiders can see must be the same, whatever the secret is.</p>
+<p>In real life, that's often too strict, because a login has to say whether the password was right. So you decide on purpose what may get out, and check the rest.</p>
+<p>Tools help by <b>marking</b> data and following it: whatever's calculated from a secret is secret as well. If it reaches a log file, there's an alarm. This is <b>information flow</b> analysis. The other way around, it follows untrusted input: does something from a form reach the database unchecked? That's called <b>taint tracking</b>.</p>
 </div></section>
 
 <section class="band" id="nets"><div class="in">

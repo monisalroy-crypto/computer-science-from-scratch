@@ -112,6 +112,23 @@ def test_half_price():
 <li><b>Tidy:</b> clean up. The tests tell you at once if you break something.</li>
 </ul>
 <p>Try it with a function that says whether a year is a leap year. Write the tests first: 2024 yes, 2023 no, 1900 no, 2000 yes. The last two are the ones you'd forget if you started with the code.</p>
+<h3 id="standins" style="margin-top:28px">A stand-in for the clock</h3>
+<p>How do you test "good evening" at ten in the morning? If the function looks at the clock itself, you can't. So <b>hand it</b> the clock from outside. This is <b>dependency injection</b>:</p>
+<pre>def greet(hour):
+    if hour() &gt;= 18:
+        return "Good evening"
+    return "Hello"
+print(greet(lambda: 20))
+print(greet(lambda: 10))
+print(0.1 + 0.2 == 0.3)
+print(abs(0.1+0.2 - 0.3) &lt; 1e-9)</pre>
+<p>It prints <code>Good evening</code>, <code>Hello</code>, <code>False</code> and <code>True</code>. In the real program, you pass the real clock.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Stand-in</th><th>What it does</th></tr></thead><tbody>
+<tr><td data-label="Stand-in">Stub</td><td data-label="What it does">Always gives the same answer</td></tr>
+<tr><td data-label="Stand-in">Mock</td><td data-label="What it does">Also notes how it was called: "was the email sent exactly once?"</td></tr>
+<tr><td data-label="Stand-in">Fake</td><td data-label="What it does">A small one that really works, such as a database in memory</td></tr>
+</tbody></table>
+<p>The last two lines of the program show another trap. Decimal numbers are rounded, so never compare them with <code>==</code>. Ask whether they're <b>close enough</b>.</p>
 </div></section>
 
 <section class="band" id="tidy"><div class="in">
@@ -149,6 +166,8 @@ def test_half_price():
 <tr><td data-label="Comment"><code>days = 30  # the tax office counts every month as 30 days</code></td><td data-label="Worth it?">Yes. Nobody could guess that (the rule is made up)</td></tr>
 <tr><td data-label="Comment"><code># careful: must run before the names are sorted</code></td><td data-label="Worth it?">Yes. It prevents a mistake</td></tr>
 </tbody></table>
+<h3 id="style" style="margin-top:28px">Agree once</h3>
+<p>Two spaces or four? Where does the bracket go? It hardly matters, as long as everybody does it the same way. So a team writes a <b>style guide</b>, or takes a known one, such as PEP 8 for Python. Then a tool arranges the code by itself, and another points out risky spots. Nobody has to argue about it in reviews any more, and there's time for what matters: is it right?</p>
 </div></section>
 
 

@@ -99,6 +99,17 @@
 <div class="panel"><svg id="abS" viewBox="0 0 340 190" role="img"></svg><p class="msg" id="abM" aria-live="polite" style="margin:10px 0 0"></p></div>
 </div>
 <p style="margin-top:18px">The share of shuffles that match or beat your gap is called the <a class="term" href="#words" data-g="pval">p-value</a>. Many people use 5% as the cut-off, but that number is only a habit. A small p-value says "if the version made no difference, a gap this big would be rare". That starting idea, "no difference", is called the <b>null hypothesis</b>. The number also relies on a fair test, with people picked at random. It does <b>not</b> tell you the chance that your result was luck, or how big or useful the change is.</p>
+<h3 id="whichtest" style="margin-top:28px">Which test, and how big is it?</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Question</th><th>Test</th></tr></thead><tbody>
+<tr><td data-label="Question">Do two groups differ in their average?</td><td data-label="Test"><b>t-test</b></td></tr>
+<tr><td data-label="Question">Do three or more groups differ?</td><td data-label="Test"><b>ANOVA</b>. It says whether, but not which</td></tr>
+<tr><td data-label="Question">Do shares differ, such as clicks?</td><td data-label="Test"><b>Chi-square test</b></td></tr>
+</tbody></table>
+<p>Why not simply compare three groups in pairs? With each comparison, the chance of a false alarm grows.</p>
+<p>A test says: "That's hardly luck." It doesn't say: "That's important." With a million visitors, even a tiny difference is hardly luck. So always give the size as well. A common measure, <b>Cohen's d</b>, divides the difference by the usual spread:</p>
+<pre>new, old, spread = 72, 70, 10
+print((new - old) / spread)</pre>
+<p>It prints <code>0.2</code>, which is usually called small.</p>
 </div></section>
 
 <section class="band pale" id="line"><div class="in">
@@ -113,6 +124,27 @@
 <div class="panel"><svg id="lnS" viewBox="0 0 340 230" role="img"></svg><p class="msg" id="lnM" aria-live="polite" style="margin:10px 0 0"></p></div>
 </div>
 <p style="margin-top:18px">This is <a class="term" href="#words" data-g="reg">linear regression</a>, and it's the simplest kind of machine learning. The AI lesson's neuron also learns by making its misses smaller. <b>Be careful outside the dots:</b> these days run from 14 to 30 degrees, so the line knows nothing about 45.</p>
+<h3 id="several" style="margin-top:28px">More than two columns at once</h3>
+<p>Ice cream sales depend on heat, and on whether it's a weekend. The line then becomes a sum: <b>sales = 20 + 3 × degrees + 40 × weekend</b>. Each number says how much changes when only this one thing changes and the rest stays the same. That's <b>multiple regression</b>.</p>
+<p>How do columns move together? The <b>covariance</b> tells you. For each day, multiply how far both are from their average, and take the average of that:</p>
+<pre>def cov(a, b):
+    ma = sum(a) / len(a)
+    mb = sum(b) / len(b)
+    return sum((x-ma) * (y-mb)
+       for x, y in zip(a, b)
+       ) / len(a)
+heat = [10, 20, 30]
+ice = [40, 70, 100]
+coat = [9, 5, 1]
+print(round(cov(heat, ice)),
+      round(cov(heat, coat)))
+r = cov(heat, ice) / (
+    cov(heat, heat)
+    * cov(ice, ice)) ** 0.5
+print(round(r, 2))</pre>
+<p>It prints <code>200 -27</code> and <code>1.0</code>. Plus: both rise together. Minus: one rises when the other falls. The size depends on the units, so you divide by the spread of both. Then you get the <b>correlation</b>, always between −1 and 1.</p>
+<p>With ten columns, you write all pairs into a table, the <b>covariance matrix</b>. The directions in which the data spreads most come from it, as shown in <a href="eigenvectors.html">Eigenvectors</a>.</p>
+<p>Be careful: if two columns say nearly the same, such as degrees in Celsius and Fahrenheit, the sum can't tell which one it was.</p>
 </div></section>
 
 <section class="band" id="many"><div class="in">

@@ -69,6 +69,14 @@
 </div>
 <p style="margin-top:20px"><b>The math:</b> the <a class="term" href="#words" data-g="dot">dot product</a> multiplies number by number, and adds up. Divide it by both lengths, and you get the <a class="term" href="#words" data-g="cos">cosine similarity</a>, from −1 to 1.</p>
 <p><b>Behind the screen:</b> this is one way for a film site to find people with your taste, and for an AI to find texts that mean something similar. There, the arrows have hundreds of numbers instead of two. See <a href="linear-algebra.html#dot">How alike are two lists?</a></p>
+<h3 id="shadow" style="margin-top:28px">The shadow of an arrow</h3>
+<p>Shine a light straight down on an arrow. Its shadow on the ground is a <b>projection</b>. You get it with the dot product:</p>
+<pre>a, b = (3, 4), (1, 0)
+dot = a[0]*b[0] + a[1]*b[1]
+k = dot / (b[0]**2 + b[1]**2)
+print((k * b[0], k * b[1]))</pre>
+<p>It prints <code>(3.0, 0.0)</code>. What's left over, (0, 4), stands at a right angle to it. So the shadow is the closest you can get to the arrow without leaving the ground. The best line through dots is exactly that: the shadow of your data on everything that a line can be.</p>
+<p>If all directions of measurement stand at right angles to each other, they're <b>orthogonal</b>. Then you can work out each one on its own. If yours aren't, you can straighten them one by one: take each arrow and subtract its shadows on the earlier ones. This is the <b>Gram-Schmidt</b> method.</p>
 </div></section>
 
 <section class="band pale" id="move"><div class="in">

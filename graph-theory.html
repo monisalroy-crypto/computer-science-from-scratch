@@ -124,6 +124,16 @@ for via in R:
         d[a][b] = new
 print(d[0][2])</pre>
 <p>It prints <code>7</code>. For each place it asks: is it shorter to go by way of here? With n places, that's n × n × n steps. For a few hundred places it's fine, for a million it's hopeless.</p>
+<h3 id="reach" style="margin-top:28px">Can I get there at all?</h3>
+<p>Sometimes the distance doesn't matter, only whether there's any way. The same three loops answer it for all pairs, with "and" and "or" instead of plus and minimum:</p>
+<pre>r = [[0,1,0], [0,0,1], [0,0,0]]
+for k in range(3):
+    for i in range(3):
+        for j in range(3):
+            if r[i][k] and r[k][j]:
+                r[i][j] = 1
+print(r)</pre>
+<p>It prints <code>[[0, 1, 1], [0, 0, 1], [0, 0, 0]]</code>. From 0 you reach 1, and from there 2, so now 0 to 2 is marked as well. That's the <b>transitive closure</b>, found with <b>Warshall's</b> method. It's useful for "who can see this file through which group?".</p>
 </div></section>
 
 <section class="band pale" id="cheap"><div class="in">

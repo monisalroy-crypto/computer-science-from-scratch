@@ -332,6 +332,18 @@ class Pet(ABC):
 <p>A recipe asks for oil. Olive oil will do, because it's a kind of oil. In a program, a <code>Dog</code> will do wherever a <code>Pet</code> is asked for. Dog is then a <b>subtype</b> of Pet.</p>
 <p>That has two sides. The <b>outside</b> can be checked by the language: are all the methods there? Java does that before the program runs, Python only when a method is called. But nobody checks the <b>behavior</b> for you. If <code>feed()</code> on a new kind of pet makes it hungrier, everything still runs, and the program is wrong. A good subtype keeps the promises of the type it stands in for.</p>
 <p>It's not quite the same as inheritance. Inheritance is about <b>reusing code</b>. Being a subtype is about <b>fitting in</b>. In Python, a class that inherits nothing from Pet still fits, as long as it has the methods that are used. People call this duck typing: if it walks like a duck and quacks like a duck, it will do.</p>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="mirror" style="margin-top:28px">A program that looks at itself</h3>
+<p>Usually, you know what an object can do. But sometimes the program has to find out while it's running. That's <b>reflection</b>:</p>
+<pre>class Dog:
+    def bark(self):
+        return "Woof"
+d = Dog()
+print(type(d).__name__)
+print(hasattr(d, "fly"))
+print(getattr(d, "bark")())</pre>
+<p>It prints <code>Dog</code>, <code>False</code> and <code>Woof</code>. The name of the function is only a text here, so it could also come from a file. Test tools use this: they look for every function whose name begins with "test". But mistakes show up only when the program runs, so use it only where you need it.</p>
+</div>
 </div></section>
 
 <section class="band" id="quiz-sec"><div class="in">

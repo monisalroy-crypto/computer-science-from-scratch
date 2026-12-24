@@ -143,6 +143,8 @@ while i &lt; n:
 <p>This is called <b>propositions as types</b>. So checking a proof is the same as checking types, and a computer is good at that. <b>Proof assistants</b> such as Lean, Rocq (once called Coq) and Agda are built on this idea. Isabelle is just as well known, but checks proofs in a different way. You write the steps, and the program points out every gap. They're used for mathematics, and for programs where a mistake costs lives.</p>
 <p>With <b>dependent types</b>, a type can even contain a value: "a list with exactly n entries". Then "join a list of n and a list of m" has the type "a list of n + m", and a program that loses an entry isn't accepted at all. A smaller step in the same direction is <b>refinement types</b>: "a whole number, but only above zero".</p>
 <p>And sometimes a type alone tells you a lot. Say a function takes a list of <b>anything</b> and returns a list of the same kind. It can't look inside the entries, so all it can do is reorder them, repeat them or drop them. That's <b>parametricity</b>.</p>
+<h3 id="murec" style="margin-top:28px">A third way to say "computable"</h3>
+<p>Besides Turing's machine and functions alone, there's a third way. You start with tiny functions on whole numbers, such as "always 0" and "plus one", and you may plug them together, repeat them, and search for the smallest number that fits. These are the <b>mu-recursive functions</b>. All three ways can compute exactly the same things. That's a strong hint that "computable" is something real, and not just a matter of taste.</p>
 </div></section>
 
 <section class="band" id="how"><div class="in">

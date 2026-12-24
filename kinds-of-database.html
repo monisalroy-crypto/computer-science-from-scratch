@@ -117,6 +117,15 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><svg id="grD" viewBox="0 0 340 330" role="group" aria-label="Eleven people and their friendships"></svg></div>
 </div>
 <p style="margin-top:16px">With tables, each further step is another join. Two steps are no problem. For five or six steps through millions of people, a graph database is often far quicker. Banks use this to find rings of fraudsters who share addresses and phones.</p>
+<h3 id="paths" style="margin-top:28px">Questions to trees and facts</h3>
+<p>Not all data lies in tables. Two languages for other shapes:</p>
+<pre>/shop/book[price&lt;10]/title
+
+SELECT ?city WHERE {
+  ?city  :liesIn    :Texas .
+  ?city  :hasRiver  ?r .
+}</pre>
+<p>The first is <b>XPath</b>. It walks through an XML tree like through folders: all titles of books under $10. The second is <b>SPARQL</b>. It asks a collection of facts with three parts each (who, what, whom). Whatever begins with a question mark is a gap, and the database looks for everything that fits. Wikidata, the fact collection behind Wikipedia, can be asked in this way.</p>
 </div></section>
 
 <section class="band pale" id="time"><div class="in">

@@ -178,6 +178,13 @@ for day in range(5000):
 print(plays)</pre>
 <p>It prints <code>[180, 202, 4618]</code>. The best machine, the last one, was used by far the most, although nobody told the program which one it is.</p>
 <p><b>Where you meet it:</b> a website tries two headlines and soon shows the better one more often. An agent that always picks what it expects to be worth most is called <b>rational</b>, or decision-theoretic.</p>
+<h3 id="gradient" style="margin-top:28px">Learn the behavior itself</h3>
+<p>So far, the program learned what each action is worth. You can also adjust the <b>behavior</b> directly. It tries something. If it went well, everything it did gets a bit more likely. If it went badly, a bit less. That's a <b>policy gradient</b>. It suits robots, because "how far do I turn the arm?" has endlessly many answers.</p>
+<p>Or it watches somebody who can do it already:</p>
+<ul>
+<li><b>Copy:</b> in this situation, the driver turned left, so turn left. That's quick, but after a small mistake it's in situations that the expert never showed.</li>
+<li><b>Guess the goal:</b> what was this person aiming for, if they act like that? Then follow the goal yourself.</li>
+</ul>
 </div></section>
 
 

@@ -54,6 +54,14 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><p style="margin-top:0"><b>In web answers:</b></p><p><b>401</b> means "I don't know who you are. Sign in."</p><p style="margin-bottom:0"><b>403</b> means "I know who you are, and the answer is no."</p></div>
 </div>
+<h3 id="body" style="margin-top:28px">Your body as a password</h3>
+<p>A phone doesn't store a photo of your finger. It stores a few measurements from it, in a protected part of the chip. Each time, it compares: similar enough? So the answer is never simply yes or no, but "how similar", and somebody has to choose the limit:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Mistake</th><th>What happens</th><th>If you make the limit stricter</th></tr></thead><tbody>
+<tr><td data-label="Mistake">Wrongly let in</td><td data-label="What happens">A stranger gets in</td><td data-label="If you make the limit stricter">Happens less often</td></tr>
+<tr><td data-label="Mistake">Wrongly turned away</td><td data-label="What happens">You stand outside</td><td data-label="If you make the limit stricter">Happens more often</td></tr>
+</tbody></table>
+<p>You can change a password. You can't change your finger. So the measurements should never leave the device, and there must be another way in, for example for people whose fingerprints are hard to read.</p>
+<p>There's also a big difference between two questions. "Is this Ann?" compares one with one. That's how you unlock a phone. "Who is this?" compares one with millions, for example with cameras in a train station. Then even a tiny error rate means many wrong hits, and people are searched for who never agreed. Many places limit this by law.</p>
 </div></section>
 
 <section class="band" id="stay"><div class="in">
@@ -121,6 +129,12 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><p style="margin-top:0"><b>Break the glass.</b> In an emergency, a doctor must get in anyway. Good systems allow it, write it down, and somebody asks about it the next day.</p><p style="margin-bottom:0"><b>A third way</b> follows relationships: "You may see this document because you're in a team that owns the folder." Shared drives work like that.</p></div>
 </div>
+<h3 id="dacmac" style="margin-top:28px">Who sets the rules: you or the system?</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way</th><th>Who decides</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Way"><b>Discretionary</b> (DAC)</td><td data-label="Who decides">Whoever owns the file</td><td data-label="Example">You share a folder with a friend</td></tr>
+<tr><td data-label="Way"><b>Mandatory</b> (MAC)</td><td data-label="Who decides">The system, for everyone. Even the owner can't change it</td><td data-label="Example">"Secret" papers may only be opened by people cleared for them</td></tr>
+</tbody></table>
+<p>The first is convenient. But a harmful program that runs under your name can also pass on everything that you may pass on. The second prevents that and is more work. Linux has it as an extra, with SELinux or AppArmor: a web server may read only its own files, no matter who started it.</p>
 </div></section>
 
 <section class="band pale" id="door"><div class="in">

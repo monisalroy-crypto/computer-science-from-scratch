@@ -50,6 +50,14 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><svg id="rpD" viewBox="0 0 340 270" role="group" aria-label="Parts of a program"></svg></div>
 </div>
 <p style="margin-top:16px">How strongly parts depend on each other is called <a class="term" href="#words" data-g="coup">coupling</a>. Good designs keep it low.</p>
+<h3 id="measure" style="margin-top:28px">Can you measure a design?</h3>
+<p>A little, yes:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Number</th><th>What it counts</th><th>Hint</th></tr></thead><tbody>
+<tr><td data-label="Number">Coupling</td><td data-label="What it counts">How many others does this part need, and how many need it?</td><td data-label="Hint">If 40 parts need it, every change is dangerous</td></tr>
+<tr><td data-label="Number">Paths</td><td data-label="What it counts">How many independent ways lead through a function? One, plus one for each "if" or loop</td><td data-label="Hint">From about 10 on, it's hard to test</td></tr>
+<tr><td data-label="Number">Changes</td><td data-label="What it counts">Which files are always changed together?</td><td data-label="Hint">They probably belong together</td></tr>
+</tbody></table>
+<p>The second is called <b>cyclomatic complexity</b>. Such numbers show where to look. They're not a grade. If you make them a goal, people make the number better and not the program.</p>
 </div></section>
 
 <section class="band" id="belong"><div class="in">
@@ -177,6 +185,21 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>In two years, someone will ask "why on earth did they do it like this?" An <a class="term" href="#words" data-g="adr">architecture decision record</a> answers in half a page:</p>
 <div class="panel"><p style="margin-top:0"><b>Decision 7: keep orders and stock in one database</b></p><p><b>Situation:</b> two developers, 300 orders a day.</p><p><b>We chose:</b> one database, two separate modules.</p><p><b>We gave up:</b> being able to grow them separately.</p><p style="margin-bottom:0"><b>Look again when:</b> we pass 50,000 orders a day, or a second team starts.</p></div>
 <p style="margin-top:16px">Notice the third line. Every choice costs something. If a plan lists only advantages, somebody hasn't finished thinking.</p>
+<h3 id="uml" style="margin-top:28px">Two drawings that everybody understands</h3>
+<p><b>UML</b> is a set of standard drawings. Two of them are enough for most talks. A <b>class diagram</b> shows how things are built and linked:</p>
+<pre>+----------+ 1     * +---------+
+| Customer |---------| Order   |
++----------+         +---------+
+| name     |         | total   |
++----------+         | pay()   |
+                     +---------+</pre>
+<p>One customer (1) has any number of orders (*). A <b>sequence diagram</b> shows who talks to whom, from top to bottom:</p>
+<pre>App        Shop       Bank
+ |--order--&gt;|          |
+ |          |---pay---&gt;|
+ |          |&lt;---ok----|
+ |&lt;-done----|          |</pre>
+<p>The first shows <b>structure</b>, the second <b>behavior</b>. For things with states, such as an order that's open, paid or sent, there's a <a href="machines-and-languages.html">state diagram</a>. Draw only as much as you need to talk about it. A drawing that nobody updates soon lies.</p>
 </div></section>
 
 
@@ -187,7 +210,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Start with one program, and split it later if needed.<span><a href="https://martinfowler.com/bliki/MonolithFirst.html">Monolith First</a>, Martin Fowler, 2015.</span></li><li>Hide the decisions that are likely to change.<span><a href="https://cse.sc.edu/~mgv/csce330f24/ParnasCriteria.pdf">On the Criteria To Be Used in Decomposing Systems into Modules</a>, David Parnas, 1972.</span></li></ul>
+<ul><li>Start with one program, and split it later if needed.<span><a href="https://martinfowler.com/bliki/MonolithFirst.html">Monolith First</a>, Martin Fowler, 2015.</span></li><li>Hide the decisions that are likely to change.<span><a href="https://cse.sc.edu/~mgv/csce330f24/ParnasCriteria.pdf">On the Criteria To Be Used in Decomposing Systems into Modules</a>, David Parnas, 1972.</span></li><li>Independent paths and the limit of 10.<span><a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-235.pdf">Structured Testing (NIST 500-235)</a>, NIST.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://martinfowler.com/bliki/MonolithFirst.html">Martin Fowler, Monolith First</a>. SOLID comes from Robert C. Martin's work, and the pattern names from the book "Design Patterns" by Gamma, Helm, Johnson and Vlissides (1994).</p></div></div><!--/sources-->
 </div></section>
 

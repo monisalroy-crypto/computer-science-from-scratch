@@ -105,6 +105,12 @@ pre{margin:0}
 <div class="panel"><pre id="orP"></pre><div class="tw" id="orT" style="margin-top:14px"></div></div>
 </div>
 <p class="muted" style="margin-top:12px">This is the order you can rely on for the meaning. A database may do things differently inside, as long as the answer is the same.</p>
+<h3 id="matview" style="margin-top:28px">Save the answer</h3>
+<p>A question that adds up a million rows takes ten seconds, and the start page asks it at each visit. A normal view only saves the <b>question</b>. A <b>materialized view</b> saves the <b>answer</b>, like a table:</p>
+<pre>CREATE MATERIALIZED VIEW daily AS
+SELECT day, AVG(price) AS avg
+FROM sales GROUP BY day;</pre>
+<p>In PostgreSQL, you renew it with <code>REFRESH MATERIALIZED VIEW daily</code>. In between, it's out of date. For a chart of last month, that's fine. For an account balance, it isn't.</p>
 </div></section>
 
 <section class="band" id="rec"><div class="in">

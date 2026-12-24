@@ -93,6 +93,15 @@ svg.git{width:100%;height:auto;display:block}
 <li><b>Look back.</b> How long did similar things really take? That beats any feeling.</li>
 </ul>
 <p>An estimate isn't a promise. Say so, and tell people early when it changes.</p>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="order" style="margin-top:28px">What comes first?</h3>
+<p>Three questions put the work in order:</p>
+<ul>
+<li><b>What needs what?</b> Without an account, there's no order. Draw it with arrows, and you see what can be done at the same time.</li>
+<li><b>What's the riskiest?</b> Do that early. If the bank's interface doesn't work, you want to know in week one, not in week twenty.</li>
+<li><b>What can somebody use already?</b> Choose milestones that give people something: "you can order", not "the database is finished".</li>
+</ul>
+</div>
 </div></section>
 
 <section class="band pale" id="roles"><div class="in">
@@ -119,6 +128,14 @@ svg.git{width:100%;height:auto;display:block}
 <li><b>Knowledge in one head.</b> If only one person understands the payments, their vacation becomes a risk.</li>
 <li><b>Late help.</b> New people have to be shown everything first. In 1975, Fred Brooks put it like this: adding people to a late software project makes it later.</li>
 </ul>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="where" style="margin-top:28px">In one room, or spread out?</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Team</th><th>Easier</th><th>Harder</th><th>What helps</th></tr></thead><tbody>
+<tr><td data-label="Team">In one place</td><td data-label="Easier">Quick questions</td><td data-label="Harder">Others can't join in easily</td><td data-label="What helps">Write decisions down anyway</td></tr>
+<tr><td data-label="Team">Spread out</td><td data-label="Easier">Quiet work, people from everywhere</td><td data-label="Harder">Time zones, feeling alone</td><td data-label="What helps">A few fixed hours together, everything in writing</td></tr>
+<tr><td data-label="Team">Mixed</td><td data-label="Easier">Everybody chooses</td><td data-label="Harder">Those at home miss what's said in the hallway</td><td data-label="What helps">If one person joins by video, everyone does</td></tr>
+</tbody></table>
+</div>
 </div></section>
 
 <section class="band" id="git"><div class="in">
@@ -203,6 +220,28 @@ svg.git{width:100%;height:auto;display:block}
 <li>The test depends on today's date, or on another company's server.</li>
 </ul>
 <p>Repair such a test or take it out until it's repaired. Running it again until it's green only hides the problem.</p>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="trace" style="margin-top:28px">From the wish to the test</h3>
+<p>"Customers can cancel within 30 days." Which part of the code does that, and which test proves it? If you give each wish a number and note it in the code and in the test, you can follow it in both directions. That's <b>traceability</b>. You see wishes without a test, and code that nobody asked for. For medical devices and airplanes, it's usually required. For a small website, a link from the task to the change is enough.</p>
+</div>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="coverage" style="margin-top:28px">How much have you tested?</h3>
+<p><b>Coverage</b> says which lines ran during the tests. Lines that never ran have surely not been tested. But the other way around, it proves little: a line can run without anybody checking the result. So use it to find gaps, not as a goal.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Kind</th><th>What the tester knows</th><th>Finds</th></tr></thead><tbody>
+<tr><td data-label="Kind"><b>Closed box</b></td><td data-label="What the tester knows">Only what it should do</td><td data-label="Finds">Missing or misunderstood things</td></tr>
+<tr><td data-label="Kind"><b>Open box</b></td><td data-label="What the tester knows">The code as well</td><td data-label="Finds">Paths that are hardly ever taken</td></tr>
+</tbody></table>
+<p>Does it work everywhere? For that, you make a <b>test matrix</b>: browsers along one side, systems along the other. All combinations are often too many. Then make sure that every <b>pair</b> occurs at least once. That finds most of the problems with far fewer tests.</p>
+</div>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="planted" style="margin-top:28px">Hide ten mistakes</h3>
+<p>How many mistakes are still in there? Hide 10 of your own on purpose and let somebody search. They find 8 of yours and 20 real ones. If they find real ones just as easily, then:</p>
+<pre>planted, found, real = 10, 8, 20
+print(real * planted / found)</pre>
+<p>It prints <code>25.0</code>. So there were about 25, and roughly 5 are left. It's an estimate, no more. This is called <b>fault seeding</b>. And don't forget to take yours out again.</p>
+<p>A machine can do something similar. It changes the code in small ways, such as + to −, and looks whether a test notices. That's <b>mutation testing</b>, and it checks your tests.</p>
+<p>If tests use random inputs, write down the <b>seed</b>, the number that the randomness starts from. Then you can repeat exactly the run that failed.</p>
+</div>
 </div></section>
 
 <section class="band" id="review"><div class="in">
@@ -255,6 +294,12 @@ svg.git{width:100%;height:auto;display:block}
 <li>When nothing uses the old column any more, remove it.</li>
 </ul>
 <p>It's called <b>expand and contract</b>. After every step but the last, you can stop or go back. That's worth five small releases instead of one big one.</p>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="buildsys" style="margin-top:28px">Build only what changed</h3>
+<p>A big program has 10,000 files. You change one. A <b>build system</b> (Make, Gradle, Bazel) knows what depends on what, and rebuilds only that. Good ones promise even more: the same input gives exactly the same result, on every computer. This is a <b>reproducible build</b>. Then anyone can check that a program was really made from this code.</p>
+<p><b>When do you check what?</b> What takes seconds, such as layout and small tests, runs before each commit. What takes minutes runs after the upload. What takes hours runs at night.</p>
+<p><b>And when somebody reports a bug?</b> Sort it first: can we repeat it, and with which steps? How bad is it? How many are affected? Is it already known? This is called <b>triage</b>. A small ugly thing on the start page may be more urgent than a crash that nobody ever sees.</p>
+</div>
 </div></section>
 
 <section class="band" id="after"><div class="in">
@@ -304,6 +349,11 @@ svg.git{width:100%;height:auto;display:block}
 <li>Read other people's code, and write tests for your own.</li>
 </ol>
 </div>
+</div>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="freedom" style="margin-top:28px">Free as in freedom</h3>
+<p>In the 1980s, Richard Stallman started the <b>free software</b> movement. "Free" means freedom, not the price: you may run a program, study it, change it and pass it on. For him, it's a question of right and wrong.</p>
+<p>In 1998, others chose the name <b>open source</b>. They stressed the practical side: many eyes, better programs, less work. Usually, both mean the same programs, but for different reasons.</p>
 </div>
 </div></section>
 

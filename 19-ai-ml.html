@@ -151,6 +151,10 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <tr><td data-label="When">since 2012</td><td data-label="What people hoped for">learning from huge numbers of examples</td><td data-label="What happened">this lesson</td></tr>
 </tbody></table>
 <p>The two gaps are called <b>AI winters</b>. Each time, the promises had run ahead of the machines. It's a good reason to stay calm when you read that everything will be different next year. It's also a reason not to laugh too early: many ideas that failed in 1970 work today, because there's more data and faster hardware.</p>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="halfway" style="margin-top:28px">A few labels, many without</h3>
+<p>You have 100,000 photos, but only 500 of them say what's in them. <b>Semi-supervised learning</b> uses both. One simple way: learn from the 500, let the model label the others, and keep only the labels it's very sure of. Then learn again. The danger: if it's sure and wrong, it teaches itself the mistake.</p>
+</div>
 </div></section>
 
 <section class="band pale" id="neuron"><div class="in">
@@ -266,6 +270,15 @@ for (a, b), want in data:
 <div class="card"><h3>Generation</h3><p>Creating new text, images, music, code and video from a description (a prompt).</p></div>
 <div class="card"><h3>Robotics and games</h3><p>Reinforcement learning teaches robots to grip and walk, and game AIs to play.</p></div>
 </div>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="recommend" style="margin-top:28px">People like you also liked</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way</th><th>Idea</th><th>Trouble</th></tr></thead><tbody>
+<tr><td data-label="Way">By people</td><td data-label="Idea">Others with your taste liked this</td><td data-label="Trouble">Somebody new has no taste yet</td></tr>
+<tr><td data-label="Way">By content</td><td data-label="Idea">This is similar to what you liked</td><td data-label="Trouble">You never see anything different</td></tr>
+</tbody></table>
+<p>This is a <b>recommender system</b>. The first way needs only a large table: people by things, with most fields empty. The computer fills in the gaps.</p>
+<p>For the "somebody new" problem, called <b>cold start</b>, sites ask a few questions or show what's popular. And watch the goal. If a system only counts clicks, it recommends whatever gets clicked, not what's good for you.</p>
+</div>
 </div></section>
 
 <section class="band" id="stats"><div class="in">
@@ -336,6 +349,15 @@ print(eliza("My mother called."))</pre>
 <tr><td data-label="Who">Countries</td><td data-label="What may get better">New industries</td><td data-label="What to watch">Most of the money goes to a few countries and a few companies</td></tr>
 </tbody></table>
 <p>Economists disagree about how large the gain will be. So when you read a number, ask: measured, or forecast? And by whom?</p>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="why" style="margin-top:28px">Asking the model why</h3>
+<p>A loan is refused. Why? Two ways to look into a closed box:</p>
+<ul>
+<li><b>LIME:</b> change the input a little, again and again, and see what moves the answer. "A bit more income helps a lot, and the age hardly matters." From that, build a simple explanation that holds only near this one case.</li>
+<li><b>Shapley values:</b> an idea from game theory. The facts are players who win together. How much credit does each deserve? You look at how much the answer changes when it joins, on average over all orders of joining.</li>
+</ul>
+<p>Both explain what the <b>model</b> does, not how the world works. And an explanation that sounds good can still be wrong.</p>
+</div>
 </div></section>
 
 <section class="band pale" id="use"><div class="in">

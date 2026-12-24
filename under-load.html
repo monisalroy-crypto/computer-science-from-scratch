@@ -144,6 +144,14 @@ print(round(avg, 1))
 print(round((1-hit)*slow / avg, 2))</pre>
 <p>It prints <code>11.9</code> and <code>0.84</code>. Only 5% of the requests take the slow path, but they cause 84% of all the waiting. The average of 12 milliseconds fits nobody: most wait 2, and a few wait 200.</p>
 <p>So measure both separately. Then ask: can more requests take the fast path? Can the slow one get shorter? And what if the cache is empty, for example after a restart? Then everybody takes the slow path at once.</p>
+<h3 id="stackup" style="margin-top:28px">Who should be served first?</h3>
+<p>A thousand requests are waiting, and it takes 30 seconds until it's your turn. But people give up after 10. If the server works in the order of arrival, it answers only people who've already left. All its work is wasted. During an overload, <b>newest first</b> can be better: at least some get their answer in time. Even better: throw away what's too old.</p>
+<p>And what's the bottleneck?</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Waiting for</th><th>Sign</th><th>Helps</th></tr></thead><tbody>
+<tr><td data-label="Waiting for">Calculation</td><td data-label="Sign">The processor is at 100%</td><td data-label="Helps">A better method, more cores</td></tr>
+<tr><td data-label="Waiting for">Memory</td><td data-label="Sign">It's swapping, or the caches miss</td><td data-label="Helps">Less data, better arranged</td></tr>
+<tr><td data-label="Waiting for">Answers from others</td><td data-label="Sign">The processor is bored, and it's still slow</td><td data-label="Helps">Ask fewer times, or several at once</td></tr>
+</tbody></table>
 </div></section>
 
 <section class="band" id="better"><div class="in">

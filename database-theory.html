@@ -67,6 +67,9 @@
 <div class="panel"><p class="big" id="alX"></p><div class="tb" id="alT" aria-live="polite"></div><p class="msg" id="alM" style="margin:0"></p></div>
 </div>
 <p style="margin-top:16px">Each result is a table again, so you can put operations inside each other, like brackets in a sum. The other basic ones are the product (every row with every row, which a join is built on), union (either table), difference (in the first but not in the second), and renaming. <b>One difference to SQL:</b> SQL keeps doubles unless you write <code>DISTINCT</code>.</p>
+<h3 id="calc" style="margin-top:28px">Say what, not how</h3>
+<p>The algebra says <b>how</b>: first join, then filter. There's a second way, the <b>relational calculus</b>. It only describes <b>what</b> you want: "all books b for which there's a loan l, so that l belongs to b and isn't returned". No order, no steps.</p>
+<p>Codd showed that both can ask the same questions. SQL reads more like the calculus, and the database turns it into steps of the algebra.</p>
 </div></section>
 
 <section class="band pale" id="fd"><div class="in">
@@ -81,6 +84,8 @@
 <div class="panel"><p style="margin-top:0"><b>The shop's rules</b></p><ul id="fdR" style="margin:0 0 14px"></ul><p class="msg" id="fdM" aria-live="polite" style="margin:0"></p></div>
 </div>
 <p style="margin-top:16px">The rules come from the real world, not from the data. A table with ten rows can look as if each city had only one customer. That doesn't make it a rule.</p>
+<h3 id="cover" style="margin-top:28px">The shortest list of rules</h3>
+<p>Say these rules hold: A → B, B → C, A → C. The third is unnecessary, because it follows from the first two. If you remove everything that follows from the rest, and every unneeded column on the left, what remains is the <b>canonical cover</b>. It says the same in as few words as possible. From it, you can build good tables almost directly: one table for each rule.</p>
 </div></section>
 
 <section class="band" id="nf"><div class="in">
@@ -103,6 +108,9 @@
 </div>
 <p style="margin-top:16px"><b>The rule:</b> the column that both parts share must decide everything else in at least one of them. Then the split is <a class="term" href="#words" data-g="los">lossless</a>.</p>
 <div class="note"><b>You can't always have everything.</b> Students, subjects and teachers: each teacher teaches one subject, and a student has one teacher for each subject. Split this fully to Boyce-Codd form, and no single table can check the second rule anymore. Third normal form keeps that check, and accepts some repeats. Many designers stop there.</div>
+<h3 id="fourfive" style="margin-top:28px">Two lists that have nothing to do with each other</h3>
+<p>Ann speaks French and German, and she likes chess and swimming. In one table, you'd need four rows, every language with every hobby. If she learns a third language, two more rows appear. No rule of the form "A decides B" is broken, and it's still bad.</p>
+<p>The <b>fourth normal form</b> says: two lists that are independent of each other belong in two tables. The <b>fifth</b> goes one step further. It's for rare cases in which a table can be split into three without loss, but not into two. In everyday work, you'll hardly meet it.</p>
 </div></section>
 
 <section class="band pale" id="plan"><div class="in">

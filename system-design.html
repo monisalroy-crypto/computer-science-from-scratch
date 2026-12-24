@@ -120,6 +120,13 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <tr><td data-label="Way">Stages in a row</td><td data-label="Picture">One takes orders, one cooks, one packs</td><td data-label="Good and bad">Each stage can grow by itself. The slowest one sets the pace</td></tr>
 </tbody></table>
 <p>Real systems mix them: many servers, each with a pool of threads, and slow work handed over to a line behind.</p>
+<h3 id="webserver" style="margin-top:28px">One waiter per table, or one for all?</h3>
+<p>A web server has thousands of visitors at the same time. There are two ways to build it:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way</th><th>How it works</th><th>Good and bad</th></tr></thead><tbody>
+<tr><td data-label="Way">One worker for each connection</td><td data-label="How it works">Each visitor gets a process or thread. The classic way of <b>Apache</b></td><td data-label="Good and bad">Simple, and one crash hurts nobody else. But 10,000 workers need a lot of memory, and most of them only wait</td></tr>
+<tr><td data-label="Way">One loop for many</td><td data-label="How it works">Few workers go around and serve whoever is ready. <b>Nginx</b> works like this</td><td data-label="Good and bad">Little memory. But nobody may do anything long in the loop</td></tr>
+</tbody></table>
+<p>Apache can do a mixture today: a few processes with many threads each, and one thread that looks after quiet connections. Around that, both are built from <b>modules</b>. Whoever needs encryption or a login adds a part, and the core stays small.</p>
 </div></section>
 
 <section class="band pale" id="busy"><div class="in">

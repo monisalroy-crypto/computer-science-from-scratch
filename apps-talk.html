@@ -81,6 +81,18 @@
 <p class="msg" id="apMsg" style="margin-top:14px" aria-live="polite"></p>
 </div>
 </div>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="goodapi" style="margin-top:28px">What makes a good interface?</h3>
+<ul>
+<li><b>Always the same way.</b> If it's called <code>user_id</code> in one place, it isn't <code>userId</code> in the next.</li>
+<li><b>Small.</b> You can add something at any time. You can hardly ever take it away.</li>
+<li><b>Hard to use wrongly.</b> <code>wait(seconds=5)</code> is better than <code>wait(5)</code>. Five what?</li>
+<li><b>Errors that help.</b> Not "Error 400", but "The date must look like 2027-03-31".</li>
+<li><b>Clear promises.</b> What happens if I send it twice? How many requests may I send?</li>
+<li><b>Room to grow.</b> Return a list in pages from the start, even if there are only ten entries today.</li>
+</ul>
+<p>The best test: write an example that uses it <b>before</b> you build it. If the example is ugly, so is the interface.</p>
+</div>
 </div></section>
 
 <section class="band" id="hook"><div class="in">

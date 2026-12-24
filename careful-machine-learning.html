@@ -80,6 +80,12 @@
 <li><b>Dropout</b> switches off random parts of a neural network during training, so that it can't lean on any single one.</li>
 <li><b>Stopping early</b> ends the training when the score on the validation data stops getting better.</li>
 </ul>
+<h3 id="dims" style="margin-top:28px">With many columns, everyone is far away</h3>
+<p>Ten dots on a line lie close together. Ten in a square are farther apart. In a space with 100 directions, nearly everything is far from everything else:</p>
+<pre>for d in (1, 2, 10, 100):
+    w = 0.01 ** (1/d)
+    print(d, round(w, 2))</pre>
+<p>It prints <code>1 0.01</code>, <code>2 0.1</code>, <code>10 0.63</code> and <code>100 0.95</code>. That's how wide a box must be, as a share of each column, to contain 1% of the data. With 100 columns, it's 95% of the whole range. So "similar" no longer means much. This is the <b>curse of dimensionality</b>. What helps: leave out useless columns, combine related ones, or get far more data.</p>
 </div></section>
 
 <section class="band" id="hyper"><div class="in">
@@ -122,6 +128,14 @@
 <div class="panel"><svg id="bnS" viewBox="0 0 340 220" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">So "our model has 92%, theirs has 90%" says very little if each test had 50 examples. A model can be unsure for two reasons: the world is noisy, or it hasn't seen enough. More data helps only with the second.</p>
+<h3 id="theory" style="margin-top:28px">Why does it work on new data at all?</h3>
+<p>A model does well on its examples. Why should it do well on new ones? <b>Learning theory</b> gives an answer in two parts:</p>
+<ul>
+<li><b>The more examples</b>, the less room there is for luck.</li>
+<li><b>The fewer kinds of model you could have chosen</b>, the less likely it is that one fits only by accident.</li>
+</ul>
+<p>How large is the choice? One measure is the <b>VC dimension</b>: how many points can this kind of model separate in every possible way? For a straight line in the plane, it's three. With four, there's always a pattern that no line can split.</p>
+<p>Huge networks have an enormous choice and still often work well on new data. Why, isn't fully understood. That's an open question in research.</p>
 </div></section>
 
 <section class="band pale" id="rep"><div class="in">
@@ -137,6 +151,9 @@
 <h3 style="margin-top:26px">Try it in Python</h3>
 <p>Five-fold cross-validation from scratch. The "model" guesses the average of its k nearest neighbors. Which k does best?</p>
 <div id="mE"></div>
+<h3 id="open" style="margin-top:28px">Open for checking</h3>
+<p><b>Open science</b> means: you don't only publish the result, but also the data, the program and the plan. Then others can recalculate it, find mistakes and build on it.</p>
+<p>There are limits. If the data is about people, removing their names isn't enough, because a few details together can give somebody away. Then share made-up data of the same shape, or let people work with the real data only in a protected place.</p>
 </div></section>
 
 

@@ -305,6 +305,16 @@ END</pre>
 <tr><td data-label="Before (by name)">Cem, Oslo</td><td data-label="Stable, by city">Ben, Rome</td><td data-label="Not stable, by city">Ana, Rome</td></tr>
 </tbody></table>
 <p>Insertion sort and merge sort are stable if they're written with care. Quicksort and selection sort usually aren't. Python's own <code>sorted()</code> promises to be stable, so you can sort by the less important thing first and by the more important one last.</p>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="heapsort" style="margin-top:28px">Always take the smallest</h3>
+<p>Put everything into a <a href="data-structures-2.html">heap</a>, where the smallest is always on top. Then take out the top one again and again. The list comes out sorted:</p>
+<pre>import heapq
+a = [5, 2, 9, 1]
+heapq.heapify(a)
+print([heapq.heappop(a)
+       for _ in range(4)])</pre>
+<p>It prints <code>[1, 2, 5, 9]</code>. This is <b>heapsort</b>. Unlike quicksort, it never has a really bad day. Our short program builds a new list, but the usual version sorts inside the old one and needs no extra list. In practice, it's often a bit slower, because it jumps around in memory.</p>
+</div>
 </div></section>
 
 <section class="band pale" id="searching"><div class="in">
@@ -344,6 +354,12 @@ END</pre>
 </tbody></table></div>
 <p class="muted" style="margin-top:8px">The CS Unplugged "Battleships" game shows the same thing: with 26 hidden ships, an unsorted row takes 1 to 26 shots, a sorted row finds any ship in 5.</p>
 </div>
+</div>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="textfind" style="margin-top:28px">Find a word without looking at every letter</h3>
+<p>You're looking for "banana" in a long text. The simple way compares at each position. A better idea, from Boyer and Moore: look at the <b>last</b> letter first. If there's an "x" in the text at that place, "banana" can't cover it at all, because it contains no x. So jump six letters ahead at once.</p>
+<p>Another method, called <b>KMP</b>, never goes back in the text. It works out beforehand, from the word alone, how much of what already fits can be kept after a mismatch.</p>
+<p>Both save a lot of comparing. With the first one, the longer the word, the bigger the jumps can be.</p>
 </div>
 </div></section>
 
@@ -544,6 +560,20 @@ print(count(["a", ["b", ["c"]]]))</pre>
 </tbody></table>
 <p>On paper, the linked list looks like the clear winner. Bjarne Stroustrup, who created the language C++, showed by measuring that the ordinary list wins, and by a lot. Only when the single items are very large does it turn around.</p>
 <p>So was Big O wrong? No. In both ways, the work roughly quadruples when the row doubles. Big O tells you that, and it's right. It just doesn't say which of two methods with the same pattern is quicker. For that, there's only one way: <b>measure</b>.</p>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="countsort" style="margin-top:28px">Sorting without comparing</h3>
+<p>You want to sort a million people by age. You don't have to compare anyone. Just make one box for each age, from 0 to 120, and count:</p>
+<pre>ages = [30, 7, 30, 2, 7, 30]
+box = [0] * 121
+for a in ages:
+    box[a] += 1
+out = []
+for a in range(121):
+    out += [a] * box[a]
+print(out)</pre>
+<p>It prints <code>[2, 7, 7, 30, 30, 30]</code>. This is <b>counting sort</b>. It looks at each person once, so it's faster than n × log n. It only works when there are few possible values. For names or amounts with decimals, it would need far too many boxes.</p>
+<p>For longer numbers, sort by the last digit first, then by the one before, and so on, each time keeping the order from before. That's <b>radix sort</b>. Old card-sorting machines worked like that. For decimals, use boxes for whole ranges, such as 0 to 10, and sort inside each box. That's <b>bucket sort</b>.</p>
+</div>
 </div></section>
 
 <section class="band pale" id="quiz-sec"><div class="in">
@@ -554,7 +584,7 @@ print(count(["a", ["b", ["c"]]]))</pre>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Even a binary search proved correct later failed on huge lists.<span><a href="https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/">Nearly All Binary Searches and Mergesorts are Broken</a>, Joshua Bloch, Google Research.</span></li><li>Python promises stable sorting.<span><a href="https://docs.python.org/3/howto/sorting.html">Sorting Techniques</a>, Python documentation.</span></li><li>An ordinary list beats a linked list for sorted inserts of small items.<span><a href="https://isocpp.org/blog/2014/06/stroustrup-lists">Are lists evil?</a>, Bjarne Stroustrup, isocpp.org.</span></li><li>Crafted form names could tie up web servers, December 2011.<span><a href="https://www.kb.cert.org/vuls/id/903934">Vulnerability note 903934</a>, CERT Coordination Center.</span></li><li>Python mixes a secret into its text hashes.<span><a href="https://lwn.net/Articles/574761/">Python hash with SipHash</a>, LWN.net.</span></li></ul>
+<ul><li>Even a binary search proved correct later failed on huge lists.<span><a href="https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/">Nearly All Binary Searches and Mergesorts are Broken</a>, Joshua Bloch, Google Research.</span></li><li>Python promises stable sorting.<span><a href="https://docs.python.org/3/howto/sorting.html">Sorting Techniques</a>, Python documentation.</span></li><li>An ordinary list beats a linked list for sorted inserts of small items.<span><a href="https://isocpp.org/blog/2014/06/stroustrup-lists">Are lists evil?</a>, Bjarne Stroustrup, isocpp.org.</span></li><li>Crafted form names could tie up web servers, December 2011.<span><a href="https://www.kb.cert.org/vuls/id/903934">Vulnerability note 903934</a>, CERT Coordination Center.</span></li><li>Python mixes a secret into its text hashes.<span><a href="https://lwn.net/Articles/574761/">Python hash with SipHash</a>, LWN.net.</span></li><li>KMP and Boyer-Moore.<span><a href="https://www.cs.princeton.edu/courses/archive/fall05/cos226/lectures/stringsearch.pdf">String Searching (lecture)</a>, Princeton University.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>

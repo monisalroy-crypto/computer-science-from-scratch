@@ -77,6 +77,14 @@ for sure in (.99, .7, .5, .01):
 <p>So take 32 examples at random, make a rough guess at the direction, and step. Then take the next 32. The path wobbles, but you've taken thousands of steps before the careful walker has taken two. The small group is called a <b>mini-batch</b>. Once through all the examples is an <b>epoch</b>.</p>
 <p>A second trick is <b>momentum</b>. Don't start fresh at each step. Keep some of the speed you had, like a ball that rolls. It rolls through small dents, and the wobbles to the left and right cancel out.</p>
 <p>Both ideas are much older than today's AI. Walking downhill step by step goes back to the mathematician Cauchy, in 1847.</p>
+<h3 id="likely" style="margin-top:28px">Which setting makes the data least surprising?</h3>
+<p>A coin shows heads 7 times out of 10. How crooked is it? Try each possible value and ask: how likely would exactly this result have been?</p>
+<pre>def chance(p):
+    return p**7 * (1-p)**3
+r = range(101)
+tries = [i/100 for i in r]
+print(max(tries, key=chance))</pre>
+<p>It prints <code>0.7</code>. This is <b>maximum likelihood</b>: choose the setting under which what you saw is least surprising. The usual ways to measure mistakes come from this idea. Squared misses fit when errors follow a bell curve, and cross-entropy fits yes-or-no questions.</p>
 </div></section>
 
 <section class="band" id="fit"><div class="in">
@@ -116,6 +124,15 @@ for sure in (.99, .7, .5, .01):
 <div class="panel"><svg id="kmD" viewBox="0 0 340 250" role="img" aria-label="Customers by visits and spending"></svg></div>
 </div>
 <p style="margin-top:16px">The computer finds the groups, but it can't tell you what they mean. "Loyal regulars" and "big gift buyers" are names that a person gives them.</p>
+<h3 id="softgroups" style="margin-top:28px">Groups with soft edges</h3>
+<p>Is a customer who buys on weekdays and weekends in group A or B? Instead of deciding, you can say: "70% A, 30% B." A <b>Gaussian mixture</b> describes each group as a bell curve. To find them, take turns:</p>
+<ul>
+<li>Guess where the groups are.</li>
+<li>For each point, work out how much it belongs to each group.</li>
+<li>Move the groups to fit these shares. Then repeat.</li>
+</ul>
+<p>This back and forth is called <b>EM</b>, for expectation and maximization.</p>
+<p>A <b>self-organizing map</b> does something else: it lays the data out on a small grid so that similar things end up next to each other. You then see the groups with your own eyes.</p>
 </div></section>
 
 <section class="band" id="split"><div class="in">
@@ -127,6 +144,8 @@ for sure in (.99, .7, .5, .01):
 </tbody></table>
 <p style="margin-top:16px">If you keep peeking at the test set and adjusting, it slowly becomes practice too, and your score stops being honest.</p>
 <p>You can watch a model learn its homework by heart in <a href="decision-trees.html">Decision trees and forests</a>.</p>
+<h3 id="layers" style="margin-top:28px">A fair split</h3>
+<p>Only 2 in 100 payments are fraud. If you split at random, the test part may hardly contain any. So split the two groups separately and take the same share of each. This is a <b>stratified</b> split. It's a good default whenever something is rare.</p>
 </div></section>
 
 <section class="band pale" id="leak"><div class="in">
@@ -180,6 +199,15 @@ for sure in (.99, .7, .5, .01):
 <tr><td data-label="Really was">Fox</td><td data-label="Said cat">2</td><td data-label="Said dog">18</td><td data-label="Said fox">30</td></tr>
 </tbody></table>
 <p>The numbers on the way from top left to bottom right are correct. Overall, 122 of 150 are right, or 81%. That sounds fine. But the table shows at a glance: foxes are often taken for dogs. Now you know what to collect more pictures of.</p>
+<h3 id="scores" style="margin-top:28px">Scores for numbers, and one for every limit</h3>
+<p>If a model guesses prices, "right or wrong" makes no sense. You measure how far off it is:</p>
+<pre>miss = [1, 1, 1, 9]
+n = len(miss)
+mae = sum(miss) / n
+sq = sum(m*m for m in miss) / n
+print(mae, round(sq ** 0.5, 1))</pre>
+<p>It prints <code>3.0 4.6</code>. The first is the average miss, <b>MAE</b>. The second, <b>RMSE</b>, squares the misses first, so one big one weighs more. Take it if big misses are especially bad.</p>
+<p>For yes or no, a model usually gives a number, and you choose the limit. Each limit catches some real cases and raises some false alarms. Draw both for all limits, and you get the <b>ROC curve</b>. The area under it, the <b>AUC</b>, is 1 for perfect and 0.5 for a coin toss. It has a simple meaning: how often does a real case get a higher number than a false one?</p>
 </div></section>
 
 <section class="band pale" id="trap"><div class="in">
