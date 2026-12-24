@@ -130,6 +130,15 @@ input[type=range]{width:100%;min-height:44px;padding:0;border:0;accent-color:var
 <div class="row"><button id="tNum" class="on">5 + 3 (numbers)</button><button id="tStr">"5" + "3" (strings)</button><button id="tMix">"5" + 3 (mixed)</button></div>
 <div class="out" id="tOut"></div>
 <p class="muted" id="tWhy"></p>
+<h3 id="whatis" style="margin-top:28px">What a type really is</h3>
+<p>A type is two things together: <b>which values are possible</b>, and <b>what you may do with them</b>.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Type</th><th>Possible values</th><th>What you may do</th></tr></thead><tbody>
+<tr><td data-label="Type">True or false (bool)</td><td data-label="Possible values">Just two</td><td data-label="What you may do">and, or, not</td></tr>
+<tr><td data-label="Type">Whole number (int)</td><td data-label="Possible values">…, −1, 0, 1, 2, …</td><td data-label="What you may do">Add, compare, divide</td></tr>
+<tr><td data-label="Type">Text (str)</td><td data-label="Possible values">Any row of characters</td><td data-label="What you may do">Join, search, cut</td></tr>
+</tbody></table>
+<p>So "3" + "4" is "34", and 3 + 4 is 7. The plus sign is the same, but the type decides what it means.</p>
+<p>From small types, you can build larger ones. A list of texts. A record with a name and an age. Or "a number or nothing", for somebody who didn't tell you their age. In Python, that's written <code>int | None</code>. It's useful, because it reminds you to think about the "nothing".</p>
 </div></section>
 
 <section class="band pale" id="ifs"><div class="in">

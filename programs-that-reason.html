@@ -82,6 +82,7 @@
 <div class="panel"><ol class="cl" id="rsS"></ol></div>
 </div>
 <p style="margin-top:16px"><b>The trick:</b> from "A or B" and "not A or C" you get "B or C". A is either true or false. If it's false, B must hold. If it's true, C must hold. So A can be crossed out. John Alan Robinson showed in 1965 that for logic with ∀ and ∃ too, this one step, together with the matching below, is enough to reach a contradiction whenever there is one.</p>
+<p><b>Where it's used:</b> in programs that prove theorems. Prolog uses a quick, special form of it. Modern <b>SAT solvers</b>, which check chip designs and sort out which package versions fit together, are close relatives.</p>
 </div></section>
 
 <section class="band" id="prolog"><div class="in">
@@ -118,6 +119,30 @@
 <div class="panel"><p class="out" id="btS" aria-live="polite"></p></div>
 </div>
 <p style="margin-top:16px">So the order of the rules matters after all. Put the rule that calls itself first, and Prolog may run in circles forever. That's where the pure idea "just say what's true" meets a real machine. The sign <code>!</code>, called a cut, tells Prolog: don't go back past this point. It saves work, and it can also throw away right answers.</p>
+<h3 id="chaining" style="margin-top:28px">Two directions: from the facts, or from the question</h3>
+<p>You know: it rains. You know the rules "if it rains, the grass is wet" and "if the grass is wet, the match is off". There are two ways to use them.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Direction</th><th>How it goes</th><th>Good for</th></tr></thead><tbody>
+<tr><td data-label="Direction">Forward chaining</td><td data-label="How it goes">Start with the facts. Use every rule that fits, until nothing new comes out.</td><td data-label="Good for">Alarms and watching: tell me everything that follows</td></tr>
+<tr><td data-label="Direction">Backward chaining</td><td data-label="How it goes">Start with the question. Which rule could prove it? Then prove what that rule needs.</td><td data-label="Good for">Answering one question. Prolog works this way</td></tr>
+</tbody></table>
+<p>Forward chaining takes only a few lines:</p>
+<pre>rules = [
+  ({"rain"}, "wet grass"),
+  ({"wet grass"}, "match off"),
+  ({"snow"}, "cold")]
+facts = {"rain"}
+changed = True
+while changed:
+    changed = False
+    for needs, new in rules:
+        if new in facts:
+            continue
+        if needs &lt;= facts:
+            facts.add(new)
+            changed = True
+print(sorted(facts))</pre>
+<p>It prints <code>['match off', 'rain', 'wet grass']</code>. "cold" is missing, because nobody said that it snows.</p>
+<p><b>Where you meet it:</b> in the 1970s and 80s, researchers and companies put hundreds or thousands of such rules into <b>expert systems</b>. One suggested medicines for infections, but never got into daily use. Another put together computer orders for a manufacturer, year after year. Today the same idea decides on discounts, insurance claims and spam rules. Its weak spot is the same as then: people have to write and update every rule.</p>
 </div></section>
 
 <section class="band pale" id="unknown"><div class="in">
@@ -131,6 +156,27 @@
 <div class="panel"><p style="margin:0 0 8px"><b>And what if something new is learned?</b></p><div class="row" role="group" aria-label="What we know about Pip" id="nmB"></div><p class="msg" id="nmM" aria-live="polite" style="margin:12px 0 0"></p></div>
 </div>
 <p style="margin-top:16px">In strict logic, new facts can never take a conclusion back. In everyday life they do so all the time. Rules with exceptions are called <a class="term" href="#words" data-g="nonmono">default reasoning</a>. Medical databases and the web of facts usually assume an open world, because nobody has written everything down.</p>
+<h3 id="ontologies" style="margin-top:28px">Writing down what things are</h3>
+<p>You know that a robin has feathers, even if nobody told you. A robin is a bird, and birds have feathers. A program needs that written down.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Name</th><th>What it is</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Name">Semantic network</td><td data-label="What it is">Things as dots, links as arrows with a name</td><td data-label="Example">robin → is a → bird → has → feathers</td></tr>
+<tr><td data-label="Name">Ontology</td><td data-label="What it is">An agreed list of kinds of things, and how they may be linked</td><td data-label="Example">In medicine: every pneumonia is a lung disease</td></tr>
+<tr><td data-label="Name">Description logic</td><td data-label="What it is">The strict language behind many ontologies, kept small so that a program can always finish checking it</td><td data-label="Example">"A parent is a person with at least one child"</td></tr>
+<tr><td data-label="Name">Semantic Web</td><td data-label="What it is">The idea of publishing such facts on the web so that programs can read them</td><td data-label="Example">A page that says: this is a recipe, it takes 20 minutes</td></tr>
+</tbody></table>
+<p>The facts are often stored in threes: <b>thing, link, thing</b>. "Oslo, is the capital of, Norway." Millions of those together are called a <b>knowledge graph</b>.</p>
+<p><b>Where you meet it:</b> the info box next to search results, and the lists of diseases that hospitals share, so that two systems mean the same thing by the same code.</p>
+<h3 id="changing" style="margin-top:28px">When things change, or somebody disagrees</h3>
+<p>Pure logic never takes anything back. Life does. Some answers that people in AI have found:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Question</th><th>Idea</th></tr></thead><tbody>
+<tr><td data-label="Question">What if a new fact changes the conclusion?</td><td data-label="Idea"><b>Default reasoning:</b> birds fly, unless we hear otherwise. Learn that Pingu is a penguin, and "Pingu flies" is taken back. Logic of this kind is called non-monotonic.</td></tr>
+<tr><td data-label="Question">What does an action change?</td><td data-label="Idea"><b>Situation and event calculus:</b> write down what's true before and after each step. The hard part is saying what does <i>not</i> change. That's the <b>frame problem</b>.</td></tr>
+<tr><td data-label="Question">When, and where?</td><td data-label="Idea"><b>Reasoning about time and space:</b> "before", "during", "inside" and "next to" get their own rules. Lunch is during the meeting, the call is during lunch, so the call is during the meeting.</td></tr>
+<tr><td data-label="Question">Who's right?</td><td data-label="Idea"><b>Argumentation:</b> list the arguments, and which one attacks which. An argument stands if all its attackers are beaten.</td></tr>
+<tr><td data-label="Question">Have we seen this before?</td><td data-label="Idea"><b>Case-based reasoning:</b> find the most similar old case, and adapt its solution. Help desks work like this.</td></tr>
+<tr><td data-label="Question">Which combinations are allowed at all?</td><td data-label="Idea"><b>Answer set programming:</b> describe the rules, and a solver lists every solution that fits, such as all valid timetables.</td></tr>
+</tbody></table>
+<p>A <b>model-based</b> system goes one step further. It knows how a machine should work, compares that with what it measures, and works out which part must be broken.</p>
 </div></section>
 
 <section class="band" id="price"><div class="in">
@@ -158,7 +204,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Resolution alone is enough to find a contradiction whenever there is one.<span><a href="http://web.stanford.edu/class/linguist289/robinson65.pdf">A Machine-Oriented Logic Based on the Resolution Principle</a>, J. A. Robinson, 1965.</span></li><li>SAT solvers are used to check hardware and software, and for software dependencies.<span><a href="https://cs.rochester.edu/~schubert/444/lecture-notes/sat-solving-fichte-et-al23.pdf">The Silent (R)evolution of SAT</a>, Fichte and others, Communications of the ACM, 2023.</span></li><li>In Prolog, \+ means &quot;cannot be proven&quot;.<span><a href="https://cs.fit.edu/~pkc/classes/ai/swi-prolog/Manual/control.html">Control predicates</a>, SWI-Prolog manual.</span></li></ul>
+<ul><li>Resolution alone is enough to find a contradiction whenever there is one.<span><a href="http://web.stanford.edu/class/linguist289/robinson65.pdf">A Machine-Oriented Logic Based on the Resolution Principle</a>, J. A. Robinson, 1965.</span></li><li>SAT solvers are used to check hardware and software, and for software dependencies.<span><a href="https://cs.rochester.edu/~schubert/444/lecture-notes/sat-solving-fichte-et-al23.pdf">The Silent (R)evolution of SAT</a>, Fichte and others, Communications of the ACM, 2023.</span></li><li>In Prolog, \+ means &quot;cannot be proven&quot;.<span><a href="https://cs.fit.edu/~pkc/classes/ai/swi-prolog/Manual/control.html">Control predicates</a>, SWI-Prolog manual.</span></li><li>A medical program from Stanford that never got into daily use.<span><a href="https://en.wikipedia.org/wiki/MYCIN">MYCIN</a>, Wikipedia.</span></li><li>A program that put together computer orders from 1980.<span><a href="https://en.wikipedia.org/wiki/Xcon">Xcon</a>, Wikipedia.</span></li></ul>
 <div class="srckeep"><p class="src">The people, flights and rules in the demos are invented. Resolution: J. A. Robinson, "A Machine-Oriented Logic Based on the Resolution Principle", 1965. A free full Prolog: <a href="https://www.swi-prolog.org/">SWI-Prolog</a>.</p></div></div><!--/sources-->
 </div></section>
 

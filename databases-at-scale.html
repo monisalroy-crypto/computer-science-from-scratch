@@ -78,6 +78,19 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>Neither changed the other's row, so nobody had to wait. Each worked with an old picture in which everything was fine. This is called <b>write skew</b>.</p>
 <p>What helps? Ask the database for its strictest level, called SERIALIZABLE. It then makes sure that the result is one that could also have come from doing things one after another. If not, it stops one of the two, and your program tries again. Or lock the rows that you read, not only those that you change.</p>
 <p>Many databases use a weaker level unless you ask. So when a rule is about <b>several rows together</b>, think of the two doctors.</p>
+<h3 id="twophase" style="margin-top:28px">Three ways to keep people apart</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way</th><th>How it works</th><th>Good when</th></tr></thead><tbody>
+<tr><td data-label="Way">Two-phase locking</td><td data-label="How it works">First only collect locks, then only let go. Never take a new one after giving one back</td><td data-label="Good when">Many want the same rows</td></tr>
+<tr><td data-label="Way">Optimistic</td><td data-label="How it works">Just work, and check at the end whether somebody was faster. If so, start again</td><td data-label="Good when">Clashes are rare</td></tr>
+<tr><td data-label="Way">Timestamps</td><td data-label="How it works">Each transaction gets a number at the start. What comes too late for its number must start again</td><td data-label="Good when">Nobody should wait</td></tr>
+</tbody></table>
+<p>All three aim at the same thing: <b>serializable</b>. The result is one that could also have come from doing everything one after another.</p>
+<p>Even websites use the optimistic way:</p>
+<pre>UPDATE pages
+SET text = 'new', version = 8
+WHERE id = 5 AND version = 7;</pre>
+<p>If no row was changed, somebody else saved in the meantime. Then the site says: "This page has changed since you opened it."</p>
+<p>Against deadlocks there are three answers: always lock in the same order, give up after a while, or look for circles of waiting and stop one of them.</p>
 </div></section>
 
 <section class="band pale" id="plug"><div class="in">
@@ -91,6 +104,15 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><ol id="waL" style="margin:0;padding-left:22px"></ol><p id="waA" style="margin-bottom:0"></p></div>
 </div>
+<h3 id="aries" style="margin-top:28px">Three steps after a crash</h3>
+<p>Changed pages stay in memory for a while, because writing each one at once would be slow. So after a crash, the disk is a mess. Some finished changes are missing, and some unfinished ones are already there. The log puts it right, in three steps:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Step</th><th>What the database does</th></tr></thead><tbody>
+<tr><td data-label="Step">Analysis</td><td data-label="What the database does">Read the log: who was finished, who wasn't, and which pages may be out of date?</td></tr>
+<tr><td data-label="Step">Redo</td><td data-label="What the database does">Repeat everything that's missing on the disk, also the unfinished</td></tr>
+<tr><td data-label="Step">Undo</td><td data-label="What the database does">Take back what belonged to the unfinished ones, from last to first</td></tr>
+</tbody></table>
+<p>Two rules make that possible. The log entry must be on the disk <b>before</b> the changed page. And a transaction only counts as finished once its last log entry is safely written.</p>
+<p>The method is called <b>ARIES</b> and comes from IBM, in 1992. Many databases use it or something like it. So that the log doesn't have to be read from the very beginning, the database makes a note from time to time: a <b>checkpoint</b>.</p>
 </div></section>
 
 <section class="band" id="copies"><div class="in">
@@ -140,6 +162,16 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <li>Treat the few very famous accounts differently from the rest.</li>
 </ul>
 <p>You'll find the same thing in a supermarket. Ten checkouts don't help if everybody wants the one with the free samples.</p>
+<h3 id="parallel" style="margin-top:28px">Many machines, one database</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Design</th><th>What is shared</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Design">Shared memory</td><td data-label="What is shared">All processors use the same memory</td><td data-label="Example">One large server</td></tr>
+<tr><td data-label="Design">Shared disk</td><td data-label="What is shared">Each machine has its own memory, all use the same storage</td><td data-label="Example">Many cloud databases</td></tr>
+<tr><td data-label="Design">Shared nothing</td><td data-label="What is shared">Each has its own memory and its own disk, and owns a part of the data</td><td data-label="Example">Large data warehouses</td></tr>
+</tbody></table>
+<p>"Shared nothing" grows best, because nobody waits for anybody. But a question about everything must go to all.</p>
+<p>Two words help when you compare offers. <b>Speedup:</b> the same job on twice as many machines, ideally in half the time. <b>Scale-up:</b> twice the data on twice as many machines, ideally in the same time. Neither is ever quite reached, because the machines have to talk to each other.</p>
+<p>To the program, all of it looks like one database. Behind that, a planner decides whether to send the question to the data or the data to the question. Usually the question is much smaller. If a change touches several machines, they need a joint yes: <a href="distributed-systems.html#vote">two-phase commit</a>.</p>
+<p>It also works with <b>different</b> databases: one place takes the question, asks each system in its own language, and joins the answers. That's called a <b>federated</b> query. It's handy when two companies merge, and slower than one single database.</p>
 </div></section>
 
 <section class="band" id="kinds"><div class="in">
@@ -171,7 +203,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>The SQL standard&#x27;s own default is the strictest level, serializable.<span><a href="https://www.postgresql.org/docs/16/sql-set-transaction.html">SET TRANSACTION</a>, PostgreSQL documentation.</span></li><li>PostgreSQL starts with read committed.<span><a href="https://www.postgresql.org/docs/current/transaction-iso.html">Transaction Isolation</a>, PostgreSQL documentation.</span></li><li>43 seconds without a connection, and a day of repair.<span><a href="https://github.blog/news-insights/company-news/oct21-post-incident-analysis/">October 21 post-incident analysis</a>, GitHub, 2018.</span></li><li>What the strictest level promises, and that you must retry.<span><a href="https://www.postgresql.org/docs/current/transaction-iso.html">Transaction Isolation</a>, PostgreSQL documentation.</span></li></ul>
+<ul><li>The SQL standard&#x27;s own default is the strictest level, serializable.<span><a href="https://www.postgresql.org/docs/16/sql-set-transaction.html">SET TRANSACTION</a>, PostgreSQL documentation.</span></li><li>PostgreSQL starts with read committed.<span><a href="https://www.postgresql.org/docs/current/transaction-iso.html">Transaction Isolation</a>, PostgreSQL documentation.</span></li><li>43 seconds without a connection, and a day of repair.<span><a href="https://github.blog/news-insights/company-news/oct21-post-incident-analysis/">October 21 post-incident analysis</a>, GitHub, 2018.</span></li><li>What the strictest level promises, and that you must retry.<span><a href="https://www.postgresql.org/docs/current/transaction-iso.html">Transaction Isolation</a>, PostgreSQL documentation.</span></li><li>Three steps after a crash: analysis, redo, undo.<span><a href="https://en.wikipedia.org/wiki/Algorithms_for_Recovery_and_Isolation_Exploiting_Semantics">Algorithms for Recovery and Isolation Exploiting Semantics</a>, Wikipedia.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL, transaction isolation</a>, for the problems and levels. The customers are made up. The sharding numbers are worked out on your device.</p></div></div><!--/sources-->
 </div></section>
 

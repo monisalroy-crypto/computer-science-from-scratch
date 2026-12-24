@@ -189,6 +189,14 @@ it gets:   2,105,032,704 bytes</pre>
 <div class="panel"><p style="margin-top:0"><b>The nets</b></p><ul style="margin-bottom:0"><li><a class="term" href="#words" data-g="sast">Code scanner</a>: reads the code without running it</li><li><b>Parts checker:</b> knows which libraries have known holes</li><li><b>Secret finder:</b> looks for keys and passwords</li><li><a class="term" href="#words" data-g="fuzz">Fuzzer</a>: throws endless nonsense at the program until it falls over</li><li><b>A second person:</b> understands what the code is <b>meant</b> to do</li></ul></div>
 </div>
 <p style="margin-top:16px"><b>And code written by an AI?</b> It needs the same nets. It has learned from good and bad examples alike, and it sounds just as confident either way. Whoever puts it into the program is responsible for it.</p>
+<h3 id="engineering" style="margin-top:28px">Security as a building plan</h3>
+<p>A bridge engineer doesn't ask "will something happen?" but "what will happen when it does?". <b>Security engineering</b> does the same for systems. They should keep doing their job in spite of three things:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>What</th><th>Example</th><th>Plan for it</th></tr></thead><tbody>
+<tr><td data-label="What">Mistakes</td><td data-label="Example">Somebody deletes the wrong folder</td><td data-label="Plan for it">Backups, a question before big steps</td></tr>
+<tr><td data-label="What">Accidents</td><td data-label="Example">A fire in the data center</td><td data-label="Plan for it">A second place</td></tr>
+<tr><td data-label="What">Attacks</td><td data-label="Example">Somebody looks for the weakest point on purpose</td><td data-label="Plan for it">Few rights, several layers, watching</td></tr>
+</tbody></table>
+<p>The difference: accidents don't choose. An attacker does, and always takes the easiest way in. So you begin with questions: what's worth protecting? Against whom? What would it cost if it failed? Then you choose, build, test, watch, and start over, because the system and the attackers keep changing.</p>
 </div></section>
 
 <section class="band pale" id="list"><div class="in">

@@ -65,6 +65,16 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><svg id="waD" viewBox="0 0 340 220" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">This is <a class="term" href="#words" data-g="inter">interference</a>. The numbers behind the chances ("amplitudes") can also be <b>negative</b>. So two ways to the same result can cancel each other out. Every quantum algorithm lives on this: wrong answers fade, right ones grow.</p>
+<h3 id="slits" style="margin-top:28px">The experiment behind it</h3>
+<p>Send light through two narrow slits. On the wall behind them, you don't see two stripes but many: bright, dark, bright. The two waves add up in some places and cancel out in others.</p>
+<p>Now send single particles of light, one after another. Each arrives as <b>one dot</b>. But after thousands of dots, the stripes are back. Each particle behaves as if it had taken both ways.</p>
+<p>And if you put a detector at the slits, to see which way it takes? The stripes are gone. Finding out the way destroys the pattern. You can't have both. Physicists call this <b>complementarity</b>. It's a close relative of the <b>uncertainty principle</b>.</p>
+<p>A quantum computer rests on three rules from this:</p>
+<ul>
+<li><b>Superposition:</b> a state can be a combination of others, with plus and minus signs that can cancel out.</li>
+<li><b>Change without loss:</b> each gate turns the state in a way that can be undone.</li>
+<li><b>Measuring:</b> you get one of the possible answers, with a chance given by the mixture, and the mixture is gone.</li>
+</ul>
 </div></section>
 
 <section class="band pale" id="circuit"><div class="in">
@@ -80,6 +90,28 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><svg id="ciD" viewBox="0 0 340 230" role="img"></svg><div class="row" style="margin-top:14px"><button type="button" class="primary" id="ciG">Measure 1,000 times</button></div><p class="msg" id="ciX" aria-live="polite" style="margin-top:14px"></p></div>
 </div>
+<h3 id="matrices" style="margin-top:28px">The gates are small tables</h3>
+<p>A qubit is two numbers: one for 0, one for 1. Square them, and you get the chances. A gate is a little table, a <b>matrix</b>, that turns two numbers into two new ones.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Gate</th><th>What it does</th><th>Table</th></tr></thead><tbody>
+<tr><td data-label="Gate">X</td><td data-label="What it does">swaps 0 and 1</td><td data-label="Table">0 1 / 1 0</td></tr>
+<tr><td data-label="Gate">Z</td><td data-label="What it does">changes the sign of the 1</td><td data-label="Table">1 0 / 0 −1</td></tr>
+<tr><td data-label="Gate">H</td><td data-label="What it does">makes a mixture out of 0</td><td data-label="Table">1 1 / 1 −1, all divided by √2</td></tr>
+</tbody></table>
+<pre>h = 0.5 ** 0.5
+X = [[0, 1], [1, 0]]
+Z = [[1, 0], [0, -1]]
+H = [[h, h], [h, -h]]
+def use(g, q):
+    return [g[0][0]*q[0]
+            + g[0][1]*q[1],
+            g[1][0]*q[0]
+            + g[1][1]*q[1]]
+q = use(H, [1, 0])
+print([round(a*a, 2) for a in q])
+q = use(H, use(Z, q))
+print([round(a*a, 2) for a in q])</pre>
+<p>It prints <code>[0.5, 0.5]</code> and then <code>[0.0, 1.0]</code>. First it's pure chance. Then Z changes only a sign. If you measured now, the chances would still be half and half. But after the second H, the answer is surely 1.</p>
+<p>Two qubits need four numbers, for 00, 01, 10 and 11. If they have nothing to do with each other, you get these by multiplying each number of one with each of the other. That's the <b>tensor product</b>. An entangled pair can't be split up like that, and this is just what entangled means. Four standard examples of pairs that are linked as strongly as possible are called the <b>Bell states</b>.</p>
 </div></section>
 
 <section class="band" id="link"><div class="in">
@@ -111,6 +143,17 @@ for a0, a1, b0, b1 in plans:
 print(best / 4)</pre>
 <p>It prints 0.75. No plan wins more than 75% of the time. With entangled qubits, about 85% is possible, and experiments have confirmed the effect. So "they had agreed on all the answers" can't be the whole story.</p>
 <p>And still, nobody can send a message this way. Each player alone sees nothing but pure chance. Only when they compare their lists, by an ordinary call, does the pattern show.</p>
+<h3 id="teleport" style="margin-top:28px">No copies, but teleporting</h3>
+<p>You can't copy an unknown qubit. No machine can, and this isn't a matter of better engineering. It follows from the rules and is called the <b>no-cloning theorem</b>. So there's no backup in the usual sense, and a listener on a line can't secretly keep a copy.</p>
+<p>But you can <b>move</b> a qubit's state, without sending the qubit:</p>
+<ul>
+<li>Amy and Ben each hold one half of an entangled pair.</li>
+<li>Amy measures her qubit together with her half. She gets two ordinary bits. Her original is now gone.</li>
+<li>She sends the two bits to Ben, by phone if she likes.</li>
+<li>They tell Ben which gates to use on his half. Now it has the state that Amy's had.</li>
+</ul>
+<p>It's called <b>teleportation</b>, but nothing beams through space, and nothing is faster than light: without the two bits, Ben has only noise. That entangled particles can never carry a message by themselves is the <b>no-signaling theorem</b>.</p>
+<p><b>What it's for:</b> linking quantum computers. A future "quantum internet" would pass states along in this way. So far, there are only experiments.</p>
 </div></section>
 
 <section class="band pale" id="search"><div class="in">
@@ -125,6 +168,16 @@ print(best / 4)</pre>
 <div class="panel"><svg id="grD" viewBox="0 0 340 230" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">For a million boxes, about 800 rounds would be enough. That's a good gain, but not a miracle. <b>Shor's method</b> from 1994 is a much larger one: it can take apart large numbers, which much of today's encryption relies on.</p>
+<h3 id="recipes" style="margin-top:28px">The famous recipes</h3>
+<p>Many quantum algorithms work alike: put all inputs into a mixture, let the answer mark something, and let the waves cancel until the right thing remains.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Recipe</th><th>The question</th><th>Ordinary computer</th><th>Quantum</th></tr></thead><tbody>
+<tr><td data-label="Recipe">Deutsch-Jozsa</td><td data-label="The question">Does this function always give the same, or half 0 and half 1?</td><td data-label="Ordinary computer">up to more than half of all inputs, to be sure</td><td data-label="Quantum">1 call</td></tr>
+<tr><td data-label="Recipe">Bernstein-Vazirani</td><td data-label="The question">Which secret pattern of n bits is inside?</td><td data-label="Ordinary computer">n calls</td><td data-label="Quantum">1 call</td></tr>
+<tr><td data-label="Recipe">Simon</td><td data-label="The question">Which hidden shift gives the same result again?</td><td data-label="Ordinary computer">a number that grows explosively</td><td data-label="Quantum">about n calls</td></tr>
+<tr><td data-label="Recipe">Grover</td><td data-label="The question">Where's the marked one among N?</td><td data-label="Ordinary computer">about N ÷ 2</td><td data-label="Quantum">about √N</td></tr>
+<tr><td data-label="Recipe">Shor</td><td data-label="The question">Which numbers were multiplied?</td><td data-label="Ordinary computer">no quick way is known</td><td data-label="Quantum">quick, on a large, reliable machine</td></tr>
+</tbody></table>
+<p>The first three are useless in daily life. They were built to show that a gap exists. But Simon's idea led Peter Shor to his recipe, and that one is changing how the whole world encrypts.</p>
 </div></section>
 
 <section class="band" id="noise"><div class="in">
@@ -137,6 +190,16 @@ print(best / 4)</pre>
 </div>
 <div class="panel"><svg id="noD" viewBox="0 0 340 120" role="img"></svg><p style="margin:14px 0 0"><b>The way out:</b> many shaky qubits together form a single reliable one, a <a class="term" href="#words" data-g="logical">logical qubit</a>. In December 2024, Google showed with its Willow chip (105 qubits) that the errors really do halve each time the group gets a size larger. Before that, larger groups had often made more errors.</p></div>
 </div>
+<h3 id="built" style="margin-top:28px">What a qubit is made of</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Kind</th><th>What it is</th><th>Strong point</th><th>Weak point</th></tr></thead><tbody>
+<tr><td data-label="Kind">Superconducting</td><td data-label="What it is">A tiny circuit, near absolute zero</td><td data-label="Strong point">Quick gates</td><td data-label="Weak point">Forgets soon, needs a huge refrigerator</td></tr>
+<tr><td data-label="Kind">Trapped ions</td><td data-label="What it is">Single charged atoms, held by electric fields</td><td data-label="Strong point">Very exact, remembers for long</td><td data-label="Weak point">Slow</td></tr>
+<tr><td data-label="Kind">Neutral atoms</td><td data-label="What it is">Atoms held by laser light</td><td data-label="Strong point">Many at once</td><td data-label="Weak point">Slow</td></tr>
+<tr><td data-label="Kind">Photons</td><td data-label="What it is">Particles of light</td><td data-label="Strong point">Travel well through fiber</td><td data-label="Weak point">Hard to make two of them interact</td></tr>
+</tbody></table>
+<p>Around it all stands an <b>ordinary computer</b>. It sends the pulses that act as gates, reads the results, and looks for errors while the program runs.</p>
+<p>Today's machines are called <b>NISQ</b>: noisy, and of medium size. Until real error correction works on a large scale, people use <b>error mitigation</b>: run it many times, measure how the noise distorts things, and take that out of the result.</p>
+<p>There's also a different kind of machine. A <b>quantum annealer</b> has no gates. You describe a problem as a landscape, and the machine slides slowly toward its lowest valley. That may suit timetables and routes. Whether it beats good ordinary programs is still debated.</p>
 </div></section>
 
 <section class="band pale" id="truth"><div class="in">
@@ -190,7 +253,7 @@ print(qc)       # draws the circuit</pre>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>A 2026 paper: under 100,000 qubits might break RSA-2048.<span><a href="https://arxiv.org/pdf/2602.11457">The Pinnacle Architecture</a>, Webster and others, Iceberg Quantum. This can change. Next check due: June 2027.</span></li><li>The 2025 estimate: under one million qubits, down from 20 million.<span><a href="https://arxiv.org/abs/2505.15917">How to factor 2048 bit RSA integers with less than a million noisy qubits</a>, Craig Gidney, Google. This can change. Next check due: June 2027.</span></li><li>Willow&#x27;s errors halved each time the group of qubits got larger.<span><a href="https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/">Meet Willow, our state-of-the-art quantum chip</a>, Google. This can change. Next check due: December 2027.</span></li><li>AES is expected to stay secure against quantum computers.<span><a href="https://csrc.nist.gov/projects/post-quantum-cryptography/faqs">Post-Quantum Cryptography FAQs</a>, NIST. This can change. Next check due: December 2027.</span></li><li>The game with 75% and about 85%.<span><a href="https://en.wikipedia.org/wiki/CHSH_inequality">CHSH inequality</a>, Wikipedia.</span></li><li>A listener causes 25% errors.<span><a href="https://arxiv.org/pdf/1002.1237">A brief introduction of quantum cryptography for engineers</a>, arXiv.</span></li><li>Why the NSA prefers mathematics to quantum keys.<span><a href="https://www.nsa.gov/Press-Room/News-Highlights/Article/Article/2394053/nsa-cybersecurity-perspectives-on-quantum-key-distribution-and-quantum-cryptogr/">NSA Cybersecurity Perspectives on Quantum Key Distribution and Quantum Cryptography</a>, NSA.</span></li></ul>
+<ul><li>A 2026 paper: under 100,000 qubits might break RSA-2048.<span><a href="https://arxiv.org/pdf/2602.11457">The Pinnacle Architecture</a>, Webster and others, Iceberg Quantum. This can change. Next check due: June 2027.</span></li><li>The 2025 estimate: under one million qubits, down from 20 million.<span><a href="https://arxiv.org/abs/2505.15917">How to factor 2048 bit RSA integers with less than a million noisy qubits</a>, Craig Gidney, Google. This can change. Next check due: June 2027.</span></li><li>Willow&#x27;s errors halved each time the group of qubits got larger.<span><a href="https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/">Meet Willow, our state-of-the-art quantum chip</a>, Google. This can change. Next check due: December 2027.</span></li><li>AES is expected to stay secure against quantum computers.<span><a href="https://csrc.nist.gov/projects/post-quantum-cryptography/faqs">Post-Quantum Cryptography FAQs</a>, NIST. This can change. Next check due: December 2027.</span></li><li>The game with 75% and about 85%.<span><a href="https://en.wikipedia.org/wiki/CHSH_inequality">CHSH inequality</a>, Wikipedia.</span></li><li>A listener causes 25% errors.<span><a href="https://arxiv.org/pdf/1002.1237">A brief introduction of quantum cryptography for engineers</a>, arXiv.</span></li><li>Why the NSA prefers mathematics to quantum keys.<span><a href="https://www.nsa.gov/Press-Room/News-Highlights/Article/Article/2394053/nsa-cybersecurity-perspectives-on-quantum-key-distribution-and-quantum-cryptogr/">NSA Cybersecurity Perspectives on Quantum Key Distribution and Quantum Cryptography</a>, NSA.</span></li><li>Either the way or the stripes: complementarity.<span><a href="https://arxiv.org/pdf/1407.6326">Aspects of Complementarity and Uncertainty</a>, arXiv, 2016.</span></li><li>How many calls the first recipes need.<span><a href="https://arxiv.org/pdf/1907.09415">Quantum Computing: Lecture Notes</a>, arXiv.</span></li><li>Simon’s recipe led to Shor’s.<span><a href="https://quantum.cloud.ibm.com/learning/courses/fundamentals-of-quantum-algorithms/quantum-query-algorithms/simon-algorithm">Simon’s algorithm</a>, IBM Quantum.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: Google, Willow (December 2024); Gidney, estimate for breaking RSA-2048 (2025); NIST, post-quantum cryptography. As of December 2026. The circuits on this page are calculated exactly, without the errors of a real machine.</p></div></div><!--/sources-->
 </div></section>
 

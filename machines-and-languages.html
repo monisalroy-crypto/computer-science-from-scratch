@@ -155,6 +155,15 @@ name     = "Ann" | "Bob" | "the cat"</pre><p class="muted" style="margin:12px 0 
 <tr><td data-label="Machine">Turing machine</td><td data-label="Its memory">A tape without an end</td><td data-label="It can check, for example">Anything a computer can work out</td></tr>
 </tbody></table>
 <p>A stack is enough for aabb: put down a plate for each a, and take one away for each b. For aabbcc it isn't, because after the b's all the plates are gone, and nobody remembers how many c's there should be.</p>
+<h3 id="chomsky" style="margin-top:28px">Grammar, language and machine, side by side</h3>
+<p>Chomsky numbered his four kinds of grammar. Each fits one kind of language and one machine:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Type</th><th>Grammar and language</th><th>Machine</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Type">3</td><td data-label="Grammar and language">Regular</td><td data-label="Machine">Finite automaton</td><td data-label="Example">Phone numbers, simple search patterns</td></tr>
+<tr><td data-label="Type">2</td><td data-label="Grammar and language">Context-free</td><td data-label="Machine">Pushdown automaton (with a stack)</td><td data-label="Example">Brackets, most of a programming language</td></tr>
+<tr><td data-label="Type">1</td><td data-label="Grammar and language">Context-sensitive</td><td data-label="Machine">Linear bounded automaton</td><td data-label="Example">Equally many a, b and c</td></tr>
+<tr><td data-label="Type">0</td><td data-label="Grammar and language">Recursively enumerable</td><td data-label="Machine">Turing machine</td><td data-label="Example">Everything a program can list</td></tr>
+</tbody></table>
+<p>A grammar <b>makes</b> the sentences, a machine <b>checks</b> them. If you have one, you can build the other. And each type contains those above it in the table: every regular language is also context-free, and so on.</p>
 </div></section>
 
 <section class="band pale" id="never"><div class="in">

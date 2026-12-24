@@ -174,6 +174,14 @@ print(state)</pre>
 <p>The top of the page says "3 things in the cart". The cart says 2. Which is right? The number was kept in two places, and only one was changed.</p>
 <p>The cure is a rule: <b>every fact lives in one place</b>, and everything else is worked out from it. The number at the top isn't stored. It's counted from the cart each time.</p>
 <p>Libraries such as React go further. You describe how the page looks for a given state, and the library finds out what has to change. With Redux, every change is also a small note, such as "added: milk". A plain function takes the old state and the note, and gives back the new state. So you can play the notes again, one by one, and see exactly when it went wrong.</p>
+<h3 id="fourplaces" style="margin-top:28px">The same idea in four places</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Where</th><th>What happens</th><th>What the program does</th></tr></thead><tbody>
+<tr><td data-label="Where">Window with buttons</td><td data-label="What happens">A click</td><td data-label="What the program does">Runs the function that belongs to the button</td></tr>
+<tr><td data-label="Where">Phone app</td><td data-label="What happens">The screen turns, a call comes in</td><td data-label="What the program does">Saves its state, draws itself anew</td></tr>
+<tr><td data-label="Where">Robot</td><td data-label="What happens">The bumper touches something</td><td data-label="What the program does">Stops the motors at once</td></tr>
+<tr><td data-label="Where">Server</td><td data-label="What happens">A request arrives</td><td data-label="What the program does">Works out an answer and sends it</td></tr>
+</tbody></table>
+<p>In all four, your code doesn't decide when it runs. You say beforehand "if this happens, call that function", and then a loop waits. The rule is the same as well: <b>answer quickly</b>. If one function takes ten seconds, the window freezes, the robot hits the wall, and all other visitors wait.</p>
 </div></section>
 
 <section class="band pale" id="remember"><div class="in">

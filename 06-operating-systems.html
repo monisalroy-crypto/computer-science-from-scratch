@@ -201,7 +201,10 @@ nav.jump .scroll{overflow-x:auto}
 .xlane div.h{background:var(--hi);color:#0b0d14;border-radius:4px}
 </style>
 <style>a{color:var(--blue)}.stack{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}.stack th,.stack td{text-align:left;vertical-align:top}.stack th{background:var(--pale);font-weight:600}
-@media(max-width:600px){.stack{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--soft)}.stack td:empty{display:none}}</style>
+@media(max-width:600px){.stack{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--soft)}.stack td:empty{display:none}}table.stack{display:table}
+@media(max-width:600px){table.stack{display:block}}
+pre{background:#0b0c10;color:#d7e0ff;font:15px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;margin:0 0 1em;overflow-x:auto}
+</style>
 <link rel="stylesheet" href="assets/theme.css">
 <script src="assets/common.js"></script>
 </head>
@@ -263,6 +266,16 @@ nav.jump .scroll{overflow-x:auto}
 </ul>
 <p>It's like a bank counter. You can't walk into the vault. You fill in a slip, someone checks it, goes in for you, and comes back.</p>
 <p>An interrupt from a device takes nearly the same road. The difference is who started it: here the app asked, there the device rang. And a trip into the kernel isn't yet a change to another program. That's a second, bigger step.</p>
+<h3 id="api" style="margin-top:28px">Programs rarely ask the kernel directly</h3>
+<p>A program calls a ready-made function, such as "open this file". The function is in a library. Only the library makes the <b>system call</b>, the step into the kernel.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>What</th><th>Ready-made function (API)</th><th>System call</th></tr></thead><tbody>
+<tr><td data-label="What">Who offers it</td><td data-label="Ready-made function (API)">A library in your program's world</td><td data-label="System call">The kernel</td></tr>
+<tr><td data-label="What">How many there are</td><td data-label="Ready-made function (API)">Thousands</td><td data-label="System call">A few hundred on Linux</td></tr>
+<tr><td data-label="What">Examples</td><td data-label="Ready-made function (API)">Win32 on Windows, POSIX on Linux and Mac, Java's own library</td><td data-label="System call">read, write, open</td></tr>
+<tr><td data-label="What">How quick</td><td data-label="Ready-made function (API)">Often just an ordinary call</td><td data-label="System call">Slower, because the processor changes its mode</td></tr>
+</tbody></table>
+<p>Why the detour? The library is easier to use, and it stays the same when the kernel changes. It also saves trips: <code>print</code> collects text and hands it over in one go.</p>
+<p><b>POSIX</b> is a common standard for such functions. A program that keeps to it runs on many systems with few changes. <b>Java</b> goes a step further: its programs only talk to Java's library, and that exists for every system.</p>
 </div></section>
 
 <section class="band" id="layers"><div class="in hero">
@@ -277,6 +290,17 @@ nav.jump .scroll{overflow-x:auto}
 <div class="steptext" id="stepText"></div>
 <div class="row" style="margin-top:10px"><button id="back">Back</button><button id="next" class="primary">Next step</button></div>
 </div>
+</div>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="abstract" style="margin-top:28px">A simple picture in front of something complicated</h3>
+<p>An operating system mostly does one thing: it shows programs a simple picture and hides the messy truth. Such a picture is called an <b>abstraction</b>.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>What the program sees</th><th>What's really there</th><th>What's hidden</th></tr></thead><tbody>
+<tr><td data-label="What the program sees">A process: "I have the processor to myself"</td><td data-label="What&#x27;s really there">A few cores that switch all the time</td><td data-label="What&#x27;s hidden">Who runs when</td></tr>
+<tr><td data-label="What the program sees">A file: "a row of bytes with a name"</td><td data-label="What&#x27;s really there">Blocks, scattered over a disk</td><td data-label="What&#x27;s hidden">Where they lie, and how the disk works</td></tr>
+<tr><td data-label="What the program sees">Memory: "one long row, all mine"</td><td data-label="What&#x27;s really there">Pages here and there, some on the disk</td><td data-label="What&#x27;s hidden">The other programs</td></tr>
+<tr><td data-label="What the program sees">A connection: "I write, and it arrives"</td><td data-label="What&#x27;s really there">Packets that get lost and are sent again</td><td data-label="What&#x27;s hidden">All of the network</td></tr>
+</tbody></table>
+<p>What gets shared out is called a <b>resource</b>: time on the processor, memory, the disk, the network. The system shares it, keeps count, and takes it back when the program ends.</p>
 </div>
 </div></section>
 
@@ -362,6 +386,18 @@ nav.jump .scroll{overflow-x:auto}
 <p id="memMsg" aria-live="polite">Open some apps to fill memory. Sizes are rough examples.</p>
 <details><summary>What is virtual memory?</summary><p>Computers give each app the illusion of having lots of memory to itself. The kernel keeps a map from each app's pretend addresses to real places in RAM. When RAM fills up, it quietly moves parts that aren't being used right now into a reserved area of storage, and changes the map. Windows calls that area the page file. Mac and Linux call it swap. Storage is much slower than RAM, so a computer that leans on it heavily feels sluggish. That's why adding more RAM can speed up an old computer. Phones mostly close background apps instead, and many also squeeze data in memory to make it smaller.</p></details>
 </div>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="pagetable" style="margin-top:28px">Who looks up the real address?</h3>
+<p>Each program believes that it has memory all to itself. In truth, the memory is cut into <b>pages</b>, often 4 kilobytes each (iPhones use 16), and the operating system keeps a list for each program: "your page 5 is really in place 812". This list is the <b>page table</b>.</p>
+<p>Looking it up for every single access would be far too slow. So the chip does it, in a part called the <b>MMU</b>. And it keeps the latest answers in a tiny, very fast list, the <b>TLB</b>. Most of the time, the answer is there.</p>
+<pre>address = 20500
+page, rest = divmod(address, 4096)
+table = {5: 812}
+print(page, rest)
+print(table[page] * 4096 + rest)</pre>
+<p>It prints <code>5 20</code> and <code>3325972</code>. The page number is swapped, and the place within the page stays the same.</p>
+<p>If a page isn't in memory at all, the chip calls the operating system. That's a <b>page fault</b>. The system fetches the page from the disk, and the program carries on without noticing. If a program asks for a page that isn't its own, it's stopped.</p>
+</div>
 </div></section>
 
 <section class="band" id="files-sec"><div class="in two">
@@ -424,6 +460,21 @@ nav.jump .scroll{overflow-x:auto}
 <div class="row" id="uActs"></div>
 <div class="panel" style="margin-top:12px" aria-live="polite"><div class="stepno" id="uNo">Pick something to try</div><div class="steptext" id="uText">Choose who is signed in, then try an action.</div></div>
 <p class="muted" style="margin-top:6px">Alex and Sam are example people.</p>
+</div>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="protections" style="margin-top:28px">All protections at a glance</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Protection</th><th>What it stops</th></tr></thead><tbody>
+<tr><td data-label="Protection">Accounts and passwords</td><td data-label="What it stops">Strangers</td></tr>
+<tr><td data-label="Protection">Rights on files</td><td data-label="What it stops">Other people on the same computer</td></tr>
+<tr><td data-label="Protection">Separate memory</td><td data-label="What it stops">One program reading or changing another</td></tr>
+<tr><td data-label="Protection">Kernel mode and user mode</td><td data-label="What it stops">A program using the hardware as it likes</td></tr>
+<tr><td data-label="Protection">Permission questions and sandboxes</td><td data-label="What it stops">An app looking at photos or using the camera without asking</td></tr>
+<tr><td data-label="Protection">Encrypted disk</td><td data-label="What it stops">Somebody who takes the disk out</td></tr>
+<tr><td data-label="Protection">Secure Boot</td><td data-label="What it stops">A changed system that starts before everything else</td></tr>
+<tr><td data-label="Protection">Updates</td><td data-label="What it stops">Known holes</td></tr>
+<tr><td data-label="Protection">Logs</td><td data-label="What it stops">Nothing, but afterward you can see what happened</td></tr>
+</tbody></table>
+<p>None of them is enough alone. Together they mean that one mistake doesn't open everything.</p>
 </div>
 </div></section>
 
@@ -607,6 +658,15 @@ nav.jump .scroll{overflow-x:auto}
 <p>There are several depths of sleep, like dozing in a chair or going to bed. In a light one, only the clock of the core stops. In a deep one, whole parts are switched off. That saves more, but waking up takes longer. So the kernel has to guess how long the break will be: for a very short one, going to bed isn't worth it.</p>
 <p>One thing gets in the way. The timer that lets programs take turns rings many times a second, and would wake the core each time. So when a core has nothing to do for a while, Linux switches that timer off as well.</p>
 <p>A phone that lasts all day owes a good part of that to these tiny breaks.</p>
+<h3 id="designs" style="margin-top:28px">Five ways to build a kernel</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Design</th><th>Idea</th><th>Example</th><th>Price</th></tr></thead><tbody>
+<tr><td data-label="Design">Monolithic</td><td data-label="Idea">Everything in one large, fast kernel</td><td data-label="Example">Linux</td><td data-label="Price">One faulty driver can bring down everything</td></tr>
+<tr><td data-label="Design">Layered</td><td data-label="Idea">Each layer uses only the one below</td><td data-label="Example">Early research systems, such as THE</td><td data-label="Price">A trip through all layers takes time</td></tr>
+<tr><td data-label="Design">Modular</td><td data-label="Idea">One kernel, but parts can be loaded while it runs</td><td data-label="Example">Linux too, with its modules</td><td data-label="Price">A loaded part has full power</td></tr>
+<tr><td data-label="Design">Microkernel</td><td data-label="Idea">Only the bare minimum in the kernel. Drivers run as ordinary programs</td><td data-label="Example">QNX, in many cars</td><td data-label="Price">More messages back and forth</td></tr>
+<tr><td data-label="Design">Unikernel</td><td data-label="Idea">One app and just the parts of a system that it needs, as one single program</td><td data-label="Example">Small jobs in the cloud</td><td data-label="Price">Hard to look inside when something goes wrong</td></tr>
+</tbody></table>
+<p>Many systems mix these. The kernels of macOS and Windows are often called <b>hybrid</b>.</p>
 </div></section>
 
 <section class="band pale" id="quiz-sec"><div class="in">
@@ -615,7 +675,7 @@ nav.jump .scroll{overflow-x:auto}
 <div class="panel"><div id="score">0 of 16</div><p class="muted" id="scoreMsg" style="margin:0 0 10px">Answer every question to see how you did.</p><button id="qReset">Try again</button></div>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>First come, shortest first and round robin, and what each is good at.<span><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf">Scheduling: Introduction</a>, Operating Systems: Three Easy Pieces.</span></li><li>The time can be read without a trip to the kernel.<span><a href="https://man7.org/linux/man-pages/man7/vdso.7.html">vdso(7)</a>, Linux manual pages.</span></li><li>Firmware uses the cache as memory before main memory works.<span><a href="https://doc.coreboot.org/getting_started/architecture.html">coreboot architecture</a>, The coreboot project.</span></li><li>Deeper sleep saves more but takes longer to leave.<span><a href="https://kernel.org/doc/html/latest/admin-guide/pm/cpuidle.html">CPU Idle Time Management</a>, Linux kernel documentation.</span></li><li>What a change between programs costs.<span><a href="https://www.cs.rochester.edu/~kshen/papers/expcs2007.pdf">Quantifying The Cost of Context Switch</a>, University of Rochester, 2007.</span></li><li>The cost of the Meltdown cure depends on how often programs call the kernel.<span><a href="https://brendangregg.com/blog/2018-02-09/kpti-kaiser-meltdown-performance.html">KPTI/KAISER Meltdown Initial Performance Regressions</a>, Brendan Gregg, 2018.</span></li><li>What Doze stops, and its maintenance windows.<span><a href="https://developer.android.com/training/monitoring-device-state/doze-standby">Optimize for Doze and App Standby</a>, Android Developers.</span></li><li>One small part, the BIOS, was rewritten for each machine.<span><a href="https://en.wikipedia.org/wiki/CP/M">CP/M</a>, Wikipedia.</span></li><li>How Unix began, pipes, and the move to C.<span><a href="https://cscie28.dce.harvard.edu/reference/history/uhist.html">The history of Unix</a>, Harvard, CSCI E-28.</span></li><li>A printed password list in the 1960s.<span><a href="https://thinkbrg.com/thinkset/ts-case-of-purloined-password">The case of the purloined password</a>, BRG ThinkSet.</span></li><li>Time-sharing at MIT was first shown in November 1961.<span><a href="https://history.computer.org/pubs/2011-06-ctss.pdf">Compatible Time-Sharing System (1961-1973)</a>, IEEE Computer Society, 2011.</span></li></ul>
+<ul><li>First come, shortest first and round robin, and what each is good at.<span><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf">Scheduling: Introduction</a>, Operating Systems: Three Easy Pieces.</span></li><li>The time can be read without a trip to the kernel.<span><a href="https://man7.org/linux/man-pages/man7/vdso.7.html">vdso(7)</a>, Linux manual pages.</span></li><li>Firmware uses the cache as memory before main memory works.<span><a href="https://doc.coreboot.org/getting_started/architecture.html">coreboot architecture</a>, The coreboot project.</span></li><li>Deeper sleep saves more but takes longer to leave.<span><a href="https://kernel.org/doc/html/latest/admin-guide/pm/cpuidle.html">CPU Idle Time Management</a>, Linux kernel documentation.</span></li><li>What a change between programs costs.<span><a href="https://www.cs.rochester.edu/~kshen/papers/expcs2007.pdf">Quantifying The Cost of Context Switch</a>, University of Rochester, 2007.</span></li><li>The cost of the Meltdown cure depends on how often programs call the kernel.<span><a href="https://brendangregg.com/blog/2018-02-09/kpti-kaiser-meltdown-performance.html">KPTI/KAISER Meltdown Initial Performance Regressions</a>, Brendan Gregg, 2018.</span></li><li>What Doze stops, and its maintenance windows.<span><a href="https://developer.android.com/training/monitoring-device-state/doze-standby">Optimize for Doze and App Standby</a>, Android Developers.</span></li><li>One small part, the BIOS, was rewritten for each machine.<span><a href="https://en.wikipedia.org/wiki/CP/M">CP/M</a>, Wikipedia.</span></li><li>How Unix began, pipes, and the move to C.<span><a href="https://cscie28.dce.harvard.edu/reference/history/uhist.html">The history of Unix</a>, Harvard, CSCI E-28.</span></li><li>A printed password list in the 1960s.<span><a href="https://thinkbrg.com/thinkset/ts-case-of-purloined-password">The case of the purloined password</a>, BRG ThinkSet.</span></li><li>Time-sharing at MIT was first shown in November 1961.<span><a href="https://history.computer.org/pubs/2011-06-ctss.pdf">Compatible Time-Sharing System (1961-1973)</a>, IEEE Computer Society, 2011.</span></li><li>Windows and macOS kernels are often called hybrid.<span><a href="https://en.wikipedia.org/wiki/Hybrid_kernel">Hybrid kernel</a>, Wikipedia.</span></li><li>Pages of 4 or 16 kilobytes.<span><a href="https://source.android.com/docs/core/architecture/16kb-page-size/16kb">16 KB page size</a>, Android Open Source Project.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>

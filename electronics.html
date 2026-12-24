@@ -79,6 +79,21 @@ input[type=range]{width:100%}
 <p>The part that turns a voltage into a number is an <a class="term" href="#words" data-g="adc">ADC</a>. This one splits 0 to 5 volts into <b>1,024 steps</b>, because it has 10 bits and 2 multiplied by itself ten times is 1,024.</p>
 <p>The program then does the sum backwards to get a temperature. Notice that it isn't exactly what you set. The steps are small, but they're still steps. The Pixels and sound lesson shows the same thing with music.</p>
 </div><div class="panel"><pre id="snP" style="margin:0"></pre></div></div>
+<h3 id="analog" style="margin-top:28px">Smooth or in steps: analog and digital</h3>
+<p>The real world is <b>analog</b>: temperature, sound and light change smoothly, and between two values there's always another one. Computers are <b>digital</b>: they know only certain steps.</p>
+<p>On the way in, two things are cut into steps: time (how often do you measure?) and size (how fine is the scale?).</p>
+<pre>for bits in (2, 8, 10):
+    steps = 2 ** bits
+    print(bits, steps,
+          round(5 / steps, 4))</pre>
+<p>It prints <code>2 4 1.25</code>, <code>8 256 0.0195</code> and <code>10 1024 0.0049</code>. With 10 bits, a chip can tell voltages apart that differ by about 5 thousandths of a volt.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>What</th><th>Analog</th><th>Digital</th></tr></thead><tbody>
+<tr><td data-label="What">Detail</td><td data-label="Analog">Any</td><td data-label="Digital">Only as fine as the steps</td></tr>
+<tr><td data-label="What">Copying</td><td data-label="Analog">A bit worse each time</td><td data-label="Digital">Exactly the same</td></tr>
+<tr><td data-label="What">Noise</td><td data-label="Analog">Gets mixed in and stays</td><td data-label="Digital">Can be removed, as long as 0 and 1 can be told apart</td></tr>
+<tr><td data-label="What">Working with it</td><td data-label="Analog">Special circuits</td><td data-label="Digital">Any program</td></tr>
+</tbody></table>
+<p>What falls between two steps is lost forever. But everything after that stays exact. For most things, that's a very good trade.</p>
 </div></section>
 
 <section class="band" id="pwm"><div class="in">

@@ -143,6 +143,26 @@ for f in "${files[@]}"; do
   echo "Saving $f"
 done</pre>
 <p>The quotation marks matter. Without them, "my plan.txt" would fall apart into two pieces. If a script needs more than a list or two, it's usually time to switch to Python.</p>
+<h3 id="system" style="margin-top:28px">Python asks the system</h3>
+<p>A program can start other programs and read their answers:</p>
+<pre>import subprocess
+r = subprocess.run(
+    ["echo", "hello"],
+    capture_output=True,
+    text=True)
+print(r.stdout.strip())
+print(r.returncode)</pre>
+<p>On a Mac or on Linux, it prints <code>hello</code> and <code>0</code>. Zero means that all went well. The command is a list, not one long text. So a file name with a space, or a wicked one with a semicolon, can't turn into a second command.</p>
+<p>From the terminal, you can look after running programs too:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td data-label="Command"><code>ps aux</code></td><td data-label="What it does">Lists everything that's running, with a number for each, the PID</td></tr>
+<tr><td data-label="Command"><code>top</code></td><td data-label="What it does">Shows live who needs the most power. q ends it</td></tr>
+<tr><td data-label="Command"><code>kill 1234</code></td><td data-label="What it does">Asks number 1234 politely to stop</td></tr>
+<tr><td data-label="Command"><code>kill -9 1234</code></td><td data-label="What it does">Stops it at once. Unsaved work is lost</td></tr>
+<tr><td data-label="Command"><code>long_job &amp;</code></td><td data-label="What it does">Runs in the background, and you can go on typing</td></tr>
+<tr><td data-label="Command">Ctrl + C</td><td data-label="What it does">Stops what's running in front of you</td></tr>
+</tbody></table>
+<p>Check the number twice before you use kill.</p>
 </div></section>
 
 <section class="band pale" id="cron"><div class="in">

@@ -49,6 +49,21 @@
 <div class="panel"><svg id="knD" viewBox="0 0 340 230" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">Where you draw the dots doesn't matter. Move them around, and it's still the same graph as long as the same dots are joined.</p>
+<h3 id="kinds" style="margin-top:28px">The words for kinds of graphs</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Word</th><th>What it means</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Word">Undirected</td><td data-label="What it means">Lines go both ways</td><td data-label="Example">Friends</td></tr>
+<tr><td data-label="Word">Directed</td><td data-label="What it means">Lines are arrows</td><td data-label="Example">"A follows B", one-way streets</td></tr>
+<tr><td data-label="Word">Weighted</td><td data-label="What it means">Each line has a number</td><td data-label="Example">Kilometers, dollars, minutes</td></tr>
+<tr><td data-label="Word">Connected</td><td data-label="What it means">You can get from any dot to any other</td><td data-label="Example">A subway map in one piece</td></tr>
+<tr><td data-label="Word">Cyclic</td><td data-label="What it means">There's a way back to where you started, without using a line twice</td><td data-label="Example">A walk around the block</td></tr>
+<tr><td data-label="Word">Acyclic</td><td data-label="What it means">There isn't. Directed and acyclic together is called a <b>DAG</b></td><td data-label="Example">Which task must be done before which</td></tr>
+</tbody></table>
+<p>In a program, a graph is usually an <b>adjacency list</b>: for each dot, a list of its neighbors.</p>
+<pre>roads = {"A": ["B", "C"],
+         "B": ["A"],
+         "C": ["A"]}
+print(len(roads["A"]))</pre>
+<p>It prints <code>2</code>. The other way is a table with a 1 wherever there's a line. It answers "is there a line?" at once, but needs a lot of room if most places are 0.</p>
 </div></section>
 
 <section class="band" id="walk"><div class="in">
@@ -94,6 +109,21 @@
 </div>
 <div class="panel"><svg id="djD" viewBox="0 0 340 220" role="img"></svg><div id="djT"></div></div>
 </div>
+<h3 id="allpairs" style="margin-top:28px">From everywhere to everywhere</h3>
+<p>Dijkstra's method starts in one place. Sometimes you need the distance between <b>all</b> pairs, for example for the table in the back of a road atlas. <b>Floyd's method</b> is only three loops:</p>
+<pre>far = 99
+d = [[0, 3, far],
+     [3, 0, 4],
+     [far, 4, 0]]
+R = range(3)
+for via in R:
+  for a in R:
+    for b in R:
+      new = d[a][via] + d[via][b]
+      if new &lt; d[a][b]:
+        d[a][b] = new
+print(d[0][2])</pre>
+<p>It prints <code>7</code>. For each place it asks: is it shorter to go by way of here? With n places, that's n × n × n steps. For a few hundred places it's fine, for a million it's hopeless.</p>
 </div></section>
 
 <section class="band pale" id="cheap"><div class="in">
@@ -107,6 +137,28 @@
 </div>
 <div class="panel"><svg id="mtD" viewBox="0 0 340 260" role="group" aria-label="Villages and possible cables"></svg></div>
 </div>
+<h3 id="primkruskal" style="margin-top:28px">Two ways to the cheapest network</h3>
+<p>Both are greedy, and both always find the best answer. That's rare for greedy methods.</p>
+<ul>
+<li><b>Kruskal's way:</b> sort all cables by price. Take the cheapest, then the next, and skip each one that would close a loop.</li>
+<li><b>Prim's way:</b> start in one village. Always take the cheapest cable that leads from the connected villages to a new one.</li>
+</ul>
+<pre>cables = [(1, "A", "B"),
+          (4, "A", "C"),
+          (2, "B", "C"),
+          (5, "C", "D")]
+group = {v: v for v in "ABCD"}
+total = 0
+for cost, a, b in sorted(cables):
+    if group[a] != group[b]:
+        total += cost
+        old = group[b]
+        new = group[a]
+        for v in group:
+            if group[v] == old:
+                group[v] = new
+print(total)</pre>
+<p>That's Kruskal's way, and it prints <code>8</code>: 1 + 2 + 5. Villages in the same group are already connected, so the cable for 4 would only close a loop.</p>
 </div></section>
 
 <section class="band" id="color"><div class="in">

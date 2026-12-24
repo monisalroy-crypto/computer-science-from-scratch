@@ -172,6 +172,14 @@ for sure in (.99, .7, .5, .01):
 <div class="card"><h3>F1</h3><p>One number that is high only when <b>both</b> are high. It's handy for comparing two models.</p></div>
 </div>
 <p style="margin-top:16px">You usually can't have both at 100%. Moving the line trades one for the other. Choosing the trade is a decision for people, not for the model.</p>
+<h3 id="confusion" style="margin-top:28px">A table for mistakes</h3>
+<p>With more than two answers, one number hides too much. A <b>confusion matrix</b> shows what was taken for what:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Really was</th><th>Said cat</th><th>Said dog</th><th>Said fox</th></tr></thead><tbody>
+<tr><td data-label="Really was">Cat</td><td data-label="Said cat">45</td><td data-label="Said dog">4</td><td data-label="Said fox">1</td></tr>
+<tr><td data-label="Really was">Dog</td><td data-label="Said cat">3</td><td data-label="Said dog">47</td><td data-label="Said fox">0</td></tr>
+<tr><td data-label="Really was">Fox</td><td data-label="Said cat">2</td><td data-label="Said dog">18</td><td data-label="Said fox">30</td></tr>
+</tbody></table>
+<p>The numbers on the way from top left to bottom right are correct. Overall, 122 of 150 are right, or 81%. That sounds fine. But the table shows at a glance: foxes are often taken for dogs. Now you know what to collect more pictures of.</p>
 </div></section>
 
 <section class="band pale" id="trap"><div class="in">

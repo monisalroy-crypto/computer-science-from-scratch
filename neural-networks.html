@@ -141,6 +141,21 @@ for x in range(4):
 <p>Fei-Fei Li had an unfashionable idea. Everybody worked on better methods. She thought that computers simply needed to see more. So thousands of people on the internet helped to label millions of photos. The collection is called ImageNet.</p>
 <p>There was a contest: give five guesses for each photo, and one must be right. In 2012, a network named AlexNet was wrong 15.3% of the time. The next best entry was wrong about 26% of the time.</p>
 <p>Most of its parts weren't new. The network had many layers, as others had tried before. But there were 1.2 million photos to learn from, and it ran on two graphics cards made for games. <b>An old idea, much more data and fast hardware.</b> Within a few years, nearly everyone who worked with pictures had changed over.</p>
+<h3 id="vision" style="margin-top:28px">What's in the picture, and where exactly?</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Task</th><th>The answer</th><th>Where</th></tr></thead><tbody>
+<tr><td data-label="Task">Classification</td><td data-label="The answer">"There's a cat"</td><td data-label="Where">Sorting photos</td></tr>
+<tr><td data-label="Task">Detection</td><td data-label="The answer">A box around each cat</td><td data-label="Where">Counting cars</td></tr>
+<tr><td data-label="Task">Segmentation</td><td data-label="The answer">Which dots belong to the cat</td><td data-label="Where">Marking a tumor on a scan, blurring the background in a video call</td></tr>
+<tr><td data-label="Task">Tracking</td><td data-label="The answer">The same cat in the next picture</td><td data-label="Where">Sports, traffic</td></tr>
+<tr><td data-label="Task">Optical flow</td><td data-label="The answer">For each dot: where did it move?</td><td data-label="Where">Smoother video, driver assistance</td></tr>
+<tr><td data-label="Task">Depth</td><td data-label="The answer">How far away is each dot?</td><td data-label="Where">Robots, headsets</td></tr>
+</tbody></table>
+<p><b>Depth from two pictures</b> works as with your eyes. Hold up a finger and close one eye, then the other. The finger jumps, the wall hardly moves. The larger the jump, the closer the thing.</p>
+<p>The first layers of a network find edges, later ones find shapes, the last ones whole objects. Because the early layers are useful for nearly everything, people often keep them and train only the end for a new task.</p>
+<h3 id="othersenses" style="margin-top:28px">Hearing, feeling and smelling</h3>
+<p><b>Speech:</b> the sound is cut into short slices, about a hundredth of a second apart. For each slice, the program works out which pitches are in it. That gives a picture: time to the right, pitch upward. From there a network goes on much as it does with photos, and turns it into text.</p>
+<p><b>Touch:</b> artificial skin measures pressure at many points. <b>Proprioception</b> is the sense of where your own limbs are. A robot gets it from sensors in its joints.</p>
+<p><b>Smell:</b> an electronic nose has several sensors that each react a little to many substances. No single one says "coffee". The pattern of all of them does. Such devices look for gas leaks and spoiled food.</p>
 </div></section>
 
 <section class="band pale" id="read"><div class="in">

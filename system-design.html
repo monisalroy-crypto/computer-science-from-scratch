@@ -112,6 +112,14 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <li><b>Split the counter.</b> A single view counter can be changed by only one visitor at a time. So keep 100 small counters, and let each visitor add 1 to any of them. The total is their sum.</li>
 <li><b>Count roughly.</b> How many <b>different</b> people have watched? An exact answer needs a list of everyone. A method called HyperLogLog looks at a hash of each visitor and remembers only the rarest pattern it has seen, such as many zeros at the start. Rare patterns suggest a big crowd. Redis does this with at most 12 KB, and is typically off by less than 1%.</li>
 </ul>
+<h3 id="ways" style="margin-top:28px">Four ways to serve many people</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way</th><th>Picture</th><th>Good and bad</th></tr></thead><tbody>
+<tr><td data-label="Way">One after another</td><td data-label="Picture">One counter, one line</td><td data-label="Good and bad">Simple. One slow customer holds up everybody</td></tr>
+<tr><td data-label="Way">One thread for each</td><td data-label="Picture">One waiter for each table</td><td data-label="Good and bad">Easy to write. With thousands, the waiters are in each other's way</td></tr>
+<tr><td data-label="Way">Several servers</td><td data-label="Picture">Several branches of the shop</td><td data-label="Good and bad">Grows, and one may fail. They need a <a href="#cache">common memory</a></td></tr>
+<tr><td data-label="Way">Stages in a row</td><td data-label="Picture">One takes orders, one cooks, one packs</td><td data-label="Good and bad">Each stage can grow by itself. The slowest one sets the pace</td></tr>
+</tbody></table>
+<p>Real systems mix them: many servers, each with a pool of threads, and slow work handed over to a line behind.</p>
 </div></section>
 
 <section class="band pale" id="busy"><div class="in">
@@ -163,6 +171,16 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>A rough sum doesn't only tell you when to build something huge. It also tells you when you needn't.</p>
 <p>Stack Overflow, a site that nearly every programmer knows, published its numbers for one day in February 2016. It answered 209 million requests. The main sites ran on 9 web servers, with 4 database servers behind them. The author wrote that a single web server had been enough, when they had tried it by accident.</p>
 <p>Work it out: 209 million a day is about 2,400 a second on average. Nine servers carry that easily if most pages come from memory. So start simple, measure, and add a box only when the sum says so.</p>
+<h3 id="criteria" style="margin-top:28px">Is it a good design? Six questions</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Goal</th><th>The question to ask</th></tr></thead><tbody>
+<tr><td data-label="Goal">Safety</td><td data-label="The question to ask">Can something bad ever happen? No money twice, no wrong patient</td></tr>
+<tr><td data-label="Goal">Liveness</td><td data-label="The question to ask">Does something good happen in the end? Nobody waits forever</td></tr>
+<tr><td data-label="Goal">Robustness</td><td data-label="The question to ask">What if a part fails, or somebody types nonsense?</td></tr>
+<tr><td data-label="Goal">Scalability</td><td data-label="The question to ask">What if ten times as many people come?</td></tr>
+<tr><td data-label="Goal">Security</td><td data-label="The question to ask">What could somebody do who means harm?</td></tr>
+<tr><td data-label="Goal">Simplicity</td><td data-label="The question to ask">Can a new colleague understand it?</td></tr>
+</tbody></table>
+<p>The first two pull against each other. A traffic light that's always red is perfectly safe, but nobody ever gets across. When you argue about a design, it helps to say which of the six you're talking about.</p>
 </div></section>
 
 <section class="band" id="try"><div class="in">

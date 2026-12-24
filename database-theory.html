@@ -146,6 +146,41 @@
 <tr><td data-label="What">Extra work</td><td data-label="B+ tree">splits full pages</td><td data-label="LSM tree">merges files in the background</td></tr>
 </tbody></table>
 <p>Many systems for huge amounts of new data are built this way. It's the old choice again: tidy up at once, or let it pile up and tidy later.</p>
+<h3 id="heap" style="margin-top:28px">Where the rows lie</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way to store a table</th><th>How it works</th><th>Good for</th><th>Bad for</th></tr></thead><tbody>
+<tr><td data-label="Way to store a table">Heap file</td><td data-label="How it works">New rows go wherever there's room</td><td data-label="Good for">Adding quickly</td><td data-label="Bad for">Finding one row without an index</td></tr>
+<tr><td data-label="Way to store a table">Sorted file</td><td data-label="How it works">Rows in order of the key</td><td data-label="Good for">"Everything from May"</td><td data-label="Bad for">Adding in the middle</td></tr>
+<tr><td data-label="Way to store a table">Hash file</td><td data-label="How it works">A formula turns the key into the number of a page</td><td data-label="Good for">"Exactly this customer"</td><td data-label="Bad for">"Everything from May"</td></tr>
+</tbody></table>
+<p>A hash index has a problem when it gets full. With a fixed number of pages, long chains grow behind each one. <b>Extendible hashing</b> splits only the page that's overfull, so the index grows in small steps.</p>
+<p>In SQL, you mostly just write this:</p>
+<pre>CREATE INDEX by_day
+  ON orders (day);
+CREATE INDEX by_mail
+  ON users USING HASH (mail);</pre>
+<p>The first makes a B+ tree, which fits nearly always. The second line is for PostgreSQL. If everything you ask for is already in the index, the database can often answer without opening the table. That's an <b>index-only plan</b>.</p>
+<h3 id="extsort" style="margin-top:28px">Sorting more than fits in memory</h3>
+<p>A table has 1,000 gigabytes, and the memory holds 10. How do you sort it?</p>
+<ul>
+<li>Read 10 gigabytes, sort them, and write them out as one sorted run. Do that 100 times.</li>
+<li>Open all 100 runs, always take the smallest front element, and write it out.</li>
+</ul>
+<p>That's <b>external merge sort</b>. Python can show the second step in small:</p>
+<pre>from heapq import merge
+runs = [[2, 9], [1, 7], [4, 5]]
+print(list(merge(*runs)))</pre>
+<p>It prints <code>[1, 2, 4, 5, 7, 9]</code>. Only the front of each run has to be in memory. Each piece of data is read twice and written twice, however mixed up it was.</p>
+<p>Databases use this not only for ORDER BY. After sorting, equal rows are next to each other. So DISTINCT, GROUP BY and joins become easy too. Without DISTINCT, SQL keeps repeated rows, because throwing them out costs work.</p>
+<h3 id="rewrite" style="margin-top:28px">Rewriting the question</h3>
+<p>Before a database weighs costs, it rewrites your question into one with the same answer that's easier:</p>
+<ul>
+<li><b>Filter early:</b> first pick the customers from Oslo, then join them with the orders, not the other way around.</li>
+<li><b>Drop columns early:</b> carry only what's needed at the end.</li>
+<li><b>Unfold:</b> turn a question inside a question into a join.</li>
+</ul>
+<p>How many rows will a filter leave? That share is its <b>selectivity</b>. "Is a customer: yes" keeps nearly all, so an index is no use. "Has this email" keeps one, so it's perfect.</p>
+<p>Large questions are split among several cores or machines. Each <b>scans</b> a part and adds up its own rows, and at the end the sums are put together. For a join, both tables are split by the same key, so that matching rows meet on the same machine.</p>
+<p>And if it's still too slow? In this order: look at the plan, fix the query, add an index, and only then store something twice. <a href="database-design.html#bend">Bending the rules</a> is the last step, because each copy can go out of date.</p>
 </div></section>
 
 
@@ -156,7 +191,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Relational tables: projection, join and restriction.<span><a href="https://web.eecs.umich.edu/~michjc/eecs584/Papers/codd_1970.pdf">A Relational Model of Data for Large Shared Data Banks</a>, E. F. Codd, 1970.</span></li><li>The planner assumes that conditions are independent.<span><a href="https://www.postgresql.org/docs/current/planner-stats.html">Statistics Used by the Planner</a>, PostgreSQL documentation.</span></li><li>Normal forms, and splits that lose nothing.<span><a href="https://www.cbcb.umd.edu/confcour/Spring2014/CMSC424/Normalization.pdf">Normalization</a>, University of Maryland.</span></li><li>Jumping costs 4, reading in order costs 1.<span><a href="https://www.postgresql.org/docs/19/runtime-config-query.html">Query Planning</a>, PostgreSQL documentation.</span></li></ul>
+<ul><li>Relational tables: projection, join and restriction.<span><a href="https://web.eecs.umich.edu/~michjc/eecs584/Papers/codd_1970.pdf">A Relational Model of Data for Large Shared Data Banks</a>, E. F. Codd, 1970.</span></li><li>The planner assumes that conditions are independent.<span><a href="https://www.postgresql.org/docs/current/planner-stats.html">Statistics Used by the Planner</a>, PostgreSQL documentation.</span></li><li>Normal forms, and splits that lose nothing.<span><a href="https://www.cbcb.umd.edu/confcour/Spring2014/CMSC424/Normalization.pdf">Normalization</a>, University of Maryland.</span></li><li>Jumping costs 4, reading in order costs 1.<span><a href="https://www.postgresql.org/docs/19/runtime-config-query.html">Query Planning</a>, PostgreSQL documentation.</span></li><li>When an index alone is enough.<span><a href="https://www.postgresql.org/docs/18/indexes-index-only-scans.html">Index-Only Scans and Covering Indexes</a>, PostgreSQL documentation.</span></li></ul>
 <div class="srckeep"><p class="src">The library, the shop and the percentages are invented examples. The idea of relational tables comes from <a href="https://web.eecs.umich.edu/~michjc/eecs584/Papers/codd_1970.pdf">E. F. Codd's paper of 1970</a>. How a real database estimates sizes: <a href="https://www.postgresql.org/docs/current/planner-stats.html">PostgreSQL, statistics used by the planner</a>.</p></div></div><!--/sources-->
 </div></section>
 

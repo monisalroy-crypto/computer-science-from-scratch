@@ -93,6 +93,15 @@
 <div class="card"><h3>Unpatched software</h3><p>Known bugs (vulnerabilities) that attackers use before people install the fix. Updates close these holes.</p><p class="eg">Why your phone keeps asking to update.</p></div>
 <div class="card"><h3>Social engineering</h3><p>Manipulating people rather than computers: urgency, fear, flattery or pretending to be IT support.</p><p class="eg">"Your account will be closed in 1 hour!"</p></div>
 </div>
+<h3 id="aiboth" style="margin-top:28px">What AI changes, on both sides</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>What</th><th>Attackers</th><th>Defenders</th></tr></thead><tbody>
+<tr><td data-label="What">Texts</td><td data-label="Attackers">Fake messages without mistakes, in every language, made for you</td><td data-label="Defenders">Filters that also understand the content</td></tr>
+<tr><td data-label="What">Voices and faces</td><td data-label="Attackers">A call that sounds like your boss</td><td data-label="Defenders">Call back on the number you know</td></tr>
+<tr><td data-label="What">Code</td><td data-label="Attackers">Look for holes more quickly</td><td data-label="Defenders">Find and close them before release</td></tr>
+<tr><td data-label="What">Watching</td><td data-label="Attackers">Try many things at once</td><td data-label="Defenders">Notice what's unusual among millions of entries</td></tr>
+</tbody></table>
+<p>AI programs can also be attacked themselves. Hidden instructions in an email can mislead an assistant that reads it. Poisoned examples can spoil the training. And clever questions can draw private things out of a model. More about it is in <a href="building-with-ai.html#inject">Building with AI</a>.</p>
+<p>And privacy? What you type into a chatbot leaves your computer. Small traces that say nothing alone can be put together quickly by AI. So the old rule matters more than ever: what isn't stored can't leak.</p>
 </div></section>
 
 <section class="band" id="malware-types"><div class="in">
@@ -425,6 +434,18 @@ by columns:  MAO ETN EN TO</pre>
 <p class="msg" id="ddMsg" aria-live="polite"></p>
 </div>
 </div>
+<h3 id="weakest" style="margin-top:28px">One open layer is enough</h3>
+<p>A house with a steel door and an open window isn't safe. In a computer, the layers lie on top of each other, and each one trusts the one below:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Layer</th><th>If it's left open</th><th>What helps</th></tr></thead><tbody>
+<tr><td data-label="Layer">Building and device</td><td data-label="If it&#x27;s left open">Somebody takes out the disk and reads it in another computer</td><td data-label="What helps">Encrypt the disk</td></tr>
+<tr><td data-label="Layer">Starting up</td><td data-label="If it&#x27;s left open">A changed system is loaded before any protection runs</td><td data-label="What helps">Secure Boot: only signed code may start</td></tr>
+<tr><td data-label="Layer">The chip's own software</td><td data-label="If it&#x27;s left open">A hidden program survives even a new installation</td><td data-label="What helps">Updates from the maker</td></tr>
+<tr><td data-label="Layer">Virtual machine</td><td data-label="If it&#x27;s left open">A guest breaks out and sees the other guests</td><td data-label="What helps">Keep the host up to date</td></tr>
+<tr><td data-label="Layer">Operating system</td><td data-label="If it&#x27;s left open">One program reads the memory of another</td><td data-label="What helps">Separate memory, few rights</td></tr>
+<tr><td data-label="Layer">App</td><td data-label="If it&#x27;s left open">A form accepts commands instead of a name</td><td data-label="What helps">Check all input</td></tr>
+<tr><td data-label="Layer">Person</td><td data-label="If it&#x27;s left open">Someone tells their password on the phone</td><td data-label="What helps">Practice, and a second factor</td></tr>
+</tbody></table>
+<p>So ask about each layer: "What if only this one fails?" The layer above usually can't notice that the one below is lying.</p>
 </div></section>
 
 <section class="band" id="soc"><div class="in">

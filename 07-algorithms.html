@@ -386,6 +386,13 @@ END</pre>
 <p>"One step on average" is true for ordinary names. But what if somebody picks the names so that all of them land in the same drawer? Then each new one has to be compared with all that are already there. With 1,000 names, that's 499,500 comparisons. With 2,000, it's 1,999,000. Twice the names, four times the work.</p>
 <p>At the end of 2011, two researchers showed that many websites could be stopped like this. A web form is sent as a list of names and values, and the server puts them into a hash table. A single form with cleverly chosen names could keep a server busy for a long time. PHP, Java, Ruby and Microsoft's .NET were among those affected.</p>
 <p>There are two cures. One is a limit on how many fields a form may have. The other is nicer: the rule for the drawers gets a <b>secret random number</b>, new each time the program starts. Now nobody outside can work out which names collide. Python does this for text. Type <code>python3 -c "print(hash('Bob'))"</code> in a terminal twice, and you'll get two different numbers.</p>
+<h3 id="full" style="margin-top:28px">Two keys, one drawer, and a full cabinet</h3>
+<p>When two keys want the same drawer, there are two usual ways out:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way</th><th>What happens</th><th>Everyday picture</th></tr></thead><tbody>
+<tr><td data-label="Way">Chaining</td><td data-label="What happens">Each drawer holds a list. You look through that short list</td><td data-label="Everyday picture">Several letters in one mailbox</td></tr>
+<tr><td data-label="Way">Probing</td><td data-label="What happens">The next free drawer is taken. When searching, you also go on from there</td><td data-label="Everyday picture">The parking space is taken, so you take the next one</td></tr>
+</tbody></table>
+<p>Both get slow when the table is nearly full. So it moves in time: it makes a new table, about twice as large, and files everything again. That's called <b>rehashing</b>. This one step is slow, but it's rare. Spread over all entries, each costs only a little.</p>
 </div></section>
 
 <section class="band" id="maps"><div class="in">
@@ -457,6 +464,24 @@ factorial(4)   # 4 × 3 × 2 × 1 = 24</pre>
 <div class="xstack" id="xrStack"></div>
 </div>
 </div>
+<h3 id="both" style="margin-top:28px">The same job, with a loop</h3>
+<pre>def fact_loop(n):
+    result = 1
+    for i in range(2, n + 1):
+        result = result * i
+    return result
+print(fact_loop(4))
+def count(folder):
+    n = 0
+    for item in folder:
+        if isinstance(item, list):
+            n += count(item)
+        else:
+            n += 1
+    return n
+print(count(["a", ["b", ["c"]]]))</pre>
+<p>It prints <code>24</code> and <code>3</code>. For the first job, the loop is better: it needs no pile of waiting calls, and it can't run out of stack.</p>
+<p>The second counts files in folders inside folders. There, recursion is better, because the problem itself is nested. With a loop, you'd have to keep a list yourself of the folders that are still to do. As a rule: <b>a row, take a loop. A tree, take recursion.</b></p>
 </div></section>
 
 <section class="band" id="strategies"><div class="in">
@@ -467,6 +492,14 @@ factorial(4)   # 4 × 3 × 2 × 1 = 24</pre>
 <div class="xcard"><h3>Shortest routes</h3><p><b>Dijkstra's algorithm</b> (published in 1959) finds the shortest path on a map with distances, by always extending the closest unfinished place first. It needs distances that are never negative. <b>A*</b> adds a guess of the remaining distance to head the right way sooner. GPS apps and games use ideas like these.</p></div>
 </div>
 <div class="xnote">Merge sort and quicksort are <b>divide and conquer</b>: split the problem, solve the parts (often by recursion), then combine. Together with greedy and dynamic programming, these are the main strategies algorithm designers reach for.</div>
+<h3 id="paradigms" style="margin-top:28px">Three more names worth knowing</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Strategy</th><th>Idea</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Strategy">Brute force</td><td data-label="Idea">Try everything</td><td data-label="Example">A lock with 3 digits: 1,000 tries. Which things fit best in the bag: with 20 things, 1,048,576 choices</td></tr>
+<tr><td data-label="Strategy">Decrease and conquer</td><td data-label="Idea">Make the problem a little smaller, and solve only that one</td><td data-label="Example">Binary search throws away half. Sorting playing cards: put one more into the sorted hand</td></tr>
+<tr><td data-label="Strategy">Transform and conquer</td><td data-label="Idea">Turn it into an easier problem first</td><td data-label="Example">Looking for doubles? Sort first, and then doubles are next to each other</td></tr>
+</tbody></table>
+<p>Divide and conquer solves <b>several</b> parts and puts them together. Decrease and conquer carries on with just <b>one</b>.</p>
+<p>Brute force has a bad name, but it's often the right start. It's easy to write and surely correct. You can use it to test the clever version.</p>
 </div></section>
 
 <section class="band pale" id="mistakes"><div class="in">

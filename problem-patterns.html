@@ -91,6 +91,11 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><div class="gd" id="qnD" style="grid-template-columns:repeat(6,minmax(0,1fr));max-width:300px;margin:0 auto"></div></div>
 </div>
+<h3 id="bound" style="margin-top:28px">Don't even look there: branch and bound</h3>
+<p>Backtracking turns around when a rule is broken. When you're looking for the <b>best</b> answer, you can turn around even sooner.</p>
+<p>You're planning a round trip through 10 cities. The best trip so far is 900 kilometers. A new attempt has already used 850 after four cities, and the cities that are left need at least 100 more, even if everything goes perfectly. So it can't get below 950. Drop it, together with everything that would have come after.</p>
+<p>That's <b>branch and bound</b>. "Branch": split into cases. "Bound": work out quickly the best that a case could still reach. The better this guess, the more you can skip. It must never be too pessimistic, or you might throw away the best trip.</p>
+<p><b>Where it's used:</b> in route planning, in duty rosters, and in the programs that companies use to plan production.</p>
 </div></section>
 
 <section class="band pale" id="table"><div class="in">

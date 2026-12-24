@@ -111,6 +111,15 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><p style="margin-top:0"><b>Who decides?</b></p><p style="margin-bottom:0">The operating system does, many times a second. That's part of the reason why a modern laptop lasts all day: most of the time, the big cores are asleep.</p></div>
 </div>
+<h3 id="dvfs" style="margin-top:28px">Fast or frugal? How to compare</h3>
+<p>A chip doesn't always run at the same speed. Many times a second, it's decided anew: much to do, so raise the clock and the voltage, or little to do, so lower both. That's called <b>dynamic voltage and frequency scaling</b>.</p>
+<p>But is slow always thrifty? Power is what flows each second. <b>Energy</b> is power times time, and that's what empties the battery:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way</th><th>Power</th><th>Time</th><th>Energy</th></tr></thead><tbody>
+<tr><td data-label="Way">Fast, then sleep</td><td data-label="Power">10 watts</td><td data-label="Time">2 seconds</td><td data-label="Energy">20 joules</td></tr>
+<tr><td data-label="Way">Slow</td><td data-label="Power">3 watts</td><td data-label="Time">5 seconds</td><td data-label="Energy">15 joules</td></tr>
+</tbody></table>
+<p>Here, slow wins. But if the screen and the memory use another 3 watts as long as the job isn't finished, it's 26 against 30, and now fast wins. So you have to look at the whole device.</p>
+<p>Moving data also costs. Fetching a number from main memory takes far more energy than adding it to another one, often hundreds of times as much. So frugal programs are mostly those that fetch little. And because of the heat, not all of a chip can run at full speed at once. The part that must stay off is called <a href="electricity.html#dark">dark silicon</a>.</p>
 </div></section>
 
 <section class="band" id="simd"><div class="in">
@@ -134,6 +143,14 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <tr><td data-label="Name">MIMD</td><td data-label="Orders and data">Many orders, many pieces of data</td><td data-label="Example">Several cores, or a room full of servers</td></tr>
 </tbody></table>
 <p>Your laptop is a mix. Its cores together are MIMD, and inside each core there are SIMD orders. MIMD is the most flexible, but the workers have to agree with each other. SIMD needs no talking, but everybody has to do the same thing at the same time.</p>
+<h3 id="smt" style="margin-top:28px">More ways to fill the time</h3>
+<p>Large parts of a core often have nothing to do. Three ideas against that:</p>
+<ul>
+<li><b>Two threads on one core:</b> while one waits for memory, the other uses the parts. Intel calls it Hyper-Threading. That's why a system may show 16 processors when the chip has 8 cores. It doesn't double the speed. The gain is often somewhere between 5 and 30 percent, and sometimes nothing.</li>
+<li><b>Very long instruction words</b> (VLIW): the compiler packs several orders into one long one, so the chip needn't search for them itself. It saves power, and works well for sound and pictures. For ordinary programs, it didn't catch on.</li>
+<li><b>Long rows of numbers:</b> a vector unit takes whole rows from memory, and can skip those where the "if" isn't true.</li>
+</ul>
+<p>For several cores, the hardware also needs an order that can't be interrupted: "look, and change if it's still the same". Most locks are built from it, or from something like it. How that works, and how threads <a href="threads-and-locks.html#meet">wait for each other</a>, is in the lesson about threads.</p>
 </div></section>
 
 <section class="band pale" id="guess"><div class="in">
@@ -158,6 +175,18 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </tbody></table>
 <p>Finished results wait on a list and are made official <b>in the original order</b>. So your program notices nothing, except that it's faster.</p>
 <p>There's one more trick. Two orders sometimes use the same register by chance, for different things. The core then quietly gives one of them another place. That's called <b>register renaming</b>. The basic idea comes from Robert Tomasulo at IBM, for a large computer of the 1960s. Today, it's in nearly every laptop and in the fast cores of phones.</p>
+<h3 id="hazards" style="margin-top:28px">When the assembly line stumbles</h3>
+<p>A processor works like an assembly line, the <b>pipeline</b>: while one instruction is being carried out, the next is already being read. Three things can disturb it:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Trouble</th><th>Example</th><th>Way out</th></tr></thead><tbody>
+<tr><td data-label="Trouble">Data hazard</td><td data-label="Example">The next instruction needs a result that isn't stored yet</td><td data-label="Way out"><b>Forwarding:</b> hand it over directly. If that's still too early, wait one tick, a <b>stall</b></td></tr>
+<tr><td data-label="Trouble">Control hazard</td><td data-label="Example">An "if", and nobody knows yet where to go</td><td data-label="Way out">Guess, as above</td></tr>
+<tr><td data-label="Trouble">Structural hazard</td><td data-label="Example">Two instructions need the same part at once</td><td data-label="Way out">Build it twice, or wait</td></tr>
+</tbody></table>
+<p>A line of five steps shows what it's worth:</p>
+<pre>n, steps = 1000, 5
+print(n * steps)
+print(steps + n - 1)</pre>
+<p>Without a pipeline, 1,000 instructions take 5000 ticks. With one, it's 1004, if nothing gets in the way. Today's fast cores go further and start several instructions in one tick. They're called <b>superscalar</b>. Finding instructions that don't need each other is what experts call <b>instruction-level parallelism</b>.</p>
 </div></section>
 
 <section class="band" id="shelf"><div class="in">
@@ -250,6 +279,18 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><svg id="waD" viewBox="0 0 340 270" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">Google's first TPU had 256 by 256 such cells, so 65,536 in all. The same idea with less precise numbers makes it thriftier still. More about that is in the lesson Assembly language and floating point.</p>
+<h3 id="special" style="margin-top:28px">A special chip for every job</h3>
+<p>When general processors stopped getting much faster, makers began to build parts for a single job. Such a chip is called a <b>domain-specific architecture</b>:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Part</th><th>What it's for</th><th>Where</th></tr></thead><tbody>
+<tr><td data-label="Part">GPU</td><td data-label="What it&#x27;s for">The same work on thousands of numbers</td><td data-label="Where">Games, AI training</td></tr>
+<tr><td data-label="Part">TPU, NPU</td><td data-label="What it&#x27;s for">Multiply and add in a grid</td><td data-label="Where">AI in data centers and in phones</td></tr>
+<tr><td data-label="Part">Video engine</td><td data-label="What it&#x27;s for">Pack and unpack films</td><td data-label="Where">Every phone</td></tr>
+<tr><td data-label="Part">Smart network card or switch</td><td data-label="What it&#x27;s for">Sorts, counts or encrypts data while it's passing through</td><td data-label="Where">Data centers</td></tr>
+<tr><td data-label="Part">Edge device</td><td data-label="What it&#x27;s for">Decides on the spot instead of asking a far-off server</td><td data-label="Where">Cameras, cars, hearing aids</td></tr>
+<tr><td data-label="Part">Neuromorphic chip</td><td data-label="What it&#x27;s for">Copies nerve cells: silent until something happens</td><td data-label="Where">Mostly research</td></tr>
+</tbody></table>
+<p>Each is quick and thrifty at its own kind of job, and poor at most others. So the main processor stays, and hands work out.</p>
+<p>There's a twist: AI now helps to build chips. Programs suggest where to place blocks, predict which data a program will need next, or try thousands of combinations of cache and cores and keep the best. People still check the result.</p>
 </div></section>
 
 <section class="band" id="buy"><div class="in">
@@ -271,7 +312,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>macOS 27 is the last version with full support for Rosetta 2.<span><a href="https://developer.apple.com/news/?id=w5ngl9k2">Upcoming changes to Rosetta support for Intel-based macOS apps</a>, Apple. This can change. Next check due: September 2027.</span></li><li>Google&#x27;s first TPU had 256 by 256 cells, 65,536 in all.<span><a href="https://cloud.google.com/blog/products/ai-machine-learning/an-in-depth-look-at-googles-first-tensor-processing-unit-tpu">An in-depth look at Google&#x27;s first Tensor Processing Unit (TPU)</a>, Google Cloud.</span></li><li>Two threads on one core help, but far less than a second core.<span><a href="https://www.ecb.torontomu.ca/~courses/ee8207/intel7.pdf">Hyper-Threading Technology: Impact on Compute-Intensive Workloads</a>, Magro, Petersen and Shah, Intel, 2002.</span></li><li>Some newer Intel chips are designed without Hyper-Threading.<span><a href="https://www.intel.com/content/www/us/en/support/articles/000100363.html">No Hyper-Threading (HT) for Intel Core Ultra Processors (Series 2)</a>, Intel. This can change. Next check due: December 2027.</span></li><li>The memory wall, from the 1990s.<span><a href="https://libraopen.lib.virginia.edu/public_view/k35694375">Hitting the Memory Wall: Implications of the Obvious</a>, Wulf and McKee, University of Virginia.</span></li><li>Orders wait at the unit until their inputs are ready.<span><a href="https://homepages.inf.ed.ac.uk/rni/comp-arch/Paru/tom.html">Tomasulo&#x27;s Algorithm</a>, University of Edinburgh.</span></li><li>Four kinds of computer, and MISD as rare.<span><a href="https://en.wikipedia.org/wiki/Flynn%27s_taxonomy">Flynn&#x27;s taxonomy</a>, Wikipedia.</span></li><li>Typical waiting times, in round numbers.<span><a href="https://gist.github.com/jboner/2841832">Latency Numbers Every Programmer Should Know</a>, Jonas Bonér, after Jeff Dean and Peter Norvig, about 2012.</span></li></ul>
+<ul><li>macOS 27 is the last version with full support for Rosetta 2.<span><a href="https://developer.apple.com/news/?id=w5ngl9k2">Upcoming changes to Rosetta support for Intel-based macOS apps</a>, Apple. This can change. Next check due: September 2027.</span></li><li>Google&#x27;s first TPU had 256 by 256 cells, 65,536 in all.<span><a href="https://cloud.google.com/blog/products/ai-machine-learning/an-in-depth-look-at-googles-first-tensor-processing-unit-tpu">An in-depth look at Google&#x27;s first Tensor Processing Unit (TPU)</a>, Google Cloud.</span></li><li>Two threads on one core help, but far less than a second core.<span><a href="https://www.ecb.torontomu.ca/~courses/ee8207/intel7.pdf">Hyper-Threading Technology: Impact on Compute-Intensive Workloads</a>, Magro, Petersen and Shah, Intel, 2002.</span></li><li>Some newer Intel chips are designed without Hyper-Threading.<span><a href="https://www.intel.com/content/www/us/en/support/articles/000100363.html">No Hyper-Threading (HT) for Intel Core Ultra Processors (Series 2)</a>, Intel. This can change. Next check due: December 2027.</span></li><li>The memory wall, from the 1990s.<span><a href="https://libraopen.lib.virginia.edu/public_view/k35694375">Hitting the Memory Wall: Implications of the Obvious</a>, Wulf and McKee, University of Virginia.</span></li><li>Orders wait at the unit until their inputs are ready.<span><a href="https://homepages.inf.ed.ac.uk/rni/comp-arch/Paru/tom.html">Tomasulo&#x27;s Algorithm</a>, University of Edinburgh.</span></li><li>Four kinds of computer, and MISD as rare.<span><a href="https://en.wikipedia.org/wiki/Flynn%27s_taxonomy">Flynn&#x27;s taxonomy</a>, Wikipedia.</span></li><li>Typical waiting times, in round numbers.<span><a href="https://gist.github.com/jboner/2841832">Latency Numbers Every Programmer Should Know</a>, Jonas Bonér, after Jeff Dean and Peter Norvig, about 2012.</span></li><li>Two threads on one core: 5 to 28 percent faster for nine real programs.<span><a href="https://www.ecb.torontomu.ca/~courses/ee8207/intel7.pdf">Study of Hyper-Threading performance</a>, PDF at Toronto Metropolitan University.</span></li><li>Fetching from memory costs far more energy than calculating.<span><a href="https://www.gwern.net/doc/cs/hardware/2014-horowitz-2.pdf">Computing’s Energy Problem</a>, Mark Horowitz, 2014.</span></li></ul>
 <div class="srckeep"><p class="src">The race and the predictor are simplified models. The number of cells in the first TPU comes from <a href="https://cloud.google.com/blog/products/ai-machine-learning/an-in-depth-look-at-googles-first-tensor-processing-unit-tpu">Google's own description</a>.</p></div></div><!--/sources-->
 </div></section>
 

@@ -60,6 +60,21 @@
 <div class="panel"><pre id="nmP" style="margin:0 0 14px"></pre><svg id="nmD" viewBox="0 0 340 130" role="img"></svg></div>
 </div>
 <div class="note" style="margin-top:20px"><b>The bug to watch for.</b> <code>b = a</code> doesn't copy a list. Write <code>b = a.copy()</code> when you want a separate one. And that copy is only one level deep: lists inside the list are still shared.</div>
+<h3 id="passing" style="margin-top:28px">What does a function get: a copy, or the thing itself?</h3>
+<pre>def change(n, things):
+    n = n + 1
+    things.append("new")
+
+count, bag = 1, ["old"]
+change(count, bag)
+print(count, bag)</pre>
+<p>It prints <code>1 ['old', 'new']</code>. The number stayed the same, and the list has changed. Why?</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way</th><th>What the function gets</th><th>Where</th></tr></thead><tbody>
+<tr><td data-label="Way">By value</td><td data-label="What the function gets">A copy. Changes stay inside</td><td data-label="Where">C, numbers in Java</td></tr>
+<tr><td data-label="Way">By reference</td><td data-label="What the function gets">The variable itself. Changes are visible outside</td><td data-label="Where">C++ with &</td></tr>
+<tr><td data-label="Way">By sharing</td><td data-label="What the function gets">The same thing under a new name. You can change the <b>thing</b>, but not what the old name points to</td><td data-label="Where">Python, JavaScript, objects in Java</td></tr>
+</tbody></table>
+<p>In what order are things worked out? In Python, from the inside out and from left to right. In <code>f(g(1), h(2))</code>, first g runs, then h, then f. Some languages, such as Haskell, wait instead until a value is really needed. That's <b>lazy</b> evaluation.</p>
 </div></section>
 
 <section class="band pale" id="calls"><div class="in">

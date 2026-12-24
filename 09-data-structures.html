@@ -109,6 +109,19 @@ svg.tree,svg.graph{width:100%;height:auto;display:block;max-width:640px}
 <li><b>Circular:</b> the last item points to the first again. That suits things that go around, such as players taking turns, or a playlist on repeat. Be careful: a loop that waits for the end would never stop.</li>
 </ul>
 <p>On today's computers, ordinary lists that lie side by side in memory are often faster. Linked lists are still worth knowing, because the same idea of "boxes with addresses" is inside trees and graphs.</p>
+<h3 id="grid" style="margin-top:28px">Rows and columns, and rows of letters</h3>
+<p>A picture, a game board and a table have rows <b>and</b> columns. In a program, that's a list of lists:</p>
+<pre>board = [
+  ["X", "O", "."],
+  [".", "X", "."],
+  ["O", ".", "X"]]
+print(board[0][1])
+print([row[0] for row in board])
+word = "HELLO"
+print(word[0], word[-1], len(word))</pre>
+<p>It prints <code>O</code>, then <code>['X', '.', 'O']</code>, then <code>H O 5</code>. First comes the row, then the column, and both are counted from 0. The second line picks the first column out of each row.</p>
+<p>In memory, there are no rows. A picture is one long line, row after row. So the box in row r and column c is at place <b>r × width + c</b>.</p>
+<p>A text is a row of characters, and you can number it in the same way. In Python, though, you can't change a letter in place. You make a new text.</p>
 </div></section>
 
 <section class="band pale" id="stack"><div class="in">
@@ -248,6 +261,21 @@ print(line.pop())         # Cem</pre>
 <tr><td data-label="Promise">Stack: put on top, take from the top</td><td data-label="Could be built with">A list, or linked boxes</td><td data-label="What changes">Nothing you'd notice in a small program</td></tr>
 </tbody></table>
 <p>The advantage: a program that uses only the promise keeps working when somebody swaps the inside for a better one.</p>
+<h3 id="choose" style="margin-top:28px">A list, a tuple, a set or a dictionary?</h3>
+<p>One more is missing: the <b>tuple</b>. It's a small, fixed group of values that belong together, such as a point. You can't change it afterward.</p>
+<pre>point = (3, 4)
+x, y = point
+print(x + y)
+seen = {(3, 4), (0, 0)}
+print(point in seen)</pre>
+<p>It prints <code>7</code> and <code>True</code>. Because a tuple can't change, it can be in a set, or be a key in a dictionary. A list can't.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Take</th><th>When</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Take">List</td><td data-label="When">The order matters, and it grows or shrinks</td><td data-label="Example">Songs in a playlist</td></tr>
+<tr><td data-label="Take">Tuple</td><td data-label="When">A few values that belong together and stay</td><td data-label="Example">A point, a date</td></tr>
+<tr><td data-label="Take">Set</td><td data-label="When">Only "in it or not", and nothing twice</td><td data-label="Example">Who has already voted</td></tr>
+<tr><td data-label="Take">Dictionary</td><td data-label="When">You look something up by a name</td><td data-label="Example">Phone number by person</td></tr>
+<tr><td data-label="Take">Record or object</td><td data-label="When">Several fields with names, perhaps with functions of its own</td><td data-label="Example">A customer</td></tr>
+</tbody></table>
 </div></section>
 
 <section class="band pale" id="game"><div class="in">

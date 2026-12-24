@@ -193,6 +193,21 @@
 <h3 id="steal" style="margin-top:28px">Helping out at the other end</h3>
 <p>Each core has its own list of small jobs. One is finished early, another still has a pile. What now? The free one takes a job from the other's list. That's called <b>work stealing</b>.</p>
 <p>The clever part is which end it takes from. The owner puts jobs on one end and takes them from the same end. The helper takes from the <b>other</b> end. So they hardly ever reach for the same job, and rarely have to wait for each other. The jobs at the far end are also the oldest, and often the largest, so one trip is worth it. A list that's open at both ends is called a <b>deque</b>. Java and many other languages share out work this way.</p>
+<h3 id="actors" style="margin-top:28px">Workers with mailboxes, and tickets for later</h3>
+<p>Two models avoid most locks:</p>
+<p><b>Actors.</b> Many small workers, each with its own data that nobody else can touch. They have a mailbox and handle one message after another. If two people want to change the same account, they both write to the account's actor. It deals with them in turn, so nothing gets mixed up. Languages such as Erlang are built around this. It comes from Ericsson, and parts of many phone networks run on it.</p>
+<p><b>Promises.</b> A promise, or <b>future</b>, is a ticket for a result that isn't there yet, like the number you get when you hand in a coat. You can go on, and exchange it later:</p>
+<pre>import asyncio
+async def coffee():
+    await asyncio.sleep(0.1)
+    return "coffee"
+async def main():
+    ticket = asyncio.create_task(
+        coffee())
+    print("reading the paper")
+    print(await ticket)
+asyncio.run(main())</pre>
+<p>It prints <code>reading the paper</code>, then <code>coffee</code>. In JavaScript, the ticket is called Promise, and it ends in one of two ways: fulfilled or rejected.</p>
 </div></section>
 
 <section class="band" id="detect"><div class="in">
@@ -269,7 +284,7 @@ flag = True           read(letter)     # may be empty in some languages!</pre>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Python can now be built without its global lock.<span><a href="https://docs.python.org/3/howto/free-threading-python.html">Python support for free threading</a>, Python documentation. This can change. Next check due: October 2027.</span></li><li>Deadlock: each side holds what the other needs.<span><a href="https://www.postgresql.org/docs/current/explicit-locking.html">Explicit Locking</a>, PostgreSQL documentation.</span></li><li>Go&#x27;s race detector slows programs 2 to 20 times and sees only code that runs.<span><a href="https://go.dev/doc/articles/race_detector">Data Race Detector</a>, Go documentation.</span></li><li>Which steps come before which: locks, starting and waiting for threads.<span><a href="https://docs.oracle.com/javase/specs/jls/se24/html/jls-17.html">Java Language Specification, chapter 17</a>, Oracle.</span></li><li>More cores for a bigger job, 1988.<span><a href="https://en.wikipedia.org/wiki/Gustafson%27s_law">Gustafson&#x27;s law</a>, Wikipedia.</span></li><li>Helpers take jobs from the other end of the list.<span><a href="https://www.dre.vanderbilt.edu/~schmidt/cs254/2021-PDFs/10.4.2-ForkJoinPool-work-stealing.pdf">ForkJoinPool work stealing</a>, Douglas Schmidt, Vanderbilt University.</span></li><li>What happened on Mars Pathfinder, and the repair.<span><a href="https://www.cs.unc.edu/~anderson/teach/comp790/papers/mars_pathfinder_long_version.html">What really happened on Mars?</a>, Glenn Reeves, JPL (at UNC).</span></li></ul>
+<ul><li>Python can now be built without its global lock.<span><a href="https://docs.python.org/3/howto/free-threading-python.html">Python support for free threading</a>, Python documentation. This can change. Next check due: October 2027.</span></li><li>Deadlock: each side holds what the other needs.<span><a href="https://www.postgresql.org/docs/current/explicit-locking.html">Explicit Locking</a>, PostgreSQL documentation.</span></li><li>Go&#x27;s race detector slows programs 2 to 20 times and sees only code that runs.<span><a href="https://go.dev/doc/articles/race_detector">Data Race Detector</a>, Go documentation.</span></li><li>Which steps come before which: locks, starting and waiting for threads.<span><a href="https://docs.oracle.com/javase/specs/jls/se24/html/jls-17.html">Java Language Specification, chapter 17</a>, Oracle.</span></li><li>More cores for a bigger job, 1988.<span><a href="https://en.wikipedia.org/wiki/Gustafson%27s_law">Gustafson&#x27;s law</a>, Wikipedia.</span></li><li>Helpers take jobs from the other end of the list.<span><a href="https://www.dre.vanderbilt.edu/~schmidt/cs254/2021-PDFs/10.4.2-ForkJoinPool-work-stealing.pdf">ForkJoinPool work stealing</a>, Douglas Schmidt, Vanderbilt University.</span></li><li>What happened on Mars Pathfinder, and the repair.<span><a href="https://www.cs.unc.edu/~anderson/teach/comp790/papers/mars_pathfinder_long_version.html">What really happened on Mars?</a>, Glenn Reeves, JPL (at UNC).</span></li><li>Erlang in phone networks.<span><a href="https://www.erlang.org/faq/introduction">Erlang FAQ: What is Erlang?</a>, erlang.org.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://docs.python.org/3/library/threading.html">Python, threading</a>; <a href="https://docs.python.org/3/howto/free-threading-python.html">Python, free threading</a>; <a href="https://docs.python.org/3/library/asyncio.html">Python, asyncio</a>; <a href="https://www.postgresql.org/docs/current/explicit-locking.html">PostgreSQL, locks and deadlocks</a>.</p></div></div><!--/sources-->
 </div></section>
 

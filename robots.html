@@ -58,6 +58,18 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <tr><td><b><a class="term" href="#words" data-g="stepm">Stepper motor</a></b></td><td>Moves in small, exact steps that you can count.</td><td>3D printers, scanners</td></tr>
 <tr><td><b><a class="term" href="#words" data-g="bldc">Brushless motor</a></b></td><td>Very fast, strong and light. It needs its own driver, an <a class="term" href="#words" data-g="esc">ESC</a>.</td><td>Drones, electric bikes</td></tr>
 </tbody></table>
+<h3 id="senses" style="margin-top:28px">What robots sense with, and what they act with</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Sensor</th><th>How it works</th><th>Weak spot</th></tr></thead><tbody>
+<tr><td data-label="Sensor">Lidar</td><td data-label="How it works">Sends out light and times the echo</td><td data-label="Weak spot">Fog, glass, and its price</td></tr>
+<tr><td data-label="Sensor">Sonar</td><td data-label="How it works">The same with sound</td><td data-label="Weak spot">Short range, blurry</td></tr>
+<tr><td data-label="Sensor">Camera</td><td data-label="How it works">Colors and shapes, as we see</td><td data-label="Weak spot">Darkness, and it doesn't measure distance by itself</td></tr>
+<tr><td data-label="Sensor">Two cameras</td><td data-label="How it works">Distance from the small shift between the two pictures</td><td data-label="Weak spot">Plain walls, where nothing can be compared</td></tr>
+<tr><td data-label="Sensor">Depth camera</td><td data-label="How it works">Projects a pattern of light, or times it</td><td data-label="Weak spot">Bright sun</td></tr>
+<tr><td data-label="Sensor">Event camera</td><td data-label="How it works">Each dot reports only when its brightness changes</td><td data-label="Weak spot">Sees nothing where nothing moves</td></tr>
+<tr><td data-label="Sensor">Touch and force</td><td data-label="How it works">Feels how hard it's pressing</td><td data-label="Weak spot">Only on contact</td></tr>
+</tbody></table>
+<p>What acts is called an <b>effector</b>: wheels, legs, arms, grippers, propellers. The usual kinds of robot are arms in factories, rolling robots, walking ones, drones and boats, and helpers that work next to people.</p>
+<p>How little you need for something that looks alive was shown by <b>Braitenberg vehicles</b>. Two light sensors, two wheels. Wire each sensor to the wheel on its own side, and the car turns away from the light. Cross the wires, and it charges at it. No plan, no memory.</p>
 </div></section>
 
 <section class="band" id="servo"><div class="in">
@@ -99,6 +111,42 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><svg id="pdD" viewBox="0 0 340 250" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">You do this yourself when you carry a full cup or hold a broom upright on your hand. The same three numbers keep cars at a steady speed and ovens at a steady heat.</p>
+<h3 id="frames" style="margin-top:28px">Where is that, seen from here?</h3>
+<p>A camera on a robot says: "the cup is 2 meters ahead of me". The room's map needs: "the cup is by the window". Each has its own <b>coordinate frame</b>, with its own zero point and its own "ahead". To get from one to the other, you turn, and then you shift:</p>
+<pre>from math import (cos, sin,
+                  radians)
+def to_room(robot, seen):
+    x, y, angle = robot
+    a = radians(angle)
+    fx, fy = seen
+    return (
+      round(x + cos(a)*fx
+              - sin(a)*fy, 2),
+      round(y + sin(a)*fx
+              + cos(a)*fy, 2))
+robot = (1, 1, 90)
+print(to_room(robot, (2, 0)))</pre>
+<p>The robot stands at (1, 1) and looks along the y-axis. What's 2 meters ahead of it is at <code>(1.0, 3.0)</code> in the room.</p>
+<p>A robot arm is a chain of such frames, one for each joint. Working from the angles to the hand is <b>forward kinematics</b>. The way back is the inverse one, which you tried <a href="#arm">with the two servos</a>.</p>
+<p>All possible positions of all joints together are called the <b>configuration space</b>. An arm with six joints has a space with six directions. A single point in it says how the whole arm stands. That makes planning simpler to think about: find a path for one point.</p>
+<h3 id="slam" style="margin-top:28px">Drawing the map while you're lost in it</h3>
+<p>A robot vacuum starts in an unknown home. To draw a map, it must know where it is. To know where it is, it needs a map. Doing both at once is called <b>SLAM</b>: simultaneous localization and mapping.</p>
+<p>The way out is to never be quite sure. The robot keeps two guesses and mixes them:</p>
+<ul>
+<li>From its wheels: "I should have moved 1 meter." Wheels slip, so the doubt grows with each step.</li>
+<li>From its sensors: "That corner looks 3 meters away." That's shaky too, but it doesn't add up.</li>
+</ul>
+<p>A <b>Kalman filter</b> mixes the two by how much each can be trusted. A <b>particle filter</b> imagines hundreds of robots in different places and drops those whose view doesn't fit what the sensor sees.</p>
+<p>The best moment is coming back to a known place. Then the robot notices how far its map has drifted, and can straighten all of it.</p>
+<p><b>Where you meet it:</b> vacuum robots, self-driving cars, and headsets for virtual reality.</p>
+<h3 id="paths" style="margin-top:28px">From here to there without hitting anything</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Question</th><th>Idea</th></tr></thead><tbody>
+<tr><td data-label="Question">Which way?</td><td data-label="Idea">On a grid, <a href="plan-and-play.html#guess">A*</a>. With many joints a grid would be far too big, so the robot grows a tree of short, free pieces of path toward random points, until one branch reaches the goal. One such method is called <b>RRT</b>.</td></tr>
+<tr><td data-label="Question">How smoothly?</td><td data-label="Idea"><b>Trajectory optimization:</b> start with a rough path and improve it, so that it's short and doesn't jerk.</td></tr>
+<tr><td data-label="Question">How much force?</td><td data-label="Idea"><b>Dynamics:</b> a long arm with a heavy load needs far more torque than an empty one. The controller works that out many times a second.</td></tr>
+<tr><td data-label="Question">How to grip?</td><td data-label="Idea">A good <b>grasp</b> needs fingers on opposite sides, near the middle of the weight, and friction. Soft things need less force than you'd think.</td></tr>
+<tr><td data-label="Question">How to correct on the way?</td><td data-label="Idea"><b>Vision-based control:</b> watch hand and cup with a camera, and keep making the gap smaller. The arm needn't be exact any more.</td></tr>
+</tbody></table>
 </div></section>
 
 <section class="band pale" id="quad"><div class="in">
@@ -190,6 +238,16 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="note" style="margin-top:20px"><b>Before you fly a real drone, look up the rules where you live.</b> Most countries limit the height, forbid flying near airports and over crowds, and may ask you to register. Cameras also raise a simple question: would the people below agree?</div>
 <p style="margin-top:16px">And the line you write matters. In this lesson, a missing <code>if</code> gives you a message. In a real robot, it can hurt somebody. That's why people test in a simulator first, just as you did here.</p>
+<h3 id="beside" style="margin-top:28px">Robots next to people</h3>
+<p>Many factory robots stand behind fences, because they're fast and strong. Others work right beside people. Such a <b>cobot</b> is usually slower and lighter. It slows down or stops when somebody comes close, or when it touches something. A red button that stops everything at once is still a must.</p>
+<p>Working together takes more than not hitting anyone. A robot should show what it's about to do, for example by looking there first. It should guess what you're reaching for. And people should trust it <b>just enough</b>. With too little trust, nobody uses it. With too much, nobody watches it any more.</p>
+<p>Questions that no program can answer:</p>
+<ul>
+<li><b>Who's liable</b> if a robot hurts someone: the maker, the owner, or the person who gave the order?</li>
+<li><b>Who sees</b> what its cameras see in your home?</li>
+<li><b>What happens to the people</b> whose work it takes over?</li>
+<li><b>May a machine decide</b> to use a weapon against a person? Many countries and researchers want binding rules for that. So far there's no worldwide agreement. In November 2026, countries at a UN conference decided to write a draft within two years, but not whether it will be binding.</li>
+</ul>
 </div></section>
 
 
@@ -200,7 +258,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>A drone tilts and turns by speeding up some motors and slowing others.<span><a href="https://ardupilot.org/copter/docs/what-is-a-multicopter-and-how-does-it-work.html">What is a multicopter and how does it work?</a>, ArduPilot.</span></li><li>Never connect a motor directly to a pin.<span><a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html">Raspberry Pi hardware</a>, Raspberry Pi documentation.</span></li></ul>
+<ul><li>A drone tilts and turns by speeding up some motors and slowing others.<span><a href="https://ardupilot.org/copter/docs/what-is-a-multicopter-and-how-does-it-work.html">What is a multicopter and how does it work?</a>, ArduPilot.</span></li><li>Never connect a motor directly to a pin.<span><a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html">Raspberry Pi hardware</a>, Raspberry Pi documentation.</span></li><li>RRT grows a tree toward random points.<span><a href="https://en.wikipedia.org/wiki/Rapidly_exploring_random_tree">Rapidly exploring random tree</a>, Wikipedia.</span></li><li>Same-side wiring turns away, crossed wiring turns toward.<span><a href="https://en.wikipedia.org/wiki/Braitenberg_vehicle">Braitenberg vehicle</a>, Wikipedia.</span></li><li>How robots work safely beside people.<span><a href="https://www.universal-robots.com/blog/demystifying-cobot-safety-the-four-types-of-collaborative-operation/">The four types of collaborative operation</a>, Universal Robots.</span></li><li>Autonomous weapons: a draft within two years, legal form open.<span><a href="https://www.eda.admin.ch/en/newnsb/cpYJGLEaQYIi">New mandate on lethal autonomous weapons systems adopted in Geneva</a>, Swiss Federal Department of Foreign Affairs, 2026. This can change. Next check due: November 2028.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://github.com/arduino-libraries/Servo">Arduino Servo library</a>, for the pulse lengths; <a href="https://ardupilot.org/copter/docs/what-is-a-multicopter-and-how-does-it-work.html">ArduPilot, how a multicopter works</a>; <a href="https://docs.px4.io/v1.16/en/getting_started/px4_basic_concepts.html">PX4, basic concepts</a>; <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html">Raspberry Pi documentation</a>, which says never to connect a motor directly to a pin. The arm, the drone and the flights are simple simulations.</p></div></div><!--/sources-->
 </div></section>
 

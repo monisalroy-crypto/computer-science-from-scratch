@@ -107,6 +107,19 @@
 <div class="panel"><svg viewBox="0 0 400 170" role="img" aria-label="Fill comes before boil, boil before pour. The tea bag also comes before pour. Pour comes before drink."><g fill="var(--g)" stroke="currentColor" stroke-width="2"><rect x="4" y="14" width="70" height="44" rx="8"/><rect x="108" y="14" width="70" height="44" rx="8"/><rect x="56" y="112" width="112" height="44" rx="8"/><rect x="222" y="62" width="70" height="44" rx="8"/><rect x="326" y="62" width="70" height="44" rx="8"/></g><path d="M76 36H102M94 30L103 36L94 42M180 42L216 72M205 71L217 73L213 61M170 128L216 98M213 109L217 97L205 97M294 84H320M312 78L321 84L312 90" fill="none" stroke="currentColor" stroke-width="2.5"/><g font-size="16" text-anchor="middle" fill="currentColor"><text x="39" y="42">fill</text><text x="143" y="42">boil</text><text x="112" y="140">tea bag in</text><text x="257" y="90">pour</text><text x="361" y="90">drink</text></g></svg></div>
 </div>
 <p style="margin-top:16px">Big tasks need another trick: plan roughly first. "Fly to Oslo" becomes "get to the airport, fly, get to the hotel". Only then is each part worked out. That's <a class="term" href="#words" data-g="htn">hierarchical planning</a>, and it's how people plan too. And no plan survives untouched. If the kettle is broken, the robot must notice, and plan again from where it is now.</p>
+<h3 id="pddl" style="margin-top:28px">A language for plans</h3>
+<p>To plan, a program must know what each action needs and what it changes. Since 1998, there's been a common language for that, <b>PDDL</b>. One action looks like this:</p>
+<pre>(:action pour-water
+ :parameters (?c - cup)
+ :precondition
+   (and (hot water)
+        (empty ?c))
+ :effect
+   (and (full ?c)
+        (not (empty ?c))))</pre>
+<p>In words: you may pour water into a cup if the water is hot and the cup is empty. Afterwards the cup is full, and no longer empty. Give the planner all actions, the start and the goal, and it looks for the steps.</p>
+<p>A <b>planning graph</b> makes that quicker. It lists layer by layer what could be true after one step, after two, and so on. It also notes which things can't both happen. As long as the goal isn't in the newest layer, there's no need to search yet: the planner just adds another layer. A planner called Graphplan made this famous in the 1990s.</p>
+<p><b>Where it's used:</b> in warehouses, in games, and for spacecraft that must arrange their own day.</p>
 </div></section>
 
 <section class="band" id="slip"><div class="in">
@@ -122,6 +135,14 @@
 <div class="panel"><div class="gw" id="slG"></div><p class="muted" style="margin:10px 0 0">Charger: +100. Stairs: −100. The filled square is a pillar. The number says how good it is to stand there.</p></div>
 </div>
 <p style="margin-top:16px"><b>The math:</b> a square is worth what its best move brings. A move is worth the average of the squares where it may end, minus the cost of the step. Richard Bellman wrote this rule down in the 1950s. It looks circular, because each square depends on its neighbors. So start with zeros and repeat. In this grid, the values settle down, because every step costs something and the robot can always reach an end. In tasks that could go on forever, points that come later are usually counted a little less, so that the values settle there too. <a class="term" href="#words" data-g="rl">Reinforcement learning</a> uses the same rule when the chances aren't known, and the robot has to find out by trying.</p>
+<h3 id="replan" style="margin-top:28px">Plans for a world that doesn't cooperate</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Kind of plan</th><th>What it does</th><th>Everyday example</th></tr></thead><tbody>
+<tr><td data-label="Kind of plan">Conditional</td><td data-label="What it does">Holds an answer for each thing that may happen</td><td data-label="Everyday example">"If the bus is gone, take the train"</td></tr>
+<tr><td data-label="Kind of plan">Continuous</td><td data-label="What it does">Keeps planning while it acts</td><td data-label="Everyday example">A navigation app that notices a jam</td></tr>
+<tr><td data-label="Kind of plan">Probabilistic</td><td data-label="What it does">Weighs how likely each result is</td><td data-label="Everyday example">The slipping robot above</td></tr>
+<tr><td data-label="Kind of plan">Multi-agent</td><td data-label="What it does">Several planners share the work and must not block each other</td><td data-label="Everyday example">Robots in one warehouse</td></tr>
+</tbody></table>
+<p>The slipping robot has a name in textbooks. States, moves, the chance of where each move ends, and a reward: together that's a <b>Markov decision process</b>, or MDP. "Markov" means that only the present square counts, not how you got there. If you don't know the chances beforehand and must learn them by trying, you're doing <b>reinforcement learning</b>.</p>
 </div></section>
 
 <section class="band pale" id="others"><div class="in">
@@ -135,6 +156,28 @@
 <div id="pyE"></div>
 <div class="note" style="margin-top:16px"><p><b>A number isn't a decision.</b> The sums are only as good as the chances and costs you put in. Who says how bad a wrong diagnosis is, or a wrongly refused loan? That's a question for people. See <a href="right-and-wrong.html">Right and wrong</a>.</p></div>
 <p><b>How it links to the rest:</b> certain conclusions are in <a href="programs-that-reason.html">Programs that reason</a>. Learning from data is in <a href="training-models.html">Training models</a>. Robots that act on such plans are in <a href="robots.html">Robots</a>.</p>
+<h3 id="bandit" style="margin-top:28px">Try something new, or stay with what works?</h3>
+<p>You're in a strange town for ten days. The first restaurant was good. Do you go back, or try another one? Always trying is a waste. Never trying means you may miss the best.</p>
+<p>Mathematicians call this a <b>bandit problem</b>, after the "one-armed bandit", a slot machine. A simple answer: usually take the best so far, and one time in ten something at random.</p>
+<pre>from random import (random,
+             randrange, seed)
+seed(1)
+chance = [0.3, 0.5, 0.7]
+wins, plays = [0]*3, [0]*3
+for day in range(5000):
+    new = random() &lt; 0.1
+    if new or 0 in plays:
+        i = randrange(3)
+    else:
+        rate = [wins[k]/plays[k]
+             for k in range(3)]
+        i = rate.index(max(rate))
+    plays[i] += 1
+    if random() &lt; chance[i]:
+        wins[i] += 1
+print(plays)</pre>
+<p>It prints <code>[180, 202, 4618]</code>. The best machine, the last one, was used by far the most, although nobody told the program which one it is.</p>
+<p><b>Where you meet it:</b> a website tries two headlines and soon shows the better one more often. An agent that always picks what it expects to be worth most is called <b>rational</b>, or decision-theoretic.</p>
 </div></section>
 
 
@@ -145,7 +188,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Hidden Markov models in speech recognition.<span><a href="https://people.engr.tamu.edu/rgutier/web_courses/cpsc689_s07/rabiner1989tutorialHMM.pdf">A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition</a>, Lawrence Rabiner, 1989.</span></li><li>Finding the road you are on from shaky location signals.<span><a href="https://www.microsoft.com/research/publication/hidden-markov-map-matching-noise-sparseness/">Hidden Markov Map Matching Through Noise and Sparseness</a>, Newson and Krumm, Microsoft Research.</span></li><li>When repeating the rule settles down.<span><a href="https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/value-iteration.html">Value Iteration</a>, UC Berkeley CS 188 textbook.</span></li></ul>
+<ul><li>Hidden Markov models in speech recognition.<span><a href="https://people.engr.tamu.edu/rgutier/web_courses/cpsc689_s07/rabiner1989tutorialHMM.pdf">A Tutorial on Hidden Markov Models and Selected Applications in Speech Recognition</a>, Lawrence Rabiner, 1989.</span></li><li>Finding the road you are on from shaky location signals.<span><a href="https://www.microsoft.com/research/publication/hidden-markov-map-matching-noise-sparseness/">Hidden Markov Map Matching Through Noise and Sparseness</a>, Newson and Krumm, Microsoft Research.</span></li><li>When repeating the rule settles down.<span><a href="https://inst.eecs.berkeley.edu/~cs188/textbook/mdp/value-iteration.html">Value Iteration</a>, UC Berkeley CS 188 textbook.</span></li><li>PDDL dates from 1998.<span><a href="https://en.wikipedia.org/wiki/Planning_Domain_Definition_Language">Planning Domain Definition Language</a>, Wikipedia.</span></li><li>Planning graphs, and when the search begins.<span><a href="https://www.cs.uky.edu/~sgware/reading/papers/weld1999recent.pdf">Recent Advances in AI Planning</a>, Daniel Weld, 1999.</span></li></ul>
 <div class="srckeep"><p class="src">All chances and costs in the demos are invented. The umbrella example and the grid follow well-known examples in Stuart Russell and Peter Norvig's textbook <a href="https://aima.cs.berkeley.edu/">Artificial Intelligence: A Modern Approach</a>.</p></div></div><!--/sources-->
 </div></section>
 

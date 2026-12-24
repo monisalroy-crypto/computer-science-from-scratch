@@ -118,6 +118,29 @@ luna = Dog(<span class="s">"Luna"</span>)
 print(biscuit.name, luna.name)   <span class="c"># Biscuit Luna</span>
 print(biscuit.legs, luna.legs)   <span class="c"># 4 4</span></pre>
 <p>In Java and C#, the shared kind is marked with the word <code>static</code>. In Python, you write it directly in the class, outside the methods. Be careful with lists: if you put <code>toys = []</code> there, all dogs share <b>one</b> list, and a toy for Luna turns up at Biscuit's too. Each dog needs its own: <code>self.toys = []</code> inside <code>__init__</code>.</p>
+<h3 id="parts" style="margin-top:28px">The words for the parts of a class</h3>
+<pre>class Animal:
+    def __init__(self, name):
+        self.name = name
+    def sound(self):
+        return "..."
+
+class Dog(Animal):
+    def sound(self):
+        return "Woof"
+
+for a in (Animal("It"),
+          Dog("Rex")):
+    print(a.name, a.sound())</pre>
+<p>It prints <code>It ...</code> and <code>Rex Woof</code>.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Word</th><th>What it is</th><th>Here</th></tr></thead><tbody>
+<tr><td data-label="Word">Constructor</td><td data-label="What it is">Runs once when an object is made, and fills it</td><td data-label="Here"><code>__init__</code></td></tr>
+<tr><td data-label="Word">Field or attribute</td><td data-label="What it is">A value that belongs to the object</td><td data-label="Here"><code>name</code></td></tr>
+<tr><td data-label="Word">Method</td><td data-label="What it is">A function that belongs to the class</td><td data-label="Here"><code>sound</code></td></tr>
+<tr><td data-label="Word">Subclass</td><td data-label="What it is">Gets everything from its parent, and may add more</td><td data-label="Here"><code>Dog</code></td></tr>
+<tr><td data-label="Word">Overriding</td><td data-label="What it is">The child writes its own version of a method</td><td data-label="Here"><code>sound</code> in <code>Dog</code></td></tr>
+</tbody></table>
+<p>Dog has no constructor of its own, so it uses the one from Animal. A class can also have two parents. If both have a method of the same name, a fixed order decides. That's called multiple inheritance, and it's best used sparingly.</p>
 </div></section>
 
 <section class="band" id="strings"><div class="in">

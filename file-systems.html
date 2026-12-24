@@ -146,6 +146,22 @@ os.replace("notes.new", "notes.txt")</pre>
 <div class="panel"><p class="msg" id="mdM" aria-live="polite" style="margin:0"></p></div>
 </div>
 <div class="note" style="margin-top:16px"><p><b>RAID is not a backup.</b> If you delete a file, or ransomware scrambles it, all disks do so at once. The same goes for fire and theft. RAID keeps you working. A backup gets you back.</p></div>
+<h3 id="spinning" style="margin-top:28px">Inside a hard disk</h3>
+<p>A hard disk is a small record player. One or more discs with a magnetic coating turn, often 7,200 times a minute. An arm with a tiny head floats just above them.</p>
+<p>Data lies on rings, the <b>tracks</b>. Each track is cut into pieces, the <b>sectors</b>. To read one, two things have to happen: the arm moves to the track, and then the disk waits until the sector comes around.</p>
+<pre>turns = 7200 / 60
+half = 1000 / turns / 2
+print(round(half, 2))
+arm = 9
+print(round(1000 / (arm + half)))</pre>
+<p>It prints <code>4.17</code> and <code>76</code>. Half a turn takes about 4 milliseconds, and the arm in our example takes 9. So it manages only about 76 jumps a second. Reading one long file in order is quick, because the arm stays where it is.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>What</th><th>Hard disk</th><th>SSD</th></tr></thead><tbody>
+<tr><td data-label="What">Moving parts</td><td data-label="Hard disk">Yes. Don't drop it</td><td data-label="SSD">None</td></tr>
+<tr><td data-label="What">Jumps a second</td><td data-label="Hard disk">Around a hundred</td><td data-label="SSD">Tens of thousands and far more</td></tr>
+<tr><td data-label="What">Price for each terabyte</td><td data-label="Hard disk">Lower</td><td data-label="SSD">Higher</td></tr>
+<tr><td data-label="What">Wear</td><td data-label="Hard disk">Mechanics fail</td><td data-label="SSD">Each cell can be rewritten only so often</td></tr>
+</tbody></table>
+<p><b>Where it's still used:</b> for backups, films and in data centers, wherever a lot has to be stored cheaply.</p>
 </div></section>
 
 <section class="band pale" id="care"><div class="in">

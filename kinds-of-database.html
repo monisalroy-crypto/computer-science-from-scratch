@@ -70,6 +70,23 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <tr><td data-label="Shape">Unstructured</td><td data-label="What it looks like">No labels for the content</td><td data-label="Example">Photos, sound, free text</td><td data-label="How you search it">By words, or with AI that describes the content</td></tr>
 </tbody></table>
 <p>It isn't a question of good or bad. One support request can have all three: a customer number, a form with some fields filled in, and a photo of the broken part. Often the first job is to pull a little structure out of the rest, for example the date and the place from a photo.</p>
+<h3 id="nested" style="margin-top:28px">How a database searches inside a sheet of paper</h3>
+<p>A JSON document is just text. Reading it anew for each question would be slow. So databases take it apart once, when it's saved:</p>
+<ul>
+<li><b>PostgreSQL</b> has a type called JSONB: binary, with sorted labels, so it can jump to one.</li>
+<li><b>MongoDB</b> stores documents in its own binary form, BSON.</li>
+<li><b>Data warehouses</b> such as Snowflake pull out labels that come up often, and store each like a column.</li>
+</ul>
+<p>The first two are good at "fetch this one order" and "change it". The last is good at "add up a million orders", and slow at changing a single one.</p>
+<p>Different questions need different indexes:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Index</th><th>Idea</th><th>Good for</th></tr></thead><tbody>
+<tr><td data-label="Index">B-tree on one label</td><td data-label="Idea">Sorted, as usual</td><td data-label="Good for">Orders by day</td></tr>
+<tr><td data-label="Index">Inverted index</td><td data-label="Idea">For each value, a list of documents with it</td><td data-label="Good for">"Which ones have the tag red?"</td></tr>
+<tr><td data-label="Index">Bitmap</td><td data-label="Idea">One row of 0s and 1s for each value. "And" is a single quick step</td><td data-label="Good for">Few different values, such as country</td></tr>
+<tr><td data-label="Index">Skip index</td><td data-label="Idea">For each block, note the smallest and largest value</td><td data-label="Good for">Skipping whole blocks of a huge table</td></tr>
+<tr><td data-label="Index">Space-filling curve</td><td data-label="Idea">A line that visits every square of the map, so that neighbors mostly stay neighbors</td><td data-label="Good for">"Cafés near me"</td></tr>
+</tbody></table>
+<p>The last one turns two numbers, north and east, into one. Then an ordinary sorted index will do.</p>
 </div></section>
 
 <section class="band pale" id="mem"><div class="in">
@@ -128,6 +145,15 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><svg id="veD" viewBox="0 0 340 330" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">Real maps don't have two directions, but hundreds or thousands. The lessons How chatbots work and Building with AI show where they come from and what they're used for.</p>
+<h3 id="texts" style="margin-top:28px">From words to numbers, the old way and the new</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way</th><th>How a text becomes numbers</th><th>What it can't do</th></tr></thead><tbody>
+<tr><td data-label="Way">Counting (TF-IDF)</td><td data-label="How a text becomes numbers">One number for each word: often here and rare elsewhere counts most</td><td data-label="What it can&#x27;t do">"Car" and "automobile" have nothing in common</td></tr>
+<tr><td data-label="Way">Counting pairs</td><td data-label="How a text becomes numbers">The same with pairs of words, so "not good" is kept</td><td data-label="What it can&#x27;t do">The table gets huge</td></tr>
+<tr><td data-label="Way">Word2Vec, 2013</td><td data-label="How a text becomes numbers">Each word gets a place, learned from its neighbors</td><td data-label="What it can&#x27;t do">"Bank" by the river and "bank" with money share a place</td></tr>
+<tr><td data-label="Way">Language model</td><td data-label="How a text becomes numbers">Each text gets a place that depends on the context</td><td data-label="What it can&#x27;t do">Costs more, and is hard to explain</td></tr>
+</tbody></table>
+<p><b>TF-IDF</b> is worked out in the lesson <a href="search-engines.html#rank">about search engines</a>.</p>
+<p>Sounds, pictures and measurements are rows or grids of numbers from the start. An <b>array database</b> stores them as such, in blocks. So "temperature over Europe, every June" fetches a few blocks, not every satellite picture.</p>
 </div></section>
 
 <section class="band pale" id="near"><div class="in">
@@ -182,7 +208,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Facebook&#x27;s Gorilla shrank its data to about a twelfth.<span><a href="https://blog.acolyer.org/2016/05/03/gorilla-a-fast-scalable-in-memory-time-series-database/">Gorilla: A fast, scalable, in-memory time series database</a>, Adrian Colyer, The Morning Paper.</span></li><li>More than a trillion databases, by their own estimate.<span><a href="https://www.sqlite.org/mostdeployed.html">Most Widely Deployed SQL Database Engine</a>, SQLite. This can change. Next check due: December 2027.</span></li><li>590 lines of tests for each line.<span><a href="https://www.sqlite.org/testing.html">How SQLite Is Tested</a>, SQLite.</span></li></ul>
+<ul><li>Facebook&#x27;s Gorilla shrank its data to about a twelfth.<span><a href="https://blog.acolyer.org/2016/05/03/gorilla-a-fast-scalable-in-memory-time-series-database/">Gorilla: A fast, scalable, in-memory time series database</a>, Adrian Colyer, The Morning Paper.</span></li><li>More than a trillion databases, by their own estimate.<span><a href="https://www.sqlite.org/mostdeployed.html">Most Widely Deployed SQL Database Engine</a>, SQLite. This can change. Next check due: December 2027.</span></li><li>590 lines of tests for each line.<span><a href="https://www.sqlite.org/testing.html">How SQLite Is Tested</a>, SQLite.</span></li><li>JSONB is stored in a taken-apart, binary form.<span><a href="https://www.postgresql.org/docs/18/datatype-json.html">JSON Types</a>, PostgreSQL documentation.</span></li><li>Snowflake stores common labels like columns.<span><a href="https://docs.snowflake.com/en/user-guide/semistructured-considerations">Considerations for semi-structured data stored in VARIANT</a>, Snowflake documentation.</span></li></ul>
 <div class="srckeep"><p class="src">Gorilla: <a href="https://blog.acolyer.org/2016/05/03/gorilla-a-fast-scalable-in-memory-time-series-database/">a summary of the paper</a> by Adrian Colyer. The maps of meaning were drawn by hand to show the idea. A real model would place the texts itself.</p></div></div><!--/sources-->
 </div></section>
 

@@ -71,6 +71,19 @@
 </tbody></table>
 <p>A few rules help. Choose the test before you see the results. Run it several times, and give the spread, not just the best run. Say exactly what was tested. And be careful with averages of ratios. If program A runs twice as fast and program B half as fast, the ordinary average of 2 and 0.5 is 1.25, as if you'd gained. The <b>geometric mean</b>, √(2 × 0.5) = 1, doesn't have this problem: it gives the same verdict whichever computer you compare with. SPEC uses it for that kind of average. But it doesn't say how long your own work will take. For that, add up the real times.</p>
 <p>Benchmarks also tempt people. Some makers have tuned their products for the test and not for the customer. The best test is still your own work.</p>
+<h3 id="numbers" style="margin-top:28px">What to measure when many things run at once</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Measure</th><th>The question</th></tr></thead><tbody>
+<tr><td data-label="Measure">Throughput</td><td data-label="The question">How much gets done each second?</td></tr>
+<tr><td data-label="Measure">Latency</td><td data-label="The question">How long does one person wait?</td></tr>
+<tr><td data-label="Measure">Availability</td><td data-label="The question">What share of the time is it up?</td></tr>
+<tr><td data-label="Measure">Scalability</td><td data-label="The question">Twice the machines: also twice the work?</td></tr>
+<tr><td data-label="Measure">Use of resources</td><td data-label="The question">How busy are processor, memory, disk and network?</td></tr>
+<tr><td data-label="Measure">Cost of talking</td><td data-label="The question">How much time goes into messages between machines?</td></tr>
+<tr><td data-label="Measure">Fairness</td><td data-label="The question">Does everybody get their turn, or do some wait forever?</td></tr>
+<tr><td data-label="Measure">Energy</td><td data-label="The question">How much power for each answer?</td></tr>
+</tbody></table>
+<p>They pull against each other. If you collect requests and handle a hundred at once, throughput goes up, but the first one waits longer. So decide what matters <b>before</b> you measure.</p>
+<p>What's promised to customers goes into a <b>service level agreement</b>. For example: "Available 99.9% of the time each month, or you get part of your money back." How that works out in minutes is in <a href="running-well.html#promise">Keeping a service running well</a>. And if too many come at once, <a href="system-design.html#limit">a limit for each user</a> keeps it fair.</p>
 </div></section>
 
 <section class="band pale" id="fair"><div class="in">
@@ -123,6 +136,14 @@
 <tr><td>Short freezes now and then</td><td>Memory is being <a href="program-memory.html">tidied up</a></td><td>Create fewer short-lived things</td></tr>
 <tr><td>Memory only ever goes up</td><td>Something is kept and never let go</td><td>Find who still holds it</td></tr>
 </tbody></table>
+<h3 id="paths" style="margin-top:28px">The fast path and the slow path</h3>
+<p>Most systems have two ways through. On the <b>fast path</b>, the answer is already in the cache. On the <b>slow path</b>, it has to be worked out or fetched.</p>
+<pre>hit, fast, slow = 0.95, 2, 200
+avg = hit*fast + (1-hit)*slow
+print(round(avg, 1))
+print(round((1-hit)*slow / avg, 2))</pre>
+<p>It prints <code>11.9</code> and <code>0.84</code>. Only 5% of the requests take the slow path, but they cause 84% of all the waiting. The average of 12 milliseconds fits nobody: most wait 2, and a few wait 200.</p>
+<p>So measure both separately. Then ask: can more requests take the fast path? Can the slow one get shorter? And what if the cache is empty, for example after a restart? Then everybody takes the slow path at once.</p>
 </div></section>
 
 <section class="band" id="better"><div class="in">

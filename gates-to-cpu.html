@@ -328,6 +328,37 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 <p>But how do they get in, if there's no way in? In quantum physics, an electron isn't exactly in one place. If the wall is only a few billionths of a meter thick and the voltage is high, there's a chance that it appears on the other side. That's called <b>tunneling</b>. Flash memory uses it to empty its cells, and usually to fill them too.</p>
 <p>It wears the wall down a little each time. So a cell can be rewritten only a limited number of times, often some thousands. The stick has a small controller that spreads the writing evenly, so that no cell wears out early.</p>
 <p>In the smallest transistors, the same effect is a nuisance. Electrons leak through walls that are too thin. It's one reason why chips can't simply shrink forever.</p>
+<h3 id="fpga" style="margin-top:28px">Chips you write like a program</h3>
+<p>Circuits come in two kinds. In a <b>combinational</b> one, the output depends only on what goes in right now, as in an adder. In a <b>sequential</b> one, it also depends on what's stored, as in a counter.</p>
+<p>Nobody draws billions of gates by hand. Engineers describe what the circuit should do, in a <b>hardware description language</b> such as Verilog or VHDL. This is a complete counter from 0 to 15:</p>
+<pre>module counter(
+  input clk,
+  input reset,
+  output reg [3:0] n);
+  always @(posedge clk)
+    if (reset) n &lt;= 0;
+    else       n &lt;= n + 1;
+endmodule</pre>
+<p>"At each tick of the clock: if reset is on, go to 0, otherwise add 1." It looks like a program, but all parts of it work <b>at the same time</b>, because it describes wires and memory cells. This style, "what moves into which register at each tick", is called <b>register transfer level</b>.</p>
+<p>Then come the tools:</p>
+<ul>
+<li><b>Simulate:</b> does it do the right thing on the screen?</li>
+<li><b>Synthesize:</b> turn the text into gates.</li>
+<li><b>Place and route:</b> give each gate a place, and connect them.</li>
+<li><b>Check the timing:</b> does every signal arrive before the next tick?</li>
+</ul>
+<p>With <b>high-level synthesis</b>, you can even start from a program in a language like C++, and the tool works out the ticks.</p>
+<p>You needn't have a chip made to try it. An <b>FPGA</b> is a chip full of small blocks that can be connected in any way, again and again. It's slower and thirstier than a chip made for the job, but you can try out a change the same day, not months later.</p>
+<p><b>Where it's used:</b> to try out new chips, in radio equipment, medical devices and space, and wherever too few are needed to pay for a chip of their own. A whole <b>system on a chip</b> is made in the same way, mostly from finished blocks that a company buys and joins.</p>
+<h3 id="limits" style="margin-top:28px">What nature allows</h3>
+<p>On paper, a gate answers at once. In silicon, four things get in the way:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Limit</th><th>What happens</th><th>What designers do</th></tr></thead><tbody>
+<tr><td data-label="Limit">Gate delay</td><td data-label="What happens">Each gate needs a tiny moment. Twenty in a row need twenty moments, and the longest row sets the clock</td><td data-label="What designers do">Shorten the longest path</td></tr>
+<tr><td data-label="Limit">Fan-out</td><td data-label="What happens">One output has to feed many inputs, and gets slow</td><td data-label="What designers do">Put amplifiers in between</td></tr>
+<tr><td data-label="Limit">Fan-in</td><td data-label="What happens">One gate with many inputs is slow as well</td><td data-label="What designers do">Build a tree of small gates</td></tr>
+<tr><td data-label="Limit">Distance</td><td data-label="What happens">Even light gets only about 10 centimeters far in one tick at 3 GHz, and signals on a chip are much slower</td><td data-label="What designers do">Keep things that talk to each other close</td></tr>
+</tbody></table>
+<p>And each switch costs energy, which <a href="electricity.html#heat">turns into heat</a>.</p>
 </div></section>
 
 <section class="band pale" id="r9"><div class="in">
@@ -350,6 +381,13 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 <p>In a normal computer, the steps of a program and its data are kept in the same memory. That's what makes it so flexible. A program is just more data, so you can download one.</p>
 <p>It has a price. Each step has to be fetched, and then the numbers it works on, all over the same connection. The processor could often do more, but it waits. This is called the <b>von Neumann bottleneck</b>, after John von Neumann, who described such a design in 1945.</p>
 <p>A lot of what you'll see next is a way around it: small, fast memories close to the processor, wider roads, and chips that keep the numbers right where the math is done. Computers for AI suffer from it a lot, because they move billions of numbers for every answer.</p>
+<h3 id="control" style="margin-top:28px">Who pulls the levers?</h3>
+<p>For "add register 2 to register 1", somebody has to open the right paths: send these two registers to the ALU, choose "add", store the result there. That's the job of the <b>control unit</b>. All paths together are called the <b>datapath</b>.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way</th><th>How it works</th><th>Good for</th></tr></thead><tbody>
+<tr><td data-label="Way">Hardwired</td><td data-label="How it works">The bits of the instruction go through gates, and those switch the levers directly</td><td data-label="Good for">Speed, and simple instructions</td></tr>
+<tr><td data-label="Way">Microprogrammed</td><td data-label="How it works">Each instruction starts a tiny program inside the chip, one line per step</td><td data-label="Good for">Long, complicated instructions</td></tr>
+</tbody></table>
+<p>Most processors in laptops mix the two. Common instructions are hardwired, rare and complicated ones use <b>microcode</b>. That has a practical side: a maker can repair some faults in a finished chip with a microcode update, which arrives with an ordinary system update.</p>
 </div></section>
 
 <section class="band" id="r10"><div class="in">
@@ -376,6 +414,13 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 <div class="card"><h3>GPU: a stadium of line cooks</h3><p>A <a class="term" href="#words" data-g="gpu">GPU</a> is built from the same gates, organized differently. NVIDIA says GPUs spend more transistors on doing math and CPUs more on caches and control. A CPU handles a few tens of tasks at once; a GPU runs thousands. A video frame is 10,000 burgers to flip.</p></div>
 <div class="card"><h3>Motherboard or SoC</h3><p>A desktop joins its parts across a motherboard, like separate buildings joined by roads. Phones and Macs use a <a class="term" href="#words" data-g="soc">system on a chip</a>: Apple's M5 puts CPU, GPU and an AI engine on one chip sharing one pool of memory, like one skyscraper with fast elevators.</p></div>
 </div>
+<h3 id="locality" style="margin-top:28px">Why small, fast memory works at all</h3>
+<p>The cache is tiny, compared with main memory. And yet what's needed is usually there. That's because programs have two habits:</p>
+<ul>
+<li><b>What you just used, you'll soon use again.</b> The counter of a loop, for example. Experts call it temporal locality.</li>
+<li><b>What's next to it, you'll need too.</b> After the first number of a list comes the second. That's spatial locality, and it's why the cache always fetches a whole strip.</li>
+</ul>
+<p>You can use this. Walk through a large table row by row, as it lies in memory, and nearly every number is already there. Go column by column, and you keep jumping. The same sum can then take several times as long.</p>
 </div></section>
 
 <section class="band pale" id="sw"><div class="in">
