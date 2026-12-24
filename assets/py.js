@@ -26,8 +26,12 @@ function tokens(src){
   if(c=="#"){while(i<n&&src[i]!="\n")i++;continue}
   if(c=="\\"&&src[i+1]=="\n"){i+=2;line++;continue}
   if(c=="\n"){if(!depth){push("NL","");start=true}i++;line++;continue}
-  let m=/^(?:0[xX][\da-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|(?:\d[\d_]*\.?[\d_]*|\.\d[\d_]*)(?:[eE][+-]?\d+)?)/.exec(src.slice(i,i+400));
-  if(m&&/[\d.]/.test(c)&&m[0]!="."){const s=m[0].replace(/_/g,"");if(/^[jJ](?!\w)/.test(src.slice(i+m[0].length,i+m[0].length+2)))uns("complex numbers",line);if(/^0\d*[1-9]\d*$/.test(s))err("SyntaxError","leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers",line);if(/[A-Za-z_]/.test(src[i+m[0].length]||""))err("SyntaxError","invalid decimal literal",line);push("NUM",/^0[xXbBoO]/.test(s)||!/[.eE]/.test(s)?BigInt(s.replace(/^0+(?=\d)/,"")):parseFloat(s),{s:m[0]});i+=m[0].length;continue}
+  let m=/^(?:0[xX][\da-fA-F_]*|0[bB][\d_]*|0[oO][\d_]*|(?:\d[\d_]*(?:\.[\d_]*)?|\.\d[\d_]*)(?:[eE][+-]?\d[\d_]*)?)/.exec(src.slice(i,i+400));
+  if(m&&/[\d.]/.test(c)&&m[0]!="."){const s=m[0].replace(/_/g,""),B={x:["hexadecimal","\\da-f"],b:["binary","01"],o:["octal","0-7"]}[/^0[xbo]/i.test(s)?s[1].toLowerCase():""];
+   /* an underscore may only stand between two digits, or right after 0x, 0b and 0o */
+   if(B){const w=B[0]!="hexadecimal"&&new RegExp(`^0.(?:_?[${B[1]}])*_?([${B[0]=="octal"?"89":"2-9"}])`).exec(m[0]);if(w)err("SyntaxError",`invalid digit '${w[1]}' in ${B[0]} literal`,line);if(!new RegExp(`^0.(?:_?[${B[1]}])+$`,"i").test(m[0])||/[A-Za-z_]/.test(src[i+m[0].length]||""))err("SyntaxError",`invalid ${B[0]} literal`,line)}
+   else if(/__|_$|_[.eE]|[.eE+-]_/.test(m[0]))err("SyntaxError","invalid decimal literal",line);
+   if(/^[jJ](?!\w)/.test(src.slice(i+m[0].length,i+m[0].length+2)))uns("complex numbers",line);if(/^0\d*[1-9]\d*$/.test(s))err("SyntaxError","leading zeros in decimal integer literals are not permitted; use an 0o prefix for octal integers",line);if(/[A-Za-z_]/.test(src[i+m[0].length]||""))err("SyntaxError","invalid decimal literal",line);push("NUM",/^0[xXbBoO]/.test(s)||!/[.eE]/.test(s)?BigInt(s.replace(/^0+(?=\d)/,"")):parseFloat(s),{s:m[0]});i+=m[0].length;continue}
   m=/^([rRbBfFuU]{0,2})("""|'''|"|')/.exec(src.slice(i,i+5));
   if(m){if(/b/i.test(m[1]))uns("bytes",line);const raw=/r/i.test(m[1]),f=/f/i.test(m[1]),q=m[2];let j=i+m[0].length,s="";const l0=line;
    for(;;){if(j>=n||(q.length==1&&src[j]=="\n"))err("SyntaxError",q.length==3?`unterminated triple-quoted string literal (detected at line ${src.split("\n").length})`:`unterminated string literal (detected at line ${l0})`,l0);

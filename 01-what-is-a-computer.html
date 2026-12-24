@@ -170,7 +170,7 @@ nav.jump .scroll{overflow-x:auto}
 <div class="row"><button id="pwr" class="primary">Turn the power off</button></div>
 <div class="power">
 <div class="bin" id="ramBin"><h3>Memory (RAM)</h3><div class="chips" id="ramChips"></div></div>
-<div class="bin" id="stoBin"><h3>Storage (SSD)</h3><div class="chips" id="stoChips"></div></div>
+<div class="bin" id="stoBin"><h3>Storage (such as an SSD)</h3><div class="chips" id="stoChips"></div></div>
 </div>
 <p id="pwrMsg" class="muted">The computer is on. You have a document open, a few browser tabs and a song playing.</p>
 </div></section>
@@ -197,7 +197,7 @@ nav.jump .scroll{overflow-x:auto}
 <p>The plan has a weak spot. Everything the processor needs must travel from memory, and that trip is slow compared with the processor itself. So designers keep small, very fast copies of recent data right beside the processor, called a <b>cache</b>. Much of modern computer design is about waiting less.</p>
 <table class="stack" style="margin-top:20px"><thead><tr><th>Choice</th><th>What you gain</th><th>What it costs</th></tr></thead><tbody>
 <tr><td>Put memory and processor on one chip</td><td>Quick, and saves battery</td><td>You usually can't add memory later</td></tr>
-<tr><td>Add more cores</td><td>Several jobs run at the same time</td><td>One single job may not get any faster</td></tr>
+<tr><td>Add more cores (separate workers inside the CPU)</td><td>Several jobs run at the same time</td><td>One single job may not get any faster</td></tr>
 <tr><td>Add a special chip for graphics or AI</td><td>Very fast at that one kind of work</td><td>Costs money and space, and other work can't use it</td></tr>
 <tr><td>Run the processor faster</td><td>Work that keeps the processor busy speeds up. Waiting for memory, storage or the internet doesn't</td><td>More heat, and a shorter battery life</td></tr>
 </tbody></table>
@@ -232,8 +232,8 @@ const W=[["inp","cpu"],["cpu","out"],["cpu","ram"],["cpu","sto"]];
 const P={
  inp:{t:"Input",d:"How information gets into the computer.",eg:"Keyboard, mouse, touchscreen, microphone, camera.",k:"Kitchen: groceries and the order arriving."},
  cpu:{t:"Processing (CPU)",d:"The processor follows instructions one tiny step at a time, billions of times a second. It does the math and makes the decisions.",eg:"The chip inside, made by companies like Intel, AMD, Apple or Qualcomm.",k:"Kitchen: the chef who follows the recipe."},
- ram:{t:"Memory (RAM)",d:"Short-term workspace for whatever you are using right now. Very fast, but wiped when the power goes off.",eg:"A phone often has about 8 GB of RAM.",k:"Kitchen: the countertop, where ingredients sit while you cook."},
- sto:{t:"Storage",d:"Long-term keeping for apps, photos and files. Slower than memory, but it keeps everything when the power is off.",eg:"SSD, hard drive, USB stick, memory card.",k:"Kitchen: the pantry and fridge."},
+ ram:{t:"Memory (RAM)",d:"Short-term workspace for whatever you are using right now. Very fast, but wiped when the power goes off.",eg:"A phone often has about 8 GB of RAM. One GB, a gigabyte, holds about a billion letters.",k:"Kitchen: the countertop, where ingredients sit while you cook."},
+ sto:{t:"Storage",d:"Long-term keeping for apps, photos and files. Slower than memory, but it keeps everything when the power is off.",eg:"An SSD (storage made of chips), a hard drive (spinning disks), a USB stick, a memory card.",k:"Kitchen: the pantry and fridge."},
  out:{t:"Output",d:"How the computer shows or gives you the result.",eg:"Screen, speakers, headphones, printer, phone vibration.",k:"Kitchen: the meal served at the table."}
 };
 const IC={

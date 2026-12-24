@@ -314,7 +314,7 @@ const KEY="cs-mathprac",saved=()=>SAVE.read(KEY),save=o=>SAVE.write(KEY,{...save
 const byId=id=>SKILLS.find(s=>s.id==id),fresh=()=>1+Math.floor(Math.random()*2e9);
 
 /* ---------- a worked example ---------- */
-function worked(box,sk,seed){const p=sk.gen(rng(seed));box.innerHTML=`<div class="mp">${p.t}${figOf(p,p.s.length)}</div><ol class="ws">${p.s.map(s=>`<li>${s.q}<div class="wa"><b>${show(s)}</b><span>${s.why}</span></div></li>`).join("")}</ol>`}
+function worked(box,sk,seed){const p=sk.gen(rng(seed));box.innerHTML=`<div class="mp">${p.t}${figOf(p,p.s.length)}</div><ol class="ws">${p.s.map(s=>`<li>${s.q}<div class="wa"><b>${show(s)}</b><span class="vh">. </span><span>${s.why}</span></div></li>`).join("")}</ol>`}
 
 /* ---------- one step at a time ---------- */
 /* "On your own" means: no hint, no answer shown, and no second pick. Everything else counts as solved with help. */
@@ -356,7 +356,7 @@ function test(box,sub){let T=null,warned=false;
   if(open.length&&!warned){warned=true;els.forEach((el,n)=>{const bad=open.includes(n+1);el.querySelectorAll(".mi input").forEach(x=>x.setAttribute("aria-invalid",bad));el.querySelector(".tr").innerHTML=bad?`<p class="no">${J[n]}</p>`:""});$("tMsg").innerHTML=`Please look at question ${open.join(", ").replace(/, (\d+)$/," and $1")} again. Or press the button once more, and they count as not solved.`;return}
   T.done=true;const right=J.filter(r=>r=="ok").length,miss=T.q.filter((_,n)=>J[n]!="ok");
   els.forEach((el,n)=>{const{f,p,sk}=T.q[n],ok=J[n]=="ok";el.querySelectorAll("input").forEach(x=>{x.type=="radio"?x.disabled=true:x.readOnly=true;x.removeAttribute("aria-invalid")});
-   el.querySelector(".tr").innerHTML=`<p>${ok?'<span class="ok">Right.</span>':`<span class="no">Not solved.</span> The answer is <b>${show(f)}</b>.`} ${f.why}</p><details><summary>See every step</summary><ol class="ws">${p.s.map(s=>`<li>${s.q}<div class="wa"><b>${show(s)}</b><span>${s.why}</span></div></li>`).join("")}</ol></details>`});
+   el.querySelector(".tr").innerHTML=`<p>${ok?'<span class="ok">Right.</span>':`<span class="no">Not solved.</span> The answer is <b>${show(f)}</b>.`} ${f.why}</p><details><summary>See every step</summary><ol class="ws">${p.s.map(s=>`<li>${s.q}<div class="wa"><b>${show(s)}</b><span class="vh">. </span><span>${s.why}</span></div></li>`).join("")}</ol></details>`});
   save({["test-"+(T.all?"all":sub)]:`${right} of ${T.q.length}`});$("tLast").textContent=last();form.lastElementChild.previousElementSibling.remove();$("tMsg").textContent="";
   res.innerHTML=`<div class="panel tres"><h3 tabindex="-1" id="tHead">${right} of ${T.q.length} solved</h3><p>${!miss.length?"All of them. You can do this on your own.":right>=T.q.length*.7?"Good work. Look at what's left:":"That shows you where to practice. Start with these:"}</p>${miss.length?`<ul>${miss.map(({sk})=>`<li><a href="${sk.sub==sub?"":SUBS[sk.sub][1]}#${sk.id}">${sk.name}</a>${T.all?` (${SUBS[sk.sub][0].toLowerCase()})`:""}</li>`).join("")}</ul>`:""}<p>Below, each question now shows its solution. A new test always has new numbers.</p></div>`;$("tHead").focus({preventScroll:true});box.scrollIntoView({block:"start"})});
  box.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go=="all")})}

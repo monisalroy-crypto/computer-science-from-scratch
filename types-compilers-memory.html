@@ -71,6 +71,15 @@
 <tr><td data-label="Kind">Conversion (coercion)</td><td data-label="Example"><code>3 + 0.5</code></td><td data-label="What happens">One value is changed first: 3 becomes 3.0</td></tr>
 </tbody></table>
 <p>Generic types are the ones that prevent mistakes without copying code. In Java, <code>List&lt;String&gt;</code> means "a list of texts". Put a number in, and the compiler refuses. And what you take out is certainly a text. The list itself was written only once, for all types.</p>
+<p>You can write such code yourself. In Python 3.12 or newer, it looks like this:</p>
+<pre>def first[T](xs: list[T]) -> T:
+    return xs[0]
+
+n = first([3, 4])
+w = first(["tea", "milk"])
+print(n + 1, w.upper())</pre>
+<p>It prints <code>4 TEA</code>. <b>T</b> is a <b>type parameter</b>, a gap that is filled in at each call. For <code>first([3, 4])</code>, T is <code>int</code>, so the checker knows that <code>n</code> is a whole number. For the second call, T is <code>str</code>. Now write <code>n.upper()</code>, and a type checker such as mypy refuses: an <code>int</code> has no <code>upper</code>. Python itself doesn't check these notes. It would only fail when it reaches that line.</p>
+<p>That's how it differs from overloading. There, somebody wrote separate code for each type. Here, there's one piece of code, and it promises only this: what comes out has the same type as what's in the list.</p>
 <h3 id="passes" style="margin-top:28px">What's checked before anything runs</h3>
 <p>"The cat reads a loud number" is a correct sentence, and still nonsense. A compiler looks for this kind of mistake too. It walks through the tree several times:</p>
 <table class="stack" style="margin-bottom:16px"><thead><tr><th>Round</th><th>The question</th><th>Example of a mistake</th></tr></thead><tbody>

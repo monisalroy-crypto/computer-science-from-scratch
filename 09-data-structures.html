@@ -268,7 +268,7 @@ x, y = point
 print(x + y)
 seen = {(3, 4), (0, 0)}
 print(point in seen)</pre>
-<p>It prints <code>7</code> and <code>True</code>. Because a tuple can't change, it can be in a set, or be a key in a dictionary. A list can't.</p>
+<p>It prints <code>7</code> and <code>True</code>. Because a tuple can't change, it can be in a set, or be a key in a dictionary, as long as everything inside it can't change either. A tuple with a list inside is refused, and so is a list.</p>
 <table class="stack" style="margin-bottom:16px"><thead><tr><th>Take</th><th>When</th><th>Example</th></tr></thead><tbody>
 <tr><td data-label="Take">List</td><td data-label="When">The order matters, and it grows or shrinks</td><td data-label="Example">Songs in a playlist</td></tr>
 <tr><td data-label="Take">Tuple</td><td data-label="When">A few values that belong together and stay</td><td data-label="Example">A point, a date</td></tr>
@@ -276,6 +276,7 @@ print(point in seen)</pre>
 <tr><td data-label="Take">Dictionary</td><td data-label="When">You look something up by a name</td><td data-label="Example">Phone number by person</td></tr>
 <tr><td data-label="Take">Record or object</td><td data-label="When">Several fields with names, perhaps with functions of its own</td><td data-label="Example">A customer</td></tr>
 </tbody></table>
+<p>The last line hides two things. A <b>record</b>, called a <b>struct</b> in C and similar languages, only holds data: a customer's name, city and phone number, each in its own field. An <b>object</b> holds data too, but it also brings functions that work on it, such as <code>customer.change_city("Austin")</code>. And a tuple has no names at all: the first value, the second value. In Python, a small class can play both parts (see <a href="10-programming-2.html#oop">Programming, part 2</a>).</p>
 </div></section>
 
 <section class="band pale" id="game"><div class="in">

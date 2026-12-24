@@ -7,13 +7,15 @@ const KW=new Set("select distinct from where group by having order limit offset 
 const NOPE={with:"WITH",union:"UNION",except:"EXCEPT",intersect:"INTERSECT",right:"RIGHT JOIN",full:"FULL JOIN",over:"window functions (OVER)",alter:"ALTER TABLE",view:"views",drop:"DROP",cross:"CROSS JOIN"};
 function lex(s){const out=[];let i=0,line=1;const re=/(\s+)|(--[^\n]*)|(\/\*[^]*?\*\/)|('(?:[^']|'')*')|("(?:[^"])*")|(\d+\.\d+|\.\d+|\d+)|([A-Za-z_]\w*)|(<=|>=|<>|!=|\|\||[-+*\/%=<>(),.;])/y;
  while(i<s.length){re.lastIndex=i;const m=re.exec(s);if(!m){if(s[i]=="'")throw new SqlErr("This text has no closing quote",line,"Text goes between two single quotes, such as 'Ana'.");throw new SqlErr(`Unexpected ${s[i]}`,line)}
-  if(m[4])out.push({k:"str",v:m[4].slice(1,-1).replace(/''/g,"'"),line});else if(m[5])out.push({k:"name",v:m[5].slice(1,-1),q:1,line});else if(m[6])out.push({k:"num",v:+m[6],real:/\./.test(m[6]),line});
+  if(m[4])out.push({k:"str",v:m[4].slice(1,-1).replace(/''/g,"'"),line});else if(m[5])out.push({k:"name",v:m[5].slice(1,-1),q:1,line});else if(m[6])out.push({k:"num",v:/\./.test(m[6])?+m[6]:whole(+m[6],line),real:/\./.test(m[6]),line});
   else if(m[7]){const l=m[7].toLowerCase();out.push(KW.has(l)?{k:"kw",v:l,raw:m[7],line}:{k:"name",v:m[7],line})}else if(m[8])out.push({k:"op",v:m[8]=="!="?"<>":m[8],line});
   line+=(m[0].match(/\n/g)||[]).length;i=re.lastIndex}
  out.push({k:"end",v:"the end",line});return out}
 /* whole and decimal numbers behave differently in SQL (7 / 2 is 3), so decimals are kept in a small box */
 class Real{constructor(n){this.n=n}valueOf(){return this.n}}
 const num=v=>v instanceof Real?v.n:v,isN=v=>typeof v=="number"||v instanceof Real,low=s=>s.toLowerCase();
+/* above this size, JavaScript numbers skip some whole numbers, so refuse instead of giving a wrong answer */
+const whole=(n,line)=>{if(!Number.isSafeInteger(n))throw new SqlErr("This whole number is too big for this small database",line,"It works with whole numbers up to 9,007,199,254,740,991. A full database goes further.");return n};
 const show=v=>v===null?"NULL":v instanceof Real?(Number.isInteger(v.n)?v.n.toFixed(1):String(+v.n.toPrecision(15))):String(v);
 const cmp=(a,b)=>{if(isN(a)!=isN(b))return isN(a)?-1:1;a=num(a);b=num(b);return a<b?-1:a>b?1:0};
 const truth=v=>v===null?null:isN(v)?num(v)!=0:false;
@@ -60,6 +62,7 @@ function parser(T){let p=0,tip=0;const t=()=>T[p],is=v=>(t().k=="kw"||t().k=="op
   if(eat("insert")){need("into");const n=name("a table name");let cs=null;if(eat("(")){cs=list(()=>name("a column"));need(")")}if(is("select"))return{k:"insert",n,cs,q:select(),line};need("values");return{k:"insert",n,cs,rows:list(()=>{need("(");const r=list(expr);need(")");return r}),line}}
   if(eat("update")){const n=name("a table name");need("set");const set=list(()=>{const c=name("a column");need("=");return[c,expr()]});return{k:"update",n,set,where:eat("where")?expr():null,line}}
   if(eat("delete")){need("from");const n=name("a table name");return{k:"delete",n,where:eat("where")?expr():null,line}}
+  if(t().k=="name"&&low(t().v)=="pragma"){const a=T.slice(p+1,p+4).map(x=>low(String(x.v)));if(a[0]=="foreign_keys"&&a[1]=="="&&/^(on|1|true|yes)$/.test(a[2])){p+=4;return{k:"fkon",line}}throw new SqlErr("Not available here: this PRAGMA",line,"The one it knows is PRAGMA foreign_keys = ON.")}
   for(const w of ["begin","commit","rollback"])if(eat(w)){eat("transaction");return{k:w,line}}
   bad(`A statement can't start with ${x.raw||x.v}`,"Start with SELECT, INSERT, UPDATE, DELETE or CREATE TABLE.")}
  return{all(){const o=[];while(t().k!="end"){if(eat(";"))continue;tip=0;const s=stmt();if(tip)s.tip="WHERE keeps a row only when the whole condition is true. Comparing a value with NULL using signs such as = or < gives NULL, which means \"unknown\". To test for a missing value, write IS NULL or IS NOT NULL.";o.push(s);if(t().k!="end"&&!is(";"))bad(`Didn't expect ${t().k=="str"?"'"+t().v+"'":t().raw||t().v} here`,"Is a comma or a semicolon missing just before it?")}return o}}}
@@ -88,13 +91,13 @@ class DB{constructor(){this.t=new Map();this.back=null;this.work=0}
   case"sub":{const r=this.sel(e.q,s,1).rows;if(r.length>1)throw new SqlErr("The inner query gave more than one row",e.line,"Use IN instead of =, or make the inner query give one value.");return r.length?r[0][0]:null}
   case"case":{for(const[c,v]of e.w)if(truth(E(c)))return E(v);return e.el?E(e.el):null}
   case"neg":{const a=E(e.a);return a===null?null:a instanceof Real?new Real(-a.n):-this.n(a,e)}
-  case"ar":{const a=E(e.a),b=E(e.b);if(a===null||b===null)return null;if(e.o=="||")return show(a)+show(b);const x=this.n(a,e),y=this.n(b,e),r=a instanceof Real||b instanceof Real;if((e.o=="/"||e.o=="%")&&y==0)return null;let v=e.o=="+"?x+y:e.o=="-"?x-y:e.o=="*"?x*y:e.o=="/"?x/y:x%y;return r?new Real(v):Math.trunc(v)}
+  case"ar":{const a=E(e.a),b=E(e.b);if(a===null||b===null)return null;if(e.o=="||")return show(a)+show(b);const x=this.n(a,e),y=this.n(b,e),r=a instanceof Real||b instanceof Real;if((e.o=="/"||e.o=="%")&&y==0)return null;let v=e.o=="+"?x+y:e.o=="-"?x-y:e.o=="*"?x*y:e.o=="/"?x/y:x%y;return r?new Real(v):whole(Math.trunc(v),e.line)}
   case"fn":return this.fn(e,s)}}
  n(v,e){if(!isN(v))throw new SqlErr(`'${v}' is text, not a number`,e.line);return num(v)}
  fn(e,s){if(e.agg){if(!s||!s.grp)throw new SqlErr(`${e.f.toUpperCase()} can't be used here`,e.line,"WHERE looks at one row at a time. To test a total, use HAVING after GROUP BY.");
    if(e.star)return s.rows.length;const sv=s.src.map(x=>x.row);s.inAgg=true;let V=[];for(const r of s.rows){s.src.forEach((x,i)=>x.row=r[i]);const v=this.ev(e.a[0],s);if(v!==null)V.push(v)}s.inAgg=false;s.src.forEach((x,i)=>x.row=sv[i]);
    if(e.d){const k=new Set();V=V.filter(v=>{const j=(isN(v)?"n":"s")+num(v);return!k.has(j)&&k.add(j)})}if(e.f=="count")return V.length;if(!V.length)return null;
-   if(e.f=="min"||e.f=="max")return V.reduce((a,b)=>(cmp(b,a)<0)==(e.f=="min")&&cmp(a,b)!=0?b:a);const t=V.reduce((a,v)=>a+this.n(v,e),0);return e.f=="avg"?new Real(t/V.length):V.some(v=>v instanceof Real)?new Real(t):t}
+   if(e.f=="min"||e.f=="max")return V.reduce((a,b)=>(cmp(b,a)<0)==(e.f=="min")&&cmp(a,b)!=0?b:a);const t=V.reduce((a,v)=>a+this.n(v,e),0);return e.f=="avg"?new Real(t/V.length):V.some(v=>v instanceof Real)?new Real(t):whole(t,e.line)}
   const A=e.a.map(x=>this.ev(x,s)),a=A[0];switch(e.f){case"lower":return a===null?null:show(a).toLowerCase();case"upper":return a===null?null:show(a).toUpperCase();case"length":return a===null?null:[...show(a)].length;case"abs":return a===null?null:a instanceof Real?new Real(Math.abs(a.n)):Math.abs(this.n(a,e));
    case"round":{if(a===null)return null;const d=A[1]||0,x=this.n(a,e);return new Real(+(Math.sign(x)*+(Math.round(+(Math.abs(x)+"e"+num(d)))+"e-"+num(d))))}case"coalesce":return A.find(v=>v!==null)??null;case"substr":case"substring":return a===null?null:show(a).slice(num(A[1])-1,A[2]===undefined?undefined:num(A[1])-1+num(A[2]))}
   throw new SqlErr(`Not available here: the function ${e.f.toUpperCase()}`,e.line,"This small database has COUNT, SUM, AVG, MIN, MAX, LOWER, UPPER, LENGTH, ROUND, ABS, SUBSTR and COALESCE.")}
@@ -117,7 +120,7 @@ class DB{constructor(){this.t=new Map();this.back=null;this.work=0}
   if(q.distinct){const k=new Set();out=out.filter(([r])=>{const j=JSON.stringify(r.map(v=>v instanceof Real?v.n:v));return!k.has(j)&&k.add(j)})}
   if(ord.length)out=out.map((x,i)=>[x,i]).sort(([a,i],[b,j])=>{for(let k=0;k<ord.length;k++){const x=a[1][k],y=b[1][k];const c=x===null||y===null?(x===null?0:1)-(y===null?0:1):cmp(x,y);if(c)return ord[k].d?-c:c}return i-j}).map(x=>x[0]);
   let R=out.map(x=>x[0]);if(q.limit){const o=q.offset?num(this.ev(q.offset,null)):0;R=R.slice(o,o+num(this.ev(q.limit,null)))}return{cols,rows:R,ordered:ord.length>0}}
- fit(t,c,v,line){if(v===null)return v;const T=c.type||"",whole=/int|serial/.test(T),dec=/real|float|double|numeric|decimal/.test(T);if(whole||dec){if(!isN(v))throw new SqlErr(`${c.name} holds numbers, but got '${v}'`,line,"SQLite would let this through. Most databases refuse it.");if(whole&&!Number.isInteger(num(v)))throw new SqlErr(`${c.name} holds whole numbers, but got ${show(v)}`,line);return whole?num(v):new Real(num(v))}if(/text|char|date|time/.test(T)&&isN(v))return show(v);return v}
+ fit(t,c,v,line){if(v===null)return v;const T=c.type||"",int=/int|serial/.test(T),dec=/real|float|double|numeric|decimal/.test(T);if(int||dec){if(!isN(v))throw new SqlErr(`${c.name} holds numbers, but got '${v}'`,line,"SQLite would let this through. Most databases refuse it.");if(int&&!Number.isInteger(num(v)))throw new SqlErr(`${c.name} holds whole numbers, but got ${show(v)}`,line);return int?whole(num(v),line):new Real(num(v))}if(/text|char|date|time/.test(T)&&isN(v))return show(v);return v}
  /* every rule is checked against the table as it would be afterwards */
  keep(t,rows,changed,line){const at=n=>{const i=t.cols.findIndex(c=>low(c.name)==low(n));if(i<0)throw new SqlErr(`There's no column called ${n} in ${t.name}`,line);return i};
   for(const r of changed){t.cols.forEach((c,i)=>{if(r[i]===null&&(c.nn||c.pk))throw new SqlErr(`${c.name} can't be empty`,line,c.pk?"It's the primary key.":"The table says NOT NULL.");});
@@ -134,11 +137,12 @@ class DB{constructor(){this.t=new Map();this.back=null;this.work=0}
    this.t.set(low(s.n),t);return{note:`Table ${s.n} made, with ${s.cols.length} columns.`}}
   case"index":{const t=this.table(s.tb,line);for(const c of s.cs)if(!t.cols.some(x=>low(x.name)==low(c)))throw new SqlErr(`There's no column called ${c} in ${t.name}`,line);if(s.uq){const u=t.uqs.concat([s.cs]);this.keep({...t,uqs:u},t.rows,[],line);t.uqs=u}return{note:`Index ${s.n} made. Answers stay the same. In a big table, finding rows gets faster.`}}
   case"insert":{const t=this.table(s.n,line),cs=s.cs||t.cols.map(c=>c.name),ix=cs.map(n=>{const i=t.cols.findIndex(c=>low(c.name)==low(n));if(i<0)throw new SqlErr(`There's no column called ${n} in ${t.name}`,line,`The columns are: ${t.cols.map(c=>c.name).join(", ")}.`);return i});const R=s.q?this.sel(s.q,null).rows:s.rows.map(r=>r.map(e=>this.ev(e,null)));let rows=t.rows.slice();const add=[];
-   for(const r of R){if(r.length!=cs.length)throw new SqlErr(`${cs.length} columns, but ${r.length} values`,line);const row=t.cols.map((c,i)=>{const j=ix.indexOf(i);let v=j>=0?r[j]:c.def?this.ev(c.def,null):null;if(v===null&&c.pk&&/int/.test(c.type||""))v=rows.reduce((m,x)=>Math.max(m,x[i]),0)+1;return this.fit(t,c,v,line)});rows.push(row);add.push(row)}
+   for(const r of R){if(r.length!=cs.length)throw new SqlErr(`${cs.length} columns, but ${r.length} values`,line);const row=t.cols.map((c,i)=>{const j=ix.indexOf(i);let v=j>=0?r[j]:c.def?this.ev(c.def,null):null;if(v===null&&c.pk&&/int/.test(c.type||""))v=whole(rows.reduce((m,x)=>Math.max(m,x[i]),0)+1,line);return this.fit(t,c,v,line)});rows.push(row);add.push(row)}
    this.keep(t,rows,add,line);t.rows=rows;return{note:`${add.length} row${add.length==1?"":"s"} added to ${t.name}.`}}
   case"update":case"delete":{const t=this.table(s.n,line),x={as:t.name,cols:t.cols.map(c=>c.name),row:null},sc={src:[x]},hit=t.rows.map(r=>{x.row=r;return!s.where||!!truth(this.ev(s.where,sc))}),n=hit.filter(Boolean).length;
    if(s.k=="delete"){const rows=t.rows.filter((_,i)=>!hit[i]);this.still(t,rows,line);t.rows=rows;return{note:`${n} row${n==1?"":"s"} deleted from ${t.name}.`}}
    const ix=s.set.map(([c])=>{const i=t.cols.findIndex(k=>low(k.name)==low(c));if(i<0)throw new SqlErr(`There's no column called ${c} in ${t.name}`,line);return i}),ch=[];const rows=t.rows.map((r,i)=>{if(!hit[i])return r;x.row=r;const w=r.slice();s.set.forEach(([,e],j)=>w[ix[j]]=this.fit(t,t.cols[ix[j]],this.ev(e,sc),line));ch.push(w);return w});this.keep(t,rows,ch,line);this.still(t,rows,line);t.rows=rows;return{note:`${n} row${n==1?"":"s"} changed in ${t.name}.`}}
+  case"fkon":return{note:"Foreign keys are always checked here. SQLite needs this line each time you connect."};
   case"begin":if(this.back)throw new SqlErr("A transaction is already open",line);this.back=this.snap();return{note:"Transaction started. Nothing is final until COMMIT."};
   case"commit":if(!this.back)throw new SqlErr("There's no transaction to commit",line,"Start one with BEGIN.");this.back=null;return{note:"Committed. The changes are saved."};
   case"rollback":if(!this.back)throw new SqlErr("There's no transaction to undo",line,"Start one with BEGIN.");this.t=this.back;this.back=null;return{note:"Rolled back. Everything since BEGIN is undone."}}}

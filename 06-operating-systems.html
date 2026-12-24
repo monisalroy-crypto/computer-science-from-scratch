@@ -267,7 +267,7 @@ pre{background:#0b0c10;color:#d7e0ff;font:15px/1.6 "JetBrains Mono",ui-monospace
 <p>It's like a bank counter. You can't walk into the vault. You fill in a slip, someone checks it, goes in for you, and comes back.</p>
 <p>An interrupt from a device takes nearly the same road. The difference is who started it: here the app asked, there the device rang. And a trip into the kernel isn't yet a change to another program. That's a second, bigger step.</p>
 <h3 id="api" style="margin-top:28px">Programs rarely ask the kernel directly</h3>
-<p>A program calls a ready-made function, such as "open this file". The function is in a library. Only the library makes the <b>system call</b>, the step into the kernel.</p>
+<p>A program calls a ready-made function, such as "open this file". The function is in a library. The library then makes the <b>system call</b> for you, the step into the kernel.</p>
 <table class="stack" style="margin-bottom:16px"><thead><tr><th>What</th><th>Ready-made function (API)</th><th>System call</th></tr></thead><tbody>
 <tr><td data-label="What">Who offers it</td><td data-label="Ready-made function (API)">A library in your program's world</td><td data-label="System call">The kernel</td></tr>
 <tr><td data-label="What">How many there are</td><td data-label="Ready-made function (API)">Thousands</td><td data-label="System call">A few hundred on Linux</td></tr>
@@ -598,7 +598,7 @@ print(table[page] * 4096 + rest)</pre>
 <section class="band pale" id="interrupts"><div class="in two">
 <div>
 <h2>Interrupts: the doorbell</h2>
-<p>How does the processor notice the instant you press a key, when it's busy with a thousand other things? It doesn't keep checking. Instead, it gets an <a class="term" href="#words" data-g="interrupt">interrupt</a>: an electrical signal that says "I need attention now". (With a USB keyboard, a small helper chip in the computer, the USB controller, asks the keyboard for news many times a second. That chip then interrupts the processor.) The processor pauses what it's doing, runs a short piece of kernel code to deal with the key, then carries on exactly where it stopped.</p>
+<p>How does the processor notice the instant you press a key, when it's busy with a thousand other things? It doesn't keep checking. Instead, it gets an <a class="term" href="#words" data-g="interrupt">interrupt</a>: an electrical signal that says "I need attention now". (With a USB keyboard, a small helper chip in the computer, the USB controller, asks the keyboard for news many times a second. That chip then interrupts the processor.) The processor pauses what it's doing, runs a short piece of kernel code (the <b>interrupt handler</b>, or service routine) to deal with the key, then carries on exactly where it stopped.</p>
 <p><b>Think of a doorbell.</b> Without one, you'd have to walk to the door every minute to check for visitors, wasting time on every trip when nobody's there. With a doorbell you get on with your day and only go when it rings. Checking over and over is called <b>polling</b>.</p>
 <p class="muted">Keyboards, mice, network cards, storage and timers all use interrupts. The timer interrupt is also how the scheduler takes the processor back from an app when its turn is up.</p>
 </div>
@@ -766,6 +766,7 @@ print(ring[take % size])</pre>
 <tr><td data-label="The hardware got">Several cores</td><td data-label="So the system could">Really run programs at the same time, and needed locks inside itself</td></tr>
 <tr><td data-label="The hardware got">Network cards</td><td data-label="So the system could">Talk to other computers, and had to defend itself against strangers</td></tr>
 <tr><td data-label="The hardware got">Graphics chips</td><td data-label="So the system could">Show smooth video, and share one more busy worker</td></tr>
+<tr><td data-label="The hardware got">Fast links between many computers</td><td data-label="So the system could">Share files and work between machines, so that a group of them acts like one</td></tr>
 <tr><td data-label="The hardware got">Help for virtual machines</td><td data-label="So the system could">Run several whole systems on one computer</td></tr>
 </tbody></table>
 <p>It goes the other way too. Early virtual machines on PCs needed clumsy tricks in software. They were so useful that processor makers built in support for them.</p>
@@ -1205,7 +1206,7 @@ $("kYes").addEventListener("click",()=>{st.kern=true;paintK()});
 
 /* ---------- quiz ---------- */
 const Q=[
-["Ann's job takes 8 minutes, and Ben's takes 1. Which method keeps Ben waiting when Ann came first?",["Shortest job first","First come, first served","Taking turns","None of them"],1,"The long job blocks the short one behind it."],
+["Ann's job takes 8 minutes, and Ben's takes 1. Both are ready, and Ann is first in line. Which method makes Ben wait the full 8 minutes?",["Shortest job first","First come, first served","Taking turns","None of them"],1,"The long job blocks the short one behind it."],
 ["What is the kernel?",["The screen's backlight","The core of the operating system, the only part that controls the hardware directly","A type of app you download","The case around the computer"],1,"The kernel is the hidden core. Apps and the rest of the OS ask it to use the hardware."],
 ["How does an app ask the kernel to do something, like save a file?",["It makes a system call","It restarts the device","It talks to the hardware directly","It sends an email"],0,"A system call is the app's request to the kernel, like passing an order slip into the kitchen."],
 ["An app crashes. What usually happens?",["The whole device stops","Only that app closes, and the kernel keeps everything else running","All your files are deleted","The kernel is uninstalled"],1,"Apps run fenced in (user mode), so a crash stays inside the app. Only a kernel crash stops the whole device."],

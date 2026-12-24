@@ -327,7 +327,7 @@ print(2**64)</pre>
 <h3 id="normal" style="margin-top:28px">Two standard forms, and smaller circuits</h3>
 <p>A lamp has two switches, A and B, at the two ends of a hallway. It's on when exactly one of them is on. Any rule like this can be written in two standard forms:</p>
 <table class="stack" style="margin-bottom:16px"><thead><tr><th>Form</th><th>How to read it</th><th>The hallway lamp</th></tr></thead><tbody>
-<tr><td data-label="Form">OR of ANDs (disjunctive normal form)</td><td data-label="How to read it">List each case in which it's on</td><td data-label="The hallway lamp">(A AND NOT B) OR (NOT A AND B)</td></tr>
+<tr><td data-label="Form">OR of ANDs (disjunctive normal form, or sum of products)</td><td data-label="How to read it">List each case in which it's on</td><td data-label="The hallway lamp">(A AND NOT B) OR (NOT A AND B)</td></tr>
 <tr><td data-label="Form">AND of ORs (conjunctive normal form)</td><td data-label="How to read it">List each thing that mustn't go wrong</td><td data-label="The hallway lamp">(A OR B) AND (NOT A OR NOT B)</td></tr>
 </tbody></table>
 <p>The first form comes straight from the truth table: take each row that ends in 1, and write it down. So <b>every</b> truth table can be built from NOT, AND and OR. Programs that search for a solution to many conditions at once usually want the second form.</p>

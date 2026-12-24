@@ -170,7 +170,7 @@ WHERE code = ? AND used = 0</pre>
 <pre>needed:    6,400,000,000 bytes
 largest:   4,294,967,295
 it gets:   2,105,032,704 bytes</pre>
-<p>So it reserves far too little, and then writes the whole picture. The rest runs over the edge into other data. If the overrun reaches the place where a function has noted where to go back to, an attacker can send the program somewhere else. This is called <b>smashing the stack</b>.</p>
+<p>So it reserves far too little, and then writes the whole picture. The rest runs over the edge into other data. That's a <b>buffer overflow</b>: a buffer is a piece of memory set aside for data. If the overrun reaches the place where a function has noted where to go back to, an attacker can send the program somewhere else. This is called <b>smashing the stack</b>.</p>
 <p>What protects: check the size <b>before</b> you multiply, use larger numbers for sizes, and refuse pictures that can't be real. The system helps too. It puts a secret value next to the return address and looks whether it's still there, and it forbids running data as a program.</p>
 <p>Python's whole numbers simply grow, so this can't happen with them. But the libraries underneath are often written in C.</p>
 <h3 id="flow" style="margin-top:28px">Follow the secret</h3>

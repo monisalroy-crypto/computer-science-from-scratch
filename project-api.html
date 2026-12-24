@@ -198,7 +198,7 @@ const S=[
  add:[["last_id","last_id = 3"],["check",`def check(data):
     # return None if all is well, or a reason
     return None`]],
- k:[['print(handle("POST", "/notes", "key-bo", {"text": " Feed the cat "}))',"(201, {'id': 4, 'owner': 'bo', 'text': 'Feed the cat'})"],['handle("POST", "/notes", "key-bo", {"text": "Hi"})\nprint(len(handle("GET", "/notes", "key-bo")[1]))',"2"],['print(handle("POST", "/notes", "key-ana", {"text": "x", "owner": "bo"})[1]["owner"])',"ana"],['for bad in [None, {}, {"text": 5}, {"text": "  "}, {"text": "x" * 101}]:\n    print(handle("POST", "/notes", "key-ana", bad)[0])',"400\n400\n400\n400\n400"]],
+ k:[['print(handle("POST", "/notes", "key-bo", {"text": " Feed the cat "}))',"(201, {'id': 4, 'owner': 'bo', 'text': 'Feed the cat'})"],['handle("POST", "/notes", "key-bo", {"text": "Hi"})\nprint(len(handle("GET", "/notes", "key-bo")[1]))',"2"],['print(handle("POST", "/notes", "key-ana", {"text": "x", "owner": "bo"})[1]["owner"])',"ana"],['for bad in [None, {"text": 5}, {"text": True}, {"text": "  "}, {"text": "x" * 101}]:\n    print(handle("POST", "/notes", "key-ana", bad)[0])',"400\n400\n400\n400\n400"]],
  h:["Do the checks in this order: is data a dictionary, is there a text, is it a string, is its length right?","type(data) != dict catches None as well.","last_id lives outside the function. To change it, write global last_id as the first line inside handle."],
  a:[["last_id","last_id = 3"],["check",CHECK],["handle",H(GL+WHO+"\n"+MINE+"\n"+POST+"\n"+ONEM)]]},
 {n:"Delete a note",t:"<p><code>DELETE /notes/1</code> removes a note and returns <code>204</code> and <code>None</code>, which means: done, nothing to send. Only the owner can do it. For anyone else, and for notes that don't exist, it's 404.</p>",
@@ -209,7 +209,7 @@ const S=[
  add:[["seen","seen = {}"]],
  k:[['print([handle("GET", "/notes", "key-ana", None, t)[0] for t in range(7)])',"[200, 200, 200, 200, 200, 429, 429]"],['for t in range(6):\n    handle("GET", "/notes", "key-ana", None, t)\nprint(handle("GET", "/notes", "key-bo", None, 6)[0], handle("GET", "/notes", "key-ana", None, 60)[0], handle("GET", "/notes", "key-ana", None, 60)[0])',"200 200 429"]],
  h:["First keep only the recent times: [t for t in seen.get(user, []) if now - t < 60]","If there are 5 or more, refuse. If not, add now and store the list."],
- a:[["seen","seen = {}"],["handle",H(GL+WHO+"\n"+LIM+"\n"+MINE+"\n"+POST+"\n"+ONEM+"\n"+DEL)]],w:"Now go to the next section, and attack it."}];
+ a:[["seen","seen = {}"],["handle",H(GL+WHO+"\n"+LIM+"\n"+MINE+"\n"+POST+"\n"+ONEM+"\n"+DEL)]],w:"This limit counts only people who are logged in. Somebody who guesses tokens gets a 401 each time and is never slowed down, and seen never forgets a person who stopped coming. A real service also limits by address, and throws old entries away. Now go to the next section, and attack it."}];
 const P={key:"api",v:2,steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
 const AT=[["Ask without logging in",'print(handle("GET", "/notes/1")[0])',["401"],"A stranger reads a private note."],
 ["Read someone else's note",'print("Call Di" in str(handle("GET", "/notes/2", "key-ana")))',["False"],"Ana can read what Bo wrote."],

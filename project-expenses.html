@@ -168,14 +168,18 @@ print(by_kind(e))`,"{'food': 1100, 'travel': 250}"],["print(by_kind([]))","{}"]]
         kind = e["kind"]
         totals[kind] = totals.get(kind, 0) + e["cents"]
     return totals`]],w:"One pass through the list is enough, however many kinds there are."},
-{n:"Don't trust the typing",t:'<p>People type all sorts of things. Write <code>parse_money</code>, which reads text and returns cents. If the text isn\'t a sensible amount, return <code>None</code>.</p><p>These are fine: <code>12.50</code>, <code>4</code>, <code>4.5</code> and <code>$3.05</code>. These aren\'t: <code>abc</code>, <code>-3</code>, <code>1.999</code> and nothing at all.</p>',
+{n:"Don't trust the typing",t:'<p>People type all sorts of things. Write <code>parse_money</code>, which reads text and returns cents. If the text isn\'t a sensible amount, return <code>None</code>.</p><p>These are fine: <code>12.50</code>, <code>4</code>, <code>4.5</code> and <code>$3.05</code>. These aren\'t: <code>abc</code>, <code>-3</code>, <code>1.999</code> and nothing at all.</p><p>One dollar sign at the front is fine. A second one, or one in the middle, isn\'t.</p>',
  add:[["parse_money",`def parse_money(text):
     # "12.50" -> 1250, and None if it isn't an amount
     return None`]],
- k:[['print(parse_money("12.50"), parse_money("4"), parse_money("4.5"), parse_money(" $3.05 "))',"1250 400 450 305"],['print(parse_money("abc"), parse_money(""), parse_money("-3"))',"None None None"],['print(parse_money("1.999"), parse_money("1.2.3"), parse_money("5."))',"None None None"]],
- h:['Clean it first: text = text.strip().replace("$", "")','whole, dot, part = text.partition(".") splits it at the point. Without a point, dot and part are empty.',"isdecimal() is True only if every character is an ordinary digit. (isdigit() also accepts signs such as ², which int() refuses.) part can have one or two digits, but not three.",'(part + "00")[:2] turns "5" into "50" and "" into "00".'],
+ k:[['print(parse_money("12.50"), parse_money("4"), parse_money("4.5"), parse_money(" $3.05 "))',"1250 400 450 305"],['print(parse_money("abc"), parse_money(""), parse_money("-3"))',"None None None"],['print(parse_money("1.999"), parse_money("1.2.3"), parse_money("5."))',"None None None"],['print(parse_money("$$5"), parse_money("1$2.50"), parse_money("$"), parse_money("٥"), parse_money("1.٥"), parse_money(None), parse_money(5))',"None None None None None None None"]],
+ h:['First ask: if type(text) != str, return None. Then text = text.strip(), and if text.startswith("$"), go on with text[1:].','whole, dot, part = text.partition(".") splits it at the point. Without a point, dot and part are empty.',"isdecimal() is True only if every character is a digit from 0 to 9, or a digit of another script, such as ٥. isascii() leaves only the plain ones. (isdigit() also accepts signs such as ², which int() refuses.) part can have one or two digits, but not three.",'(part + "00")[:2] turns "5" into "50" and "" into "00".'],
  a:[["parse_money",`def parse_money(text):
-    text = text.strip().replace("$", "")
+    if type(text) != str or not text.isascii():
+        return None
+    text = text.strip()
+    if text.startswith("$"):
+        text = text[1:]
     whole, dot, part = text.partition(".")
     if not whole.isdecimal() or len(part) > 2:
         return None
@@ -208,7 +212,7 @@ print(report(e, 4650))`,"clothes $50.00\nTotal $50.00\nOver by $3.50"],["print(r
     else:
         lines.append(f"Left {money(left)}")
     return "\\n".join(lines)`]],w:"Notice how short it is. Small functions fit together like bricks."},
-{n:"Save and load",t:"<p>When a program stops, its variables are gone. Write <code>save</code>, which turns the list into JSON text, and <code>load</code>, which turns it back. If the text is damaged, <code>load</code> returns an empty list.</p><p>On a real computer, you'd write this text to a file.</p>",
+{n:"Save and load",t:"<p>When a program stops, its variables are gone. Write <code>save</code>, which turns the list into JSON text, and <code>load</code>, which turns it back. If the text is damaged, or isn't a list, <code>load</code> returns an empty list.</p><p>On a real computer, you'd write this text to a file.</p>",
  add:[["save",`import json
 
 def save(expenses):
@@ -216,17 +220,18 @@ def save(expenses):
     return []`]],
  k:[[`e = []
 add(e, "Bus", 250, "travel")
-print(load(save(e)) == e, type(save(e)) == str)`,"True True"],['print(load(\'[{"what": "Tea", "cents": 300, "kind": "food"}]\')[0]["what"])',"Tea"],['print(load(\'[{"what": "Te\'))',"[]"]],
- h:["json.dumps(x) makes text, and json.loads(text) reads it.","Damaged text raises a ValueError. Catch it with try and except."],
+print(load(save(e)) == e, type(save(e)) == str)`,"True True"],['print(load(\'[{"what": "Tea", "cents": 300, "kind": "food"}]\')[0]["what"])',"Tea"],['print(load(\'[{"what": "Te\'))',"[]"],["print(load('{}'), load('42'), load('null'))","[] [] []"]],
+ h:["json.dumps(x) makes text, and json.loads(text) reads it.","Damaged text raises a ValueError. Catch it with try and except.","42 is correct JSON too, but not a list. So check type(data) == list before you return it."],
  a:[["save",`import json
 
 def save(expenses):
     return json.dumps(expenses)`],["load",`def load(text):
     try:
-        return json.loads(text)
+        data = json.loads(text)
     except ValueError:
-        return []`]],w:"Add a few expenses of your own at the bottom, print the report, and press Run."}];
-const P={key:"expenses",steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
+        return []
+    return data if type(data) == list else []`]],w:"It checks the list, but not each entry in it. A program that reads files from strangers checks every entry too, as the health data project does. Now add a few expenses of your own at the bottom, print the report, and press Run."}];
+const P={key:"expenses",r:2,steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
 $("heroOut").textContent=PY.run(PROJECT.answer(P,6)+`
 e = []
 add(e, "Groceries", 6420, "food")

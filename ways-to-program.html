@@ -140,6 +140,7 @@ print(total([5, [3, 2], [[10]]]))               # 20</pre>
 </tbody></table></div>
 </div>
 <p style="margin:16px 0">There are always the same parts. A <b>source</b> makes the event: a finger, a sensor, a clock, a message from the network. A line holds the events until their turn. A loop takes them out one by one and calls the right <b>handler</b>. And the program remembers its <b>state</b>, because the same event can mean different things: the button switches the lamp on or off, depending on how it is now.</p>
+<p>You'll meet other names for the same parts. A handler that has signed up for an event is also called a <b>listener</b>, and the loop that hands events out is a <b>dispatcher</b>. What it hands over is an <b>event object</b>: a small bundle that says what happened, where and when. If a source and a handler don't fit together, a small piece called an <b>adapter</b> translates between them. In reactive tools, a value that tells others when it changes is often called a <b>signal</b>.</p>
 <p style="margin-bottom:12px"><b>Now you.</b> This program has no handler for the timer yet. Write <code>on_timer</code>, so that a dim lamp goes off, and add it to <code>handlers</code>.</p>
 <div id="evE"></div>
 <div id="evR" aria-live="polite" style="margin-top:12px"></div>
