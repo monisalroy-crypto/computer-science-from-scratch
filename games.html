@@ -51,6 +51,16 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><svg id="loD" viewBox="0 0 340 250" role="img"></svg></div>
 </div>
+<h3 id="design" style="margin-top:28px">Why is it fun?</h3>
+<p>Designers use three words. The <b>mechanics</b> are the rules: you can jump, coins give points. The <b>dynamics</b> are what comes of it: people take risks for a coin. The <b>aesthetics</b> are what you feel: tension, pride, calm. As a designer, you only control the first and hope for the third. So you have to try it out.</p>
+<ul>
+<li><b>Build a rough one</b> in a day, with boxes instead of figures. Is it fun already? Good graphics won't save it.</li>
+<li><b>Watch people play</b> and keep quiet. If you have to explain, the game explains too little.</li>
+<li><b>Alpha:</b> everything is in, but rough. <b>Beta:</b> only repairs now, with many testers.</li>
+<li><b>Other languages:</b> don't bake text into pictures, and leave room. German words are long.</li>
+</ul>
+<p>People play for different reasons. Richard Bartle described four kinds: those who want to achieve something, explore, meet people, or beat others. Most are a mixture. Games are also sorted by kind: adventure, shooter, strategy, role-playing, puzzle, sports.</p>
+<p>The same tools are used for serious things: flight training, practicing an operation, sets in films, and learning. <b>Gamification</b> puts points and badges on everyday things. That can help you start. It can also crowd out the real reason, or push people to do more than is good for them.</p>
 </div></section>
 
 <section class="band" id="play"><div class="in">
@@ -120,6 +130,29 @@ if pressed and grace &gt; 0:
 </div>
 <div class="panel"><svg id="hiD" viewBox="0 0 340 210" role="img"></svg></div>
 </div>
+<h3 id="shapes" style="margin-top:28px">More shapes that can touch</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Question</th><th>How to find out</th></tr></thead><tbody>
+<tr><td data-label="Question">Do two balls touch?</td><td data-label="How to find out">Is the distance between their centers smaller than both radii together?</td></tr>
+<tr><td data-label="Question">Is a point in a triangle?</td><td data-label="How to find out">Walk around the edge. The point must always be on the same side</td></tr>
+<tr><td data-label="Question">Do two edges cross?</td><td data-label="How to find out">The ends of each lie on different sides of the other</td></tr>
+<tr><td data-label="Question">How far is a point from any shape?</td><td data-label="How to find out">A <a href="graphics.html#volumes">distance field</a> says it at once</td></tr>
+</tbody></table>
+<pre>def side(a, b, p):
+    x = (b[0]-a[0]) * (p[1]-a[1])
+    y = (b[1]-a[1]) * (p[0]-a[0])
+    return x - y
+def inside(t, p):
+    a, b, c = t
+    s = [side(a, b, p),
+         side(b, c, p),
+         side(c, a, p)]
+    return (min(s) &gt;= 0
+            or max(s) &lt;= 0)
+t = ((0, 0), (4, 0), (0, 4))
+print(inside(t, (1, 1)))
+print(inside(t, (3, 3)))</pre>
+<p>It prints <code>True</code> and <code>False</code>. After the touch comes the answer: push both apart, and turn their speeds around, for a rubber ball nearly fully, for a sack of sand hardly at all.</p>
+<p>Grass and flags needn't be simulated at all. Smooth random numbers, called <b>noise</b>, make them sway in a believable way.</p>
 </div></section>
 
 <section class="band" id="brain"><div class="in">
@@ -230,6 +263,64 @@ print(world(8))</pre>
 <li>Let the player show it off once, and move on.</li>
 </ul>
 <p>A good lesson works the same way. So does a good first day with a new program.</p>
+<h3 id="animate" style="margin-top:28px">How a figure learns to walk</h3>
+<p>Nobody draws 60 pictures for each second. You set a few important poses, the <b>keyframes</b>, and the computer fills in the rest. The simplest way is a straight line between two values:</p>
+<pre>def lerp(a, b, t):
+    return a + (b - a) * t
+def soft(t):
+    return t * t * (3 - 2 * t)
+T = [0, 0.25, 0.5, 0.75, 1]
+print([lerp(0, 80, t) for t in T])
+print([lerp(0, 80, soft(t))
+       for t in T])</pre>
+<p>It prints <code>[0, 20.0, 40.0, 60.0, 80]</code> and <code>[0, 12.5, 40.0, 67.5, 80]</code>. The first moves like a machine. The second starts gently and ends gently, as living things do. For turning, people use a version that runs along a circle, called <b>slerp</b>.</p>
+<p>A figure has a <b>skeleton</b> made of bones, and its skin is a net of triangles. Building the skeleton with its handles is called <b>rigging</b>. Tying the skin to it is called <b>skinning</b>. Each corner follows one or more bones: near the elbow, half the upper arm and half the lower one. With simple mixing, a strongly twisted joint gets thin, like a candy wrapper. Better mixing (with dual quaternions) avoids that.</p>
+<p>Faces have few bones. For them, artists shape whole expressions, "smile" and "brows up", and mix them: 70% of the one, 20% of the other. These are <b>blend shapes</b>.</p>
+<p>And if a foot should stand on a step, you give the place of the foot, and the computer works out knee and hip. That's <a href="robots.html#arm">inverse kinematics</a>, as with robots.</p>
+<h3 id="mocap" style="margin-top:28px">Movement from real people</h3>
+<p>For <b>motion capture</b>, somebody wears a suit with markers or sensors, or simply stands in front of several cameras. The computer notes where each joint is and passes it on to the figure. Clips can be mixed: from walking to running, or a recorded walk with a wave of the hand set by an artist.</p>
+<p>One warning: there's no "normal" walk. If you record only young, healthy actors, all your figures walk like them. People with a cane, a wheelchair or a different way of walking then don't exist in your world. And a recording of how someone moves can give away who it is. So ask, and store as little as you need.</p>
+<p>Movement can be real and still look dead. Artists at Disney worked out ways to avoid that from the 1930s on. Two of them, Ollie Johnston and Frank Thomas, published twelve principles in 1981. Some of them:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Principle</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Principle">Squash and stretch</td><td data-label="Example">A ball gets flat when it lands</td></tr>
+<tr><td data-label="Principle">Anticipation</td><td data-label="Example">Bend your knees before you jump</td></tr>
+<tr><td data-label="Principle">Follow through</td><td data-label="Example">The hair stops later than the head</td></tr>
+<tr><td data-label="Principle">Slow in and slow out</td><td data-label="Example">Gentle at the start and the end</td></tr>
+<tr><td data-label="Principle">Arcs</td><td data-label="Example">Arms swing in curves, not in straight lines</td></tr>
+<tr><td data-label="Principle">Timing</td><td data-label="Example">The same movement, faster or slower, tells a different story</td></tr>
+<tr><td data-label="Principle">Exaggeration</td><td data-label="Example">A little more than real looks more real</td></tr>
+</tbody></table>
+<p>The same works without any computer figure: with drawings, with clay that's moved a bit for each photo (<b>stop motion</b>), or with letters and shapes in an ad (<b>motion graphics</b>).</p>
+<h3 id="platforms" style="margin-top:28px">Where games run</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Where</th><th>What's special about it</th></tr></thead><tbody>
+<tr><td data-label="Where">PC</td><td data-label="What&#x27;s special about it">Every one is different. So there are settings, and it has to be tested on many</td></tr>
+<tr><td data-label="Where">Console</td><td data-label="What&#x27;s special about it">All the same. You can use it to the limit, but you need the maker's approval and a special test device</td></tr>
+<tr><td data-label="Where">Handheld and phone</td><td data-label="What&#x27;s special about it">Battery and heat. If it gets too hot, it slows down. Fingers cover the picture</td></tr>
+<tr><td data-label="Where">VR headset</td><td data-label="What&#x27;s special about it">Two pictures, usually 72 times a second or more. If it stutters, people can feel sick</td></tr>
+<tr><td data-label="Where">Browser</td><td data-label="What&#x27;s special about it">Runs everywhere at once, but starts from scratch each time</td></tr>
+<tr><td data-label="Where">Streaming</td><td data-label="What&#x27;s special about it">The game runs in a data center, and you get a video. Good on weak devices, but every press travels there and back</td></tr>
+</tbody></table>
+<p>The first console for the home came out in 1972, the Magnavox Odyssey. It had no processor at all, only fixed circuits. Today, consoles are close to PCs inside: a processor with several cores, a strong graphics chip, and memory that both share.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Tool</th><th>Examples</th></tr></thead><tbody>
+<tr><td data-label="Tool">Language</td><td data-label="Examples">C++ for large engines, C# in Unity, Lua and Python for small scripts</td></tr>
+<tr><td data-label="Tool">For the graphics chip</td><td data-label="Examples">HLSL and GLSL: small programs for each dot</td></tr>
+<tr><td data-label="Tool">Talking to the chip</td><td data-label="Examples">Direct3D, Vulkan, Metal, WebGPU</td></tr>
+<tr><td data-label="Tool">Measuring</td><td data-label="Examples">A profiler shows which part of the 16 milliseconds is used for what</td></tr>
+</tbody></table>
+<p>Pictures and sounds are huge and can't be merged like text. So teams use a version control system that can handle large files and lets one person <b>lock</b> a file.</p>
+<p>Some games are played as a sport, with teams, trainers and a large audience watching over the internet. That's called <b>e-sports</b>.</p>
+<p>On phones, the graphics chip often draws the picture in small tiles, one after the other. Each fits into its fast memory. That saves energy.</p>
+<h3 id="fairplay" style="margin-top:28px">Games and people</h3>
+<ul>
+<li><b>For everyone.</b> Let people change the buttons, offer subtitles with the name of the speaker, never use color alone, and give a choice of speed. That also helps those who just have one hand free.</li>
+<li><b>Money.</b> Paid surprise boxes work a lot like gambling. Some countries limit them, above all for children. Say the price in real money.</li>
+<li><b>Too much.</b> The World Health Organization lists <b>gaming disorder</b> as an illness: when somebody can't stop although it's seriously harming their life, normally for at least a year. It affects a small share of players. A lot of play isn't an illness in itself.</li>
+<li><b>Body.</b> Take breaks and stretch your hands. Players in competitions often have trouble with wrists and back.</li>
+<li><b>Who appears?</b> If only one kind of person is ever the hero, others learn that they don't belong. The same goes for the teams that build games.</li>
+<li><b>Together.</b> Where people play with strangers, there are insults. Offer mute, block and report, and really act on it.</li>
+<li><b>Who owns it?</b> Rules of a game generally can't be protected by copyright, but pictures, music and code can. Names can be trademarks.</li>
+<li><b>Where does the device come from?</b> It contains metals from mines with sometimes terrible working conditions. Repairing and keeping it longer helps.</li>
+</ul>
 </div></section>
 
 
@@ -240,7 +331,7 @@ print(world(8))</pre>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>An engine can run physics in fixed steps, apart from the pictures.<span><a href="https://docs.unity.com/en-us/engine/current/manual/scripting/managing-time-and-frame-rate/fixed-updates">Fixed updates</a>, Unity documentation.</span></li><li>What each ghost wants.<span><a href="https://www.gamedeveloper.com/design/the-pac-man-dossier">The Pac-Man Dossier</a>, Jamey Pittman, Game Developer.</span></li><li>2,048 star systems from six bytes each.<span><a href="https://elite.bbcelite.com/deep_dives/twisting_the_system_seeds.html">Twisting the system seeds</a>, Mark Moxon.</span></li><li>Random slopes on a grid, blended.<span><a href="https://en.wikipedia.org/wiki/Perlin_noise">Perlin noise</a>, Wikipedia.</span></li><li>The server remembers one second.<span><a href="https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking?uselang=zh">Source Multiplayer Networking</a>, Valve.</span></li><li>He wanted the ghosts to surround the player.<span><a href="https://www.oocities.org/siliconvalley/heights/5874/iwatani.htm">Interview with Toru Iwatani, 1986 (from the book Programmers at Work)</a>, OoCities (archive).</span></li></ul>
+<ul><li>An engine can run physics in fixed steps, apart from the pictures.<span><a href="https://docs.unity.com/en-us/engine/current/manual/scripting/managing-time-and-frame-rate/fixed-updates">Fixed updates</a>, Unity documentation.</span></li><li>What each ghost wants.<span><a href="https://www.gamedeveloper.com/design/the-pac-man-dossier">The Pac-Man Dossier</a>, Jamey Pittman, Game Developer.</span></li><li>2,048 star systems from six bytes each.<span><a href="https://elite.bbcelite.com/deep_dives/twisting_the_system_seeds.html">Twisting the system seeds</a>, Mark Moxon.</span></li><li>Random slopes on a grid, blended.<span><a href="https://en.wikipedia.org/wiki/Perlin_noise">Perlin noise</a>, Wikipedia.</span></li><li>The server remembers one second.<span><a href="https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking?uselang=zh">Source Multiplayer Networking</a>, Valve.</span></li><li>He wanted the ghosts to surround the player.<span><a href="https://www.oocities.org/siliconvalley/heights/5874/iwatani.htm">Interview with Toru Iwatani, 1986 (from the book Programmers at Work)</a>, OoCities (archive).</span></li><li>Twelve principles, published 1981.<span><a href="https://en.wikipedia.org/wiki/Timing_(animation)">Twelve basic principles of animation</a>, Wikipedia.</span></li><li>Pictures a second in VR.<span><a href="https://developers.meta.com/horizon/resources/vrc-quest-performance-1/">Performance requirements for Quest apps</a>, Meta.</span></li><li>Gaming disorder.<span><a href="https://who.int/standards/classifications/frequently-asked-questions/gaming-disorder">Gaming disorder: frequently asked questions</a>, World Health Organization.</span></li><li>Loot boxes in Belgium and Brazil.<span><a href="https://www.pcgamer.com/gaming-industry/brazils-president-has-signed-a-ban-on-selling-loot-boxes-to-minors-as-part-of-a-larger-online-child-safety-law">Brazil&#x27;s president has signed a ban on selling loot boxes to minors</a>, PC Gamer, 2025. This can change. Next check due: December 2027.</span></li><li>The first console for the home, 1972.<span><a href="https://www.smithsonianmag.com/innovation/failure-magnavox-odyssey-future-gaming-180976303/">The failure of the Magnavox Odyssey</a>, Smithsonian Magazine.</span></li><li>The Odyssey had no processor.<span><a href="https://www.pcworld.com/article/464739/inside_the_magnavox_odyssey_the_first_video-game-console.html">Inside the Magnavox Odyssey</a>, PCWorld.</span></li></ul>
 <div class="srckeep"><p class="src">All the games on this page are simplified and run in your browser. For how an engine separates pictures from physics, see <a href="https://docs.unity.com/en-us/engine/current/manual/scripting/managing-time-and-frame-rate/fixed-updates">Unity's explanation of fixed updates</a>.</p></div></div><!--/sources-->
 </div></section>
 

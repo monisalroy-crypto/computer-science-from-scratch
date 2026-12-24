@@ -105,6 +105,24 @@
 <div class="row" role="group" aria-label="How a language reports a failure" id="erB"></div>
 <div class="two" style="margin-top:14px"><div class="panel"><p class="mono" id="erC"></p></div><div><p class="msg" id="erM" aria-live="polite" style="margin:0"></p></div></div>
 <p style="margin-top:16px">Tony Hoare put the third way into a language in 1965, because it was so easy to do. In 2009 he called it his "billion-dollar mistake".</p>
+<h3 id="control" style="margin-top:28px">Bookmarks and railway tracks</h3>
+<p>Errors are only one reason to leave the normal order. There are more general ideas:</p>
+<ul>
+<li><b>Exceptions</b> jump out to whoever can deal with the problem.</li>
+<li><b>Continuations</b> are a bookmark for "everything that's still to come". A program can keep it and jump back later. Scheme has them in pure form. When a function pauses at <code>await</code> and carries on later, that's the tame version.</li>
+<li><b>Monads</b>, known from Haskell, are a rule for chaining steps. Think of two railway tracks. As long as all goes well, the train stays on the upper one. If a step gives "nothing", it moves to the lower one, and all further steps are skipped:</li>
+</ul>
+<pre>def then(value, step):
+    if value is None:
+        return None
+    return step(value)
+def half(n):
+    if n % 2 == 0:
+        return n // 2
+print(then(then(12, half), half))
+print(then(then(6, half), half))
+print(then(then(3, half), half))</pre>
+<p>It prints <code>3</code>, <code>None</code> and <code>None</code>. You check for "nothing" in one place, not after every step. In Rust and Swift, a simple question mark does this.</p>
 </div></section>
 
 <section class="band" id="macro"><div class="in">
@@ -119,6 +137,45 @@
 <div class="panel"><p class="mono" id="maO"></p><p class="msg" id="maM" aria-live="polite" style="margin-top:12px"></p></div>
 </div>
 <p style="margin-top:16px">Lisp, Rust and others replace whole pieces of the program instead of bare text, so this trap doesn't exist there. Some languages can also run text as a program, with a command called <code>eval</code>. That's powerful, and dangerous: if the text comes from a stranger, so does the program. See <a href="secure-code.html">Writing secure code</a>.</p>
+<h3 id="dsl" style="margin-top:28px">Small languages for one job</h3>
+<p>A <b>domain-specific language</b> can do only one thing, but does it well:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Job</th><th>Language</th></tr></thead><tbody>
+<tr><td data-label="Job">Ask a database</td><td data-label="Language">SQL</td></tr>
+<tr><td data-label="Job">Lay out a page</td><td data-label="Language">CSS</td></tr>
+<tr><td data-label="Job">Find patterns in text</td><td data-label="Language">Regular expressions</td></tr>
+<tr><td data-label="Job">Describe a chip</td><td data-label="Language">Verilog, VHDL</td></tr>
+<tr><td data-label="Job">Work with statistics</td><td data-label="Language">R</td></tr>
+<tr><td data-label="Job">Control an airplane or a train</td><td data-label="Language">Lustre, SCADE. In each tick, everything happens "at once", so the timing can be checked beforehand</td></tr>
+<tr><td data-label="Job">Calculate on thousands of processors</td><td data-label="Language">OpenMP, MPI, CUDA. They're additions to C++ or Fortran more than languages of their own</td></tr>
+</tbody></table>
+<p>Another way to write less: draw a <b>model</b>, for example boxes and arrows for the states of a washing machine, and let a tool make the code. In cars and airplanes, that's common.</p>
+<p>A language of your own is tempting. But someone has to write its error messages, its manual and its tools. Often a good library in a known language is enough.</p>
+<h3 id="aspects" style="margin-top:28px">One rule for a hundred places</h3>
+<p>"Write each payment into the log." "Check the rights before each change." Such rules belong to no single function. They cut across the whole program. If you copy them into a hundred functions, you'll forget the hundred and first.</p>
+<p><b>Aspect-oriented programming</b> puts such a rule in one place. These are its words:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Word</th><th>What it means</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Word">Aspect</td><td data-label="What it means">The rule, together with where it applies</td><td data-label="Example">Logging</td></tr>
+<tr><td data-label="Word">Join point</td><td data-label="What it means">A spot where something could be added</td><td data-label="Example">Every call of a function</td></tr>
+<tr><td data-label="Word">Pointcut</td><td data-label="What it means">The choice of spots</td><td data-label="Example">"All functions whose name starts with pay"</td></tr>
+<tr><td data-label="Word">Advice</td><td data-label="What it means">What's done there: before, after or around it</td><td data-label="Example">Write a line into the log</td></tr>
+<tr><td data-label="Word">Weaving</td><td data-label="What it means">Putting it in, when translating or while running</td><td data-label="Example">Done by a tool such as AspectJ for Java</td></tr>
+</tbody></table>
+<p>In Python, a <b>decorator</b> does something similar, in small:</p>
+<pre>def logged(f):
+    def around(*args):
+        print("before", f.__name__)
+        try:
+            return f(*args)
+        finally:
+            print("after")
+    return around
+
+@logged
+def pay(amount):
+    return amount * 2
+print(pay(5))</pre>
+<p>It prints <code>before pay</code>, <code>after</code> and <code>10</code>. The function <code>pay</code> knows nothing about the log.</p>
+<p>The difference: with a decorator, you see at the function that something is added. With a pointcut, you don't. That's the main complaint about aspects. Something happens, and the code in front of you doesn't say why. Many frameworks therefore use visible notes, called <b>annotations</b>, or a good editor shows what's been woven in.</p>
 </div></section>
 
 <section class="band pale" id="mix"><div class="in">
@@ -132,6 +189,15 @@
 <div class="panel"><p class="mono" id="miC"></p></div>
 </div>
 <p style="margin-top:16px">Shared abilities without a family tree are called <a class="term" href="#words" data-g="trait">traits</a> or mixins. More about families and toolboxes is in <a href="ways-to-program.html#inherit">Ways to program</a>.</p>
+<h3 id="multi" style="margin-top:28px">When two objects decide together</h3>
+<p>In a game, a rock hits a ship, a ship hits a ship, a rock hits a rock. Which function should run? With <code>a.hit(b)</code>, only a decides. With <b>multimethods</b>, the types of <b>all</b> participants decide. Julia is built around this idea.</p>
+<p>Three signs that look alike do quite different things:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>What you want</th><th>What it means</th><th>Where</th></tr></thead><tbody>
+<tr><td data-label="What you want">Work it out</td><td data-label="What it means">2 + 3 becomes 5</td><td data-label="Where">Everywhere</td></tr>
+<tr><td data-label="What you want">Claim it</td><td data-label="What it means">"This must be true, otherwise stop"</td><td data-label="Where"><code>assert</code> in Python</td></tr>
+<tr><td data-label="What you want">Make it equal</td><td data-label="What it means">Find values that make both sides the same</td><td data-label="Where">Prolog. See <a href="programs-that-reason.html#match">Programs that reason</a></td></tr>
+</tbody></table>
+<p>Some languages have the second built in for whole functions: what must be true before, what's true afterward, and what always holds. Eiffel made this known as <b>design by contract</b>. In others, a library does it.</p>
 </div></section>
 
 <section class="band" id="people"><div class="in">
@@ -167,6 +233,20 @@
 <tr><td>Large languages publish proposals, discuss them in the open, and then decide. Python calls them PEPs.</td><td>Design is also a talk between many people.</td></tr>
 </tbody></table>
 <p style="margin-top:16px"><b>How it links to the rest:</b> the machine behind a language is in <a href="types-compilers-memory.html">Types, compilers and memory</a>. The grammar of a language is in <a href="machines-and-languages.html">Machines and languages</a>. Picking one is in <a href="pick-a-language.html">Choosing a language for a real project</a>. Testing with real people is in <a href="designing-for-people.html">Designing for people</a>.</p>
+<h3 id="principles" style="margin-top:28px">What makes a language good?</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Principle</th><th>The question</th></tr></thead><tbody>
+<tr><td data-label="Principle">Simple</td><td data-label="The question">Can one person know all of it?</td></tr>
+<tr><td data-label="Principle">Readable</td><td data-label="The question">Do you understand somebody else's code?</td></tr>
+<tr><td data-label="Principle">Orthogonal</td><td data-label="The question">Can every part be combined with every other, without exceptions?</td></tr>
+<tr><td data-label="Principle">Safe</td><td data-label="The question">Does it rule out whole kinds of mistakes?</td></tr>
+<tr><td data-label="Principle">Quick to translate</td><td data-label="The question">How long do you wait after each change?</td></tr>
+<tr><td data-label="Principle">Quick to run</td><td data-label="The question">How well can a compiler do its work?</td></tr>
+<tr><td data-label="Principle">Complete</td><td data-label="The question">Can you say everything you need to?</td></tr>
+<tr><td data-label="Principle">Portable</td><td data-label="The question">Does it run on other machines without changes?</td></tr>
+</tbody></table>
+<p>You can't have all of them. Go is simple and quick to translate, and for that it leaves things out. Rust is safe and quick to run, and for that it's harder to learn. C runs on nearly every chip, but leaves some things open, and that costs safety.</p>
+<p>So that several teams can build the same language, it's written down exactly: the grammar in <a href="how-languages-work.html#bnf">a formal way</a>, the meaning mostly in careful English. Only a few languages have a complete mathematical description. Standard ML is one.</p>
+<p><b>Energy counts too.</b> In one study, the same tasks were solved in 27 languages. Those that are translated into machine code used far less energy on average than those that are interpreted. A later study found the main reason: they finish sooner. So the choice of method often matters more than the language, and a program that mostly waits hardly needs any.</p>
 </div></section>
 
 
@@ -177,7 +257,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>APL works from right to left, with no precedence.<span><a href="https://romilly.github.io/marple/tutorials/beginners/right-to-left">Right to left</a>, Marple tutorial.</span></li><li>Null came into a language in 1965, a &quot;billion-dollar mistake&quot;.<span><a href="https://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare/">Null References: The Billion Dollar Mistake</a>, Tony Hoare, 2009.</span></li><li>Java makes you handle or announce many errors.<span><a href="https://docs.oracle.com/javase/tutorial/essential/exceptions/catchOrDeclare.html">The Catch or Specify Requirement</a>, Oracle, The Java Tutorials.</span></li><li>Beginners with Perl did no better than with random signs.<span><a href="https://neverworkintheory.org/2011/10/24/an-empirical-comparison-of-the-accuracy-rates-of-novices-using-the-quorum-perl-and-randomo-programming-languages.html">An Empirical Comparison of the Accuracy Rates of Novices (review)</a>, It Will Never Work in Theory, 2011.</span></li><li>typeof null is a leftover from the first version of JavaScript.<span><a href="https://2ality-com.onrender.com/2013/10/typeof-null.html">The history of &quot;typeof null&quot;</a>, Axel Rauschmayer, 2013.</span></li><li>Support for Python 2 ended on January 1, 2020.<span><a href="https://python.org/doc/sunset-python-2/">Sunsetting Python 2</a>, Python Software Foundation.</span></li><li>Hedy can be used in dozens of languages.<span><a href="https://hedy.org/">Hedy</a>, Hedy.</span></li><li>Simula began with customers and service stations.<span><a href="https://www.ub.uio.no/fag/naturvitenskap-teknologi/informatikk/formidling/utstillinger/simula-50/simula_exhibition-9.pdf">Simula exhibition</a>, University of Oslo Library.</span></li><li>The turtle came to Logo around 1970.<span><a href="https://people.eecs.berkeley.edu/~bh/HOPL.pdf">History of Logo</a>, ACM, History of Programming Languages, 2020.</span></li><li>What Lisp brought: the if, and functions as values.<span><a href="https://paulgraham.com/diff.html">What Made Lisp Different</a>, Paul Graham, 2001.</span></li><li>The first Logo, 1967.<span><a href="https://el.media.mit.edu/logo-foundation/what_is_logo/history.html">Logo History</a>, Logo Foundation.</span></li></ul>
+<ul><li>APL works from right to left, with no precedence.<span><a href="https://romilly.github.io/marple/tutorials/beginners/right-to-left">Right to left</a>, Marple tutorial.</span></li><li>Null came into a language in 1965, a &quot;billion-dollar mistake&quot;.<span><a href="https://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare/">Null References: The Billion Dollar Mistake</a>, Tony Hoare, 2009.</span></li><li>Java makes you handle or announce many errors.<span><a href="https://docs.oracle.com/javase/tutorial/essential/exceptions/catchOrDeclare.html">The Catch or Specify Requirement</a>, Oracle, The Java Tutorials.</span></li><li>Beginners with Perl did no better than with random signs.<span><a href="https://neverworkintheory.org/2011/10/24/an-empirical-comparison-of-the-accuracy-rates-of-novices-using-the-quorum-perl-and-randomo-programming-languages.html">An Empirical Comparison of the Accuracy Rates of Novices (review)</a>, It Will Never Work in Theory, 2011.</span></li><li>typeof null is a leftover from the first version of JavaScript.<span><a href="https://2ality-com.onrender.com/2013/10/typeof-null.html">The history of &quot;typeof null&quot;</a>, Axel Rauschmayer, 2013.</span></li><li>Support for Python 2 ended on January 1, 2020.<span><a href="https://python.org/doc/sunset-python-2/">Sunsetting Python 2</a>, Python Software Foundation.</span></li><li>Hedy can be used in dozens of languages.<span><a href="https://hedy.org/">Hedy</a>, Hedy.</span></li><li>Simula began with customers and service stations.<span><a href="https://www.ub.uio.no/fag/naturvitenskap-teknologi/informatikk/formidling/utstillinger/simula-50/simula_exhibition-9.pdf">Simula exhibition</a>, University of Oslo Library.</span></li><li>The turtle came to Logo around 1970.<span><a href="https://people.eecs.berkeley.edu/~bh/HOPL.pdf">History of Logo</a>, ACM, History of Programming Languages, 2020.</span></li><li>What Lisp brought: the if, and functions as values.<span><a href="https://paulgraham.com/diff.html">What Made Lisp Different</a>, Paul Graham, 2001.</span></li><li>The first Logo, 1967.<span><a href="https://el.media.mit.edu/logo-foundation/what_is_logo/history.html">Logo History</a>, Logo Foundation.</span></li><li>Energy use of 27 languages.<span><a href="https://www-inf.telecom-sudparis.eu/COURS/cen/DocumentsReference/2021-RankingProgrammingLanguagesByEnergyEfficiency.pdf">Ranking programming languages by energy efficiency</a>, Pereira and others, 2021.</span></li><li>Energy follows running time.<span><a href="https://arxiv.org/html/2410.05460v4">It&#x27;s Not Easy Being Green</a>, arXiv, 2024.</span></li></ul>
 <div class="srckeep"><p class="src">The study with beginners: Stefik, Siebert, Stefik and Slattery, "An Empirical Comparison of the Accuracy Rates of Novices using the Quorum, Perl, and Randomo Programming Languages", 2011. The error messages are shortened.</p></div></div><!--/sources-->
 </div></section>
 

@@ -83,6 +83,17 @@ input[type=range]{width:100%}
 </div>
 <div class="phone" id="lfV"></div>
 </div>
+<h3 id="sensors" style="margin-top:28px">An app that knows where it is</h3>
+<p>A phone can do things that no desktop computer can. It knows where it is, how it's being held, how bright it is, and it's always with you. An app asks the system for that, and you decide.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>What</th><th>What it's good for</th><th>What to think about</th></tr></thead><tbody>
+<tr><td data-label="What">Position</td><td data-label="What it&#x27;s good for">Maps, weather</td><td data-label="What to think about">Ask roughly instead of exactly if that's enough</td></tr>
+<tr><td data-label="What">Motion</td><td data-label="What it&#x27;s good for">Steps, turning the picture</td><td data-label="What to think about">Reading it all the time drains the battery</td></tr>
+<tr><td data-label="What">Camera and AR</td><td data-label="What it&#x27;s good for">Measuring, translating signs</td><td data-label="What to think about">Show clearly when it's on</td></tr>
+<tr><td data-label="What">Watch and heart rate</td><td data-label="What it&#x27;s good for">Sport, warnings</td><td data-label="What to think about">This is health data</td></tr>
+<tr><td data-label="What">Messages and calls</td><td data-label="What it&#x27;s good for">Codes, reminders</td><td data-label="What to think about">Don't annoy anyone</td></tr>
+</tbody></table>
+<p><b>Data from the server.</b> On the road, the connection is slow and breaks off. So a good interface for apps sends everything for one screen in <b>one</b> answer, in small portions, and only what's changed. And old versions of the app stay out there for years. So the server must still understand them.</p>
+<p><b>Energy.</b> The most expensive parts are the screen and the radio. After each transfer, the radio stays awake for a while. Ten small requests, spread out, cost much more than one bundled one.</p>
 </div></section>
 
 <section class="band pale" id="box"><div class="in">
@@ -153,6 +164,26 @@ print(on)</pre>
 <tr><td>Secrets in the app</td><td>Anyone can download an app and take it apart</td><td>Never put a password or secret key inside. Keep it on your own server</td></tr>
 <tr><td>Someone else owns the shop</td><td>The store can refuse an app, or change its rules</td><td>Read the rules early, and consider having a web version as well</td></tr>
 </tbody></table>
+<h3 id="async" style="margin-top:28px">Don't wait, go on</h3>
+<p>An app has one thread that draws the screen. If it waits two seconds for the network, everything freezes. So you say: "Start this, and tell me when it's done."</p>
+<pre>import asyncio
+async def load(name, s, ok=True):
+    await asyncio.sleep(s)
+    if not ok:
+        raise OSError("no network")
+    return name
+async def main():
+    r = await asyncio.gather(
+        load("photo", 0.2),
+        load("text", 0.1),
+        load("ads", 0.1, ok=False),
+        return_exceptions=True)
+    print(r)
+asyncio.run(main())</pre>
+<p>It prints <code>['photo', 'text', OSError('no network')]</code>, and that takes 0.2 seconds, not 0.4. Each answer can also be an error, and the app has to do something sensible with it: show the old photo, offer "try again".</p>
+<p>Older code uses <b>callbacks</b>: "call this function when it's done". With several steps, they end up nested in one another. That's why most languages have <code>await</code> today.</p>
+<p><b>How do you test that?</b> Not by waiting for a real server. In the test, a stand-in answers at once, late, wrong or never. The typical mistakes: the answer comes after the person has left the page, or two answers arrive in the wrong order.</p>
+<p><b>How is an app built inside?</b> Usually in three layers: the screen only shows a state, a middle layer decides, and a bottom layer fetches and stores. Then you can test the middle without a screen. And on real devices, you look at small and large screens, old versions, a bad network and a low battery.</p>
 </div></section>
 
 

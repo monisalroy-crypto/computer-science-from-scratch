@@ -130,6 +130,56 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel duo"><div><p>before</p><canvas id="imA" class="px" width="64" height="64" role="img" aria-label="A small house"></canvas></div><div><p>after</p><canvas id="imC" class="px" width="64" height="64" role="img" aria-label="The filtered picture"></canvas></div></div>
 </div>
+<h3 id="shapes" style="margin-top:28px">Shapes in black and white</h3>
+<p>How many coins are on the table? First, turn the photo into black and white: brighter than a limit or not. Then two simple steps help:</p>
+<ul>
+<li><b>Erode:</b> a dot stays white only if all its neighbors are white. Everything gets thinner, and small specks disappear.</li>
+<li><b>Dilate:</b> a dot becomes white if any neighbor is white. Everything gets fatter, and small holes close.</li>
+</ul>
+<p>First erode, then dilate: the specks are gone and the coins have their old size again. Now count what hangs together:</p>
+<pre>rows = ["##..#",
+        "##..#",
+        "....."]
+todo = {(r, c) for r in range(3)
+        for c in range(5)
+        if rows[r][c] == "#"}
+sizes = []
+while todo:
+    pile, n = [todo.pop()], 0
+    while pile:
+        r, c = pile.pop()
+        n += 1
+        near = [(r+1, c), (r-1, c),
+                (r, c+1), (r, c-1)]
+        for q in near:
+            if q in todo:
+                todo.remove(q)
+                pile.append(q)
+    sizes.append(n)
+print(sorted(sizes))</pre>
+<p>It prints <code>[2, 4]</code>: two shapes, one with 2 dots and one with 4. From the dots, you also get the middle, the edge and how round it is. That's how machines count cells and check tablets.</p>
+<h3 id="repair" style="margin-top:28px">Brighter, clearer, repaired</h3>
+<p><b>Histogram.</b> Count how many dots have which brightness. If all are between 100 and 150, the photo looks gray. Stretch it so that 100 becomes 0 and 150 becomes 255:</p>
+<pre>dots = [100, 110, 125, 150]
+lo, hi = min(dots), max(dots)
+k = 255 / (hi - lo)
+print([round((d - lo) * k)
+       for d in dots])</pre>
+<p>It prints <code>[0, 51, 127, 255]</code>. The information was there all along. Now you can see it.</p>
+<p><b>Noise.</b> An average makes it softer, but edges too. The middle value of the neighbors removes single wrong dots and keeps edges. The <b>Wiener filter</b> weighs, for each frequency: is this mostly picture or mostly noise?</p>
+<p><b>Blur.</b> If you know how the camera shook, you can work backward, at least in part.</p>
+<p><b>Holes.</b> A scratch is filled from the edge inward, with patterns that occur elsewhere in the picture. That's called <b>inpainting</b>. AI can fill large holes too. But then it <b>invents</b> what might have been there. For a vacation photo that's fine. For evidence or an X-ray, it's not.</p>
+<h3 id="watermark" style="margin-top:28px">How a picture gets small, and carries a sign</h3>
+<p>Neighboring dots are mostly alike. That's <b>redundancy</b>, and all packing lives on it. JPEG goes through these steps:</p>
+<ul>
+<li>Separate brightness from color, and store color more coarsely.</li>
+<li>Cut the picture into blocks of 8 by 8 dots.</li>
+<li>Describe each block by waves instead of dots. That's the <b>discrete cosine transform</b>, a cousin of the Fourier transform.</li>
+<li>Round the fine waves strongly. Most become 0. Here, and with the color in the first step, something is lost.</li>
+<li>Pack the rest with short codes for frequent values, as <a href="05-media.html#lossless">Huffman</a> does.</li>
+</ul>
+<p>JPEG 2000 uses <b>wavelets</b> instead: short waves that look at the whole picture first roughly, then finely. That avoids the blocks.</p>
+<p>A <b>watermark</b> marks where a picture comes from. A visible one is a logo across it. A hidden one changes many dots so slightly that nobody sees it, but a program finds it again. Some AI companies mark their pictures like this. It helps, but it's no proof: a missing sign doesn't mean that the picture is real.</p>
 </div></section>
 
 <section class="band" id="fast"><div class="in">

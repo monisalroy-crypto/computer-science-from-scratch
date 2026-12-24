@@ -123,6 +123,42 @@ number = digit { digit }</pre>
 <p>The first one was small and written in something older. It could handle just enough of the language to translate a better one. That one translated the next. This is called <b>bootstrapping</b>.</p>
 <p>In 1984, Ken Thompson showed a disturbing side of it. You could hide a trick in a translator so that it sneaks a secret door into one program. You could add a second trick, so that it also sneaks both tricks into every new translator. Then you remove them from the source code. Now anybody can read all the code and find nothing, but the door is still there.</p>
 <p>His point was this: reading the code isn't enough if you can't trust the tools that built it. Today, some projects let several people build the same program separately and compare the results, bit by bit. These are called <b>reproducible builds</b>.</p>
+<h3 id="parsing" style="margin-top:28px">Two ways to build the tree</h3>
+<p>Cutting text into tokens needs only simple patterns, the same kind as in <a href="regex.html">regular expressions</a>. Building the tree needs more, because parentheses can be nested as deep as you like. For that you need a <b>context-free</b> grammar.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way</th><th>How it goes</th><th>Where</th></tr></thead><tbody>
+<tr><td data-label="Way">Top-down</td><td data-label="How it goes">Start with "this should be a sum", and look for its parts. One function for each rule</td><td data-label="Where">Many real compilers, written by hand</td></tr>
+<tr><td data-label="Way">Bottom-up</td><td data-label="How it goes">Collect tokens until they form a finished part, then replace them with that part</td><td data-label="Where">Often made by a tool</td></tr>
+</tbody></table>
+<p>Top-down fits into a few lines. This is called <b>recursive descent</b>:</p>
+<pre>def total(t):
+    v = times(t)
+    while t and t[0] == "+":
+        t.pop(0)
+        v += times(t)
+    return v
+def times(t):
+    v = int(t.pop(0))
+    while t and t[0] == "*":
+        t.pop(0)
+        v *= int(t.pop(0))
+    return v
+print(total("2 + 3 * 4".split()))</pre>
+<p>It prints <code>14</code>. Times holds on more tightly than plus, only because <code>total</code> asks <code>times</code> for its parts.</p>
+<p>The function looks at <b>the next token</b> and decides. That's called a lookahead of one. Tools store these decisions in a table: "if you're here and see this, do that". In books, you'll meet the names <b>LL</b> for the first way and <b>LR</b> for the second.</p>
+<h3 id="ambiguous" style="margin-top:28px">When a sentence has two trees</h3>
+<p>Take this rule: a sum is a number, or a sum minus a sum. Now read 9 − 3 − 2. It can be (9 − 3) − 2 = 4 or 9 − (3 − 2) = 8. The grammar is <b>ambiguous</b>. For a computer, that won't do.</p>
+<p>The way out is to rewrite the grammar: a sum is a number, or a sum minus <b>a number</b>. The same sentences are allowed, but each has only one tree.</p>
+<p><b>What if you make a mistake?</b> A good compiler doesn't stop at the first one. It notes the error, skips to a safe place, such as the next semicolon or the next line, and goes on from there. That's how you get five messages at once. It's also why the second one is sometimes nonsense: it follows from the first.</p>
+<p><b>You don't have to write it yourself.</b> Give a tool the grammar, and it makes the program that reads it. Well-known ones are Yacc, Bison and ANTLR.</p>
+<h3 id="readers" style="margin-top:28px">Programs that read programs</h3>
+<p>A compiler isn't the only program that reads code. So do interpreters, type checkers, tools that tidy up your layout, and tools that make a manual out of your comments. All of them begin with the tree. In Python, you can look at it:</p>
+<pre>import ast
+code = "price = net + tax"
+tree = ast.parse(code)
+for n in ast.walk(tree):
+    if isinstance(n, ast.Name):
+        print(n.id)</pre>
+<p>It prints <code>price</code>, <code>net</code> and <code>tax</code>. The program wasn't run. It was only read. When your editor renames a variable everywhere, it works like this, and not by searching for letters.</p>
 </div></section>
 
 <section class="band" id="types"><div class="in">
@@ -154,6 +190,16 @@ number = digit { digit }</pre>
 <p>In JavaScript, <code>a + b</code> can add numbers or join texts. Checking each time which one it is costs time. So the browser's JIT compiler watches first. If a function has only ever seen whole numbers, it writes fast machine code that can do just that, with a small check at the front.</p>
 <p>And if a text turns up one day? Then the check fails, the fast code is dropped, and the slow and careful version carries on from exactly the same spot. This is called <b>deoptimization</b>. You get the right answer, only later.</p>
 <p>It's a bet: guess from experience, check cheaply, and have a way back. Processors <a href="processors.html#guess">guess in the same way</a>. For you as a programmer, it means that a function that always gets the same kind of value usually runs faster.</p>
+<h3 id="vmjobs" style="margin-top:28px">What else a virtual machine does</h3>
+<p>Java, C# and JavaScript run on a <b>virtual machine</b>. Running bytecode is only one of its jobs:</p>
+<ul>
+<li><b>Start up:</b> ask the operating system for memory, set up the main thread, read the options, and only then call your first line.</li>
+<li><b>Load:</b> fetch a class only when it's needed for the first time.</li>
+<li><b>Check:</b> is this bytecode well-formed? Does it reach for memory that isn't its own?</li>
+<li><b>Watch and rebuild:</b> translate busy parts into machine code, and do it again if the guess turns out to be wrong.</li>
+<li><b>Clean up:</b> give back memory that nobody uses.</li>
+<li><b>Fence in:</b> code from a website runs in a sandbox and can't open your files.</li>
+</ul>
 </div></section>
 
 <section class="band" id="real"><div class="in">

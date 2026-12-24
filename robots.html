@@ -147,6 +147,26 @@ print(to_room(robot, (2, 0)))</pre>
 <tr><td data-label="Question">How to grip?</td><td data-label="Idea">A good <b>grasp</b> needs fingers on opposite sides, near the middle of the weight, and friction. Soft things need less force than you'd think.</td></tr>
 <tr><td data-label="Question">How to correct on the way?</td><td data-label="Idea"><b>Vision-based control:</b> watch hand and cup with a camera, and keep making the gap smaller. The arm needn't be exact any more.</td></tr>
 </tbody></table>
+<h3 id="hardtime" style="margin-top:28px">When late means wrong</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Kind</th><th>If it's too late</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Kind">Hard real time</td><td data-label="If it&#x27;s too late">It's a failure, and somebody may be hurt</td><td data-label="Example">Airbag, pacemaker, brakes</td></tr>
+<tr><td data-label="Kind">Soft real time</td><td data-label="If it&#x27;s too late">It gets worse, but goes on</td><td data-label="Example">Video, games</td></tr>
+<tr><td data-label="Kind">Low latency</td><td data-label="If it&#x27;s too late">It should be fast, but nobody has promised a time</td><td data-label="Example">Trading, web pages</td></tr>
+</tbody></table>
+<p>A real-time system isn't necessarily fast. It's <b>predictable</b>. What counts isn't the average but the worst case.</p>
+<p>Say one task runs every 4 milliseconds and takes 1, another runs every 5 and takes 2, a third every 20 and takes 3. Do they fit?</p>
+<pre>jobs = [(4, 1), (5, 2), (20, 3)]
+use = sum(c / t for t, c in jobs)
+n = len(jobs)
+print(round(use, 2))
+print(round(n * (2**(1/n) - 1), 2))</pre>
+<p>It prints <code>0.8</code> and <code>0.78</code>. The processor is busy 80% of the time. There are two famous rules:</p>
+<ul>
+<li><b>Rate monotonic:</b> whoever comes most often always goes first. That's surely enough up to 78% with three tasks. Above that, you have to check more closely.</li>
+<li><b>Earliest deadline first:</b> whoever has to be done soonest goes first. That's enough up to 100%, if switching costs nothing.</li>
+</ul>
+<p>To stay predictable, you leave out what surprises: no moving pages to the disk, all memory reserved at the start, no waiting for a slow drive.</p>
+<p>And if something hangs anyway? A <b>watchdog</b> is a small clock that the program has to reset again and again. If it doesn't, the clock restarts the whole thing. A good design also knows a safe state. A train stops. A plane can't, so it has several computers that check each other.</p>
 </div></section>
 
 <section class="band pale" id="quad"><div class="in">
@@ -226,6 +246,32 @@ print(to_room(robot, (2, 0)))</pre>
 <div class="panel"><svg id="wrD" viewBox="0 0 340 190" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">So robots mix several senses: wheels, cameras, satellites, laser distance. Each one is wrong in a different way. Mixing them well is called <a class="term" href="#words" data-g="fuse">sensor fusion</a>.</p>
+<h3 id="ros" style="margin-top:28px">How research robots are put together</h3>
+<p>A robot has a camera, wheels, an arm and a map. If all of it sits in one program, nobody can find their way around. So many robots use <b>ROS</b>, the Robot Operating System. Despite its name, it isn't an operating system. It's a toolbox that runs on top of one, mostly on Linux.</p>
+<p>The idea: many small programs, called <b>nodes</b>. One reads the camera and publishes pictures under a name, the <b>topic</b>. Whoever needs pictures subscribes to it. Nobody has to know who else is listening:</p>
+<pre>subs = {}
+def listen(topic, f):
+    subs.setdefault(topic,
+                    []).append(f)
+def publish(topic, msg):
+    for f in subs.get(topic, []):
+        f(msg)
+listen("range", lambda m:
+       print("stop" if m &lt; 0.5
+             else "go"))
+listen("range", lambda m:
+       print("map:", m))
+publish("range", 0.3)</pre>
+<p>It prints <code>stop</code> and <code>map: 0.3</code>. The big advantage: the simulator publishes under the same names. So you can test the same program without a real robot, and later replace one sensor with another.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Kind</th><th>What's special about it</th></tr></thead><tbody>
+<tr><td data-label="Kind">Arm in a factory</td><td data-label="What&#x27;s special about it">Strong and exact, often behind a fence</td></tr>
+<tr><td data-label="Kind">Cobot</td><td data-label="What&#x27;s special about it">Works beside people. It's slower, and it stops when it touches somebody</td></tr>
+<tr><td data-label="Kind">Vehicle, vacuum robot</td><td data-label="What&#x27;s special about it">Has to know where it is</td></tr>
+<tr><td data-label="Kind">Drone</td><td data-label="What&#x27;s special about it">Every ounce counts</td></tr>
+<tr><td data-label="Kind">Legs</td><td data-label="What&#x27;s special about it">Can climb stairs, but falls over easily</td></tr>
+</tbody></table>
+<p><b>Grasping</b> is still hard. Where do you hold a cup, how firmly, and what if it's wet? Usually, a camera suggests some places, a program checks whether the arm can get there, and a sensor in the fingers notices slipping.</p>
+<p>And always: battery, weight and computing power limit each other. An emergency stop has to work even when the software hangs.</p>
 </div></section>
 
 <section class="band" id="work"><div class="in">
@@ -258,7 +304,7 @@ print(to_room(robot, (2, 0)))</pre>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>A drone tilts and turns by speeding up some motors and slowing others.<span><a href="https://ardupilot.org/copter/docs/what-is-a-multicopter-and-how-does-it-work.html">What is a multicopter and how does it work?</a>, ArduPilot.</span></li><li>Never connect a motor directly to a pin.<span><a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html">Raspberry Pi hardware</a>, Raspberry Pi documentation.</span></li><li>RRT grows a tree toward random points.<span><a href="https://en.wikipedia.org/wiki/Rapidly_exploring_random_tree">Rapidly exploring random tree</a>, Wikipedia.</span></li><li>Same-side wiring turns away, crossed wiring turns toward.<span><a href="https://en.wikipedia.org/wiki/Braitenberg_vehicle">Braitenberg vehicle</a>, Wikipedia.</span></li><li>How robots work safely beside people.<span><a href="https://www.universal-robots.com/blog/demystifying-cobot-safety-the-four-types-of-collaborative-operation/">The four types of collaborative operation</a>, Universal Robots.</span></li><li>Autonomous weapons: a draft within two years, legal form open.<span><a href="https://www.eda.admin.ch/en/newnsb/cpYJGLEaQYIi">New mandate on lethal autonomous weapons systems adopted in Geneva</a>, Swiss Federal Department of Foreign Affairs, 2026. This can change. Next check due: November 2028.</span></li></ul>
+<ul><li>A drone tilts and turns by speeding up some motors and slowing others.<span><a href="https://ardupilot.org/copter/docs/what-is-a-multicopter-and-how-does-it-work.html">What is a multicopter and how does it work?</a>, ArduPilot.</span></li><li>Never connect a motor directly to a pin.<span><a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html">Raspberry Pi hardware</a>, Raspberry Pi documentation.</span></li><li>RRT grows a tree toward random points.<span><a href="https://en.wikipedia.org/wiki/Rapidly_exploring_random_tree">Rapidly exploring random tree</a>, Wikipedia.</span></li><li>Same-side wiring turns away, crossed wiring turns toward.<span><a href="https://en.wikipedia.org/wiki/Braitenberg_vehicle">Braitenberg vehicle</a>, Wikipedia.</span></li><li>How robots work safely beside people.<span><a href="https://www.universal-robots.com/blog/demystifying-cobot-safety-the-four-types-of-collaborative-operation/">The four types of collaborative operation</a>, Universal Robots.</span></li><li>Autonomous weapons: a draft within two years, legal form open.<span><a href="https://www.eda.admin.ch/en/newnsb/cpYJGLEaQYIi">New mandate on lethal autonomous weapons systems adopted in Geneva</a>, Swiss Federal Department of Foreign Affairs, 2026. This can change. Next check due: November 2028.</span></li><li>78% and 100%.<span><a href="https://www.cis.upenn.edu/~lee/10cis541/papers/LiuLayland.pdf">Liu and Layland on scheduling (slides)</a>, University of Pennsylvania.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://github.com/arduino-libraries/Servo">Arduino Servo library</a>, for the pulse lengths; <a href="https://ardupilot.org/copter/docs/what-is-a-multicopter-and-how-does-it-work.html">ArduPilot, how a multicopter works</a>; <a href="https://docs.px4.io/v1.16/en/getting_started/px4_basic_concepts.html">PX4, basic concepts</a>; <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html">Raspberry Pi documentation</a>, which says never to connect a motor directly to a pin. The arm, the drone and the flights are simple simulations.</p></div></div><!--/sources-->
 </div></section>
 

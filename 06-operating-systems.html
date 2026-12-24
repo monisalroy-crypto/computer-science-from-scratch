@@ -308,6 +308,42 @@ pre{background:#0b0c10;color:#d7e0ff;font:15px/1.6 "JetBrains Mono",ui-monospace
 <h2>The six jobs of an operating system</h2>
 <p>Think of a restaurant. The apps are the customers placing orders, the hardware is the kitchen, and the operating system is the manager who decides who gets served, which table they sit at, and keeps everyone safe.</p>
 <div class="jobs" id="jobs"></div>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="inside" style="margin-top:28px">What belongs to a process</h3>
+<p>For each process, the kernel keeps a form with its number, its state, its saved registers, its map of the memory and its open files. The state is one of these:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>State</th><th>Meaning</th></tr></thead><tbody>
+<tr><td data-label="State">Running</td><td data-label="Meaning">It's on a core right now</td></tr>
+<tr><td data-label="State">Ready</td><td data-label="Meaning">It could run, but no core is free</td></tr>
+<tr><td data-label="State">Waiting</td><td data-label="Meaning">It needs something first, such as the disk or a key press</td></tr>
+<tr><td data-label="State">Ended</td><td data-label="Meaning">It's finished, but its parent hasn't picked up the result yet. On Linux, that's called a zombie</td></tr>
+</tbody></table>
+<p>Its memory has fixed areas:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Area</th><th>What's in it</th></tr></thead><tbody>
+<tr><td data-label="Area">Code</td><td data-label="What&#x27;s in it">The commands. They may be run, but not changed</td></tr>
+<tr><td data-label="Area">Data</td><td data-label="What&#x27;s in it">Values that exist from start to end</td></tr>
+<tr><td data-label="Area">Heap</td><td data-label="What&#x27;s in it">Whatever the program asks for along the way</td></tr>
+<tr><td data-label="Area">Stack</td><td data-label="What&#x27;s in it">What the running functions need. Each thread has its own</td></tr>
+</tbody></table>
+<p>Threads of one process share everything except the stack and the registers. That's why they talk easily, and why they can get in each other's way.</p>
+<p>Processes are separated. If they want to talk, they need a way that the kernel offers:</p>
+<ul>
+<li><b>A pipe</b> or a <b>message:</b> the kernel carries the data across.</li>
+<li><b>Shared memory:</b> both see the same piece. The fastest way, but they have to take turns.</li>
+<li><b>A signal:</b> a tap on the shoulder, such as "please stop".</li>
+<li><b>Environment variables:</b> notes that a program is given when it starts.</li>
+</ul>
+</div>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="loading" style="margin-top:28px">From a file to a running program</h3>
+<p>You double-click. What happens before the first command runs?</p>
+<ul>
+<li>The kernel creates a new process with an empty map of the memory.</li>
+<li>It looks into the file. The beginning says which part is code, which is data, and where to start.</li>
+<li>It doesn't load anything yet. It only notes in the map: "this page is there in the file". A page is fetched when it's touched for the first time. So even huge programs start quickly.</li>
+<li>The program needs <b>shared libraries</b>, for example to draw windows. A small helper, the <b>dynamic linker</b>, looks for them and enters their addresses.</li>
+</ul>
+<p>Shared means that the library is in memory once, and a hundred programs use it. If a security hole in it is fixed, it's fixed for all of them. The other side: if a new version behaves differently, programs can break. The alternative is <b>static</b>: everything is packed into the file. It's bigger, but it runs anywhere.</p>
+</div>
 </div></section>
 
 <section class="band" id="cpu"><div class="in two">
@@ -368,6 +404,23 @@ pre{background:#0b0c10;color:#d7e0ff;font:15px/1.6 "JetBrains Mono",ui-monospace
 <tr><td data-label="Question">A late answer is</td><td data-label="Laptop">annoying</td><td data-label="Airbag computer">wrong, even if it's correct</td></tr>
 </tbody></table>
 <p>You find them in brakes, medical pumps, robots and spacecraft.</p>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="levels" style="margin-top:28px">Several lines, several cores, many alarms</h3>
+<p><b>Several lines.</b> How does the system know which program is short? It doesn't. It watches. A new program starts in the top line with short turns. If it uses up its whole turn, it moves down a line, where turns are longer but come less often. If it often waits for a key press, it stays on top. This is the <b>multilevel feedback queue</b>. From time to time, everybody goes back to the top, so nobody starves.</p>
+<p><b>Several cores.</b> Often, each core has its own line. If one runs empty, it takes something from another. But moving has a price: the program's data is still in the old core's cache. So it stays where it was, if possible. That's called <b>affinity</b>.</p>
+<p><b>Many alarms, one clock.</b> Thousands of programs want to be woken at some time, but the chip has only a few timers. So the system sorts all alarms by time and sets the chip only for the nearest one:</p>
+<pre>import heapq
+alarms = []
+for a in ((50, "mail"),
+          (20, "music"),
+          (35, "clock")):
+    heapq.heappush(alarms, a)
+while alarms:
+    print(heapq.heappop(alarms))</pre>
+<p>It prints <code>(20, 'music')</code>, <code>(35, 'clock')</code> and <code>(50, 'mail')</code>.</p>
+<p><b>Energy.</b> Small tasks go to the small, thrifty cores. And alarms that aren't urgent are bundled, so that the chip can sleep longer.</p>
+<p><b>Without the kernel.</b> Some programs share out their time themselves: each task says on its own when it can pause. That's <b>cooperative</b>, and very cheap. Locks on Linux work in a similar way, with a <b>futex</b>: if the lock is free, the program takes it without asking the kernel. Only when it has to wait does it call the kernel.</p>
+</div>
 </div></section>
 
 <section class="band pale" id="memory"><div class="in two">
@@ -397,6 +450,42 @@ print(page, rest)
 print(table[page] * 4096 + rest)</pre>
 <p>It prints <code>5 20</code> and <code>3325972</code>. The page number is swapped, and the place within the page stays the same.</p>
 <p>If a page isn't in memory at all, the chip calls the operating system. That's a <b>page fault</b>. The system fetches the page from the disk, and the program carries on without noticing. If a program asks for a page that isn't its own, it's stopped.</p>
+</div>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="full" style="margin-top:28px">Which page has to go?</h3>
+<p>Memory is full, and a new page is needed. Which one goes to the disk? The best choice would be the one that isn't needed for the longest time. But nobody knows the future. So you look back:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Rule</th><th>Which one goes</th><th>Problem</th></tr></thead><tbody>
+<tr><td data-label="Rule">First in, first out</td><td data-label="Which one goes">The oldest</td><td data-label="Problem">It may be the most used</td></tr>
+<tr><td data-label="Rule">Least recently used (LRU)</td><td data-label="Which one goes">The one that hasn't been touched for the longest time</td><td data-label="Problem">Exact lists cost too much</td></tr>
+<tr><td data-label="Rule">Clock</td><td data-label="Which one goes">Go around in a circle. Touched since the last round? Then clear the mark and let it stay. If not, it goes</td><td data-label="Problem">Only roughly right, but cheap</td></tr>
+</tbody></table>
+<p>You can try out the rules in <a href="types-compilers-memory.html#page">this simulator</a>.</p>
+<p>If all programs together need more pages than there's room for, something ugly happens: each fetched page pushes out one that's needed right after. The computer only shuffles pages and hardly works any more. That's called <b>thrashing</b>. No cleverer rule helps then. Close something or add memory.</p>
+<p>The map can do more than save space:</p>
+<ul>
+<li><b>Copy on write:</b> a copy of a process first shares all pages. Only when one side changes something is that page really copied.</li>
+<li><b>Shared files:</b> a library is in memory once and appears in every map.</li>
+<li><b>Guard pages:</b> a page that nobody may touch lies below the stack. If the stack grows too far, the program is stopped instead of destroying other data.</li>
+</ul>
+</div>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="allot" style="margin-top:28px">Handing out small pieces</h3>
+<p>Programs keep asking for pieces of very different sizes and give them back in any order. After a while, memory is full of holes: enough free in total, but no hole is large enough. That's <b>fragmentation</b>. These ideas help:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Idea</th><th>How it works</th></tr></thead><tbody>
+<tr><td data-label="Idea">Free list</td><td data-label="How it works">A list of all holes. Take the first that fits</td></tr>
+<tr><td data-label="Idea">Size classes</td><td data-label="How it works">Only fixed sizes, such as 16, 32, 64. A request for 40 gets 64. A little is wasted, but finding one is instant</td></tr>
+<tr><td data-label="Idea">Slab</td><td data-label="How it works">A page full of equal slots, for things that are needed again and again. The kernel does it like that</td></tr>
+<tr><td data-label="Idea">Arena</td><td data-label="How it works">Take everything from one large piece and throw the whole piece away at the end. Ideal for one request to a website</td></tr>
+<tr><td data-label="Idea">Huge pages</td><td data-label="How it works">2 MB instead of 4 KB. The map gets shorter, and looking up is faster. But a lot is wasted if you need only a little</td></tr>
+</tbody></table>
+<p>Each thread often keeps a small stock of its own, so that they don't all wait in the same line.</p>
+<p>Memory is also where many attacks begin. So the system makes it harder:</p>
+<ul>
+<li>Pages that hold data can't be run as a program.</li>
+<li>Everything lies in a different place at each start, so an attacker can't know addresses. That's called <b>ASLR</b>.</li>
+<li>Many browsers put each website into its own process, with hardly any rights. That's a <b>sandbox</b>.</li>
+<li>After the <a href="06-operating-systems.html#turns">Spectre</a> discovery, traces in the processor are cleared at some changes, although it costs time.</li>
+</ul>
 </div>
 </div></section>
 
@@ -505,6 +594,24 @@ print(table[page] * 4096 + rest)</pre>
 <div class="meter"><div><b id="irWork">0</b><span>useful work done</span></div><div><b id="irWaste">0</b><span>checks wasted</span></div><div><b id="irWait">–</b><span>wait for last key</span></div></div>
 <ol class="log" id="irLog" aria-live="polite"></ol>
 </div>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="drivers" style="margin-top:28px">How the system talks to devices</h3>
+<p>A program says "read". It doesn't care whether that's a USB stick or a drive in the cloud. In between sit layers: a common interface at the top, a <b>driver</b> at the bottom that knows this one device.</p>
+<p>To the driver, a device often looks like a few special memory addresses. Write a 1 there, and the motor starts. That's <b>memory-mapped I/O</b>. The driver can then ask again and again, "Finished?", which is <b>polling</b>, or wait for an <b>interrupt</b>. For a keyboard, the interrupt is better. For a very fast network card, asking is better, because it would interrupt a million times a second. Many systems switch between the two.</p>
+<p>Large amounts don't pass through the processor. The device writes them into memory itself (<b>DMA</b>). Often both share a ring of slots: the device fills at the front, the driver empties at the back.</p>
+<pre>size, ring = 4, [None] * 4
+put = take = 0
+for x in "abcde":
+    if put - take == size:
+        print("full, lost", x)
+        continue
+    ring[put % size] = x
+    put += 1
+print(ring[take % size])</pre>
+<p>It prints <code>full, lost e</code> and <code>a</code>. A <b>buffer</b> evens out short bursts. If the reader is too slow all the time, no buffer is large enough.</p>
+<p>Drivers are hard to write. They depend on exact timing, they run with full power in most systems, and you'd need every device to test them. A mistake there can bring down the whole computer. So good drivers expect trouble: a device that doesn't answer, answers nonsense, or is pulled out. They set a time limit, try again, reset the device, and only then report an error.</p>
+<p>Disks have shaped systems, too. With a spinning disk, the order of requests mattered, because the arm had to travel. With an SSD, it hardly does. But an SSD can only erase large blocks, and each block only so many times. So the system tells it which data is no longer needed, and it spreads the wear.</p>
+</div>
 </div></section>
 
 <section class="band" id="power"><div class="in two">
@@ -598,6 +705,20 @@ print(table[page] * 4096 + rest)</pre>
 <pre>sort names.txt | uniq | wc -l</pre>
 <p>This counts the different names in a list. Three tools, and none of them knows about the others.</p>
 <p>In 1973, the core of Unix was rewritten in the language C. Until then, such systems were usually written for one kind of machine. Now it could move. Linux follows its design, and macOS and the iPhone's system descend from it.</p>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="enduse" style="margin-top:28px">Who owns your system, and when does it end?</h3>
+<p><b>Open or closed.</b> Anyone can read the source of Linux. So many people can find holes, those who fix them and those who use them. Open doesn't mean safe by itself. It means that you don't have to take anybody's word for it. Linux runs most cloud servers, both as the system underneath and inside the virtual machines.</p>
+<p><b>Who pays?</b> Once, you bought each new version. Today, updates are often free, and the money comes from elsewhere: from the device, the app store, subscriptions, ads or support for companies.</p>
+<p><b>What does it send home?</b> Many systems report how they're used, show ads, or move your files to their cloud unless you say no. Some of it can be switched off. Look into the privacy settings once.</p>
+<p><b>The end.</b> Every version stops getting security updates at some point. Support for Windows 10 ended on October 14, 2025, and many of those computers can't officially get Windows 11. The computer still runs, but new holes stay open. Then you can:</p>
+<ul>
+<li>update, if the device allows it,</li>
+<li>use longer support, where it's offered. For Windows 10 at home, it runs until October 12, 2027, and there are free ways to get it,</li>
+<li>install another system, such as Linux,</li>
+<li>or use it only without the internet.</li>
+</ul>
+<p>Throwing it away is the most expensive choice for the planet.</p>
+</div>
 </div></section>
 
 <section class="band" id="deeper"><div class="in">
@@ -675,7 +796,7 @@ print(table[page] * 4096 + rest)</pre>
 <div class="panel"><div id="score">0 of 16</div><p class="muted" id="scoreMsg" style="margin:0 0 10px">Answer every question to see how you did.</p><button id="qReset">Try again</button></div>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>First come, shortest first and round robin, and what each is good at.<span><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf">Scheduling: Introduction</a>, Operating Systems: Three Easy Pieces.</span></li><li>The time can be read without a trip to the kernel.<span><a href="https://man7.org/linux/man-pages/man7/vdso.7.html">vdso(7)</a>, Linux manual pages.</span></li><li>Firmware uses the cache as memory before main memory works.<span><a href="https://doc.coreboot.org/getting_started/architecture.html">coreboot architecture</a>, The coreboot project.</span></li><li>Deeper sleep saves more but takes longer to leave.<span><a href="https://kernel.org/doc/html/latest/admin-guide/pm/cpuidle.html">CPU Idle Time Management</a>, Linux kernel documentation.</span></li><li>What a change between programs costs.<span><a href="https://www.cs.rochester.edu/~kshen/papers/expcs2007.pdf">Quantifying The Cost of Context Switch</a>, University of Rochester, 2007.</span></li><li>The cost of the Meltdown cure depends on how often programs call the kernel.<span><a href="https://brendangregg.com/blog/2018-02-09/kpti-kaiser-meltdown-performance.html">KPTI/KAISER Meltdown Initial Performance Regressions</a>, Brendan Gregg, 2018.</span></li><li>What Doze stops, and its maintenance windows.<span><a href="https://developer.android.com/training/monitoring-device-state/doze-standby">Optimize for Doze and App Standby</a>, Android Developers.</span></li><li>One small part, the BIOS, was rewritten for each machine.<span><a href="https://en.wikipedia.org/wiki/CP/M">CP/M</a>, Wikipedia.</span></li><li>How Unix began, pipes, and the move to C.<span><a href="https://cscie28.dce.harvard.edu/reference/history/uhist.html">The history of Unix</a>, Harvard, CSCI E-28.</span></li><li>A printed password list in the 1960s.<span><a href="https://thinkbrg.com/thinkset/ts-case-of-purloined-password">The case of the purloined password</a>, BRG ThinkSet.</span></li><li>Time-sharing at MIT was first shown in November 1961.<span><a href="https://history.computer.org/pubs/2011-06-ctss.pdf">Compatible Time-Sharing System (1961-1973)</a>, IEEE Computer Society, 2011.</span></li><li>Windows and macOS kernels are often called hybrid.<span><a href="https://en.wikipedia.org/wiki/Hybrid_kernel">Hybrid kernel</a>, Wikipedia.</span></li><li>Pages of 4 or 16 kilobytes.<span><a href="https://source.android.com/docs/core/architecture/16kb-page-size/16kb">16 KB page size</a>, Android Open Source Project.</span></li></ul>
+<ul><li>First come, shortest first and round robin, and what each is good at.<span><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf">Scheduling: Introduction</a>, Operating Systems: Three Easy Pieces.</span></li><li>The time can be read without a trip to the kernel.<span><a href="https://man7.org/linux/man-pages/man7/vdso.7.html">vdso(7)</a>, Linux manual pages.</span></li><li>Firmware uses the cache as memory before main memory works.<span><a href="https://doc.coreboot.org/getting_started/architecture.html">coreboot architecture</a>, The coreboot project.</span></li><li>Deeper sleep saves more but takes longer to leave.<span><a href="https://kernel.org/doc/html/latest/admin-guide/pm/cpuidle.html">CPU Idle Time Management</a>, Linux kernel documentation.</span></li><li>What a change between programs costs.<span><a href="https://www.cs.rochester.edu/~kshen/papers/expcs2007.pdf">Quantifying The Cost of Context Switch</a>, University of Rochester, 2007.</span></li><li>The cost of the Meltdown cure depends on how often programs call the kernel.<span><a href="https://brendangregg.com/blog/2018-02-09/kpti-kaiser-meltdown-performance.html">KPTI/KAISER Meltdown Initial Performance Regressions</a>, Brendan Gregg, 2018.</span></li><li>What Doze stops, and its maintenance windows.<span><a href="https://developer.android.com/training/monitoring-device-state/doze-standby">Optimize for Doze and App Standby</a>, Android Developers.</span></li><li>One small part, the BIOS, was rewritten for each machine.<span><a href="https://en.wikipedia.org/wiki/CP/M">CP/M</a>, Wikipedia.</span></li><li>How Unix began, pipes, and the move to C.<span><a href="https://cscie28.dce.harvard.edu/reference/history/uhist.html">The history of Unix</a>, Harvard, CSCI E-28.</span></li><li>A printed password list in the 1960s.<span><a href="https://thinkbrg.com/thinkset/ts-case-of-purloined-password">The case of the purloined password</a>, BRG ThinkSet.</span></li><li>Time-sharing at MIT was first shown in November 1961.<span><a href="https://history.computer.org/pubs/2011-06-ctss.pdf">Compatible Time-Sharing System (1961-1973)</a>, IEEE Computer Society, 2011.</span></li><li>Windows and macOS kernels are often called hybrid.<span><a href="https://en.wikipedia.org/wiki/Hybrid_kernel">Hybrid kernel</a>, Wikipedia.</span></li><li>Pages of 4 or 16 kilobytes.<span><a href="https://source.android.com/docs/core/architecture/16kb-page-size/16kb">16 KB page size</a>, Android Open Source Project.</span></li><li>Windows 10: end of support, longer support until October 12, 2027.<span><a href="https://support.microsoft.com/en-us/windows/bla-2ca8b313-1946-43d3-b55c-2b95b107f281">Windows 10 support has ended on October 14, 2025</a>, Microsoft. This can change. Next check due: September 2027.</span></li><li>Free ways to get longer support.<span><a href="https://bleepingcomputer.com/news/microsoft/microsoft-quietly-extends-free-windows-10-esu-support-to-october-2027">Microsoft extends free Windows 10 ESU support to October 2027</a>, BleepingComputer, 2026.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>

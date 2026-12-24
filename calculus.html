@@ -62,6 +62,23 @@
 <div class="panel"><svg id="nS" viewBox="0 0 340 270" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">The averages close in on one number: 4 meters a second. That number is the <a class="term" href="#words" data-g="der">derivative</a> at 2 seconds. In the picture, it's the steepness of the curve at that point.</p>
+<h3 id="series" style="margin-top:28px">Sums that never end</h3>
+<p>Walk half of the way to the wall. Then half of the rest, and again half. You never quite get there, but the sum gets as close to 1 as you like. That's a <b>limit</b>. A sum of endlessly many pieces is a <b>series</b>. Some have a limit, and some grow without end:</p>
+<pre>a = b = 0
+for n in range(1, 1000001):
+    a += 0.5 ** n
+    b += 1 / n
+    if n in (10, 1000, 1000000):
+        print(n, round(a, 3),
+              round(b, 3))</pre>
+<p>It prints <code>10 0.999 2.929</code>, <code>1000 1.0 7.485</code> and <code>1000000 1.0 14.393</code>. The first stops at 1. The second grows more and more slowly, but it passes every number at some point.</p>
+<p>One series is especially useful. Near one place, most of the curves you'll meet can be copied from simple powers. That's a <b>Taylor series</b>:</p>
+<pre>x, total, part = 0.5, 0, 0.5
+for n in range(1, 8, 2):
+    total += part
+    print(n, round(total, 6))
+    part *= -x*x / ((n+1)*(n+2))</pre>
+<p>It prints <code>1 0.5</code>, <code>3 0.479167</code>, <code>5 0.479427</code> and <code>7 0.479426</code>. That's the sine of 0.5, made only of multiplying and adding. Computers work out sines in a similar way, with specially tuned powers. Many simple pocket calculators use another method, called CORDIC.</p>
 </div></section>
 
 <section class="band pale" id="slope"><div class="in">
@@ -85,6 +102,20 @@
 <tr><td>x² + 3x</td><td>2x + 3</td><td>Add the slopes of the parts</td></tr>
 </tbody></table>
 <div class="panel" style="margin-top:20px"><h3 style="margin-top:0">Where does 2x come from?</h3><p>Do what you did with the cart. Go from x to x + h, and divide the climb by h:</p><p class="big">((x + h)² − x²) / h = 2x + h</p><p style="margin-bottom:0">Now let h shrink toward 0. What's left is 2x. Mathematicians write this as a <a class="term" href="#words" data-g="lim">limit</a>.</p></div>
+<h3 id="rules" style="margin-top:28px">The rules at a glance</h3>
+<p>Nobody works out each slope from tiny steps. A few rules are enough:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Function</th><th>Slope</th><th>In words</th></tr></thead><tbody>
+<tr><td data-label="Function">5</td><td data-label="Slope">0</td><td data-label="In words">What never changes has no slope</td></tr>
+<tr><td data-label="Function">x²</td><td data-label="Slope">2x</td><td data-label="In words">The power moves to the front and drops by one</td></tr>
+<tr><td data-label="Function">sin x</td><td data-label="Slope">cos x</td><td data-label="In words">Steepest where the wave crosses zero</td></tr>
+<tr><td data-label="Function">eˣ</td><td data-label="Slope">eˣ</td><td data-label="In words">It grows as fast as it is large</td></tr>
+<tr><td data-label="Function">ln x</td><td data-label="Slope">1 / x</td><td data-label="In words">Steeper near zero, then flatter and flatter</td></tr>
+<tr><td data-label="Function">f + g</td><td data-label="Slope">f′ + g′</td><td data-label="In words">Take them one by one</td></tr>
+<tr><td data-label="Function">f · g</td><td data-label="Slope">f′g + fg′</td><td data-label="In words">Each one changes while the other stands still</td></tr>
+<tr><td data-label="Function">f(g(x))</td><td data-label="Slope">f′(g(x)) · g′(x)</td><td data-label="In words">One gear drives the next: multiply</td></tr>
+</tbody></table>
+<p>Adding up is the way back. If you know a function whose slope is f, the area under f from a to b is simply its value at b minus its value at a. This is the <b>fundamental theorem of calculus</b>. The slope of x³ / 3 is x². So the area under x² from 0 to 3 is 27 / 3 − 0 = 9. Without this theorem, you'd have to add up endlessly many strips.</p>
+<p>The same with chance: the area under a <a href="bell-curve.html">bell curve</a> between two values says how likely it is that something falls in between.</p>
 </div></section>
 
 <section class="band" id="sum"><div class="in">
@@ -99,6 +130,15 @@
 <div class="panel"><svg id="iS" viewBox="0 0 340 270" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">The total area under the curve is the <a class="term" href="#words" data-g="int">integral</a>. Here it's 16 meters, which is 4². The distance was time², its slope is 2 × time, and adding up 2 × time gives time² back. <b>Finding slopes and adding up undo each other.</b></p>
+<h3 id="change" style="margin-top:28px">When only the change is known</h3>
+<p>"The coffee cools faster, the hotter it is." That's a sentence about <b>change</b>, not about the temperature itself. Written as a formula, it's a <b>differential equation</b>. To solve it, take small steps. This is <b>Euler's method</b>:</p>
+<pre>temp, room, step = 90, 20, 0.5
+for i in range(20):
+    temp += -0.1*(temp-room)*step
+print(round(temp, 1))</pre>
+<p>It prints <code>45.1</code>, the temperature after 10 minutes. The exact answer is 45.8. Smaller steps bring you closer. Games, weather and spreading diseases are calculated in this way, with <a href="simulation.html#step">better ways to take a step</a>.</p>
+<p><b>Areas by chance.</b> Throw a million random dots at a square and count how many fall into the shape. That gives you its area without any formula. It's called <b>Monte Carlo integration</b>. With two knobs, it's a detour. With a hundred, it's often the only way.</p>
+<p><b>Another way to write a path.</b> A circle can't be written as "y is something with x", because each x has two y. So you say where you are at time t: x = cos t, y = sin t. That's called <b>parametric</b>. Or you give the angle and the distance, as on a radar. Those are <b>polar coordinates</b>. Robot arms use both.</p>
 </div></section>
 
 <section class="band pale" id="grad"><div class="in">
@@ -120,6 +160,15 @@
 <div class="card"><h3>Newton's method</h3><p>Also look at how the slope itself changes. Near the bottom it often needs far fewer steps, but each one is much more work when there are many knobs.</p></div>
 <div class="card"><h3>Local valleys</h3><p>A real landscape can have many valleys. Walking downhill finds one near you, not always the deepest.</p></div>
 </div>
+<h3 id="hills" style="margin-top:28px">The lowest point, and rules on the way</h3>
+<p>With two knobs, there are two slopes: one if you turn only the first, one if you turn only the second. These are <b>partial derivatives</b>. Together, they form the <b>gradient</b>, an arrow that points straight uphill. So the other way is down.</p>
+<p>Down to where? In a bowl, every way leads to the same lowest point. Such a shape is called <b>convex</b>. In a mountain landscape, you may end up in a small valley, although there's a deeper one next door. That's a <b>local</b> minimum instead of the <b>global</b> one. Neural networks are landscapes, not bowls. In practice, many of the valleys turn out to be good enough.</p>
+<p>Often there's a condition. You have 20 feet of fence. Which rectangle has the largest area? Walk along the condition. As long as the area still grows in one direction, keep walking. At the best place, it no longer changes. There, the arrow of the area and the arrow of the condition point along the same line. The number between them is called the <b>Lagrange multiplier</b>. It also tells you something useful: how much more area one more foot of fence would bring.</p>
+<pre>W = [i / 10 for i in range(101)]
+best = max((w * (10 - w), w)
+           for w in W)
+print(best)</pre>
+<p>It prints <code>(25.0, 5.0)</code>: a square, 5 by 5.</p>
 </div></section>
 
 <section class="band" id="chain"><div class="in">
@@ -157,7 +206,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Linked changes multiply: the chain rule.<span><a href="https://www.ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/mit18_s096iap23_lec02.pdf">Matrix Calculus for Machine Learning, lecture 2</a>, MIT OpenCourseWare, 2023.</span></li></ul>
+<ul><li>Linked changes multiply: the chain rule.<span><a href="https://www.ocw.mit.edu/courses/18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023/mit18_s096iap23_lec02.pdf">Matrix Calculus for Machine Learning, lecture 2</a>, MIT OpenCourseWare, 2023.</span></li><li>How computers work out sine.<span><a href="https://www.homepages.ucl.ac.uk/~ucahmto/programming/2024/10/08/how-sin-and-cos-are-computed-in-c-and-python.html">How sin and cos are computed in C and Python</a>, University College London, 2024.</span></li><li>CORDIC in pocket calculators.<span><a href="https://chalkdustmagazine.com/blog/how-to-calculators-do-trigonometry/">How do calculators do trigonometry?</a>, Chalkdust.</span></li></ul>
 <div class="srckeep"><p class="src">The cart is an invented example, with friction and air left out. The demos calculate everything live on your device.</p></div></div><!--/sources-->
 </div></section>
 

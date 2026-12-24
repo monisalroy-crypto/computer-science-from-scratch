@@ -119,6 +119,29 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><svg id="gdD" viewBox="0 0 340 250" role="img"></svg></div>
 </div>
+<h3 id="soft" style="margin-top:28px">Cloth, water and smoke</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>What</th><th>How it's imitated</th></tr></thead><tbody>
+<tr><td data-label="What">Fire, sparks, rain</td><td data-label="How it&#x27;s imitated"><b>Particles:</b> thousands of dots. Each has a place, a speed and a time to live</td></tr>
+<tr><td data-label="What">Cloth, hair</td><td data-label="How it&#x27;s imitated"><b>Masses and springs:</b> dots in a net, held together by springs. Or: move freely, and then push each pair back to its proper distance. The second is steadier and common in games</td></tr>
+<tr><td data-label="What">Boxes, stones</td><td data-label="How it&#x27;s imitated"><b>Rigid bodies:</b> they move and turn, but don't bend</td></tr>
+<tr><td data-label="What">Smoke, water</td><td data-label="How it&#x27;s imitated"><b>A grid:</b> each box knows how fast and in which direction it flows</td></tr>
+<tr><td data-label="What">Waves on a lake, hills</td><td data-label="How it&#x27;s imitated"><b>A height for each place.</b> Much cheaper than real water, but a wave can't break</td></tr>
+<tr><td data-label="What">Crowds, birds</td><td data-label="How it&#x27;s imitated"><b>Rules:</b> keep your distance, go where the others go, stay close</td></tr>
+</tbody></table>
+<p>For smoke, two steps repeat. First: "What's here now was over there a moment ago", so fetch it from there. Then put right what's impossible: water can't pile up in a box, so as much must flow out as flows in.</p>
+<p>Rain on a hill is similar. Each drop runs downhill, takes some soil along, and leaves it where it's flat. After thousands of drops, the hill has valleys.</p>
+<p>How you take the small steps matters. This is a weight on a spring, which should swing forever:</p>
+<pre>def swing(order):
+    x, v = 1.0, 0.0
+    for i in range(1000):
+        if order == "old":
+            x, v = x+v*0.1, v-x*0.1
+        else:
+            v = v - x * 0.1
+            x = x + v * 0.1
+    return round(x*x + v*v, 1)
+print(swing("old"), swing("new"))</pre>
+<p>It prints <code>20959.2 1.0</code>. The energy should stay at 1. If you work out both from the old values, it explodes. If you use the new speed for the place, it stays steady. One changed line decides whether your bridge holds.</p>
 </div></section>
 
 <section class="band pale" id="chaos"><div class="in">

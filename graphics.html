@@ -130,6 +130,44 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>You can say where something is in two ways. "At 5 Main Street" is <b>absolute</b>. "Two doors to the right of the bakery" is <b>relative</b>. If the bakery moves, the second one moves along.</p>
 <p>In graphics, relative is worth a lot. A car's wheel is placed relative to the car, and the car relative to the street. Then you move only the car, and the wheels follow. The computer adds it up: if the car is at (100, 40) and the wheel is at (10, 20) inside the car, the wheel is at (110, 60) on the street.</p>
 <p>A 3D scene goes through several such systems: the object's own, the world's, the camera's, and at last the screen's. Each step is a change of viewpoint, and the math for it is in <a href="linear-algebra.html">vectors and matrices</a>.</p>
+<h3 id="curves" style="margin-top:28px">Curves from a few points</h3>
+<p>Triangles have corners. How do you describe a smooth curve, such as the letter S? With a few points that pull it. This is a <b>Bézier curve</b>: keep taking the middle.</p>
+<pre>def mid(p, q):
+    return ((p[0] + q[0]) / 2,
+            (p[1] + q[1]) / 2)
+a, b, c = (0, 0), (2, 4), (4, 0)
+ab, bc = mid(a, b), mid(b, c)
+print(ab, bc, mid(ab, bc))</pre>
+<p>It prints <code>(1.0, 2.0) (3.0, 2.0) (2.0, 2.0)</code>. The last one is the point halfway along the curve. It starts at a, ends at c, and b pulls it upward without being touched. For other places, take a third or a tenth instead of the middle.</p>
+<p>Letters, logos and car bodies are made of such pieces. To draw them, the computer cuts them into small triangles or lines. That's called <b>tessellation</b>.</p>
+<p>There's another way to describe a shape: with a question. "Which points are exactly 3 away from the middle?" is a ball. That's an <b>implicit</b> surface.</p>
+<h3 id="volumes" style="margin-top:28px">Shapes that have an inside</h3>
+<p>A net of triangles is only a skin. Sometimes the inside matters too:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way</th><th>Idea</th><th>Where</th></tr></thead><tbody>
+<tr><td data-label="Way">Voxels</td><td data-label="Idea">Little cubes, as pixels are little squares</td><td data-label="Where">Body scans, clouds, block worlds</td></tr>
+<tr><td data-label="Way">Point cloud</td><td data-label="Idea">Just many points, without a skin</td><td data-label="Where">Laser scanners</td></tr>
+<tr><td data-label="Way">Distance field</td><td data-label="Idea">A function says for each place how far it is to the surface. Below zero is inside</td><td data-label="Where">Sharp letters at any size, soft shapes</td></tr>
+<tr><td data-label="Way">Building from solids</td><td data-label="Idea">Block minus cylinder is a block with a hole</td><td data-label="Where">Machine parts</td></tr>
+</tbody></table>
+<p>In most voxel worlds, nearly everything is air. So big empty areas are stored as one single box and split up only where something is. That's an <b>octree</b>.</p>
+<p>There are ways between them, too. <b>Marching cubes</b> goes through the voxels box by box, looks at which corners are inside, and lays fitting triangles there. That turns a body scan into a surface. <b>Delaunay's method</b> connects loose points to triangles, avoiding long, thin ones.</p>
+<p>A distance field makes one thing very easy: do two things touch?</p>
+<pre>from math import hypot
+def ball(x, y, r):
+    return hypot(x, y) - r
+print(ball(3, 4, 2))
+print(ball(1, 0, 2))</pre>
+<p>It prints <code>3.0</code> and <code>-1.0</code>: the first point is 3 away, the second lies 1 inside.</p>
+<h3 id="grow" style="margin-top:28px">Shapes that grow by rules</h3>
+<p>Nobody draws every leaf of a forest. A rule does it, used again and again:</p>
+<pre>s = "A"
+for i in range(4):
+    s = "".join({"A": "AB",
+        "B": "A"}[c] for c in s)
+    print(s)</pre>
+<p>It prints <code>AB</code>, <code>ABA</code>, <code>ABAAB</code>, <code>ABAABABA</code>. If the letters mean "draw a line", "turn left" and "start a branch", plants grow out of it. That's an <b>L-system</b>, named after the biologist Aristid Lindenmayer. When a part looks like the whole, as with ferns and coastlines, it's called a <b>fractal</b>.</p>
+<p>And real things? A <b>3D scanner</b> measures distances with light. <b>Photogrammetry</b> needs only many photos from all sides. It finds the same points in several of them and works out where they must be. That's how maps in 3D are made, and copies of statues.</p>
+<p>A far-off tree doesn't need a million triangles. So it's stored in several versions, from fine to coarse, and the distance decides. That's called <b>level of detail</b>.</p>
 </div></section>
 
 <section class="band" id="persp"><div class="in">
@@ -145,6 +183,10 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><canvas id="psX" width="560" height="420" role="img" aria-label="A cube"></canvas></div>
 </div>
 <p style="margin-top:16px">Turning, stretching and moving are done with the matrices from the Linear algebra lesson. Every corner in the scene goes through the same few sums.</p>
+<h3 id="scene" style="margin-top:28px">A family tree of things</h3>
+<p>A car has four wheels. When the car drives, the wheels should come along, and also turn. So a scene is stored as a tree, the <b>scene graph</b>: the world, in it the car, on it the wheels. Each part only says where it is <b>compared with its parent</b>. Move the car, and everything below it moves too.</p>
+<p>Moving, turning, stretching and slanting are called <b>affine</b> transformations. They keep straight lines straight. With one extra number for each corner, all of them, and perspective as well, become a multiplication by a matrix with four rows. Then a whole chain of them can be combined into a single one.</p>
+<p>The simplest camera is a box with a tiny hole, the <b>pinhole camera</b>. Every ray goes through one point, and similar triangles give you the division by the distance. A real lens lets in more light. For that, only one distance is truly sharp, and straight lines may look a little curved at the edges.</p>
 </div></section>
 
 <section class="band pale" id="pipe"><div class="in">
@@ -166,6 +208,22 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <li>A cloud wants it too, at distance 900. Farther: do nothing.</li>
 </ul>
 <p>The order no longer matters. The list of distances is called the <b>depth buffer</b>, or z-buffer. If two surfaces are almost equally far away, tiny rounding errors decide, and you see them flicker.</p>
+<h3 id="skip" style="margin-top:28px">The fastest triangle is the one you don't draw</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>What's skipped</th><th>How</th></tr></thead><tbody>
+<tr><td data-label="What&#x27;s skipped">What's behind you or beside the picture</td><td data-label="How">Compare a box around each thing with what the camera sees</td></tr>
+<tr><td data-label="What&#x27;s skipped">The back of solid things</td><td data-label="How">Its triangles face away from you</td></tr>
+<tr><td data-label="What&#x27;s skipped">What's hidden by a wall</td><td data-label="How">Look into a coarse version of the depth buffer: is everything there nearer already?</td></tr>
+<tr><td data-label="What&#x27;s skipped">Whole districts</td><td data-label="How">Things are sorted into a tree of boxes. If the large box is out of view, nothing inside needs checking</td></tr>
+</tbody></table>
+<p>The second row halves the work for most things. The last one makes the biggest difference in a large world. The same tree of boxes helps with rays: if a ray misses the box, it misses everything in it.</p>
+<h3 id="texture" style="margin-top:28px">A picture stretched over triangles</h3>
+<p>Bricks aren't built out of triangles. A photo of a wall is stretched over two large ones. That's called a <b>texture</b>. Each corner notes which place in the photo belongs to it.</p>
+<p>Two things go wrong:</p>
+<ul>
+<li><b>Very close:</b> one dot of the photo fills many on the screen. So you mix neighboring dots, and it gets soft instead of blocky.</li>
+<li><b>Very far:</b> thousands of photo dots fall on one of the screen. If you take just any, it flickers when you move. So the photo is also stored at half the size, a quarter, an eighth and so on, already averaged. The fitting one is used. These are <b>mipmaps</b>, and they cost only a third more memory.</li>
+</ul>
+<p><b>Jagged edges</b> have the same cause: one look per dot is too rough. For <b>anti-aliasing</b>, look at several places inside each dot and take the average. An edge that covers half the dot then gives half the color.</p>
 </div></section>
 
 <section class="band" id="light"><div class="in">
@@ -207,6 +265,15 @@ def fast(x):
 print(fast(4.0))   # 0.4991...</pre>
 <p>The right answer is 0.5. How does it work? A computer stores a number with a point as a power of 2 and a rest. If you read those bits as a whole number, you get roughly its <b>logarithm</b>. Halving a logarithm means taking a root, and the minus sign means "one divided by". So one shift and one subtraction give a rough answer, wrong by at most about 3.5%. The last line improves it to less than 0.2%.</p>
 <p>Today's chips have an instruction for this, so nobody needs the trick any more. But it shows how useful it is to know what's really in the memory.</p>
+<h3 id="surfaces" style="margin-top:28px">Why metal, skin and paper look different</h3>
+<p>Under a microscope, each surface is a landscape of tiny mirrors. If they're all level, it shines. If they point in all directions, it's dull. This <b>microfacet</b> idea is behind most games and films today. The rule "how much light goes from this direction into that one?" has a long name: <b>BSDF</b>.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Material</th><th>What happens</th></tr></thead><tbody>
+<tr><td data-label="Material">Paper</td><td data-label="What happens">Light goes off in all directions, about equally</td></tr>
+<tr><td data-label="Material">Metal</td><td data-label="What happens">It bounces off and takes on the metal's color</td></tr>
+<tr><td data-label="Material">Glass</td><td data-label="What happens">Part of it bounces off, part goes through and is bent</td></tr>
+<tr><td data-label="Material">Skin, wax, milk</td><td data-label="What happens">It goes in, wanders around and comes out somewhere else. That's why ears glow in front of a lamp. It's called <b>subsurface scattering</b></td></tr>
+</tbody></table>
+<p><b>Shadows</b> in games are found with a trick. First, draw the scene from the lamp's point of view, and keep only the distances. Then ask for each dot in the picture: is it farther from the lamp than what the lamp saw there? If so, it's in the shade. That's a <b>shadow map</b>. A small lamp gives sharp shadows. A large one, such as a window, gives soft edges, because you can see part of it from there.</p>
 </div></section>
 
 <section class="band pale" id="ray"><div class="in">
@@ -221,6 +288,18 @@ print(fast(4.0))   # 0.4991...</pre>
 <div class="panel"><canvas id="ryC" width="320" height="220" role="img" aria-label="Three balls on a checkered floor"></canvas></div>
 </div>
 <p style="margin-top:16px">Films use this kind of method, and one frame can take hours. Many games mix the two: the pipeline for most of the picture, and a few rays for reflections and shadows. Software then smooths out the grain.</p>
+<h3 id="paths" style="margin-top:28px">All light, from everywhere</h3>
+<p>A white wall next to a red carpet looks a little pink. Light doesn't only come from lamps. It comes from everything. In 1986, James Kajiya put that into one equation, the <b>rendering equation</b>:</p>
+<p>light from a point = its own glow + everything that arrives there from all directions and is sent on</p>
+<p>But what arrives has come from other points, for which the same holds. So the equation contains itself, and there's no simple solution. You estimate it by chance:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Method</th><th>Idea</th></tr></thead><tbody>
+<tr><td data-label="Method">Path tracing</td><td data-label="Idea">Send a ray, let it bounce in a random direction, again and again. Average many of them</td></tr>
+<tr><td data-label="Method">From both ends</td><td data-label="Idea">Start some from the eye, some from the lamp, and join them. Good for light through a keyhole</td></tr>
+<tr><td data-label="Method">Photon mapping</td><td data-label="Idea">First scatter light from the lamps and note where it lands. Good for the bright patterns under a glass of water</td></tr>
+<tr><td data-label="Method">Metropolis</td><td data-label="Idea">Found a good path? Try others close to it</td></tr>
+</tbody></table>
+<p>With few rays the picture is grainy. For half the grain, you need four times as many.</p>
+<p>The same dice help with cameras. Spread the rays over the opening of the lens, and things out of focus get blurred. Spread them over the time that the shutter is open, and a fast car gets its streak.</p>
 </div></section>
 
 <section class="band" id="budget"><div class="in">
@@ -240,6 +319,15 @@ print(fast(4.0))   # 0.4991...</pre>
 <div class="card"><h3>Design and maps</h3><p>Buildings, cars and city maps are drawn, turned and tested long before anything is built.</p></div>
 </div>
 <p>Drawing the same scene once for each eye, 90 times a second, is the subject of <a href="virtual-reality.html">Virtual and augmented reality</a>.</p>
+<h3 id="styles" style="margin-top:28px">It doesn't have to look real</h3>
+<p><b>Drawn on purpose.</b> Cartoons, instruction manuals and maps leave things out so that you see what matters. Only three shades, a dark line around the edge. Experts call it <b>non-photorealistic</b> rendering.</p>
+<p><b>Pictures out of pictures.</b> If you have many photos of a place, you can work out views that nobody photographed, without building the place from triangles. Newer methods learn it from the photos.</p>
+<p><b>Made for the eye.</b> A game can take shortcuts wherever you don't notice:</p>
+<ul>
+<li>After a tunnel, your eyes need a moment. Games imitate that and adjust the brightness slowly.</li>
+<li>Grain bothers you more in calm, dark areas than in a busy pattern. So that's where the extra rays go.</li>
+<li>From about 50 to 90 flashes a second, most people see steady light. But flashing faster than three times a second can trigger seizures in some people. So stay at three or below.</li>
+</ul>
 </div></section>
 
 
@@ -250,7 +338,7 @@ print(fast(4.0))   # 0.4991...</pre>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>The main steps of the graphics pipeline, in order.<span><a href="https://wikis.khronos.org/opengl/Rendering_Pipeline">Rendering Pipeline Overview</a>, Khronos Group.</span></li><li>Cones, rods, and how common red-green color blindness is.<span><a href="https://openstax.org/books/introduction-behavioral-neuroscience/pages/6-2-the-retina">Introduction to Behavioral Neuroscience, 6.2 The Retina</a>, OpenStax.</span></li><li>Some bright screen colors can&#x27;t be printed.<span><a href="https://helpx.adobe.com/creative-cloud/apps/colors/understand-color-modes.html">About color modes</a>, Adobe.</span></li><li>Light at the corners, mixed in between.<span><a href="https://en.wikipedia.org/wiki/Gouraud_shading">Gouraud shading</a>, Wikipedia.</span></li><li>How the strange number works.<span><a href="https://en.algorithmica.org/hpc/arithmetic/rsqrt/">Fast Inverse Square Root</a>, Algorithmica.</span></li><li>From how many pictures per second we see movement.<span><a href="https://en.wikipedia.org/wiki/Frame_rate">Frame rate</a>, Wikipedia.</span></li></ul>
+<ul><li>The main steps of the graphics pipeline, in order.<span><a href="https://wikis.khronos.org/opengl/Rendering_Pipeline">Rendering Pipeline Overview</a>, Khronos Group.</span></li><li>Cones, rods, and how common red-green color blindness is.<span><a href="https://openstax.org/books/introduction-behavioral-neuroscience/pages/6-2-the-retina">Introduction to Behavioral Neuroscience, 6.2 The Retina</a>, OpenStax.</span></li><li>Some bright screen colors can&#x27;t be printed.<span><a href="https://helpx.adobe.com/creative-cloud/apps/colors/understand-color-modes.html">About color modes</a>, Adobe.</span></li><li>Light at the corners, mixed in between.<span><a href="https://en.wikipedia.org/wiki/Gouraud_shading">Gouraud shading</a>, Wikipedia.</span></li><li>How the strange number works.<span><a href="https://en.algorithmica.org/hpc/arithmetic/rsqrt/">Fast Inverse Square Root</a>, Algorithmica.</span></li><li>From how many pictures per second we see movement.<span><a href="https://en.wikipedia.org/wiki/Frame_rate">Frame rate</a>, Wikipedia.</span></li><li>No more than three flashes a second.<span><a href="https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html">Understanding Three Flashes or Below Threshold</a>, W3C.</span></li><li>When flicker looks steady.<span><a href="https://en.wikipedia.org/wiki/Flicker_fusion_threshold">Flicker fusion threshold</a>, Wikipedia.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://wikis.khronos.org/opengl/Rendering_Pipeline">Khronos, rendering pipeline overview</a>. The pictures are drawn by simple programs on this page. Real game engines follow the same ideas with far more detail.</p></div></div><!--/sources-->
 </div></section>
 

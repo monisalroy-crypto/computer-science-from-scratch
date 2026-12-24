@@ -198,6 +198,40 @@ label.sel{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--soft)}
 <p class="msg" id="cpMsg" aria-live="polite"></p>
 <div class="row"><button id="cpNext" class="primary">Next question</button></div>
 </div>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="moreviews" style="margin-top:28px">Maps, wind and data with many columns</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Data</th><th>How to show it</th></tr></thead><tbody>
+<tr><td data-label="Data">Values on a map</td><td data-label="How to show it">Color the areas. But color a <b>share</b>, not a count. Otherwise you only see where many people live</td></tr>
+<tr><td data-label="Data">One value at every place, such as height or temperature</td><td data-label="How to show it">Colors, or lines of equal value as on a hiking map</td></tr>
+<tr><td data-label="Data">Wind, currents</td><td data-label="How to show it">Small arrows, or lines that follow the flow</td></tr>
+<tr><td data-label="Data">The inside of a body</td><td data-label="How to show it">Make some layers see-through, or show slices</td></tr>
+<tr><td data-label="Data">Long texts</td><td data-label="How to show it">Bars for the most common words. Word clouds look nice, but can hardly be compared</td></tr>
+<tr><td data-label="Data">Links between people or things</td><td data-label="How to show it">Dots and lines. With thousands, it turns into a hairball. Then group first</td></tr>
+<tr><td data-label="Data">Many columns</td><td data-label="How to show it"><b>Many small charts</b> side by side with the same scale. Or <b>parallel coordinates:</b> one upright line per column, and each row is a zigzag across all of them</td></tr>
+</tbody></table>
+<p>With very many columns, you first make fewer out of them: take averages, form groups, or <a href="eigenvectors.html">find the directions</a> in which the data differs most.</p>
+<p>Pictures of measured things, such as weather or bodies, are called <b>scientific</b> visualization. Pictures of things without a place in space, such as sales, are called <b>information</b> visualization.</p>
+</div>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="grammar" style="margin-top:28px">How a chart is built</h3>
+<p>Every chart answers the same questions. That's the idea behind the <b>grammar of graphics</b>, which many tools follow:</p>
+<ul>
+<li><b>Data:</b> which rows and columns, and in what shape?</li>
+<li><b>Assign:</b> what goes to the right, what goes up, what becomes color or size?</li>
+<li><b>Scale:</b> how much is one centimeter? Does it start at zero?</li>
+<li><b>Mark:</b> dots, bars or lines?</li>
+<li><b>View:</b> may people zoom, filter or tap?</li>
+</ul>
+<p>Not every sign is equally easy to read. People judge <b>position</b> best, then length, then angle and area, and shades of color worst. So put what matters most into the position.</p>
+<p>For order, use one color from light to dark. For kinds, use different colors, and no more than about seven. Add a sign or a word, because some people can't tell red from green. And a chart needs a sentence in words, for those who can't see it.</p>
+<p>Files you'll meet:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Format</th><th>What for</th></tr></thead><tbody>
+<tr><td data-label="Format">CSV, JSON</td><td data-label="What for">Tables and nested data as text</td></tr>
+<tr><td data-label="Format">GeoJSON, Shapefile</td><td data-label="What for">Places, roads and borders</td></tr>
+<tr><td data-label="Format">GeoTIFF</td><td data-label="What for">Pictures that know where on Earth they are</td></tr>
+<tr><td data-label="Format">HDF5, NetCDF</td><td data-label="What for">Huge grids of measurements, such as climate data</td></tr>
+</tbody></table>
+</div>
 </div></section>
 
 <section class="band" id="corr"><div class="in">
@@ -282,6 +316,21 @@ print(cafe["temp"].corr(cafe["iced"]))           <span class="c"># correlation r
 <div class="card"><h3>Data engineer</h3><p>Builds the pipelines that collect, clean and store data so analysts can use it.</p></div>
 </div>
 <div class="note" style="margin-top:16px"><b>Data is about people.</b> Customer data must be kept secure (see the Security lesson), used only for what people agreed to, and analyzed fairly. The Society lesson looks at privacy and bias in depth.</div>
+<div style="grid-column:1/-1;min-width:0">
+<h3 id="notebooks" style="margin-top:28px">Notebooks, and a loop between you and the computer</h3>
+<p>In a <b>notebook</b> (Jupyter, Google Colab), text, code and charts are on one page. You run a small piece, look, and change something. That's ideal for trying things out and for showing others how you got there.</p>
+<p>One trap: the pieces remember what ran before, in whatever order you clicked. So a notebook can show results that nobody can get again. Before you pass it on, choose "restart and run all".</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Tool</th><th>Good for</th></tr></thead><tbody>
+<tr><td data-label="Tool">R</td><td data-label="Good for">Statistics, very widespread in science</td></tr>
+<tr><td data-label="Tool">SPSS</td><td data-label="Good for">Statistics with menus instead of code</td></tr>
+<tr><td data-label="Tool">Observable</td><td data-label="Good for">Charts in the browser that react at once</td></tr>
+<tr><td data-label="Tool">BigQuery</td><td data-label="Good for">SQL over huge tables in the cloud. You often pay by how much is read</td></tr>
+<tr><td data-label="Tool">Spark</td><td data-label="Good for">Spreads the work over many computers</td></tr>
+</tbody></table>
+<p>This works because the answer comes <b>quickly</b>. Up to about a tenth of a second feels instant. After about a second, you notice the wait. After about ten, your thoughts wander. So good tools first show a rough answer from a sample, and then the exact one.</p>
+<p>You can use other computers from a notebook as well. For <a href="quantum.html">quantum computers</a>, companies such as IBM offer a library. You describe the circuit in Python and test it in a simulator. Then it goes into a line, runs a few thousand times, and you get back counts.</p>
+<p>For sound and radio, the same thing: load a recording, take it apart into its <a href="signals.html#spec">frequencies</a>, change one, and listen.</p>
+</div>
 </div></section>
 
 <section class="band" id="pipe"><div class="in">
@@ -322,7 +371,7 @@ print(cafe["temp"].corr(cafe["iced"]))           <span class="c"># correlation r
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>A data warehouse holds data from many systems for big questions.<span><a href="https://cloud.google.com/learn/what-is-a-data-warehouse">What is a Data Warehouse?</a>, Google Cloud.</span></li></ul>
+<ul><li>A data warehouse holds data from many systems for big questions.<span><a href="https://cloud.google.com/learn/what-is-a-data-warehouse">What is a Data Warehouse?</a>, Google Cloud.</span></li><li>Position is read best, color worst.<span><a href="https://courses.cs.washington.edu/courses/cse442/26wi/lectures/CSE442-Perception.pdf">Perception (lecture)</a>, University of Washington.</span></li><li>A tenth of a second, one second, ten seconds.<span><a href="https://www.nngroup.com/articles/powers-of-10-time-scales-in-ux/">Powers of 10: Time Scales in User Experience</a>, Nielsen Norman Group.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>

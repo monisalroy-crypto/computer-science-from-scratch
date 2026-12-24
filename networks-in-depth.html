@@ -104,6 +104,15 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><svg id="swD" viewBox="0 0 340 200" role="img"></svg><p id="swT" style="margin-bottom:0"></p></div>
 </div>
 <p style="margin-top:16px">One question is left. You know the IP address of the printer, but a switch needs its MAC address. So your computer asks everyone on the street: "Who has 192.168.10.5?" The printer answers. That's <a class="term" href="#words" data-g="arp">ARP</a>.</p>
+<h3 id="loops" style="margin-top:28px">Rings, separate networks, and big halls</h3>
+<p><b>Rings.</b> If you connect three switches in a ring, one broken cable does no harm. But a message to everybody then runs in circles forever and multiplies. So the switches agree on a tree without circles and block the extra links. That's the <b>spanning tree</b>. If a cable breaks, a blocked link is opened.</p>
+<p><b>Separate networks in one box.</b> Guests and accounting use the same switch, but shouldn't see each other. A <b>VLAN</b> gives each frame a number, and the switch only passes it on within the same number.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Place</th><th>How it's wired</th></tr></thead><tbody>
+<tr><td data-label="Place">A home</td><td data-label="How it&#x27;s wired">One box for everything</td></tr>
+<tr><td data-label="Place">A campus or office</td><td data-label="How it&#x27;s wired">Switches on each floor, larger ones in each building, and two strong ones in the middle</td></tr>
+<tr><td data-label="Place">A data center</td><td data-label="How it&#x27;s wired">Every rack is connected to several large switches. Between any two racks there are many equal paths, because the servers mostly talk among themselves</td></tr>
+</tbody></table>
+<p><b>The network as a program.</b> Normally, each switch decides for itself. With <b>software-defined networking</b> (SDN), a central program has the whole map and gives the switches their rules. So a cloud can set up a private network for each customer in seconds, on the same cables.</p>
 </div></section>
 
 <section class="band pale" id="nat"><div class="in">
@@ -118,6 +127,18 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><p style="margin-top:0"><b>The router's notebook</b><br>Public address: 203.0.113.8</p><table class="nt"><thead><tr><th>Inside</th><th>Outside port</th></tr></thead><tbody id="ntT"></tbody></table></div>
 </div>
 <p style="margin-top:16px">Three groups of addresses are kept for private use: those that start with <b>10</b>, from <b>172.16</b> to <b>172.31</b>, and those that start with <b>192.168</b>. Millions of homes use the same ones, and it doesn't matter. IPv6 has enough addresses for each device to have its own, but you still want a firewall.</p>
+<h3 id="middle" style="margin-top:28px">Helpers in the middle</h3>
+<p>At first, the network was meant to be simple: pass on packets, nothing more. Today, many boxes sit in between and do more. They're called <b>middleboxes</b>:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Box</th><th>What it does</th></tr></thead><tbody>
+<tr><td data-label="Box">NAT</td><td data-label="What it does">Shares one address among many devices</td></tr>
+<tr><td data-label="Box">Firewall</td><td data-label="What it does">Lets only certain things through</td></tr>
+<tr><td data-label="Box">Deep inspection</td><td data-label="What it does">Looks into the packets, not only at the address. With encryption, it sees little</td></tr>
+<tr><td data-label="Box">Load balancer</td><td data-label="What it does">Spreads visitors over several servers</td></tr>
+<tr><td data-label="Box">CDN</td><td data-label="What it does">Keeps copies close to you</td></tr>
+</tbody></table>
+<p>They're useful. But they also make it hard to introduce something new, because a box that doesn't know it throws it away. That's one reason why the newer QUIC is wrapped in UDP.</p>
+<p>Networks get easier to run, too. You say <b>what</b> you want ("guests never reach accounting"), and software works out the rules for each box. That's called <b>intent-based</b> networking.</p>
+<p>And one look ahead: a <b>quantum network</b> would share <a href="quantum.html">entangled</a> particles between places. That can transfer the state of a particle, which is called teleportation. An ordinary message is needed for it as well, so nothing goes faster than light. It's good for keys that show when somebody has listened. Networks that share entangled particles are still small tests. Networks that only hand out keys are much larger: China has one of more than 6,000 miles. But most of its stations have to be trusted, because they can read the keys.</p>
 </div></section>
 
 <section class="band" id="tcp"><div class="in">
@@ -142,6 +163,28 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </tbody></table>
 <p>So the last few percent are what hurts. That's why engineers leave room, and why your video call stutters although the connection is "only" 95 percent full.</p>
 <p>Three answers help. The senders slow down when packets get lost (<b>congestion control</b> in TCP). Urgent packets, such as a call, may go to the front of the line (<b>quality of service</b>). And lines are kept short on purpose, because a very long line only turns loss into delay. Contracts with a provider often promise numbers for exactly this: the most delay, and the most loss.</p>
+<h3 id="window" style="margin-top:28px">Don't wait for every single answer</h3>
+<p>The network may lose a packet, deliver it twice, or mix up the order. <b>UDP</b> leaves it like that: it sends and forgets. For a phone call that's right, because a word that arrives late is useless. <b>TCP</b> repairs it with three simple tools: <b>numbers</b> on everything, an <b>answer</b> for what arrived, and a <b>timer</b>. No answer in time? Send again. A number that's there already? Throw it away.</p>
+<p>The simplest way is <b>stop and wait</b>: send one, wait for the answer, send the next. That's safe and terribly slow. Say an answer takes 100 milliseconds:</p>
+<pre>packet = 1500 * 8     # bits
+trip = 0.1            # seconds
+for window in (1, 10, 800):
+    bps = window * packet / trip
+    print(window, bps / 1e6)</pre>
+<p>It prints <code>1 0.12</code>, <code>10 1.2</code> and <code>800 96.0</code>. The second number is in millions of bits per second. The cable is the same each time. You only allow more packets to be on their way at once. This number is the <b>window</b>.</p>
+<p>And if one of ten gets lost? With <b>go back N</b>, you send everything again from there on. With <b>selective repeat</b>, only the missing one. That needs more memory on the other side, but wastes less.</p>
+<p>The receiver also says how much room it still has. A slow printer then isn't flooded. That's <b>flow control</b>. It protects the receiver. Congestion control protects the network in between.</p>
+<h3 id="flavors" style="margin-top:28px">How fast is too fast?</h3>
+<p>Nobody tells TCP how much the network can carry. It has to feel its way. Over the years, there were several recipes:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Name</th><th>How it feels its way</th></tr></thead><tbody>
+<tr><td data-label="Name">Tahoe, 1988</td><td data-label="How it feels its way">Speeds up until a packet is lost, then starts again from the very bottom</td></tr>
+<tr><td data-label="Name">Reno, 1990</td><td data-label="How it feels its way">After a small loss, it only goes down to half</td></tr>
+<tr><td data-label="Name">Vegas, 1994</td><td data-label="How it feels its way">Watches the time instead. If answers take longer, lines are forming somewhere, so it slows down before anything is lost</td></tr>
+<tr><td data-label="Name">Cubic, 2000s</td><td data-label="How it feels its way">Climbs back quickly to where the last loss was, is careful there, and then tries for more. The standard in Linux, Windows and Apple systems</td></tr>
+<tr><td data-label="Name">BBR, 2016</td><td data-label="How it feels its way">Measures how much gets through and how long the empty road takes, and aims for exactly that</td></tr>
+</tbody></table>
+<p>A lost packet is only a hint, and it comes late. A router can also say it openly: it sets a mark in the packet, "it's getting tight here", and the receiver passes that on. That's called <b>ECN</b>.</p>
+<p>On Wi-Fi, packets also get lost because of a wall. An old recipe takes that for a traffic jam and slows down for nothing.</p>
 </div></section>
 
 <section class="band pale" id="route"><div class="in">
@@ -213,7 +256,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Three address ranges are set aside for private networks.<span><a href="https://www.rfc-editor.org/rfc/rfc1918">RFC 1918: Address Allocation for Private Internets</a>, IETF.</span></li><li>IPv6 was first published in 1995.<span><a href="https://www.rfc-editor.org/info/rfc1883/">RFC 1883</a>, RFC Editor.</span></li><li>The YouTube outage of 2008, minute by minute.<span><a href="https://www.ripe.net/about-us/news/youtube-hijacking-a-ripe-ncc-ris-case-study/">YouTube Hijacking: A RIPE NCC RIS case study</a>, RIPE NCC.</span></li><li>Signed address statements are spreading.<span><a href="https://blog.apnic.net/2026/02/20/rpkis-2025-year-in-review/">RPKI&#x27;s 2025 year in review</a>, APNIC.</span></li><li>Number, length and thickness of undersea cables, and faults.<span><a href="https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions">Submarine Cable FAQs</a>, TeleGeography. This can change. Next check due: December 2027.</span></li></ul>
+<ul><li>Three address ranges are set aside for private networks.<span><a href="https://www.rfc-editor.org/rfc/rfc1918">RFC 1918: Address Allocation for Private Internets</a>, IETF.</span></li><li>IPv6 was first published in 1995.<span><a href="https://www.rfc-editor.org/info/rfc1883/">RFC 1883</a>, RFC Editor.</span></li><li>The YouTube outage of 2008, minute by minute.<span><a href="https://www.ripe.net/about-us/news/youtube-hijacking-a-ripe-ncc-ris-case-study/">YouTube Hijacking: A RIPE NCC RIS case study</a>, RIPE NCC.</span></li><li>Signed address statements are spreading.<span><a href="https://blog.apnic.net/2026/02/20/rpkis-2025-year-in-review/">RPKI&#x27;s 2025 year in review</a>, APNIC.</span></li><li>Number, length and thickness of undersea cables, and faults.<span><a href="https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions">Submarine Cable FAQs</a>, TeleGeography. This can change. Next check due: December 2027.</span></li><li>CUBIC is the standard in Linux, Windows and Apple systems.<span><a href="https://www.rfc-editor.org/rfc/rfc9438.html">RFC 9438</a>, IETF, 2023.</span></li><li>China&#x27;s network for quantum keys.<span><a href="https://www.win-labor.dfn.de/en/2025/11/17/qkd-network-in-china-extends-over-10000-km/">QKD network in China extends over 10000 km</a>, DFN, 2025.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://www.rfc-editor.org/rfc/rfc1918">RFC 1918, private addresses</a>. The public addresses on this page come from ranges that are kept for examples. The switch, router and connection are simplified.</p></div></div><!--/sources-->
 </div></section>
 

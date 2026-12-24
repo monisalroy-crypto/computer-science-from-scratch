@@ -63,6 +63,24 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><svg id="wvD" viewBox="0 0 340 190" role="img"></svg></div>
 </div>
+<h3 id="frames" style="margin-top:28px">Where does a message begin?</h3>
+<p>On the cable or in the air, there are only changes: voltage, light, waves. To carry bits, you change a wave in its <b>strength</b>, its <b>frequency</b> or its <b>timing</b>. That's <b>modulation</b>. If you can tell four states apart, each one carries two bits. With 1,024 states, it's ten bits, but then the smallest disturbance makes you misread.</p>
+<p>A long row of zeros is a problem: nothing changes. Were that 99 zeros or 100? So the data is recoded to make sure that something changes often enough, and the receiver can keep in step.</p>
+<p>And where does a message begin? The bits are packed into <b>frames</b>: a start sign, the addresses, the content, and a check number at the end. If the check number (often a <b>CRC</b>) doesn't fit, the frame is thrown away.</p>
+<p>But what if the start sign happens to occur in the content? Then the sender changes it slightly, and the receiver changes it back:</p>
+<pre>def stuff(bits):
+    out, ones = "", 0
+    for b in bits:
+        out += b
+        ones += 1
+        if b == "0":
+            ones = 0
+        if ones == 5:
+            out += "0"
+            ones = 0
+    return out
+print(stuff("01111110"))</pre>
+<p>It prints <code>011111010</code>. The start sign is <code>01111110</code>, with six ones in a row. After five ones, a zero is slipped in. So six in a row never appear in the content.</p>
 </div></section>
 
 <section class="band pale" id="wifi"><div class="in">
@@ -82,6 +100,16 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="card"><h3>6 GHz</h3><p>The newest, with plenty of fresh room. How much depends on the country. Best in the same room as the router.</p></div>
 </div>
 <p style="margin-top:16px">On one channel, usually only one device can speak at a time. Newer routers (Wi-Fi 6 and later) can serve a few at once, but they still divide up the same room. So ten phones share the speed on the box. A cable to the television helps everybody else.</p>
+<h3 id="turnsair" style="margin-top:28px">Who may speak now?</h3>
+<p>If two devices send on the same channel at once, both become garbage. There are two families of rules:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Rule</th><th>How it works</th><th>Where</th></tr></thead><tbody>
+<tr><td data-label="Rule"><b>By plan</b></td><td data-label="How it works">Somebody hands out times or frequencies</td><td data-label="Where">Mobile networks</td></tr>
+<tr><td data-label="Rule"><b>By chance</b></td><td data-label="How it works">Listen first. If it's quiet, send. If it goes wrong, wait a random time</td><td data-label="Where">Wi-Fi, old Ethernet</td></tr>
+</tbody></table>
+<p>Chance sounds silly, but it's needed. If both waited exactly one second, they'd bump into each other again. After each failure, the time to choose from is doubled.</p>
+<p>On a cable, a device notices the crash while it's sending. In the air, it can't, because its own signal drowns out everything else. So Wi-Fi (its standard is called <b>802.11</b>) avoids crashes beforehand. It waits a random moment even when it's quiet, and the receiver confirms what arrived.</p>
+<p>There's one more trap: your phone hears the router, and so does the TV in the far room. But the two can't hear each other. Both think that it's quiet. This is the <b>hidden station</b>. As a remedy, a device can ask first: "May I?" The router answers "Yes, you", and everybody hears that.</p>
+<p>In today's cable networks, each device has its own line to the <a href="networks-in-depth.html#switch">switch</a>, in both directions. So nothing can crash there any more.</p>
 </div></section>
 
 <section class="band" id="cell"><div class="in">
@@ -95,6 +123,18 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><svg id="clD" viewBox="0 0 340 200" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">Low frequencies carry far and get into buildings. High ones carry much more data but need a tower every few hundred meters. 5G uses both. That's why "5G" in a village and "5G" in a stadium feel so different.</p>
+<h3 id="handover" style="margin-top:28px">A call at 70 miles an hour</h3>
+<p>On the highway, you pass a tower every few minutes, and the call goes on. Your phone keeps measuring how well it hears the towers around it, and reports that. When another one becomes clearly better, the network prepares it and tells the phone: switch now. That's a <b>handover</b>. It takes a fraction of a second.</p>
+<p>"Clearly better" matters. With "a little better", the phone would jump back and forth between two towers all the time.</p>
+<p>And how does a call find you? The network remembers roughly where you are. For a call, all the towers in that area ask for your phone. To the internet, you keep the same address while you move, because your data always goes through a fixed point in the network.</p>
+<p>Small devices have other needs:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Technology</th><th>How far</th><th>What for</th></tr></thead><tbody>
+<tr><td data-label="Technology">Bluetooth Low Energy</td><td data-label="How far">A room</td><td data-label="What for">Watches, scales, headphones</td></tr>
+<tr><td data-label="Technology">Zigbee, Thread</td><td data-label="How far">A house, passed on from lamp to lamp</td><td data-label="What for">Smart home</td></tr>
+<tr><td data-label="Technology">LoRaWAN</td><td data-label="How far">Miles, but only a few bytes</td><td data-label="What for">Water meters, fields</td></tr>
+<tr><td data-label="Technology">NB-IoT</td><td data-label="How far">As far as the mobile network</td><td data-label="What for">Meters in basements</td></tr>
+</tbody></table>
+<p>They all save energy the same way: sleep nearly all the time, wake up, say a few bytes, sleep.</p>
 </div></section>
 
 <section class="band pale" id="fiber"><div class="in">
@@ -129,6 +169,16 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><svg id="stD" viewBox="0 0 340 230" role="img"></svg></div>
 </div>
 <p style="margin-top:16px"><b>GPS is different.</b> Your phone sends nothing. It only listens to several satellites that keep calling out the time. From the tiny differences, it works out where you are. So GPS itself doesn't tell anyone your position. The apps do.</p>
+<h3 id="relay" style="margin-top:28px">Networks without towers</h3>
+<p>After an earthquake, the towers are down. Can phones pass on messages from one to the next? They can. In an <b>ad hoc network</b>, each device is also a small router. The hard part is that everyone moves, so the paths change all the time. Some look for a path only when they need one. Others keep a map all the time.</p>
+<p>Sometimes there's no path at all right now. Then you <b>store, carry and forward</b>: a bus takes the messages of a village along and hands them over in town. This is called a <b>delay-tolerant</b> network. Space probes use it too, because a planet may be in the way for an hour.</p>
+<p>Other ways through the air:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way</th><th>Good</th><th>Bad</th></tr></thead><tbody>
+<tr><td data-label="Way">Satellites close to the Earth</td><td data-label="Good">Internet nearly everywhere, with a short delay</td><td data-label="Bad">They move, so you need hundreds or thousands</td></tr>
+<tr><td data-label="Way">Satellites far out</td><td data-label="Good">One stands still above you and covers a third of the Earth</td><td data-label="Bad">About half a second for question and answer</td></tr>
+<tr><td data-label="Way">Millimeter waves</td><td data-label="Good">Huge amounts of data</td><td data-label="Bad">A hand or a wall stops them</td></tr>
+<tr><td data-label="Way">Visible light</td><td data-label="Good">A lamp that flickers too fast to see. It doesn't get through walls, so nobody listens from next door</td><td data-label="Bad">It needs a clear view</td></tr>
+</tbody></table>
 </div></section>
 
 <section class="band pale" id="choose"><div class="in">

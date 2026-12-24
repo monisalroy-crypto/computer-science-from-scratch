@@ -104,6 +104,23 @@ gain:                           $2,000, as much again as it costs</pre>
 <div class="panel"><svg id="riD" viewBox="0 0 340 260" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">For each risk, there are four answers. <b>Reduce</b> it, for example with two-step login. <b>Remove</b> it, by not keeping the data at all. <b>Pass it on</b>, for example with insurance. Or <b>accept</b> it, on purpose and in writing. "We hadn't thought of it" isn't one of the four.</p>
+<h3 id="policy" style="margin-top:28px">Security for a whole organization</h3>
+<p>Someone has to decide what matters, and that's the management, not only the technicians. This is <b>security governance</b>. It starts with a list: what do we have, and what would hurt most?</p>
+<p>Then the risks. One simple way is to put it into numbers: how much does it cost once, and how often does it happen in a year?</p>
+<pre>risks = {"laptop lost": (2000, 3),
+  "website down": (30000, 0.5),
+  "data stolen": (900000, 0.02)}
+for name, (cost, per) in (
+        risks.items()):
+    print(name, round(cost * per))</pre>
+<p>It prints <code>laptop lost 6000</code>, <code>website down 15000</code> and <code>data stolen 18000</code>. The rarest one is the most expensive on average. If a protection costs $5,000 a year and halves it, it pays off. The numbers are guesses, so use them to compare, not as the truth.</p>
+<p>For each risk, there are four answers: <b>reduce</b> it, <b>pass it on</b> (insurance), <b>avoid</b> it (don't do it at all), or <b>accept</b> it, knowingly and in writing.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Rule</th><th>What it says</th><th>Example</th></tr></thead><tbody>
+<tr><td data-label="Rule">For everyone</td><td data-label="What it says">The big picture</td><td data-label="Example">"Everybody protects customers' data"</td></tr>
+<tr><td data-label="Rule">For one topic</td><td data-label="What it says">How we handle one thing</td><td data-label="Example">"This is how we use AI tools"</td></tr>
+<tr><td data-label="Rule">For one system</td><td data-label="What it says">Exact settings</td><td data-label="Example">"The payroll server: only these five people"</td></tr>
+</tbody></table>
+<p>And for <b>data</b>, from the first day to the last: collect only what you need, say how long you keep it, make backups, know what's in which cloud, and really delete it at the end, from the backups as well. If something gets out, many countries give you only a short time to report it. In the EU, the data protection office must usually be told within 72 hours after you notice.</p>
 </div></section>
 
 <section class="band" id="soc"><div class="in">
@@ -124,6 +141,22 @@ gain:                           $2,000, as much again as it costs</pre>
 <p>Someone had used the computer for a few seconds without paying. Stoll didn't lock them out. He watched. He had every key they pressed printed on paper, for months. The stranger was using the center as a stepping stone to military computers. To keep them on the line long enough to be traced, he made up a project full of dull, important-looking files. The trail led to a man in West Germany who was selling what he found.</p>
 <p>Such a trap is now called a <b>honeypot</b>. It's a computer or a file that nobody has any reason to touch. So whoever touches it is worth a look, and there are hardly any false alarms.</p>
 <p>The rest of the lesson is even simpler. Small things that don't add up are worth a question.</p>
+<h3 id="intruder" style="margin-top:28px">How do you spot an intruder on the network?</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Attack</th><th>What happens</th><th>What helps</th></tr></thead><tbody>
+<tr><td data-label="Attack">Sniffing</td><td data-label="What happens">Somebody reads along</td><td data-label="What helps">Encryption</td></tr>
+<tr><td data-label="Attack">Spoofing</td><td data-label="What happens">Somebody uses a false sender address</td><td data-label="What helps">Providers throw away packets whose sender can't be right</td></tr>
+<tr><td data-label="Attack">In the middle</td><td data-label="What happens">Somebody sits between you and the bank</td><td data-label="What helps">Certificates</td></tr>
+<tr><td data-label="Attack">Redirecting</td><td data-label="What happens">A false route or a false name leads to the wrong place</td><td data-label="What helps">Signed routes (RPKI) and signed names (DNSSEC)</td></tr>
+<tr><td data-label="Attack">Flooding</td><td data-label="What happens">Too many requests</td><td data-label="What helps">Spread it over many servers, filter close to the source</td></tr>
+<tr><td data-label="Attack">Watching the traffic</td><td data-label="What happens">The content is secret, but who talks to whom, when and how much isn't</td><td data-label="What helps"><a href="vpn-and-proxies.html#onion">Tor</a>, or extra padding</td></tr>
+</tbody></table>
+<p>A program that watches the traffic is an <b>intrusion detection system</b>. It has two ways to look:</p>
+<ul>
+<li><b>Known signs:</b> it compares with a list of known attacks. Few false alarms, but blind to anything new.</li>
+<li><b>Unusual behavior:</b> it knows what a normal day looks like. The printer suddenly sends 2 GB abroad at three in the morning? Alarm. It finds new things too, but cries wolf more often.</li>
+</ul>
+<p>If it may also block, it's called <b>intrusion prevention</b>. Then a false alarm costs real customers.</p>
+<p>A <b>honeypot</b> is a computer that nobody needs. It only looks interesting. So anyone who touches it is suspicious. And servers that must be reachable from outside stand in a zone of their own, the <b>DMZ</b>. If one falls, the thief still isn't in the house.</p>
 </div></section>
 
 <section class="band pale" id="noise"><div class="in">
@@ -177,6 +210,24 @@ gain:                           $2,000, as much again as it costs</pre>
 <li>Who tells the customers, and when?</li>
 </ul>
 <p>Afterwards, talk about what happened without looking for someone to blame. The question isn't "who clicked?" It's "why was one click enough?"</p>
+<h3 id="evidence" style="margin-top:28px">Evidence that holds up</h3>
+<p>After a break-in, somebody asks: what happened, and can you prove it? That's <b>digital forensics</b>. The basic rules:</p>
+<ul>
+<li><b>First what disappears.</b> Memory is gone once you switch it off. Then come running connections, and the disk last.</li>
+<li><b>Never work on the original.</b> Make an exact copy, with a device that blocks writing. Work out a <a href="cryptography.html">fingerprint</a> of both. If they're equal, nobody can say that you've changed something.</li>
+<li><b>Write down who had it, and when.</b> Without a gap. This is the <b>chain of custody</b>.</li>
+<li><b>Look for the opposite, too.</b> What would speak against your idea?</li>
+</ul>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Where</th><th>What can be found</th></tr></thead><tbody>
+<tr><td data-label="Where">Operating system</td><td data-label="What can be found">Who logged in, which programs ran</td></tr>
+<tr><td data-label="Where">Files</td><td data-label="What can be found">Deleted ones whose place hasn't been reused, and times</td></tr>
+<tr><td data-label="Where">Browser and apps</td><td data-label="What can be found">Pages visited, messages, searches</td></tr>
+<tr><td data-label="Where">Network</td><td data-label="What can be found">Who talked to whom, and how much</td></tr>
+<tr><td data-label="Where">Phone</td><td data-label="What can be found">Places, photos, and often copies in the cloud. Strong locks can stop you</td></tr>
+<tr><td data-label="Where">Database</td><td data-label="What can be found">Who changed which row, if it keeps such a list</td></tr>
+</tbody></table>
+<p>Attackers know this. They delete logs, change times, or encrypt. So send logs at once to another computer where nobody can delete them. It pays to <b>plan for this</b> before anything happens: which logs, how long, and are all clocks right?</p>
+<p>What a court accepts differs from country to country. In many places, you need permission to search, and evidence that was gained illegally may be worthless or not. An <b>expert witness</b> explains to the court what was found and how sure it is. Plainly, and without taking a side. This is an overview, not legal advice. In a real case, get help before you touch anything.</p>
 </div></section>
 
 <section class="band" id="supply"><div class="in">
@@ -198,7 +249,7 @@ gain:                           $2,000, as much again as it costs</pre>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>An engineer found a secret way in hidden in xz in 2024.<span><a href="https://www.openwall.com/lists/oss-security/2024/03/29/4">backdoor in upstream xz/liblzma leading to ssh server compromise</a>, Andres Freund, oss-security list.</span></li><li>After a ransomware attack, isolate the affected computers first.<span><a href="https://www.cisa.gov/stopransomware/ive-been-hit-ransomware">I&#x27;ve Been Hit By Ransomware!</a>, CISA. This can change. Next check due: December 2027.</span></li><li>The four questions of threat modeling, and STRIDE.<span><a href="https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html">Threat Modeling Cheat Sheet</a>, OWASP.</span></li><li>The expired certificate, and the 76 days.<span><a href="https://en.wikipedia.org/wiki/2017_Equifax_data_breach">2017 Equifax data breach</a>, Wikipedia.</span></li><li>Seventy-five cents, nine seconds, and a made-up department.<span><a href="https://en.wikipedia.org/wiki/The_Cuckoo%27s_Egg_(book)">The Cuckoo&#x27;s Egg (book)</a>, Wikipedia.</span></li><li>Ten months on the trail of an intruder.<span><a href="https://en.wikipedia.org/wiki/Clifford_Stoll">Clifford Stoll</a>, Wikipedia.</span></li><li>The device had seen nothing for many months.<span><a href="https://www.techtarget.com/cybersecurity/news/252454340/Equifax-breach-report-highlights-multiple-security-failures?amp=1">Equifax breach report highlights multiple security failures</a>, TechTarget, 2018.</span></li></ul>
+<ul><li>An engineer found a secret way in hidden in xz in 2024.<span><a href="https://www.openwall.com/lists/oss-security/2024/03/29/4">backdoor in upstream xz/liblzma leading to ssh server compromise</a>, Andres Freund, oss-security list.</span></li><li>After a ransomware attack, isolate the affected computers first.<span><a href="https://www.cisa.gov/stopransomware/ive-been-hit-ransomware">I&#x27;ve Been Hit By Ransomware!</a>, CISA. This can change. Next check due: December 2027.</span></li><li>The four questions of threat modeling, and STRIDE.<span><a href="https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html">Threat Modeling Cheat Sheet</a>, OWASP.</span></li><li>The expired certificate, and the 76 days.<span><a href="https://en.wikipedia.org/wiki/2017_Equifax_data_breach">2017 Equifax data breach</a>, Wikipedia.</span></li><li>Seventy-five cents, nine seconds, and a made-up department.<span><a href="https://en.wikipedia.org/wiki/The_Cuckoo%27s_Egg_(book)">The Cuckoo&#x27;s Egg (book)</a>, Wikipedia.</span></li><li>Ten months on the trail of an intruder.<span><a href="https://en.wikipedia.org/wiki/Clifford_Stoll">Clifford Stoll</a>, Wikipedia.</span></li><li>The device had seen nothing for many months.<span><a href="https://www.techtarget.com/cybersecurity/news/252454340/Equifax-breach-report-highlights-multiple-security-failures?amp=1">Equifax breach report highlights multiple security failures</a>, TechTarget, 2018.</span></li><li>72 hours.<span><a href="https://www.legislation.gov.uk/eur/2016/679/article/33/adopted/data.html">General Data Protection Regulation, article 33</a>, European Union.</span></li></ul>
 <div class="srckeep"><p class="src">The shop, the logins and the log lines are made up. The four questions and STRIDE follow the <a href="https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html">OWASP threat modeling guide</a>. The 2024 story follows the <a href="https://www.openwall.com/lists/oss-security/2024/03/29/4">original report by Andres Freund</a>.</p></div></div><!--/sources-->
 </div></section>
 

@@ -133,6 +133,16 @@ while i &lt; n:
 </tbody></table>
 <p>Both give 14. That's not luck. With pure functions, whenever both ways come to an end, they give the same answer. But one can take longer, as here: outside first adds 3 + 4 twice.</p>
 <p>Sometimes only one of them ends. Say <code>first(a, b)</code> just gives back <code>a</code>. Then in <code>first(5, endless())</code>, inside first gets stuck working out something nobody needs. Outside first throws it away and answers 5. Python works inside first. Haskell works outside first, and remembers results so that it doesn't do anything twice.</p>
+<h3 id="props" style="margin-top:28px">A type is a claim, a program is its proof</h3>
+<p>In the 20th century, people noticed something strange. Logic and types follow the same rules:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>In logic</th><th>As a type</th><th>You prove it with</th></tr></thead><tbody>
+<tr><td data-label="In logic">If A, then B</td><td data-label="As a type">A function from A to B</td><td data-label="You prove it with">A function that turns every A into a B</td></tr>
+<tr><td data-label="In logic">A and B</td><td data-label="As a type">A pair</td><td data-label="You prove it with">One of each</td></tr>
+<tr><td data-label="In logic">A or B</td><td data-label="As a type">One of two</td><td data-label="You prove it with">One of them, with a note saying which</td></tr>
+</tbody></table>
+<p>This is called <b>propositions as types</b>. So checking a proof is the same as checking types, and a computer is good at that. <b>Proof assistants</b> such as Lean, Rocq (once called Coq) and Agda are built on this idea. Isabelle is just as well known, but checks proofs in a different way. You write the steps, and the program points out every gap. They're used for mathematics, and for programs where a mistake costs lives.</p>
+<p>With <b>dependent types</b>, a type can even contain a value: "a list with exactly n entries". Then "join a list of n and a list of m" has the type "a list of n + m", and a program that loses an entry isn't accepted at all. A smaller step in the same direction is <b>refinement types</b>: "a whole number, but only above zero".</p>
+<p>And sometimes a type alone tells you a lot. Say a function takes a list of <b>anything</b> and returns a list of the same kind. It can't look inside the entries, so all it can do is reorder them, repeat them or drop them. That's <b>parametricity</b>.</p>
 </div></section>
 
 <section class="band" id="how"><div class="in">
@@ -144,6 +154,25 @@ while i &lt; n:
 </div>
 <div class="panel"><svg id="hoD" viewBox="0 0 340 230" role="img"></svg></div>
 </div>
+<h3 id="speclang" style="margin-top:28px">Languages for plans, not for programs</h3>
+<p>Before you build something difficult, you can write down exactly what it should do, in a language made for that:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Language</th><th>Good for</th></tr></thead><tbody>
+<tr><td data-label="Language">TLA+</td><td data-label="Good for">Many computers that work at the same time</td></tr>
+<tr><td data-label="Language">Alloy</td><td data-label="Good for">Finding a counterexample in a small world: "Can two people have the same seat?"</td></tr>
+<tr><td data-label="Language">Z, B</td><td data-label="Good for">Describing states step by step, down to the finished program. B was used for driverless trains</td></tr>
+<tr><td data-label="Language">Dafny</td><td data-label="Good for">Code and promises in one place, checked as you type</td></tr>
+</tbody></table>
+<p>Alloy and Dafny hand the hard work to a <b>constraint solver</b>. You say what must hold, and it looks for values that break it. The usual tool for TLA+ goes through all the states one by one instead. If it finds some, you see the mistake before a single line of code exists. If it finds none in a small world, that's a good sign, but not a proof for every size.</p>
+<h3 id="tools" style="margin-top:28px">Which tool finds which mistake?</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Tool</th><th>What it does</th><th>What it can't do</th></tr></thead><tbody>
+<tr><td data-label="Tool">Test</td><td data-label="What it does">Tries out examples you've thought of</td><td data-label="What it can&#x27;t do">Find what you didn't think of</td></tr>
+<tr><td data-label="Tool">Fuzzing</td><td data-label="What it does">Throws millions of odd inputs at it</td><td data-label="What it can&#x27;t do">Know what's right, unless it crashes or breaks a rule you've written</td></tr>
+<tr><td data-label="Tool">Model checker (TLA+, SPIN)</td><td data-label="What it does">Goes through every state of a small model</td><td data-label="What it can&#x27;t do">Say anything about larger ones, or about code that differs from the model</td></tr>
+<tr><td data-label="Tool">Model finder (Alloy)</td><td data-label="What it does">Looks for an example that breaks your rule, among all small ones</td><td data-label="What it can&#x27;t do">Prove that there's none among large ones</td></tr>
+<tr><td data-label="Tool">Proof (Dafny, Lean, Rocq)</td><td data-label="What it does">Shows it for all inputs</td><td data-label="What it can&#x27;t do">Check whether you asked for the right thing</td></tr>
+</tbody></table>
+<p>For all of them, you must first say what's right: what must hold <b>before</b> a call, and what holds <b>after</b> it. In languages made for this, such as Dafny or JML for Java, these sentences stand in the code, and a program checks them.</p>
+<p>It pays off where testing fails: when many things happen at the same time. Two threads can mix in thousands of ways, and the bad one appears once a year. Locks that wait for each other, programs that work without locks, messages between computers that overtake one another: a model checker finds such things in minutes, if the model is small enough.</p>
 </div></section>
 
 <section class="band pale" id="real"><div class="in">
@@ -182,7 +211,7 @@ while i &lt; n:
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>seL4: 8,700 lines of C, 200,000 lines of proof, 160 bugs found.<span><a href="https://trustworthy.systems/projects/OLD/l4.verified/numbers">Proof Statistics</a>, Trustworthy Systems.</span></li><li>A model checker found an Amazon database error that took 35 steps.<span><a href="https://lamport.azurewebsites.net/tla/amazon-excerpt.html">Abridged Version of Amazon Paper</a>, Leslie Lamport.</span></li><li>The overflow bug sat in Java&#x27;s library for about nine years.<span><a href="https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/">Nearly All Binary Searches and Mergesorts are Broken</a>, Joshua Bloch, Google Research.</span></li><li>Intel&#x27;s division bug cost the company $475 million.<span><a href="https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html">Intel&#x27;s $475 million error: the silicon behind the Pentium division bug</a>, Ken Shirriff.</span></li><li>Rice proved his theorem in 1951.<span><a href="https://en.wikipedia.org/wiki/Rice%27s_theorem">Rice&#x27;s theorem</a>, Wikipedia.</span></li><li>Astrée checked A340 flight control code without false alarms.<span><a href="https://www.astree.ens.fr/">The Astrée Static Analyzer</a>, École normale supérieure.</span></li></ul>
+<ul><li>seL4: 8,700 lines of C, 200,000 lines of proof, 160 bugs found.<span><a href="https://trustworthy.systems/projects/OLD/l4.verified/numbers">Proof Statistics</a>, Trustworthy Systems.</span></li><li>A model checker found an Amazon database error that took 35 steps.<span><a href="https://lamport.azurewebsites.net/tla/amazon-excerpt.html">Abridged Version of Amazon Paper</a>, Leslie Lamport.</span></li><li>The overflow bug sat in Java&#x27;s library for about nine years.<span><a href="https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/">Nearly All Binary Searches and Mergesorts are Broken</a>, Joshua Bloch, Google Research.</span></li><li>Intel&#x27;s division bug cost the company $475 million.<span><a href="https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html">Intel&#x27;s $475 million error: the silicon behind the Pentium division bug</a>, Ken Shirriff.</span></li><li>Rice proved his theorem in 1951.<span><a href="https://en.wikipedia.org/wiki/Rice%27s_theorem">Rice&#x27;s theorem</a>, Wikipedia.</span></li><li>Astrée checked A340 flight control code without false alarms.<span><a href="https://www.astree.ens.fr/">The Astrée Static Analyzer</a>, École normale supérieure.</span></li><li>Which proof assistants use propositions as types.<span><a href="https://lawrencecpaulson.github.io/2026/04/23/Why_not_Lean.html">&quot;Why not just use Lean?&quot;</a>, Lawrence Paulson, 2026.</span></li><li>How the TLA+ tools work.<span><a href="https://arxiv.org/pdf/2211.07216">Specification and Verification with the TLA+ Trifecta</a>, arXiv, 2022.</span></li><li>The B method for driverless metros.<span><a href="https://www3.hhu.de/stups/downloads/pdf/LeFaFrPl2010.pdf">Automated Property Verification for Large Scale B Models with ProB</a>, Leuschel and others, 2010.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: Joshua Bloch on the middle of two numbers (2006); seL4 project, Trustworthy Systems; Newcombe and others, how Amazon Web Services uses formal methods (2015). The search through every order really runs in your browser.</p></div></div><!--/sources-->
 </div></section>
 

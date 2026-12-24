@@ -75,6 +75,23 @@ print(count, bag)</pre>
 <tr><td data-label="Way">By sharing</td><td data-label="What the function gets">The same thing under a new name. You can change the <b>thing</b>, but not what the old name points to</td><td data-label="Where">Python, JavaScript, objects in Java</td></tr>
 </tbody></table>
 <p>In what order are things worked out? In Python, from the inside out and from left to right. In <code>f(g(1), h(2))</code>, first g runs, then h, then f. Some languages, such as Haskell, wait instead until a value is really needed. That's <b>lazy</b> evaluation.</p>
+<h3 id="scopes" style="margin-top:28px">Which x is meant?</h3>
+<pre>x = "outside"
+def show():
+    return x
+def test():
+    x = "inside"
+    return show()
+print(test())</pre>
+<p>It prints <code>outside</code>. Python looks where <code>show</code> was <b>written</b>. That's <b>static</b> scope, and nearly all languages do it. With <b>dynamic</b> scope, it would look at who <b>called</b> it, and print "inside". Some old Lisps and the Bash shell work that way.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Kind of variable</th><th>Where it's visible</th><th>How long it lives</th></tr></thead><tbody>
+<tr><td data-label="Kind of variable">Local</td><td data-label="Where it&#x27;s visible">In its function</td><td data-label="How long it lives">As long as the call</td></tr>
+<tr><td data-label="Kind of variable">From the function around it</td><td data-label="Where it&#x27;s visible">In the inner function too. In Python, you say <code>nonlocal</code> to change it</td><td data-label="How long it lives">As long as someone needs it</td></tr>
+<tr><td data-label="Kind of variable">Global</td><td data-label="Where it&#x27;s visible">Everywhere in the file</td><td data-label="How long it lives">As long as the program</td></tr>
+<tr><td data-label="Kind of variable">Static, for example in C</td><td data-label="Where it&#x27;s visible">In its function</td><td data-label="How long it lives">As long as the program, so it remembers the last call</td></tr>
+</tbody></table>
+<p>Global variables are handy and dangerous. If anybody can change something, then you have to read the whole program to find out who did. That's a <b>side effect</b>. It's clearer to hand values over and give results back.</p>
+<p>Should you change a value, or make a new one? Changing saves memory. A new one saves trouble: the old one still exists, so you can undo, compare, and share it between threads without a lock.</p>
 </div></section>
 
 <section class="band pale" id="calls"><div class="in">
@@ -182,6 +199,29 @@ print(gc.collect() &gt;= 1)</pre>
 </tbody></table>
 <p>That's 24 bytes for 13 bytes of data. The gaps are there because processors read an 8-byte number best at an address that can be divided by 8. Put the large fields first, and the same record needs only 16.</p>
 <p>A list of records is just one block after another. A linked list or a tree is made of records with an address inside. In many languages, an object is a record too, plus a hidden field that says which class it belongs to. That's how the right method is found.</p>
+<h3 id="vtable" style="margin-top:28px">How does an object find its function?</h3>
+<p>A list holds dogs and cats, and for each you call <code>sound()</code>. How does the machine know which function to run?</p>
+<ul>
+<li><b>With a table</b>, as in C++. Each class has a list of the addresses of its functions, the <b>virtual method table</b>. Each object starts with a pointer to the table of its class. If <code>sound</code> is number 2, the machine takes number 2 from that table. A subclass has its own table, with other addresses in the same places. That takes two short looks.</li>
+<li><b>With a dictionary</b>, as in Python. Look for the name in the object, then in its class, then in the parents. That's more flexible, and slower:</li>
+</ul>
+<pre>class Animal:
+    def sound(self): return "..."
+class Dog(Animal):
+    def sound(self): return "Woof"
+d = Dog()
+print("sound" in Dog.__dict__)
+print([c.__name__ for c in
+       Dog.__mro__])</pre>
+<p>It prints <code>True</code> and <code>['Dog', 'Animal', 'object']</code>. That second list is the order in which Python looks. So that it doesn't have to search each time, fast systems remember what they found at this spot the last time.</p>
+<h3 id="endian" style="margin-top:28px">Which end first?</h3>
+<p>The number 258 needs two bytes: 1 and 2, because 1 × 256 + 2 = 258. Which one goes first in memory?</p>
+<pre>n = 258
+print(list(n.to_bytes(2, "big")))
+print(list(n.to_bytes(2,
+                      "little")))</pre>
+<p>It prints <code>[1, 2]</code> and <code>[2, 1]</code>. Most of today's processors put the small end first (<b>little endian</b>). In network addresses and many file formats, the big end comes first. If one side reads it the wrong way around, 258 becomes 513.</p>
+<p>That's one of the things two languages have to agree on when one calls a function of the other. The others are: how a text ends, how big a whole number is, whether a table lies in memory by rows (C) or by columns (Fortran), where the arguments are put, and who gives back the memory. Usually they meet at the rules of C, because nearly every language can speak those.</p>
 </div></section>
 
 <section class="band pale" id="ways"><div class="in">
@@ -212,6 +252,12 @@ print(gc.collect() &gt;= 1)</pre>
 </ul>
 <p>Firefox had this trouble. Some add-ons kept a hold on pages that people had closed long ago. The whole page stayed in memory, and the developers called these pages <b>zombies</b>. In 2012, Firefox 15 began to cut such ties by itself. In one test, with 150 pages opened and closed again, it then needed only about a fifth of the memory.</p>
 <p>How do you notice? The memory grows all day and never goes back. Then take two pictures of the memory, an hour apart, and look at what there's more of.</p>
+<h3 id="regions" style="margin-top:28px">Throw it all away at once</h3>
+<p>Besides counting and sweeping, there are two more ways to get rid of things:</p>
+<ul>
+<li><b>Copying:</b> move everything that's still used to a fresh area, and declare the old one empty. It costs only as much as what's alive, and leaves no gaps. But you need room for both.</li>
+<li><b>Regions</b>, also called <b>arenas</b>: put everything that belongs to one job in one box. When the job is done, throw away the whole box. A web server can do that for each request, a game for each picture. That's very quick. But nothing in the box may be needed later.</li>
+</ul>
 </div></section>
 
 

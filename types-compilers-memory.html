@@ -71,6 +71,26 @@
 <tr><td data-label="Kind">Conversion (coercion)</td><td data-label="Example"><code>3 + 0.5</code></td><td data-label="What happens">One value is changed first: 3 becomes 3.0</td></tr>
 </tbody></table>
 <p>Generic types are the ones that prevent mistakes without copying code. In Java, <code>List&lt;String&gt;</code> means "a list of texts". Put a number in, and the compiler refuses. And what you take out is certainly a text. The list itself was written only once, for all types.</p>
+<h3 id="passes" style="margin-top:28px">What's checked before anything runs</h3>
+<p>"The cat reads a loud number" is a correct sentence, and still nonsense. A compiler looks for this kind of mistake too. It walks through the tree several times:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Round</th><th>The question</th><th>Example of a mistake</th></tr></thead><tbody>
+<tr><td data-label="Round">Names</td><td data-label="The question">Which "x" is meant here? The innermost one counts</td><td data-label="Example of a mistake">A name that was never defined</td></tr>
+<tr><td data-label="Round">Order</td><td data-label="The question">Was it given a value before it's read?</td><td data-label="Example of a mistake">Used too early</td></tr>
+<tr><td data-label="Round">Types</td><td data-label="The question">Do the parts fit together?</td><td data-label="Example of a mistake">A text minus a number</td></tr>
+<tr><td data-label="Round">Notes</td><td data-label="The question">Does the code keep what its notes promise?</td><td data-label="Example of a mistake">"Never empty", and yet nothing is passed</td></tr>
+</tbody></table>
+<p>While it walks, it writes what it finds into the tree: this name belongs to that definition, this part has type number. Such rules, "the type of a sum follows from the types of its parts", can also be written down as a list, and a tool can make the checker from it. That's called an <b>attribute grammar</b>.</p>
+<h3 id="callways" style="margin-top:28px">Five ways to hand something over</h3>
+<p>In <code>x = x + 1</code>, the two x mean different things. On the right, it's the <b>value</b>. On the left, it's the <b>place</b> to put something. Experts say R-value and L-value. That's why <code>3 = x</code> makes no sense: 3 isn't a place.</p>
+<p>So a language keeps two lists. The <b>environment</b> says which place a name stands for. The <b>store</b> says what lies in that place. When you call a function, the question is what gets handed over:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way</th><th>What the function gets</th><th>Where</th></tr></thead><tbody>
+<tr><td data-label="Way">By value</td><td data-label="What the function gets">A copy of the value</td><td data-label="Where">C, Go</td></tr>
+<tr><td data-label="Way">By reference</td><td data-label="What the function gets">The place itself</td><td data-label="Where">C++ with &</td></tr>
+<tr><td data-label="Way">By value-result</td><td data-label="What the function gets">A copy, and at the end it's copied back</td><td data-label="Where">Ada, for simple types</td></tr>
+<tr><td data-label="Way">By name</td><td data-label="What the function gets">The expression itself, worked out anew at each use</td><td data-label="Where">Algol 60, macros in a similar way</td></tr>
+<tr><td data-label="Way">By need</td><td data-label="What the function gets">The same, but worked out once at most, and then remembered</td><td data-label="Where">Haskell</td></tr>
+</tbody></table>
+<p>What Python does is <a href="program-memory.html#passing">somewhere in between</a>.</p>
 </div></section>
 
 <section class="band pale" id="mean"><div class="in">
@@ -84,6 +104,14 @@
 <div class="panel"><p class="big" id="seP" style="margin:0"></p></div>
 </div>
 <p style="margin-top:16px">It looks obvious here. Now take <code>f() + g()</code>, where both functions print something. Which prints first? Python's rules say left to right. C leaves the choice to the compiler, so the same program may print in a different order elsewhere. With exact rules, people have even proved that a whole compiler keeps the meaning of the programs it translates. One of them is called CompCert.</p>
+<h3 id="threeways" style="margin-top:28px">Three ways to pin down a meaning</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way</th><th>The question</th><th>For "x = x + 1"</th></tr></thead><tbody>
+<tr><td data-label="Way">Operational</td><td data-label="The question">What does it do, step by step?</td><td data-label="For &quot;x = x + 1&quot;">If x is 5 in the store, it's 6 afterward</td></tr>
+<tr><td data-label="Way">Axiomatic</td><td data-label="The question">What can you be sure of afterward?</td><td data-label="For &quot;x = x + 1&quot;">If x > 0 before, then x > 1 after</td></tr>
+<tr><td data-label="Way">Denotational</td><td data-label="The question">Which mathematical function is it?</td><td data-label="For &quot;x = x + 1&quot;">The function that turns each store into one with x raised by one</td></tr>
+</tbody></table>
+<p>The first helps people who build a language, the second those who prove programs, the third those who compare two programs. To show that something holds for <b>every</b> program, you use <a href="proof.html">induction</a>: it's true for the smallest pieces, and whenever it's true for the parts, it's true for the whole.</p>
+<p>The step-by-step way can also run with <b>unknown</b> values. A tool sets x to "anything" and notes along each path what must be true. "If x > 10 and x × 2 = 30, we land here." A solver then finds x = 15, and you have a test that reaches this line. That's <b>symbolic execution</b>, and it finds holes that no person would think of testing.</p>
 </div></section>
 
 <section class="band" id="opt"><div class="in">
@@ -109,6 +137,40 @@
 <p>We gave this to a common compiler, GCC. Without tuning, the check is there. With tuning switched on, it's gone: p was already used, so it can't be "nowhere". The cure is simple. Check first, and read afterward.</p>
 <p>In 2009, exactly this was found in the Linux kernel. The check stood one line too late, the compiler removed it, and an attacker could take over the computer. People who read the code saw a check. The machine never had one.</p>
 <p>So C isn't just a thin cover over the processor. You write for an imaginary machine with rules of its own, and the compiler holds you to them. Python and Java don't leave such cases open. Their rules say what happens each time. Reading from "nowhere" stops with an error. A whole number that grows too large simply gets longer in Python, and in Java it jumps around to the other end. Rust's normal, safe part has fixed rules too.</p>
+<h3 id="flowgraph" style="margin-top:28px">How a compiler sees your program</h3>
+<p>For a compiler, a program is a map. Lines that always run one after another are put into a box, a <b>basic block</b>. Arrows show where it can go next. That's the <b>control-flow graph</b>.</p>
+<p>Then each variable gets a new name every time it changes:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>You write</th><th>The compiler sees</th></tr></thead><tbody>
+<tr><td data-label="You write">x = 1</td><td data-label="The compiler sees">x1 = 1</td></tr>
+<tr><td data-label="You write">x = x + 2</td><td data-label="The compiler sees">x2 = x1 + 2</td></tr>
+<tr><td data-label="You write">y = x</td><td data-label="The compiler sees">y1 = x2</td></tr>
+</tbody></table>
+<p>This is called <b>static single assignment</b>, or SSA. Now it's plain which value is used where. Here, x2 is always 3, so y1 is 3 as well, and the first two lines can go if nobody else needs them.</p>
+<p>To find such things, a tool sends facts along the arrows. Forward: "which values can arrive here?" Backward: "will this value be needed again?" How closely it looks is a matter of choice:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Kind</th><th>What it takes into account</th><th>Cost</th></tr></thead><tbody>
+<tr><td data-label="Kind">Flow-insensitive</td><td data-label="What it takes into account">Only what's in there, in any order. Most type checks</td><td data-label="Cost">Low</td></tr>
+<tr><td data-label="Kind">Flow-sensitive</td><td data-label="What it takes into account">The order of the lines</td><td data-label="Cost">Medium</td></tr>
+<tr><td data-label="Kind">Path-sensitive</td><td data-label="What it takes into account">Each way through every "if"</td><td data-label="Cost">High. The number of paths can double with every "if"</td></tr>
+</tbody></table>
+<p>Because <a href="machines-and-languages.html#never">no tool can answer everything</a>, each one has to choose: warn too often, or miss something.</p>
+<h3 id="codegen" style="margin-top:28px">From the map to machine code</h3>
+<p>Three questions are left at the end:</p>
+<ul>
+<li><b>Which instructions?</b> For "a × 8", a processor can multiply, or shift the bits by three places, which is often quicker. That's instruction selection.</li>
+<li><b>In which order?</b> Fetching from memory takes time. So the compiler moves something useful in between. That's instruction scheduling.</li>
+<li><b>What stays close at hand?</b> A processor has only a few registers, often 16 or 32. The compiler draws a graph. Two values that are needed at the same time get a line between them. Then it <a href="graph-theory.html#color">colors the dots</a>, one color for each register. If there aren't enough colors, a value has to move out to memory. That's register allocation.</li>
+</ul>
+<p>Today, language models write code as well. The difference: a compiler keeps the meaning, following fixed rules. A language model makes a likely suggestion. So its code has to be read and tested, like anybody's.</p>
+<h3 id="tools" style="margin-top:28px">Tools that look for you</h3>
+<p>The same analysis that makes programs fast also finds mistakes: a value that's read before it was set, memory that's given back twice, a line that can never be reached. You don't start such a tool from zero. Frameworks such as LLVM and Clang offer the map and the flow of facts, and you add your question.</p>
+<p>Can a compiler share a loop among several cores by itself? Only if the rounds don't need each other:</p>
+<pre>a = [1, 2, 3, 4]
+b = [x * 2 for x in a]
+for i in range(1, 4):
+    a[i] = a[i] + a[i-1]
+print(b)
+print(a)</pre>
+<p>It prints <code>[2, 4, 6, 8]</code> and <code>[1, 3, 6, 10]</code>. In the first loop, each round is on its own, so four cores can do it. In the second, each round needs the one before. Finding out which case it is, is called <b>dependence analysis</b>. The same look at "who touches what, and when?" also finds <a href="threads-and-locks.html#detect">races between threads</a>.</p>
 </div></section>
 
 <section class="band pale" id="page"><div class="in">

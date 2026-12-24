@@ -52,6 +52,17 @@
 </div>
 <p style="margin-top:16px"><b>The math behind the 4 GB limit:</b> FAT32 writes down the size of a file with 32 bits. The largest number that fits is 2<sup>32</sup> − 1 = 4,294,967,295 bytes, a little under 4.3 billion. A longer film simply can't be written down, even if the drive is empty.</p>
 <div class="note"><p><b>Formatting removes what's on the drive.</b> Check twice that you've picked the right one, and that you have a copy.</p></div>
+<h3 id="mount" style="margin-top:28px">One tree out of many disks</h3>
+<p>A disk can be divided into <b>partitions</b>, each with a file system of its own. To use one, you hang it into the tree: that's <b>mounting</b>. The USB stick then appears as a folder. "Eject" takes it out again, after everything has been written.</p>
+<p>How can the same command open a file on any of them? There's a layer in between, the <b>virtual file system</b>. It knows only a few actions: open, read, write, list. Each real file system says how it does them.</p>
+<p>So something can look like files that isn't on any disk:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Kind</th><th>What's behind it</th></tr></thead><tbody>
+<tr><td data-label="Kind"><code>/proc</code> on Linux</td><td data-label="What&#x27;s behind it">Running programs. Reading such a "file" means asking the kernel</td></tr>
+<tr><td data-label="Kind"><code>/tmp</code> in memory</td><td data-label="What&#x27;s behind it">Fast, and gone after a restart</td></tr>
+<tr><td data-label="Kind">Overlay</td><td data-label="What&#x27;s behind it">Several layers on top of each other. <a href="containers.html">Containers</a> work like that</td></tr>
+<tr><td data-label="Kind">Read-only image</td><td data-label="What&#x27;s behind it">An installation disk or an app</td></tr>
+</tbody></table>
+<p>How does a system find box 5 million of a large file? Old ones kept a list of all boxes. Newer ones note stretches: "from box 800, 5,000 in a row". And large folders aren't lists but trees, so that a name is found quickly even among a million.</p>
 </div></section>
 
 <section class="band" id="names"><div class="in">
@@ -105,6 +116,19 @@ with open("notes.new", "w") as f:
     os.fsync(f.fileno())      # out of the system's memory
 os.replace("notes.new", "notes.txt")</pre>
 <p>The old file stays whole until the new one is safe. Many databases do something like this at every COMMIT, unless somebody has switched it off, and that's part of why a commit takes time. It isn't free, so nobody does it for every line. The question is always: how many seconds of work may be lost?</p>
+<h3 id="logfs" style="margin-top:28px">Never write in the old place</h3>
+<p>A <b>log-structured</b> file system goes further than a journal: the journal is everything. Each change is written at the end, never over old data. Writing in one go is fast, and SSDs like it. The price: old versions lie around in between, and somebody has to clean up in the background.</p>
+<p>There's also another way to read a file. Instead of "read 100 letters", you say: "Pretend that this file is part of my memory." This is a <b>memory-mapped file</b>. You just look at a place, and the system fetches the page.</p>
+<pre>import mmap
+with open("t.txt", "w") as f:
+    f.write("hello world")
+with open("t.txt", "r+b") as f:
+    m = mmap.mmap(f.fileno(), 0)
+    print(m[6:11])
+    m[0:5] = b"HELLO"
+    m.close()
+print(open("t.txt").read())</pre>
+<p>It prints <code>b'world'</code> and <code>HELLO world</code>. That's handy for huge files of which you need only a little, and two programs can share one like this. But if the disk fails, you don't get a normal error message. The program is simply stopped.</p>
 </div></section>
 
 <section class="band pale" id="rescue"><div class="in">
@@ -183,6 +207,12 @@ print(round(1000 / (arm + half)))</pre>
 <p>Rebuild a lost disk yourself. In Python, <code>^</code> is XOR.</p>
 <div id="pyE"></div>
 <p style="margin-top:16px"><b>How it links to the rest:</b> XOR is one of the gates from <a href="binary-and-logic.html">Binary and logic</a>. Repairing data with extra bits is in <a href="information-theory.html">Information theory</a>. Copies on many computers are in <a href="distributed-systems.html">Distributed systems</a>.</p>
+<h3 id="netfs" style="margin-top:28px">Files far away, and files under lock</h3>
+<p><b>Across the network.</b> A shared folder in the office looks like any other. NFS and SMB do that. The hard question: your computer keeps a copy so that it's fast. What if somebody else changes the file in the meantime? Some only check when you open it. Others get a message from the server.</p>
+<p>For really large amounts, a file is cut into large pieces and spread over many computers, each piece on three of them. One computer only keeps the list of what is where. HDFS works like that. If a machine dies, new copies are made from the others.</p>
+<p><b>Encrypted.</b> BitLocker, FileVault and LUKS encrypt the whole disk. If somebody steals the laptop, they see only noise. But as long as you're logged in, everything is open, also for a harmful program. Some systems encrypt single folders or files instead, with a key for each user.</p>
+<p><b>Finding things.</b> Searching a million files by name takes time. So the system keeps an index in the background, as a search engine does.</p>
+<p><b>Backups.</b> A full copy each time takes too much room. So you make one full copy, and after that only save what has changed. For a restore, you need the full copy and every step since. If one step is broken, the rest is useless. So make a new full copy now and then, and try out a restore.</p>
 </div></section>
 
 

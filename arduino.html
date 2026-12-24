@@ -97,6 +97,20 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <tr><td><code>buzzer_on()</code> <code>buzzer_off()</code></td><td>Switches the alarm</td></tr>
 <tr><td><code>sleep(1)</code></td><td>Waits one second. Without it, time on the board stands still.</td></tr>
 </tbody></table>
+<h3 id="embedded" style="margin-top:28px">Programming with very little</h3>
+<p>The classic Arduino Uno (R3) has 2,048 <b>bytes</b> of memory for data. That's about one page of text. There's often no operating system at all, only your program, which runs forever. So people think differently:</p>
+<ul>
+<li><b>Everything has its fixed place.</b> Memory isn't requested along the way, because after weeks it would be full of holes. And there's usually no garbage collector, since it might clean up at the wrong moment.</li>
+<li><b>A device is an address.</b> A variable can be tied to a fixed place in memory. Write to it, and a light goes on. In C, you mark it as <code>volatile</code>: "read it again every time, it may change by itself".</li>
+<li><b>Interrupts are short.</b> When a button is pressed, the chip drops everything and runs a small function. It only notes "button pressed". The main program does the rest. Otherwise, the next interrupt is missed.</li>
+<li><b>Sleep.</b> A sensor on a battery sleeps 99.9% of the time and lasts for years.</li>
+</ul>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Chip</th><th>What it's good for</th></tr></thead><tbody>
+<tr><td data-label="Chip">Microcontroller</td><td data-label="What it&#x27;s good for">Sensors, motors, devices of all kinds</td></tr>
+<tr><td data-label="Chip">Graphics chip</td><td data-label="What it&#x27;s good for">The same sum for a huge amount of data, such as camera pictures</td></tr>
+<tr><td data-label="Chip">FPGA</td><td data-label="What it&#x27;s good for">A chip whose wiring you decide yourself. Extremely fast and on time, but hard to program</td></tr>
+</tbody></table>
+<p>To run the same program on another board, put a thin layer in between: <code>light_on()</code> looks the same everywhere, and only this layer knows the pin.</p>
 </div></section>
 
 <section class="band" id="real"><div class="in">
@@ -105,6 +119,23 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="row" id="rlB"></div>
 <pre class="src2" id="rlC" tabindex="0" aria-label="Program"></pre>
 <p class="msg" id="rlM" aria-live="polite" style="margin-top:14px"></p>
+<h3 id="safe" style="margin-top:28px">On time, and safe</h3>
+<p>A motor needs a new command every 10 milliseconds. If you write "wait 10 ms", it slips, because your program needs some time as well. Better: note when the next turn is due.</p>
+<pre>work, a, b = 1.5, 0.0, 0.0
+for i in range(100):
+    a += work + 10
+    b += 10
+print(a - b)</pre>
+<p>It prints <code>150.0</code>. After only 100 turns, the first way is 150 milliseconds late. The second isn't. Even so, each turn begins a tiny bit too early or too late. That's called <b>jitter</b>.</p>
+<p>Who goes first when two things are due? The one with the higher <b>priority</b>. The brake comes before the display. A small system for such cases is a <b>real-time operating system</b>, such as FreeRTOS or Zephyr.</p>
+<p>For everything that can hurt somebody, you ask <b>before</b> building:</p>
+<ul>
+<li>What can fail? A sensor sticks, a cable breaks, the power drops.</li>
+<li>What happens then? How bad is it, and how often?</li>
+<li>What's the safe state, and how does the device get there on its own?</li>
+</ul>
+<p>Write that down as a table, part by part. The method is called <b>FMEA</b>. For cars, medical devices and planes, there are standards that require such analyses and the proof that everything was tested.</p>
+<p>To test it, connect the board to a computer that plays the machine. It can simulate a broken sensor a thousand times without anything burning.</p>
 </div></section>
 
 <section class="band pale" id="jobs"><div class="in">
@@ -149,7 +180,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>The MAX6675 reads a type K thermocouple in steps of 0.25 °C.<span><a href="https://www.analog.com/en/products/max6675.html">MAX6675</a>, Analog Devices.</span></li><li>A Raspberry Pi&#x27;s pins work at 3.3 volts, and 5 volts can damage it.<span><a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html">Raspberry Pi hardware</a>, Raspberry Pi documentation.</span></li></ul>
+<ul><li>The MAX6675 reads a type K thermocouple in steps of 0.25 °C.<span><a href="https://www.analog.com/en/products/max6675.html">MAX6675</a>, Analog Devices.</span></li><li>A Raspberry Pi&#x27;s pins work at 3.3 volts, and 5 volts can damage it.<span><a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html">Raspberry Pi hardware</a>, Raspberry Pi documentation.</span></li><li>Memory of the Uno R3 and R4.<span><a href="https://support.arduino.cc/hc/en-us/articles/9350551575964-What-s-the-difference-between-UNO-R3-and-UNO-R4-boards">What&#x27;s the difference between UNO R3 and UNO R4 boards?</a>, Arduino.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://www.analog.com/en/products/max6675.html">Analog Devices, MAX6675</a>, whose datasheet gives 41 millionths of a volt for each degree with a type K thermocouple; <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html">Raspberry Pi hardware documentation</a>; <a href="https://github.com/adafruit/MAX6675-library">Adafruit MAX6675 library</a>. The oven is a simple simulation. The programs for real boards follow the makers' examples, but haven't been run on a real board for this lesson.</p></div></div><!--/sources-->
 </div></section>
 

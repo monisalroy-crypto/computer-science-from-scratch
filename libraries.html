@@ -99,6 +99,11 @@ import json</pre></div>
 <div class="panel"><p style="margin-top:0"><b>Which versions fit?</b> (green: allowed, yellow frame: chosen)</p><div class="vs" id="raV"></div></div>
 </div>
 <p style="margin-top:16px">The signs shown here are those of npm, for JavaScript. In Python, you'd write <code>&gt;=2.4.1,&lt;3</code>.</p>
+<h3 id="promise2" style="margin-top:28px">Somebody relies on everything</h3>
+<p>Your function returns names. By chance, they're sorted, though you never promised that. A thousand people use it. One day, you make it faster, and they come out in a different order. Somewhere, a program breaks.</p>
+<p>This is <b>Hyrum's Law</b>, named after Hyrum Wright, an engineer: with enough users, it doesn't matter what you promised. Everything that can be seen will be relied on by somebody.</p>
+<p>So "compatible" isn't a property of your program alone. It's always about two: you and the one who uses it. That's why it helps to say clearly what you promise and what may change at any time.</p>
+<p>The version number carries this promise: a small fix, something new, or <b>careful, something breaks</b>. But the number is only what the author believes. Hyrum's Law holds for small fixes, too.</p>
 </div></section>
 
 <section class="band" id="tree"><div class="in">

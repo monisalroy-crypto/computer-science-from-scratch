@@ -68,6 +68,15 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>Would you rather find out at 3 a.m. on a Sunday that your system can't survive the loss of a server, or on a Tuesday at 11 with the whole team there?</p>
 <p>Netflix chose Tuesday. In 2011 it described a program called <b>Chaos Monkey</b>. It switches off servers at random, on purpose, in the middle of a working day. Each time something breaks, the team repairs the weakness and not only the server. After a while, losing a server is no news any more.</p>
 <p>Don't start with this. First you need good measurements, a way to stop the experiment at once, and a small part of the system to try it on.</p>
+<h3 id="failrate" style="margin-top:28px">How do you measure "reliable"?</h3>
+<p>A <b>fault</b> is the mistake in the code. A <b>failure</b> is when somebody notices. A fault can sleep for years until the right day comes. So reliability always depends on how a thing is used.</p>
+<p>Two numbers describe it: the average time between two failures (<b>MTBF</b>) and the average time to repair one (<b>MTTR</b>):</p>
+<pre>between, repair = 500, 2
+up = between / (between + repair)
+print(round(up * 100, 2))</pre>
+<p>It prints <code>99.6</code>. With 500 hours between failures and 2 hours to repair, the service is there 99.6% of the time. So you can also improve by <b>repairing faster</b>.</p>
+<p>How much is enough? For a photo app, some failure is fine. The <b>error budget</b> says how much, and as long as some is left, you may try new things. For a pacemaker, that thinking is wrong. There, you look for mistakes until you can't find any, and pay for it with time and money.</p>
+<p>During testing, you can count how many mistakes turn up each week. If it goes from 40 to 20 to 10, a curve through these points gives a rough guess of how many are left. Such <b>reliability models</b> help you decide when to release. They're only as good as the assumption that tomorrow's use looks like today's test.</p>
 </div></section>
 
 <section class="band" id="signals"><div class="in">
@@ -171,6 +180,15 @@ database    #########  2.7 s</pre>
 </div>
 <div class="panel"><svg id="woD" class="tl" viewBox="0 0 340 190" role="img"></svg></div>
 </div>
+<h3 id="apart" style="margin-top:28px">Fail in the right way</h3>
+<p><b>Fewer mistakes going in, more coming out.</b> Every project puts mistakes in: when people ask for something, when they plan, when they write. Each step can also take some out: talking it over, reviews, tests, tools. The earlier, the cheaper.</p>
+<p><b>What does "right" look like when something goes wrong?</b> It depends:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>System</th><th>Best thing to do</th></tr></thead><tbody>
+<tr><td data-label="System">Flight control</td><td data-label="Best thing to do">Keep flying, whatever it takes, with less comfort if need be</td></tr>
+<tr><td data-label="System">Bank transfers</td><td data-label="Best thing to do">Better stop than write a wrong amount</td></tr>
+<tr><td data-label="System">Video site</td><td data-label="Best thing to do">Show the picture a bit worse</td></tr>
+</tbody></table>
+<p><b>Are two copies really two?</b> Two servers on the same power cable fail together. If each fails 1% of the time and they don't depend on each other, both are down 0.01% of the time. If they hang on the same cable, it's much closer to 1% again. And the same program on both has the same bug. So ask of each pair: what could take out both at once?</p>
 </div></section>
 
 <section class="band" id="story"><div class="in">

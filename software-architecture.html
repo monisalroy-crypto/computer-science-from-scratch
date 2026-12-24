@@ -153,6 +153,23 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><svg id="tdD" viewBox="0 0 340 240" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">The numbers in this chart are invented, but teams know the shape well. A loan can be wise, for example to test an idea before a fair. The danger is a loan that nobody wrote down.</p>
+<h3 id="moves" style="margin-top:28px">Tidy up without breaking anything</h3>
+<p><b>Refactoring</b> means: the program does the same as before, but it's easier to understand. A few moves come up all the time:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Move</th><th>When</th></tr></thead><tbody>
+<tr><td data-label="Move">Rename</td><td data-label="When">The name lies or says nothing</td></tr>
+<tr><td data-label="Move">Extract a function</td><td data-label="When">A block needs a comment to be understood</td></tr>
+<tr><td data-label="Move">Inline</td><td data-label="When">A function says no more than its one line</td></tr>
+<tr><td data-label="Move">Move</td><td data-label="When">It uses more from over there than from here</td></tr>
+</tbody></table>
+<p>Your editor can do most of them safely, and tests show that nothing has changed. Other tools point out places: "this function is 300 lines long", "this is there twice".</p>
+<p>What if a thousand places use the old function, some of them in programs you can't even see? Then you don't change it in one go:</p>
+<ul>
+<li>Add the new one <b>beside</b> the old one.</li>
+<li>Let the old one call the new one, and mark it as outdated.</li>
+<li>Move the users over, a few at a time.</li>
+<li>Remove the old one when nobody uses it any more.</li>
+</ul>
+<p>Each step is small, and after each one everything works. This fits with <b>trunk-based development</b>: everybody merges small changes into the same main version every day, instead of working apart for weeks.</p>
 </div></section>
 
 <section class="band pale" id="write"><div class="in">
