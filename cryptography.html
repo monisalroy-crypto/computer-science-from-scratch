@@ -87,6 +87,24 @@ canvas.px{width:100%;height:auto;image-rendering:pixelated;border-radius:6px;dis
 <p>Hashing has a trap too. You can't calculate back, but you can <b>try forward</b>. Say somebody stores only the hash of your four-digit PIN. There are just 10,000 PINs. Hash them all, and compare. On an ordinary computer, that takes a few thousandths of a second.</p>
 <p>That's what happened in New York in 2014. The city gave out data on 173 million taxi rides, with the license numbers of the taxis and drivers hashed. But there weren't many possible numbers. A programmer hashed them all, and in less than two hours, he knew which driver had made which trip.</p>
 <p>So a hash hides something only if it's hard to guess. For passwords, a random salt and a slow method help. For short numbers, it's better to replace them with random ones that have nothing to do with the original.</p>
+<h3 id="count" style="margin-top:28px">How to break a secret by counting</h3>
+<p>A simple secret writing swaps each letter for another one, always the same. There are more ways to do that than anybody could ever try. So is it safe?</p>
+<p>No. In the 9th century, the scholar Al-Kindi in Baghdad wrote down why. Some letters are used far more than others. In English, E is the most common. So count the secret letters. The winner is probably E, and from there you can guess your way on.</p>
+<pre>from collections import Counter
+t = "PHHW PH DW WKH WUHH"
+c = Counter(t.replace(" ", ""))
+print(c.most_common(2))</pre>
+<p>It prints H six times and W four times. If H stands for E, everything was moved by three letters, and you can read it: MEET ME AT THE TREE.</p>
+<p>The lesson still holds: a huge number of keys isn't enough. <b>A good lock must not let any pattern of the message shine through.</b></p>
+<h3 id="broken" style="margin-top:28px">Fingerprints wear out</h3>
+<p>A fingerprint is useful only if nobody can make two files with the same one. How hard is that? Surprisingly, much easier than it looks. Think of the birthday puzzle: with 23 people, two probably share a birthday. For the same reason, a fingerprint with 128 bits doesn't need 2¹²⁸ tries to find some pair. About 2⁶⁴ will do.</p>
+<p>And clever people find shortcuts:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Method</th><th>Bits</th><th>What happened</th></tr></thead><tbody>
+<tr><td data-label="Method">MD5</td><td data-label="Bits">128</td><td data-label="What happened">pairs found in 2004, now takes seconds</td></tr>
+<tr><td data-label="Method">SHA-1</td><td data-label="Bits">160</td><td data-label="What happened">first pair shown in 2017: two different PDF files</td></tr>
+<tr><td data-label="Method">SHA-256</td><td data-label="Bits">256</td><td data-label="What happened">no pair known</td></tr>
+</tbody></table>
+<p>So don't choose MD5 or SHA-1 for anything where someone might cheat. For noticing that a download was damaged by accident, they still work. And build your programs so that the method can be changed. One day, SHA-256 will be old too.</p>
 </div></section>
 
 <section class="band" id="share"><div class="in">
@@ -99,6 +117,39 @@ canvas.px{width:100%;height:auto;image-rendering:pixelated;border-radius:6px;dis
 <div class="panel" id="dhD"></div>
 </div>
 <p style="margin-top:16px">It's clock math, from the Math you actually use lesson. Going forwards is easy. Going back, from 8 to Amy's 6, means trying them all. With 23, that takes a moment. Real systems use numbers with hundreds of digits, or points on a curve. Then all computers in the world together couldn't do it.</p>
+<h3 id="curve" style="margin-top:28px">Points on a curve</h3>
+<p>Today, most key exchanges don't use huge numbers on a clock. They use points on a curve, such as y² = x³ + 7.</p>
+<p>There's a rule for "adding" two points. Draw a line through them. It hits the curve at a third point. Mirror that one, and you have the sum. Now start with a point G and add it to itself many times. Going forward is quick, because you can double: 2G, 4G, 8G. But if I only show you the start and the end, nobody knows a quick way to find out how many steps it took.</p>
+<p>Real systems do this on a clock too, so the "curve" is really a cloud of dots:</p>
+<pre>P = 17           # the clock
+def add(A, B):
+    if A is None: return B
+    if B is None: return A
+    (a, b), (c, d) = A, B
+    if a == c and (b+d) % P == 0:
+        return None
+    if A == B:
+        t, u = 3*a*a, 2*b
+    else:
+        t, u = d - b, c - a
+    m = t * pow(u, -1, P)
+    x = (m*m - a - c) % P
+    return x, (m*(a-x) - b) % P
+
+def times(n, A):
+    R = None
+    for i in range(n):
+        R = add(R, A)
+    return R
+
+G = (1, 5)
+amy, ben = 3, 7
+A = times(amy, G)
+B = times(ben, G)
+print(times(amy, B) ==
+      times(ben, A))</pre>
+<p>It prints True. Both have the same point, and only A and B were ever shown in public.</p>
+<p>Why bother? Because the known shortcuts for ordinary numbers don't work here. So a key of 256 bits is about as strong as one of 3,072 bits the old way. That means less to send, and less to calculate.</p>
 </div></section>
 
 <section class="band pale" id="sign"><div class="in">
@@ -121,6 +172,15 @@ canvas.px{width:100%;height:auto;image-rendering:pixelated;border-radius:6px;dis
  5 = 2 × 2 + 1      so the largest common divisor of 40 and 7 is 1</pre>
 <p>Read backward, the same lines answer another question: which number undoes "times 7", if we count around a clock with 40 hours? The answer is 23, because 7 × 23 = 161, and 161 is 4 × 40 + 1. So times 7 and then times 23 brings you back to where you started. In RSA, the open key and the secret key are such a pair. A computer finds the partner in a moment, even with hundreds of digits, but only if it knows the size of the clock. And that's the secret.</p>
 <p>If the size of the clock is a prime number, <b>every</b> number except 0 has such a partner. Then you can add, subtract, multiply and divide, and always stay on the clock. On a clock with 7 hours, 3 divided by 5 is 2, because 2 × 5 = 10, which is 3 on that clock. Mathematicians call this a <b>finite field</b>. AES calculates in one with 256 elements, one for each value of a byte. That one isn't a clock, because 256 isn't a prime number. It has its own rules for adding and multiplying bytes. The advantage: nothing gets rounded, and nothing grows too large.</p>
+<h3 id="same" style="margin-top:28px">One careless number opened a game console</h3>
+<p>A common way of signing needs a fresh random number for every signature. In December 2010, a group showed that Sony had used the same number each time for the PlayStation 3.</p>
+<p>Why is that so bad? Here's the idea with plain numbers. Every signature is a sum with two unknowns, the private key and the random number:</p>
+<ul>
+<li>First signature: 5 × key + random = 47</li>
+<li>Second signature: 8 × key + random = 62</li>
+</ul>
+<p>If the random number is the same, subtract one line from the other. It drops out: 3 × key = 15, so the key is 5. (The real sums are more complicated and on a clock, but they fail in the same way.)</p>
+<p>Newer methods avoid the danger. They don't pick the number by chance. They calculate it from the key and the message, so two different messages get two different numbers.</p>
 </div></section>
 
 <section class="band" id="chain"><div class="in">
@@ -134,6 +194,16 @@ canvas.px{width:100%;height:auto;image-rendering:pixelated;border-radius:6px;dis
 <div class="panel"><div class="chain" id="ctD"></div></div>
 </div>
 <p style="margin-top:16px">Certificates for websites live shorter and shorter lives. In 2025, browser makers and authorities agreed to cut the limit in steps, from 398 days to 47 days by March 2029. A stolen key is then useful for a shorter time. That's only a safety net: if a key is stolen, you replace it and have the certificate revoked (canceled) at once. Nobody can renew that often by hand, so programs do it. An expired certificate is still a classic reason why a large website is suddenly down.</p>
+<h3 id="logbook" style="margin-top:28px">The guard who can't be trusted</h3>
+<p>Your browser trusts well over a hundred authorities. Any one of them can vouch for any website. In 2011, someone broke into one of them, DigiNotar in the Netherlands, and made more than 500 false certificates. One was for Google. It was used to spy on people in Iran, probably around 300,000 of them.</p>
+<p>After that, browsers threw the company out, and it went bankrupt. But the bigger question was: how would you ever notice a false certificate?</p>
+<p>The answer is a public logbook, called <b>Certificate Transparency</b>:</p>
+<ul>
+<li>Every new certificate is written into open logs. All major browsers refuse one that has no receipt.</li>
+<li>Lines can be added, but never changed or removed. The entries are tied together with fingerprints, so cheating would show.</li>
+<li>Anybody can watch the logs. The owner of a shop can get a message whenever someone obtains a certificate for the shop's name.</li>
+</ul>
+<p>It doesn't stop a false certificate from being made. It makes sure that it can't be made in secret.</p>
 </div></section>
 
 <section class="band pale" id="hello"><div class="in">
@@ -146,6 +216,21 @@ canvas.px{width:100%;height:auto;image-rendering:pixelated;border-radius:6px;dis
 <div class="panel"><svg id="tlD" viewBox="0 0 340 270" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">The keys are thrown away afterwards. So even if a thief steals the shop's private key next year, yesterday's recorded traffic stays locked. That's called <a class="term" href="#words" data-g="fs">forward secrecy</a>.</p>
+<h3 id="ratchet" style="margin-top:28px">A new key for every message</h3>
+<p>In a chat, two phones may stay connected for years. If a thief gets the key once, must everything be lost, the past and the future? Messengers such as Signal and WhatsApp avoid that with two tricks at once.</p>
+<p><b>The past.</b> After each message, the key is put through a one-way function. The result is the next key, and the old one is deleted. You can go forward, never back.</p>
+<pre>from hashlib import sha256
+
+def mill(x):
+    return sha256(x).digest()
+
+key = b"shared secret"
+for n in range(3):
+    lock = mill(key + b"use")
+    key = mill(key + b"next")
+    print(n, lock.hex()[:8])</pre>
+<p><b>The future.</b> The phones also keep agreeing on a fresh secret, the way Amy and Ben did, and stir it in. A thief who had the old keys loses track as soon as that happens.</p>
+<p>Because it only turns one way, like the tool, it's called a <b>double ratchet</b>. The example shows the idea only. The real one uses more careful building blocks.</p>
 </div></section>
 
 <section class="band" id="modes"><div class="in">
@@ -159,6 +244,50 @@ canvas.px{width:100%;height:auto;image-rendering:pixelated;border-radius:6px;dis
 </div>
 <div class="panel"><canvas class="px" id="mdC" width="48" height="40" role="img" aria-label="A picture before or after encryption"></canvas></div>
 </div>
+<h3 id="mixing" style="margin-top:28px">How AES hides every pattern</h3>
+<p>In 1949, Claude Shannon named the two things that a good lock needs:</p>
+<ul>
+<li><b>Confusion.</b> The link between the key and the result should be a hopeless tangle.</li>
+<li><b>Diffusion.</b> Every bit of the message should touch the whole result.</li>
+</ul>
+<p>AES does both, with 16 bytes laid out as a square of 4 by 4. It repeats the same few steps 10 to 14 times:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Step</th><th>What happens</th><th>What it's for</th></tr></thead><tbody>
+<tr><td data-label="Step">Swap</td><td data-label="What happens">each byte is replaced, using a fixed table</td><td data-label="What it&#x27;s for">confusion</td></tr>
+<tr><td data-label="Step">Shift</td><td data-label="What happens">the rows are moved sideways</td><td data-label="What it&#x27;s for">diffusion</td></tr>
+<tr><td data-label="Step">Mix</td><td data-label="What happens">the four bytes of a column are blended</td><td data-label="What it&#x27;s for">diffusion</td></tr>
+<tr><td data-label="Step">Key</td><td data-label="What happens">a piece of the key is added</td><td data-label="What it&#x27;s for">without it, nobody can undo it</td></tr>
+</tbody></table>
+<p>Change one bit of the message. After one round, 4 of the 16 bytes may be different. After two, all 16. By the end, about half of all the bits have flipped, and nothing tells you which one you touched.</p>
+<p>None of this is secret. Everybody may read how AES works, and thousands have tried to break it. Only the key is secret.</p>
+<h3 id="twice" style="margin-top:28px">Never use the same number twice</h3>
+<p>Here's another way to lock. From the key, the computer makes a long row of bits that looks random, and mixes it with the message, bit by bit. That's called a <b>stream cipher</b>. To unlock, mix in the same row again.</p>
+<p>It's safe only if each row is used once. Watch what happens if not:</p>
+<pre>def mix(a, b):
+    return bytes(x ^ y
+        for x, y in zip(a, b))
+
+row = b"\x8f\x13\xc4\x5a\x77"
+one = mix(b"HELLO", row)
+two = mix(b"MONEY", row)
+both = mix(one, two)
+print(both ==
+      mix(b"HELLO", b"MONEY"))
+print(mix(both, b"HELLO"))</pre>
+<p>It prints True, and then b'MONEY'. The row has vanished. A thief who guesses one message can read the other, without ever knowing the key.</p>
+<p>So each message gets its own extra number, called a <b>nonce</b> ("number used once"). It isn't secret. It just must never come back with the same key. The first lock for Wi-Fi, WEP, had room for only about 16.8 million of them, so on a busy network they soon repeated. Some of them also gave away bits of the key. In 2001, researchers showed how to work out the whole key just by listening.</p>
+<h3 id="flip" style="margin-top:28px">Locked, but not sealed</h3>
+<p>Can someone change a message that they can't read? With a stream cipher, yes, if they know what stands where:</p>
+<pre>def mix(a, b):
+    return bytes(x ^ y
+        for x, y in zip(a, b))
+
+row = b"\x21\x9c\x05\xe8"
+sent = mix(b"$100", row)
+change = mix(b"$100", b"$900")
+bad = mix(sent, change)
+print(mix(bad, row))</pre>
+<p>It prints b'$900'. The thief never saw the key. So encryption alone doesn't protect a message from being changed.</p>
+<p>That's why modern methods lock and seal in one step. The receiver checks the seal first, and throws the message away if a single bit is wrong. The two you'll meet most are AES-GCM and ChaCha20-Poly1305. The second is quick on small devices whose chips have no special help for AES. If you ever have to choose: take one of these, from a well-known library.</p>
 </div></section>
 
 <section class="band pale" id="quantum"><div class="in">
@@ -172,6 +301,28 @@ canvas.px{width:100%;height:auto;image-rendering:pixelated;border-radius:6px;dis
 <div class="panel"><svg id="quD" viewBox="0 0 340 150" role="img"></svg><p class="msg" id="quM" aria-live="polite" style="margin-bottom:0"></p></div>
 </div>
 <p style="margin-top:16px">New methods are ready. The US standards body, NIST, published the first three in August 2024: one for agreeing on keys (ML-KEM) and two for signatures (ML-DSA and SLH-DSA). It plans to phase out the old ones by 2035. Ordinary locks such as AES with long keys, and good hashes, are much less affected.</p>
+<h3 id="know" style="margin-top:28px">Prove that you know, without saying what</h3>
+<p>A cave has a path in the shape of a ring. At the back is a door that opens only with a secret word. Peggy says she knows the word. Victor wants to be sure, but she won't tell him.</p>
+<p>So he waits outside while she walks in, left or right. Then he goes to the entrance and calls out, "Come back on the left!" If she knows the word, she always can. If she doesn't, she has to be lucky: she was on the correct side only half of the time.</p>
+<p>Once proves little. But after 20 rounds, a cheat would get through about once in a million times. Victor is convinced, and he still doesn't know the word. This is a <b>zero-knowledge proof</b>.</p>
+<p>Computers do it with numbers instead of caves. You could show that you're over 18 without showing your date of birth. Some digital money uses it to prove that a payment is in order without showing how much was paid.</p>
+<h3 id="blind" style="margin-top:28px">Doing sums on locked numbers</h3>
+<p>Normally, a computer has to unlock data to work with it. Does it?</p>
+<p><b>Together, without showing.</b> Three friends want to know their average pay, but nobody wants to say what they earn. Each splits their number into three random-looking pieces and gives one to each friend. Everybody adds up the pieces they hold, and only those sums are shown:</p>
+<pre>import random
+pay = [3000, 4200, 5100]
+M = 10**9
+held = [0, 0, 0]
+for p in pay:
+    a = random.randrange(M)
+    b = random.randrange(M)
+    c = (p - a - b) % M
+    held[0] += a
+    held[1] += b
+    held[2] += c
+print(sum(held) % M / 3)</pre>
+<p>It prints 4100.0, and no friend has seen another's pay. This is called <b>secure multi-party computation</b>.</p>
+<p><b>On someone else's computer.</b> With <b>homomorphic encryption</b>, a server adds and multiplies locked numbers and returns a locked answer. It never learns anything. In 2009, Craig Gentry showed how to do that for any calculation. The first version took about half an hour for one tiny step. It's far quicker today, but still much slower than normal computing, so it's used only for special jobs.</p>
 </div></section>
 
 <section class="band" id="fail"><div class="in">
@@ -193,6 +344,10 @@ canvas.px{width:100%;height:auto;image-rendering:pixelated;border-radius:6px;dis
 </tbody></table>
 <p>Voting is the hardest line. With a bank, you can look at your statement afterward, and complain. With a secret vote, nobody may know what you chose, so a mistake is hard to find. That's why many experts want a paper record as well.</p>
 <p>There's also a different idea: hiding <b>that</b> there's a message at all. That's <b>steganography</b>. In a photo, each color is a number from 0 to 255. Change only the last bit, say from 200 to 201, and no eye will see it. One photo with 1,000,000 pixels and three colors has room for 3,000,000 bits, about 375 kilobytes. But hidden isn't locked. Whoever suspects something can look for it. So encrypt first, and then hide.</p>
+<h3 id="chance" style="margin-top:28px">When the dice were loaded</h3>
+<p>In 2006, someone tidied up a security program in Debian, a popular kind of Linux. A checking tool had complained about two lines, so they were taken out. Those lines had fed chance into the machine that makes keys.</p>
+<p>After that, the only thing left that varied was the number of the running program, and there were just 32,768 of those. For each type of key, that's how many different ones could come out. A key that should have been one in more than you can imagine was one of 32,768. A computer can try them all in no time.</p>
+<p>Nobody noticed for almost two years. The keys looked fine, and everything worked. That's the trouble with chance: <b>you can't see from a number whether it was hard to guess.</b> So use your system's secure source, and don't touch it.</p>
 </div></section>
 
 
@@ -203,7 +358,7 @@ canvas.px{width:100%;height:auto;image-rendering:pixelated;border-radius:6px;dis
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Website certificates shrink from 398 to 47 days by March 2029.<span><a href="https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/">Ballot SC081v3: Introduce Schedule of Reducing Validity and Data Reuse Periods</a>, CA/Browser Forum. This can change. Next check due: March 2027.</span></li><li>NIST published its first quantum-safe standards in August 2024.<span><a href="https://csrc.nist.gov/projects/post-quantum-cryptography">Post-Quantum Cryptography</a>, NIST. This can change. Next check due: August 2027.</span></li><li>TLS 1.3 is defined by RFC 9846, from July 2026.<span><a href="https://www.rfc-editor.org/info/rfc9846/">RFC 9846: The Transport Layer Security (TLS) Protocol Version 1.3</a>, IETF.</span></li><li>A certificate must be revoked at once if its key is stolen.<span><a href="https://knowledge.digicert.com/solution/triggers-timelines-for-revocation-of-tls-certificates">Triggers and timelines for revocation of TLS certificates</a>, DigiCert.</span></li><li>Two people can agree on a secret in public, as shown in 1976.<span><a href="https://ee.stanford.edu/~hellman/publications/24.pdf">New Directions in Cryptography</a>, Whitfield Diffie and Martin Hellman, 1976.</span></li><li>Hashed taxi numbers were worked out in under two hours.<span><a href="https://www.helpnetsecurity.com/2014/06/24/improperly-anonymized-taxi-logs-reveal-drivers-identity-movements/">NYC taxi logs</a>, Help Net Security, 2014.</span></li></ul>
+<ul><li>Website certificates shrink from 398 to 47 days by March 2029.<span><a href="https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/">Ballot SC081v3: Introduce Schedule of Reducing Validity and Data Reuse Periods</a>, CA/Browser Forum. This can change. Next check due: March 2027.</span></li><li>NIST published its first quantum-safe standards in August 2024.<span><a href="https://csrc.nist.gov/projects/post-quantum-cryptography">Post-Quantum Cryptography</a>, NIST. This can change. Next check due: August 2027.</span></li><li>TLS 1.3 is defined by RFC 9846, from July 2026.<span><a href="https://www.rfc-editor.org/info/rfc9846/">RFC 9846: The Transport Layer Security (TLS) Protocol Version 1.3</a>, IETF.</span></li><li>A certificate must be revoked at once if its key is stolen.<span><a href="https://knowledge.digicert.com/solution/triggers-timelines-for-revocation-of-tls-certificates">Triggers and timelines for revocation of TLS certificates</a>, DigiCert.</span></li><li>Two people can agree on a secret in public, as shown in 1976.<span><a href="https://ee.stanford.edu/~hellman/publications/24.pdf">New Directions in Cryptography</a>, Whitfield Diffie and Martin Hellman, 1976.</span></li><li>Hashed taxi numbers were worked out in under two hours.<span><a href="https://www.helpnetsecurity.com/2014/06/24/improperly-anonymized-taxi-logs-reveal-drivers-identity-movements/">NYC taxi logs</a>, Help Net Security, 2014.</span></li><li>Counting letters, first described by Al-Kindi.<span><a href="https://en.wikipedia.org/wiki/Frequency_analysis">Frequency analysis</a>, Wikipedia.</span></li><li>The steps and rounds of AES.<span><a href="https://en.wikipedia.org/wiki/Advanced_Encryption_Standard">Advanced Encryption Standard</a>, Wikipedia.</span></li><li>How the first lock for Wi-Fi was broken, 2001.<span><a href="https://en.wikipedia.org/wiki/Fluhrer,_Mantin_and_Shamir_attack">Fluhrer, Mantin and Shamir attack</a>, Wikipedia.</span></li><li>256 bits on a curve compare with 3,072 bits of RSA.<span><a href="https://en.wikipedia.org/wiki/Elliptic-curve_cryptography">Elliptic-curve cryptography</a>, Wikipedia.</span></li><li>The game console that signed with the same number.<span><a href="https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm">Elliptic Curve Digital Signature Algorithm</a>, Wikipedia.</span></li><li>Debian made keys with too little chance, 2006 to 2008.<span><a href="https://www.schneier.com/blog/archives/2008/05/random_number_b.html">Random Number Bug in Debian Linux</a>, Bruce Schneier.</span></li><li>More than 500 false certificates, 2011.<span><a href="https://en.wikipedia.org/wiki/DigiNotar">DigiNotar</a>, Wikipedia.</span></li><li>How the public logbook of certificates works.<span><a href="https://certificate.transparency.dev/howctworks/">How CT works</a>, Certificate Transparency.</span></li><li>A new key for each message.<span><a href="https://signal.org/docs/specifications/doubleratchet/">The Double Ratchet Algorithm</a>, Signal.</span></li><li>Two files with the same SHA-1 fingerprint, 2017.<span><a href="https://shattered.io/">SHAttered</a>, CWI Amsterdam and Google.</span></li><li>Pairs for MD5, from 2004 on.<span><a href="https://en.wikipedia.org/wiki/MD5">MD5</a>, Wikipedia.</span></li><li>The cave, and proofs that give nothing away.<span><a href="https://en.wikipedia.org/wiki/Zero-knowledge_proof">Zero-knowledge proof</a>, Wikipedia.</span></li><li>Calculating with locked numbers, and how slow it was.<span><a href="https://en.wikipedia.org/wiki/Homomorphic_encryption">Homomorphic encryption</a>, Wikipedia.</span></li><li>Firefox also asks for a receipt since 2025.<span><a href="https://blog.transparency.dev/ct-in-firefox">Certificate Transparency in Firefox</a>, transparency.dev, 2025.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://www.rfc-editor.org/info/rfc9846/">RFC 9846, TLS 1.3</a> (July 2026); <a href="https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/">CA/Browser Forum, certificate lifetimes</a>; <a href="https://csrc.nist.gov/projects/post-quantum-cryptography">NIST, post-quantum cryptography</a>. The small sums are real, but far too small to be safe. Never use them for anything secret. The picture is scrambled with a simple stand-in for AES.</p></div></div><!--/sources-->
 </div></section>
 

@@ -71,6 +71,11 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><svg id="liD" viewBox="0 0 340 190" role="img" style="width:100%;height:auto;display:block"></svg></div>
 </div>
 <p style="margin-top:16px">The WannaCry attack on May 12, 2017, hit at least 81 of 236 hospital trusts in England. The patch had been out since March. If attackers use a hole <b>before</b> there's a patch, it's called a <a class="term" href="#words" data-g="zero">zero-day</a>.</p>
+<h3 id="switch" style="margin-top:28px">The switch hidden in WannaCry</h3>
+<p>In May 2017, the WannaCry worm spread through hospitals, factories and railways in about 150 countries. Then Marcus Hutchins, a young researcher, looked at its code. He saw that it first tried to reach a website with a long, meaningless name. The name belonged to nobody, so he registered it.</p>
+<p>The worm slowed down almost at once. It worked like this: <b>if the website answers, stop.</b> Until then, it had never answered. Nobody knows for certain why that was in there.</p>
+<p>It didn't bring back a single file, and new versions without the same weakness soon appeared. But it gave many people the hours they needed to install the patch.</p>
+<p>Six weeks later came NotPetya. It looked like ransomware and asked for $300. But there was no way to get the files back, even for those who paid. It was made to destroy, and it had arrived in an update of a tax program. <b>That's one more reason for backups that nobody can reach over the network.</b></p>
 </div></section>
 
 <section class="band pale" id="name"><div class="in">
@@ -105,6 +110,11 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <tr><td data-label="Name">Meltdown and Spectre</td><td data-label="Year">2018</td><td data-label="What was wrong">The processor's guessing left readable traces</td><td data-label="What it teaches">Sometimes the hole is in the hardware</td></tr>
 </tbody></table>
 <p>Most of the holes fall into a few groups: memory handled wrongly, a missing check, bad timing, and rights that are too wide. That's why systems are built in layers. If one wall has a hole, the next should hold.</p>
+<h3 id="shown" style="margin-top:28px">One small tool, in countless programs</h3>
+<p>In December 2021, a flaw became known in Log4j, a small tool that writes down what happens in a program. Countless Java programs use it, often without their owners knowing.</p>
+<p>The tool was too helpful. If a line contained a certain pattern, it didn't just write the line down. It went to the address in it and loaded what was there. And what ends up in a log? User names, search words, even the name of a browser. So a stranger only had to type something in, and the server would run their program.</p>
+<p>The rule that was broken is one you know from SQL injection: <b>what a visitor types is data. It must never become an instruction.</b></p>
+<p>And there was a second lesson. The repair was quick. What took months was the question: "Where do we have this thing?" That's why the list of ingredients, the SBOM, became so important.</p>
 </div></section>
 
 <section class="band pale" id="parts"><div class="in">
@@ -125,6 +135,15 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <li><b>Slip in between.</b> The system checks a file, and a moment later opens it. If somebody swaps the file in that moment, the check was for nothing.</li>
 </ul>
 <p>The defenses have a pattern: set limits, keep programs apart, and do the check and the action in one step.</p>
+<h3 id="gap" style="margin-top:28px">Jumping over the gap</h3>
+<p>Some computers are so important that they're connected to nothing. That's called an <b>air gap</b>. Is that safe?</p>
+<p>In 2010, a small company in Belarus found a program that was later named Stuxnet. It traveled on USB sticks. On most computers, it did nothing harmful. It was looking for one particular kind of machine control. There, it made motors run too fast and then too slow, so that they broke, and it showed the people in the control room that all was well. Its target was probably a plant in Iran that enriched uranium. Many reports say that the United States and Israel built it. Neither has officially confirmed it.</p>
+<p>Three things to remember:</p>
+<ul>
+<li>An air gap slows an attack down. It doesn't stop one, because people carry things in and out.</li>
+<li>Programs can break things in the real world.</li>
+<li>If the display comes from the same computer that was attacked, don't believe it. Measure in a second, independent way.</li>
+</ul>
 </div></section>
 
 <section class="band" id="detect"><div class="in">
@@ -152,6 +171,22 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><svg id="woD" viewBox="0 0 340 340" role="img" style="width:100%;height:auto;display:block"></svg></div>
 </div>
 <p style="margin-top:16px">As with vaccines, the patched ones protect the others too, because the worm finds no way through. Walls inside a network do the same job. That's why companies divide theirs into sections.</p>
+<h3 id="again" style="margin-top:28px">The worm that was only meant to look around</h3>
+<p>On the evening of November 2, 1988, a student named Robert Morris let a program loose on the early internet. It wasn't meant to destroy anything. It copied itself through known weak spots and by guessing simple passwords.</p>
+<p>Each copy asked first, "Are you already here?" But Morris feared that people would simply answer "yes" to keep it out. So one time in seven, it moved in anyway. That small number was the disaster. Computers were infected again and again, until they had no strength left for anything else.</p>
+<p>How many? You'll read "6,000 computers, a tenth of the internet". That was a guess: about 60,000 computers in all, and perhaps one in ten of them. Others thought it was far fewer.</p>
+<p>Morris was the first person found guilty by a jury under a new US law against computer crime. Two things stayed. People founded the first emergency team for the internet. And there's a lesson for everybody who writes programs: something that copies itself doesn't forgive a mistake.</p>
+<h3 id="ten" style="margin-top:28px">Ten minutes around the world</h3>
+<p>In January 2003, the worm SQL Slammer reached most of its 75,000 victims within ten minutes. How can that be?</p>
+<p>It was tiny. With only 376 bytes, it fit into a single packet. And it didn't wait for an answer. It threw copies at random addresses as fast as the line allowed.</p>
+<p>Growth did the rest. Say that the number doubles every 10 seconds:</p>
+<pre>n, seconds = 1, 0
+while n &lt; 75_000:
+    n = n * 2
+    seconds += 10
+print(seconds / 60)</pre>
+<p>It prints about 2.8 minutes. In real life, it was even a little faster at first: 8.5 seconds. Then the lines were so full that the worm slowed itself down. Still, no person can react to that. By the time somebody has picked up the phone, it's over.</p>
+<p>So the defense has to be there before: the patch (it had been out for six months), a firewall that lets in only what's needed, and walls inside the network.</p>
 </div></section>
 
 <section class="band" id="people"><div class="in">
@@ -192,7 +227,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Google&#x27;s team gives 90 days, then 60 from February 2027, then 30 from January 2028.<span><a href="https://projectzero.google/vulnerability-disclosure-policy.html">Vulnerability Disclosure Policy</a>, Google Project Zero. This can change. Next check due: February 2027.</span></li><li>The US list of exploited holes had 1,484 entries at the end of 2025.<span><a href="https://www.securityweek.com/cisa-kev-catalog-expanded-20-in-2025-topping-1480-entries/">CISA KEV Catalog Expanded 20% in 2025, Topping 1,480 Entries</a>, SecurityWeek. This can change. Next check due: January 2027.</span></li><li>WannaCry hit at least 81 of 236 hospital trusts in England.<span><a href="https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/">Investigation: WannaCry cyber attack and the NHS</a>, UK National Audit Office.</span></li><li>The update against EternalBlue was out before WannaCry.<span><a href="https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks">Customer Guidance for WannaCrypt attacks</a>, Microsoft, 2017.</span></li><li>What Dirty COW was, and how long it was there.<span><a href="https://en.wikipedia.org/wiki/Dirty_COW">Dirty COW</a>, Wikipedia.</span></li></ul>
+<ul><li>Google&#x27;s team gives 90 days, then 60 from February 2027, then 30 from January 2028.<span><a href="https://projectzero.google/vulnerability-disclosure-policy.html">Vulnerability Disclosure Policy</a>, Google Project Zero. This can change. Next check due: February 2027.</span></li><li>The US list of exploited holes had 1,484 entries at the end of 2025.<span><a href="https://www.securityweek.com/cisa-kev-catalog-expanded-20-in-2025-topping-1480-entries/">CISA KEV Catalog Expanded 20% in 2025, Topping 1,480 Entries</a>, SecurityWeek. This can change. Next check due: January 2027.</span></li><li>WannaCry hit at least 81 of 236 hospital trusts in England.<span><a href="https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/">Investigation: WannaCry cyber attack and the NHS</a>, UK National Audit Office.</span></li><li>The update against EternalBlue was out before WannaCry.<span><a href="https://www.microsoft.com/en-us/msrc/blog/2017/05/customer-guidance-for-wannacrypt-attacks">Customer Guidance for WannaCrypt attacks</a>, Microsoft, 2017.</span></li><li>What Dirty COW was, and how long it was there.<span><a href="https://en.wikipedia.org/wiki/Dirty_COW">Dirty COW</a>, Wikipedia.</span></li><li>The worm of 1988, and the guess of 6,000.<span><a href="https://en.wikipedia.org/wiki/Morris_worm">Morris worm</a>, Wikipedia.</span></li><li>75,000 victims within ten minutes.<span><a href="https://en.wikipedia.org/wiki/SQL_Slammer">SQL Slammer</a>, Wikipedia.</span></li><li>What Stuxnet did, and what is confirmed.<span><a href="https://en.wikipedia.org/wiki/Stuxnet">Stuxnet</a>, Wikipedia.</span></li><li>The switch in WannaCry.<span><a href="https://en.wikipedia.org/wiki/WannaCry_ransomware_attack">WannaCry ransomware attack</a>, Wikipedia.</span></li><li>NotPetya came in an update and could not be undone.<span><a href="https://en.wikipedia.org/wiki/2017_Ukraine_ransomware_attacks">2017 Ukraine ransomware attacks</a>, Wikipedia.</span></li><li>The flaw in Log4j.<span><a href="https://en.wikipedia.org/wiki/Log4Shell">Log4Shell</a>, Wikipedia.</span></li><li>A jury found Morris guilty in January 1990.<span><a href="https://www.chronicle.com/article/ex-student-at-cornell-is-convicted-of-paralyzing-computers-on-network/">Ex-Student at Cornell Is Convicted of Paralyzing Computers on Network</a>, The Chronicle of Higher Education, 1990.</span></li><li>Doubling every 8.5 seconds, until the lines were full.<span><a href="https://www.caida.org/catalog/papers/2003_sapphire/">The Spread of the Sapphire/Slammer Worm</a>, CAIDA, 2003.</span></li></ul>
 <div class="srckeep"><p class="src">The computers, holes and nights here are made up. The score uses the public formula of CVSS 3.1 with a few of its questions. Version 4.0 is newer and calculates differently. Sources: <a href="https://www.nao.org.uk/reports/investigation-wannacry-cyber-attack-and-the-nhs/">UK National Audit Office on WannaCry</a>, <a href="https://www.securityweek.com/cisa-kev-catalog-expanded-20-in-2025-topping-1480-entries/">SecurityWeek on the list of used holes</a>, <a href="https://projectzero.google/vulnerability-disclosure-policy.html">Google Project Zero's rules</a>. General information, not legal advice.</p></div></div><!--/sources-->
 </div></section>
 
