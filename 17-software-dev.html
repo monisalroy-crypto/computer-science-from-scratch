@@ -193,6 +193,16 @@ svg.git{width:100%;height:auto;display:block}
 <tr><td data-label="Test">Acceptance test</td><td data-label="What it looks at">The customer decides</td><td data-label="Example for an online store">The owner of the store tries a real working day: "Yes, I can use this"</td></tr>
 </tbody></table>
 <p>The further down, the closer to real life, but also the slower, and the harder it is to find the cause. So most teams have many small tests and only a few large ones. Besides "is it correct?", there are other questions to test: is it fast enough, safe, and easy to use?</p>
+<h3 id="flaky" style="margin-top:28px">The test that sometimes fails</h3>
+<p>The worst test isn't the one that fails. It's the one that fails <b>sometimes</b>, although nothing has changed. It's called flaky.</p>
+<p>Say that each of 200 tests fails by chance once in 100 runs. How often are all 200 green? 0.99 multiplied by itself 200 times is 13%. So 87 of 100 runs show red for no reason. Soon nobody believes red any more, and then a real mistake slips through.</p>
+<p>In 2016, Google wrote that almost 16% of its tests were flaky to some degree. The usual reasons are:</p>
+<ul>
+<li>The test waits "2 seconds" instead of waiting until the thing is there.</li>
+<li>Two tests share the same data.</li>
+<li>The test depends on today's date, or on another company's server.</li>
+</ul>
+<p>Repair such a test or take it out until it's repaired. Running it again until it's green only hides the problem.</p>
 </div></section>
 
 <section class="band" id="review"><div class="in">
@@ -318,7 +328,7 @@ svg.git{width:100%;height:auto;display:block}
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>A CRM is about customers, an ERP about running the company.<span><a href="https://www.ibm.com/think/topics/erp-vs-crm">ERP vs CRM: What&#x27;s the Difference?</a>, IBM.</span></li><li>Adding people to a late project makes it later.<span><a href="https://en.wikipedia.org/wiki/The_Mythical_Man-Month">The Mythical Man-Month</a>, Wikipedia.</span></li><li>Five measures for one program at a time.<span><a href="https://dora.dev/guides/dora-metrics/">DORA&#x27;s software delivery performance metrics</a>, DORA.</span></li><li>The Flickr talk about many releases a day, 2009.<span><a href="https://paulhammond.org/2009/06/velocity">Dev and Ops Cooperation at Velocity 2009</a>, Paul Hammond.</span></li></ul>
+<ul><li>A CRM is about customers, an ERP about running the company.<span><a href="https://www.ibm.com/think/topics/erp-vs-crm">ERP vs CRM: What&#x27;s the Difference?</a>, IBM.</span></li><li>Adding people to a late project makes it later.<span><a href="https://en.wikipedia.org/wiki/The_Mythical_Man-Month">The Mythical Man-Month</a>, Wikipedia.</span></li><li>Almost 16% of tests were flaky.<span><a href="https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html">Flaky Tests at Google and How We Mitigate Them</a>, Google, 2016.</span></li><li>Five measures for one program at a time.<span><a href="https://dora.dev/guides/dora-metrics/">DORA&#x27;s software delivery performance metrics</a>, DORA.</span></li><li>The Flickr talk about many releases a day, 2009.<span><a href="https://paulhammond.org/2009/06/velocity">Dev and Ops Cooperation at Velocity 2009</a>, Paul Hammond.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>

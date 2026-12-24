@@ -146,6 +146,16 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><canvas id="ppC" class="px" width="112" height="84" role="img"></canvas></div>
 </div>
+<h3 id="depth" style="margin-top:28px">Which one is in front?</h3>
+<p>A tree stands in front of a house. How does the chip know that the tree hides it? You could paint the far things first and the near things over them. But that fails when two shapes go through each other.</p>
+<p>The usual answer is simpler: remember a distance for every dot on the screen.</p>
+<ul>
+<li>Before the picture begins, every distance is "endless".</li>
+<li>The house wants to color a dot, at distance 20. That's nearer than endless. So color it, and write down 20.</li>
+<li>The tree wants the same dot, at distance 8. Nearer: color it, and write down 8.</li>
+<li>A cloud wants it too, at distance 900. Farther: do nothing.</li>
+</ul>
+<p>The order no longer matters. The list of distances is called the <b>depth buffer</b>, or z-buffer. If two surfaces are almost equally far away, tiny rounding errors decide, and you see them flicker.</p>
 </div></section>
 
 <section class="band" id="light"><div class="in">
@@ -163,6 +173,30 @@ light = max(light, 0)
 shine = dot(mirror, to_eye) ** 40
 <span id="shL"></span>color = base * light + shine</pre></div>
 </div>
+<h3 id="corner" style="margin-top:28px">Why a ball of triangles looks round</h3>
+<p>A ball in a game is made of flat triangles. Why don't you see the corners?</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Method</th><th>Where the light is worked out</th><th>How it looks</th></tr></thead><tbody>
+<tr><td data-label="Method">Flat</td><td data-label="Where the light is worked out">Once for each triangle</td><td data-label="How it looks">Like a cut gem</td></tr>
+<tr><td data-label="Method">Gouraud, 1971</td><td data-label="Where the light is worked out">At the corners, and mixed in between</td><td data-label="How it looks">Smooth, but small highlights get lost</td></tr>
+<tr><td data-label="Method">Phong, 1975</td><td data-label="Where the light is worked out">At every dot, with a direction mixed from the corners</td><td data-label="How it looks">Smooth, with sharp highlights</td></tr>
+</tbody></table>
+<p>The shape is the same in all three. Only the <b>light</b> changes, and your eye believes the light. Look at the edge of the ball, though. There you can still see the corners.</p>
+<h3 id="magic" style="margin-top:28px">A strange number that made games faster</h3>
+<p>To work out light, an arrow must be brought to length 1. For that you divide by a square root, millions of times a second. In the 1990s, that was slow. The game Quake III used a trick, and in 2005 everybody could read its code. Here it is in Python:</p>
+<pre>import struct
+
+def fast(x):
+    b = struct.pack("f", x)
+    i = struct.unpack("I", b)[0]
+    i = 0x5F3759DF - (i &gt;&gt; 1)
+    b = struct.pack("I", i)
+    y = struct.unpack("f", b)[0]
+    z = 0.5 * x * y * y
+    return y * (1.5 - z)
+
+print(fast(4.0))   # 0.4991...</pre>
+<p>The right answer is 0.5. How does it work? A computer stores a number with a point as a power of 2 and a rest. If you read those bits as a whole number, you get roughly its <b>logarithm</b>. Halving a logarithm means taking a root, and the minus sign means "one divided by". So one shift and one subtraction give a rough answer, wrong by at most about 3.5%. The last line improves it to less than 0.2%.</p>
+<p>Today's chips have an instruction for this, so nobody needs the trick any more. But it shows how useful it is to know what's really in the memory.</p>
 </div></section>
 
 <section class="band pale" id="ray"><div class="in">
@@ -206,7 +240,7 @@ shine = dot(mirror, to_eye) ** 40
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>The main steps of the graphics pipeline, in order.<span><a href="https://wikis.khronos.org/opengl/Rendering_Pipeline">Rendering Pipeline Overview</a>, Khronos Group.</span></li><li>Cones, rods, and how common red-green color blindness is.<span><a href="https://openstax.org/books/introduction-behavioral-neuroscience/pages/6-2-the-retina">Introduction to Behavioral Neuroscience, 6.2 The Retina</a>, OpenStax.</span></li><li>Some bright screen colors can&#x27;t be printed.<span><a href="https://helpx.adobe.com/creative-cloud/apps/colors/understand-color-modes.html">About color modes</a>, Adobe.</span></li><li>From how many pictures per second we see movement.<span><a href="https://en.wikipedia.org/wiki/Frame_rate">Frame rate</a>, Wikipedia.</span></li></ul>
+<ul><li>The main steps of the graphics pipeline, in order.<span><a href="https://wikis.khronos.org/opengl/Rendering_Pipeline">Rendering Pipeline Overview</a>, Khronos Group.</span></li><li>Cones, rods, and how common red-green color blindness is.<span><a href="https://openstax.org/books/introduction-behavioral-neuroscience/pages/6-2-the-retina">Introduction to Behavioral Neuroscience, 6.2 The Retina</a>, OpenStax.</span></li><li>Some bright screen colors can&#x27;t be printed.<span><a href="https://helpx.adobe.com/creative-cloud/apps/colors/understand-color-modes.html">About color modes</a>, Adobe.</span></li><li>Light at the corners, mixed in between.<span><a href="https://en.wikipedia.org/wiki/Gouraud_shading">Gouraud shading</a>, Wikipedia.</span></li><li>How the strange number works.<span><a href="https://en.algorithmica.org/hpc/arithmetic/rsqrt/">Fast Inverse Square Root</a>, Algorithmica.</span></li><li>From how many pictures per second we see movement.<span><a href="https://en.wikipedia.org/wiki/Frame_rate">Frame rate</a>, Wikipedia.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://wikis.khronos.org/opengl/Rendering_Pipeline">Khronos, rendering pipeline overview</a>. The pictures are drawn by simple programs on this page. Real game engines follow the same ideas with far more detail.</p></div></div><!--/sources-->
 </div></section>
 

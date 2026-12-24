@@ -92,6 +92,22 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><canvas id="juC" width="560" height="400" role="img" aria-label="A figure jumps onto a platform"></canvas></div>
 </div>
 <p style="margin-top:16px">Real gravity feels wrong in most games. So designers cheat: they pull the figure down faster than up, and still let you jump a moment <b>after</b> you've run over the edge. Nobody notices. It simply feels fair.</p>
+<h3 id="kind" style="margin-top:28px">Being kind to the player</h3>
+<p>Players say "I pressed jump!", and the computer says "you were already in the air". Both are right. The finger was 0.05 seconds late. Good games take the player's side:</p>
+<ul>
+<li><b>A moment of grace.</b> For a few pictures after the edge, a jump still counts. It's often called coyote time, after the cartoon animal that runs on in the air.</li>
+<li><b>A good memory.</b> If you press just before you land, the game keeps the wish and jumps on landing.</li>
+<li><b>A short press.</b> If you let go early, the jump is lower.</li>
+</ul>
+<pre>if on_ground:
+    grace = 6
+else:
+    grace = grace - 1
+
+if pressed and grace &gt; 0:
+    jump()
+    grace = 0</pre>
+<p>After a jump, grace is set to 0, or a second press would jump again in the air. The 6 is a number of pictures, so about 0.1 seconds at 60 pictures a second. It's better to count seconds, so that it feels the same on every screen.</p>
 </div></section>
 
 <section class="band pale" id="hit"><div class="in">
@@ -116,6 +132,16 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><svg id="fsD" viewBox="0 0 340 250" role="img"></svg></div>
 </div>
+<h3 id="ghosts" style="margin-top:28px">Four ghosts, four simple rules</h3>
+<p>In Pac-Man, the four ghosts seem to have characters and even to work together. In fact, each has one rule for the square it wants to reach:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Ghost</th><th>Where it wants to go</th></tr></thead><tbody>
+<tr><td data-label="Ghost">Red</td><td data-label="Where it wants to go">The square you're on</td></tr>
+<tr><td data-label="Ghost">Pink</td><td data-label="Where it wants to go">Four squares in front of you</td></tr>
+<tr><td data-label="Ghost">Blue</td><td data-label="Where it wants to go">Take the spot two squares in front of you. Go from the red ghost to that spot, and the same way again</td></tr>
+<tr><td data-label="Ghost">Orange</td><td data-label="Where it wants to go">To you, if you're more than eight squares away. Otherwise to its own corner</td></tr>
+</tbody></table>
+<p>At each crossing, a ghost simply takes the way that looks nearest to its goal. It doesn't plan a route. From time to time, all four give up and head for their corners, so that you can breathe.</p>
+<p>No ghost has the rule "surround the player". But the designer, Toru Iwatani, wanted exactly that. So he gave each ghost its own way to move: one follows, one cuts you off, and the others confuse you. When a game needs a real way around walls, it uses the search from the lesson <a href="maps.html">maps</a>.</p>
 </div></section>
 
 <section class="band pale" id="bullet"><div class="in">
@@ -156,6 +182,10 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><svg id="neD" viewBox="0 0 340 230" role="img"></svg></div>
 </div>
+<h3 id="rewind" style="margin-top:28px">Who hit whom?</h3>
+<p>There are two old ways to play together. In the first, computers send each other only the key presses, and each works out the whole game. That needs very little data. But everybody waits for the slowest line, and if two computers round one number differently, their worlds drift apart.</p>
+<p>In the second, a server decides, as shown above. Then your screen shows the others a little late, for example by a tenth of a second. You aim exactly at someone, but on the server that player has already moved on. A miss?</p>
+<p>So some games let the server <b>turn back the clock</b>. It remembers where everyone was during the last second. When your shot arrives, it looks at the moment you saw, and judges by that. It's fair to you. The other player may be hit after they've already run behind a wall. There's no way to be fair to both. A designer has to choose.</p>
 </div></section>
 
 <section class="band" id="engine"><div class="in">
@@ -173,6 +203,33 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><p style="margin-top:0"><b>Your first game</b></p><ol style="margin-bottom:0"><li>Choose something tiny. Pong, not a world.</li><li>Draw boxes instead of figures. Pictures come last.</li><li>Get it playable on the first evening, however ugly.</li><li>Let a friend play, and say nothing. Watch where they get stuck.</li><li>Finish it. A small finished game teaches you more than a large half-finished one.</li></ol></div>
 </div>
+<h3 id="seed" style="margin-top:28px">A whole world in one number</h3>
+<p>How can a game have more land than fits on a disk? It doesn't store the land. It stores the <b>recipe</b>.</p>
+<pre>def world(seed):
+    row = ""
+    n = seed
+    for x in range(24):
+        n = n * 1103515245
+        n = (n + 12345) % 2**31
+        k = n // 65536 % 4
+        row += ".:#^"[k]
+    return row
+
+print(world(7))
+print(world(7))
+print(world(8))</pre>
+<p>The numbers look random, but the same start always gives the same row. That start is the <b>seed</b>. Two friends who type the same seed walk through the same hills. In 1984, the game Elite made 2,048 star systems this way, on a home computer. Six bytes were enough to describe each one.</p>
+<p>Real land isn't that wild, though. A mountain stands next to a hill, not next to the sea. So games choose random slopes at widely spaced points and blend smoothly between them. That's the idea of <b>Perlin noise</b>. Add a coarse one for mountains and a fine one for stones, and it looks like a landscape.</p>
+<h3 id="fun" style="margin-top:28px">Not too easy, not too hard</h3>
+<p>If a game is too hard, you get angry. If it's too easy, you get bored. In between is a narrow road where you forget the time. The psychologist Mihaly Csikszentmihalyi called this <b>flow</b>.</p>
+<p>The player gets better all the time, so the game must get harder all the time. But not in a straight line. After a hard part comes an easier one, to enjoy what you've learned. A common plan for a level is:</p>
+<ul>
+<li>Show the new idea where nothing can go wrong.</li>
+<li>Use it in earnest.</li>
+<li>Add a twist.</li>
+<li>Let the player show it off once, and move on.</li>
+</ul>
+<p>A good lesson works the same way. So does a good first day with a new program.</p>
 </div></section>
 
 
@@ -183,7 +240,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>An engine can run physics in fixed steps, apart from the pictures.<span><a href="https://docs.unity.com/en-us/engine/current/manual/scripting/managing-time-and-frame-rate/fixed-updates">Fixed updates</a>, Unity documentation.</span></li></ul>
+<ul><li>An engine can run physics in fixed steps, apart from the pictures.<span><a href="https://docs.unity.com/en-us/engine/current/manual/scripting/managing-time-and-frame-rate/fixed-updates">Fixed updates</a>, Unity documentation.</span></li><li>What each ghost wants.<span><a href="https://www.gamedeveloper.com/design/the-pac-man-dossier">The Pac-Man Dossier</a>, Jamey Pittman, Game Developer.</span></li><li>2,048 star systems from six bytes each.<span><a href="https://elite.bbcelite.com/deep_dives/twisting_the_system_seeds.html">Twisting the system seeds</a>, Mark Moxon.</span></li><li>Random slopes on a grid, blended.<span><a href="https://en.wikipedia.org/wiki/Perlin_noise">Perlin noise</a>, Wikipedia.</span></li><li>The server remembers one second.<span><a href="https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking?uselang=zh">Source Multiplayer Networking</a>, Valve.</span></li><li>He wanted the ghosts to surround the player.<span><a href="https://www.oocities.org/siliconvalley/heights/5874/iwatani.htm">Interview with Toru Iwatani, 1986 (from the book Programmers at Work)</a>, OoCities (archive).</span></li></ul>
 <div class="srckeep"><p class="src">All the games on this page are simplified and run in your browser. For how an engine separates pictures from physics, see <a href="https://docs.unity.com/en-us/engine/current/manual/scripting/managing-time-and-frame-rate/fixed-updates">Unity's explanation of fixed updates</a>.</p></div></div><!--/sources-->
 </div></section>
 

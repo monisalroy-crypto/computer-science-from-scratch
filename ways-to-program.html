@@ -143,6 +143,24 @@ print(total([5, [3, 2], [[10]]]))               # 20</pre>
 <tr><td data-label="Event: &quot;button pressed&quot;">Light</td><td data-label="State before">On</td><td data-label="What happens">It goes off</td><td data-label="State after">Off</td></tr>
 </tbody></table>
 <p>Programs without state are easier to test and to repeat, and ten servers can share their work. When you do need state, write down a table like this one. It shows the cases you forgot. What happens if the button is pressed while the light is still fading? <a href="machines-and-languages.html#fsm">Machines and languages</a> has more of these machines.</p>
+<h3 id="impossible" style="margin-top:28px">Make the impossible impossible</h3>
+<p>A form has three switches: sending, done, failed. Each can be on or off. That makes 2 × 2 × 2 = 8 combinations. Only 4 make sense. What does "done and failed" look like? Sooner or later, some visitor will see it.</p>
+<p>So keep one value instead of three switches:</p>
+<pre>state = "ready"
+
+def press_send():
+    global state
+    if state == "ready":
+        state = "sending"
+
+press_send()
+press_send()
+print(state)</pre>
+<p>The second press does nothing, because "sending" doesn't allow it. After a failure, the program sets it back to "ready". The wrong combinations can't even be written down. It's the state machine from the lesson <a href="machines-and-languages.html">Machines and languages</a>, and it's one of the cheapest ways to avoid bugs.</p>
+<h3 id="truth" style="margin-top:28px">Where does the truth live?</h3>
+<p>The top of the page says "3 things in the cart". The cart says 2. Which is right? The number was kept in two places, and only one was changed.</p>
+<p>The cure is a rule: <b>every fact lives in one place</b>, and everything else is worked out from it. The number at the top isn't stored. It's counted from the cart each time.</p>
+<p>Libraries such as React go further. You describe how the page looks for a given state, and the library finds out what has to change. With Redux, every change is also a small note, such as "added: milk". A plain function takes the old state and the note, and gives back the new state. So you can play the notes again, one by one, and see exactly when it went wrong.</p>
 </div></section>
 
 <section class="band pale" id="remember"><div class="in">

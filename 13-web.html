@@ -115,6 +115,37 @@ input[type=color]{width:60px;height:44px;padding:2px}
 <p class="muted" style="margin-top:10px">"Cascading" means when two rules clash, the more specific one, or the later one, wins.</p>
 </div>
 </div>
+<h3 id="winner" style="margin-top:28px">Which rule wins?</h3>
+<p>Two rules want to color the same button. The browser doesn't guess. It gives each selector a score, and the higher score wins.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Selector</th><th>What it means</th><th>Score</th></tr></thead><tbody>
+<tr><td data-label="Selector">#buy</td><td data-label="What it means">the one element with this id</td><td data-label="Score">1, 0, 0</td></tr>
+<tr><td data-label="Selector">.button</td><td data-label="What it means">everything with this class</td><td data-label="Score">0, 1, 0</td></tr>
+<tr><td data-label="Selector">button</td><td data-label="What it means">every button</td><td data-label="Score">0, 0, 1</td></tr>
+<tr><td data-label="Selector">.menu .button</td><td data-label="What it means">a button class inside a menu</td><td data-label="Score">0, 2, 0</td></tr>
+</tbody></table>
+<p>Compare from the left, like reading a number. One id beats any number of classes. If the scores are equal, the rule that comes later wins.</p>
+<p>This score is called <b>specificity</b>. It explains a very common puzzle: "I changed the color, and nothing happened." Some other rule has a higher score. The tools behind F12 show the losing rule crossed out, and name the winner.</p>
+<h3 id="bend" style="margin-top:28px">Boxes that share out the space</h3>
+<p>For years, it was surprisingly hard to put something in the middle of a page. Two newer tools made it easy.</p>
+<p><b>Flexbox</b> arranges boxes in one direction, a row or a column. Its best trick is sharing out what's left over. Say that a row is 600 dots wide and holds two boxes of 100. So 400 are left. The first box gets 1 share, the second gets 3:</p>
+<ul>
+<li>First box: 100 + 100 = 200</li>
+<li>Second box: 100 + 300 = 400</li>
+</ul>
+<p><b>Grid</b> arranges boxes in two directions at once, like a floor plan. You can even draw the plan with words:</p>
+<pre>grid-template-areas:
+  "head head"
+  "menu text"
+  "foot foot";</pre>
+<p>A simple way to choose: a row of buttons is flexbox. A whole page is grid.</p>
+<h3 id="layers" style="margin-top:28px">It should still work without the extras</h3>
+<p>You don't choose your visitors' phone, browser or signal. So good pages are built in layers:</p>
+<ul>
+<li>First the HTML. The text is readable and the links work.</li>
+<li>Then the CSS. Now it's pleasant.</li>
+<li>Then JavaScript. Now it's quick and comfortable.</li>
+</ul>
+<p>If the third layer doesn't arrive, because a train enters a tunnel, the first two are still there. This is called <b>progressive enhancement</b>. A form that a plain browser can send is a good example. JavaScript may make it nicer, but nobody loses their order without it.</p>
 </div></section>
 
 <section class="band" id="editor"><div class="in">
@@ -151,6 +182,18 @@ btn.addEventListener(<span class="s">"click"</span>, () =&gt; {
 <p class="muted">The page didn't reload. JavaScript changed one element in the DOM, and the browser redrew just that part.</p>
 </div>
 </div>
+<h3 id="odd" style="margin-top:28px">Why is "1" + 1 eleven?</h3>
+<p>JavaScript was made at Netscape in 1995, and the first rough version was written in ten days. It tries hard not to stop with an error. That leads to surprises:</p>
+<pre>"1" + 1            // "11"
+"1" - 1            // 0
+[10, 9, 1].sort()  // [1, 10, 9]</pre>
+<p>With a text on one side, + means "put together", so the number becomes text. But - only makes sense for numbers, so the text becomes a number. And sort() compares as text unless you tell it otherwise. In a dictionary, "10" comes before "9".</p>
+<p>Why not repair it? Because millions of old pages rely on it. The web almost never takes anything away. So people add tools around it. <b>TypeScript</b> lets you write down what kind of value you expect, and complains while you type. In 2017, researchers took 400 bugs from public JavaScript projects. Such a tool would have caught about 15 of every 100.</p>
+<h3 id="wait" style="margin-top:28px">One waiter, many tables</h3>
+<p>JavaScript on a page does one thing at a time. So why doesn't everything freeze while it fetches the weather?</p>
+<p>Think of one waiter with ten tables. They take an order to the kitchen and don't stand there until the soup is done. They go to the next table. When the kitchen rings, the soup joins the list of things to do.</p>
+<p>That list is the heart of it. The browser takes the next job from the list, finishes it, and takes the next one. This is called the <b>event loop</b>. A click, an answer from a server and a timer all put a job on the list.</p>
+<p>There's one rule: never keep the waiter busy. If a job calculates for two seconds, no click is answered for two seconds. Servers can work this way too. Node.js became known for it, because most of a server's time is spent waiting.</p>
 </div></section>
 
 <section class="band" id="ends"><div class="in">
@@ -224,6 +267,24 @@ btn.addEventListener(<span class="s">"click"</span>, () =&gt; {
 <div class="card"><h3>Hosting</h3><p>A static site can be hosted cheaply on services like GitHub Pages or a cloud storage bucket behind a CDN (see the Cloud lesson).</p></div>
 <div class="card"><h3>Learn by building</h3><p>Make one page about something you like. Add a stylesheet. Add one button with JavaScript. Then publish it.</p></div>
 </div>
+<h3 id="pack" style="margin-top:28px">Packing for the trip</h3>
+<p>A large site is written in hundreds of small files, but visitors shouldn't have to fetch hundreds. A tool called a <b>bundler</b> packs them:</p>
+<ul>
+<li>It follows every <code>import</code> to find what belongs together.</li>
+<li>It leaves out code that nobody uses. That's called <b>tree shaking</b>.</li>
+<li>It shortens names and removes spaces.</li>
+<li>It cuts the rest into parts, so that each page loads only its own.</li>
+<li>It puts a hash of the content into the file name, such as app.3f9a.js. The browser may keep that file forever, because a new version gets a new name.</li>
+</ul>
+<p>The packed code is unreadable. So there's also a map that leads from it back to the original, for the person who has to find a mistake.</p>
+<h3 id="rot" style="margin-top:28px">The page that isn't there any more</h3>
+<p>In 2023, researchers at Pew looked for web pages that had existed in 2013. Of every 100 pages, 38 were gone. This is called <b>link rot</b>. Nobody decided it. A company closed, a site was rebuilt, a bill wasn't paid.</p>
+<p>What you can do:</p>
+<ul>
+<li>Choose addresses that can stay, without years or tool names in them.</li>
+<li>If a page must move, leave a redirect at the old address.</li>
+<li>For something important, save a copy. The Internet Archive's Wayback Machine keeps old versions of many pages.</li>
+</ul>
 </div></section>
 
 <section class="band" id="deeper"><div class="in">
@@ -238,6 +299,37 @@ btn.addEventListener(<span class="s">"click"</span>, () =&gt; {
 <tr><td>Load pictures only when needed</td><td>A faster start and less data</td><td>Pictures can pop in late</td></tr>
 </tbody></table>
 <p style="margin-top:16px">Go further with <a href="designing-for-people.html">Designing for people</a>, <a href="backend.html">Backend development</a> and <a href="secure-code.html">Writing secure code</a>.</p>
+<h3 id="sixteen" style="margin-top:28px">Sixteen thousandths of a second</h3>
+<p>Many screens show 60 pictures a second. That leaves about 16.7 thousandths of a second for each. Some screens show 120, which leaves half of that. If the browser needs longer, a picture is skipped, and you see a jerk.</p>
+<p>Changes don't all cost the same:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>What you change</th><th>What must be done again</th></tr></thead><tbody>
+<tr><td data-label="What you change">Width, or the text size</td><td data-label="What must be done again">Work out the layout, paint, put together</td></tr>
+<tr><td data-label="What you change">The color</td><td data-label="What must be done again">Paint, put together</td></tr>
+<tr><td data-label="What you change">A shift or a fade</td><td data-label="What must be done again">Only put together</td></tr>
+</tbody></table>
+<p>For a shift, the browser moves a finished picture, and the graphics chip is very good at that. So smooth movements use <code>transform</code> and <code>opacity</code>. And because movement makes some people feel ill, a page should ask first. The setting is called <code>prefers-reduced-motion</code>.</p>
+<h3 id="vitals" style="margin-top:28px">Three numbers for "does it feel good?"</h3>
+<p>You know the feeling: you want to tap a link, the page jumps, and you've tapped an ad. Google measures three such feelings and calls them the <b>Core Web Vitals</b>.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Question</th><th>Good</th></tr></thead><tbody>
+<tr><td data-label="Question">How long until the main thing is there?</td><td data-label="Good">At most 2.5 seconds</td></tr>
+<tr><td data-label="Question">How long until a tap shows an effect?</td><td data-label="Good">At most 0.2 seconds</td></tr>
+<tr><td data-label="Question">How much does the page jump around?</td><td data-label="Good">A score of at most 0.1</td></tr>
+</tbody></table>
+<p>It isn't the average that counts. Three out of four visits must be at least this good.</p>
+<p>Most jumping has a simple reason: the browser didn't know how tall a picture would be. Write the width and height into the HTML, and it keeps the place free.</p>
+<h3 id="pics" style="margin-top:28px">The picture is too big</h3>
+<p>A phone camera makes pictures of 4,000 by 3,000 dots. That's 12 million. On a phone screen that is 1,080 dots wide, the picture needs only 1,080 by 810. That's less than 1 million. The other 11 million were sent for nothing.</p>
+<ul>
+<li>Offer several sizes, and let the browser choose.</li>
+<li>Use a newer format, such as WebP or AVIF. The files are usually smaller than JPEG at the same quality.</li>
+<li>Use <code>loading="lazy"</code> for pictures far down the page. They're fetched when you scroll near them.</li>
+<li>Draw icons as shapes (SVG). They stay sharp at any size.</li>
+</ul>
+<p>Letters have a similar problem. If a page brings its own font, should the text stay invisible until the font arrives, or show another font first? Most people choose the second. You can start reading, even if the letters change once.</p>
+<h3 id="offline" style="margin-top:28px">A page that works without the internet</h3>
+<p>A page can leave a small helper in your browser, called a <b>service worker</b>. It stands between the page and the network, like a doorman. When the page asks for something, the helper can take it from a store on your own device. So a website can open in a tunnel, and be put on the home screen like an app.</p>
+<p>Another tool is for heavy work. <b>WebAssembly</b> is a compact set of instructions that browsers can run fast. Programs in languages like C++ can be turned into it. The drawing tool Figma switched to it in 2017 and loaded more than three times as fast as before.</p>
+<p>Both come with a price. An old copy in the store can outlive your update. So plan how the helper gets replaced.</p>
 </div></section>
 
 <section class="band pale" id="quiz-sec"><div class="in">
@@ -246,7 +338,8 @@ btn.addEventListener(<span class="s">"click"</span>, () =&gt; {
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
-<p>Facts last checked: <b>December 2026</b>. This lesson teaches common textbook ideas, so it has no single source to list.</p>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>How the browser decides which rule wins.<span><a href="https://web.dev/learn/css/the-cascade">The cascade</a>, web.dev, Google.</span></li><li>Ten days in May 1995.<span><a href="https://www.cs.tufts.edu/~nr/cs257/archive/brendan-eich/js-hopl.pdf">JavaScript: The First 20 Years</a>, Wirfs-Brock and Eich, 2020.</span></li><li>About 15 of 100 bugs caught by types.<span><a href="https://blog.acolyer.org/2017/09/19/to-type-or-not-to-type-quantifying-detectable-bugs-in-javascript">To type or not to type</a>, Adrian Colyer, 2017.</span></li><li>One job at a time, from a list.<span><a href="https://developer.mozilla.org/docs/Web/JavaScript/EventLoop">JavaScript execution model</a>, MDN.</span></li><li>The three numbers and their limits.<span><a href="https://web.dev/articles/defining-core-web-vitals-thresholds">How the Core Web Vitals metrics thresholds were defined</a>, web.dev, Google. This can change. Next check due: December 2027.</span></li><li>Give pictures a width and a height.<span><a href="https://web.dev/articles/optimize-cls">Optimize Cumulative Layout Shift</a>, web.dev, Google.</span></li><li>Figma loaded more than three times as fast.<span><a href="https://www.figma.com/blog/webassembly-cut-figmas-load-time-by-3x/">WebAssembly cut Figma&#x27;s load time by 3x</a>, Figma.</span></li><li>38 of 100 pages from 2013 were gone.<span><a href="https://www.pewresearch.org/data-labs/2024/05/17/when-online-content-disappears/">When Online Content Disappears</a>, Pew Research Center, 2024.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>
