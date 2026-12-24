@@ -52,6 +52,17 @@
 <p>A large program is translated in many separate pieces. In one of them it says "call <code>print_invoice</code>", but that function is in another piece. The <b>linker</b> joins the pieces, and fills in where everything is. If something is missing, you get a message such as "undefined reference".</p>
 <p>Then you start the program. Now the <b>loader</b>, a part of the operating system, copies it from the disk into memory, and jumps to its first instruction.</p>
 <p>Parts that many programs need, such as the code for opening windows, can be joined in two ways. They're copied into your program, which makes it larger but independent. Or they stay in a shared file that's joined when the program starts. Then one update repairs all programs at once, and one missing file can stop them all.</p>
+<h3 id="before" style="margin-top:28px">Before there were languages</h3>
+<p>The first programmers wrote numbers. One number meant "add", another meant "store", and the next one was a place in memory. If you put one more step in the middle, all the places after it moved, and you had to change them by hand.</p>
+<p>The way out came in steps:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>When</th><th>What</th><th>What it saved you</th></tr></thead><tbody>
+<tr><td data-label="When">around 1950</td><td data-label="What">a library of ready pieces</td><td data-label="What it saved you">writing the same steps again</td></tr>
+<tr><td data-label="When">1950s</td><td data-label="What">short names instead of numbers</td><td data-label="What it saved you">remembering codes</td></tr>
+<tr><td data-label="When">1957</td><td data-label="What">Fortran: write a formula</td><td data-label="What it saved you">thinking like the machine</td></tr>
+<tr><td data-label="When">1960</td><td data-label="What">ALGOL: exact grammar rules</td><td data-label="What it saved you">arguing about what's allowed</td></tr>
+</tbody></table>
+<p>In Germany, Konrad Zuse had already designed a high-level language in the 1940s. Hardly anybody heard of it for decades.</p>
+<p>Many people doubted that a program could write machine code as well as a person. Fortran's translator was good enough to change their minds. Each step since then has made the same trade: the computer does more work, so that people can think about the problem.</p>
 </div></section>
 
 <section class="band" id="two"><div class="in">
@@ -107,6 +118,11 @@
 <pre>sum    = number { "+" number }
 number = digit { digit }</pre>
 <p>Real languages are described like this too. Python's own grammar is published in a similar form.</p>
+<h3 id="egg" style="margin-top:28px">Who translates the translator?</h3>
+<p>The program that translates C is usually written in C. So what translated it?</p>
+<p>The first one was small and written in something older. It could handle just enough of the language to translate a better one. That one translated the next. This is called <b>bootstrapping</b>.</p>
+<p>In 1984, Ken Thompson showed a disturbing side of it. You could hide a trick in a translator so that it sneaks a secret door into one program. You could add a second trick, so that it also sneaks both tricks into every new translator. Then you remove them from the source code. Now anybody can read all the code and find nothing, but the door is still there.</p>
+<p>His point was this: reading the code isn't enough if you can't trust the tools that built it. Today, some projects let several people build the same program separately and compare the results, bit by bit. These are called <b>reproducible builds</b>.</p>
 </div></section>
 
 <section class="band" id="types"><div class="in">
@@ -191,7 +207,7 @@ number = digit { digit }</pre>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Python turns programs into bytecode.<span><a href="https://docs.python.org/3/library/dis.html">dis: Disassembler for Python bytecode</a>, Python documentation.</span></li><li>Windows programs carry the letters MZ.<span><a href="https://wiki.osdev.org/MZ">MZ</a>, OSDev Wiki.</span></li><li>A Linux program begins with 127 and ELF.<span><a href="https://man7.org/linux/man-pages/man5/elf.5.html">elf(5)</a>, Linux manual pages.</span></li><li>V8 drops fast code when its guess was wrong.<span><a href="https://chromium.googlesource.com/v8/v8.git/+/main/docs/runtime/deoptimization.md">Deoptimization in V8</a>, The V8 project.</span></li></ul>
+<ul><li>Python turns programs into bytecode.<span><a href="https://docs.python.org/3/library/dis.html">dis: Disassembler for Python bytecode</a>, Python documentation.</span></li><li>Windows programs carry the letters MZ.<span><a href="https://wiki.osdev.org/MZ">MZ</a>, OSDev Wiki.</span></li><li>A Linux program begins with 127 and ELF.<span><a href="https://man7.org/linux/man-pages/man5/elf.5.html">elf(5)</a>, Linux manual pages.</span></li><li>V8 drops fast code when its guess was wrong.<span><a href="https://chromium.googlesource.com/v8/v8.git/+/main/docs/runtime/deoptimization.md">Deoptimization in V8</a>, The V8 project.</span></li><li>A hidden trick in a translator.<span><a href="https://aeb.win.tue.nl/linux/hh/thompson/trust.html">Reflections on Trusting Trust</a>, Ken Thompson.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://docs.python.org/3/library/dis.html">Python, the bytecode disassembler</a>; <a href="https://docs.python.org/3/glossary.html#term-bytecode">Python, glossary: bytecode</a>; <a href="https://v8.dev/docs">V8, the JavaScript engine in Chrome</a>; <a href="https://craftinginterpreters.com/">Crafting Interpreters</a>, a free book that's a good next step.</p></div></div><!--/sources-->
 </div></section>
 

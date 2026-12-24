@@ -77,6 +77,19 @@
 </div>
 <div class="panel"><svg id="prS" viewBox="0 0 400 300" role="img"></svg></div>
 </div>
+<h3 id="rare" style="margin-top:28px">Rare words say more</h3>
+<p>You search for "the zebra". Nearly every page has "the". Few have "zebra". So a page with "zebra" should count for much more.</p>
+<p>In 1972, Karen Spärck Jones put that into a simple rule: the fewer pages a word is on, the more it's worth. People usually write it as a logarithm:</p>
+<pre>from math import log10
+pages = 1_000_000
+found = {"the": 990_000,
+         "zoo": 10_000,
+         "zebra": 100}
+for word, on in found.items():
+    x = log10(pages / on)
+    print(word, round(x, 2))</pre>
+<p>It prints 0.0 for "the", 2.0 for "zoo" and 4.0 for "zebra". Multiply that by how often the word is on the page, and you have a score. It's called <b>TF-IDF</b>, and it's still a good first try for any search.</p>
+<p>Why the logarithm? A word that's 100 times rarer does tell you more, but not 100 times as much. This way, it gets 2 more points.</p>
 </div></section>
 
 <section class="band" id="mix"><div class="in">
@@ -125,7 +138,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>PageRank: a link from an important page counts for more.<span><a href="http://infolab.stanford.edu/~backrub/google.html">The Anatomy of a Large-Scale Hypertextual Web Search Engine</a>, Sergey Brin and Lawrence Page, 1998.</span></li><li>Google crawls pages, indexes them, then answers searches.<span><a href="https://developers.google.com/search/docs/fundamentals/how-search-works">In-Depth Guide to How Google Search Works</a>, Google.</span></li><li>robots.txt is a request, not a lock.<span><a href="https://www.rfc-editor.org/rfc/rfc9309">RFC 9309: Robots Exclusion Protocol</a>, IETF.</span></li></ul>
+<ul><li>PageRank: a link from an important page counts for more.<span><a href="http://infolab.stanford.edu/~backrub/google.html">The Anatomy of a Large-Scale Hypertextual Web Search Engine</a>, Sergey Brin and Lawrence Page, 1998.</span></li><li>Google crawls pages, indexes them, then answers searches.<span><a href="https://developers.google.com/search/docs/fundamentals/how-search-works">In-Depth Guide to How Google Search Works</a>, Google.</span></li><li>robots.txt is a request, not a lock.<span><a href="https://www.rfc-editor.org/rfc/rfc9309">RFC 9309: Robots Exclusion Protocol</a>, IETF.</span></li><li>Why rare words count for more.<span><a href="https://nlp.stanford.edu/IR-book/html/htmledition/inverse-document-frequency-1.html">Inverse document frequency</a>, Introduction to Information Retrieval, Stanford.</span></li><li>The idea came from Karen Spärck Jones in 1972.<span><a href="https://www.staff.city.ac.uk/~sbrp622/idf.html">The IDF page</a>, Stephen Robertson, City University London.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://developers.google.com/search/docs/fundamentals/how-search-works">Google, how Search works</a>; <a href="http://infolab.stanford.edu/~backrub/google.html">Brin and Page, The Anatomy of a Large-Scale Hypertextual Web Search Engine (1998)</a>; <a href="https://www.rfc-editor.org/rfc/rfc9309">RFC 9309, robots.txt</a>; <a href="https://nlp.stanford.edu/IR-book/">Manning and others, Introduction to Information Retrieval</a>. The seven pages are made up, and the ranking is a simple model.</p></div></div><!--/sources-->
 </div></section>
 

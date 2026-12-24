@@ -82,6 +82,26 @@ input[type=range]{width:100%}
 <tr><td data-label="Function">Encrypting with a fixed key</td><td data-label="One-to-one?">Yes, it must be</td><td data-label="So">Otherwise nobody could decrypt it</td></tr>
 <tr><td data-label="Function">Fingerprint of a file (a hash)</td><td data-label="One-to-one?">No, there are more files than fingerprints</td><td data-label="So">You can't get the file back</td></tr>
 </tbody></table>
+<h3 id="map" style="margin-top:28px">Two numbers, one place</h3>
+<p>Say how far to go right and how far to go up, and you've named a point. These two numbers are its <b>coordinates</b>. René Descartes published the idea of joining shapes and equations this way in 1637, and every screen lives on it.</p>
+<p>Suddenly a shape is a sentence about numbers. The points at distance 5 from the middle are those where x × x + y × y = 25. So "was the round button tapped?" becomes a small sum:</p>
+<pre>def hit(x, y, cx, cy, r):
+    dx = x - cx
+    dy = y - cy
+    return dx*dx + dy*dy &lt;= r*r
+
+print(hit(103, 104, 100, 100, 5))
+print(hit(104, 104, 100, 100, 5))</pre>
+<p>It prints True and False. The second point is only one dot further, but 16 + 16 is 32, and that's more than 25.</p>
+<p>One surprise: on most screens, y counts from the top down. That comes from old televisions, which drew the picture from the top.</p>
+<h3 id="turn" style="margin-top:28px">A number that turns</h3>
+<p>Multiplying by −1 turns you around on the number line: 3 becomes −3. That's half a turn. Is there a number that makes a quarter turn, so that doing it twice gives half a turn?</p>
+<p>You'd need a number which, times itself, is −1. No number on the line does that. So people put it beside the line and called it <b>i</b>. A number with both parts, such as 3 + 2i, is a point on a flat map. These are called <b>complex numbers</b>. Python writes j for i, like engineers do:</p>
+<pre>p = 3 + 2j
+for turn in range(4):
+    p = p * 1j
+    print(p)</pre>
+<p>The point goes around in four quarter turns, and is back at 3 + 2j. The name "imaginary" is unlucky. They're as useful as any other number wherever something turns or swings: sound, radio, pictures, and the states in a quantum computer.</p>
 </div></section>
 
 <section class="band pale" id="double"><div class="in">
@@ -157,6 +177,15 @@ input[type=range]{width:100%}
 <p style="margin-top:14px">This is <a class="term" href="#words" data-g="dh">Diffie–Hellman</a>, from 1976. A clock with 17 numbers is a toy that anyone could crack by hand. Real versions use numbers hundreds of digits long, or a related idea called elliptic curves.</p>
 <div class="note"><b>Limits.</b> Nobody has proved that undoing it must be hard. It's hard with every method people know for ordinary computers. A large enough quantum computer could do it, which is why new methods are being introduced now.</div>
 <p style="margin-top:24px"><b>Curious?</b> An optional lesson goes further: <a href="calculus.html">Calculus</a>.</p>
+<h3 id="thin" style="margin-top:28px">How far apart are the primes?</h3>
+<p>RSA, a common way to keep connections safe, needs large prime numbers, hundreds of digits long. Do we ever run out? No. Euclid proved over 2,000 years ago that there are endlessly many. But they get rarer:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Up to</th><th>Primes</th><th>That's about</th></tr></thead><tbody>
+<tr><td data-label="Up to">100</td><td data-label="Primes">25</td><td data-label="That&#x27;s about">1 in 4</td></tr>
+<tr><td data-label="Up to">1,000</td><td data-label="Primes">168</td><td data-label="That&#x27;s about">1 in 6</td></tr>
+<tr><td data-label="Up to">1,000,000</td><td data-label="Primes">78,498</td><td data-label="That&#x27;s about">1 in 13</td></tr>
+</tbody></table>
+<p>There's a rule for it: near a number n, about 1 in ln(n) is prime. (ln is the natural logarithm. For a number with d digits, it's about 2.3 × d.)</p>
+<p>So a computer that needs a prime with 300 digits can simply guess. About 1 in 690 numbers of that size is prime, and if it skips the even ones, 1 in 345. It tries random numbers and tests each one quickly. That takes a moment, not years.</p>
 </div></section>
 
 

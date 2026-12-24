@@ -140,6 +140,10 @@
 <p style="margin-top:16px"><b>The math:</b> the average of n runs wobbles √n times less than a single run. So four times as many runs only halve the wobble. To see a 3% gain through a wobble of 8%, you need many dozens of runs. <a href="statistics.html">Statistics for computing</a> explains why.</p>
 <h3 style="margin-top:26px">How far can it go?</h3>
 <p>Say you carry one job on more and more processors. The part that can't be shared limits you: that's Amdahl's law, from <a href="supercomputers.html">Supercomputers</a>. In real systems it's worse. The helpers also have to agree with each other, and that work grows with each pair. So the curve can go up, flatten, and then come <b>down</b> again: with more servers, the whole gets slower. Only a test shows you where your peak is.</p>
+<h3 id="moon" style="margin-top:28px">Throw away the right work</h3>
+<p>On July 20, 1969, a few minutes before landing on the Moon, the computer of Apollo 11 showed an alarm: 1202. A radar was taking up about a seventh of its time, for nothing. So the job that worked out the steering wasn't finished when the next round of it began. The half-finished copies piled up, until there was no room for another job.</p>
+<p>The computer didn't freeze. It restarted itself quickly, threw away the half-finished copies, and went on with the newest one. Work that wasn't vital was dropped, even a number that an astronaut had just asked to see. There were five such alarms, and the landing went on.</p>
+<p>That was not luck. The programmers had planned for "too much to do" long before. It's still good advice for any system. Decide on a quiet day which work may be dropped, because on a bad day the computer has to choose at once.</p>
 </div></section>
 
 <section class="band pale" id="routine"><div class="in">
@@ -157,6 +161,14 @@
 <div id="pyE"></div>
 <p style="margin-top:16px">On your own computer, <code>python -m cProfile my_program.py</code> shows how often each function was called and how long it took.</p>
 <p><b>How it links to the rest:</b> planning for a crowd is in <a href="system-design.html">System design</a>. Counting steps is in <a href="analyzing-algorithms.html">Analyzing algorithms</a>. How computers really share out the work is in <a href="06-operating-systems.html">Operating systems</a>.</p>
+<h3 id="early" style="margin-top:28px">Don't polish what nobody waits for</h3>
+<p>It's tempting to make every line fast while you write it. It usually costs more than it gives. Fast code is often harder to read, and most of it runs too rarely to matter.</p>
+<p>Say that a program takes 10 seconds, and 9 of them are spent in one place:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>You make this twice as fast</th><th>New total</th></tr></thead><tbody>
+<tr><td data-label="You make this twice as fast">the slow place</td><td data-label="New total">5.5 seconds</td></tr>
+<tr><td data-label="You make this twice as fast">everything else</td><td data-label="New total">9.5 seconds</td></tr>
+</tbody></table>
+<p>Donald Knuth wrote in 1974 that we should forget about small gains about 97% of the time, because "premature optimization is the root of all evil". People like to stop there. But he went on: don't miss your chance in the other 3%. And you find that 3% by measuring, not by guessing.</p>
 </div></section>
 
 
@@ -167,7 +179,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Little&#x27;s law, and when it holds.<span><a href="https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf">Little&#x27;s Law as Viewed on Its 50th Anniversary</a>, John Little, 2011.</span></li><li>Coordinated omission, and testing at a fixed rate.<span><a href="https://raw.githubusercontent.com/giltene/wrk2/master/README.md">wrk2</a>, Gil Tene.</span></li><li>What the width of a block in a flame graph means.<span><a href="https://www.brendangregg.com/flamegraphs.html">Flame Graphs</a>, Brendan Gregg.</span></li><li>What SPEC CPU measures, and its geometric mean.<span><a href="https://www.spec.org/cpu2017/docs/overview.html">SPEC CPU 2017 Overview</a>, SPEC.</span></li></ul>
+<ul><li>Little&#x27;s law, and when it holds.<span><a href="https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf">Little&#x27;s Law as Viewed on Its 50th Anniversary</a>, John Little, 2011.</span></li><li>Coordinated omission, and testing at a fixed rate.<span><a href="https://raw.githubusercontent.com/giltene/wrk2/master/README.md">wrk2</a>, Gil Tene.</span></li><li>What the width of a block in a flame graph means.<span><a href="https://www.brendangregg.com/flamegraphs.html">Flame Graphs</a>, Brendan Gregg.</span></li><li>What SPEC CPU measures, and its geometric mean.<span><a href="https://www.spec.org/cpu2017/docs/overview.html">SPEC CPU 2017 Overview</a>, SPEC.</span></li><li>Knuth on premature optimization, 1974.<span><a href="https://en.wikipedia.org/wiki/Program_optimization">Program optimization</a>, Wikipedia.</span></li><li>What filled the computer, and what the restart threw away.<span><a href="https://klabs.org/history/apollo_11_alarms/eyles_2004/eyles_2004_z.htm">Tales from the Lunar Module Guidance Computer</a>, Don Eyles, 2004.</span></li></ul>
 <div class="srckeep"><p class="src">The servers, the page and all times are invented, and the demos are simplified models that run on your device. Little's law: <a href="https://doi.org/10.1287/opre.9.3.383">Little, 1961</a>. Flame graphs: <a href="https://www.brendangregg.com/flamegraphs.html">Brendan Gregg</a>.</p></div></div><!--/sources-->
 </div></section>
 

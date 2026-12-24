@@ -285,6 +285,17 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 <div class="card"><h3>"3 nm" isn't a size</h3><p>Chips are printed onto silicon wafers with light, layer by layer. Factory names like "3 nm" stopped matching any real measurement in the mid-1990s. Treat them as labels for "newer generation".</p></div>
 <div class="card"><h3>Why chips get hot</h3><p>Every switch flip moves a little charge and makes heat. Since about 2005–2007, heat has kept clock speeds around 4–6 GHz, so chips added more cores instead. Moore's law (doubling about every two years) is slowing, not cleanly dead.</p></div>
 </div>
+<h3 id="light" style="margin-top:28px">Drawing with light</h3>
+<p>Nobody puts billions of transistors in place one by one. They're printed, a bit like photos.</p>
+<ul>
+<li>Cover a very smooth disk of silicon with a layer that reacts to light.</li>
+<li>Shine light through a pattern, made small by lenses or mirrors.</li>
+<li>Wash away the parts that were hit (or the others).</li>
+<li>Etch, or add material, where the silicon is now bare.</li>
+<li>Do it all again, layer upon layer, each one lined up with the last.</li>
+</ul>
+<p>This is called <b>lithography</b>. The shorter the light's wavelength, the finer the pen. For years, the best machines used light with a wavelength of 193 nanometers. The newest ones use 13.5.</p>
+<p>No normal lamp makes such light. So the machine drops tiny beads of molten tin, 50,000 a second, and hits each one twice with a laser. The second hit turns it into a hot gas that glows in exactly the right light. Air would swallow that light, so all of it happens in a vacuum, with mirrors instead of lenses.</p>
 </div></section>
 
 <section class="band" id="heat"><div class="in">
@@ -317,6 +328,10 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 <li>strong cores for short bursts, and thrifty ones for everything else</li>
 </ul>
 <p>On a modern chip, not all parts can run at full speed at the same time, or it would get too hot. The part that has to stay switched off is called <b>dark silicon</b>.</p>
+<h3 id="least" style="margin-top:28px">The least it can cost to forget</h3>
+<p>Is there a limit to how little energy a computer needs? In 1961, Rolf Landauer found one, and it's about forgetting. Erasing one bit must give off a little heat. At room temperature, that's at least about 3 × 10⁻²¹ joules.</p>
+<p>That's almost nothing. Say a computer erased a billion billion bits every second. By this limit, it would need only about 0.003 watts for that.</p>
+<p>Real chips use far more than the limit, so it isn't what's holding us back today. But an experiment in 2012 measured the effect, and it tells us something surprising. Information isn't just an idea. Handling it has a physical price.</p>
 </div></section>
 
 
@@ -327,7 +342,7 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Apple&#x27;s M4 chip has 28 billion transistors.<span><a href="https://apple.com/newsroom/2024/05/apple-introduces-m4-chip">Apple introduces M4 chip</a>, Apple.</span></li><li>Clock speeds stopped climbing around 2003, mainly because of heat.<span><a href="https://www.cs.utexas.edu/~lin/cs380p/Free_Lunch.pdf">The Free Lunch Is Over</a>, Herb Sutter, 2004.</span></li></ul>
+<ul><li>Apple&#x27;s M4 chip has 28 billion transistors.<span><a href="https://apple.com/newsroom/2024/05/apple-introduces-m4-chip">Apple introduces M4 chip</a>, Apple.</span></li><li>Clock speeds stopped climbing around 2003, mainly because of heat.<span><a href="https://www.cs.utexas.edu/~lin/cs380p/Free_Lunch.pdf">The Free Lunch Is Over</a>, Herb Sutter, 2004.</span></li><li>Wavelengths, and 50,000 drops of tin a second.<span><a href="https://www.asml.com/en/technology/lithography-principles/light-and-lasers">Light and lasers</a>, ASML.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law/all">SparkFun, voltage, current, resistance and Ohm's law</a>; <a href="https://learn.sparkfun.com/tutorials/logic-levels">SparkFun, logic levels</a>; <a href="https://www.computerhistory.org/siliconengine/">Computer History Museum, the silicon engine</a>; Apple and NVIDIA announcements for the transistor counts; <a href="https://spectrum.ieee.org/">IEEE Spectrum</a> on the names of chip generations. The LED numbers use a 5 V supply and a red LED that takes about 2 V.</p></div></div><!--/sources-->
 </div></section>
 

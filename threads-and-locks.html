@@ -110,6 +110,16 @@
 </div>
 <div class="panel"><svg id="asS" viewBox="0 0 340 170" role="img"></svg></div>
 </div>
+<h3 id="mars" style="margin-top:28px">The computer on Mars that kept restarting</h3>
+<p>In 1997, a small spacecraft landed on Mars and worked well. Then its computer began to restart by itself, again and again.</p>
+<p>Three tasks were involved:</p>
+<ul>
+<li>An unimportant one held a lock on shared data, just for a moment.</li>
+<li>An important one needed that lock, so it waited.</li>
+<li>A medium one came along. It didn't need the lock, but it was allowed to push the unimportant one aside.</li>
+</ul>
+<p>So the unimportant task couldn't finish, and the lock stayed closed. The important task was in fact waiting for the medium one. A safety timer noticed that something was late, and restarted everything. This is called <b>priority inversion</b>.</p>
+<p>The repair is simple to say: whoever holds a lock that somebody important needs becomes important too, until they let go. The system already had this setting. It was switched off. The team found the cause with a copy on Earth, and switched it on from here.</p>
 </div></section>
 
 <section class="band pale" id="limit"><div class="in">
@@ -259,7 +269,7 @@ flag = True           read(letter)     # may be empty in some languages!</pre>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Python can now be built without its global lock.<span><a href="https://docs.python.org/3/howto/free-threading-python.html">Python support for free threading</a>, Python documentation. This can change. Next check due: October 2027.</span></li><li>Deadlock: each side holds what the other needs.<span><a href="https://www.postgresql.org/docs/current/explicit-locking.html">Explicit Locking</a>, PostgreSQL documentation.</span></li><li>Go&#x27;s race detector slows programs 2 to 20 times and sees only code that runs.<span><a href="https://go.dev/doc/articles/race_detector">Data Race Detector</a>, Go documentation.</span></li><li>Which steps come before which: locks, starting and waiting for threads.<span><a href="https://docs.oracle.com/javase/specs/jls/se24/html/jls-17.html">Java Language Specification, chapter 17</a>, Oracle.</span></li><li>More cores for a bigger job, 1988.<span><a href="https://en.wikipedia.org/wiki/Gustafson%27s_law">Gustafson&#x27;s law</a>, Wikipedia.</span></li><li>Helpers take jobs from the other end of the list.<span><a href="https://www.dre.vanderbilt.edu/~schmidt/cs254/2021-PDFs/10.4.2-ForkJoinPool-work-stealing.pdf">ForkJoinPool work stealing</a>, Douglas Schmidt, Vanderbilt University.</span></li></ul>
+<ul><li>Python can now be built without its global lock.<span><a href="https://docs.python.org/3/howto/free-threading-python.html">Python support for free threading</a>, Python documentation. This can change. Next check due: October 2027.</span></li><li>Deadlock: each side holds what the other needs.<span><a href="https://www.postgresql.org/docs/current/explicit-locking.html">Explicit Locking</a>, PostgreSQL documentation.</span></li><li>Go&#x27;s race detector slows programs 2 to 20 times and sees only code that runs.<span><a href="https://go.dev/doc/articles/race_detector">Data Race Detector</a>, Go documentation.</span></li><li>Which steps come before which: locks, starting and waiting for threads.<span><a href="https://docs.oracle.com/javase/specs/jls/se24/html/jls-17.html">Java Language Specification, chapter 17</a>, Oracle.</span></li><li>More cores for a bigger job, 1988.<span><a href="https://en.wikipedia.org/wiki/Gustafson%27s_law">Gustafson&#x27;s law</a>, Wikipedia.</span></li><li>Helpers take jobs from the other end of the list.<span><a href="https://www.dre.vanderbilt.edu/~schmidt/cs254/2021-PDFs/10.4.2-ForkJoinPool-work-stealing.pdf">ForkJoinPool work stealing</a>, Douglas Schmidt, Vanderbilt University.</span></li><li>What happened on Mars Pathfinder, and the repair.<span><a href="https://www.cs.unc.edu/~anderson/teach/comp790/papers/mars_pathfinder_long_version.html">What really happened on Mars?</a>, Glenn Reeves, JPL (at UNC).</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://docs.python.org/3/library/threading.html">Python, threading</a>; <a href="https://docs.python.org/3/howto/free-threading-python.html">Python, free threading</a>; <a href="https://docs.python.org/3/library/asyncio.html">Python, asyncio</a>; <a href="https://www.postgresql.org/docs/current/explicit-locking.html">PostgreSQL, locks and deadlocks</a>.</p></div></div><!--/sources-->
 </div></section>
 

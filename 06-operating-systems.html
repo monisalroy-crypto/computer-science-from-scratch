@@ -330,6 +330,20 @@ nav.jump .scroll{overflow-x:auto}
 </tbody></table>
 <p>There's a second question: may a running job be interrupted? If yes, it's called <b>preemptive</b>. Laptops and phones work like that, so one busy app can't freeze the rest. The same rules are used for printers, disks, networks and rented servers.</p>
 <p>Try the first two by hand. Three jobs take 10, 2 and 1 minutes, and arrive together. In that order they wait 0, 10 and 12 minutes, on average about 7.3. Shortest first, they wait 0, 1 and 3 minutes, on average about 1.3.</p>
+<h3 id="shared" style="margin-top:28px">One big computer, thirty people waiting</h3>
+<p>In the 1950s, a computer did one job at a time. You handed in a stack of punched cards and came back later for the result. A forgotten comma could cost you a day.</p>
+<p>Around 1961, a group at MIT tried something else. Their system gave each person a tiny slice of time, one after the other, so quickly that everybody felt alone with the machine. This is called <b>time-sharing</b>.</p>
+<p>It also needed a fair way to choose. A job that used up its whole slice was probably a long one, so it moved to a slower line. A short command stayed in the fast line and got its answer quickly. That idea is called a <b>feedback queue</b>, and systems still use relatives of it.</p>
+<p>Sharing brought new problems too. People needed names and passwords, so that nobody read someone else's files. Still in the 1960s, one user got the system to print the whole password list.</p>
+<h3 id="intime" style="margin-top:28px">On time beats fast</h3>
+<p>Your laptop may pause for a tenth of a second, and you won't care. An airbag may not.</p>
+<p>Some computers have work with a <b>deadline</b>: a moment by which the answer must be there. For those, there are <b>real-time operating systems</b>. They don't promise to be fast. They promise that the longest possible wait is known, and short enough.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Question</th><th>Laptop</th><th>Airbag computer</th></tr></thead><tbody>
+<tr><td data-label="Question">What counts?</td><td data-label="Laptop">the average feels quick</td><td data-label="Airbag computer">the worst case is on time</td></tr>
+<tr><td data-label="Question">Who goes first?</td><td data-label="Laptop">everybody gets a turn</td><td data-label="Airbag computer">always the most urgent task</td></tr>
+<tr><td data-label="Question">A late answer is</td><td data-label="Laptop">annoying</td><td data-label="Airbag computer">wrong, even if it's correct</td></tr>
+</tbody></table>
+<p>You find them in brakes, medical pumps, robots and spacecraft.</p>
 </div></section>
 
 <section class="band pale" id="memory"><div class="in two">
@@ -373,6 +387,11 @@ nav.jump .scroll{overflow-x:auto}
 <div class="row" style="margin-top:10px"><button id="bootBack">Back</button><button id="bootNext" class="primary">Next step</button></div></div>
 </div>
 <div><div class="screen" id="scr"></div></div>
+<h3 id="adapter" style="margin-top:28px">One small part that knows the machine</h3>
+<p>In the 1970s, every small computer was wired differently. A program written for one often didn't run on the next.</p>
+<p>Gary Kildall's system CP/M, from 1974, had a neat answer. Everything that depended on the machine went into one small part, called the <b>BIOS</b>. To move CP/M to a new computer, you mostly rewrote that part. The rest stayed the same.</p>
+<p>Think of a travel adapter. Your hair dryer doesn't change. Only the plug does.</p>
+<p>The first system for the IBM PC, in 1981, was similar to CP/M in many ways, down to the drive letters. That's one reason why Windows still says C: today. And the idea is everywhere: put what changes into one place, behind a fixed set of questions. Drivers work the same way.</p>
 </div></section>
 
 <section class="band" id="cli"><div class="in">
@@ -452,6 +471,11 @@ nav.jump .scroll{overflow-x:auto}
 <div class="mode"><h3>Shut down</h3><p>Everything closes. On many Windows PCs, a feature called fast startup saves the kernel to storage and reloads it next time, so if something is misbehaving, choose <b>Restart</b> instead.</p></div>
 </div>
 </div>
+<h3 id="phone-sleep" style="margin-top:28px">How a phone sleeps through your meeting</h3>
+<p>Fifty apps would all like to look for news every few minutes. If each one woke the phone up at its own moment, the phone would never sleep.</p>
+<p>So Android makes them wait. When the phone lies still, unplugged, with its screen off, it enters a state called <b>Doze</b>. Apps can't use the network, and their planned jobs are put off. Now and then, the phone opens a short window in which all the waiting jobs run together. Then it sleeps again. The longer it lies there, the rarer the windows.</p>
+<p>So how does a message still arrive at once? The phone keeps one shared line open for all apps. An urgent message comes in on that line, and only the app it's meant for is woken for a moment.</p>
+<p>It's like emptying the mailbox once instead of walking down for every single letter.</p>
 </div></section>
 
 <section class="band pale" id="network"><div class="in two">
@@ -513,6 +537,16 @@ nav.jump .scroll{overflow-x:auto}
 </tbody></table>
 <p>"Real-time" doesn't mean fast. It means on time: a brake that usually answers at once, and sometimes a second later, is useless.</p>
 <p>Even the start is a job of its own. A small program, the <b>boot loader</b>, finds the real system and starts it. On many devices, each step first checks the signature of the next one, so that nobody can slip in a changed system. More on that is in <a href="chip-security.html">security built into the chip</a>.</p>
+<h3 id="unix" style="margin-top:28px">A small system, and small tools that fit together</h3>
+<p>In 1969, the research lab Bell Labs left a huge, slow-moving project for a new operating system. Ken Thompson, who had worked on it, found a little-used small computer and wrote something much simpler, together with Dennis Ritchie and others. It became <b>Unix</b>.</p>
+<p>Two of its ideas are still used every day:</p>
+<ul>
+<li>Many things can be used like a file, also a keyboard or a printer. So one way of reading and writing works for all of them.</li>
+<li>Small tools can be joined. The output of one becomes the input of the next. The sign for it is |, called a <b>pipe</b>.</li>
+</ul>
+<pre>sort names.txt | uniq | wc -l</pre>
+<p>This counts the different names in a list. Three tools, and none of them knows about the others.</p>
+<p>In 1973, the core of Unix was rewritten in the language C. Until then, such systems were usually written for one kind of machine. Now it could move. Linux follows its design, and macOS and the iPhone's system descend from it.</p>
 </div></section>
 
 <section class="band" id="deeper"><div class="in">
@@ -581,7 +615,7 @@ nav.jump .scroll{overflow-x:auto}
 <div class="panel"><div id="score">0 of 16</div><p class="muted" id="scoreMsg" style="margin:0 0 10px">Answer every question to see how you did.</p><button id="qReset">Try again</button></div>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>First come, shortest first and round robin, and what each is good at.<span><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf">Scheduling: Introduction</a>, Operating Systems: Three Easy Pieces.</span></li><li>The time can be read without a trip to the kernel.<span><a href="https://man7.org/linux/man-pages/man7/vdso.7.html">vdso(7)</a>, Linux manual pages.</span></li><li>Firmware uses the cache as memory before main memory works.<span><a href="https://doc.coreboot.org/getting_started/architecture.html">coreboot architecture</a>, The coreboot project.</span></li><li>Deeper sleep saves more but takes longer to leave.<span><a href="https://kernel.org/doc/html/latest/admin-guide/pm/cpuidle.html">CPU Idle Time Management</a>, Linux kernel documentation.</span></li><li>What a change between programs costs.<span><a href="https://www.cs.rochester.edu/~kshen/papers/expcs2007.pdf">Quantifying The Cost of Context Switch</a>, University of Rochester, 2007.</span></li><li>The cost of the Meltdown cure depends on how often programs call the kernel.<span><a href="https://brendangregg.com/blog/2018-02-09/kpti-kaiser-meltdown-performance.html">KPTI/KAISER Meltdown Initial Performance Regressions</a>, Brendan Gregg, 2018.</span></li></ul>
+<ul><li>First come, shortest first and round robin, and what each is good at.<span><a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf">Scheduling: Introduction</a>, Operating Systems: Three Easy Pieces.</span></li><li>The time can be read without a trip to the kernel.<span><a href="https://man7.org/linux/man-pages/man7/vdso.7.html">vdso(7)</a>, Linux manual pages.</span></li><li>Firmware uses the cache as memory before main memory works.<span><a href="https://doc.coreboot.org/getting_started/architecture.html">coreboot architecture</a>, The coreboot project.</span></li><li>Deeper sleep saves more but takes longer to leave.<span><a href="https://kernel.org/doc/html/latest/admin-guide/pm/cpuidle.html">CPU Idle Time Management</a>, Linux kernel documentation.</span></li><li>What a change between programs costs.<span><a href="https://www.cs.rochester.edu/~kshen/papers/expcs2007.pdf">Quantifying The Cost of Context Switch</a>, University of Rochester, 2007.</span></li><li>The cost of the Meltdown cure depends on how often programs call the kernel.<span><a href="https://brendangregg.com/blog/2018-02-09/kpti-kaiser-meltdown-performance.html">KPTI/KAISER Meltdown Initial Performance Regressions</a>, Brendan Gregg, 2018.</span></li><li>What Doze stops, and its maintenance windows.<span><a href="https://developer.android.com/training/monitoring-device-state/doze-standby">Optimize for Doze and App Standby</a>, Android Developers.</span></li><li>One small part, the BIOS, was rewritten for each machine.<span><a href="https://en.wikipedia.org/wiki/CP/M">CP/M</a>, Wikipedia.</span></li><li>How Unix began, pipes, and the move to C.<span><a href="https://cscie28.dce.harvard.edu/reference/history/uhist.html">The history of Unix</a>, Harvard, CSCI E-28.</span></li><li>A printed password list in the 1960s.<span><a href="https://thinkbrg.com/thinkset/ts-case-of-purloined-password">The case of the purloined password</a>, BRG ThinkSet.</span></li><li>Time-sharing at MIT was first shown in November 1961.<span><a href="https://history.computer.org/pubs/2011-06-ctss.pdf">Compatible Time-Sharing System (1961-1973)</a>, IEEE Computer Society, 2011.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>

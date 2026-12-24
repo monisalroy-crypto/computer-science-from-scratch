@@ -146,6 +146,20 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><svg id="haD" viewBox="0 0 340 310" role="group" aria-label="Seven bits in three circles"></svg></div>
 </div>
 <p style="margin-top:16px">QR codes, Wi-Fi, mobile networks, disks and space probes use stronger relatives of this idea. That's why a QR code still works with a scratch on it.</p>
+<h3 id="burst" style="margin-top:28px">Why a scratch doesn't stop the music</h3>
+<p>The circles above repair one broken bit. A scratch on a CD breaks thousands in a row. Two ideas help.</p>
+<p>The first is to <b>spread things out</b>. Neighbors in the music are written far apart on the disc. Then a scratch takes one letter from many words, instead of a whole word:</p>
+<pre>words = ["HELLO", "MUSIC",
+         "DISCS"]
+disc = "".join(
+    w[i] for i in range(5)
+    for w in words)
+print(disc)
+bad = "___" + disc[3:]
+for k in range(3):
+    print(bad[k::3])</pre>
+<p>Three letters in a row are gone, but each word has lost only one.</p>
+<p>The second is a stronger code, called <b>Reed–Solomon</b>. The idea is a curve. Two points are enough to draw a line. If you send five points of the same line, one of them may be wrong, and you can still see which line it was. With both together, a CD can fully repair a gap of about 4,000 bits, or 2.5 millimeters. QR codes use the same kind of code.</p>
 </div></section>
 
 <section class="band pale" id="digit"><div class="in">
@@ -176,7 +190,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Each letter of ordinary English carries only about one bit.<span><a href="https://sites.socsci.uci.edu/~rfutrell/teaching/itl-davis/readings/shannon1951prediction.pdf">Prediction and Entropy of Printed English</a>, Claude Shannon, 1951.</span></li></ul>
+<ul><li>Each letter of ordinary English carries only about one bit.<span><a href="https://sites.socsci.uci.edu/~rfutrell/teaching/itl-davis/readings/shannon1951prediction.pdf">Prediction and Entropy of Printed English</a>, Claude Shannon, 1951.</span></li><li>How long a gap a CD can repair.<span><a href="https://en.wikipedia.org/wiki/Cross-interleaved_Reed%E2%80%93Solomon_coding">Cross-interleaved Reed–Solomon coding</a>, Wikipedia.</span></li></ul>
 <div class="srckeep"><p class="src">Claude Shannon, <a href="https://sites.socsci.uci.edu/~rfutrell/teaching/itl-davis/readings/shannon1951prediction.pdf">Prediction and Entropy of Printed English</a> (1951). His estimate lay roughly between 0.6 and 1.3 bits per letter for long texts. The noise and the pictures are simulated.</p></div></div><!--/sources-->
 </div></section>
 

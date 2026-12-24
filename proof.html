@@ -84,6 +84,19 @@
 </div>
 <h3 style="margin-top:26px">Suppose it's false, and watch it fall apart</h3>
 <p><b>Claim: there is no biggest whole number.</b> Suppose there were one. Call it Big. Now add 1. You have a whole number that's bigger than Big, so Big wasn't the biggest. The idea defeats itself, so it must be wrong. This is called <a class="term" href="#words" data-g="contra">proof by contradiction</a>.</p>
+<h3 id="root" style="margin-top:28px">A length you can't write as a fraction</h3>
+<p>Draw a square with sides of 1. Its diagonal is the square root of 2, about 1.414. Is it exactly some fraction? No, and you can prove it.</p>
+<ul>
+<li>Suppose it is: a/b, made as simple as possible. So a and b aren't both even.</li>
+<li>Then a × a = 2 × b × b. So a × a is even, and that means a is even.</li>
+<li>Then a is 2 × something. Put that in, and it turns out that b × b is even too. So b is even.</li>
+<li>But they weren't both even. It falls apart, so there's no such fraction.</li>
+</ul>
+<p>What does a computer do with it? It stores a fraction that's very close:</p>
+<pre>r = 2 ** 0.5
+print(r * r)
+print(r * r == 2)</pre>
+<p>It prints 2.0000000000000004 and False. About 3,700 years ago, somebody in Babylon scratched the same number into clay, right to about six decimal places. It was close enough then, and it's how we work now. Never ask whether two such numbers are equal. Ask whether they're close.</p>
 </div></section>
 
 <section class="band" id="induct"><div class="in">
@@ -165,6 +178,15 @@
 <div class="note" style="margin-top:20px"><b>Can a computer check a proof?</b> Yes. Programs called proof assistants, such as Lean and Rocq, check each step. People use them for hard theorems and for software that must not fail, such as the CompCert C compiler. <b>The limit:</b> a proof shows that the code matches its description. If the description is wrong, the code will be too.</div>
 <h3 id="practice" style="margin-top:28px">Practice it</h3>
 <p>Proofs become easier with practice. <a href="practice-logic.html">Practice: logic and proof</a> gives you new problems each time, with every step shown, and a test at the end.</p>
+<h3 id="never" style="margin-top:28px">True, but you can't prove it</h3>
+<p>Around 1930, many mathematicians hoped for a perfect system: a list of basic rules from which every true statement about numbers could be proved. In 1931, Kurt Gödel showed that there can't be one.</p>
+<p>His trick will look familiar to you. He turned statements into numbers, as a computer does with text. So statements about numbers could suddenly talk about statements. Then he built one that says, more or less: "I can't be proved with these rules."</p>
+<ul>
+<li>If the rules could prove it, they would prove something false. Then they're useless.</li>
+<li>If they can't, then what it says is true. So something true is missing.</li>
+</ul>
+<p>You can add it as a new rule. Then there's a new sentence like it.</p>
+<p>Five years later, Alan Turing used a similar loop to show that no program can always tell whether another one will stop. People like to stretch Gödel's result to say that minds are better than machines, or that nothing is certain. It doesn't say that. It's about what a fixed set of rules can prove.</p>
 </div></section>
 
 
@@ -175,7 +197,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>n × n + n + 41 gives primes for 0 to 39.<span><a href="https://mathworld.wolfram.com/Prime-GeneratingPolynomial.html">Prime-Generating Polynomial</a>, Wolfram MathWorld.</span></li><li>The CompCert C compiler comes with a proof checked by computer.<span><a href="https://compcert.org/">CompCert</a>, CompCert project.</span></li><li>Lean is a proof assistant.<span><a href="https://lean-lang.org/">Lean Programming Language</a>, Lean.</span></li></ul>
+<ul><li>n × n + n + 41 gives primes for 0 to 39.<span><a href="https://mathworld.wolfram.com/Prime-GeneratingPolynomial.html">Prime-Generating Polynomial</a>, Wolfram MathWorld.</span></li><li>The CompCert C compiler comes with a proof checked by computer.<span><a href="https://compcert.org/">CompCert</a>, CompCert project.</span></li><li>Lean is a proof assistant.<span><a href="https://lean-lang.org/">Lean Programming Language</a>, Lean.</span></li><li>A clay tablet with the square root of 2.<span><a href="https://en.wikipedia.org/wiki/YBC_7289">YBC 7289</a>, Wikipedia.</span></li><li>What Gödel showed, and what he didn&#x27;t.<span><a href="https://plato.stanford.edu/entries/goedel-incompleteness/">Gödel&#x27;s Incompleteness Theorems</a>, Stanford Encyclopedia of Philosophy.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://mathworld.wolfram.com/Prime-GeneratingPolynomial.html">MathWorld, prime-generating polynomial</a>; <a href="https://lean-lang.org/">Lean</a>; <a href="https://compcert.org/">CompCert</a>. The card puzzle was devised by the psychologist Peter Wason in 1966.</p></div></div><!--/sources-->
 </div></section>
 

@@ -111,6 +111,23 @@
 <p>Today's solvers use two ideas you know from sudoku. If only one number fits in a box, write it in, and see what follows. And if a guess leads to a contradiction, find out <b>why</b>, write that down as a new rule, and never make the same mistake again.</p>
 <p>How far does that go? Take the numbers from 1 up, and color each one red or blue. Avoid three numbers of one color where a² + b² = c², such as 3, 4 and 5. Up to 7,824 it can be done. Up to 7,825 it can't. There are more ways to color them than atoms in the universe, so nobody could try them all. In 2016, three researchers settled it with a solver, on 800 processor cores in about two days. The proof took up almost 200 terabytes.</p>
 <p>The same kind of solver does everyday work: it checks chips, and it finds versions of programs that fit together. There's no promise that it will be quick next time. But "no promise" and "no chance" are two different things.</p>
+<h3 id="ski" style="margin-top:28px">Rent or buy, when you can't see the future</h3>
+<p>You go skiing. Renting costs $50 a day, buying costs $500. You don't know how often you'll go. What should you do?</p>
+<p>If you knew the future, it would be easy: buy at once if you'll go more than ten times. Since you don't, here's a rule: <b>rent until you've almost paid the price, then buy.</b> So you rent nine times, and buy on the tenth day.</p>
+<pre>def rule(days):
+    if days &lt; 10:
+        return 50 * days
+    return 50 * 9 + 500
+
+def best(days):
+    return min(50 * days, 500)
+
+worst = max(
+    rule(d) / best(d)
+    for d in range(1, 200))
+print(worst)</pre>
+<p>It prints 1.9. Whatever happens, you never pay more than 1.9 times what a person who knows the future would pay.</p>
+<p>Computers meet this all the time. Should a waiting task keep checking the lock, or go to sleep? Which page should make room in memory? Methods that must decide before they know everything are called <b>online algorithms</b>.</p>
 </div></section>
 
 <section class="band" id="luck"><div class="in">

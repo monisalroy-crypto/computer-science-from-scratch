@@ -49,6 +49,19 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div><p class="msg" id="stM" aria-live="polite" style="margin-top:0"></p></div>
 <div id="stE"></div>
 </div>
+<h3 id="goto" style="margin-top:28px">When programs jumped around</h3>
+<p>Early programs had no neat blocks. They had "go to line 40". With many jumps, you couldn't read a program from top to bottom any more. People called it <b>spaghetti code</b>.</p>
+<pre>10 n = 1
+20 print n
+30 n = n + 1
+40 if n &lt; 4 go to 20</pre>
+<p>In 1966, two researchers proved that jumps aren't needed. Three things are enough for any program: one step after another, a choice (if), and a repeat (while). Two years later, Edsger Dijkstra published a short letter against "go to". His reason was about people, not machines: when you read a program, you should be able to tell where it is.</p>
+<p>The same program today:</p>
+<pre>n = 1
+while n &lt; 4:
+    print(n)
+    n = n + 1</pre>
+<p>The jump is still there. The computer makes it for you, and it always goes to a place you can see.</p>
 </div></section>
 
 <section class="band" id="fit"><div class="in">
@@ -212,6 +225,10 @@ print(state)</pre>
 </div>
 <div class="panel"><pre class="scr" id="srC"></pre></div>
 </div>
+<h3 id="crash" style="margin-top:28px">Let it crash</h3>
+<p>A telephone exchange must never stop. In the 1980s, engineers at Ericsson made a language for that job, Erlang. Its rule sounds wrong at first: when something unexpected happens, let that part crash.</p>
+<p>It works because the parts are tiny and share nothing. Each phone call can have its own small process. Another process, the <b>supervisor</b>, does nothing but watch. When one falls over, the supervisor starts a fresh one. One call is lost, and all the others don't notice.</p>
+<p>Why not try to repair it on the spot? Because after something you didn't expect, you no longer know what's true. A fresh start is a state you know. It's the reason why "switch it off and on again" works so often.</p>
 </div></section>
 
 <section class="band pale" id="inherit"><div class="in">
@@ -259,7 +276,8 @@ print(state)</pre>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
-<p>Facts last checked: <b>December 2026</b>.</p>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Three building blocks are enough for any program.<span><a href="https://en.wikipedia.org/wiki/Structured_program_theorem">Structured program theorem</a>, Wikipedia.</span></li><li>The letter against go to.<span><a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD02xx/EWD215.html">A Case against the GO TO Statement (EWD215)</a>, Edsger W. Dijkstra.</span></li></ul>
 <div class="srckeep"><p class="src">The Python examples run right here on the page. The code in other languages is only shown. The uses in the table are typical, not complete.</p></div></div><!--/sources-->
 </div></section>
 

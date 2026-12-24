@@ -135,6 +135,14 @@ TypeError: can only concatenate str (not "int") to str</pre>
 <li><b>The error is far from the cause.</b> A wrong value can travel a long way before something trips over it. Work backwards.</li>
 </ul></div></div>
 <div class="note"><b>The trade-off.</b> Printing is quick but messy. A debugger shows everything, but it's slow for a loop that runs a million times. Logs work anywhere, but only if you wrote them beforehand. Tests take the most effort and are the only one that stops the bug from coming back.</div>
+<h3 id="famous" style="margin-top:28px">Small mistakes, large bills</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>What</th><th>The mistake</th><th>What to learn</th></tr></thead><tbody>
+<tr><td data-label="What">Ariane 5 rocket, 1996</td><td data-label="The mistake">A number was too big for the space it was copied into. The code came from an older, slower rocket</td><td data-label="What to learn">Old code is only tested for its old job</td></tr>
+<tr><td data-label="What">Mars Climate Orbiter, 1999</td><td data-label="The mistake">One team used English units, the other metric ones</td><td data-label="What to learn">Write the unit next to the number</td></tr>
+<tr><td data-label="What">Pentium chip, 1994</td><td data-label="The mistake">A few entries in a table inside the chip were missing. Some divisions came out slightly wrong</td><td data-label="What to learn">A rare mistake is still a mistake. Intel set aside $475 million</td></tr>
+</tbody></table>
+<p>The rocket had a backup computer. It ran the same program, so it failed in the same way, a fraction of a second earlier. A copy protects you from a broken part. It doesn't protect you from a wrong idea.</p>
+<p>What about the famous moth? In 1947, people at Harvard did find one stuck in a computer and taped it into their notebook, as the "first actual case of bug being found". They were joking. Engineers had called faults "bugs" since at least the 1870s.</p>
 </div></section>
 
 
@@ -145,7 +153,7 @@ TypeError: can only concatenate str (not "int") to str</pre>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>The last line of a Python error says what went wrong.<span><a href="https://docs.python.org/3/tutorial/errors.html">Errors and Exceptions</a>, Python documentation.</span></li><li>git bisect finds the change that brought in a bug.<span><a href="https://git-scm.com/docs/git-bisect">git-bisect</a>, Git documentation.</span></li></ul>
+<ul><li>The last line of a Python error says what went wrong.<span><a href="https://docs.python.org/3/tutorial/errors.html">Errors and Exceptions</a>, Python documentation.</span></li><li>git bisect finds the change that brought in a bug.<span><a href="https://git-scm.com/docs/git-bisect">git-bisect</a>, Git documentation.</span></li><li>Why Ariane 5 failed.<span><a href="https://csapp.cs.cmu.edu/2e/docs/ariane5rep.html">Ariane 5 Flight 501 Failure</a>, Inquiry board report (at CMU).</span></li><li>Mixed units lost a Mars spacecraft.<span><a href="https://www.jpl.nasa.gov/news/mars-climate-orbiter-team-finds-likely-cause-of-loss/">Mars Climate Orbiter team finds likely cause of loss</a>, NASA JPL.</span></li><li>The missing table entries in the Pentium.<span><a href="https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html">Intel&#x27;s $475 million error</a>, Ken Shirriff.</span></li><li>The moth of 1947, and the older word &quot;bug&quot;.<span><a href="https://daily.jstor.org/the-bug-in-the-computer-bug-story">The Bug in the Computer Bug Story</a>, JSTOR Daily.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://docs.python.org/3/tutorial/errors.html">Python tutorial, errors and exceptions</a>; <a href="https://docs.python.org/3/library/pdb.html">Python documentation, the debugger</a>; <a href="https://code.visualstudio.com/docs/python/debugging">VS Code, Python debugging</a>; <a href="https://git-scm.com/docs/git-bisect">Git, bisect</a>; <a href="https://stackoverflow.com/help/minimal-reproducible-example">Stack Overflow, how to make a small example</a>.</p></div></div><!--/sources-->
 </div></section>
 

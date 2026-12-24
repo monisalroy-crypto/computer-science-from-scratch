@@ -116,6 +116,15 @@ svg.net{width:100%;height:auto;display:block}
 </div>
 <p>Today, many phone calls travel as packets too.</p>
 <div class="note"><b>TCP versus UDP.</b> TCP checks every packet arrived and is in order: right for most web pages, email and files. (Many sites now use HTTP/3, which does similar careful checking on top of UDP.) <a class="term" href="#words" data-g="udp">UDP</a> just fires packets off with no checking. It's faster, so video calls and online games use it: a missing frame is better than a frozen screen waiting for it.</div>
+<h3 id="chop" style="margin-top:28px">Why cut a message into pieces?</h3>
+<p>A phone call used to get its own line, from end to end, for as long as you talked. That's simple. But the line is busy even while you say nothing, and if it's cut anywhere, the call is over.</p>
+<p>In the early 1960s, Paul Baran in the United States was thinking about a network that could survive an attack. His answer was to cut messages into equal blocks, and let each block find its own way through a net with many paths. A few years later, Donald Davies in Britain had the same idea without knowing about it, and gave the blocks their name: <b>packets</b>.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>What happens?</th><th>A line of your own</th><th>Packets</th></tr></thead><tbody>
+<tr><td data-label="What happens?">Silence</td><td data-label="A line of your own">still blocks the line</td><td data-label="Packets">leaves room for others</td></tr>
+<tr><td data-label="What happens?">A cut cable</td><td data-label="A line of your own">ends the call</td><td data-label="Packets">another way is found</td></tr>
+<tr><td data-label="What happens?">Too much traffic</td><td data-label="A line of your own">busy signal</td><td data-label="Packets">everything gets slower</td></tr>
+</tbody></table>
+<p>The first message between two computers of the ARPANET, on October 29, 1969, should have been "login". The other computer crashed after two letters. So the first message on the internet's ancestor was "lo". About an hour later, it worked.</p>
 </div></section>
 
 <section class="band" id="dns"><div class="in">
@@ -132,6 +141,11 @@ svg.net{width:100%;height:auto;display:block}
 <ol id="dnsSteps" style="margin-top:12px"></ol>
 </div>
 </div>
+<h3 id="list" style="margin-top:28px">When the whole list fit in one file</h3>
+<p>For years, one file held the names of all computers on the network, with their numbers. It was looked after by a team in California, led by Elizabeth Feinler. If you had a new computer, you told them. Everybody else copied the new file now and then.</p>
+<p>That works for a few hundred names. Then three things go wrong at once: the file grows, more people copy it, and it changes more often. And two people may want the same name.</p>
+<p>In 1983, Paul Mockapetris designed the answer that we still use. No single place knows everything. The top knows only who looks after .org. They know only who looks after each name under it. And so on.</p>
+<p>It's worth remembering as a pattern. When one list gets too big for one team, don't make the team bigger. Split up the right to decide.</p>
 </div></section>
 
 <section class="band pale" id="url"><div class="in">
@@ -251,7 +265,8 @@ Content-Type: text/html
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
-<p>Facts last checked: <b>December 2026</b>. This lesson teaches common textbook ideas, so it has no single source to list.</p>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Baran cut messages into blocks; Davies named them packets.<span><a href="https://www.rand.org/about/history/baran.html">Paul Baran and the Origins of the Internet</a>, RAND.</span></li><li>The first message was &quot;lo&quot;, on October 29, 1969.<span><a href="https://www.lk.cs.ucla.edu/internet_first_words.html">The first internet message</a>, Leonard Kleinrock, UCLA.</span></li><li>Why one file of names stopped working.<span><a href="https://www.acm.org/articles/people-of-acm/2020/paul-mockapetris">People of ACM: Paul Mockapetris</a>, ACM.</span></li><li>The team that looked after the names.<span><a href="https://en.wikipedia.org/wiki/Elizabeth_J._Feinler">Elizabeth J. Feinler</a>, Wikipedia.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>

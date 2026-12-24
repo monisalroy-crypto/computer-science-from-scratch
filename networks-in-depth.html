@@ -174,6 +174,15 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <tr><td data-label="Box">Router</td><td data-label="What it does">Passes data from one network to another</td></tr>
 </tbody></table>
 <p>The box at home is often a router, a switch and an access point in one case.</p>
+<h3 id="wrong" style="margin-top:28px">How one country took YouTube off the air</h3>
+<p>On February 24, 2008, Pakistan told its networks to block YouTube. One company did it by announcing, "the way to these YouTube addresses is through me". That was meant for inside the country. But the message slipped out, and other networks passed it on.</p>
+<p>Why did they believe it? You've just seen the rule: the most exact street wins.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Who</th><th>Announced</th><th>How many addresses</th></tr></thead><tbody>
+<tr><td data-label="Who">YouTube</td><td data-label="Announced">a street ending in /22</td><td data-label="How many addresses">1,024</td></tr>
+<tr><td data-label="Who">the wrong message</td><td data-label="Announced">a part of it, ending in /24</td><td data-label="How many addresses">256</td></tr>
+</tbody></table>
+<p>So for about two hours, traffic for YouTube from much of the world went to the wrong place. YouTube fought back with the same rule and announced even smaller streets, ending in /25.</p>
+<p>Today, the owner of an address range can sign a statement: "only this network may announce it". Other networks can check it, and refuse the rest. More and more do, but not all.</p>
 </div></section>
 
 <section class="band" id="fault"><div class="in">
@@ -189,6 +198,11 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><p style="margin-top:0"><b>Four commands worth knowing</b></p><p><code>ping</code>: are you there, and how long does it take?</p><p><code>traceroute</code> (<code>tracert</code> on Windows): which stops lie on the way?</p><p><code>nslookup</code>: which address belongs to this name?</p><p style="margin-bottom:0"><code>ipconfig</code> on Windows, <code>ip addr</code> on Linux, <code>ifconfig</code> on a Mac: which address do I have?</p></div>
 </div>
+<h3 id="sea" style="margin-top:28px">The internet lies on the sea floor</h3>
+<p>Your message to another continent almost certainly doesn't go through space. It goes through a cable on the bottom of the sea, about as thick as a garden hose. Inside are glass fibers, thin as hair, with light blinking in them.</p>
+<p>There are more than 600 such cables, in use or planned. Together, they're over 1.5 million kilometers long. That's almost four times the way to the Moon.</p>
+<p>About 200 times a year, one is damaged, mostly by fishing and anchors. You usually don't notice, because traffic takes another cable. A repair ship sails out, pulls up both ends, and joins them.</p>
+<p>On land, networks meet in special buildings called <b>internet exchanges</b>. There they plug into each other directly, so that a message to your neighbor's provider doesn't take a trip around the country.</p>
 </div></section>
 
 
@@ -199,7 +213,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Three address ranges are set aside for private networks.<span><a href="https://www.rfc-editor.org/rfc/rfc1918">RFC 1918: Address Allocation for Private Internets</a>, IETF.</span></li><li>IPv6 was first published in 1995.<span><a href="https://www.rfc-editor.org/info/rfc1883/">RFC 1883</a>, RFC Editor.</span></li></ul>
+<ul><li>Three address ranges are set aside for private networks.<span><a href="https://www.rfc-editor.org/rfc/rfc1918">RFC 1918: Address Allocation for Private Internets</a>, IETF.</span></li><li>IPv6 was first published in 1995.<span><a href="https://www.rfc-editor.org/info/rfc1883/">RFC 1883</a>, RFC Editor.</span></li><li>The YouTube outage of 2008, minute by minute.<span><a href="https://www.ripe.net/about-us/news/youtube-hijacking-a-ripe-ncc-ris-case-study/">YouTube Hijacking: A RIPE NCC RIS case study</a>, RIPE NCC.</span></li><li>Signed address statements are spreading.<span><a href="https://blog.apnic.net/2026/02/20/rpkis-2025-year-in-review/">RPKI&#x27;s 2025 year in review</a>, APNIC.</span></li><li>Number, length and thickness of undersea cables, and faults.<span><a href="https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions">Submarine Cable FAQs</a>, TeleGeography. This can change. Next check due: December 2027.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://www.rfc-editor.org/rfc/rfc1918">RFC 1918, private addresses</a>. The public addresses on this page come from ranges that are kept for examples. The switch, router and connection are simplified.</p></div></div><!--/sources-->
 </div></section>
 
