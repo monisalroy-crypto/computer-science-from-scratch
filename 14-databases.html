@@ -78,6 +78,11 @@
 <p>The program that runs the database is a <a class="term" href="#words" data-g="dbms">DBMS</a> (database management system). Well-known ones: PostgreSQL, MySQL, SQLite (built into every iPhone and Android phone), Microsoft SQL Server, Oracle, and MongoDB.</p>
 </div>
 </div>
+<h3 id="pointers" style="margin-top:28px">Before tables: follow the thread</h3>
+<p>The first big databases of the 1960s worked like a treasure hunt. Each record held the place of the next one: from the customer to the first order, from there to the second. The program followed the thread by itself.</p>
+<p>One system from that time helped to keep the list of parts for the Moon rockets. There, everything was a tree: the rocket has stages, a stage has engines, an engine has bolts. That's quick from top to bottom. But "which engines use this kind of bolt?" goes against the grain.</p>
+<p>In 1970, Edgar Codd at IBM suggested something that sounded far too simple: put everything in tables, and link them only by <b>equal values</b>. No threads. Then you can ask any question, also one that nobody thought of when the database was built. And the database decides how to find the answer.</p>
+<p>Many people said it would be too slow. It took about ten years to prove them wrong. A few systems from that time still run today, the one for the Moon rockets among them. But when people start something new, they mostly reach for tables.</p>
 </div></section>
 
 <section class="band" id="tables"><div class="in">
@@ -96,6 +101,26 @@
 <p class="muted">Sample data, made up for this lesson.</p>
 </div>
 </div>
+<h3 id="three" style="margin-top:28px">Yes, no, and don't know</h3>
+<p>If a box in a table is empty, the database writes NULL. It means "unknown", and that changes the logic. There are now three answers, not two.</p>
+<p>Is Ben older than 18? If his age is NULL, the answer isn't no. It's "unknown". And WHERE keeps only the rows with a clear yes:</p>
+<pre>import sqlite3
+db = sqlite3.connect(":memory:")
+db.execute("""CREATE TABLE p
+  (name TEXT, age INT)""")
+db.execute("""INSERT INTO p
+  VALUES ('Ana', 30),
+  ('Ben', NULL),
+  ('Cleo', 12)""")
+q = """SELECT name FROM p
+  WHERE """
+for rule in ("age &gt; 18",
+             "NOT age &gt; 18",
+             "age IS NULL"):
+    rows = db.execute(q + rule)
+    print(rows.fetchall())</pre>
+<p>Ana is in the first list, Cleo in the second. Ben is in neither. You only find him if you ask for him, with IS NULL.</p>
+<p>So when two numbers in a report don't add up to the total, look for NULL first.</p>
 </div></section>
 
 <section class="band pale" id="sql"><div class="in">
@@ -281,6 +306,16 @@
 <tr><td data-label="Part">Storage and log</td><td data-label="Its job">Write to disk so that nothing is lost</td><td data-label="In the restaurant">The pantry and the order book</td></tr>
 </tbody></table>
 <p>The buffer manager is a good example of design. Data lies on disk in pages of a few kilobytes, for example 8. A page that's needed is copied into memory and stays there for a while. If memory is full, a page has to leave. If it was changed, it has to be written to disk first. But before that, the note about the change must be safe in the log. That one rule, <b>log first</b>, is what lets a database recover after a power cut.</p>
+<h3 id="diary" style="margin-top:28px">The diary comes first</h3>
+<p>Here's how that log works. It's called a <b>write-ahead log</b>, and it has one rule: <b>the note reaches the disk before the change does.</b></p>
+<p>Say the power fails. After the restart, the database reads its diary:</p>
+<ul>
+<li>It looks for the last point where everything was in order.</li>
+<li>It does everything after that again, in the same order, also what wasn't finished.</li>
+<li>Then every transaction that has no "done" at the end must not count. Many databases take its changes back one by one. PostgreSQL leaves them where they are and ignores them.</li>
+</ul>
+<p>Why is that faster than writing the change itself? Because a diary is written in one long line, from top to bottom. The real pages lie all over the disk. They can follow later, many at once.</p>
+<p>There's one more trap. When a program says "write", the system often keeps the data in memory for a while. So the database insists: "Tell me when it's really on the disk." Only then does it say "saved" to you.</p>
 </div></section>
 
 <section class="band" id="quiz-sec"><div class="in">
@@ -290,7 +325,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Oracle lists GRANT and TRUNCATE as DDL, and saves everything around each DDL command.<span><a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Types-of-SQL-Statements.html">Types of SQL Statements</a>, Oracle Database documentation.</span></li><li>In MySQL, commands such as DROP TABLE and GRANT save the open transaction.<span><a href="https://dev.mysql.com/doc/refman/8.4/en/implicit-commit.html">Statements That Cause an Implicit Commit</a>, MySQL documentation.</span></li><li>MySQL doesn&#x27;t take rights away when a table is dropped.<span><a href="https://dev.mysql.com/doc/refman/8.4/en/drop-table.html">DROP TABLE Statement</a>, MySQL documentation.</span></li><li>In PostgreSQL, most DDL can be undone.<span><a href="https://wiki.postgresql.org/wiki/Transactional_DDL_in_PostgreSQL:_A_Competitive_Analysis">Transactional DDL in PostgreSQL: A Competitive Analysis</a>, PostgreSQL wiki.</span></li><li>TRUNCATE empties a table faster than DELETE, and PostgreSQL can undo it.<span><a href="https://www.postgresql.org/docs/current/sql-truncate.html">TRUNCATE</a>, PostgreSQL documentation.</span></li><li>The five families, with their commands.<span><a href="https://packtpub.com/en-gb/product/the-sql-workshop-9781838642358/chapter/1-sql-basics-1/section/an-overview-of-basic-sql-commands-ch01lvl1sec04">The SQL Workshop, chapter 1</a>, Packt.</span></li></ul>
+<ul><li>Oracle lists GRANT and TRUNCATE as DDL, and saves everything around each DDL command.<span><a href="https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Types-of-SQL-Statements.html">Types of SQL Statements</a>, Oracle Database documentation.</span></li><li>In MySQL, commands such as DROP TABLE and GRANT save the open transaction.<span><a href="https://dev.mysql.com/doc/refman/8.4/en/implicit-commit.html">Statements That Cause an Implicit Commit</a>, MySQL documentation.</span></li><li>MySQL doesn&#x27;t take rights away when a table is dropped.<span><a href="https://dev.mysql.com/doc/refman/8.4/en/drop-table.html">DROP TABLE Statement</a>, MySQL documentation.</span></li><li>In PostgreSQL, most DDL can be undone.<span><a href="https://wiki.postgresql.org/wiki/Transactional_DDL_in_PostgreSQL:_A_Competitive_Analysis">Transactional DDL in PostgreSQL: A Competitive Analysis</a>, PostgreSQL wiki.</span></li><li>TRUNCATE empties a table faster than DELETE, and PostgreSQL can undo it.<span><a href="https://www.postgresql.org/docs/current/sql-truncate.html">TRUNCATE</a>, PostgreSQL documentation.</span></li><li>The five families, with their commands.<span><a href="https://packtpub.com/en-gb/product/the-sql-workshop-9781838642358/chapter/1-sql-basics-1/section/an-overview-of-basic-sql-commands-ch01lvl1sec04">The SQL Workshop, chapter 1</a>, Packt.</span></li><li>The parts of the Moon rockets, and a system still in use.<span><a href="https://www.ibm.com/history/information-management-system">Information Management Systems</a>, IBM.</span></li><li>Redo everything, then undo what was not finished.<span><a href="https://en.wikipedia.org/wiki/Algorithms_for_Recovery_and_Isolation_Exploiting_Semantics">Algorithms for Recovery and Isolation Exploiting Semantics</a>, Wikipedia.</span></li><li>The log first, and one long line is quicker.<span><a href="https://www.postgresql.org/docs/18/wal-intro.html">Write-Ahead Logging (WAL)</a>, PostgreSQL documentation.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>

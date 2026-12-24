@@ -140,6 +140,17 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <div class="card"><h3>Unsupervised learning</h3><p>No answers given. The model finds groups and patterns by itself.</p><p class="eg">Grouping shoppers with similar habits. Spotting unusual bank transactions.</p></div>
 <div class="card"><h3>Reinforcement learning</h3><p>Learn by trial and error, earning rewards for good actions and penalties for bad ones.</p><p class="eg">Game-playing AI like DeepMind's AlphaGo. Robots learning to walk.</p></div>
 </div>
+<h3 id="seventy" style="margin-top:28px">Seventy years of hope and disappointment</h3>
+<p>AI isn't new. In 1956, a small group of researchers met for a summer at Dartmouth College in the United States. Their proposal used the words "artificial intelligence", and it hoped for real progress in a single summer.</p>
+<p>From the beginning, there were two camps. One wanted to write down the rules of thinking. The other wanted machines to learn from examples.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>When</th><th>What people hoped for</th><th>What happened</th></tr></thead><tbody>
+<tr><td data-label="When">1950s and 60s</td><td data-label="What people hoped for">machines that reason and translate</td><td data-label="What happened">they worked on tiny, chosen problems</td></tr>
+<tr><td data-label="When">1970s</td><td data-label="What people hoped for">the same, only bigger</td><td data-label="What happened">much of the money stopped</td></tr>
+<tr><td data-label="When">early 1980s</td><td data-label="What people hoped for">programs full of expert rules</td><td data-label="What happened">useful, but brittle and expensive to look after</td></tr>
+<tr><td data-label="When">around 1990</td><td data-label="What people hoped for">every company with its own expert program</td><td data-label="What happened">the money dried up again</td></tr>
+<tr><td data-label="When">since 2012</td><td data-label="What people hoped for">learning from huge numbers of examples</td><td data-label="What happened">this lesson</td></tr>
+</tbody></table>
+<p>The two gaps are called <b>AI winters</b>. Each time, the promises had run ahead of the machines. It's a good reason to stay calm when you read that everything will be different next year. It's also a reason not to laugh too early: many ideas that failed in 1970 work today, because there's more data and faster hardware.</p>
 </div></section>
 
 <section class="band pale" id="neuron"><div class="in">
@@ -160,6 +171,25 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <div><p id="nSum" style="font:15px 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere"></p><div class="verdict" id="nOut"></div><p class="muted">The squashing step here is the sigmoid function, which turns any total into a number between 0 and 1.</p></div>
 </div>
 <details class="hood"><summary>Under the hood: what the chip is doing</summary><div><p>A neuron multiplies each input by its weight, adds the results, and passes the total through one more simple step. Multiplying and adding are what the circuits in <a href="gates-to-cpu.html#r6">Gates to CPU</a> are built to do.</p><p>A large model needs billions of these sums for each word. That's why AI runs on GPUs and AI chips, which have thousands of small multiply-and-add circuits working at the same time.</p></div></details>
+<h3 id="first" style="margin-top:28px">The first one was a machine with motors</h3>
+<p>Around 1960, Frank Rosenblatt showed a machine that learned to tell simple shapes apart. It was called the <b>Mark I Perceptron</b>. It saw through 400 light sensors. Each weight was a knob, and small motors turned the knobs while it learned.</p>
+<p>The rule was wonderfully simple: if the answer is right, change nothing. If it's wrong, move each weight a little toward the right answer. Here it learns "and":</p>
+<pre>data = [((0,0),0), ((0,1),0),
+        ((1,0),0), ((1,1),1)]
+w = [0, 0]
+bias = 0
+for lap in range(10):
+    for (a, b), want in data:
+        s = a*w[0] + b*w[1] + bias
+        miss = want - (s &gt; 0)
+        w[0] += miss * a
+        w[1] += miss * b
+        bias += miss
+print(w, bias)
+for (a, b), want in data:
+    s = w[0]*a + w[1]*b + bias
+    print(s &gt; 0)</pre>
+<p>It prints [2, 1] and -2, and then False, False, False, True. Nobody wrote the rule into it. Already in 1958, a newspaper had reported that such machines would one day walk, talk and know that they exist. That was the first big wave of excitement, and it didn't last.</p>
 </div></section>
 
 <section class="band" id="nets"><div class="in">
@@ -282,6 +312,21 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 </ul>
 <p>A model can't be punished, and can't be sorry. So the responsibility always stays with people. In several places the law asks for this too. In the EU, for example, people have rights when an important decision about them is made by a program alone.</p>
 <p>And there's a cost that nobody sees on the screen: electricity. A single short answer needs little. Training a large model, and answering billions of questions, needs a lot. <a href="running-ai.html#power">Running AI</a> has numbers.</p>
+<h3 id="eliza" style="margin-top:28px">It understands me, doesn't it?</h3>
+<p>In the 1960s, Joseph Weizenbaum at MIT wrote a program that played a therapist. It was called ELIZA. It had a few simple tricks: find a word, turn the sentence around, ask a question.</p>
+<pre>def eliza(text):
+    w = text.lower().strip(".!")
+    if w.startswith("i am "):
+        rest = w[5:]
+        return "Why are you " + rest
+    if "mother" in w:
+        return "And your family?"
+    return "Please go on."
+
+print(eliza("I am tired."))
+print(eliza("My mother called."))</pre>
+<p>Weizenbaum was shocked by what happened. His secretary, who knew that it was only a program, asked him to leave the room so that she could talk to it alone. People told it private things.</p>
+<p>This is now called the <b>ELIZA effect</b>. When something talks like a person, we feel that somebody is there. Today's chatbots do far more than ELIZA, and the feeling is far stronger. It says something about us. It's not proof of what's going on inside the machine.</p>
 </div></section>
 
 <section class="band pale" id="use"><div class="in">
@@ -325,7 +370,7 @@ svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px 
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Rights when a program alone makes an important decision.<span><a href="https://www.legislation.gov.uk/eur/2016/679/article/22/adopted/data.htm">GDPR, Article 22, original text</a>, legislation.gov.uk.</span></li></ul>
+<ul><li>Rights when a program alone makes an important decision.<span><a href="https://www.legislation.gov.uk/eur/2016/679/article/22/adopted/data.htm">GDPR, Article 22, original text</a>, legislation.gov.uk.</span></li><li>The two AI winters and their reasons.<span><a href="https://en.wikipedia.org/wiki/AI_winter">AI winter</a>, Wikipedia.</span></li><li>The machine with 400 light sensors and motors.<span><a href="https://en.wikipedia.org/wiki/Perceptron">Perceptron</a>, Wikipedia.</span></li><li>Weizenbaum, and the secretary who wanted to be alone.<span><a href="https://en.wikipedia.org/wiki/ELIZA">ELIZA</a>, Wikipedia.</span></li><li>Two months, ten people, and the hope for one summer.<span><a href="https://ebiquity.umbc.edu/paper/html/id/1199/A-Proposal-for-the-Dartmouth-Summer-Research-Project-on-Artificial-Intelligence">A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence</a>, McCarthy and others, 1955.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>

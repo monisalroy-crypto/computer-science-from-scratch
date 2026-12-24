@@ -124,6 +124,30 @@
 </ul>
 <p>If you add an index, or move the data to another disk, no query has to be rewritten. That's <b>physical data independence</b>. If you split a table in two, and a view still shows the old shape, programs that read from the view keep working. That's <b>logical data independence</b>. It's harder to reach, above all when programs also write.</p>
 <p>The reason it works is that SQL says <b>what</b> you want, and not where it is or how to fetch it.</p>
+<h3 id="joins" style="margin-top:28px">Three ways to match two lists</h3>
+<p>You have 1,000 customers and 100,000 orders. Which order belongs to whom? A database knows three ways:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way</th><th>What it does</th><th>Good when</th></tr></thead><tbody>
+<tr><td data-label="Way">nested loop</td><td data-label="What it does">for each customer, look through the orders</td><td data-label="Good when">one side is tiny, or there's an index</td></tr>
+<tr><td data-label="Way">hash join</td><td data-label="What it does">put the customers into labeled drawers, then go through the orders once</td><td data-label="Good when">both are large and in no order</td></tr>
+<tr><td data-label="Way">merge join</td><td data-label="What it does">sort both, then walk along side by side</td><td data-label="Good when">both are sorted already</td></tr>
+</tbody></table>
+<p>Count the steps, roughly:</p>
+<pre>c, o = 1_000, 100_000
+print("loop ", c * o)
+print("hash ", c + o)</pre>
+<p>It prints 100000000 and 101000. The same answer, with about a thousandth of the work. You never have to choose. But when you look at a plan with EXPLAIN, you'll meet these names, and now you know what they mean.</p>
+<h3 id="several" style="margin-top:28px">An index on two columns</h3>
+<p>A phone book is sorted by last name, and within that by first name. Finding "Hill, Ada" is quick. Finding everybody called Ada isn't. You'd have to read the whole book.</p>
+<p>An index on two columns works in the same way:</p>
+<pre>CREATE INDEX i ON people
+  (last_name, first_name);</pre>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Question</th><th>Does it help?</th></tr></thead><tbody>
+<tr><td data-label="Question">last_name = 'Hill'</td><td data-label="Does it help?">yes</td></tr>
+<tr><td data-label="Question">last_name = 'Hill' AND first_name = 'Ada'</td><td data-label="Does it help?">yes, best of all</td></tr>
+<tr><td data-label="Question">first_name = 'Ada'</td><td data-label="Does it help?">hardly</td></tr>
+</tbody></table>
+<p>So the order matters. Put first what you always ask for.</p>
+<p>And if the index already holds everything you want to know, the database doesn't need to open the table at all. That's called a <b>covering index</b>. It's one of the cheapest ways to make a slow page quick.</p>
 </div></section>
 
 <section class="band" id="bend"><div class="in">

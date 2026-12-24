@@ -131,6 +131,19 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <tr><td><b>Data lake</b></td><td>Raw files of any kind, stored cheaply</td><td>Without labels, it becomes a swamp</td></tr>
 <tr><td><b><a class="term" href="#words" data-g="lh">Lakehouse</a></b></td><td>Files in a lake, with tables, rules and transactions on top</td><td>Newer, and more to set up</td></tr>
 </tbody></table>
+<h3 id="star" style="margin-top:28px">Why columns shrink so well, and the star in the middle</h3>
+<p>In a column, similar things stand side by side. So it can be squeezed. Instead of "Lima" 5,000 times, write "Lima, 5,000 times":</p>
+<pre>from itertools import groupby
+c = ["Lima"]*5 + ["Oslo"]*3
+print([(k, len(list(g)))
+       for k, g in groupby(c)])</pre>
+<p>It prints [('Lima', 5), ('Oslo', 3)]. That's called <b>run-length encoding</b>. And with 100 columns, a sum over one of them reads only about a hundredth of the data. Together, that's why a report over a billion rows can take seconds.</p>
+<p>Around it, the tables in a warehouse are often arranged as a <b>star</b>. In the middle is one long table of what happened: each sale, with its numbers. Around it are small ones that describe: products, shops, days.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Question</th><th>Where the answer comes from</th></tr></thead><tbody>
+<tr><td data-label="Question">How much?</td><td data-label="Where the answer comes from">the long table in the middle</td></tr>
+<tr><td data-label="Question">Of what, where, when?</td><td data-label="Where the answer comes from">the small tables around it</td></tr>
+</tbody></table>
+<p>So "sales of shoes in Lima in May" is always the same simple pattern: choose in the small tables, add up in the large one. Some facts are stored more than once for this. In a shop's own database, that would be a mistake. Here, nobody changes old sales, and reading quickly is what counts.</p>
 </div></section>
 
 <section class="band pale" id="big"><div class="in">

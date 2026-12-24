@@ -91,6 +91,26 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><p style="margin-top:0"><b>Why not simulate everything?</b></p><p>For each extra qubit, an ordinary computer has to keep twice as many numbers in mind.</p><div class="ctl"><label>Qubits: <span id="enV"></span><input type="range" id="enR" min="1" max="60"></label></div><p class="msg" id="enY" aria-live="polite" style="margin-bottom:0"></p></div>
 </div>
+<h3 id="bell" style="margin-top:28px">Did they agree beforehand?</h3>
+<p>Two entangled qubits always match. Is that so strange? Put one glove of a pair into each of two boxes. Open one, and you know the other. Perhaps the qubits had agreed on everything at the start.</p>
+<p>In 1964, John Bell found a way to test this. It can be told as a game. Two players sit far apart and can't talk. Each gets a card with 0 or 1 and answers 0 or 1. They win if their answers match, except when both cards show 1. Then the answers must differ.</p>
+<p>Let's try every plan they could agree on beforehand:</p>
+<pre>from itertools import product
+best = 0
+plans = product((0, 1), repeat=4)
+for a0, a1, b0, b1 in plans:
+    wins = 0
+    for x in (0, 1):
+        for y in (0, 1):
+            a = (a0, a1)[x]
+            b = (b0, b1)[y]
+            ok = x == 1 == y
+            if (a != b) == ok:
+                wins += 1
+    best = max(best, wins)
+print(best / 4)</pre>
+<p>It prints 0.75. No plan wins more than 75% of the time. With entangled qubits, about 85% is possible, and experiments have confirmed the effect. So "they had agreed on all the answers" can't be the whole story.</p>
+<p>And still, nobody can send a message this way. Each player alone sees nothing but pure chance. Only when they compare their lists, by an ordinary call, does the pattern show.</p>
 </div></section>
 
 <section class="band pale" id="search"><div class="in">
@@ -125,6 +145,24 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div><p class="stepno" id="trN"></p><p id="trQ" style="font-weight:700"></p><div class="opts2" id="trO"></div><p class="msg" id="trM" aria-live="polite" style="margin-top:14px"></p><div class="row"><button type="button" class="primary" id="trX" hidden>Next one</button></div></div>
 <div class="panel"><p style="margin-top:0"><b>What could it be good for?</b></p><ul><li><b>Chemistry and materials:</b> nature itself follows quantum rules. This is regarded as the best prospect.</li><li><b>Breaking much of today's encryption:</b> the kind with a public and a private key, such as RSA. That's why the world is already changing over. Encryption with one shared key, such as AES, is expected to hold.</li><li><b>Searching and planning:</b> perhaps, with a smaller gain.</li></ul><p style="margin-bottom:0"><b>Not good for:</b> e-mail, films, spreadsheets, databases, or websites.</p></div>
 </div>
+<h3 id="keys" style="margin-top:28px">A key that notices a listener</h3>
+<p>On an ordinary line, someone can listen in and leave no trace. With single particles of light, that's not possible. Measuring them changes them.</p>
+<p>This can be used to agree on a secret key. Amy sends particles in one of two ways, chosen by chance. Ben measures in one of two ways, also by chance. Later, they tell each other in public which ways they chose, and keep only those that match. A thief in between has to guess too, and gets it wrong half of the time. That leaves mistakes:</p>
+<pre>import random
+random.seed(1)
+n = bad = 0
+for i in range(100_000):
+    c = random.choices("+x", k=3)
+    way, spy, ben = c
+    if way != ben:
+        continue
+    n += 1
+    if spy != way:
+        r = random.randrange(2)
+        bad += r
+print(round(bad / n, 2))</pre>
+<p>It prints 0.25. So Amy and Ben compare a small part of their key. If a quarter is wrong, someone was listening, and they throw it away.</p>
+<p>It's called <b>quantum key distribution</b>, and it's in use on a few special lines. It needs its own hardware, and it doesn't tell you who's at the other end. For normal use, experts recommend the new methods from the Cryptography lesson, which are ordinary programs.</p>
 </div></section>
 
 <section class="band" id="code"><div class="in">
@@ -152,7 +190,7 @@ print(qc)       # draws the circuit</pre>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>A 2026 paper: under 100,000 qubits might break RSA-2048.<span><a href="https://arxiv.org/pdf/2602.11457">The Pinnacle Architecture</a>, Webster and others, Iceberg Quantum. This can change. Next check due: June 2027.</span></li><li>The 2025 estimate: under one million qubits, down from 20 million.<span><a href="https://arxiv.org/abs/2505.15917">How to factor 2048 bit RSA integers with less than a million noisy qubits</a>, Craig Gidney, Google. This can change. Next check due: June 2027.</span></li><li>Willow&#x27;s errors halved each time the group of qubits got larger.<span><a href="https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/">Meet Willow, our state-of-the-art quantum chip</a>, Google. This can change. Next check due: December 2027.</span></li><li>AES is expected to stay secure against quantum computers.<span><a href="https://csrc.nist.gov/projects/post-quantum-cryptography/faqs">Post-Quantum Cryptography FAQs</a>, NIST. This can change. Next check due: December 2027.</span></li></ul>
+<ul><li>A 2026 paper: under 100,000 qubits might break RSA-2048.<span><a href="https://arxiv.org/pdf/2602.11457">The Pinnacle Architecture</a>, Webster and others, Iceberg Quantum. This can change. Next check due: June 2027.</span></li><li>The 2025 estimate: under one million qubits, down from 20 million.<span><a href="https://arxiv.org/abs/2505.15917">How to factor 2048 bit RSA integers with less than a million noisy qubits</a>, Craig Gidney, Google. This can change. Next check due: June 2027.</span></li><li>Willow&#x27;s errors halved each time the group of qubits got larger.<span><a href="https://blog.google/innovation-and-ai/technology/research/google-willow-quantum-chip/">Meet Willow, our state-of-the-art quantum chip</a>, Google. This can change. Next check due: December 2027.</span></li><li>AES is expected to stay secure against quantum computers.<span><a href="https://csrc.nist.gov/projects/post-quantum-cryptography/faqs">Post-Quantum Cryptography FAQs</a>, NIST. This can change. Next check due: December 2027.</span></li><li>The game with 75% and about 85%.<span><a href="https://en.wikipedia.org/wiki/CHSH_inequality">CHSH inequality</a>, Wikipedia.</span></li><li>A listener causes 25% errors.<span><a href="https://arxiv.org/pdf/1002.1237">A brief introduction of quantum cryptography for engineers</a>, arXiv.</span></li><li>Why the NSA prefers mathematics to quantum keys.<span><a href="https://www.nsa.gov/Press-Room/News-Highlights/Article/Article/2394053/nsa-cybersecurity-perspectives-on-quantum-key-distribution-and-quantum-cryptogr/">NSA Cybersecurity Perspectives on Quantum Key Distribution and Quantum Cryptography</a>, NSA.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: Google, Willow (December 2024); Gidney, estimate for breaking RSA-2048 (2025); NIST, post-quantum cryptography. As of December 2026. The circuits on this page are calculated exactly, without the errors of a real machine.</p></div></div><!--/sources-->
 </div></section>
 

@@ -55,6 +55,41 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><p style="margin-top:0;font-weight:700">For breakfast I had toast and …</p><div id="tpB"></div></div>
 </div>
 <p style="margin-top:16px">This is why the same question can get two different answers. The five scores here are made up, but the sums are the ones that real models use.</p>
+<h3 id="guess" style="margin-top:28px">The oldest version of the game</h3>
+<p>In 1951, long before chatbots, Claude Shannon published a game. He covered a text and let someone guess it letter by letter. People guess surprisingly well. From this, he estimated that a letter in normal English carries only about 1 bit of news. Most of it, you could have guessed from what came before.</p>
+<p>The simplest machine for this game only counts: which word came after which?</p>
+<pre>from collections import Counter
+t = ("the cat sat on the mat "
+     "the cat ate the fish")
+t = t.split()
+after = Counter(
+    b
+    for a, b in zip(t, t[1:])
+    if a == "the")
+print(after)</pre>
+<p>After "the", it has seen "cat" twice, "mat" once and "fish" once. Look at more words back, and it gets better. But it soon hits a wall. With 50,000 words, there are 125 trillion possible groups of three. Nearly all of them never appear in any text, so there's nothing to count. And what it learned about "cat" tells it nothing about "kitten".</p>
+<p>That's the gap that the map of words, in the next part, closes.</p>
+<h3 id="pieces" style="margin-top:28px">Where the pieces come from</h3>
+<p>Who decides what a token is? Nobody. It's counted. Start with single letters. Find the pair that stands side by side most often, and glue it together. Repeat, thousands of times.</p>
+<pre>from collections import Counter
+t = list("low lower lowest slow")
+for step in range(3):
+    both = zip(t, t[1:])
+    pairs = Counter(both)
+    top = pairs.most_common(1)
+    (a, b), n = top[0]
+    print(repr(a + b), n)
+    new = []
+    while t:
+        if t[:2] == [a, b]:
+            new.append(a + b)
+            t = t[2:]
+        else:
+            new.append(t.pop(0))
+    t = new
+print(t)</pre>
+<p>It first glues "lo", then "low". Common words end up as one piece, and rare ones are built from several. The method is called <b>byte-pair encoding</b>. It was invented in 1994 to make files smaller.</p>
+<p>This also explains an odd weakness. A model may stumble when you ask how many r's are in "strawberry". It never sees the letters. It sees a few pieces, each with a number.</p>
 </div></section>
 
 <section class="band" id="map"><div class="in">
@@ -84,12 +119,36 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div id="atS" style="margin-top:20px"></div>
 <p style="margin-top:16px">Each word does this at the same time, many times over, with different questions. The numbers here are tiny and made by hand. In a real model, training finds them.</p>
 <p>One difference: this picture looks both ways along the sentence, as translation models can. A chatbot's model only looks back at earlier words. When it reads "it", it can't see the ending yet, so it works out the meaning once it gets there.</p>
+<h3 id="qkv" style="margin-top:28px">Question, label, content</h3>
+<p>How does a word find the others that matter? Each one makes three short lists of numbers:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Name</th><th>Think of it as</th><th>For "it"</th></tr></thead><tbody>
+<tr><td data-label="Name">query</td><td data-label="Think of it as">a question</td><td data-label="For &quot;it&quot;">"which thing am I talking about?"</td></tr>
+<tr><td data-label="Name">key</td><td data-label="Think of it as">a label on the outside</td><td data-label="For &quot;it&quot;">"I'm a thing, and I can be too big"</td></tr>
+<tr><td data-label="Name">value</td><td data-label="Think of it as">what's inside</td><td data-label="For &quot;it&quot;">what the word adds to the meaning</td></tr>
+</tbody></table>
+<p>The question is compared with every label: multiply, add up. Turn the scores into shares that add up to 1. Then take that much from each content.</p>
+<pre>from math import exp
+labels = {"trophy": 2.0,
+          "suitcase": 1.0,
+          "because": -1.0}
+up = {w: exp(labels[w])
+      for w in labels}
+total = sum(up.values())
+for w in up:
+    part = up[w] / total
+    print(w, round(part, 2))</pre>
+<p>It prints 0.71, 0.26 and 0.04 (rounded, so the sum is a bit off). So most of the meaning of "it" now comes from the trophy.</p>
+<p>The price: every word looks at every other. Twice as much text means four times as many comparisons. That's why very long texts are expensive, and a lot of work goes into ways around it.</p>
 </div></section>
 
 <section class="band" id="stack"><div class="in">
 <h2>The whole machine</h2>
 <ol id="stL"></ol>
 <p style="margin-top:16px">This design is the <a class="term" href="#words" data-g="tf">transformer</a>, published in 2017 for translation. The title was "Attention Is All You Need". Because it handles all the words at once and not one after another, it suits graphics chips, and so it could grow. The T in ChatGPT stands for transformer.</p>
+<h3 id="order" style="margin-top:28px">If all words come at once, who's first?</h3>
+<p>Attention alone doesn't know the order. "Dog bites man" and "man bites dog" would look the same to it. So each word also gets a mark for its place, mixed into its numbers. One way is like a clock with many hands, some fast and some slow. Together, they show each place in a different way.</p>
+<p>While it learns, the model must not peek at the answer. So for each word, everything that comes later is covered. That has a lovely side effect: a text of 1,000 words is 1,000 exercises at once, "what comes after word 1, after word 2…", all in one go.</p>
+<p>Then the same two things take turns, dozens of times. First, the words exchange news (attention). Then each one thinks about it alone (a small network). Think of a team that switches between meetings and work at the desk.</p>
 </div></section>
 
 <section class="band pale" id="school"><div class="in">
@@ -99,6 +158,24 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <tr><td>2. <a class="term" href="#words" data-g="ft">Fine-tuning</a></td><td>Learn from many examples of good answers.</td><td>It answers, but tone and judgment are uneven.</td></tr>
 <tr><td>3. Feedback</td><td>People, and sometimes other models, compare answers. The model is moved toward the better ones.</td><td>A helpful assistant, though it may try too hard to please.</td></tr>
 </tbody></table>
+<h3 id="scale" style="margin-top:28px">Bigger, but in balance</h3>
+<p>Around 2020, researchers noticed something remarkable. If you make a model larger, give it more text and compute longer, its error falls along a smooth line. So you could predict from small models how good a large one would be. That's why companies dared to spend so much.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Question</th><th>GPT-2, 2019</th><th>GPT-3, 2020</th></tr></thead><tbody>
+<tr><td data-label="Question">How many numbers inside?</td><td data-label="GPT-2, 2019">1.5 billion</td><td data-label="GPT-3, 2020">175 billion</td></tr>
+<tr><td data-label="Question">What was new?</td><td data-label="GPT-2, 2019">writes whole paragraphs</td><td data-label="GPT-3, 2020">learns a task from a few examples in the question</td></tr>
+</tbody></table>
+<p>In 2022, a study found that many models were too large for the text they had read. For the same computing, a smaller model with more text did better. As a rule of thumb, that was about 20 pieces of text for each number inside. Today, many go far beyond that, because a small model that has read a lot is cheaper to run.</p>
+<p>Richard Sutton, who helped to found learning by trial and error, calls it the "bitter lesson": over 70 years, simple methods that could use more computing beat clever ones that people had built by hand.</p>
+<p>The line isn't a law of nature. Good text written by people is limited, and power and chips cost money.</p>
+<h3 id="judge" style="margin-top:28px">How do you teach taste?</h3>
+<p>What's a good answer? Nobody can write that down as a formula. But most people can say which of two answers is better. That's enough:</p>
+<ul>
+<li>People compare pairs of answers.</li>
+<li>A second model learns from this to guess which one people would prefer. It's the judge.</li>
+<li>The language model practices, and the judge gives points.</li>
+</ul>
+<p>This is called <b>RLHF</b>, learning from human feedback. In a study from 2022, people preferred the answers of a model with 1.3 billion numbers trained this way to those of GPT-3, which was more than 100 times larger. Some companies let a model do part of the judging, following a written list of principles.</p>
+<p>There's a catch. The model learns what people <b>like</b>, not what's true. If people like to hear that they're right, it learns to say so. This is called <b>sycophancy</b>. So don't ask, "My plan is good, isn't it?" Ask, "What are the three weakest points of this plan?"</p>
 </div></section>
 
 <section class="band" id="window"><div class="in">
@@ -130,6 +207,15 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="card"><h3>Sound</h3><p>Sound can be cut into tiny pieces too. Predict the next piece, and you get speech or music.</p></div>
 <div class="card"><h3>Video</h3><p>Video is hardest. A cup must still be the same cup 100 pictures later. So look for things that change shape or vanish.</p></div>
 </div>
+<h3 id="forger" style="margin-top:28px">The forger and the detective</h3>
+<p>Before diffusion, the best made-up pictures came from two networks that worked against each other. This idea, from 2014, is called a <b>GAN</b>.</p>
+<ul>
+<li>The forger makes a picture out of random numbers.</li>
+<li>The detective gets a real or a forged picture and says which it is.</li>
+<li>Both learn from the result. The forger gets better because the detective does, and the other way round.</li>
+</ul>
+<p>In the end, the detective can only guess. For a few years, GANs made the most convincing faces of people who don't exist.</p>
+<p>They were hard to train. If one side gets too strong, the other learns nothing. And sometimes the forger finds one picture that always works, and then paints nothing else. Diffusion takes longer to make each picture, but its training is much steadier, and that's a main reason why it took over.</p>
 </div></section>
 
 <section class="band" id="why"><div class="in">
@@ -151,6 +237,21 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <tr><td data-label="From">about 2015</td><td data-label="How">neural networks</td><td data-label="Where the knowledge came from">learned from very many examples</td></tr>
 </tbody></table>
 <p>Each step had fewer rules made by people and more examples. The language models in this lesson come from the last one. The design they use was first built for translation.</p>
+<h3 id="court" style="margin-top:28px">The court cases that never were</h3>
+<p>In 2023, two lawyers in New York gave a court a document with several earlier cases that supported them. The judge couldn't find them. They didn't exist. A chatbot had made them up, with names, dates and quotes. When asked, it had assured the lawyers that they were real. They were fined $5,000.</p>
+<p>It's easy to see how that happens. The model writes what a good answer would <b>look like</b>. A real case and an invented one look the same, and it sounds just as sure either way.</p>
+<p>What helps:</p>
+<ul>
+<li>Give it the source, and let it answer only from that. That's the idea of RAG, in the lesson on building with AI.</li>
+<li>Let it use tools: a search, a calculator, a program.</li>
+<li>Ask for the place where it says so, and look there yourself.</li>
+<li>Don't ask the same chatbot whether it's right. That was exactly the lawyers' mistake.</li>
+</ul>
+<h3 id="inside" style="margin-top:28px">Looking inside</h3>
+<p>We can print every number in a model. So why can't we say what it's thinking?</p>
+<p>Because one neuron rarely stands for one thing. The same one may react to a poem, a piece of code and a kind of cheese. Models know far more ideas than they have neurons, so they store each idea as a <b>pattern across many</b>. It's like a piano: 88 keys, but endless chords.</p>
+<p>Researchers have found ways to pull such chords apart. In 2024, the company Anthropic found one in its model Claude that belonged to the Golden Gate Bridge. It reacted to the name and to photos. When they turned it up, the model talked about the bridge all the time. Asked how to spend $10, it suggested driving across and paying the toll.</p>
+<p>Why this matters: if you can find the pattern for "bridge", perhaps you can also find the one for "I'm being dishonest". That's the hope. So far, people have understood only small parts of such models.</p>
 </div></section>
 
 
@@ -161,7 +262,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>A word can look only at the words before it.<span><a href="https://arxiv.org/html/1706.03762v7">Attention Is All You Need</a>, Vaswani and others, 2017.</span></li><li>The 1954 demonstration and the 1966 report.<span><a href="https://en.wikipedia.org/wiki/History_of_machine_translation">History of machine translation</a>, Wikipedia.</span></li></ul>
+<ul><li>A word can look only at the words before it.<span><a href="https://arxiv.org/html/1706.03762v7">Attention Is All You Need</a>, Vaswani and others, 2017.</span></li><li>The 1954 demonstration and the 1966 report.<span><a href="https://en.wikipedia.org/wiki/History_of_machine_translation">History of machine translation</a>, Wikipedia.</span></li><li>The forger and the detective, 2014.<span><a href="https://en.wikipedia.org/wiki/Generative_adversarial_network">Generative adversarial network</a>, Wikipedia.</span></li><li>Gluing letters together, 1994.<span><a href="https://en.wikipedia.org/wiki/Byte-pair_encoding">Byte-pair encoding</a>, Wikipedia.</span></li><li>A smaller model with more text did better.<span><a href="https://arxiv.org/abs/2203.15556">Training Compute-Optimal Large Language Models</a>, Hoffmann and others, 2022.</span></li><li>People preferred a small model trained with feedback.<span><a href="https://arxiv.org/abs/2203.02155">Training language models to follow instructions with human feedback</a>, Ouyang and others, 2022.</span></li><li>Invented court cases, and a fine of $5,000.<span><a href="https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc.">Mata v. Avianca, Inc.</a>, Wikipedia.</span></li><li>The bridge inside a model.<span><a href="https://www.anthropic.com/news/golden-gate-claude">Golden Gate Claude</a>, Anthropic, 2024.</span></li><li>GANs are hard to train, diffusion is slower to draw.<span><a href="https://ar5iv.labs.arxiv.org/html/2105.05233">Diffusion Models Beat GANs on Image Synthesis</a>, Dhariwal and Nichol, 2021.</span></li><li>Between 0.6 and 1.3 bits per letter.<span><a href="https://cs.fit.edu/~mmahoney/dissertation/entropy1.html">A page on the entropy of written English</a>, Matt Mahoney, Florida Tech.</span></li><li>20 pieces of text per number, and far more today.<span><a href="https://www.databricks.com/blog/how-long-should-you-train-your-language-model">How Long Should You Train Your Language Model?</a>, Databricks.</span></li><li>Simple methods with more computing win.<span><a href="https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf">The Bitter Lesson</a>, Rich Sutton, 2019.</span></li><li>175 billion numbers, and learning from a few examples.<span><a href="https://ar5iv.labs.arxiv.org/html/2005.14165">Language Models are Few-Shot Learners</a>, Brown and others, 2020.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>, 2017. The word map, the attention numbers and the scores are small examples made for this lesson. The noise picture shows the idea by mixing a finished picture with noise, so no picture-making model runs on this page.</p></div></div><!--/sources-->
 </div></section>
 

@@ -322,6 +322,12 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 <p>How do you change one ring out of a thousand? Send half the needed current through one wire going across, and half through one going down. Only the ring where they meet gets enough.</p>
 <p>Reading was odd. You set the ring to 0 and watch whether it flips. If it does, it was a 1. But now it's gone, so you have to write it back.</p>
 <p>Today's main memory, <b>DRAM</b>, has the same two habits. It finds a bit by row and column, and reading a row empties it, so the chip writes it back each time. And when a program fails and saves its memory to a file, that file is still called a core dump.</p>
+<h3 id="through" style="margin-top:28px">Through the wall: how a USB stick remembers</h3>
+<p>Main memory forgets when the power goes. A USB stick doesn't. How?</p>
+<p>Each cell in it has a tiny island, surrounded on all sides by an insulator. If there are electrons on it, the transistor next to it switches differently. So the cell can be read. With no power, the electrons stay where they are, for years.</p>
+<p>But how do they get in, if there's no way in? In quantum physics, an electron isn't exactly in one place. If the wall is only a few billionths of a meter thick and the voltage is high, there's a chance that it appears on the other side. That's called <b>tunneling</b>. Flash memory uses it to empty its cells, and usually to fill them too.</p>
+<p>It wears the wall down a little each time. So a cell can be rewritten only a limited number of times, often some thousands. The stick has a small controller that spreads the writing evenly, so that no cell wears out early.</p>
+<p>In the smallest transistors, the same effect is a nuisance. Electrons leak through walls that are too thin. It's one reason why chips can't simply shrink forever.</p>
 </div></section>
 
 <section class="band pale" id="r9"><div class="in">
@@ -422,7 +428,7 @@ svg.gate{width:100%;max-width:220px;height:auto;display:block;color:var(--ink)}
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>The tick-by-tick signals for LDA, ADD and OUT.<span><a href="https://github.com/beneater/eeprom-programmer/blob/master/microcode-eeprom-programmer/microcode-eeprom-programmer.ino">Microcode EEPROM programmer</a>, Ben Eater.</span></li><li>Four transistors make a NAND gate.<span><a href="https://eepower.com/technical-articles/basic-cmos-logic-gates/">Basic CMOS Logic Gates</a>, EE Power.</span></li><li>How core memory worked, and when.<span><a href="https://en.wikipedia.org/wiki/Magnetic-core_memory">Magnetic-core memory</a>, Wikipedia.</span></li></ul>
+<ul><li>The tick-by-tick signals for LDA, ADD and OUT.<span><a href="https://github.com/beneater/eeprom-programmer/blob/master/microcode-eeprom-programmer/microcode-eeprom-programmer.ino">Microcode EEPROM programmer</a>, Ben Eater.</span></li><li>Four transistors make a NAND gate.<span><a href="https://eepower.com/technical-articles/basic-cmos-logic-gates/">Basic CMOS Logic Gates</a>, EE Power.</span></li><li>How core memory worked, and when.<span><a href="https://en.wikipedia.org/wiki/Magnetic-core_memory">Magnetic-core memory</a>, Wikipedia.</span></li><li>How flash memory fills, empties and wears out.<span><a href="https://en.wikipedia.org/wiki/Flash_memory">Flash memory</a>, Wikipedia.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: Nand2Tetris and Wikipedia (adders, flip-flops, memory cells); <a href="https://eepower.com/technical-articles/basic-cmos-logic-gates/">EE Power, CMOS logic gates</a>; <a href="https://skirienkopanea.github.io/">8-bit computer build notes</a>; <a href="https://gist.github.com/jboner/2841832">latency numbers, circa 2012</a>; <a href="https://chipsandcheese.com/">Chips and Cheese</a>, Zen 5 tests; NVIDIA CUDA programming guide; <a href="https://docs.python.org/3.13/library/dis.html">Python bytecode</a>; <a href="https://wiki.osdev.org/">OSDev Wiki</a>, USB keyboards.</p></div></div><!--/sources-->
 </div></section>
 

@@ -63,6 +63,20 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <li><b>Noise:</b> two equal houses sell for different prices. No model can know why.</li>
 </ul>
 <p>The third part stays, whatever you do. And there's an outer limit too: some questions can't be answered by any program at all. <a href="20-big-ideas.html#halting">Big ideas</a> shows one.</p>
+<h3 id="loss" style="margin-top:28px">How do you measure "wrong"?</h3>
+<p>A model says, "70% cat". It was a cat. Was that good? You need a number for it, and the choice decides what the model learns.</p>
+<p>A common one asks: how surprised should you be by the right answer? If the model gave it a high chance, only a little. If it gave it almost none, very much.</p>
+<pre>from math import log
+for sure in (.99, .7, .5, .01):
+    bad = -log(sure)
+    print(sure, round(bad, 2))</pre>
+<p>It prints 0.01, 0.36, 0.69 and 4.61. This is called <b>cross-entropy</b>. Lower is better, like in golf.</p>
+<p>Look at the last one. Being sure and wrong costs far more than being unsure. So this number pushes a model to admit doubt. Large networks often end up too sure of themselves all the same. Language models are trained with the same number: how surprised were you by the next word?</p>
+<h3 id="small" style="margin-top:28px">Ask a few, and step at once</h3>
+<p>To know exactly which way is down, you'd have to look at every example before each step. With a million photos, one single step would take forever.</p>
+<p>So take 32 examples at random, make a rough guess at the direction, and step. Then take the next 32. The path wobbles, but you've taken thousands of steps before the careful walker has taken two. The small group is called a <b>mini-batch</b>. Once through all the examples is an <b>epoch</b>.</p>
+<p>A second trick is <b>momentum</b>. Don't start fresh at each step. Keep some of the speed you had, like a ball that rolls. It rolls through small dents, and the wobbles to the left and right cancel out.</p>
+<p>Both ideas are much older than today's AI. Walking downhill step by step goes back to the mathematician Cauchy, in 1847.</p>
 </div></section>
 
 <section class="band" id="fit"><div class="in">
@@ -171,6 +185,16 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><p style="margin:0"><b>So always ask two things.</b> How common is the thing we're looking for? And how well would the laziest possible guess do? That guess is called the <b>baseline</b>. A model should beat it on the measure that matters to you.</p></div>
 </div>
+<h3 id="hans" style="margin-top:28px">Right, for the wrong reason</h3>
+<p>Around 1900, a horse in Berlin could do sums. Ask Clever Hans for 3 plus 4, and he tapped his hoof seven times. In 1907, a psychologist found out how. When the person asking didn't know the answer, Hans didn't either. The horse watched people's faces and stopped when they relaxed.</p>
+<p>Models do that too. In one study, a program told huskies from wolves. It looked at the snow. All the wolves in its training pictures stood in snow, and none of the huskies did. The researchers had set this trap on purpose, to show how easily people trust a good score.</p>
+<p>How to catch it:</p>
+<ul>
+<li>Test with pictures from somewhere else: wolves on grass, dogs in snow.</li>
+<li>Cover parts of the picture, and see when the answer changes.</li>
+<li>Ask what else your two groups differ in: the camera, the hospital, the time of day.</li>
+</ul>
+<p>A high score tells you that it works <b>on data like this</b>. It doesn't tell you why.</p>
 </div></section>
 
 <section class="band" id="after"><div class="in">
@@ -200,7 +224,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Split the data into training, validation and test sets.<span><a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets">Datasets: Dividing the original dataset</a>, Google.</span></li></ul>
+<ul><li>Split the data into training, validation and test sets.<span><a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets">Datasets: Dividing the original dataset</a>, Google.</span></li><li>The horse that watched faces, 1907.<span><a href="https://en.wikipedia.org/wiki/Clever_Hans">Clever Hans</a>, Wikipedia.</span></li><li>Wolves in snow, a trap set on purpose.<span><a href="https://ar5iv.labs.arxiv.org/html/1602.04938">&quot;Why Should I Trust You?&quot; Explaining the Predictions of Any Classifier</a>, Ribeiro and others, 2016.</span></li><li>Modern networks are often too sure.<span><a href="https://ar5iv.labs.arxiv.org/html/1706.04599">On Calibration of Modern Neural Networks</a>, Guo and others, 2017.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets">Google, dividing the data</a>. The houses, customers, emails and drift chart are made up for this lesson. The learning on this page is real and runs on your device.</p></div></div><!--/sources-->
 </div></section>
 

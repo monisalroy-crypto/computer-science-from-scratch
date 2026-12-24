@@ -123,6 +123,29 @@
 <h3 style="margin-top:26px">Try it in Python</h3>
 <p>This works out everything that follows from what you know, as in the demo above. Change the start to <code>{"order"}</code>.</p>
 <div id="dE"></div>
+<h3 id="pages" style="margin-top:28px">Four steps to one row in billions</h3>
+<p>A database doesn't fetch single rows from the disk. It fetches whole <b>pages</b>, often 8 or 16 kilobytes. That shapes the index.</p>
+<p>In a binary tree, each step offers two ways. But a page has room for about 500 signposts. So each step has 500 ways, and the tree becomes very flat:</p>
+<pre>for steps in range(1, 5):
+    print(steps, 500 ** steps)</pre>
+<p>After four steps, it's 62,500,000,000. This is called a <b>B+ tree</b>. The top levels are so small that they stay in memory. So finding one row among billions usually takes only one or two trips to the disk.</p>
+<p>All rows' keys sit in the bottom level, and each page there knows its neighbor. So for "all orders in May", find the first, and then just keep walking.</p>
+<p>Pages that were used recently stay in memory, in the <b>buffer pool</b>. When it's full, one that hasn't been needed for a while has to go.</p>
+<h3 id="lsm" style="margin-top:28px">Write now, tidy up later</h3>
+<p>A B+ tree changes pages all over the disk. If millions of readings arrive every minute, that's too slow. There's another way:</p>
+<ul>
+<li>Keep new entries in memory, in order.</li>
+<li>When there are enough, write them to the disk in one go, as a sorted file. It's never changed again.</li>
+<li>In the background, merge several files into a larger one, and drop what's out of date.</li>
+</ul>
+<p>This is called an <b>LSM tree</b>. Writing is very quick. Reading is harder, because the row could be in any of the files.</p>
+<p>A small trick helps. Each file has a <b>Bloom filter</b>, a little table that answers "surely not here" or "maybe". Most files can then be skipped without opening them.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>What</th><th>B+ tree</th><th>LSM tree</th></tr></thead><tbody>
+<tr><td data-label="What">Writing</td><td data-label="B+ tree">jumps around</td><td data-label="LSM tree">mostly one long stream</td></tr>
+<tr><td data-label="What">Reading one row</td><td data-label="B+ tree">one place to look</td><td data-label="LSM tree">perhaps several files</td></tr>
+<tr><td data-label="What">Extra work</td><td data-label="B+ tree">splits full pages</td><td data-label="LSM tree">merges files in the background</td></tr>
+</tbody></table>
+<p>Many systems for huge amounts of new data are built this way. It's the old choice again: tidy up at once, or let it pile up and tidy later.</p>
 </div></section>
 
 

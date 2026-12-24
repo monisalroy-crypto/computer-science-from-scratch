@@ -68,6 +68,16 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><svg id="lkD" viewBox="0 0 340 210" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">Two transactions can also wait for each other forever. That's a deadlock, from the Threads and locks lesson. A database notices, stops one of them, and lets your program try again.</p>
+<h3 id="doctors" style="margin-top:28px">Each one is right, and together they're wrong</h3>
+<p>A hospital has a rule: at least one doctor must be on call. Tonight, there are two, Ana and Ben. Both feel ill. At the same moment, both open the program.</p>
+<ul>
+<li>Ana's transaction looks: two on call. Fine, I can go.</li>
+<li>Ben's transaction looks: two on call. Fine, I can go.</li>
+<li>Both save. Nobody is on call.</li>
+</ul>
+<p>Neither changed the other's row, so nobody had to wait. Each worked with an old picture in which everything was fine. This is called <b>write skew</b>.</p>
+<p>What helps? Ask the database for its strictest level, called SERIALIZABLE. It then makes sure that the result is one that could also have come from doing things one after another. If not, it stops one of the two, and your program tries again. Or lock the rows that you read, not only those that you change.</p>
+<p>Many databases use a weaker level unless you ask. So when a rule is about <b>several rows together</b>, think of the two doctors.</p>
 </div></section>
 
 <section class="band pale" id="plug"><div class="in">
@@ -94,6 +104,11 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><p style="margin-top:0"><b>Common rule:</b> people read their <b>own</b> recent changes from the main database, and everything else from a copy.</p><p style="margin-bottom:0"><b>If the main one dies,</b> a copy takes over. Whatever hadn't reached it yet is lost, unless the main one always waits for a copy before it says "saved". That's safer and slower. For payments, choose safer.</p></div>
 </div>
+<h3 id="seconds" style="margin-top:28px">43 seconds, 24 hours</h3>
+<p>On October 21, 2018, the connection between two of GitHub's data centers was gone for 43 seconds. Repairing the result took more than a day.</p>
+<p>Here's what happened. When the line was cut, a program decided that the main database on the East Coast was dead, and made a copy on the West Coast the new main one. But in the last moments, the old one had still taken changes that never reached the copy. Then the line came back. Now <b>both sides had changes that the other didn't know</b>.</p>
+<p>There was no quick way to join them. The team decided that correct data was more important than a fast return. They restored from backups and let the copies catch up, while parts of the website showed old data.</p>
+<p>What to take from it: switching over by itself sounds good. But the program that decides must be more careful than a person in a hurry. Ask before the bad day: how far may the new one be behind?</p>
 </div></section>
 
 <section class="band pale" id="shard"><div class="in">
@@ -116,6 +131,15 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><p style="margin-top:0;font-weight:700">Customers who must move</p><div class="srv" id="chD"></div></div>
 </div>
 <div class="note" style="margin-top:20px"><b>Leave sharding for last.</b> A question that needs all machines becomes slow, and a transaction across two machines becomes hard. First try better indexes, a cache, a larger machine and copies. Many big companies live happily with one well-kept main database for each system.</div>
+<h3 id="star" style="margin-top:28px">Too many fans</h3>
+<p>You've split your data neatly between ten machines. Then a singer with 100 million fans posts a photo. Everybody asks for the same row, on the same machine. It drowns, and the other nine are bored.</p>
+<p>This is a <b>hot key</b>. No clever split helps, because one key can't be divided by moving it. So people do this:</p>
+<ul>
+<li>Keep the row in a cache in front, for a few seconds. Then the database is asked once and not a million times.</li>
+<li>For counting likes, use ten counters on ten machines, and add them up when somebody looks.</li>
+<li>Treat the few very famous accounts differently from the rest.</li>
+</ul>
+<p>You'll find the same thing in a supermarket. Ten checkouts don't help if everybody wants the one with the free samples.</p>
 </div></section>
 
 <section class="band" id="kinds"><div class="in">
@@ -147,7 +171,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>The SQL standard&#x27;s own default is the strictest level, serializable.<span><a href="https://www.postgresql.org/docs/16/sql-set-transaction.html">SET TRANSACTION</a>, PostgreSQL documentation.</span></li><li>PostgreSQL starts with read committed.<span><a href="https://www.postgresql.org/docs/current/transaction-iso.html">Transaction Isolation</a>, PostgreSQL documentation.</span></li></ul>
+<ul><li>The SQL standard&#x27;s own default is the strictest level, serializable.<span><a href="https://www.postgresql.org/docs/16/sql-set-transaction.html">SET TRANSACTION</a>, PostgreSQL documentation.</span></li><li>PostgreSQL starts with read committed.<span><a href="https://www.postgresql.org/docs/current/transaction-iso.html">Transaction Isolation</a>, PostgreSQL documentation.</span></li><li>43 seconds without a connection, and a day of repair.<span><a href="https://github.blog/news-insights/company-news/oct21-post-incident-analysis/">October 21 post-incident analysis</a>, GitHub, 2018.</span></li><li>What the strictest level promises, and that you must retry.<span><a href="https://www.postgresql.org/docs/current/transaction-iso.html">Transaction Isolation</a>, PostgreSQL documentation.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL, transaction isolation</a>, for the problems and levels. The customers are made up. The sharding numbers are worked out on your device.</p></div></div><!--/sources-->
 </div></section>
 

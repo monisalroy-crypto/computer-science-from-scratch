@@ -162,6 +162,16 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div><p class="stepno" id="onN"></p><p id="onQ" style="font-weight:700"></p><div class="opts2" id="onO"></div><p class="msg" id="onM" aria-live="polite" style="margin-top:14px"></p><div class="row"><button type="button" class="primary" id="onX" hidden>Next one</button></div></div>
 <div class="panel"><p style="margin-top:0"><b>Every further database costs</b></p><ul><li>another backup, and another update</li><li>another thing that can fail at night</li><li>two copies of the truth that may contradict each other</li></ul><p style="margin-bottom:0">Ordinary databases have learned a lot. PostgreSQL can store JSON documents, and with additions also vectors, maps and time series. Many teams start with it, and add a special database only when they can <b>measure</b> that it's needed.</p></div>
 </div>
+<h3 id="pocket" style="margin-top:28px">The database you already carry</h3>
+<p>Most databases are programs of their own, on a server. <b>SQLite</b> isn't. It's a small library that lives inside another program, and the whole database is one ordinary file. No setup, no password, no server.</p>
+<p>It was started in 2000, and it's probably the most used database in the world. It's in every iPhone and Android phone, in the big browsers, and in countless apps. Its makers think that more than a trillion SQLite databases are in use.</p>
+<p>They're also famous for testing. There's far more test code than program: around 590 lines for each line of the library, by their own count in 2023. And they have promised to look after it until 2050.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Good for</th><th>Not good for</th></tr></thead><tbody>
+<tr><td data-label="Good for">an app on one device</td><td data-label="Not good for">many computers writing at once</td></tr>
+<tr><td data-label="Good for">a small or medium website</td><td data-label="Not good for">data for several servers</td></tr>
+<tr><td data-label="Good for">a file format, a school project</td><td data-label="Not good for">terabytes with many users</td></tr>
+</tbody></table>
+<p>Python brings it along. Every example with sqlite3 in this course uses it.</p>
 </div></section>
 
 
@@ -172,7 +182,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Facebook&#x27;s Gorilla shrank its data to about a twelfth.<span><a href="https://blog.acolyer.org/2016/05/03/gorilla-a-fast-scalable-in-memory-time-series-database/">Gorilla: A fast, scalable, in-memory time series database</a>, Adrian Colyer, The Morning Paper.</span></li></ul>
+<ul><li>Facebook&#x27;s Gorilla shrank its data to about a twelfth.<span><a href="https://blog.acolyer.org/2016/05/03/gorilla-a-fast-scalable-in-memory-time-series-database/">Gorilla: A fast, scalable, in-memory time series database</a>, Adrian Colyer, The Morning Paper.</span></li><li>More than a trillion databases, by their own estimate.<span><a href="https://www.sqlite.org/mostdeployed.html">Most Widely Deployed SQL Database Engine</a>, SQLite. This can change. Next check due: December 2027.</span></li><li>590 lines of tests for each line.<span><a href="https://www.sqlite.org/testing.html">How SQLite Is Tested</a>, SQLite.</span></li></ul>
 <div class="srckeep"><p class="src">Gorilla: <a href="https://blog.acolyer.org/2016/05/03/gorilla-a-fast-scalable-in-memory-time-series-database/">a summary of the paper</a> by Adrian Colyer. The maps of meaning were drawn by hand to show the idea. A real model would place the texts itself.</p></div></div><!--/sources-->
 </div></section>
 

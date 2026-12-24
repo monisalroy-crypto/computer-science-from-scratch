@@ -72,6 +72,35 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <tr><td>Last</td><td>"A cat", made of eyes, ears and fur</td></tr>
 </tbody></table>
 <p style="margin-top:16px">Each <a class="term" href="#words" data-g="layer">layer</a> works on what the one before it found. A network with many layers is "deep", and that's all that <a class="term" href="#words" data-g="deep">deep learning</a> means. The table is a simple picture. What real layers notice is often much harder to describe.</p>
+<h3 id="xor" style="margin-top:28px">The two switches on the stairs</h3>
+<p>Many stairs have a switch at the bottom and one at the top. The light is on when <b>exactly one</b> of them is up. That's called XOR, and it helped to slow a whole field down for years.</p>
+<p>A single neuron can only draw one straight line and say "on this side yes, on that side no". Put the four cases on the corners of a square. The two "yes" corners lie across from each other. No straight line separates them from the two "no" corners.</p>
+<p>With two neurons in between, it's easy:</p>
+<pre>def fire(x):
+    return 1 if x &gt; 0 else 0
+
+def stairs(a, b):
+    some = fire(a + b - 0.5)
+    both = fire(a + b - 1.5)
+    out = some - both
+    return fire(out - 0.5)
+
+print([stairs(a, b)
+       for a in (0, 1)
+       for b in (0, 1)])</pre>
+<p>It prints [0, 1, 1, 0]. One neuron asks "at least one?", another "both?", and the third puts them together.</p>
+<p>In 1969, a famous book showed what single layers can't do. People knew that more layers would help, but nobody had a good way to train them. That's what passing back the blame, further down, finally solved.</p>
+<p>It has since been proved that one middle layer, if it's wide enough, can come as close as you like to any smooth curve. That sounds like magic, but read it carefully. It says that good weights exist. It doesn't say that you'll find them.</p>
+<h3 id="bend" style="margin-top:28px">Why every neuron needs a bend</h3>
+<p>After adding up, each neuron does one small extra thing. Today, it's often this: if the sum is below zero, pass on zero. Otherwise, pass it on as it is. It's called <b>ReLU</b>, and it's just max(0, x).</p>
+<p>Why bother? Because without it, layers are worthless. Say that one layer doubles and adds 1, and the next one triples and adds 2:</p>
+<pre>def one(x): return 2*x + 1
+def two(x): return 3*x + 2
+
+for x in range(4):
+    print(two(one(x)), 6*x + 5)</pre>
+<p>Both columns show 5, 11, 17, 23. Two layers did the work of one. A hundred straight layers are still one straight line.</p>
+<p>With a bend in between, that's no longer true. Each neuron adds a corner, and with many corners, you can follow any shape. That's where the power comes from.</p>
 </div></section>
 
 <section class="band pale" id="back"><div class="in">
@@ -100,6 +129,18 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel duo"><div><p>Your drawing</p><div class="gr" id="cvI" style="grid-template-columns:repeat(12,minmax(0,1fr))"></div></div><div><p>What it finds</p><div class="gr" id="cvO" style="grid-template-columns:repeat(12,minmax(0,1fr))"></div></div></div>
 </div>
 <p style="margin-top:16px">Here, a person chose the numbers. In a <a class="term" href="#words" data-g="cnn">convolutional network</a>, training finds them, and there are hundreds of filters. Because the same filter slides everywhere, a cat in the corner is found as easily as a cat in the middle.</p>
+<h3 id="zip" style="margin-top:28px">The network that read zip codes</h3>
+<p>In the late 1980s, Yann LeCun and colleagues at Bell Labs trained a network with sliding windows to read handwritten numbers from envelopes. Later versions read the amounts on checks, for real banks.</p>
+<p>Networks like this soon got a second trick that's still common, <b>pooling</b>. After a filter has marked where it found its pattern, sum up each small square in one number. LeCun's networks used a kind of average. Today, people often keep only the largest value:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Before</th><th>After</th></tr></thead><tbody>
+<tr><td data-label="Before">1 9 0 2<br>3 4 1 0<br>0 0 7 5<br>0 1 6 8</td><td data-label="After">9 2<br>1 8</td></tr>
+</tbody></table>
+<p>The picture gets smaller, and it matters less if the pen was a little further to the left.</p>
+<p>From this work comes MNIST, a collection of 70,000 handwritten digits: 60,000 to learn from and 10,000 for the test. Nearly everybody who learns about neural networks starts with it. It's so well known that a good result on it proves very little today.</p>
+<h3 id="twelve" style="margin-top:28px">2012: the year it tipped</h3>
+<p>Fei-Fei Li had an unfashionable idea. Everybody worked on better methods. She thought that computers simply needed to see more. So thousands of people on the internet helped to label millions of photos. The collection is called ImageNet.</p>
+<p>There was a contest: give five guesses for each photo, and one must be right. In 2012, a network named AlexNet was wrong 15.3% of the time. The next best entry was wrong about 26% of the time.</p>
+<p>Most of its parts weren't new. The network had many layers, as others had tried before. But there were 1.2 million photos to learn from, and it ran on two graphics cards made for games. <b>An old idea, much more data and fast hardware.</b> Within a few years, nearly everyone who worked with pictures had changed over.</p>
 </div></section>
 
 <section class="band pale" id="read"><div class="in">
@@ -113,6 +154,13 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><p class="wds" id="bwW" style="margin:0"></p><p class="msg" id="bwM" aria-live="polite" style="margin:10px 0 0"></p></div>
 </div>
 <p style="margin-top:16px">"Dog bites man" and "Man bites dog" get exactly the same score too. In language, <b>order</b> and <b>neighbors</b> change the meaning. Later networks read one word at a time and tried to remember the rest, but they forgot the start of long sentences. The answer that worked is called attention, and it's in the next lesson.</p>
+<h3 id="notebook" style="margin-top:28px">A network with a notebook</h3>
+<p>Why did the early networks for text forget the start of a sentence? Because of how they learn. The blame is passed back word by word, and at each step it's multiplied by some number. If that number is a bit below 1, look what's left:</p>
+<pre>for words in (10, 50, 100):
+    left = 0.9 ** words
+    print(words, round(left, 6))</pre>
+<p>It prints 0.348678 after 10 words, 0.005154 after 50, and 2.7e-05 after 100. That's Python's way of writing 0.000027. The first words never learn that they mattered. It's called the <b>vanishing gradient</b>. With a number above 1, it explodes instead.</p>
+<p>In 1997, Sepp Hochreiter and Jürgen Schmidhuber added a kind of notebook. Its content is carried along without being multiplied each time. Small gates, which are learned too, decide what to write in, what to read out, and (in a later version) what to cross out. This design is called <b>LSTM</b>. For years, it was behind speech recognition and translation, until attention took over.</p>
 </div></section>
 
 <section class="band" id="limit"><div class="in">
@@ -136,7 +184,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Tiny changes to a picture can fool a network.<span><a href="https://arxiv.org/abs/1412.6572">Explaining and Harnessing Adversarial Examples</a>, Goodfellow, Shlens and Szegedy, 2014.</span></li></ul>
+<ul><li>Tiny changes to a picture can fool a network.<span><a href="https://arxiv.org/abs/1412.6572">Explaining and Harnessing Adversarial Examples</a>, Goodfellow, Shlens and Szegedy, 2014.</span></li><li>What the 1969 book showed about single layers.<span><a href="https://en.wikipedia.org/wiki/Perceptron">Perceptron</a>, Wikipedia.</span></li><li>15.3% wrong in 2012, on two graphics cards.<span><a href="https://en.wikipedia.org/wiki/AlexNet">AlexNet</a>, Wikipedia.</span></li><li>The vanishing gradient, and gates.<span><a href="https://en.wikipedia.org/wiki/Long_short-term_memory">Long short-term memory</a>, Wikipedia.</span></li><li>Zip codes, averages instead of largest values, and checks.<span><a href="https://en.wikipedia.org/wiki/LeNet">LeNet</a>, Wikipedia.</span></li><li>60,000 digits to learn from, 10,000 for the test.<span><a href="https://en.wikipedia.org/wiki/MNIST_database">MNIST database</a>, Wikipedia.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: the demos on this page do their real sums on your device. The panda example comes from <a href="https://arxiv.org/abs/1412.6572">Goodfellow and others, 2014</a>.</p></div></div><!--/sources-->
 </div></section>
 
