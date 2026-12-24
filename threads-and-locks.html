@@ -95,6 +95,7 @@
 <li><b>Liveness:</b> something good happens in the end. Everybody who waits gets green at some point.</li>
 </ul>
 <p>You need both. Lights that are always red everywhere are perfectly safe, and useless. A race condition breaks safety. A deadlock breaks liveness: nothing wrong is done, but nothing is ever done again. When you fix one, check that you didn't break the other. More locks make a program safer, and can make it stand still.</p>
+<p>Safety often hangs on a <b>precondition</b>: something that must be true before a step may start. For "take $80 out", it's "the account has at least $80". With threads, checking it isn't enough. Another thread can take the money between your check and your step, and then the condition is no longer true. So check and step belong under the same lock.</p>
 <h3 id="livelock" style="margin-top:28px">Busy, but getting nowhere</h3>
 <p>Two people meet in a narrow hallway. Both step to the left. Both step to the right. Both are very polite, both keep moving, and nobody gets past. In a program, that's a <b>livelock</b>. Each thread notices the other, gives way and tries again, always at the same moment.</p>
 <p>It's harder to spot than a deadlock, because the processor is busy and everything looks alive. The cure is a little chance: each waits a <b>random</b> time before trying again. Then one of them goes first. If a thread never gets its turn because others always push ahead, that's called <b>starvation</b>. A fair queue helps there.</p>

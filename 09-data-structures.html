@@ -268,7 +268,7 @@ x, y = point
 print(x + y)
 seen = {(3, 4), (0, 0)}
 print(point in seen)</pre>
-<p>It prints <code>7</code> and <code>True</code>. Because a tuple can't change, it can be in a set, or be a key in a dictionary, as long as everything inside it can't change either. A tuple with a list inside is refused, and so is a list.</p>
+<p>It prints <code>7</code> and <code>True</code>. A tuple can be in a set, or be a key in a dictionary, if everything inside it is <b>hashable</b>. That means Python can work out a fingerprint for it that never changes. Numbers, texts and tuples of these are hashable. A list isn't, so a tuple with a list inside is refused too.</p>
 <table class="stack" style="margin-bottom:16px"><thead><tr><th>Take</th><th>When</th><th>Example</th></tr></thead><tbody>
 <tr><td data-label="Take">List</td><td data-label="When">The order matters, and it grows or shrinks</td><td data-label="Example">Songs in a playlist</td></tr>
 <tr><td data-label="Take">Tuple</td><td data-label="When">A few values that belong together and stay</td><td data-label="Example">A point, a date</td></tr>
@@ -338,7 +338,7 @@ print(boxes)  # Eli, Ben, Cy, Dee</pre>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>A ring buffer has a fixed size and two markers.<span><a href="https://www.kernel.org/doc/html/v6.4/core-api/circular-buffers.html">Circular Buffers</a>, Linux kernel documentation.</span></li></ul>
+<ul><li>A ring buffer has a fixed size and two markers.<span><a href="https://www.kernel.org/doc/html/v6.4/core-api/circular-buffers.html">Circular Buffers</a>, Linux kernel documentation.</span></li><li>A tuple is hashable only if everything in it is.<span><a href="https://docs.python.org/3/glossary.html#term-hashable">Glossary: hashable</a>, Python documentation.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>

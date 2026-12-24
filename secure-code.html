@@ -55,7 +55,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p style="margin-top:16px">This is <a class="term" href="#words" data-g="inj">injection</a>: a stranger's <b>text</b> is read as a <b>command</b>. It happens wherever the two are mixed:</p>
 <table class="stack"><thead><tr><th>Mixed into</th><th>What it's called</th><th>The way out</th></tr></thead><tbody>
 <tr><td data-label="Mixed into">a question to the database</td><td data-label="What it's called">SQL injection</td><td data-label="The way out">Hand over the values separately (parameters)</td></tr>
-<tr><td data-label="Mixed into">a web page</td><td data-label="What it's called">Cross-site scripting (XSS)</td><td data-label="The way out">Escape the text, so it's shown and never run</td></tr>
+<tr><td data-label="Mixed into">a web page</td><td data-label="What it's called">Cross-site scripting (XSS)</td><td data-label="The way out">Put it in as text, not as HTML, for example with <code>textContent</code>. Links and scripts need their own protection</td></tr>
 <tr><td data-label="Mixed into">a command line</td><td data-label="What it's called">Command injection</td><td data-label="The way out">Pass a list of parts, not one long line</td></tr>
 <tr><td data-label="Mixed into">the instructions of an AI</td><td data-label="What it's called">Prompt injection</td><td data-label="The way out">There's no complete cure yet, so give the AI few rights</td></tr>
 </tbody></table>
@@ -224,7 +224,7 @@ it gets:   2,105,032,704 bytes</pre>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Access control is 1st, supply chain 3rd, injection 5th in OWASP&#x27;s 2025 list.<span><a href="https://top10.owasp.org/2025/0x00_2025-Introduction/">Introduction - OWASP Top 10:2025</a>, OWASP. This can change. Next check due: December 2028.</span></li><li>Heartbleed let strangers read secrets from OpenSSL&#x27;s memory.<span><a href="https://www.cisa.gov/news-events/alerts/2014/04/08/openssl-heartbleed-vulnerability">OpenSSL &#x27;Heartbleed&#x27; Vulnerability</a>, CISA.</span></li></ul>
+<ul><li>Access control is 1st, supply chain 3rd, injection 5th in OWASP&#x27;s 2025 list.<span><a href="https://top10.owasp.org/2025/0x00_2025-Introduction/">Introduction - OWASP Top 10:2025</a>, OWASP. This can change. Next check due: December 2028.</span></li><li>Heartbleed let strangers read secrets from OpenSSL&#x27;s memory.<span><a href="https://www.cisa.gov/news-events/alerts/2014/04/08/openssl-heartbleed-vulnerability">OpenSSL &#x27;Heartbleed&#x27; Vulnerability</a>, CISA.</span></li><li>Put text into a page with textContent.<span><a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html">Cross Site Scripting Prevention Cheat Sheet</a>, OWASP.</span></li></ul>
 <div class="srckeep"><p class="src">The programs here are short examples, not complete ones. The best-known list of web mistakes is the <a href="https://top10.owasp.org/2025/0x00_2025-Introduction/">OWASP Top 10</a>. In its 2025 edition, "broken access control" is first, "software supply chain failures" third, "injection" fifth, and "mishandling of exceptional conditions" tenth.</p></div></div><!--/sources-->
 </div></section>
 

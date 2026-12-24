@@ -329,7 +329,7 @@ function drill(box,sk,seed){let p,i,order,tries,help;const id="d-"+sk.id;
   else ma.innerHTML=inputs(st,id,id+"-q");
   mb.innerHTML=(st.o?"":'<button type="submit" class="primary">Check</button>')+'<button type="button" data-a="hint">Hint</button><button type="button" data-a="show">Show me</button>';
   if(f)(ma.querySelector("input")||q).focus({preventScroll:true})}
- const next=(st,how)=>{ol.insertAdjacentHTML("beforeend",`<li>${st.q}<div class="wa"><b>${show(st)}</b><span>${st.why}</span></div></li>`);mm.innerHTML=how+" "+st.why;i++;step(1)};
+ const next=(st,how)=>{ol.insertAdjacentHTML("beforeend",`<li>${st.q}<div class="wa"><b>${show(st)}</b><span class="vh">. </span><span>${st.why}</span></div></li>`);mm.innerHTML=how+" "+st.why;i++;step(1)};
  const wrong=t=>{tries++;if(p.s[i].o||tries>1)help=true;mm.innerHTML=`<span class="no">Not quite.</span> ${t}`};
  form.addEventListener("submit",e=>{e.preventDefault();const st=p.s[i];if(!st||st.o)return;const I=[...ma.querySelectorAll("input")],r=judge(st,I.map(x=>x.value));
   I.forEach(x=>x.setAttribute("aria-invalid",r=="ok"?"false":"true"));if(r=="ok")next(st,'<span class="ok">Right.</span>');else{if(r=="no")wrong(tries?st.hint:"Try again, or ask for a hint.");else mm.textContent=r;(I.find(x=>!read(x.value))||I[0]).focus({preventScroll:true})}});

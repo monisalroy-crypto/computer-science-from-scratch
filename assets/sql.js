@@ -14,9 +14,11 @@ function lex(s){const out=[];let i=0,line=1;const re=/(\s+)|(--[^\n]*)|(\/\*[^]*
 /* whole and decimal numbers behave differently in SQL (7 / 2 is 3), so decimals are kept in a small box */
 class Real{constructor(n){this.n=n}valueOf(){return this.n}}
 const num=v=>v instanceof Real?v.n:v,isN=v=>typeof v=="number"||v instanceof Real,low=s=>s.toLowerCase();
+/* whole numbers are added exactly, with no rounding on the way. For decimals, the part lost at each step is kept and added at the end, as SQLite does */
+const total=(N,dec)=>{if(!dec)return Number(N.reduce((a,n)=>a+BigInt(n),0n));let s=0,c=0;for(const n of N){const t=s+n;c+=Math.abs(s)>Math.abs(n)?s-t+n:n-t+s;s=t}return Number.isFinite(c)?s+c:s};
 /* above this size, JavaScript numbers skip some whole numbers, so refuse instead of giving a wrong answer */
 const whole=(n,line)=>{if(!Number.isSafeInteger(n))throw new SqlErr("This whole number is too big for this small database",line,"It works with whole numbers up to 9,007,199,254,740,991. A full database goes further.");return n};
-const show=v=>v===null?"NULL":v instanceof Real?(Number.isInteger(v.n)?v.n.toFixed(1):String(+v.n.toPrecision(15))):String(v);
+const show=v=>v===null?"NULL":v instanceof Real?(Number.isInteger(v.n)?v.n.toFixed(1):String(+v.n.toPrecision(15)).replace(/^-?\d+$/,"$&.0")):String(v);
 const cmp=(a,b)=>{if(isN(a)!=isN(b))return isN(a)?-1:1;a=num(a);b=num(b);return a<b?-1:a>b?1:0};
 const truth=v=>v===null?null:isN(v)?num(v)!=0:false;
 const AGG=new Set(["count","sum","avg","min","max"]);
@@ -97,7 +99,7 @@ class DB{constructor(){this.t=new Map();this.back=null;this.work=0}
  fn(e,s){if(e.agg){if(!s||!s.grp)throw new SqlErr(`${e.f.toUpperCase()} can't be used here`,e.line,"WHERE looks at one row at a time. To test a total, use HAVING after GROUP BY.");
    if(e.star)return s.rows.length;const sv=s.src.map(x=>x.row);s.inAgg=true;let V=[];for(const r of s.rows){s.src.forEach((x,i)=>x.row=r[i]);const v=this.ev(e.a[0],s);if(v!==null)V.push(v)}s.inAgg=false;s.src.forEach((x,i)=>x.row=sv[i]);
    if(e.d){const k=new Set();V=V.filter(v=>{const j=(isN(v)?"n":"s")+num(v);return!k.has(j)&&k.add(j)})}if(e.f=="count")return V.length;if(!V.length)return null;
-   if(e.f=="min"||e.f=="max")return V.reduce((a,b)=>(cmp(b,a)<0)==(e.f=="min")&&cmp(a,b)!=0?b:a);const t=V.reduce((a,v)=>a+this.n(v,e),0);return e.f=="avg"?new Real(t/V.length):V.some(v=>v instanceof Real)?new Real(t):whole(t,e.line)}
+   if(e.f=="min"||e.f=="max")return V.reduce((a,b)=>(cmp(b,a)<0)==(e.f=="min")&&cmp(a,b)!=0?b:a);const t=total(V.map(v=>this.n(v,e)),V.some(v=>v instanceof Real));return e.f=="avg"?new Real(t/V.length):V.some(v=>v instanceof Real)?new Real(t):whole(t,e.line)}
   const A=e.a.map(x=>this.ev(x,s)),a=A[0];switch(e.f){case"lower":return a===null?null:show(a).toLowerCase();case"upper":return a===null?null:show(a).toUpperCase();case"length":return a===null?null:[...show(a)].length;case"abs":return a===null?null:a instanceof Real?new Real(Math.abs(a.n)):Math.abs(this.n(a,e));
    case"round":{if(a===null)return null;const d=A[1]||0,x=this.n(a,e);return new Real(+(Math.sign(x)*+(Math.round(+(Math.abs(x)+"e"+num(d)))+"e-"+num(d))))}case"coalesce":return A.find(v=>v!==null)??null;case"substr":case"substring":return a===null?null:show(a).slice(num(A[1])-1,A[2]===undefined?undefined:num(A[1])-1+num(A[2]))}
   throw new SqlErr(`Not available here: the function ${e.f.toUpperCase()}`,e.line,"This small database has COUNT, SUM, AVG, MIN, MAX, LOWER, UPPER, LENGTH, ROUND, ABS, SUBSTR and COALESCE.")}
