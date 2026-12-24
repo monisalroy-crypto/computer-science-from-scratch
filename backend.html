@@ -143,6 +143,15 @@
 <div class="two"><pre id="coC" style="margin:0;font-size:14px"></pre><div><div class="row" id="coB"></div><p class="msg" id="coT" style="margin-top:14px" aria-live="polite"></p>
 <p>To run it yourself, set up a project as in <a href="coding-setup.html">Setting up to code</a>. Install Flask with <code>pip install flask</code>, save the code as <code>app.py</code>, and type <code>flask run</code>. Then open <code>http://127.0.0.1:5000/books/1</code> in your browser. That address means "this computer", so nobody else can see it. If it says the port is already in use, which is common on a Mac, type <code>flask run --port 5001</code> and use 5001 in the address.</p>
 <p class="muted">These books live in memory, so they vanish when the program stops. A real backend would keep them in a database.</p></div></div>
+<h3 id="twelve" style="margin-top:28px">The same program in three places</h3>
+<p>A program runs on your laptop, on a test server and on the real one. Only a few things should differ: the address of the database, and the passwords. So keep them out of the code. The program reads them from its surroundings, usually from environment variables.</p>
+<pre>import os
+
+database = os.environ.get(
+    "DATABASE_URL", "test.db")
+print("Using", database)</pre>
+<p>There's a simple test: could you publish the code today without giving away a password? If not, something is in the wrong place.</p>
+<p>This is one of the "twelve factors", a list of good habits that came from the hosting company Heroku in 2011. Others are: write down every library you need, keep nothing important in the program's own memory, and be ready to be stopped and started at any time.</p>
 </div></section>
 
 <section class="band" id="trade"><div class="in">
@@ -161,6 +170,14 @@
 <tr><td>Use GraphQL, where the caller lists the fields it wants</td><td>One request fetches exactly what a screen needs</td><td>More work to protect and to speed up</td></tr>
 </tbody></table>
 <p>The How apps talk lesson covers queues, limits and safe retries, and the Cloud lesson covers adding copies.</p>
+<h3 id="time" style="margin-top:28px">What time is it, really?</h3>
+<p>Time looks easy and causes some of the strangest bugs. Three rules prevent most of them.</p>
+<ul>
+<li><b>Something that has happened: store it in UTC.</b> UTC is the world's reference time, without summer time. Change it to local time only when you show it.</li>
+<li><b>Something people have planned: store the local time and the place.</b> "9:00 on May 4, in Chicago" must stay 9:00, even if the rules for summer time change before then. If you store UTC, the meeting may move by an hour.</li>
+<li><b>How long something took: use a stopwatch, not a clock.</b> A computer's clock is corrected now and then, and may jump back. Computers have a second clock that only goes forward. In Python it's <code>time.monotonic()</code>.</li>
+</ul>
+<p>Even a minute could have 61 seconds. A <b>leap second</b> was added now and then, because the Earth doesn't turn evenly. In 2012, one took Reddit down for 30 to 40 minutes. From 2008 on, Google spread that second over many hours instead, so that its clocks ran very slightly slow and never jumped. The last one came at the end of 2016. In October 2026, the world's countries decided to stop adding them from May 2027.</p>
 </div></section>
 
 
@@ -171,7 +188,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Passwords should be stored with a strong, slow hash.<span><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">Password Storage Cheat Sheet</a>, OWASP. This can change. Next check due: December 2027.</span></li><li>200 worked, 404 not found, 500 server failed.<span><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">HTTP response status codes</a>, MDN.</span></li></ul>
+<ul><li>Passwords should be stored with a strong, slow hash.<span><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">Password Storage Cheat Sheet</a>, OWASP. This can change. Next check due: December 2027.</span></li><li>200 worked, 404 not found, 500 server failed.<span><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">HTTP response status codes</a>, MDN.</span></li><li>Google spread leap seconds over many hours.<span><a href="https://developers.google.com/time/smear">Leap Smear</a>, Google.</span></li><li>A leap second took Reddit down in 2012.<span><a href="https://engineering.fb.com/2022/07/25/production-engineering/its-time-to-leave-the-leap-second/">It&#x27;s time to leave the leap second in the past</a>, Meta, 2022.</span></li><li>Leap seconds end in May 2027. The last was in 2016.<span><a href="https://www.jeffgeerling.com/blog/2026/rejoice-the-utc-leap-second-is-dead/">Rejoice, leap seconds are dead!</a>, Jeff Geerling, 2026. This can change. Next check due: June 2027.</span></li><li>Could you publish the code without giving away a password?.<span><a href="https://12factor.net/config">III. Config</a>, The Twelve-Factor App.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">MDN, HTTP status codes</a>; <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP, password storage</a>; <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html">OWASP, authentication</a>. The Flask code on this page was run and tested.</p></div></div><!--/sources-->
 </div></section>
 

@@ -84,6 +84,19 @@
 <tr><td>A message when the app is closed</td><td>A push notification</td><td>Apple or Google keeps one line open to the phone, and every app shares it. That saves battery</td></tr>
 <tr><td>A video call</td><td>A faster, less careful kind of delivery</td><td>A lost moment of sound isn't worth waiting for. The Networks lesson explains this trade-off</td></tr>
 </tbody></table>
+<h3 id="ticks" style="margin-top:28px">What the little check marks mean</h3>
+<p>You send a message, and small marks appear. They're a chain of receipts.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Mark</th><th>What has happened</th><th>Who said so</th></tr></thead><tbody>
+<tr><td data-label="Mark">Sent</td><td data-label="What has happened">The server has it</td><td data-label="Who said so">The server</td></tr>
+<tr><td data-label="Mark">Delivered</td><td data-label="What has happened">It's on your friend's phone</td><td data-label="Who said so">Your friend's phone</td></tr>
+<tr><td data-label="Mark">Read</td><td data-label="What has happened">It was open on the screen</td><td data-label="Who said so">The app on that phone</td></tr>
+</tbody></table>
+<p>Any of these can get lost on the way. If your phone doesn't get "the server has it", it sends the message again. So the same message may arrive twice. That's why your phone gives each message a label of its own, and the other side drops a label that it already has.</p>
+<p>Some details say less than they seem to. "Delivered" doesn't mean that a person has seen it. And with many apps, people can turn off "read".</p>
+<h3 id="million" style="margin-top:28px">Two million open lines</h3>
+<p>Keeping a line open for every phone sounds impossibly expensive. But a quiet line needs hardly anything: a little memory, and a short "still there?" now and then. In January 2012, WhatsApp reported more than 2.2 million open connections on <b>one</b> server. It had 24 processor cores and 96 GB of memory.</p>
+<p>A back-of-the-envelope sum: 96 GB shared by 2.2 million lines is at most about 43 KB for each.</p>
+<p>The dangerous moment comes when such a server restarts. Two million phones notice at the same time and all call back. So each phone waits a random time first. Without that, the crowd would knock the server over again.</p>
 </div></section>
 
 <section class="band" id="together"><div class="in">
@@ -142,7 +155,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Phil Zimmermann created PGP in 1991.<span><a href="https://www.openpgp.org/about/history/">History</a>, OpenPGP.</span></li><li>IMAP works with mail that stays on the server.<span><a href="https://www.rfc-editor.org/rfc/rfc9051">RFC 9051: Internet Message Access Protocol (IMAP)</a>, IETF.</span></li><li>A WebSocket keeps one connection open for both sides.<span><a href="https://www.rfc-editor.org/rfc/rfc6455">RFC 6455: The WebSocket Protocol</a>, IETF.</span></li><li>PGP locks a random key with the receiver&#x27;s public key.<span><a href="https://www.rfc-editor.org/rfc/rfc9580">RFC 9580: OpenPGP</a>, IETF.</span></li></ul>
+<ul><li>Phil Zimmermann created PGP in 1991.<span><a href="https://www.openpgp.org/about/history/">History</a>, OpenPGP.</span></li><li>IMAP works with mail that stays on the server.<span><a href="https://www.rfc-editor.org/rfc/rfc9051">RFC 9051: Internet Message Access Protocol (IMAP)</a>, IETF.</span></li><li>A WebSocket keeps one connection open for both sides.<span><a href="https://www.rfc-editor.org/rfc/rfc6455">RFC 6455: The WebSocket Protocol</a>, IETF.</span></li><li>PGP locks a random key with the receiver&#x27;s public key.<span><a href="https://www.rfc-editor.org/rfc/rfc9580">RFC 9580: OpenPGP</a>, IETF.</span></li><li>More than 2 million open connections on one server.<span><a href="https://blog.whatsapp.com/1-million-is-so-2011?lang=en">1 million is so 2011</a>, WhatsApp, 2012.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://www.rfc-editor.org/rfc/rfc5321">RFC 5321, SMTP</a>; <a href="https://www.rfc-editor.org/rfc/rfc9051">RFC 9051, IMAP</a>; <a href="https://support.google.com/a/answer/81126">Google, email sender guidelines</a>; <a href="https://www.rfc-editor.org/rfc/rfc6455">RFC 6455, WebSocket</a>; <a href="https://developer.mozilla.org/docs/Web/API/WebSockets_API">MDN, WebSockets</a>; <a href="https://www.openpgp.org/about/history/">OpenPGP, history</a>; <a href="https://www.rfc-editor.org/rfc/rfc9580">RFC 9580, OpenPGP</a>. The names and addresses are made up.</p></div></div><!--/sources-->
 </div></section>
 

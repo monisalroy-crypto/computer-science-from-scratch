@@ -73,6 +73,9 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="card"><h3>With help from the chip</h3><p>Modern processors have special instructions for this, so a virtual machine is nearly as fast as a real one.</p></div>
 <div class="card"><h3>Snapshots</h3><p>You can freeze a virtual machine and return to that moment later. That's useful before a risky update.</p></div>
 </div>
+<h3 id="trap" style="margin-top:28px">How to fool a whole operating system</h3>
+<p>An operating system believes that it owns the machine. How can several of them share one? The guest runs with fewer rights. When it tries something that only the owner may do, the processor stops it and calls the hypervisor. The hypervisor pretends to do it, for that guest only, and lets it go on. It's like a stage set in which every door leads back to the director.</p>
+<p>In 1974, Popek and Goldberg worked out when this is possible: every instruction that could notice or change the real state of the machine must cause such a stop. The PC's processors broke that rule. Some instructions didn't stop. They quietly did something else. So for years, clever tricks were needed: VMware rewrote those instructions while the guest was running, and Xen changed the guest system itself. From 2005 on, the chips got special help for it.</p>
 </div></section>
 
 <section class="band" id="image"><div class="in">
@@ -129,6 +132,9 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><svg id="kuD" viewBox="0 0 340 210" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">In Kubernetes, a machine is a <b>node</b>, and a running copy lives in a <b>pod</b>. A <b>service</b> gives all the copies one common address, so nobody notices when one is replaced.</p>
+<h3 id="pack" style="margin-top:28px">Packing machines like suitcases</h3>
+<p>Which machine should a new container go to? Each container says how much processor time and memory it needs. Each machine has only so much room. It's like packing suitcases, and finding the very best way is a <a href="hard-problems.html">hard problem</a>. So the program looks for a good place, not the perfect one.</p>
+<p>Google had been doing this for years with a system called Borg, for hundreds of thousands of jobs, before some of the same people built Kubernetes. One of its tricks is to mix two kinds of work on the same machines. Some of it has to answer at once, such as a search. Some of it can wait, such as a nightly report. If the first kind suddenly needs more room, the second is stopped and tried again later. So less of each machine stands idle, and the urgent work still gets its room.</p>
 </div></section>
 
 <section class="band" id="which"><div class="in">
@@ -153,7 +159,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Kubernetes replaces copies that fail.<span><a href="https://kubernetes.io/docs/concepts/architecture/self-healing">Kubernetes Self-Healing</a>, Kubernetes documentation.</span></li><li>After a changed step, every later step is built again.<span><a href="https://docs.docker.com/learn/content/how-image-layers-and-the-build-cache-work/">How image layers and the build cache work</a>, Docker.</span></li></ul>
+<ul><li>Kubernetes replaces copies that fail.<span><a href="https://kubernetes.io/docs/concepts/architecture/self-healing">Kubernetes Self-Healing</a>, Kubernetes documentation.</span></li><li>After a changed step, every later step is built again.<span><a href="https://docs.docker.com/learn/content/how-image-layers-and-the-build-cache-work/">How image layers and the build cache work</a>, Docker.</span></li><li>When a machine can be shared, and why PCs couldn&#x27;t.<span><a href="https://ccl.cse.nd.edu/blog/2010/the-virtualization-theorem-ignored-for-three-decades">The Virtualization Theorem Ignored for Three Decades</a>, University of Notre Dame, 2010.</span></li><li>Urgent and patient work on the same machines.<span><a href="https://blog.acolyer.org/2015/05/07/large-scale-cluster-management-at-google-with-borg/">Large-scale cluster management at Google with Borg</a>, Adrian Colyer, 2015.</span></li></ul>
 <div class="srckeep"><p class="src">The memory figures are examples and vary a lot in real life. How Kubernetes replaces failed copies follows its <a href="https://kubernetes.io/docs/concepts/architecture/self-healing">documentation</a>. The captain here is simplified: real ones wait a few minutes before they give up on a machine.</p></div></div><!--/sources-->
 </div></section>
 

@@ -105,6 +105,11 @@ svg.world{width:100%;height:auto;display:block}
 <p>The math shows what went wrong. Say each copy has a 1 in 100 chance of being lost in a year. If the two have <b>nothing to do with each other</b>, both are lost with a chance of 1 in 100 × 100, so 1 in 10,000. But if they share a building, one fire takes both. Then the second copy hardly helps against fire at all.</p>
 <p>So don't just count copies. Ask what they share: the same building, the same power line, the same city, the same account, the same password, the same faulty update. Whatever they share can take them all at once. It's called a <b>failure domain</b>.</p>
 <p>That's the point of the <a href="looking-after.html#backup">3-2-1 rule</a>: three copies, on two kinds of storage, with one somewhere else. "It's in the cloud" isn't a backup plan. It means that it's on somebody else's computer, so ask where that computer stands.</p>
+<h3 id="parity" style="margin-top:28px">Safe without three full copies</h3>
+<p>Clouds keep your files on several disks, because disks fail. Three full copies are simple, but they need three times the room. There's a cleverer way, and you can check it by hand.</p>
+<p>Take two numbers, 12 and 7. Store them on two disks, and on a third disk store their sum, 19. Now lose any <b>one</b> disk. If the 12 is gone, it was 19 − 7. If the sum is gone, add again. You've used 1.5 times the room, and any one disk may fail.</p>
+<p>Real systems use the same idea with more pieces. It's called <b>erasure coding</b>. For example, a file is cut into 6 pieces, and 3 more are calculated from them. Any 6 of the 9 are enough to get everything back. That's also 1.5 times the room, but now any three disks may fail. The price is calculating, and a repair has to read from several disks.</p>
+<p>Dropbox stores most of its files this way. New ones are kept as full copies at first, and are packed like this later. It cuts files into blocks of up to 4 MB, and names each block by its <a href="cryptography.html">hash</a>. Two equal blocks get the same name.</p>
 </div></section>
 
 <section class="band pale" id="models"><div class="in">
@@ -207,6 +212,13 @@ svg.world{width:100%;height:auto;display:block}
 </div>
 </div>
 <p class="src">Source: <a href="https://developer.hashicorp.com/terraform/intro">HashiCorp, what is Terraform</a>.</p>
+<h3 id="plan" style="margin-top:28px">Look before you build</h3>
+<p>Tools like Terraform don't start building at once. They first make a <b>plan</b>, and you read it:</p>
+<pre>+ create   1 server   "shop-3"
+~ change   1 firewall "port-443"
+- destroy  1 database "orders"</pre>
+<p>The last line is the reason to read it. To know what must change, the tool compares three things: what your file says, what it built last time, and what's really there. Its notes about last time are called the <b>state</b>. They're precious. If two people change them at once, or they get lost, the tool no longer knows what belongs to it. So teams keep them in one shared place, with a lock.</p>
+<p>The tool also works out the order. A server needs its network first, so the network is built first. Things that don't depend on each other are built at the same time. It's a graph, sorted by <a href="more-graph-algorithms.html">what comes first</a>.</p>
 </div></section>
 
 <section class="band" id="cdn"><div class="in">
@@ -223,6 +235,9 @@ svg.world{width:100%;height:auto;display:block}
 <p class="muted">Rough straight-line distances and minimum fiber delays; the map is a sketch, not to scale.</p>
 </div>
 </div>
+<h3 id="boxes" style="margin-top:28px">A movie from around the corner</h3>
+<p>Netflix goes one step further than most. It gives internet providers its own boxes, full of films, to put in their buildings. At night, when the lines are quiet, the boxes are filled with what people nearby are likely to watch the next day.</p>
+<p>So two different systems work together. When you search, sign in or press Play, you're talking to servers in a normal cloud. They decide which box is best for you. The film itself then comes from that box, perhaps in your own city.</p>
 </div></section>
 
 <section class="band pale" id="cost"><div class="in">
@@ -248,6 +263,13 @@ svg.world{width:100%;height:auto;display:block}
 </div>
 </div>
 <div class="note"><b>Shared responsibility.</b> The provider secures the cloud itself: buildings, hardware, the network. You secure what you put in it: your passwords, who has access, your data settings. Leaving a storage bucket open to the world is the customer's mistake, not the provider's.</div>
+<h3 id="spot" style="margin-top:28px">Three ways to pay for the same computer</h3>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>How you rent</th><th>What it's like</th><th>Good for</th></tr></thead><tbody>
+<tr><td data-label="How you rent">By the second</td><td data-label="What it&#x27;s like">A taxi</td><td data-label="Good for">Work that comes and goes, or that you can't predict yet</td></tr>
+<tr><td data-label="How you rent">A promise for 1 or 3 years, at a lower price</td><td data-label="What it&#x27;s like">A lease on a car</td><td data-label="Good for">The part you need day and night</td></tr>
+<tr><td data-label="How you rent">Left-over machines, cheap, but they can be taken back at short notice</td><td data-label="What it&#x27;s like">A last-minute standby seat</td><td data-label="Good for">Work that can stop and go on later, such as making thousands of preview pictures</td></tr>
+</tbody></table>
+<p>Most companies mix them. They promise only what they need on their quietest day. Looking after the cloud bill is now a job of its own, called <b>FinOps</b>. The biggest savings are often dull: switch off what nobody uses.</p>
 </div></section>
 
 <section class="band" id="sort"><div class="in">
@@ -276,7 +298,7 @@ svg.world{width:100%;height:auto;display:block}
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Terraform builds what you describe in a text file.<span><a href="https://developer.hashicorp.com/terraform/intro">What is Terraform</a>, HashiCorp.</span></li><li>An appeal court cut one of the awards to about 1,800 euros.<span><a href="https://www.lemondeinformatique.fr/actualites/lire-incendie-ovh-la-sauvegarde-physiquement-isolee-en-question-96748.html">Incendie OVH: la sauvegarde physiquement isolée en question (in French)</a>, Le Monde Informatique.</span></li><li>Where the lost backups had been, and the first judgments.<span><a href="https://datacenterdynamics.com/en/news/ovhcloud-ordered-to-pay-250k-to-two-customers-who-lost-data-in-strasbourg-data-center-fire">OVHcloud ordered to pay 250k to two customers</a>, Data Center Dynamics, 2023.</span></li></ul>
+<ul><li>Terraform builds what you describe in a text file.<span><a href="https://developer.hashicorp.com/terraform/intro">What is Terraform</a>, HashiCorp.</span></li><li>An appeal court cut one of the awards to about 1,800 euros.<span><a href="https://www.lemondeinformatique.fr/actualites/lire-incendie-ovh-la-sauvegarde-physiquement-isolee-en-question-96748.html">Incendie OVH: la sauvegarde physiquement isolée en question (in French)</a>, Le Monde Informatique.</span></li><li>Where the lost backups had been, and the first judgments.<span><a href="https://datacenterdynamics.com/en/news/ovhcloud-ordered-to-pay-250k-to-two-customers-who-lost-data-in-strasbourg-data-center-fire">OVHcloud ordered to pay 250k to two customers</a>, Data Center Dynamics, 2023.</span></li><li>Blocks of up to 4 MB, named by their hash.<span><a href="https://dropbox.tech/infrastructure/inside-the-magic-pocket">Inside the Magic Pocket</a>, Dropbox, 2016.</span></li><li>Netflix fills its own boxes in quiet hours.<span><a href="https://openconnect.netflix.com/Open-Connect-Overview.pdf">Open Connect Overview</a>, Netflix.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>

@@ -64,6 +64,10 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 1,000 hours working, 1 hour of repair:  1000 / 1001 = 99.9%
   100 hours working, 6 minutes:          100 / 100.1 = 99.9%</pre>
 <p>Both are equally available, though the second fails ten times as often. What matters more depends on the job. For a website, a quick restart is fine. For a heart pacemaker or a plane in the air, it isn't: there, it mustn't fail in the first place.</p>
+<h3 id="monkey" style="margin-top:28px">Breaking things on purpose</h3>
+<p>Would you rather find out at 3 a.m. on a Sunday that your system can't survive the loss of a server, or on a Tuesday at 11 with the whole team there?</p>
+<p>Netflix chose Tuesday. In 2011 it described a program called <b>Chaos Monkey</b>. It switches off servers at random, on purpose, in the middle of a working day. Each time something breaks, the team repairs the weakness and not only the server. After a while, losing a server is no news any more.</p>
+<p>Don't start with this. First you need good measurements, a way to stop the experiment at once, and a small part of the system to try it on.</p>
 </div></section>
 
 <section class="band" id="signals"><div class="in">
@@ -101,6 +105,15 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <tr><td data-label="Word"><b>Failure</b></td><td data-label="What it is">What people notice from outside</td><td data-label="In a program">A customer who orders exactly the limit is refused</td></tr>
 </tbody></table>
 <p style="margin-top:16px">Not every fault comes from a person: a disk can break, and radiation can flip a bit. And not every fault becomes a failure. If a second server takes over, nobody notices the broken one. That's why good systems expect faults, and stop them on the way to becoming failures. Books don't all use these three words in the same way, so ask what your team means by them.</p>
+<h3 id="trace" style="margin-top:28px">Following one request</h3>
+<p>A page takes 4 seconds. Twelve services worked on it. Which one was slow? Reading twelve logs won't tell you, unless you know which lines belong together.</p>
+<p>So the first service gives the request a label, the <b>trace ID</b>, and everyone passes it on. Each piece of work, called a <b>span</b>, notes the label, when it began and how long it took. Laid under each other, they look like this:</p>
+<pre>page     ############# 4.0 s
+login    #             0.2 s
+cart      #            0.4 s
+prices     ##########  3.1 s
+database    #########  2.7 s</pre>
+<p>You can see at a glance that the database is worth a look, and that a faster login would change almost nothing. Google described its tool for this, Dapper, in 2010. Many tools now work the same way.</p>
 </div></section>
 
 <section class="band" id="average"><div class="in">
@@ -113,6 +126,9 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><svg id="avD" class="tl" viewBox="0 0 340 200" role="img"></svg></div>
 </div>
+<h3 id="tail" style="margin-top:28px">Why big systems feel the slowest part</h3>
+<p>Say that a server is quick 99 times out of 100, and takes a full second the other time. That sounds fine. But a search asks 100 such servers at once and has to wait for all of them. The chance that all 100 are quick is 0.99 multiplied by itself 100 times: 37%. So <b>63 of 100 searches are slow</b>.</p>
+<p>Two engineers at Google wrote about this in 2013. One of their cures is simple. If an answer takes longer than usual, ask a second server the same question and use whichever answers first. If you do that only for the slowest 5% of the questions, you add about 5% more work, and far fewer people wait. It works only for questions that are safe to ask twice.</p>
 </div></section>
 
 <section class="band pale" id="wake"><div class="in">
@@ -188,7 +204,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>The four signals to watch: delay, traffic, errors and fullness.<span><a href="https://sre.google/sre-book/monitoring-distributed-systems/">Monitoring Distributed Systems</a>, Google SRE book.</span></li><li>GitLab lost data in January 2017, and its backups had failed.<span><a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/">Postmortem of database outage of January 31</a>, GitLab.</span></li></ul>
+<ul><li>The four signals to watch: delay, traffic, errors and fullness.<span><a href="https://sre.google/sre-book/monitoring-distributed-systems/">Monitoring Distributed Systems</a>, Google SRE book.</span></li><li>GitLab lost data in January 2017, and its backups had failed.<span><a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/">Postmortem of database outage of January 31</a>, GitLab.</span></li><li>63 of 100 searches are slow, and the cure.<span><a href="https://blog.acolyer.org/2015/01/15/the-tail-at-scale/">The Tail at Scale</a>, Adrian Colyer, 2015.</span></li><li>Chaos Monkey switches off servers in working hours.<span><a href="https://techblog.netflix.com/2011/07/netflix-simian-army.html">The Netflix Simian Army</a>, Netflix, 2011.</span></li><li>Google&#x27;s tool for following one request, 2010.<span><a href="https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/">Dapper, a Large-Scale Distributed Systems Tracing Infrastructure</a>, Google, 2010.</span></li></ul>
 <div class="srckeep"><p class="src">The shop and its numbers are made up. The four signals and the advice on alarms follow <a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google's book on running services</a>. The true story follows <a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/">GitLab's own report</a>.</p></div></div><!--/sources-->
 </div></section>
 

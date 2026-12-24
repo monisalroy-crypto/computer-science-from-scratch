@@ -219,6 +219,32 @@ svg.git{width:100%;height:auto;display:block}
 <div class="pipe" id="pipe"></div>
 <div class="row"><button class="primary" id="ciRun">Push a change</button></div>
 <p class="msg" id="ciMsg" aria-live="polite"></p>
+<h3 id="small" style="margin-top:28px">Why small changes are safer</h3>
+<p>It sounds careful to collect changes and release them once a month. The math says otherwise. Say that 2 of 100 changes contain a mistake.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>You release</th><th>Chance of at least one mistake</th><th>If it breaks, you search in</th></tr></thead><tbody>
+<tr><td data-label="You release">50 changes at once</td><td data-label="Chance of at least one mistake">64%</td><td data-label="If it breaks, you search in">50 changes</td></tr>
+<tr><td data-label="You release">5 changes at once</td><td data-label="Chance of at least one mistake">10%</td><td data-label="If it breaks, you search in">5 changes</td></tr>
+<tr><td data-label="You release">1 change</td><td data-label="Chance of at least one mistake">2%</td><td data-label="If it breaks, you search in">1 change</td></tr>
+</tbody></table>
+<p>There are just as many mistakes in total. But with small releases, each one is found quickly, by somebody who still remembers the change, and it's easy to take back.</p>
+<p>In 2009, two people from the photo site Flickr gave a talk about releasing ten times a day. Until then, those who wrote programs and those who ran them often worked against each other: one side was praised for change, the other for peace. Bringing them together became known as <b>DevOps</b>.</p>
+<h3 id="swap" style="margin-top:28px">Three ways to release without holding your breath</h3>
+<ul>
+<li><b>One by one.</b> With ten servers, update one, check it, and go on to the next. For a while, both versions run side by side, so they have to get along.</li>
+<li><b>Two stages.</b> Build a second, complete copy with the new version and test it. Then send all visitors there at once. If something is wrong, send them back. People call this <b>blue-green</b>. It needs twice the machines for a while.</li>
+<li><b>A few first.</b> Send 5% of the visitors to the new version, and compare it with the old one <b>at the same time</b>. If errors go up, stop. This is a <b>canary release</b>, after the birds that miners once took underground to warn them of gas.</li>
+</ul>
+<p>The third way needs patience. If 1 visitor in 1,000 sees an error, then after 200 visitors you'll most likely have seen none at all.</p>
+<h3 id="column" style="margin-top:28px">Changing a database while people use it</h3>
+<p>You'd like to rename a column from "name" to "full_name". Do it in one step, and the old version of the program, which is still running, crashes. So do it like a road that is moved while cars drive on it:</p>
+<ul>
+<li>Add the new column. Nobody uses it yet.</li>
+<li>Let the program write to both columns.</li>
+<li>Copy the old values over.</li>
+<li>Let the program read from the new column.</li>
+<li>When nothing uses the old column any more, remove it.</li>
+</ul>
+<p>It's called <b>expand and contract</b>. After every step but the last, you can stop or go back. That's worth five small releases instead of one big one.</p>
 </div></section>
 
 <section class="band" id="after"><div class="in">
@@ -231,6 +257,13 @@ svg.git{width:100%;height:auto;display:block}
 <div class="card"><h3>Technical debt</h3><p>Quick shortcuts that make later changes harder, like borrowing money. Teams set aside time to "pay it back" by cleaning up code.</p></div>
 <div class="card"><h3>Documentation</h3><p>Notes and guides so new teammates, and future you, can understand the system.</p></div>
 </div>
+<h3 id="dora" style="margin-top:28px">How do you measure a team?</h3>
+<p>Not by lines of code: that rewards long programs. A research group called DORA has asked many thousands of people in the field, for years. It suggests a few numbers for one program and the people who look after it, never for a single person:</p>
+<ul>
+<li><b>How fast?</b> How long does a change take to reach the users, and how often do you release?</li>
+<li><b>How steady?</b> How many releases cause trouble, how quickly is the trouble over, and how much of the work is unplanned repair?</li>
+</ul>
+<p>The surprise is that fast and steady usually go together. Teams that release often tend to have fewer problems, not more. That fits the table about small changes. But take care: as soon as a number becomes a goal, people find ways to make the number look good.</p>
 </div></section>
 
 <section class="band pale" id="biz"><div class="in">
@@ -285,7 +318,7 @@ svg.git{width:100%;height:auto;display:block}
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>A CRM is about customers, an ERP about running the company.<span><a href="https://www.ibm.com/think/topics/erp-vs-crm">ERP vs CRM: What&#x27;s the Difference?</a>, IBM.</span></li><li>Adding people to a late project makes it later.<span><a href="https://en.wikipedia.org/wiki/The_Mythical_Man-Month">The Mythical Man-Month</a>, Wikipedia.</span></li></ul>
+<ul><li>A CRM is about customers, an ERP about running the company.<span><a href="https://www.ibm.com/think/topics/erp-vs-crm">ERP vs CRM: What&#x27;s the Difference?</a>, IBM.</span></li><li>Adding people to a late project makes it later.<span><a href="https://en.wikipedia.org/wiki/The_Mythical_Man-Month">The Mythical Man-Month</a>, Wikipedia.</span></li><li>Five measures for one program at a time.<span><a href="https://dora.dev/guides/dora-metrics/">DORA&#x27;s software delivery performance metrics</a>, DORA.</span></li><li>The Flickr talk about many releases a day, 2009.<span><a href="https://paulhammond.org/2009/06/velocity">Dev and Ops Cooperation at Velocity 2009</a>, Paul Hammond.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>

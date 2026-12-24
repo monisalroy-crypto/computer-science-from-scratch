@@ -44,6 +44,19 @@
 <div class="card"><h3>There's no shared "now"</h3><p>Each computer has its own clock, and they never agree exactly. So "which came first?" is a hard question.</p></div>
 </div>
 <p style="margin-top:18px">Think of friends planning a trip by mail. No phones, some letters go missing, and nobody knows whether silence means "no", "not yet" or "never got it".</p>
+<h3 id="eight" style="margin-top:28px">Eight things people wrongly believe</h3>
+<p>In the 1990s, engineers at Sun Microsystems wrote down what newcomers believe about networks. All eight are wrong:</p>
+<ul>
+<li>The network is reliable.</li>
+<li>Messages arrive at once.</li>
+<li>There's always enough room on the line.</li>
+<li>The network is safe.</li>
+<li>Its layout never changes.</li>
+<li>One person is in charge of it.</li>
+<li>Sending costs nothing.</li>
+<li>All the machines are alike.</li>
+</ul>
+<p>And there's a ninth surprise: with many machines, something is always broken. Say each computer works 99.9% of the time, and they fail independently. With 1,000 of them, the chance that all are fine at the same moment is 0.999 multiplied by itself 1,000 times. That's only 37%.</p>
 </div></section>
 
 <section class="band" id="dead"><div class="in">
@@ -57,6 +70,10 @@
 </div>
 <div class="panel"><svg id="toD" viewBox="0 0 340 270" role="img"></svg></div>
 </div>
+<h3 id="gossip" style="margin-top:28px">Spreading news like a rumor</h3>
+<p>A thousand servers want to know who is still alive. If each one asks all the others, that's nearly a million questions per round. Instead, they gossip. Each server talks to one or a few random others and passes on what it has heard. The number of servers that know doubles at first, so the news gets around in a number of rounds that grows only slowly: about 10 doublings are enough for 1,000.</p>
+<p>A method called SWIM also makes "dead or slow?" fairer. If a server doesn't answer me, I ask a few others to try. Perhaps only the line between us is bad. After that it's first called a <b>suspect</b>, and gets some time to object.</p>
+<p>Gossip spreads mistakes just as well. In July 2008, a few of the messages that Amazon's storage service S3 used for its gossip had a single wrong bit. They still looked fine, and the wrong news spread. The team had to stop the whole service, clear it and start again. Afterward they added checksums to these messages too.</p>
 </div></section>
 
 <section class="band pale" id="once"><div class="in">
@@ -72,6 +89,16 @@
 <div class="panel"><svg id="onD" viewBox="0 0 340 250" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">These plans have names: <b>at most once</b>, <b>at least once</b>, and at least once with repeats ignored, which has the effect of <b>exactly once</b>. An action that's safe to repeat is called <a class="term" href="#words" data-g="idem">idempotent</a>.</p>
+<h3 id="generals" style="margin-top:28px">Two generals who can never be sure</h3>
+<p>Two armies on two hills must attack at the same time, or both lose. The only way to talk is by messengers, who may be caught in the valley.</p>
+<p>The first general sends: "Attack at dawn." Did it arrive? They wait for a "yes". But now the second general doesn't know whether that "yes" arrived. So they'd like a "yes" to the "yes", and so on.</p>
+<p>No number of messages is enough. Here's the proof: suppose some plan works for certain, and take the shortest one. Its last message may get lost, and the plan must work anyway. So that message wasn't needed, and there's a shorter plan. That contradicts "the shortest". So there's no such plan.</p>
+<p>Your online payment has the same problem. The shop can never be <b>completely</b> sure that both sides know the same thing. That's why real systems don't try to be sure. They repeat the message, and make repeating harmless.</p>
+<h3 id="saga" style="margin-top:28px">A trip booked in three places</h3>
+<p>You book a flight, a hotel and a car from three companies. The car is sold out. Now the first two must be undone, but no single database holds all three.</p>
+<p>One way is <b>two-phase commit</b>. A coordinator first asks everybody: "Can you?" Each one that says yes must keep its promise and wait. Then comes "Do it" or "Forget it". It's correct, but if the coordinator fails at the wrong moment, the others wait with their hands tied.</p>
+<p>The other way is a <b>saga</b>. Every step is finished at once, and each has a matching step that makes up for it: cancel the hotel, refund the flight. If one step fails, the earlier ones are made good, usually in reverse order.</p>
+<p>A saga isn't invisible, though. For a moment, others can see a booking that will soon be gone. And some things can't be taken back, such as an email that has been sent. So put those last.</p>
 </div></section>
 
 <section class="band" id="cap"><div class="in">
@@ -104,6 +131,24 @@
 <div class="panel"><svg id="vtD" viewBox="0 0 340 250" role="group" aria-label="Five servers"></svg></div>
 </div>
 <p style="margin-top:16px"><b>Why more than half?</b> Any two groups that are each more than half must share at least one member. So two sides of a split can never both decide, and a new leader's voters always include someone who knows the latest agreed change. That alone isn't enough, so there's one more rule: nobody votes for a server whose list is older than their own. It's also why these groups usually have 3, 5 or 7 members: 4 can lose only one, the same as 3.</p>
+<h3 id="flp" style="margin-top:28px">Why agreement can take forever</h3>
+<p>In the 1980s, Fischer, Lynch and Paterson proved something uncomfortable. Suppose that messages can take any length of time, and that one computer may stop. Then no fixed set of rules can <b>guarantee</b> that the others always reach a decision. The reason is the question from above: dead, or just slow? There's always an unlucky order of events that keeps the group undecided.</p>
+<p>So how do real systems work? They separate two promises:</p>
+<ul>
+<li><b>Safety:</b> two servers never decide differently. This holds always, even on the worst day.</li>
+<li><b>Progress:</b> a decision comes in the end. This holds once the network behaves reasonably for a while.</li>
+</ul>
+<p>A little chance helps too. In the method called Raft, each server waits a <b>random</b> time before it asks for votes. So it rarely happens again and again that two of them ask at the same moment and split the votes.</p>
+<h3 id="lease" style="margin-top:28px">A key that expires</h3>
+<p>Only one server at a time may change a file, so it takes a lock. But what if it breaks down while it's holding the lock? Then everybody waits forever. That's why such locks come with an end time. This is called a <b>lease</b>.</p>
+<p>Now a new trap opens. Server A gets the lease and then freezes for a minute. The lease ends, and server B gets it. Then A wakes up. It doesn't know that a minute has passed, and it writes to the file.</p>
+<p>The cure is a number that only goes up:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>What happens</th><th>Number</th><th>What the storage does</th></tr></thead><tbody>
+<tr><td data-label="What happens">A gets the lease, then freezes</td><td data-label="Number">33</td><td data-label="What the storage does">Nothing yet</td></tr>
+<tr><td data-label="What happens">B gets the lease and writes</td><td data-label="Number">34</td><td data-label="What the storage does">Accepts it, and remembers 34</td></tr>
+<tr><td data-label="What happens">A wakes up and writes</td><td data-label="Number">33</td><td data-label="What the storage does">Refuses: 33 is older than 34</td></tr>
+</tbody></table>
+<p>It's called a <b>fencing token</b>. Notice who does the checking. It's the storage, because A honestly believes that it's still allowed.</p>
 </div></section>
 
 <section class="band" id="clock"><div class="in">
@@ -116,6 +161,19 @@
 <div class="panel"><table class="lg" style="margin:0"><thead><tr><th>Order shown</th><th>Message</th><th id="ckH">Phone time</th></tr></thead><tbody id="ckT"></tbody></table></div>
 </div>
 <p style="margin-top:16px">Leslie Lamport described this kind of counter, a <a class="term" href="#words" data-g="lamp">logical clock</a>, in 1978. It doesn't tell you the time. It tells you what could have caused what, and that's often what matters.</p>
+<h3 id="vector" style="margin-top:28px">"One caused the other", or "neither knew"?</h3>
+<p>A single counter puts messages in a sensible order. But it can't tell you whether two changes were made <b>without knowing of each other</b>. For that, each device keeps a counter for everybody. That's a <b>vector clock</b>.</p>
+<p>Ann and Bob edit the same shopping list on their phones. We write [Ann's changes, Bob's changes].</p>
+<ul>
+<li>Ann adds milk: [1, 0]. Bob's phone receives it.</li>
+<li>Bob adds bread: [1, 1]. Every number is at least as large as in [1, 0]. So Bob knew about the milk, and the new version simply replaces it.</li>
+<li>Now both go offline. Ann adds eggs: [2, 1]. Bob removes the milk: [1, 2].</li>
+</ul>
+<p>Compare the last two. One is larger in the first place, the other in the second. So neither knew of the other, and it's a real conflict. The app can now join them, or ask. A clock on the wall would simply have dropped the "older" one.</p>
+<h3 id="photo" style="margin-top:28px">A photo of something that won't stand still</h3>
+<p>Ten servers send money back and forth. How much is there in total? If you ask them one after the other, you may count the same $50 twice, or miss it because it's on its way.</p>
+<p>In 1985, Chandy and Lamport found a way to do it without stopping anything. One server writes down its own state and sends a <b>marker</b> on every line. A server that sees a marker for the first time writes down its state too, and sends markers on. What arrives on a line between a server's own note and the marker on that line was still on its way, so it's written down as well.</p>
+<p>The result may show a moment that never existed exactly like that. But it's a moment that <b>could</b> have existed, and nothing is counted twice or lost. Programs that process endless streams of data, such as Apache Flink, use a version of this to save their work as they go.</p>
 </div></section>
 
 <section class="band pale" id="lie"><div class="in">
@@ -147,6 +205,16 @@
 <div class="card"><h3>Announce, don't command</h3><p>"An order was placed" goes into a shared log. Stock, email and delivery each react when they're ready. The How apps talk to each other lesson shows this with Kafka.</p></div>
 </div>
 <div class="note" style="margin-top:20px"><b>The most useful advice:</b> don't build a distributed system until you need one. One good computer with a backup is far simpler, and it's enough for a surprising number of businesses.</div>
+<h3 id="storm" style="margin-top:28px">The storm that feeds itself</h3>
+<p>A highway jams for a minute because somebody brakes. The car that braked is long gone, but the jam stays for an hour. Computer systems can do that too.</p>
+<p>A database is slow for ten seconds. Every app gives up waiting and asks again. Now there are twice as many questions. The database works hard on questions whose askers have already gone. It never catches up, although the first problem is over.</p>
+<p>This is called a <b>metastable failure</b>. The word means: stable while nothing pushes it, and stuck after one push. Looking for what started it isn't enough. You have to break the circle that keeps it going:</p>
+<ul>
+<li>Allow only a few repeats, for example one for every ten normal requests.</li>
+<li>Wait longer each time, with some random time added.</li>
+<li>Throw away questions that are too old for anyone to need.</li>
+<li>If nothing else helps, turn most visitors away for a few minutes, and let them back in slowly.</li>
+</ul>
 </div></section>
 
 
@@ -157,7 +225,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Servers don&#x27;t vote for a candidate whose list is older than theirs.<span><a href="https://web.stanford.edu/~ouster/cgi-bin/cs190-winter21/lecture.php?topic=raft">The Raft Consensus Algorithm</a>, John Ousterhout, Stanford University.</span></li><li>The CAP theorem: a trade-off when the network splits.<span><a href="https://dspace.mit.edu/handle/1721.1/79112">Perspectives on the CAP Theorem</a>, Seth Gilbert and Nancy Lynch, 2012.</span></li><li>With plain messages, more than two thirds must be honest.<span><a href="https://lamport.azurewebsites.net/pubs/byz.pdf">The Byzantine Generals Problem</a>, Lamport, Shostak and Pease, 1982.</span></li></ul>
+<ul><li>Servers don&#x27;t vote for a candidate whose list is older than theirs.<span><a href="https://web.stanford.edu/~ouster/cgi-bin/cs190-winter21/lecture.php?topic=raft">The Raft Consensus Algorithm</a>, John Ousterhout, Stanford University.</span></li><li>The CAP theorem: a trade-off when the network splits.<span><a href="https://dspace.mit.edu/handle/1721.1/79112">Perspectives on the CAP Theorem</a>, Seth Gilbert and Nancy Lynch, 2012.</span></li><li>With plain messages, more than two thirds must be honest.<span><a href="https://lamport.azurewebsites.net/pubs/byz.pdf">The Byzantine Generals Problem</a>, Lamport, Shostak and Pease, 1982.</span></li><li>Eight wrong beliefs about networks.<span><a href="https://en.wikipedia.org/wiki/Fallacies_of_distributed_computing">Fallacies of distributed computing</a>, Wikipedia.</span></li><li>Two generals: the problem and the proof.<span><a href="https://cs.yale.edu/homes/aspnes/pinewiki/TwoGenerals.html">TwoGenerals</a>, James Aspnes, Yale.</span></li><li>Agreement can&#x27;t be guaranteed if one computer may stop.<span><a href="https://dspace.mit.edu/handle/1721.1/149560">Impossibility of Distributed Consensus with One Faulty Process</a>, Fischer, Lynch and Paterson, MIT.</span></li><li>Leases, and numbers that only go up.<span><a href="https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html">How to do distributed locking</a>, Martin Kleppmann, 2016.</span></li><li>Asking others before calling a server dead.<span><a href="https://courses.grainger.illinois.edu/cs425/fa2022/dsn02-SWIM.pdf">SWIM: a membership protocol</a>, Cornell, 2002.</span></li><li>One wrong bit stopped Amazon S3 in July 2008.<span><a href="https://www.datacenterknowledge.com/outages/s3-downtime-more-missing-bites">S3 Downtime: More Missing Bites</a>, Data Center Knowledge, 2008.</span></li><li>Steps that make up for earlier steps.<span><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/saga">Saga pattern</a>, Microsoft.</span></li><li>Snapshots of a running stream of data.<span><a href="https://ci.apache.org/projects/flink/flink-docs-master/docs/learn-flink/fault_tolerance/index.html">Fault Tolerance via State Snapshots</a>, Apache Flink.</span></li><li>Failures that last after their cause is gone.<span><a href="https://brooker.co.za/blog/2021/05/24/metastable/">Metastability and Distributed Systems</a>, Marc Brooker, 2021.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://www.cs.princeton.edu/courses/archive/spring22/cos418/papers/raft.pdf">Ongaro and Ousterhout, Raft</a>; <a href="https://dspace.mit.edu/handle/1721.1/79112">Gilbert and Lynch, Perspectives on the CAP Theorem</a>. The voting demo is simplified: real systems wait a short, random time before electing a new leader.</p></div></div><!--/sources-->
 </div></section>
 

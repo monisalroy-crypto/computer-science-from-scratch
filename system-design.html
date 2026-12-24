@@ -83,6 +83,15 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <tr><td data-label="Where">Your browser</td><td data-label="What&#x27;s copied">Pictures and pages</td><td data-label="How it&#x27;s kept right">A time limit, or a question: "has this changed?"</td></tr>
 </tbody></table>
 <p>The closer together the copies are, the stricter the rule can be. Cores on one chip can agree in billionths of a second. Servers on two continents can't, so people often accept that a copy is a few seconds old. The question to ask is always the same: how bad is an old answer here? For a profile picture, not at all. For the last seat on a flight, very.</p>
+<h3 id="push" style="margin-top:28px">Push or pull: how a timeline is made</h3>
+<p>You open an app and see the newest posts from the 200 people you follow. There are two ways to do that.</p>
+<ul>
+<li><b>Pull:</b> when you open the app, collect the posts of all 200 people and sort them. Writing is cheap and reading is slow.</li>
+<li><b>Push:</b> when somebody posts, put the post into the ready-made list of every follower. Reading is fast. Writing is a lot of work.</li>
+</ul>
+<p>In 2013, engineers at Twitter gave these numbers: about 300,000 timelines read each second, but only about 5,000 posts written. So they pushed. Each list was kept in fast memory.</p>
+<p>Then came the exception. A singer had 31 million followers. One post meant 31 million lists to change. So they mixed the two: posts from very popular people aren't pushed. They're added when you read.</p>
+<p>It's a pattern worth remembering. <b>Do the work on the side that happens less often</b>, and treat the few extreme cases on their own.</p>
 </div></section>
 
 <section class="band" id="share"><div class="in">
@@ -96,6 +105,13 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><p style="margin-top:0;font-weight:700">Requests waiting after one minute</p><div class="srv" id="lbD"></div></div>
 </div>
 <p style="margin-top:16px">This only works if any server can answer any request. So don't keep a visitor's cart in one server's memory. Keep it in the database or a shared cache. Servers like that are called <a class="term" href="#words" data-g="sless">stateless</a>, and you can add or remove them at any time.</p>
+<h3 id="hot" style="margin-top:28px">When everybody wants the same thing</h3>
+<p>Sharing out the work helps only if the work can be shared. A video goes viral, and all the visitors want <b>one</b> row in <b>one</b> database. That's called a hot spot.</p>
+<ul>
+<li><b>Ask once.</b> If 10,000 people ask for the same thing at the same moment, send one question to the database and give all of them the answer. The chat service Discord does this.</li>
+<li><b>Split the counter.</b> A single view counter can be changed by only one visitor at a time. So keep 100 small counters, and let each visitor add 1 to any of them. The total is their sum.</li>
+<li><b>Count roughly.</b> How many <b>different</b> people have watched? An exact answer needs a list of everyone. A method called HyperLogLog looks at a hash of each visitor and remembers only the rarest pattern it has seen, such as many zeros at the start. Rare patterns suggest a big crowd. Redis does this with at most 12 KB, and is typically off by less than 1%.</li>
+</ul>
 </div></section>
 
 <section class="band pale" id="busy"><div class="in">
@@ -121,6 +137,14 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><p style="margin-top:0;font-weight:700">Tokens in the bucket</p><div class="tok" id="rlD"></div><p style="margin-bottom:0" id="rlC"></p></div>
 </div>
+<h3 id="shed" style="margin-top:28px">When too many come anyway</h3>
+<p>In November 2022, tickets for a Taylor Swift tour went on sale. Ticketmaster counted 3.5 billion requests that day, four times its earlier record. A limit for each visitor doesn't help much when there are too many visitors. These ideas do:</p>
+<ul>
+<li><b>A waiting room.</b> A very simple page takes in the crowd. It lets people through at the speed that the shop behind it can handle.</li>
+<li><b>Hold, then sell.</b> You choose a seat, and it's yours for a few minutes. If you don't pay in time, it goes back. The step "take it if it's free" must happen as one single action, or two people get the same seat.</li>
+<li><b>Drop what matters least.</b> When a system is close to its limit, it turns away unimportant work first, so that the important part survives. That's called <b>load shedding</b>. The payment company Stripe keeps room for important requests such as payments, and refuses less important ones early.</li>
+<li><b>Pass the pressure back.</b> A queue that grows without end only hides the problem. Give it a maximum length. When it's full, tell the sender to slow down. That's called <b>back pressure</b>.</li>
+</ul>
 </div></section>
 
 <section class="band pale" id="avail"><div class="in">
@@ -135,6 +159,10 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><p style="margin:0">Down each year, about</p><p style="font-size:34px;font-weight:800;margin:4px 0" id="avV"></p><p class="msg" id="avM" style="margin:0"></p></div>
 </div>
 <p style="margin-top:16px">A spare only helps if it doesn't fail for the same reason. Two servers on one power cable are one server.</p>
+<h3 id="simple" style="margin-top:28px">How far can a small system go?</h3>
+<p>A rough sum doesn't only tell you when to build something huge. It also tells you when you needn't.</p>
+<p>Stack Overflow, a site that nearly every programmer knows, published its numbers for one day in February 2016. It answered 209 million requests. The main sites ran on 9 web servers, with 4 database servers behind them. The author wrote that a single web server had been enough, when they had tried it by accident.</p>
+<p>Work it out: 209 million a day is about 2,400 a second on average. Nine servers carry that easily if most pages come from memory. So start simple, measure, and add a box only when the sum says so.</p>
 </div></section>
 
 <section class="band" id="try"><div class="in">
@@ -150,6 +178,25 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><p style="margin-top:0"><b>A good order for any design:</b></p><ol style="margin-bottom:0"><li>Ask what it must do, and what it needn't do.</li><li>Estimate: readers, writers, storage.</li><li>Draw the simplest version that works.</li><li>Find the weakest part. Fix that one.</li><li>Say what you gave up.</li><li>Ask what happens when each box dies.</li></ol></div>
 </div>
+<h3 id="short" style="margin-top:28px">Why seven characters are enough</h3>
+<p>A short link ends in a few letters and digits. How many do you need? There are 26 small letters, 26 capitals and 10 digits. That's 62 choices for each place.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Length</th><th>Possible links</th></tr></thead><tbody>
+<tr><td data-label="Length">5</td><td data-label="Possible links">916 million</td></tr>
+<tr><td data-label="Length">6</td><td data-label="Possible links">56.8 billion</td></tr>
+<tr><td data-label="Length">7</td><td data-label="Possible links">3.5 trillion</td></tr>
+</tbody></table>
+<p>But which code do you give to a new link? You could pick one at random. Then two links will sooner or later get the same code, and much sooner than you'd think. With 6 characters, the chance of at least one clash passes one half after about 280,000 links. It's the same surprise as shared birthdays in a school class. So each new code has to be looked up first.</p>
+<p>Or you can count: link number 1, 2, 3 and so on, written with 62 digits instead of 10. Counting never clashes. If there are several servers, each one takes a block of a million numbers and hands them out on its own. The price is that people can guess the next link.</p>
+<p>One more choice is what the server answers. "This has moved <b>for good</b>" (code 301) lets the browser remember it, so the next click is faster. "This has moved <b>for now</b>" (302) makes the browser ask each time, so the shortener can count the clicks.</p>
+<h3 id="snow" style="margin-top:28px">Numbers that know the time</h3>
+<p>Say that a thousand servers all create new messages. Each message needs its own number. Asking one central counter is slow, and if it stops, everything stops.</p>
+<p>In 2010, Twitter published an answer called <b>Snowflake</b>. Each server builds the number itself, from three parts:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Part</th><th>A common size</th><th>What for</th></tr></thead><tbody>
+<tr><td data-label="Part">Time</td><td data-label="A common size">41 bits</td><td data-label="What for">Thousandths of a second since a chosen day. That lasts for 69 years</td></tr>
+<tr><td data-label="Part">Machine</td><td data-label="A common size">10 bits</td><td data-label="What for">Which of 1,024 machines made it</td></tr>
+<tr><td data-label="Part">Counter</td><td data-label="A common size">12 bits</td><td data-label="What for">Up to 4,096 numbers within one thousandth of a second</td></tr>
+</tbody></table>
+<p>No two machines share the middle part, so they can't clash, and nobody has to ask anybody. A machine only has to take care when its own clock is set back: then it waits until the old time has passed. Because the time comes first, sorting by number also sorts roughly by time. "Roughly", because the machines' clocks never agree exactly.</p>
 </div></section>
 
 
@@ -159,7 +206,8 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
-<p>Facts last checked: <b>December 2026</b>.</p>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Snowflake: numbers made without a coordinator, 2010.<span><a href="https://blog.x.com/engineering/en_us/a/2010/announcing-snowflake">Announcing Snowflake</a>, Twitter Engineering, 2010.</span></li><li>300,000 timeline reads and 5,000 posts a second, 2013.<span><a href="https://highscalability.com/the-architecture-twitter-uses-to-deal-with-150m-active-users/">The Architecture Twitter Uses to Deal with 150M Active Users</a>, High Scalability, 2013.</span></li><li>One database question for many equal requests.<span><a href="https://discord.com/blog/how-discord-stores-trillions-of-messages">How Discord Stores Trillions of Messages</a>, Discord, 2023.</span></li><li>Counting roughly with at most 12 KB.<span><a href="https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/">HyperLogLog</a>, Redis documentation.</span></li><li>Turning away less important requests first.<span><a href="https://stripe.com/blog/rate-limiters">Scaling your API with rate limiters</a>, Stripe.</span></li><li>209 million requests in a day with 9 web servers.<span><a href="https://nickcraver.com/blog/2016/02/17/stack-overflow-the-architecture-2016-edition/">Stack Overflow: The Architecture, 2016 Edition</a>, Nick Craver, 2016.</span></li><li>3.5 billion requests, four times the earlier record.<span><a href="https://business.ticketmaster.com/press-release/taylor-swift-the-eras-tour-onsale-explained/">Taylor Swift: The Eras Tour Onsale Explained</a>, Ticketmaster, 2022.</span></li></ul>
 <div class="srckeep"><p class="src">The sums on this page are real. The cache and the load balancer are small simulations with made-up visitors. The waiting times use the standard formula for a single queue in which both the arrivals and the time for each request vary at random.</p></div></div><!--/sources-->
 </div></section>
 

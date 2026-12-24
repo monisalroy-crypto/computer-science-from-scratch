@@ -108,6 +108,19 @@ input[type=range]{width:100%}
 <div class="panel"><div class="peo" id="rlP" role="img"></div><p class="muted" style="margin:0">Each dot stands for about 100 people. Blue has the update, and red has it and crashes. The dots are rounded.</p></div>
 </div>
 <p style="margin-top:14px">Another safety net is a <a class="term" href="#words" data-g="flag">feature flag</a>: the new feature is already in the app, but switched off. The team turns it on from their server, and can turn it off again in seconds.</p>
+<h3 id="sticky" style="margin-top:28px">Who gets the new feature?</h3>
+<p>A feature should be on for 10 of every 100 people. Rolling dice at each visit would be terrible: the button would come and go. So the choice has to look random, but always be the same for the same person. A hash does that.</p>
+<pre>import zlib
+
+def is_on(user, flag, percent):
+    text = flag + ":" + user
+    n = zlib.crc32(text.encode())
+    return n % 100 &lt; percent
+
+on = is_on("ana", "new-cart", 10)
+print(on)</pre>
+<p>Raise 10 to 20, and everyone who had the feature keeps it. The name of the feature is part of the text for a reason. Without it, the same unlucky people would be the first to try every new thing.</p>
+<p>Remember to clean up. Every old switch is one more way in which the program can surprise you.</p>
 </div></section>
 
 <section class="band" id="hard"><div class="in">
