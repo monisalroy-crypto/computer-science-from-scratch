@@ -124,6 +124,16 @@
 <li>A <b>branch</b> is hardly anything: a label that holds the name of one commit, 40 characters. That's why making one takes no time, even in a huge project.</li>
 </ul>
 <p>Those 40 characters stand for 160 bits. There are 2<sup>160</sup> such names, a number with 49 digits, so it practically never happens that two different files get the same one by plain chance. Attackers have managed to build two files with the same SHA-1 hash on purpose, though. Git checks for that kind of attack, and it can also use the longer SHA-256.</p>
+<h3 id="merkle" style="margin-top:28px">One fingerprint for a million files</h3>
+<p>You have a huge folder, and so does a friend. Are they the same? You could compare every file. Or you do this:</p>
+<ul>
+<li>Work out a fingerprint (a <a href="cryptography.html">hash</a>) of each file.</li>
+<li>For each folder, make a list of the names and fingerprints in it, and take the fingerprint of <b>that list</b>.</li>
+<li>Go on like this up to the top.</li>
+</ul>
+<p>In the end, there's a single fingerprint for everything. If yours and your friend's are the same, then so are all the files. If not, compare the folders one level down, and go only into those that differ. You find the changed file in a few steps. A tree like this is called a <b>Merkle tree</b>, after Ralph Merkle, who filed a patent on the idea in 1979.</p>
+<p>Git is built like this. When you change one file, only its own fingerprint changes, and those of the folders above it. Everything else is shared with the old version. That's why a new version of a big project takes so little space.</p>
+<p>It's also good for proofs. Bitcoin puts all payments of a block into such a tree. To show that one payment is among 1,024, you need only 10 fingerprints, not all 1,024.</p>
 </div></section>
 
 <section class="band pale" id="line"><div class="in">
@@ -170,7 +180,7 @@ git pull</pre>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Pulling can stop until you say how to join two histories.<span><a href="https://git-scm.com/docs/git-pull/2.42.0">git-pull</a>, Git documentation.</span></li><li>The reflog keeps entries for 90 days, or 30 if nothing points to them.<span><a href="https://git-scm.com/docs/git-reflog">git-reflog</a>, Git documentation.</span></li><li>SHA-1 has been broken on purpose, Git uses a hardened version, and SHA-256 comes next.<span><a href="https://git-scm.com/docs/hash-function-transition/2.52.0">hash-function-transition</a>, Git documentation.</span></li></ul>
+<ul><li>Pulling can stop until you say how to join two histories.<span><a href="https://git-scm.com/docs/git-pull/2.42.0">git-pull</a>, Git documentation.</span></li><li>The reflog keeps entries for 90 days, or 30 if nothing points to them.<span><a href="https://git-scm.com/docs/git-reflog">git-reflog</a>, Git documentation.</span></li><li>SHA-1 has been broken on purpose, Git uses a hardened version, and SHA-256 comes next.<span><a href="https://git-scm.com/docs/hash-function-transition/2.52.0">hash-function-transition</a>, Git documentation.</span></li><li>Merkle&#x27;s patent was filed in 1979.<span><a href="https://xlinux.nist.gov/dads/HTML/MerkleTree.html">Merkle tree</a>, NIST Dictionary of Algorithms.</span></li><li>One payment among 1,024 needs 10 fingerprints.<span><a href="https://www.johndcook.com/blog/?p=246646">Why and how Bitcoin uses Merkle trees</a>, John D. Cook.</span></li></ul>
 <div class="srckeep"><p class="src">Sam and the recipe are invented. The file names inside Git are worked out on your device with the same rule that Git uses. All commands were tried with a real Git. Read more: <a href="https://git-scm.com/book/en/v2">Pro Git</a>, a free book.</p></div></div><!--/sources-->
 </div></section>
 

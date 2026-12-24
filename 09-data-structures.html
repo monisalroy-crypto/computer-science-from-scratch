@@ -268,6 +268,38 @@ print(line.pop())         # Cem</pre>
 <tr><td>Balanced tree</td><td>Stays sorted, and is still quick</td><td>More steps than a dictionary, and harder to write</td></tr>
 </tbody></table>
 <p style="margin-top:16px">Go further with <a href="data-structures-2.html">Advanced data structures</a> and <a href="program-memory.html">How programs use memory</a>.</p>
+<h3 id="ring" style="margin-top:28px">A line that goes around in a circle</h3>
+<p>How do you build a queue out of a row of boxes? If everybody moves up each time the first one leaves, that's a lot of moving. It's easier to leave everyone where they are and move two <b>markers</b>: one for the front, one for the back. At the end of the row, a marker jumps back to the start. That's a <b>ring buffer</b>.</p>
+<pre>room = 4
+boxes = [None] * room
+front = 0
+count = 0
+
+def join(x):
+    global count
+    if count == room:
+        return "full"
+    boxes[(front + count) % room] = x
+    count = count + 1
+    return "ok"
+
+def leave():
+    global front, count
+    if count == 0:
+        return "empty"
+    x = boxes[front]
+    front = (front + 1) % room
+    count = count - 1
+    return x
+
+for x in ["Ana","Ben","Cy","Dee"]:
+    join(x)
+print(join("Eli"))   # full
+print(leave())       # Ana
+print(join("Eli"))   # ok
+print(boxes)  # Eli, Ben, Cy, Dee</pre>
+<p>The remainder <code>%</code> makes the jump. Eli now sits in Ana's old box, but is last in line. Nobody had to move.</p>
+<p>Sound, key presses and network packets often go through a ring like this: one side fills it, the other empties it. The size is fixed, so you must decide what happens when it's full. Wait, or overwrite the oldest?</p>
 </div></section>
 
 <section class="band pale" id="quiz-sec"><div class="in">
@@ -276,7 +308,8 @@ print(line.pop())         # Cem</pre>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
-<p>Facts last checked: <b>December 2026</b>. This lesson teaches common textbook ideas, so it has no single source to list.</p>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>A ring buffer has a fixed size and two markers.<span><a href="https://www.kernel.org/doc/html/v6.4/core-api/circular-buffers.html">Circular Buffers</a>, Linux kernel documentation.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>

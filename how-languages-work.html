@@ -134,6 +134,10 @@ number = digit { digit }</pre>
 <div class="panel"><p class="muted" style="margin:0 0 6px">What you wrote</p><pre id="opA" style="margin:0"></pre><p class="muted" style="margin:14px 0 6px">What it does instead</p><pre id="opZ" style="margin:0"></pre></div>
 </div>
 <p style="margin-top:18px">A <a class="term" href="#words" data-g="jit">JIT compiler</a> mixes both worlds. The program starts running straight away, and the parts that run most get compiled while it's going. That's how web browsers make JavaScript fast. <b>The trade-off:</b> it uses more memory, and the first moments are slower.</p>
+<h3 id="oops" style="margin-top:28px">When the JIT was wrong</h3>
+<p>In JavaScript, <code>a + b</code> can add numbers or join texts. Checking each time which one it is costs time. So the browser's JIT compiler watches first. If a function has only ever seen whole numbers, it writes fast machine code that can do just that, with a small check at the front.</p>
+<p>And if a text turns up one day? Then the check fails, the fast code is dropped, and the slow and careful version carries on from exactly the same spot. This is called <b>deoptimization</b>. You get the right answer, only later.</p>
+<p>It's a bet: guess from experience, check cheaply, and have a way back. Processors <a href="processors.html#guess">guess in the same way</a>. For you as a programmer, it means that a function that always gets the same kind of value usually runs faster.</p>
 </div></section>
 
 <section class="band" id="real"><div class="in">
@@ -157,6 +161,26 @@ number = digit { digit }</pre>
 <li>A <b>cross compiler</b> runs on one kind of computer and makes programs for another. The tiny chip on an Arduino board is far too small to run a compiler. So your laptop translates, and sends over the finished program. Phone apps are made in the same way.</li>
 <li>A <b>transpiler</b> translates from one programming language into another. TypeScript becomes JavaScript, because browsers run JavaScript, not TypeScript. People can still read the result, more or less.</li>
 </ul>
+<h3 id="crate" style="margin-top:28px">What's inside a program file</h3>
+<p>The compiler is done, and there's a file on your disk. What's in it? Think of a shipping crate. On the outside there's a <b>packing list</b>, and inside there are packages.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>In the file</th><th>What it says</th></tr></thead><tbody>
+<tr><td data-label="In the file">Magic number</td><td data-label="What it says">The first few bytes tell what kind of file it is. On Linux, they're the byte 127 and then the letters ELF. On Windows, a program begins with the letters MZ.</td></tr>
+<tr><td data-label="In the file">Packing list (header)</td><td data-label="What it says">Which packages there are, where each one belongs in memory, and at which address to begin</td></tr>
+<tr><td data-label="In the file">Code</td><td data-label="What it says">The instructions. This part may be read and run, but not changed.</td></tr>
+<tr><td data-label="In the file">Data</td><td data-label="What it says">Starting values and texts. The part for values may be changed, but not run.</td></tr>
+</tbody></table>
+<p>Those permissions are a safety measure. If an attacker manages to slip in some bytes as data, the processor refuses to run them.</p>
+<p>You can look for yourself. On Linux, <code>head -c 4 /bin/ls | od -c</code> shows the first four bytes of the program <code>ls</code>: 177 E L F. The 177 is 127, written with the digits 0 to 7.</p>
+<h3 id="instant" style="margin-top:28px">The instant after the double-click</h3>
+<p>You double-click, and a window appears. A lot happens in between:</p>
+<ul>
+<li>The system creates a new <a href="06-operating-systems.html">process</a> with its own memory.</li>
+<li>It reads the packing list and notes which part of the file belongs where. It doesn't copy everything. A piece is fetched only when the program first touches it. That's why even a huge program can start quickly.</li>
+<li>It prepares the stack, and puts the program's name and any options there.</li>
+<li>A small helper, the <b>loader</b>, finds the shared libraries that the program needs.</li>
+<li>Then it jumps to the start address. In a C program, that isn't your <code>main</code> yet. A little startup code runs first, gets the library ready, and then calls <code>main</code>.</li>
+</ul>
+<p>When <code>main</code> is finished, it returns a number. 0 means "all went well". The startup code sends off any text still waiting to be written, and asks the system to end the process. The system then takes back the memory and closes the files.</p>
 </div></section>
 
 
@@ -167,7 +191,7 @@ number = digit { digit }</pre>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Python turns programs into bytecode.<span><a href="https://docs.python.org/3/library/dis.html">dis: Disassembler for Python bytecode</a>, Python documentation.</span></li></ul>
+<ul><li>Python turns programs into bytecode.<span><a href="https://docs.python.org/3/library/dis.html">dis: Disassembler for Python bytecode</a>, Python documentation.</span></li><li>Windows programs carry the letters MZ.<span><a href="https://wiki.osdev.org/MZ">MZ</a>, OSDev Wiki.</span></li><li>A Linux program begins with 127 and ELF.<span><a href="https://man7.org/linux/man-pages/man5/elf.5.html">elf(5)</a>, Linux manual pages.</span></li><li>V8 drops fast code when its guess was wrong.<span><a href="https://chromium.googlesource.com/v8/v8.git/+/main/docs/runtime/deoptimization.md">Deoptimization in V8</a>, The V8 project.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://docs.python.org/3/library/dis.html">Python, the bytecode disassembler</a>; <a href="https://docs.python.org/3/glossary.html#term-bytecode">Python, glossary: bytecode</a>; <a href="https://v8.dev/docs">V8, the JavaScript engine in Chrome</a>; <a href="https://craftinginterpreters.com/">Crafting Interpreters</a>, a free book that's a good next step.</p></div></div><!--/sources-->
 </div></section>
 

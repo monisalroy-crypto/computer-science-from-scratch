@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding interviews</title>
+<meta name="claude:search" content="Part of a beginner computer science course: what coding interviews ask, and how to work through a question calmly. You repair FizzBuzz, follow two famous tricks step by step, solve twelve classic questions in the page, design a web crawler, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.bk{list-style:none;margin:0;padding:0;display:grid;gap:6px}.bk li{border:1.5px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card)}
+.wd{display:flex;gap:6px;justify-content:center;flex-wrap:nowrap}.wd span{flex:1 1 0;max-width:46px;min-width:0;height:52px;display:grid;place-items:center;border:2px solid var(--line);border-radius:8px;font:700 22px var(--mono,monospace);background:var(--card)}.wd .in{background:var(--hi);color:#15161c;border-color:currentColor}
+#qB{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="optional">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Coding interviews</h1>
+<p>Many companies ask you to solve a small programming problem while someone watches. It feels like cooking in a stranger's kitchen. They don't only taste the dish. They also want to see how you work.</p>
+<p>The same few ideas come back again and again. Here you'll learn them, and practice on the page. If you know Programming basics and Data structures, you can follow everything.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">What they look for</a><a href="#fair">Is it a fair test?</a><a href="#way">A way through</a><a href="#warm">FizzBuzz</a><a href="#plan">How to prepare</a><a href="#book">The guest book</a><a href="#window">The moving window</a><a href="#bench">Twelve classics</a><a href="#which">What do you hear?</a><a href="#big">The bigger board</a><a href="#deeper">What experts add</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="what"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>What the interview tries to find out</h2>
+<p>Every company does it differently, but these are the common parts. A job may have only one or two of them.</p>
+<table class="stack"><thead><tr><th>Part</th><th>What happens</th><th>What it shows</th></tr></thead><tbody>
+<tr><td data-label="Part"><b>Short task</b></td><td data-label="What happens">A few lines of code, online or on a call</td><td data-label="What it shows">Can you turn a rule into working code?</td></tr>
+<tr><td data-label="Part"><b>Coding question</b></td><td data-label="What happens">One problem, solved while you explain</td><td data-label="What it shows">How you think, test and take a hint</td></tr>
+<tr><td data-label="Part"><b>Design question</b></td><td data-label="What happens">You sketch a large system on a board</td><td data-label="What it shows">Can you weigh one choice against another?</td></tr>
+<tr><td data-label="Part"><b>Work sample</b></td><td data-label="What happens">A small piece of realistic work</td><td data-label="What it shows">How you'd do the job itself</td></tr>
+<tr><td data-label="Part"><b>Talk about your past</b></td><td data-label="What happens">"Tell me about a time when..."</td><td data-label="What it shows">How you work with other people</td></tr>
+</tbody></table>
+<h3 id="riddles" style="margin-top:28px">Why the riddles went away</h3>
+<p>In 2004 Google put up a billboard in Silicon Valley without its name on it. It said only: <b>{first 10-digit prime found in consecutive digits of e}.com</b>. The number e is about 2.718, and its digits go on forever. People who found the prime, 7427466391, reached another puzzle, and at the end an invitation to send in a résumé.</p>
+<p>Interviews had riddles too. Then Google looked at its own data. In 2013 its head of people, Laszlo Bock, said that brainteasers are "a complete waste of time" and "don't predict anything". What helps more is a <a class="term" href="#words" data-g="structured">structured interview</a>: every candidate gets the same questions, and answers are judged by the same written rules.</p>
+</div></section>
+
+<section class="band" id="fair"><div class="in">
+<h2>Is it a fair test?</h2>
+<p>Only partly, and it helps to know that before you take a "no" too hard.</p>
+<ul>
+<li><b>Being watched makes it harder.</b> In a small study from 2020, 48 computer science students solved a problem on a whiteboard. Half were watched and had to talk. The other half worked alone in a room. The watched group did only half as well. The researchers say that the group was too small for firm conclusions.</li>
+<li><b>Good people get turned down.</b> In 2015 Max Howell, who wrote Homebrew, a tool that many programmers use, posted that Google had said no after a question about turning a binary tree around. The post started a long argument about these interviews.</li>
+<li><b>No method is close to perfect.</b> A large review from 2022 compared ways to choose people. Structured interviews came out best on average, with a score of 0.42, though the results varied a lot from study to study. Here 0 means that the result says nothing about how well someone will do the job, and 1 would be a perfect prediction. Work samples scored 0.33.</li>
+</ul>
+<div class="note">So a "no" says something about one hour, not about you. You can also ask beforehand what the interview will be like, and whether you may use your own computer. If you have a disability, you can ask for changes that make it fair, such as more time.</div>
+</div></section>
+
+<section class="band pale" id="way"><div class="in">
+<h2>A way through any question</h2>
+<p>Most people start typing too soon. These six steps work for nearly every question. Say them out loud as you go: the interviewer can only judge what they can hear or see.</p>
+<ol>
+<li><b>Repeat</b> the problem in your own words, and ask what isn't clear.</li>
+<li><b>Try a tiny example</b> by hand.</li>
+<li><b>Say the slow, obvious way</b> first. A slow answer that works beats a clever one that doesn't.</li>
+<li><b>Look for wasted work.</b> What does the slow way do twice?</li>
+<li><b>Write the code</b>, in small pieces with clear names.</li>
+<li><b>Test it</b> with your example and with the <a class="term" href="#words" data-g="edge">edge cases</a>. Then say how the work grows.</li>
+</ol>
+<div class="two" style="margin-top:20px">
+<div>
+<p class="stepno" id="ivN"></p>
+<p id="ivQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="ivO"></div>
+<p class="msg" id="ivM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="ivX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>When your mind goes blank</b></p><ul style="margin-bottom:0"><li>Say so: "Let me think for a minute." Silence is fine after that.</li><li>Go back to the tiny example.</li><li>Take the hint. A hint is help, not a black mark.</li><li>Finish the slow version. Something that works is worth a lot.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="warm"><div class="in">
+<h2>The warm-up: FizzBuzz</h2>
+<p>Count from 1 up. Say "Fizz" for a multiple of 3, "Buzz" for a multiple of 5, and "FizzBuzz" for a multiple of both. It comes from a children's game. In 2007 a programmer named Imran Ghory suggested it as a first interview question, and it spread fast.</p>
+<p>It looks too easy. But it hides two classic traps, and this version falls into both. Can you repair it?</p>
+<div id="fzE"></div>
+<div class="row" style="margin-top:12px"><button type="button" id="fzH">Give me a hint</button><button type="button" id="fzS">Show one answer</button></div>
+<div id="fzM" aria-live="polite" style="margin-top:12px"></div>
+</div></section>
+
+<section class="band pale" id="plan"><div class="in">
+<h2>How to prepare without burning out</h2>
+<div class="cards">
+<div class="card"><h3>Few, but well</h3><p>One question that you fully understand teaches more than ten answers learned by heart. Solve it again three days later, without looking.</p></div>
+<div class="card"><h3>Out loud</h3><p>Explain your answer to a friend, or to an empty chair. Talking while you think is a skill of its own, and it needs practice.</p></div>
+<div class="card"><h3>Without help from the computer</h3><p>Practice sometimes in a plain text box, with no suggestions. Some interviews allow an AI helper and some forbid it. Ask, and keep to the rule.</p></div>
+<div class="card"><h3>Your own stories</h3><p>Prepare three true ones: a hard problem, a mistake, and a disagreement. For each: what happened, what you did, and how it ended.</p></div>
+</div>
+<p style="margin-top:16px">Prepare questions for them as well. "What does a normal week look like?" is a good one. <a href="working-in-tech.html">Working in tech</a> shows what the first weeks in a job are like.</p>
+</div></section>
+
+<section class="band" id="book"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>The guest book trick</h2>
+<div class="two">
+<div>
+<p>The most famous question of all: <b>which two prices add up to exactly $50?</b> The list isn't sorted. The slow way tries every pair.</p>
+<p>The better way keeps a guest book. For each price, ask: "Which partner do I need, and has it already been here?"</p>
+<div id="tsS"></div>
+</div>
+<div class="panel"><svg id="tsD" viewBox="0 0 340 70" role="img"></svg><p><b>Guest book</b></p><ul class="bk" id="tsB"></ul></div>
+</div>
+<p style="margin-top:16px">The guest book is a <a class="term" href="#words" data-g="hash">hash table</a>, which is a dictionary in Python. Looking something up takes about the same time however long the list is. So 10,000 prices need at most 10,000 look-ups. Trying every pair could take 49,995,000 checks.</p>
+<div class="note"><b>Look first, then write.</b> If you wrote the price in the book before looking, a single price of $25 would find itself as its own partner.</div>
+<p>If the list is already sorted, you don't even need the book. <a href="problem-patterns.html#ends">Two fingers</a> do it with no extra memory.</p>
+</div></section>
+
+<section class="band pale" id="window"><div class="in">
+<h2>The moving window</h2>
+<div class="two">
+<div>
+<p>What's the longest stretch of letters <b>without a repeat</b>? The slow way checks every stretch from the start. A <a class="term" href="#words" data-g="window">sliding window</a> moves like a caterpillar: the front goes forward, and the back catches up only when it must.</p>
+<div id="wnS"></div>
+</div>
+<div class="panel"><div class="wd" id="wnD" role="img"></div><p id="wnC" style="margin:16px 0 0"></p></div>
+</div>
+<p style="margin-top:16px">The front never goes back, and neither does the back. So each letter enters once and leaves at most once. The work grows in step with the length of the text.</p>
+</div></section>
+
+<section class="band" id="bench"><div class="in">
+<h2>Twelve classic questions to practice</h2>
+<p>Pick a question. Write your answer, and press Run to test it. Try for a while before you take a hint. The later ones are harder.</p>
+<div class="row" id="qB"></div>
+<h3 id="qT" style="margin-top:24px"></h3>
+<p id="qQ"></p>
+<div id="qE"></div>
+<div class="row" style="margin-top:12px"><button type="button" id="qH">Give me a hint</button><button type="button" id="qS">Show one answer</button></div>
+<div id="qM" aria-live="polite" style="margin-top:12px"></div>
+</div></section>
+
+<section class="band pale" id="which"><div class="in">
+<h2>What do you hear in the question?</h2>
+<div class="two">
+<div>
+<p>Interviewers dress up the same ideas in new stories. Listen for the shape underneath.</p>
+<p class="stepno" id="whN"></p>
+<p id="whQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="whO"></div>
+<p class="msg" id="whM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="whX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Words that give it away</b></p><ul style="margin-bottom:0"><li>"Have I seen this before?" Think of a dictionary or a set.</li><li>"The longest stretch that..." Think of a window.</li><li>"Nested" or "most recent first": a stack.</li><li>"The 10 largest": a heap.</li><li>"Sorted" or "the smallest that still works": halving.</li><li>"How many ways": small answers first.</li><li>"Connected" or "fewest steps": a graph search.</li></ul></div>
+</div>
+<p style="margin-top:16px"><a href="problem-patterns.html">Problem-solving patterns</a> shows several of these shapes at work.</p>
+</div></section>
+
+<section class="band" id="big"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>The bigger board: design a web crawler</h2>
+<p>For experienced people, the question may be a whole system. A classic: <b>design a program that reads the web</b>. Such a program is a <a class="term" href="#words" data-g="crawler">web crawler</a>. It loads a page, finds the links, and follows them. One of the first search engines to use one, in 1994, was called WebCrawler. Brian Pinkerton built it as a student.</p>
+<p>Nobody expects a finished design. Start with what it must do and how large it is. Then each problem you meet calls for something you already know. Can you match them?</p>
+<div class="two" style="margin-top:12px">
+<div>
+<p class="stepno" id="crN"></p>
+<p id="crQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="crO"></div>
+<p class="msg" id="crM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="crX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>First, a rough sum</b></p><p>Say we want 1 billion pages every 30 days. That's 1,000,000,000 ÷ 2,592,000 seconds, or about <b>386 pages a second</b>.</p><p>If a page is 100 KB, that's about 39 MB a second, and 100 TB a month to store. One machine can't do that comfortably, so the design needs several.</p><p style="margin-bottom:0">The numbers are guesses, and that's fine. Say them out loud, and say that they're guesses.</p></div>
+</div>
+<p style="margin-top:16px"><a href="search-engines.html#crawl">How search engines work</a> shows a crawler step by step, and <a href="system-design.html">System design</a> goes through the method.</p>
+</div></section>
+
+<section class="band pale" id="deeper"><div class="in">
+<h2>What an experienced interviewer asks next</h2>
+<h3 id="halving">"Is your binary search really right?"</h3>
+<p>Binary search looks simple: check the middle and drop half. In 2006 Joshua Bloch, who wrote Java's own version, described a bug in it. It had gone unnoticed for about nine years. The bug was in this line:</p>
+<pre>mid = (low + high) / 2</pre>
+<p>In Java, an ordinary whole number stops at 2,147,483,647. In a list of more than about a billion items, <code>low + high</code> can go past that and turn negative. The repair is <code>low + (high - low) / 2</code>. Python's whole numbers can grow as needed, so this can't happen in plain Python. But the lesson holds: <b>say what is always true</b> about low and high, and check that each step keeps it true. That's an <a href="problem-patterns.html#right">invariant</a>.</p>
+<h3 id="answer" style="margin-top:28px">"What if there's no list to search?"</h3>
+<p>You can also search for the <b>answer</b>. Parcels must go out in order, in at most 3 trips. What's the smallest van that can do it? If a van for 15 kg works, then every larger one works too. So the possible sizes are "no, no, no, yes, yes, yes", and halving finds the first yes.</p>
+<pre>def trips(parcels, size):
+    count, load = 1, 0
+    for p in parcels:
+        if load + p &gt; size:
+            count += 1
+            load = 0
+        load += p
+    return count
+
+def smallest_van(parcels, limit):
+    low = max(parcels)
+    high = sum(parcels)
+    while low &lt; high:
+        mid = (low + high) // 2
+        if trips(parcels, mid) &lt;= limit:
+            high = mid
+        else:
+            low = mid + 1
+    return low
+
+print(smallest_van([7, 2, 5, 10, 8], 3))
+# 14: the trips are 7+2+5, 10 and 8</pre>
+<h3 id="cost" style="margin-top:28px">"How does it grow, and can you do better?"</h3>
+<table class="stack"><thead><tr><th>Question</th><th>Slow way</th><th>Better way</th><th>What it costs you</th></tr></thead><tbody>
+<tr><td data-label="Question"><b>Two prices</b></td><td data-label="Slow way">Every pair: O(n²)</td><td data-label="Better way">Dictionary: O(n) on average</td><td data-label="What it costs you">Memory for up to n prices</td></tr>
+<tr><td data-label="Question"><b>Best stretch</b></td><td data-label="Slow way">Add up every stretch: O(n³)</td><td data-label="Better way">One pass: O(n)</td><td data-label="What it costs you">Nothing but thought</td></tr>
+<tr><td data-label="Question"><b>Climbing stairs</b></td><td data-label="Slow way">Plain recursion: grows exponentially</td><td data-label="Better way">Small answers first: O(n)</td><td data-label="What it costs you">Two numbers of memory</td></tr>
+<tr><td data-label="Question"><b>The k largest</b></td><td data-label="Slow way">Sort everything: O(n log n)</td><td data-label="Better way">Heap of size k: O(n log k)</td><td data-label="What it costs you">Memory for k items</td></tr>
+</tbody></table>
+<p style="margin-top:16px">For 40 stairs, the plain recursive version makes about 205 million calls. The better one does 39 additions.</p>
+<h3 id="stream" style="margin-top:28px">"What if it doesn't fit in memory?"</h3>
+<p>Say that billions of searches stream past, and you want those that make up more than a tenth of the total. You can't keep a counter for each. The <b>Misra-Gries</b> method, from 1982, needs only 9 counters. A search that has a counter adds 1 to it. A new one takes a free counter. If none is free, all counters go down by 1, and any that reach 0 are free again. Anything above a tenth is sure to be among the 9 at the end. Others may be there too, so count those 9 in a second pass if you can.</p>
+<p>Why does it work? Each time all counters go down, 10 different searches cancel each other out: the 9 counted ones and the new one. That can happen at most a tenth of the time. So a search that comes more often than that can't be canceled completely.</p>
+<h3 id="passing" style="margin-top:28px">"All tests pass. Is it correct?"</h3>
+<p>Not necessarily. The tests on this page check a handful of cases. They can show that your code is wrong, but not that it's always right. For that you need an argument, such as an invariant. <a href="proving.html">Proof and discrete math</a> shows how to build one.</p>
+</div></section>
+
+
+<section class="band" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Google&#x27;s billboard puzzle for programmers, 2004.<span><a href="https://www.npr.org/2004/09/14/3916173/google-entices-job-searchers-with-math-puzzle">Google Entices Job Searchers with Math Puzzle</a>, NPR, 2004.</span></li><li>The prime is 7427466391.<span><a href="https://t5k.org/curios/page.php/7427466391.htm">7427466391</a>, PrimePages.</span></li><li>Google found that brainteasers don&#x27;t predict anything.<span><a href="https://thenextweb.com/news/google-reveals-that-its-seemingly-impossible-interview-brainteasers-are-a-complete-waste-of-time">Google reveals its interview brainteasers are a complete waste of time</a>, The Next Web, 2013.</span></li><li>What a structured interview is.<span><a href="https://rework.withgoogle.com/intl/en/guides/a-guide-to-structured-interviewing-for-better-hiring-practices">A guide to structured interviewing</a>, Google re:Work.</span></li><li>Being watched halved the results of 48 students.<span><a href="https://www.eurekalert.org/news-releases/866454">Tech sector job interviews assess anxiety, not software skills</a>, North Carolina State University, 2020.</span></li><li>Structured interviews scored 0.42 and work samples 0.33.<span><a href="https://www.siop.org/tip-article/is-cognitive-ability-the-best-predictor-of-job-performance">Is cognitive ability the best predictor of job performance?</a>, SIOP.</span></li><li>Max Howell&#x27;s post about Google, and the argument after it.<span><a href="https://news.ycombinator.com/item?id=9695102">Google: 90% of our engineers use the software you wrote</a>, Hacker News, 2015.</span></li><li>Where FizzBuzz as an interview question comes from.<span><a href="https://blog.codinghorror.com/why-cant-programmers-program/">Why Can&#x27;t Programmers... Program?</a>, Jeff Atwood, 2007.</span></li><li>The binary search bug that hid for nine years.<span><a href="https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/">Nearly All Binary Searches and Mergesorts are Broken</a>, Joshua Bloch, Google, 2006.</span></li><li>Best stretch: four ways, from slow to fast.<span><a href="https://cse.hkust.edu.hk/mjg_lib/Classes/COMP3711H_Fall16/lectures/L01b_Max_Contig_Subarray.pdf">The Maximum Contiguous Subarray Problem</a>, HKUST.</span></li><li>Finding frequent items with few counters.<span><a href="https://deeparnab.cs.dartmouth.edu/Courses/F18/Lectures/lec13.pdf">Heavy hitters (lecture 13)</a>, Dartmouth College.</span></li><li>WebCrawler, 1994.<span><a href="https://historyofinformation.com/detail.php?id=1067">WebCrawler, the first full text web search engine</a>, History of Information.</span></li><li>What robots.txt can and can&#x27;t do.<span><a href="https://rfc-editor.org/rfc/rfc9309">RFC 9309: Robots Exclusion Protocol</a>, IETF, 2022.</span></li><li>Brian Pinkerton built WebCrawler as a student.<span><a href="https://www.searchenginejournal.com/webcrawler-search-engine-turns-10-years-old/468/">WebCrawler Search Engine Turns 10 Years Old</a>, Search Engine Journal, 2004.</span></li></ul>
+<div class="srckeep"><p class="src">Your programs run on your device and are tested against the same examples each time. The questions are classics that many people have written about. The wording and the examples here are our own. This page can't promise what any company will ask.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"coding-interviews.html",
+gl:[
+["structured","Structured interview","Everyone gets the same questions, and the answers are judged by the same written rules.","An exam with one marking sheet for all.","\"Tell me about a time when you fixed a hard bug\""],
+["sample","Work sample","A small piece of the real work, done as a test.","A cook makes one dish before being hired.","Fix a small bug in a small program"],
+["edge","Edge case","An unusual input where mistakes like to hide.","Does the recipe work for zero guests?","An empty list, one item, all the same"],
+["brute","Brute force","Trying every possibility. Slow, but easy to get right.","Trying every key on the ring.","Check all pairs of prices"],
+["hash","Hash table","A store where you can find something by its name almost at once.","A cloakroom ticket.","A dictionary or a set in Python"],
+["window","Sliding window","A stretch of a list whose front and back only move forward.","A caterpillar on a branch.","The longest stretch without a repeat"],
+["stack","Stack","A pile where you add and take only at the top.","A pile of plates.","Checking that brackets match"],
+["bigo","Big O","How the work grows when the input grows.","Twice the guests: twice the plates, but four times the handshakes.","O(n), O(n²)"],
+["crawler","Web crawler","A program that loads pages and follows their links.","Reading a book, and then every book it mentions.","How a search engine finds pages"]
+],
+quiz:[
+["What's a good first step when you hear the question?",["Start typing at once","Repeat it in your own words and ask what isn't clear","Name the fastest method you know","Stay silent until you have the answer"],1,"Many wrong answers solve a different problem from the one that was asked."],
+["What did Google find out about brainteasers?",["They pick the best programmers","They work only for managers","They didn't predict who would do well","They're too expensive"],2,"Its head of people said in 2013 that they \"don't predict anything\"."],
+["Why must FizzBuzz check for 15 before 3 and 5?",["15 is larger","Otherwise 15 stops at \"Fizz\" and never reaches \"FizzBuzz\"","Python needs it in that order","It uses less memory"],1,"In a chain of if and elif, the first true test wins."],
+["In the guest book trick, why look before you write?",["So that a price can't be its own partner","Writing is slower","The book would be full","To keep the list sorted"],0,"A single $25 would otherwise match itself."],
+["Why does a simple counter fail for ([)] ?",["It has too many brackets","It can't count to four","The counts match, but the order of closing is wrong","Square brackets aren't allowed"],2,"A stack remembers which bracket must close next."],
+["You need the 10 largest of a billion numbers. What should you keep?",["All of them, sorted","A heap with the 10 largest so far","Only the last 10","The average"],1,"The smallest of the 10 sits on top, ready to be thrown out."],
+["Why is the moving window fast?",["It skips half the letters","Each letter enters once and leaves at most once","It sorts the letters first","It uses several processors"],1,"Neither end ever moves back."],
+["Plain recursion for climbing stairs is slow. Why?",["Adding is slow","Stairs are hard to store","It solves the same small questions again and again","Python can't do recursion"],2,"Store each answer once, and the repeated work is gone."],
+["All the tests pass. What do you know?",["The program is proven correct","It's right for those cases, and may still fail on others","It's the fastest possible","Nothing at all"],1,"Tests can find mistakes. They can't show that there are none."],
+["You're stuck in the middle of an interview. What helps most?",["Hide it","Give up and leave","Say what you're thinking, go back to a tiny example, and take the hint","Rewrite everything from the start"],2,"The interviewer can only help, or give you credit, if you say it."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> Try another.'}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+
+cases("iv",[
+["\"Write a function that finds the most common word in a text.\" What do you say first?",["\"I'll use a dictionary.\"","\"Do The and the count as the same word? And what if two words tie?\"","\"Is this a trick question?\""],1,"You've shown that you notice what's missing. Often there's no fixed answer, and they let you choose."],
+["You see a slow way at once. A faster one might exist. What now?",["Say the slow way, and how slow it is, then look for a better one","Keep quiet until you've found the fast one","Write the slow one and say you're finished"],0,"Now there's something on the board, and you've shown that you know its cost."],
+["Your code is finished. What next?",["\"Done!\"","Make it shorter","Walk through your example line by line, then try an empty text"],2,"Finding your own bug counts in your favor. Letting them find it doesn't."],
+["The interviewer says: \"Are you sure about that line?\"",["Defend it","Look at the line again, and test it with a small example","Delete the whole function"],1,"It's often a friendly hint. Sometimes the line is right, and then your example shows it."]
+],"Moment","These habits help at work too.");
+
+/* run the learner's code, then each test as an expression; post = helper code added after theirs */
+const check=(src,post,tests)=>tests.map(([x,w])=>{const t=PY.run(src+"\n"+post+`\nanswer_ = ${x}\n`,{input:""}),g=t.err?(t.err.type=="Stopped"?"It never finished":t.err.type):t.get("answer_");return[x,w,g,!t.err&&g!==undefined&&PY.same(g,w)]});
+const table=r=>`<table class="stack"><thead><tr><th>Test</th><th>Should be</th><th>Your answer</th></tr></thead><tbody>${r.map(x=>`<tr><td data-label="Test"><code>${esc(x[0])}</code></td><td data-label="Should be"><code>${esc(x[1])}</code></td><td data-label="Your answer"><b class="${x[3]?"ok":"no"}">${esc(x[2])}${x[3]?"":" (wrong)"}</b></td></tr>`).join("")}</tbody></table>`;
+
+const FZ=`def fizzbuzz(last):
+    result = []
+    for n in range(1, last):
+        if n % 3 == 0:
+            result.append("Fizz")
+        elif n % 5 == 0:
+            result.append("Buzz")
+        elif n % 15 == 0:
+            result.append("FizzBuzz")
+        else:
+            result.append(n)
+    return result
+
+print(fizzbuzz(15))
+`,FZA=`def fizzbuzz(last):
+    result = []
+    for n in range(1, last + 1):
+        if n % 15 == 0:
+            result.append("FizzBuzz")
+        elif n % 3 == 0:
+            result.append("Fizz")
+        elif n % 5 == 0:
+            result.append("Buzz")
+        else:
+            result.append(n)
+    return result
+
+print(fizzbuzz(15))
+`,FZT=[["fizzbuzz(5)","[1, 2, 'Fizz', 4, 'Buzz']"],["fizzbuzz(15)[-1]","'FizzBuzz'"],["len(fizzbuzz(100))","100"],["fizzbuzz(0)","[]"]];
+let fzh=0;const FZH=["Count the results. How many numbers does range(1, 15) give?","range stops before its last number. So use last + 1.","Now follow the number 15 through the tests. Which one catches it first?"];
+const fz=PY.mount($("fzE"),{code:FZ,rows:16,run:(s,o)=>{const q=PY.run(s,o);if(q.err){$("fzM").innerHTML="";return q}const r=check(s,"",FZT),n=r.filter(x=>x[3]).length;$("fzM").innerHTML=`<p><b>${n} of ${r.length}</b> tests pass. ${n==r.length?'<span class="ok">Repaired.</span> One trap was the order of the tests. The other was stopping one number too early, which is called an off-by-one error.':"Look at the first one that fails."}</p>`+table(r);return q}});
+$("fzH").addEventListener("click",()=>{$("fzM").innerHTML=`<p><b>Hint ${fzh+1} of ${FZH.length}.</b> ${FZH[fzh]}</p>`;fzh=(fzh+1)%FZH.length});
+$("fzS").addEventListener("click",()=>{fz.load(FZA);fz.run()});
+
+const TP=[18,44,9,31,22,6,37],TX=[];{const b=[];for(const p of TP){const need=50-p,hit=b.includes(need);TX.push({p,need,hit,b:b.slice()});if(hit)break;b.push(p)}}
+stepper("tsS",TX.map((s,k)=>({t:`Price <b>$${s.p}</b>. It needs a partner of 50 − ${s.p} = <b>$${s.need}</b>. `+(s.hit?`<span class="ok">It's in the book!</span> $${s.need} + $${s.p} = $50, after ${k+1} looks.`:`${k?"Not in the book.":"The book is still empty."} Write down $${s.p} and go on.`)})),(_,k)=>{const s=TX[k];$("tsD").innerHTML=TP.map((p,n)=>{const h=n==k||s.hit&&p==s.need;return`<rect x="${6+n*47}" y="12" width="43" height="44" rx="6" fill="${h?"var(--hi)":n<k?"var(--pale)":"var(--card)"}" stroke="currentColor" stroke-width="${h?3:1}"/><text x="${27+n*47}" y="40" font-size="17" text-anchor="middle"${h?' style="fill:#15161c"':""}>${p}</text>`}).join("");$("tsD").setAttribute("aria-label",`Looking at price ${s.p}`);$("tsB").innerHTML=s.b.length?s.b.map(p=>`<li>$${p}${s.hit&&p==s.need?' <b class="ok">the partner</b>':""}</li>`).join(""):"<li>Empty</li>"});
+
+const W="lullaby",WX=[];{let a=0,best="";for(let i=0;i<W.length;i++){const j=W.slice(a,i).indexOf(W[i]),old=a;if(j>=0)a+=j+1;const now=W.slice(a,i+1),up=now.length>best.length;if(up)best=now;WX.push({a,i,old,now,best,up,rep:j>=0})}}
+stepper("wnS",WX.map(s=>({t:`The front takes in <b>${W[s.i]}</b>. `+(s.rep?`There's already one in the window, so the back moves past it. `:`It's new. `)+`Window: <b>${s.now}</b>. `+(s.up?`<span class="ok">Longest so far: ${s.best.length}.</span>`:`The longest is still ${s.best.length}.`)})),(_,k)=>{const s=WX[k];$("wnD").innerHTML=[...W].map((c,n)=>`<span class="${n>=s.a&&n<=s.i?"in":""}">${c}</span>`).join("");$("wnD").setAttribute("aria-label",`The word ${W}. The window holds ${s.now}`);$("wnC").innerHTML=`Longest so far: <b>${s.best}</b>, ${s.best.length} letter${s.best.length==1?"":"s"}`});
+
+const Q=[
+{n:"Two prices",q:"Give the <b>positions</b> of the two prices that add up to the target, smaller position first. Positions start at 0. If there's no such pair, give <code>None</code>.",
+c:`def two_prices(prices, target):
+    # your code here
+    return None
+`,h:["Start with the slow way: a loop inside a loop.","Then keep a dictionary: price as the key, position as the value.","For each price, look up target - price first. Only then store the price."],
+s:`def two_prices(prices, target):
+    seen = {}
+    for i, p in enumerate(prices):
+        if target - p in seen:
+            return [seen[target - p], i]
+        seen[p] = i
+    return None
+`,t:[["two_prices([18, 44, 9, 31, 22, 6], 50)","[1, 5]"],["two_prices([25, 3], 50)","None"],["two_prices([25, 7, 25], 50)","[0, 2]"],["two_prices([], 50)","None"]],
+w:"One pass, O(n) on average. The dictionary is the guest book from above."},
+{n:"Matching brackets",q:"Is every bracket closed by the right kind, in the right order? Give <code>True</code> or <code>False</code>. The text holds only <code>()[]{}</code>.",
+c:`def brackets_ok(text):
+    # your code here
+    return True
+`,h:["Which open bracket must close first? The one that opened last.","So put each open bracket on a stack. A list with append and pop will do.","At a closing bracket, take the top one off and compare. At the end the stack must be empty."],
+s:`def brackets_ok(text):
+    partner = {")": "(", "]": "[", "}": "{"}
+    stack = []
+    for c in text:
+        if c in partner:
+            if not stack or stack.pop() != partner[c]:
+                return False
+        else:
+            stack.append(c)
+    return len(stack) == 0
+`,t:[['brackets_ok("([]{})")',"True"],['brackets_ok("([)]")',"False"],['brackets_ok("((")',"False"],['brackets_ok(")")',"False"],['brackets_ok("")',"True"]],
+w:"O(n). Code editors and compilers do this all day. A stack is how they know what must close next."},
+{n:"Best stretch",q:"These are gains and losses per day. What's the largest total you can get from days <b>in a row</b>? You must take at least one day.",
+c:`def best_stretch(days):
+    # your code here
+    return 0
+`,h:["At each day there are two choices: add it to the stretch so far, or start fresh here.","If the total so far is below zero, it only pulls you down. Start fresh.","What if every day is a loss? Then the answer is the smallest loss. So begin with the first day, not with 0."],
+s:`def best_stretch(days):
+    now = best = days[0]
+    for d in days[1:]:
+        now = max(d, now + d)
+        best = max(best, now)
+    return best
+`,t:[["best_stretch([3, -5, 4, -1, 6, -9, 2])","9"],["best_stretch([-7, -2, -5])","-2"],["best_stretch([5])","5"],["best_stretch([2, -1, 2])","3"]],
+w:"O(n) with two numbers of memory. It's known as Kadane's algorithm. The slow way, adding up every stretch from scratch, is O(n³)."},
+{n:"No repeats",q:"How long is the longest stretch of the text in which <b>no letter comes twice</b>?",
+c:`def longest_unique(text):
+    # your code here
+    return 0
+`,h:["Use the moving window from above: a start, and an end that goes forward.","Remember where you last saw each letter, in a dictionary.","If the letter was last seen inside the window, move the start to just after that place. Never move it back."],
+s:`def longest_unique(text):
+    last = {}
+    start = 0
+    best = 0
+    for i, c in enumerate(text):
+        if c in last and last[c] >= start:
+            start = last[c] + 1
+        last[c] = i
+        best = max(best, i - start + 1)
+    return best
+`,t:[['longest_unique("lullaby")',"4"],['longest_unique("aaaa")',"1"],['longest_unique("")',"0"],['longest_unique("abba")',"2"]],
+w:"O(n). The test with abba catches a common mistake: moving the start backwards."},
+{n:"Merge meetings",q:"Each meeting is <code>[start, end]</code>. Join those that overlap or touch, and give the busy times in order.",
+c:`def busy_times(meetings):
+    # your code here
+    return meetings
+`,h:["Would sorting first make it easier? Sort by start time.","Then a meeting can only overlap the last busy time in your result.","If it starts before that one ends, make the end the later of the two. Otherwise add a new busy time."],
+s:`def busy_times(meetings):
+    result = []
+    for start, end in sorted(meetings):
+        if result and start <= result[-1][1]:
+            result[-1][1] = max(result[-1][1], end)
+        else:
+            result.append([start, end])
+    return result
+`,t:[["busy_times([[13, 15], [9, 11], [10, 12]])","[[9, 12], [13, 15]]"],["busy_times([[9, 17], [10, 11]])","[[9, 17]]"],["busy_times([[9, 10], [10, 11]])","[[9, 11]]"],["busy_times([])","[]"]],
+w:"O(n log n), and nearly all of that is the sorting. The second test catches a common mistake: a short meeting inside a long one."},
+{n:"First bad version",q:"The list is sorted: first only <code>False</code>, then only <code>True</code>. Give the position of the <b>first True</b>, or the length of the list if there's none. Don't look at every item.",
+c:`def first_bad(versions):
+    low = 0
+    high = len(versions)
+    # your code here
+    return low
+`,h:["Look at the middle one. Which half can you forget?","If the middle is True, it might be the first one. So keep it: high = mid.","If it's False, it can't be the answer: low = mid + 1. Stop when low and high meet."],
+s:`def first_bad(versions):
+    low = 0
+    high = len(versions)
+    while low < high:
+        mid = (low + high) // 2
+        if versions[mid]:
+            high = mid
+        else:
+            low = mid + 1
+    return low
+`,t:[["first_bad([False, False, True, True])","2"],["first_bad([True])","0"],["first_bad([False, False])","2"],["first_bad([])","0"],["first_bad([False] * 700 + [True] * 300)","700"]],
+w:"O(log n): about 10 looks for 1,000 versions. What's always true: everything before low is good, and everything from high on is bad."},
+{n:"Climbing stairs",q:"You climb 1 or 2 stairs at a time. In <b>how many ways</b> can you climb n stairs? For 3 stairs there are 3: 1+1+1, 1+2 and 2+1.",
+c:`def ways(n):
+    # your code here
+    return n
+`,h:["Your last step was from 1 stair below, or from 2 below.","So ways(n) = ways(n - 1) + ways(n - 2).","Written like that, it repeats work endlessly. Go up from the bottom, and keep only the last two answers."],
+s:`def ways(n):
+    before, now = 1, 1
+    for i in range(n - 1):
+        before, now = now, before + now
+    return now
+`,t:[["ways(1)","1"],["ways(3)","3"],["ways(5)","8"],["ways(40)","165580141"]],
+w:"O(n). These are the Fibonacci numbers. If your version never finishes for 40, it's solving the same small questions again and again."},
+{n:"Reverse a chain",q:"Each box holds a value and points to the next box. Turn the chain around, and give back the <b>new first box</b>. The last box points to <code>None</code>.",
+c:`class Box:
+    def __init__(self, value, next=None):
+        self.value = value
+        self.next = next
+
+def reverse(first):
+    # your code here
+    return first
+`,h:["You need three names: the box before, this box, and the next one.","If you turn the arrow first, the rest of the chain is lost. So save the next box before that.","At the end, this box is None. The new first box is the one before."],
+s:`class Box:
+    def __init__(self, value, next=None):
+        self.value = value
+        self.next = next
+
+def reverse(first):
+    before = None
+    here = first
+    while here is not None:
+        after = here.next
+        here.next = before
+        before = here
+        here = after
+    return before
+`,p:`def chain(values):
+    first = None
+    for v in reversed(values):
+        first = Box(v, first)
+    return first
+def values(box):
+    out = []
+    while box is not None and len(out) < 50:
+        out.append(box.value)
+        box = box.next
+    return out
+`,t:[["values(reverse(chain([1, 2, 3])))","[3, 2, 1]"],["values(reverse(chain([7])))","[7]"],["values(reverse(chain([])))","[]"]],
+w:"O(n), with no extra list. The tests use two small helpers: chain builds a chain from a list, and values reads it back."},
+{n:"Count the islands",q:"The map is a list of texts: <code>#</code> is land and <code>.</code> is water. Land joins up, down, left and right, but not diagonally. <b>How many islands</b> are there?",
+c:`def islands(grid):
+    # your code here
+    return 0
+`,h:["Go over every square. When you find new land, count one island.","Then mark everything connected to it, so you don't count it again. That's a flood fill.","Keep the squares to visit on a stack, and the visited ones in a set of (row, column) pairs."],
+s:`def islands(grid):
+    seen = set()
+    count = 0
+    for r in range(len(grid)):
+        for c in range(len(grid[0])):
+            if grid[r][c] != "#" or (r, c) in seen:
+                continue
+            count += 1
+            stack = [(r, c)]
+            seen.add((r, c))
+            while stack:
+                y, x = stack.pop()
+                near = [(y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)]
+                for b, a in near:
+                    if b < 0 or a < 0 or b >= len(grid) or a >= len(grid[0]):
+                        continue
+                    if grid[b][a] == "#" and (b, a) not in seen:
+                        seen.add((b, a))
+                        stack.append((b, a))
+    return count
+`,t:[['islands(["##..", "#..#", "...#"])',"2"],['islands(["#.", ".#"])',"2"],['islands(["###", "#.#", "###"])',"1"],['islands(["..."])',"0"],["islands([])","0"]],
+w:"Each square is handled a few times at most, so it's O(rows × columns). The paint bucket in a drawing program does the same thing."},
+{n:"Top k",q:"Numbers come past one at a time. Give the <b>k largest</b>, largest first. Keep no more than k of them at any moment.",
+c:`import heapq
+
+def top(numbers, k):
+    # your code here
+    return []
+`,h:["Of the k you keep, which one goes first when a larger one arrives? The smallest.","A heap keeps the smallest on top: heapq.heappush(heap, n) and heapq.heappop(heap).","Push each number. If the heap has more than k, pop once."],
+s:`import heapq
+
+def top(numbers, k):
+    heap = []
+    for n in numbers:
+        heapq.heappush(heap, n)
+        if len(heap) > k:
+            heapq.heappop(heap)
+    return sorted(heap, reverse=True)
+`,t:[["top([5, 1, 9, 3, 7], 2)","[9, 7]"],["top([4, 4, 1], 2)","[4, 4]"],["top([2], 3)","[2]"],["top([], 3)","[]"]],
+w:"O(n log k). This version holds k + 1 numbers for a moment. The tests can't see how many you keep, so sorting the whole list passes too. An interviewer would notice."},
+{n:"Mirror a tree",q:"Swap left and right <b>everywhere</b> in the tree. A tree is <code>None</code>, or a list <code>[left, value, right]</code>. Give back the mirrored tree.",
+c:`def mirror(tree):
+    # your code here
+    return tree
+`,h:["What's the mirror of an empty tree? That's your stopping case.","For any other tree: mirror the left part, mirror the right part, and swap them.","The function may call itself. Trust it to do the smaller parts."],
+s:`def mirror(tree):
+    if tree is None:
+        return None
+    left, value, right = tree
+    return [mirror(right), value, mirror(left)]
+`,t:[["mirror([[None, 1, None], 2, [None, 3, None]])","[[None, 3, None], 2, [None, 1, None]]"],["mirror(None)","None"],["mirror([[[None, 1, None], 2, None], 3, None])","[None, 3, [None, 2, [None, 1, None]]]"]],
+w:"O(n): each value is visited once. This is probably the question from Max Howell's post, which only called it \"inverting\" a tree. It's short once you trust the function to call itself."},
+{n:"Forgetful shelf",q:"The shelf has room for a few things. <code>get</code> gives the value, or <code>None</code>. <code>put</code> stores one. When there are too many, throw out the one that was <b>used longest ago</b>. Both get and put count as use.",
+c:`class Shelf:
+    def __init__(self, size):
+        self.size = size
+        self.items = {}
+
+    def get(self, key):
+        # your code here
+        return None
+
+    def put(self, key, value):
+        # your code here
+        self.items[key] = value
+`,h:["A Python dictionary remembers the order in which keys were added.","To mark something as just used, take it out and put it back in. Then it's last.","The first key is the one used longest ago: next(iter(self.items))."],
+s:`class Shelf:
+    def __init__(self, size):
+        self.size = size
+        self.items = {}
+
+    def get(self, key):
+        if key not in self.items:
+            return None
+        value = self.items.pop(key)
+        self.items[key] = value
+        return value
+
+    def put(self, key, value):
+        if key in self.items:
+            self.items.pop(key)
+        self.items[key] = value
+        if len(self.items) > self.size:
+            oldest = next(iter(self.items))
+            del self.items[oldest]
+`,p:`def play(size, moves):
+    shelf = Shelf(size)
+    out = []
+    for m in moves:
+        if len(m) == 1:
+            out.append(shelf.get(m[0]))
+        else:
+            shelf.put(m[0], m[1])
+    return out
+`,t:[['play(2, [["a", 1], ["b", 2], ["a"], ["c", 3], ["b"], ["a"]])',"[1, None, 1]"],['play(2, [["a", 1], ["b", 2], ["a", 9], ["c", 3], ["b"], ["a"]])',"[None, 9]"],['play(1, [["a", 1], ["b", 2], ["a"], ["b"]])',"[None, 2]"],['play(2, [["x"]])',"[None]"]],
+w:"This is an LRU cache, for \"least recently used\". Many interviewers want it without the dictionary's memory for order. Then you join two structures: a dictionary to find an item, and a chain linked both ways to move it to the end. In the tests, a move with two parts is a put, and one with a single part is a get."}
+];
+const solved=new Set;let qi=0,qh=0;
+const qrun=(s,o)=>{const q=PY.run(s,o),x=Q[qi];if(q.err){$("qM").innerHTML="";return q}const r=check(s,x.p||"",x.t),n=r.filter(y=>y[3]).length,all=n==r.length;if(all&&s!=x.s)solved.add(qi);if(!q.out)q.out="Your code ran. The test results are below.";$("qM").innerHTML=`<p><b>${n} of ${r.length}</b> tests pass. ${all?`<span class="ok">${s==x.s?"This is one good answer.":"Solved."}</span> ${x.w}`:"Take the first one that fails, and follow it through your code by hand."}</p>`+table(r)+(all?`<p>${solved.size} of ${Q.length} solved since you opened this page.</p>`:"");marks();return q};
+const marks=()=>[...$("qB").children].forEach((b,k)=>{b.classList.toggle("on",k==qi);b.setAttribute("aria-pressed",k==qi);b.textContent=`${k+1}. ${Q[k].n}${solved.has(k)?" (solved)":""}`});
+$("qB").innerHTML=Q.map((x,k)=>`<button type="button" data-k="${k}"></button>`).join("");
+const qe=PY.mount($("qE"),{code:Q[0].c,rows:14,label:"Your answer",resetLabel:"Start this one again",run:qrun});
+const pick=k=>{qi=k;qh=0;const x=Q[k];$("qT").textContent=`${k+1}. ${x.n}`;$("qQ").innerHTML=x.q;qe.set(x.c);$("qM").innerHTML="";marks()};
+$("qB").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(+b.dataset.k)});
+$("qH").addEventListener("click",()=>{const h=Q[qi].h;$("qM").innerHTML=`<p><b>Hint ${qh+1} of ${h.length}.</b> ${esc(h[qh])}</p>`;qh=(qh+1)%h.length});
+$("qS").addEventListener("click",()=>{qe.load(Q[qi].s);qe.run()});
+
+const WH=["Dictionary or set","Moving window","Stack","Heap","Halving","Graph search"];
+cases("wh",[
+["\"Show the 5 best-selling songs out of 80 million.\"",WH,3,"Keep only 5, with the weakest on top."],
+["\"What's the busiest hour in this log?\", where the hour may start at any minute.",WH,1,"One hour that slides along. Add what enters, and take away what leaves."],
+["\"Undo the last change, then the one before.\"",WH,2,"Last in, first out."],
+["\"Has this email address signed up already?\"",WH,0,"Look it up in one step."],
+["\"What's the lowest server speed that still keeps up?\"",WH,4,"Too slow, too slow, fast enough, fast enough: halving finds the first yes."],
+["\"What's the fewest introductions between you and a stranger?\"",WH,5,"People are points and friendships are lines. Fewest steps means breadth-first."]
+],"Question","Now go back to the twelve classics and look for the same shapes.");
+
+const CR=["A set of addresses","A fingerprint of the text","A line for each website, with a pause","A cache","A heap, sorted by importance"];
+cases("cr",[
+["Millions of links are waiting. Which page should be loaded next?",CR,4,"The most important or most outdated page is always on top."],
+["Thousands of pages link to the same page. You want to load it once.",CR,0,"\"Seen this one?\" At this size, many designs use a <a href=\"data-structures-2.html#bloom\">Bloom filter</a>, which needs far less memory and is wrong now and then."],
+["Two different addresses show exactly the same text.",CR,1,"Compare hashes, not whole pages. Pages that are only nearly the same need a special kind of fingerprint."],
+["A small website goes down because you load 200 of its pages a second.",CR,2,"Good crawlers are polite. They also read the site's robots.txt file, which says what crawlers may load. That's a request and not a lock."],
+["For each page you look up the address of the same server again.",CR,3,"Keep the answer for a while. DNS answers say how long they may be kept."]
+],"Problem","That's most of a real design, and each part came from an earlier lesson.");
+SITE.boot(()=>{pick(0)});
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

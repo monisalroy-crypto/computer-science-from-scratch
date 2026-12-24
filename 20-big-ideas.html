@@ -90,6 +90,11 @@ svg.map{width:100%;height:auto;display:block;background:var(--card);border:1px s
 </div>
 <div class="note" style="margin-top:0"><b>Alan Turing (1912–1954)</b> also led code-breaking work at Bletchley Park in the Second World War, helping read German Enigma messages, and later asked whether machines could think. In 1952 he was prosecuted for homosexuality, which was then a crime in Britain, and he died in 1954. The UK government apologized in 2009, and he received a royal pardon in 2013. He appears on the Bank of England 50-pound note.</div>
 </div>
+<h3 id="lowbar" style="margin-top:28px">Computers hiding in a card game</h3>
+<p>Turing complete sounds like a high honor. In fact, the bar is low. You need a place to store things, a way to change them depending on what's there, and a way to go on for as long as needed. Then you can calculate anything that any computer can, though perhaps terribly slowly.</p>
+<p>That's why such computers turn up where nobody planned them. Researchers have shown that the card game <b>Magic: The Gathering</b> has one inside: you can lay out the cards so that playing them carries out any program you like. A student built one from <b>PowerPoint</b> animations.</p>
+<p>It's fun, but it has a price. Whatever can calculate everything also brings the question that can't be answered: will it ever stop? For the card game, it means that no program can always say who'll win, even if both players have no choices left.</p>
+<p>So sometimes people leave out that power on purpose. The small language inside <b>Bitcoin</b> has no loops. Every script has an end, so nobody can keep thousands of computers busy forever with a single payment. Less power can be a feature.</p>
 </div></section>
 
 <section class="band pale" id="halting"><div class="in">
@@ -161,6 +166,16 @@ svg.map{width:100%;height:auto;display:block;background:var(--card);border:1px s
 <p>So there's a second way to look at it: is it <b>rational</b>? That means: does it do what best leads to its goal, with what it knows? A person who takes an umbrella when the chance of rain is 70 percent acts rationally, even if the sun then shines. You judge the decision by what was known, not by the luck afterward.</p>
 <p>People aren't always rational. In a well-known study, 68 percent would make a 20-minute trip to save $5 on a $15 calculator, but only 29 percent if it cost $125, though $5 is $5. A machine that copies human behavior copies that too. One that aims to be rational wouldn't, but it can chase the wrong goal very well.</p>
 <p>And today's systems don't only read text. Many also take in pictures and sound, and answer in the same ways. That's called <b>multimodal</b>. It makes them more useful. Whether there's understanding behind it is still a matter of debate.</p>
+<h3 id="leaks" style="margin-top:28px">Every layer leaks a little</h3>
+<p>Hiding details is what makes computing possible. You drive a car without thinking about the engine, until it rains and the wheels slip. In 2002, the programmer Joel Spolsky put it into a law: all abstractions, if they aren't trivial, <b>leak</b> to some degree.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>The simple picture</th><th>Where the layer below shows through</th></tr></thead><tbody>
+<tr><td data-label="The simple picture">"The network delivers everything"</td><td data-label="Where the layer below shows through">If the cable is cut, nothing arrives</td></tr>
+<tr><td data-label="The simple picture">"A table is rows and columns"</td><td data-label="Where the layer below shows through">In memory, it's one long line</td></tr>
+<tr><td data-label="The simple picture">"A remote file is like any other"</td><td data-label="Where the layer below shows through">Until the connection is slow</td></tr>
+<tr><td data-label="The simple picture">"Numbers are exact"</td><td data-label="Where the layer below shows through">0.1 + 0.2 isn't quite 0.3</td></tr>
+</tbody></table>
+<p>Take the second one. We added up a table of 10,000 by 10,000 numbers in C, once row by row and once column by column. The answer was the same. Row by row took about 0.1 seconds, and column by column about 0.8. Nothing in the program explains that. You have to know that the rows lie one after the other in memory, and that <a href="processors.html#shelf">the processor fetches neighbors together</a>.</p>
+<p>Spolsky's point was this: layers save you time while <b>working</b>, but not while <b>learning</b>. As long as all goes well, the simple picture is enough. When it breaks, you need to know the layer below. That's why this course goes all the way down to the switch.</p>
 </div></section>
 
 <section class="band pale" id="path"><div class="in">
@@ -194,7 +209,7 @@ svg.map{width:100%;height:auto;display:block;background:var(--card);border:1px s
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Turing predicted at most a 70% chance of a correct guess after five minutes.<span><a href="https://plato.stanford.edu/entries/turing-test/">The Turing Test</a>, Stanford Encyclopedia of Philosophy.</span></li><li>More people travel to save $5 on a cheap thing than on an expensive one.<span><a href="https://www.psy.miami.edu/_assets/pdf/rpo-articles/kahneman-and-tversky-1984.pdf">Choices, Values, and Frames</a>, Kahneman and Tversky, 1984.</span></li></ul>
+<ul><li>Turing predicted at most a 70% chance of a correct guess after five minutes.<span><a href="https://plato.stanford.edu/entries/turing-test/">The Turing Test</a>, Stanford Encyclopedia of Philosophy.</span></li><li>A student built a computer from PowerPoint animations.<span><a href="https://digitaltrends.com/?p=2331595">PowerPoint Turing machine</a>, Digital Trends, 2017.</span></li><li>Magic: The Gathering can act as a computer.<span><a href="https://arxiv.org/abs/1904.09828">Magic: The Gathering is Turing Complete</a>, Churchill, Biderman, Herrick.</span></li><li>All abstractions let some detail through.<span><a href="https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/">The Law of Leaky Abstractions</a>, Joel Spolsky, 2002.</span></li><li>Bitcoin&#x27;s script language has no loops on purpose.<span><a href="https://en.bitcoin.it/wiki/Script">Script</a>, Bitcoin Wiki.</span></li><li>More people travel to save $5 on a cheap thing than on an expensive one.<span><a href="https://www.psy.miami.edu/_assets/pdf/rpo-articles/kahneman-and-tversky-1984.pdf">Choices, Values, and Frames</a>, Kahneman and Tversky, 1984.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>

@@ -97,6 +97,18 @@
 <div class="panel"><pre id="opC" style="margin:0;white-space:pre-wrap" tabindex="0"></pre></div>
 </div>
 <p style="margin-top:16px">The rule for all of them: change how, never what. That's harder than it sounds. With decimal numbers, (a + b) + c can differ from a + (b + c) in the last digit, so a careful compiler won't swap them unless you allow it.</p>
+<h3 id="undefined" style="margin-top:28px">The check that disappeared</h3>
+<p>You tell a helper: "Take the milk out of the fridge. Then, if there's no fridge, call me." The helper thinks: if I'm to take milk out of it, there must be a fridge. So the second sentence is pointless. They cross it out.</p>
+<p>C compilers think in just this way. The rules of C list things that a program must never do, such as reading from the address "nowhere" or letting a normal whole number grow too large. If it happens anyway, the rules promise nothing at all. That's called <b>undefined behavior</b>. So the compiler may assume that it <b>never</b> happens, and use that to make the program faster:</p>
+<pre>int first(int *p) {
+    int v = *p;          // read from address p
+    if (p == 0)          // is p "nowhere"?
+        return -1;
+    return v;
+}</pre>
+<p>We gave this to a common compiler, GCC. Without tuning, the check is there. With tuning switched on, it's gone: p was already used, so it can't be "nowhere". The cure is simple. Check first, and read afterward.</p>
+<p>In 2009, exactly this was found in the Linux kernel. The check stood one line too late, the compiler removed it, and an attacker could take over the computer. People who read the code saw a check. The machine never had one.</p>
+<p>So C isn't just a thin cover over the processor. You write for an imaginary machine with rules of its own, and the compiler holds you to them. Python and Java don't leave such cases open. Their rules say what happens each time. Reading from "nowhere" stops with an error. A whole number that grows too large simply gets longer in Python, and in Java it jumps around to the other end. Rust's normal, safe part has fixed rules too.</p>
 </div></section>
 
 <section class="band pale" id="page"><div class="in">
@@ -131,6 +143,18 @@
 <h3 style="margin-top:26px">Try it in Python</h3>
 <p>"Longest unused", in a few lines. Compare the number of faults with the demo.</p>
 <div id="lE"></div>
+<h3 id="twice" style="margin-top:28px">Looking twice isn't enough</h3>
+<p>It isn't only the processor. The compiler, too, may change the order of your lines, as long as a <b>single</b> thread can't notice. A second thread can.</p>
+<p>Here's a famous trap. A program needs one expensive object, and builds it only when it's first needed. Locks cost time, so somebody has a clever idea: look first without the lock, and take the lock only if the object isn't there yet.</p>
+<pre>if object is missing:
+    take the lock
+    if object is still missing:
+        object = build it
+    release the lock
+use object</pre>
+<p>It looks perfect. But "build it" is really two steps: fill in the object, and write down where it is. If another thread sees the second step first, it finds an object, skips the lock, and uses something half finished. It's like a restaurant that switches on the "Open" sign while the kitchen is still being built.</p>
+<p>This is called <b>double-checked locking</b>, and many Java programs once used it. Experts published a warning titled "Double-Checked Locking is Broken". Since Java 5, it works if you mark the variable as <code>volatile</code>. That tells everyone: whoever sees this value must also see everything that was written before it. Other languages call this kind of variable <b>atomic</b>.</p>
+<p>The simplest cure is still the plain one: take the lock each time, until a measurement shows that it's really too slow.</p>
 </div></section>
 
 
@@ -141,7 +165,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>A compiler proved to keep the meaning of programs.<span><a href="https://compcert.org/">CompCert</a>, CompCert project.</span></li><li>C leaves the order of f() + g() to the compiler.<span><a href="https://www.open-std.org/JTC1/SC22/WG14/www/docs/n3203.htm">N3203: Strict order of expression evaluation</a>, C standards committee paper.</span></li><li>Both cores can read 0, unless a fence stops it.<span><a href="https://www.cl.cam.ac.uk/~pes20/weakmemory/x86tso-paper.tphols.pdf">A Better x86 Memory Model: x86-TSO</a>, Owens, Sarkar and Sewell.</span></li><li>Rust works out types inside functions.<span><a href="https://doc.rust-lang.org/nightly/book/ch03-03-how-functions-work.html">How Functions Work</a>, The Rust Programming Language.</span></li><li>Oldest first: 9 faults with 3 places, 10 with 4.<span><a href="https://nob.cs.ucdavis.edu/classes/ecs150-2008-02/handouts/memory/mm-belady.html">Belady&#x27;s Anomaly</a>, University of California, Davis.</span></li></ul>
+<ul><li>A compiler proved to keep the meaning of programs.<span><a href="https://compcert.org/">CompCert</a>, CompCert project.</span></li><li>C leaves the order of f() + g() to the compiler.<span><a href="https://www.open-std.org/JTC1/SC22/WG14/www/docs/n3203.htm">N3203: Strict order of expression evaluation</a>, C standards committee paper.</span></li><li>Both cores can read 0, unless a fence stops it.<span><a href="https://www.cl.cam.ac.uk/~pes20/weakmemory/x86tso-paper.tphols.pdf">A Better x86 Memory Model: x86-TSO</a>, Owens, Sarkar and Sewell.</span></li><li>Rust works out types inside functions.<span><a href="https://doc.rust-lang.org/nightly/book/ch03-03-how-functions-work.html">How Functions Work</a>, The Rust Programming Language.</span></li><li>Oldest first: 9 faults with 3 places, 10 with 4.<span><a href="https://nob.cs.ucdavis.edu/classes/ecs150-2008-02/handouts/memory/mm-belady.html">Belady&#x27;s Anomaly</a>, University of California, Davis.</span></li><li>The compiler removed a check in Linux in 2009.<span><a href="https://isc.sans.edu/diary/6820">A new fascinating Linux kernel vulnerability</a>, SANS Internet Storm Center, 2009.</span></li><li>Double-checked locking needs volatile in Java.<span><a href="https://www.cs.umd.edu/~pugh/java/memoryModel/DoubleCheckedLocking.html">The Double-Checked Locking is Broken Declaration</a>, Pugh and others.</span></li></ul>
 <div class="srckeep"><p class="src">The demos work out every result live on your device. The cooks are a simulation, not a measurement of your processor. More about the proved compiler: <a href="https://compcert.org/">CompCert</a>.</p></div></div><!--/sources-->
 </div></section>
 

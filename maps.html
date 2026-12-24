@@ -126,6 +126,11 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><svg id="neD" viewBox="0 0 340 340" role="img" style="cursor:pointer;touch-action:manipulation"></svg></div>
 </div>
+<h3 id="quad" style="margin-top:28px">Small boxes where it's crowded</h3>
+<p>Boxes of the same size have a problem. In the city, thousands of cafés are in one box. At sea, millions of boxes are empty. A <b>quadtree</b> cuts only where it's needed: if there are too many points in a box, divide it into four. If one of those is still too full, divide it again.</p>
+<p>So you get tiny boxes downtown and one huge one for the ocean. Finkel and Bentley described it in 1974. Map tiles work in a similar way: with each zoom step, one picture becomes four.</p>
+<p>A <b>k-d tree</b>, from 1975, cuts in two each time, and takes turns: first left and right, then top and bottom, then left and right again. It also works with more than two directions, such as height.</p>
+<p>How do you find the nearest café in it? Go down to your own box and take the best one there. Then look back up: could there be something closer on the other side of a cut? If the cut line itself is farther away than your best café so far, you can skip that entire side. With very many directions, for example hundreds of numbers for the meaning of a text, this hardly skips anything any more. Then <a href="kinds-of-database.html#near">approximate search</a> is used.</p>
 </div></section>
 
 <section class="band" id="code"><div class="in">
@@ -155,7 +160,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Satellite clocks gain about 38 millionths of a second a day.<span><a href="https://www.e-education.psu.edu/geog862/node/1714">The Satellite Clock</a>, Penn State University.</span></li></ul>
+<ul><li>Satellite clocks gain about 38 millionths of a second a day.<span><a href="https://www.e-education.psu.edu/geog862/node/1714">The Satellite Clock</a>, Penn State University.</span></li><li>The quadtree, 1974.<span><a href="https://scholars.uky.edu/en/publications/quad-trees-a-data-structure-for-retrieval-on-composite-keys/">Quad trees</a>, Finkel and Bentley.</span></li><li>The k-d tree, 1975.<span><a href="https://tildesites.bowdoin.edu/~ltoma/teaching/cs340/spring05/coursestuff/kdtree-bentley.pdf">Multidimensional Binary Search Trees</a>, Jon Louis Bentley.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: Penn State University on the clocks of GPS satellites. The town, the cafés and the week of positions are invented. The satellite picture is flat and not to scale.</p></div></div><!--/sources-->
 </div></section>
 

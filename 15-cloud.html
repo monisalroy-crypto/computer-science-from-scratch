@@ -100,6 +100,11 @@ svg.world{width:100%;height:auto;display:block}
 <div class="box"><b>Zone C</b><span>Spare if both fail</span></div>
 </div>
 </div>
+<h3 id="fire" style="margin-top:28px">Two copies in one fire</h3>
+<p>In March 2021, a data center of the French company OVHcloud burned down in Strasbourg. Another one next to it was damaged. Many websites were gone, and for some customers, so were their <b>backups</b>. One company's backup had been in the same building as the original. Another had been promised two different buildings, but both copies were in the one that burned. In 2023, a court ordered OVHcloud to pay the two together 250,000 euros. But an appeal court later cut the first company's 100,000 euros to about 1,800. It said that "physically isolated" in the contract didn't promise a different building. So don't guess what a contract means. Ask.</p>
+<p>The math shows what went wrong. Say each copy has a 1 in 100 chance of being lost in a year. If the two have <b>nothing to do with each other</b>, both are lost with a chance of 1 in 100 × 100, so 1 in 10,000. But if they share a building, one fire takes both. Then the second copy hardly helps against fire at all.</p>
+<p>So don't just count copies. Ask what they share: the same building, the same power line, the same city, the same account, the same password, the same faulty update. Whatever they share can take them all at once. It's called a <b>failure domain</b>.</p>
+<p>That's the point of the <a href="looking-after.html#backup">3-2-1 rule</a>: three copies, on two kinds of storage, with one somewhere else. "It's in the cloud" isn't a backup plan. It means that it's on somebody else's computer, so ask where that computer stands.</p>
 </div></section>
 
 <section class="band pale" id="models"><div class="in">
@@ -271,7 +276,7 @@ svg.world{width:100%;height:auto;display:block}
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Terraform builds what you describe in a text file.<span><a href="https://developer.hashicorp.com/terraform/intro">What is Terraform</a>, HashiCorp.</span></li></ul>
+<ul><li>Terraform builds what you describe in a text file.<span><a href="https://developer.hashicorp.com/terraform/intro">What is Terraform</a>, HashiCorp.</span></li><li>An appeal court cut one of the awards to about 1,800 euros.<span><a href="https://www.lemondeinformatique.fr/actualites/lire-incendie-ovh-la-sauvegarde-physiquement-isolee-en-question-96748.html">Incendie OVH: la sauvegarde physiquement isolée en question (in French)</a>, Le Monde Informatique.</span></li><li>Where the lost backups had been, and the first judgments.<span><a href="https://datacenterdynamics.com/en/news/ovhcloud-ordered-to-pay-250k-to-two-customers-who-lost-data-in-strasbourg-data-center-fire">OVHcloud ordered to pay 250k to two customers</a>, Data Center Dynamics, 2023.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>

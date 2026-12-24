@@ -134,6 +134,32 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><p style="margin-top:0"><b>When you're stuck:</b></p><ol style="margin-bottom:0"><li>Say the problem in your own words.</li><li>Solve a tiny example by hand, and watch what your hand does.</li><li>Write the slow, obvious version. It's also your test.</li><li>Ask what it does twice. Stop doing that.</li><li>Would sorting first make it easier?</li></ol></div>
 </div>
 <div class="note" style="margin-top:20px"><b>Time or memory?</b> Many of these tricks buy speed with memory: a table, a set of places already seen. That's usually a good deal. Just know that you're making it.</div>
+<h3 id="sums" style="margin-top:28px">Totals that you can ask for</h3>
+<p>A shop asks: how much did we sell from day 100 to day 200? And from day 50 to day 300? Adding it all up each time is slow. Write down the <b>running total</b> up to each day instead. Then two numbers are enough: the total up to day 200, minus the total up to day 99. These are called <b>prefix sums</b>.</p>
+<p>But what if the sales for day 3 are corrected? Then all later totals are wrong. A <b>Fenwick tree</b> finds the middle way. Each place stores the total of a stretch, and the lengths of the stretches are 1, 2, 4, 8 and so on.</p>
+<pre>sales = [5, 3, 7, 1, 4, 6, 2, 8]
+n = len(sales)
+tree = [0] * (n + 1)
+
+def add(day, amount):
+    while day &lt;= n:
+        tree[day] += amount
+        day = day + (day &amp; -day)
+
+def total(day):
+    result = 0
+    while day &gt; 0:
+        result += tree[day]
+        day = day - (day &amp; -day)
+    return result
+
+for i in range(n):
+    add(i + 1, sales[i])
+print(total(6) - total(2))  # 18
+add(3, 10)   # a correction
+print(total(6) - total(2))  # 28</pre>
+<p><code>day & -day</code> is the lowest 1 in the binary form of the number. For 6, which is 110, that's 2. With a million days, both asking and correcting take about 20 steps at most.</p>
+<p>Peter Fenwick described it in 1994. If you want the largest value of a stretch instead of the total, a <b>segment tree</b> does that in much the same way.</p>
 </div></section>
 
 
@@ -143,7 +169,8 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
-<p>Facts last checked: <b>December 2026</b>.</p>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>How a Fenwick tree adds up and corrects.<span><a href="https://www.cs.auckland.ac.nz/~peter-f/FTPfiles/TechRep88.pdf">Technical Report 88</a>, Peter Fenwick, University of Auckland.</span></li></ul>
 <div class="srckeep"><p class="src">The demos on this page do their real work on your device. Your program is tested against the same examples each time.</p></div></div><!--/sources-->
 </div></section>
 

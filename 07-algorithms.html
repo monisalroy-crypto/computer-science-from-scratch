@@ -382,6 +382,10 @@ END</pre>
 <div class="row" style="margin-top:12px"><button id="hReset">Empty the drawers</button></div>
 </div>
 </div>
+<h3 id="jam" style="margin-top:28px">When somebody jams the drawers on purpose</h3>
+<p>"One step on average" is true for ordinary names. But what if somebody picks the names so that all of them land in the same drawer? Then each new one has to be compared with all that are already there. With 1,000 names, that's 499,500 comparisons. With 2,000, it's 1,999,000. Twice the names, four times the work.</p>
+<p>At the end of 2011, two researchers showed that many websites could be stopped like this. A web form is sent as a list of names and values, and the server puts them into a hash table. A single form with cleverly chosen names could keep a server busy for a long time. PHP, Java, Ruby and Microsoft's .NET were among those affected.</p>
+<p>There are two cures. One is a limit on how many fields a form may have. The other is nicer: the rule for the drawers gets a <b>secret random number</b>, new each time the program starts. Now nobody outside can work out which names collide. Python does this for text. Type <code>python3 -c "print(hash('Bob'))"</code> in a terminal twice, and you'll get two different numbers.</p>
 </div></section>
 
 <section class="band" id="maps"><div class="in">
@@ -498,6 +502,15 @@ factorial(4)   # 4 × 3 × 2 × 1 = 24</pre>
 <li><b>Energy:</b> a busy processor uses more power than an idle one. Twice the steps means roughly twice the time at work, and close to twice the energy for that job. The society lesson has a <a href="21-society.html#planet">calculator for wasteful code</a>.</li>
 </ul>
 <p>So choosing a good algorithm is also a question of fairness and of the environment. But don't polish everything. A script that runs once a month may be slow. Look for the code that runs a million times.</p>
+<h3 id="memory" style="margin-top:28px">When fewer steps take longer</h3>
+<p>Big O counts steps, and treats every step as equal. For a real computer, they aren't. Fetching something from the shelf next to you takes a moment. Fetching it from the cellar takes a hundred times as long. The shelf is the <a href="processors.html#shelf">cache</a>, and the cellar is main memory.</p>
+<p>An example: you keep a sorted row of numbers, and each new one goes in at its right place.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Way</th><th>On paper</th><th>In the machine</th></tr></thead><tbody>
+<tr><td data-label="Way">Linked list</td><td data-label="On paper">Adding is one small step: change two arrows</td><td data-label="In the machine">To find the place, it follows arrow after arrow, and each may lead to the cellar</td></tr>
+<tr><td data-label="Way">Ordinary list, side by side</td><td data-label="On paper">Everything after the place has to move up</td><td data-label="In the machine">Neighbors come from the cellar together, so finding and moving go very fast</td></tr>
+</tbody></table>
+<p>On paper, the linked list looks like the clear winner. Bjarne Stroustrup, who created the language C++, showed by measuring that the ordinary list wins, and by a lot. Only when the single items are very large does it turn around.</p>
+<p>So was Big O wrong? No. In both ways, the work roughly quadruples when the row doubles. Big O tells you that, and it's right. It just doesn't say which of two methods with the same pattern is quicker. For that, there's only one way: <b>measure</b>.</p>
 </div></section>
 
 <section class="band pale" id="quiz-sec"><div class="in">
@@ -508,7 +521,7 @@ factorial(4)   # 4 × 3 × 2 × 1 = 24</pre>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Even a binary search proved correct later failed on huge lists.<span><a href="https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/">Nearly All Binary Searches and Mergesorts are Broken</a>, Joshua Bloch, Google Research.</span></li><li>Python promises stable sorting.<span><a href="https://docs.python.org/3/howto/sorting.html">Sorting Techniques</a>, Python documentation.</span></li></ul>
+<ul><li>Even a binary search proved correct later failed on huge lists.<span><a href="https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/">Nearly All Binary Searches and Mergesorts are Broken</a>, Joshua Bloch, Google Research.</span></li><li>Python promises stable sorting.<span><a href="https://docs.python.org/3/howto/sorting.html">Sorting Techniques</a>, Python documentation.</span></li><li>An ordinary list beats a linked list for sorted inserts of small items.<span><a href="https://isocpp.org/blog/2014/06/stroustrup-lists">Are lists evil?</a>, Bjarne Stroustrup, isocpp.org.</span></li><li>Crafted form names could tie up web servers, December 2011.<span><a href="https://www.kb.cert.org/vuls/id/903934">Vulnerability note 903934</a>, CERT Coordination Center.</span></li><li>Python mixes a secret into its text hashes.<span><a href="https://lwn.net/Articles/574761/">Python hash with SipHash</a>, LWN.net.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>

@@ -76,6 +76,19 @@
 </div>
 <div class="panel"><svg id="trS" viewBox="0 0 340 300" role="img"></svg></div>
 </div>
+<h3 id="endings" style="margin-top:28px">Find any piece of a text</h3>
+<p>A trie finds the <b>beginnings</b> of words. But what if you look for a piece in the middle, for example in a DNA text with three billion letters?</p>
+<p>Here's the trick: every piece in the middle is the beginning of some <b>ending</b>. Take "banana". Its endings, in alphabetical order, are:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Place in the order</th><th>Ending</th><th>Starts at letter</th></tr></thead><tbody>
+<tr><td data-label="Place in the order">1</td><td data-label="Ending">a</td><td data-label="Starts at letter">6</td></tr>
+<tr><td data-label="Place in the order">2</td><td data-label="Ending">ana</td><td data-label="Starts at letter">4</td></tr>
+<tr><td data-label="Place in the order">3</td><td data-label="Ending">anana</td><td data-label="Starts at letter">2</td></tr>
+<tr><td data-label="Place in the order">4</td><td data-label="Ending">banana</td><td data-label="Starts at letter">1</td></tr>
+<tr><td data-label="Place in the order">5</td><td data-label="Ending">na</td><td data-label="Starts at letter">5</td></tr>
+<tr><td data-label="Place in the order">6</td><td data-label="Ending">nana</td><td data-label="Starts at letter">3</td></tr>
+</tbody></table>
+<p>Where is "an"? All the endings that begin with it are next to each other: numbers 2 and 3. So "an" is at letters 4 and 2. And because the list is sorted, you can find them by halving, as in a phone book.</p>
+<p>You don't store the endings themselves, only the numbers on the right. That's a <b>suffix array</b>, from 1990. Its older relative, the <b>suffix tree</b> from 1973, puts all endings into a kind of trie. It answers faster, but needs far more memory. Programs that compare DNA use compressed relatives of these.</p>
 </div></section>
 
 <section class="band" id="bal"><div class="in">
@@ -91,6 +104,21 @@
 <div class="panel"><svg id="blD" viewBox="0 0 340 260" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">Databases use a cousin called a <b>B-tree</b>. Each point holds hundreds of keys instead of one, so even a table with millions of rows is only a few steps deep. That matters because each step may mean reading from the disk.</p>
+<h3 id="family" style="margin-top:28px">Three ways to stay in shape</h3>
+<p>"Not too deep" can be meant more or less strictly. Three well-known trees do it differently:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Tree</th><th>Its rule</th><th>Good for</th></tr></thead><tbody>
+<tr><td data-label="Tree">AVL tree (1962)</td><td data-label="Its rule">At every point, left and right may differ in height by 1 at most</td><td data-label="Good for">Searching a lot, changing little</td></tr>
+<tr><td data-label="Tree">Red-black tree (1978)</td><td data-label="Its rule">Every point is red or black. No red one has a red child, and every way down passes the same number of black ones.</td><td data-label="Good for">Searching and changing in turn</td></tr>
+<tr><td data-label="Tree">Splay tree (1985)</td><td data-label="Its rule">No rule about height. Whatever you look up is rotated to the top.</td><td data-label="Good for">Asking for the same few things again and again</td></tr>
+</tbody></table>
+<p>Why do the colors work? The shortest possible way down is all black. The longest one takes turns: black, red, black, red. So no way down can be more than about twice as long as another.</p>
+<p>With a million entries, a perfect tree is 20 levels deep. An AVL tree has 28 at most, and a red-black tree 37 at most. A plain tree could have a million. The Linux kernel uses red-black trees in many places, for example to keep track of timers.</p>
+<p>A splay tree may take long for a single step. Only over many steps is it reliably quick. This is the same kind of promise as with <a href="analyzing-algorithms.html#amo">lists that grow</a>.</p>
+<h3 id="lanes" style="margin-top:28px">Express lanes, chosen by coin toss</h3>
+<p>A subway has local trains that stop everywhere, and express trains that skip most stops. You take the express as far as you can, then change to the local. A <b>skip list</b> does this with a sorted list.</p>
+<p>At the bottom is the full list. Above it is a list with about half of the entries, above that one with a quarter, and so on. You start at the top, go right until the next stop would be too far, and go down one level.</p>
+<p>Who gets into the express lane? For each new entry, <b>toss a coin</b>. Heads: it goes up one level, and you toss again. Tails: stop. No rotating, no colors. William Pugh published the idea in 1990.</p>
+<p>Can you be unlucky? Yes, but with many entries it's extremely unlikely that a search takes much longer than usual. And nobody can choose the data so that it goes wrong, as long as they can't see the coins. The database Redis uses a skip list for its sorted sets, for example for high-score tables.</p>
 </div></section>
 
 <section class="band pale" id="bloom"><div class="in">
@@ -120,6 +148,23 @@
 <tr><td>Bloom filter</td><td>A quick "definitely not" in little memory</td><td>A fixed number of bits</td><td>Being certain about "yes"</td></tr>
 </tbody></table>
 <div class="note" style="margin-top:20px"><b>In Python:</b> <code>set</code>, <code>collections.Counter</code> and <code>heapq</code> come built in. For the others, look for a well-tested library before you write your own.</div>
+<h3 id="cuckoo" style="margin-top:28px">Two homes for every key</h3>
+<p>In a hash table, several things can land in the same drawer, and then you have to search. <b>Cuckoo hashing</b> promises that you never have to look in more than <b>two</b> drawers. Two researchers, Rasmus Pagh and Flemming Friche Rodler, published it in 2001.</p>
+<p>Every key has two possible drawers, worked out with two different rules, and each drawer holds only one. If both are taken, the new key pushes one out, like a young cuckoo in a nest. The one that's thrown out goes to its other drawer. If that's taken too, it pushes out the next one, and so on.</p>
+<p>Sometimes they push each other around in a circle. Then you choose two new rules and sort everything in again. That's rare as long as less than half of the drawers are taken.</p>
+<p>So looking up is always quick, and adding is quick nearly always. That's the trade: you pay when you put things in, so that you never have to wait when you look for them.</p>
+<h3 id="app" style="margin-top:28px">One music app, many structures</h3>
+<p>Real programs use many of these side by side. This is how a music app <b>could</b> be built:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>What it has to do</th><th>A good fit</th></tr></thead><tbody>
+<tr><td data-label="What it has to do">Find a song by its number</td><td data-label="A good fit">Hash table</td></tr>
+<tr><td data-label="What it has to do">Suggest titles while you type</td><td data-label="A good fit">Trie</td></tr>
+<tr><td data-label="What it has to do">Keep the next seconds of sound ready</td><td data-label="A good fit">Ring buffer</td></tr>
+<tr><td data-label="What it has to do">Show the most played songs in order</td><td data-label="A good fit">Balanced tree or skip list</td></tr>
+<tr><td data-label="What it has to do">Decide which download goes first</td><td data-label="A good fit">Heap</td></tr>
+<tr><td data-label="What it has to do">Find concerts near you</td><td data-label="A good fit"><a href="maps.html#near">Quadtree</a></td></tr>
+<tr><td data-label="What it has to do">Undo changes to a playlist</td><td data-label="A good fit"><a href="ways-to-program.html#cases">Versions that share their parts</a></td></tr>
+</tbody></table>
+<p>Start simple, though. For a hundred songs, an ordinary list is fine, and often even the fastest. Only when you've measured that something is slow is it time for something cleverer.</p>
 </div></section>
 
 
@@ -130,7 +175,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>In a heap, the smallest item is always at the top.<span><a href="https://docs.python.org/3/library/heapq.html">heapq: Heap queue algorithm</a>, Python documentation.</span></li><li>A Bloom filter can say &#x27;maybe&#x27; or &#x27;definitely not&#x27;.<span><a href="https://github.com/facebook/rocksdb/wiki/RocksDB-Bloom-Filter">RocksDB Bloom Filter</a>, RocksDB.</span></li><li>Databases use B-trees for their indexes.<span><a href="https://www.postgresql.org/docs/current/btree.html">B-Tree Indexes</a>, PostgreSQL documentation.</span></li></ul>
+<ul><li>In a heap, the smallest item is always at the top.<span><a href="https://docs.python.org/3/library/heapq.html">heapq: Heap queue algorithm</a>, Python documentation.</span></li><li>A Bloom filter can say &#x27;maybe&#x27; or &#x27;definitely not&#x27;.<span><a href="https://github.com/facebook/rocksdb/wiki/RocksDB-Bloom-Filter">RocksDB Bloom Filter</a>, RocksDB.</span></li><li>Databases use B-trees for their indexes.<span><a href="https://www.postgresql.org/docs/current/btree.html">B-Tree Indexes</a>, PostgreSQL documentation.</span></li><li>AVL trees 1962, red-black trees 1978, splay trees 1985.<span><a href="https://users.cs.northwestern.edu/~jesse/course/cs214-fa19/lec/19-balance.pdf">Balance (lecture)</a>, Northwestern University.</span></li><li>Rules and height of AVL and red-black trees.<span><a href="https://cs.cornell.edu/courses/cs2112/2020fa/lectures/avl">Balanced binary trees</a>, Cornell University.</span></li><li>Linux uses red-black trees, for timers for example.<span><a href="https://www.kernel.org/doc/html/latest/core-api/rbtree.html">Red-black Trees in Linux</a>, Linux kernel documentation.</span></li><li>Skip lists choose their levels at random.<span><a href="https://homepage.cs.uiowa.edu/%7Eghosh/skip.pdf">Skip Lists</a>, William Pugh.</span></li><li>Redis sorted sets use a skip list and a hash table.<span><a href="https://redis.io/docs/latest/develop/data-types/sorted-sets/">Redis sorted sets</a>, Redis documentation.</span></li><li>Suffix trees 1973, suffix arrays 1990.<span><a href="https://cacm.acm.org/research/40-years-of-suffix-trees">40 Years of Suffix Trees</a>, Communications of the ACM.</span></li><li>Every look-up takes a fixed number of steps at worst.<span><a href="https://brics.dk/RS/01/32">Cuckoo Hashing</a>, Pagh and Rodler, 2001.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://docs.python.org/3/library/heapq.html">Python, heapq</a>; <a href="https://docs.python.org/3/library/collections.html#collections.Counter">Python, Counter</a>; <a href="https://www.postgresql.org/docs/current/btree.html">PostgreSQL, B-tree indexes</a>; <a href="https://github.com/facebook/rocksdb/wiki/RocksDB-Bloom-Filter">RocksDB, Bloom filter</a>. Burton Bloom described the filter in 1970.</p></div></div><!--/sources-->
 </div></section>
 

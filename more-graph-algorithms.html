@@ -91,6 +91,40 @@
 <p style="margin-top:16px">Such a group is a <a class="term" href="#words" data-g="scc">strongly connected component</a>. The simple way is what the demo does: find everything you can reach, find everything that can reach you, and keep what's in both. Doing that for each square takes long on a big map. Two clever methods, by Tarjan and by Kosaraju, find all the groups in one or two walks through the graph.</p>
 <h3 style="margin-top:26px">Shrink each group to one dot</h3>
 <p>Then no circles are left, because any circle would have been one group. So you can put the groups in a topological order. That's how the two ideas on this page fit together. Tools use this to find programs whose parts depend on each other in a circle.</p>
+<h3 id="uf" style="margin-top:28px">Who belongs together?</h3>
+<p>People join a network one friendship at a time. Again and again, you're asked: are Ana and Eli connected, perhaps through others? Exploring the whole graph each time would take long.</p>
+<p>A <b>union-find</b> gives every group a leader. Each person points to somebody, and if you follow the arrows, you reach the leader. Same leader, same group. To join two groups, let one leader point to the other.</p>
+<pre>people = ["Ana","Ben","Cy","Dee","Eli"]
+points_to = {p: p for p in people}
+size = {p: 1 for p in people}
+
+def leader(p):
+    while points_to[p] != p:
+        up = points_to[p]
+        # leave a shortcut behind
+        points_to[p] = points_to[up]
+        p = points_to[p]
+    return p
+
+def join(p, q):
+    p, q = leader(p), leader(q)
+    if p == q:
+        return
+    if size[p] &lt; size[q]:
+        p, q = q, p
+    points_to[q] = p   # smaller moves
+    size[p] += size[q]
+
+join("Ana", "Ben")
+join("Dee", "Eli")
+def same(p, q):
+    return leader(p) == leader(q)
+
+print(same("Ana", "Eli"))   # False
+join("Ben", "Dee")
+print(same("Ana", "Eli"))   # True</pre>
+<p>Two small ideas make it quick: the smaller group always joins the larger one, and every search leaves shortcuts behind. In 1975, Robert Tarjan showed that a step then costs almost the same however many people there are. It isn't quite constant, but in practice nobody will ever notice.</p>
+<p>The idea is from 1964, for a compiler that had to know which names share the same memory. The <a href="graph-theory.html#cheap">cheapest network</a> can use it too: take the cheapest cable next, unless both ends already have the same leader. One thing it can't do is split a group again.</p>
 </div></section>
 
 <section class="band pale" id="cost"><div class="in">
@@ -117,7 +151,7 @@
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Bellman-Ford: at most V − 1 roads, and negative cycles.<span><a href="https://live.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/2430d7903a5529451d80c17f89a41fe8_MIT6_006S20_lec12.pdf">Introduction to Algorithms, lecture 12</a>, MIT OpenCourseWare, 2020.</span></li></ul>
+<ul><li>Bellman-Ford: at most V − 1 roads, and negative cycles.<span><a href="https://live.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/2430d7903a5529451d80c17f89a41fe8_MIT6_006S20_lec12.pdf">Introduction to Algorithms, lecture 12</a>, MIT OpenCourseWare, 2020.</span></li><li>History and cost of union-find.<span><a href="https://www.cs.princeton.edu/~wayne/kleinberg-tardos/pdf/UnionFind.pdf">Union-Find</a>, Kevin Wayne, Princeton University.</span></li></ul>
 <div class="srckeep"><p class="src">The car, the town and the pizza are invented examples. The demos work out every result live on your device.</p></div></div><!--/sources-->
 </div></section>
 

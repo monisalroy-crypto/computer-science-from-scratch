@@ -144,6 +144,10 @@
 <tr><td data-label="Way">Split and join: cut in halves, and those in halves again</td><td data-label="Good for">Sorting, and other work on large lists</td></tr>
 <tr><td data-label="Way">One thread that switches while it waits (async)</td><td data-label="Good for">Thousands of jobs that mostly wait for the network</td></tr>
 </tbody></table>
+<h3 id="bigger" style="margin-top:28px">More cooks, bigger party</h3>
+<p>Amdahl's law sounds sad: if a tenth of the work can't be shared, a thousand cores never make it more than ten times as fast. But it assumes that the job stays the same size.</p>
+<p>Often it doesn't. With more ovens, you don't bake the same cake faster. You bake for a bigger party. A weather service with more computers doesn't want yesterday's forecast sooner. It wants a finer map in the same time. John Gustafson pointed this out in 1988, and it's called <b>Gustafson's law</b>.</p>
+<p>Take 10 cores, and a tenth of the time spent on work that can't be shared. In that time, one tenth is done once and nine tenths are done ten times over. That's 0.1 + 0.9 × 10 = 9.1 times as much work. Both laws are right. They answer different questions: "how much sooner?" and "how much more?"</p>
 </div></section>
 
 <section class="band" id="meet"><div class="in">
@@ -176,6 +180,9 @@
 <li><b>Channel:</b> a conveyor belt between two threads. One puts things on, the other takes them off. If the belt is empty, the taker waits. Go is built around this idea.</li>
 <li><b>Guard:</b> a condition at the door. "Take a cake only <b>when</b> there's a cake." Until then, the thread sleeps, and is woken when something changes. When it wakes, it has to look again, because another thread may have been faster.</li>
 </ul>
+<h3 id="steal" style="margin-top:28px">Helping out at the other end</h3>
+<p>Each core has its own list of small jobs. One is finished early, another still has a pile. What now? The free one takes a job from the other's list. That's called <b>work stealing</b>.</p>
+<p>The clever part is which end it takes from. The owner puts jobs on one end and takes them from the same end. The helper takes from the <b>other</b> end. So they hardly ever reach for the same job, and rarely have to wait for each other. The jobs at the far end are also the oldest, and often the largest, so one trip is worth it. A list that's open at both ends is called a <b>deque</b>. Java and many other languages share out work this way.</p>
 </div></section>
 
 <section class="band" id="detect"><div class="in">
@@ -252,7 +259,7 @@ flag = True           read(letter)     # may be empty in some languages!</pre>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Python can now be built without its global lock.<span><a href="https://docs.python.org/3/howto/free-threading-python.html">Python support for free threading</a>, Python documentation. This can change. Next check due: October 2027.</span></li><li>Deadlock: each side holds what the other needs.<span><a href="https://www.postgresql.org/docs/current/explicit-locking.html">Explicit Locking</a>, PostgreSQL documentation.</span></li><li>Go&#x27;s race detector slows programs 2 to 20 times and sees only code that runs.<span><a href="https://go.dev/doc/articles/race_detector">Data Race Detector</a>, Go documentation.</span></li><li>Which steps come before which: locks, starting and waiting for threads.<span><a href="https://docs.oracle.com/javase/specs/jls/se24/html/jls-17.html">Java Language Specification, chapter 17</a>, Oracle.</span></li></ul>
+<ul><li>Python can now be built without its global lock.<span><a href="https://docs.python.org/3/howto/free-threading-python.html">Python support for free threading</a>, Python documentation. This can change. Next check due: October 2027.</span></li><li>Deadlock: each side holds what the other needs.<span><a href="https://www.postgresql.org/docs/current/explicit-locking.html">Explicit Locking</a>, PostgreSQL documentation.</span></li><li>Go&#x27;s race detector slows programs 2 to 20 times and sees only code that runs.<span><a href="https://go.dev/doc/articles/race_detector">Data Race Detector</a>, Go documentation.</span></li><li>Which steps come before which: locks, starting and waiting for threads.<span><a href="https://docs.oracle.com/javase/specs/jls/se24/html/jls-17.html">Java Language Specification, chapter 17</a>, Oracle.</span></li><li>More cores for a bigger job, 1988.<span><a href="https://en.wikipedia.org/wiki/Gustafson%27s_law">Gustafson&#x27;s law</a>, Wikipedia.</span></li><li>Helpers take jobs from the other end of the list.<span><a href="https://www.dre.vanderbilt.edu/~schmidt/cs254/2021-PDFs/10.4.2-ForkJoinPool-work-stealing.pdf">ForkJoinPool work stealing</a>, Douglas Schmidt, Vanderbilt University.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://docs.python.org/3/library/threading.html">Python, threading</a>; <a href="https://docs.python.org/3/howto/free-threading-python.html">Python, free threading</a>; <a href="https://docs.python.org/3/library/asyncio.html">Python, asyncio</a>; <a href="https://www.postgresql.org/docs/current/explicit-locking.html">PostgreSQL, locks and deadlocks</a>.</p></div></div><!--/sources-->
 </div></section>
 

@@ -140,6 +140,16 @@ Check this one: call me</pre><p class="muted" style="margin:10px 0 0"><code>\D</
 <div class="panel"><p class="msg" id="btM" aria-live="polite" style="margin:0"></p></div>
 </div>
 <p style="margin-top:14px">In July 2019, one pattern like this used up the processors at Cloudflare, a company that sits in front of many websites, and large parts of the web showed errors for about half an hour. So avoid a repeat inside a repeat, limit how long the text can be, or use a tool that doesn't backtrack.</p>
+<h3 id="count" style="margin-top:28px">Patterns that learned to count</h3>
+<p>In theory, a regular expression is a <a href="machines-and-languages.html">machine with a few states</a>. It reads each letter once and never goes back. It's fast, but it can't count or remember.</p>
+<p>The tools that people really use got extra abilities. One is the <b>backreference</b>: <code>\1</code> means "the same text again that the first group found". So <code>\b(\w+) \1\b</code> finds a doubled word, such as "the the". The <code>\b</code> marks the edge of a word. Without it, "this is" would fit too, because of the two "is". No machine with a fixed number of states can do that for words of any length.</p>
+<p>There's a famous trick with it. Write a number as a row of ones, so 7 is 1111111. The pattern <code>^(11+?)\1+$</code> fits if the row can be cut into equal groups of two or more. If it doesn't fit, and the row has at least two ones, the number is <b>prime</b>. A pattern for text does arithmetic!</p>
+<p>The price is going back and trying again. In July 2016, Stack Overflow, a website for programmers, was down for 34 minutes. One post held about 20,000 spaces in a row, and a pattern that looked harmless checked them about 200 million times.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Kind of tool</th><th>Can do</th><th>Time</th></tr></thead><tbody>
+<tr><td data-label="Kind of tool">Goes back and tries again: Python, Java, JavaScript</td><td data-label="Can do">Backreferences and more</td><td data-label="Time">Usually quick, sometimes terribly slow</td></tr>
+<tr><td data-label="Kind of tool">Goes through once: RE2, and the standard one in Go</td><td data-label="Can do">No backreferences</td><td data-label="Time">Always grows only with the length of the text</td></tr>
+</tbody></table>
+<p>If strangers may send you text, or even patterns, the second kind is the safer choice.</p>
 </div></section>
 
 
@@ -150,7 +160,7 @@ Check this one: call me</pre><p class="muted" style="margin:10px 0 0"><code>\D</
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>One pattern took Cloudflare down for about half an hour in 2019.<span><a href="https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/">Details of the Cloudflare outage on July 2, 2019</a>, Cloudflare.</span></li><li>+ and * are greedy: they take as much as they can.<span><a href="https://docs.python.org/3/howto/regex.html">Regular expression guide</a>, Python documentation.</span></li></ul>
+<ul><li>One pattern took Cloudflare down for about half an hour in 2019.<span><a href="https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/">Details of the Cloudflare outage on July 2, 2019</a>, Cloudflare.</span></li><li>+ and * are greedy: they take as much as they can.<span><a href="https://docs.python.org/3/howto/regex.html">Regular expression guide</a>, Python documentation.</span></li><li>One post took Stack Overflow down for 34 minutes.<span><a href="https://adtmag.com/Blogs/Dev-Watch/2016/07/stack-overflow-crash.aspx">Malformed Stack Overflow Post Chokes Regex, Crashes Site</a>, ADTmag, 2016.</span></li><li>RE2 promises linear time and leaves out backreferences.<span><a href="https://code.googlesource.com/re2">RE2 README</a>, Google.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://docs.python.org/3/howto/regex.html">Python, regular expression how-to</a>; <a href="https://developer.mozilla.org/docs/Web/JavaScript/Guide/Regular_expressions">MDN, regular expressions</a>; <a href="https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/">Cloudflare, details of the July 2019 outage</a>; the phone numbers use 555-01xx, a range kept for fiction.</p></div></div><!--/sources-->
 </div></section>
 
