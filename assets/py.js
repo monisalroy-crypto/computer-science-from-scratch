@@ -610,5 +610,7 @@ const alike=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const WHAT={s:"text",n:"a number",T:"True or False",F:"True or False","[":"a list","(":"a tuple","{":"a dictionary","<":"a set"};
 /* why a result that looks right isn't: the first value of another kind */
 const kinds=(a,b)=>{for(let i=0;i<b.length;i++)for(let j=0;j<b[i].length;j++){const x=a?.[i]?.[j],y=b[i][j];if(x!==y){const p=WHAT[x?.[0]],q=WHAT[y[0]];return p&&q&&p!=q?`It looks the same, but it's ${p} and not ${q}.`:"It looks the same, but a value inside it is of another kind, for example text and not a number."}}return ""};
-window.PY={same,alike,kinds,run,tokens,parse,mount,KW};
+/* new values for the exercise checks, so that a ready-made list of answers doesn't pass */
+const rnd=(()=>{const int=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[int(0,a.length-1)],many=(n,f)=>Array.from({length:n},(_,i)=>f(i)),mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=int(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};return{int,pick,many,mix}})();
+window.PY={same,alike,kinds,rnd,run,tokens,parse,mount,KW};
 }

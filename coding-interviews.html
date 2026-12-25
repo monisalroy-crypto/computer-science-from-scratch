@@ -137,7 +137,7 @@
 
 <section class="band" id="bench"><div class="in">
 <h2>Twelve classic questions to practice</h2>
-<p>Pick a question. Write your answer, and press Run to test it. Try for a while before you take a hint. The later ones are harder.</p>
+<p>Pick a question. Write your answer, and press Run to test it. If the listed tests pass, a few more follow with new random values. Try for a while before you take a hint. The later ones are harder.</p>
 <div class="row" id="qB"></div>
 <h3 id="qT" style="margin-top:24px"></h3>
 <p id="qQ"></p>
@@ -222,7 +222,7 @@ print(smallest_van([7, 2, 5, 10, 8], 3))
 <p>Say that billions of searches stream past, and you want those that make up more than a tenth of the total. You can't keep a counter for each. The <b>Misra-Gries</b> method, from 1982, needs only 9 counters. A search that has a counter adds 1 to it. A new one takes a free counter. If none is free, all counters go down by 1, and any that reach 0 are free again. Anything above a tenth is sure to be among the 9 at the end. Others may be there too, so count those 9 in a second pass if you can.</p>
 <p>Why does it work? Each time all counters go down, 10 different searches cancel each other out: the 9 counted ones and the new one. That can happen at most a tenth of the time. So a search that comes more often than that can't be canceled completely.</p>
 <h3 id="passing" style="margin-top:28px">"All tests pass. Is it correct?"</h3>
-<p>Not necessarily. The tests on this page check a handful of cases. They can show that your code is wrong, but not that it's always right. For that you need an argument, such as an invariant. <a href="proving.html">Proof and discrete math</a> shows how to build one.</p>
+<p>Not necessarily. The tests on this page check a handful of cases, and then a few more with new random values. They can show that your code is wrong, but not that it's always right. For that you need an argument, such as an invariant. <a href="proving.html">Proof and discrete math</a> shows how to build one.</p>
 </div></section>
 
 
@@ -287,6 +287,10 @@ cases("iv",[
 const check=(src,post,tests)=>tests.map(([x,w])=>{const t=PY.run(src+"\n"+post+`\nanswer_ = ${x}\nprint(answer_)\n`,{input:"",vals:true}),v=PY.run(`print(${w})`,{vals:true}).vals,g=t.err?(t.err.type=="Stopped"?"It never finished":t.err.type):t.get("answer_");return[x,w,g,!t.err&&g!==undefined&&PY.alike(t.vals.slice(-1),v)]});
 const table=r=>`<table class="stack"><thead><tr><th>Test</th><th>Should be</th><th>Your answer</th></tr></thead><tbody>${r.map(x=>`<tr><td data-label="Test"><code>${esc(x[0])}</code></td><td data-label="Should be"><code>${esc(x[1])}</code></td><td data-label="Your answer"><b class="${x[3]?"ok":"no"}">${esc(x[2])}${x[3]?"":" (wrong)"}</b></td></tr>`).join("")}</tbody></table>`;
 
+/* the fixed tests first. If they all pass, new random ones: s is the page's own answer, which says what's right. One that failed is tried first the next time */
+const {int,pick:one,many}=PY.rnd,every=(src,x)=>{const r=check(src,x.p||"",x.t),n=r.filter(y=>y[3]).length;if(n<r.length)return{r,n,all:false,say:`<b>${n} of ${r.length}</b> tests pass.`};
+ const more=[...(x.miss?[x.miss]:[]),...x.r()],q=check(src,x.p||"",more.map(e=>[e,PY.run(`${x.s}\n${x.p||""}\nanswer_ = ${e}\n`,{input:""}).get("answer_")])),f=q.find(y=>!y[3]);x.miss=f?f[0]:null;
+ return f?{r:[...r,f],n,all:false,say:`<b>${n} of ${n}</b> tests pass, but a new one with random values doesn't. It's the last one in the table.`}:{r,n,all:true,say:`<b>${n} of ${n}</b> tests pass, and so do ${q.length} more with new random values, such as <code>${esc(q.at(-1)[0])}</code>.`}};
 const FZ=`def fizzbuzz(last):
     result = []
     for n in range(1, last):
@@ -315,9 +319,9 @@ print(fizzbuzz(15))
     return result
 
 print(fizzbuzz(15))
-`,FZT=[["fizzbuzz(5)","[1, 2, 'Fizz', 4, 'Buzz']"],["fizzbuzz(15)[-1]","'FizzBuzz'"],["len(fizzbuzz(100))","100"],["fizzbuzz(0)","[]"]];
-let fzh=0;const FZH=["Count the results. How many numbers does range(1, 15) give?","range stops before its last number. So use last + 1.","Now follow the number 15 through the tests. Which one catches it first?"];
-const fz=PY.mount($("fzE"),{code:FZ,rows:16,run:(s,o)=>{const q=PY.run(s,o);if(q.err){$("fzM").innerHTML="";return q}const r=check(s,"",FZT),n=r.filter(x=>x[3]).length;$("fzM").innerHTML=`<p><b>${n} of ${r.length}</b> tests pass. ${n==r.length?'<span class="ok">Repaired.</span> One trap was the order of the tests. The other was stopping one number too early, which is called an off-by-one error.':"Look at the first one that fails."}</p>`+table(r);return q}});
+`,FZT=[["fizzbuzz(5)","[1, 2, 'Fizz', 4, 'Buzz']"],["fizzbuzz(15)[-1]","'FizzBuzz'"],["len(fizzbuzz(100))","100"],["fizzbuzz(0)","[]"]],FZR=()=>[...many(3,()=>`fizzbuzz(${int(16,90)})[-6:]`),`fizzbuzz(${int(2,14)})`];
+const FZX={s:FZA,t:FZT,r:FZR};let fzh=0;const FZH=["Count the results. How many numbers does range(1, 15) give?","range stops before its last number. So use last + 1.","Now follow the number 15 through the tests. Which one catches it first?"];
+const fz=PY.mount($("fzE"),{code:FZ,rows:16,run:(s,o)=>{const q=PY.run(s,o);if(q.err){$("fzM").innerHTML="";return q}const {r,all,say}=every(s,FZX);$("fzM").innerHTML=`<p>${say} ${all?'<span class="ok">Repaired.</span> One trap was the order of the tests. The other was stopping one number too early, which is called an off-by-one error.':"Look at the first one that fails."}</p>`+table(r);return q}});
 $("fzH").addEventListener("click",()=>{$("fzM").innerHTML=`<p><b>Hint ${fzh+1} of ${FZH.length}.</b> ${FZH[fzh]}</p>`;fzh=(fzh+1)%FZH.length});
 $("fzS").addEventListener("click",()=>{fz.load(FZA);fz.run()});
 
@@ -340,7 +344,7 @@ s:`def two_prices(prices, target):
             return [seen[target - p], i]
         seen[p] = i
     return None
-`,t:[["two_prices([18, 44, 9, 31, 22, 6], 50)","[1, 5]"],["two_prices([25, 3], 50)","None"],["two_prices([25, 7, 25], 50)","[0, 2]"],["two_prices([], 50)","None"]],
+`,t:[["two_prices([18, 44, 9, 31, 22, 6], 50)","[1, 5]"],["two_prices([25, 3], 50)","None"],["two_prices([25, 7, 25], 50)","[0, 2]"],["two_prices([], 50)","None"]],r:()=>many(4,i=>{for(;;){const p=many(int(4,8),()=>int(1,60)),t=int(20,100);let n=0;p.forEach((a,j)=>p.slice(j+1).forEach(b=>{if(a+b==t)n++}));if(n==(i<3?1:0))return`two_prices([${p.join(", ")}], ${t})`}}),
 w:"One pass, O(n) on average. The dictionary is the guest book from above."},
 {n:"Matching brackets",q:"Is every bracket closed by the right kind, in the right order? Give <code>True</code> or <code>False</code>. The text holds only <code>()[]{}</code>.",
 c:`def brackets_ok(text):
@@ -357,7 +361,7 @@ s:`def brackets_ok(text):
         else:
             stack.append(c)
     return len(stack) == 0
-`,t:[['brackets_ok("([]{})")',"True"],['brackets_ok("([)]")',"False"],['brackets_ok("((")',"False"],['brackets_ok(")")',"False"],['brackets_ok("")',"True"]],
+`,t:[['brackets_ok("([]{})")',"True"],['brackets_ok("([)]")',"False"],['brackets_ok("((")',"False"],['brackets_ok(")")',"False"],['brackets_ok("")',"True"]],r:()=>many(5,i=>{if(i==2){const k=one([1,2]),a="([{"[k]+")]}"[k],k2=(k+int(1,2))%3,b="([{"[k2]+")]}"[k2];return`brackets_ok("${a[0]+b[0]+a[1]+b[1]}")`}let s="";const st=[];for(let k=int(3,5);k||st.length;){if(k&&(!st.length||int(0,1))){const b=one(["()","[]","{}"]);s+=b[0];st.push(b[1]);k--}else s+=st.pop()}if(i==3){const k=int(0,s.length-1);s=s.slice(0,k)+s.slice(k+1)}if(i==4){const k=one([...Array(s.length).keys()].filter(k=>")]}".includes(s[k])));s=s.slice(0,k)+one([...")]}"].filter(c=>c!=s[k]))+s.slice(k+1)}return`brackets_ok("${s}")`}),
 w:"O(n). Code editors and compilers do this all day. A stack is how they know what must close next."},
 {n:"Best stretch",q:"These are gains and losses per day. What's the largest total you can get from days <b>in a row</b>? You must take at least one day.",
 c:`def best_stretch(days):
@@ -370,7 +374,7 @@ s:`def best_stretch(days):
         now = max(d, now + d)
         best = max(best, now)
     return best
-`,t:[["best_stretch([3, -5, 4, -1, 6, -9, 2])","9"],["best_stretch([-7, -2, -5])","-2"],["best_stretch([5])","5"],["best_stretch([2, -1, 2])","3"]],
+`,t:[["best_stretch([3, -5, 4, -1, 6, -9, 2])","9"],["best_stretch([-7, -2, -5])","-2"],["best_stretch([5])","5"],["best_stretch([2, -1, 2])","3"]],r:()=>[...many(4,()=>`best_stretch([${many(int(5,9),()=>int(-9,9)).join(", ")}])`),`best_stretch([${many(int(2,5),()=>int(-9,-1)).join(", ")}])`],
 w:"O(n) with two numbers of memory. It's known as Kadane's algorithm. The slow way, adding up every stretch from scratch, is O(n³)."},
 {n:"No repeats",q:"How long is the longest stretch of the text in which <b>no letter comes twice</b>?",
 c:`def longest_unique(text):
@@ -387,7 +391,7 @@ s:`def longest_unique(text):
         last[c] = i
         best = max(best, i - start + 1)
     return best
-`,t:[['longest_unique("lullaby")',"4"],['longest_unique("aaaa")',"1"],['longest_unique("")',"0"],['longest_unique("abba")',"2"]],
+`,t:[['longest_unique("lullaby")',"4"],['longest_unique("aaaa")',"1"],['longest_unique("")',"0"],['longest_unique("abba")',"2"]],r:()=>many(5,()=>`longest_unique("${many(int(6,12),()=>one([..."abcdef"])).join("")}")`),
 w:"O(n). The test with abba catches a common mistake: moving the start backwards."},
 {n:"Merge meetings",q:"Each meeting is <code>[start, end]</code>. Join those that overlap or touch, and give the busy times in order.",
 c:`def busy_times(meetings):
@@ -402,7 +406,7 @@ s:`def busy_times(meetings):
         else:
             result.append([start, end])
     return result
-`,t:[["busy_times([[13, 15], [9, 11], [10, 12]])","[[9, 12], [13, 15]]"],["busy_times([[9, 17], [10, 11]])","[[9, 17]]"],["busy_times([[9, 10], [10, 11]])","[[9, 11]]"],["busy_times([])","[]"]],
+`,t:[["busy_times([[13, 15], [9, 11], [10, 12]])","[[9, 12], [13, 15]]"],["busy_times([[9, 17], [10, 11]])","[[9, 17]]"],["busy_times([[9, 10], [10, 11]])","[[9, 11]]"],["busy_times([])","[]"]],r:()=>many(4,()=>`busy_times([${many(int(3,5),()=>{const a=int(7,18);return`[${a}, ${a+int(1,4)}]`}).join(", ")}])`),
 w:"O(n log n), and nearly all of that is the sorting. The second test catches a common mistake: a short meeting inside a long one."},
 {n:"First bad version",q:"The list is sorted: first only <code>False</code>, then only <code>True</code>. Give the position of the <b>first True</b>, or the length of the list if there's none. Don't look at every item.",
 c:`def first_bad(versions):
@@ -421,7 +425,7 @@ s:`def first_bad(versions):
         else:
             low = mid + 1
     return low
-`,t:[["first_bad([False, False, True, True])","2"],["first_bad([True])","0"],["first_bad([False, False])","2"],["first_bad([])","0"],["first_bad([False] * 700 + [True] * 300)","700"]],
+`,t:[["first_bad([False, False, True, True])","2"],["first_bad([True])","0"],["first_bad([False, False])","2"],["first_bad([])","0"],["first_bad([False] * 700 + [True] * 300)","700"]],r:()=>[...many(3,()=>`first_bad([False] * ${int(1,400)} + [True] * ${int(1,400)})`),`first_bad([False] * ${int(1,9)})`],
 w:"O(log n): about 10 looks for 1,000 versions. What's always true: everything before low is good, and everything from high on is bad."},
 {n:"Climbing stairs",q:"You climb 1 or 2 stairs at a time. In <b>how many ways</b> can you climb n stairs? For 3 stairs there are 3: 1+1+1, 1+2 and 2+1.",
 c:`def ways(n):
@@ -433,7 +437,7 @@ s:`def ways(n):
     for i in range(n - 1):
         before, now = now, before + now
     return now
-`,t:[["ways(1)","1"],["ways(3)","3"],["ways(5)","8"],["ways(40)","165580141"]],
+`,t:[["ways(1)","1"],["ways(3)","3"],["ways(5)","8"],["ways(40)","165580141"]],r:()=>many(4,()=>`ways(${int(6,60)})`),
 w:"O(n). These are the Fibonacci numbers. If your version never finishes for 40, it's solving the same small questions again and again."},
 {n:"Reverse a chain",q:"Each box holds a value and points to the next box. Turn the chain around, and give back the <b>new first box</b>. The last box points to <code>None</code>.",
 c:`class Box:
@@ -470,7 +474,7 @@ def values(box):
         out.append(box.value)
         box = box.next
     return out
-`,t:[["values(reverse(chain([1, 2, 3])))","[3, 2, 1]"],["values(reverse(chain([7])))","[7]"],["values(reverse(chain([])))","[]"]],
+`,t:[["values(reverse(chain([1, 2, 3])))","[3, 2, 1]"],["values(reverse(chain([7])))","[7]"],["values(reverse(chain([])))","[]"]],r:()=>many(3,()=>`values(reverse(chain([${many(int(2,7),()=>int(1,99)).join(", ")}])))`),
 w:"O(n), with no extra list. The tests use two small helpers: chain builds a chain from a list, and values reads it back."},
 {n:"Count the islands",q:"The map is a list of texts: <code>#</code> is land and <code>.</code> is water. Land joins up, down, left and right, but not diagonally. <b>How many islands</b> are there?",
 c:`def islands(grid):
@@ -497,7 +501,7 @@ s:`def islands(grid):
                         seen.add((b, a))
                         stack.append((b, a))
     return count
-`,t:[['islands(["##..", "#..#", "...#"])',"2"],['islands(["#.", ".#"])',"2"],['islands(["###", "#.#", "###"])',"1"],['islands(["..."])',"0"],["islands([])","0"]],
+`,t:[['islands(["##..", "#..#", "...#"])',"2"],['islands(["#.", ".#"])',"2"],['islands(["###", "#.#", "###"])',"1"],['islands(["..."])',"0"],["islands([])","0"]],r:()=>many(4,()=>{const c=int(3,6);return`islands([${many(int(3,5),()=>`"${many(c,()=>one(["#","."])).join("")}"`).join(", ")}])`}),
 w:"Each square is handled a few times at most, so it's O(rows × columns). The paint bucket in a drawing program does the same thing."},
 {n:"Top k",q:"Numbers come past one at a time. Give the <b>k largest</b>, largest first. Store no more than k of them, plus the one that has just arrived.",
 c:`import heapq
@@ -516,7 +520,7 @@ def top(numbers, k):
         elif heap and n > heap[0]:
             heapq.heapreplace(heap, n)
     return sorted(heap, reverse=True)
-`,t:[["top([5, 1, 9, 3, 7], 2)","[9, 7]"],["top([4, 4, 1], 2)","[4, 4]"],["top([2], 3)","[2]"],["top([], 3)","[]"],["top([3, 1], 0)","[]"]],
+`,t:[["top([5, 1, 9, 3, 7], 2)","[9, 7]"],["top([4, 4, 1], 2)","[4, 4]"],["top([2], 3)","[2]"],["top([], 3)","[]"],["top([3, 1], 0)","[]"]],r:()=>many(4,()=>`top([${many(int(4,9),()=>int(1,50)).join(", ")}], ${int(1,5)})`),
 w:"O(n log k) steps, and room for k numbers. \"heap and\" is there for k = 0. The tests look only at the answer. They can't see how many numbers you store, so sorting the whole list passes too. It's correct, but it doesn't do what was asked, and an interviewer would notice."},
 {n:"Mirror a tree",q:"Swap left and right <b>everywhere</b> in the tree. A tree is <code>None</code>, or a list <code>[left, value, right]</code>. Give back the mirrored tree.",
 c:`def mirror(tree):
@@ -528,7 +532,7 @@ s:`def mirror(tree):
         return None
     left, value, right = tree
     return [mirror(right), value, mirror(left)]
-`,t:[["mirror([[None, 1, None], 2, [None, 3, None]])","[[None, 3, None], 2, [None, 1, None]]"],["mirror(None)","None"],["mirror([[[None, 1, None], 2, None], 3, None])","[None, 3, [None, 2, [None, 1, None]]]"]],
+`,t:[["mirror([[None, 1, None], 2, [None, 3, None]])","[[None, 3, None], 2, [None, 1, None]]"],["mirror(None)","None"],["mirror([[[None, 1, None], 2, None], 3, None])","[None, 3, [None, 2, [None, 1, None]]]"]],r:()=>many(3,()=>{const t=d=>d&&int(0,3)?`[${t(d-1)}, ${int(1,99)}, ${t(d-1)}]`:"None";return`mirror([${t(2)}, ${int(1,99)}, [None, ${int(1,99)}, ${t(1)}]])`}),
 w:"O(n): each value is visited once. This is probably the question from Max Howell's post, which only called it \"inverting\" a tree. It's short once you trust the function to call itself."},
 {n:"Forgetful shelf",q:"The shelf has room for a few things. <code>get</code> gives the value, or <code>None</code>. <code>put</code> stores one. When there are too many, throw out the one that was <b>used longest ago</b>. Both get and put count as use.",
 c:`class Shelf:
@@ -572,11 +576,12 @@ s:`class Shelf:
         else:
             shelf.put(m[0], m[1])
     return out
-`,t:[['play(2, [["a", 1], ["b", 2], ["a"], ["c", 3], ["b"], ["a"]])',"[1, None, 1]"],['play(2, [["a", 1], ["b", 2], ["a", 9], ["c", 3], ["b"], ["a"]])',"[None, 9]"],['play(1, [["a", 1], ["b", 2], ["a"], ["b"]])',"[None, 2]"],['play(2, [["x"]])',"[None]"]],
+`,t:[['play(2, [["a", 1], ["b", 2], ["a"], ["c", 3], ["b"], ["a"]])',"[1, None, 1]"],['play(2, [["a", 1], ["b", 2], ["a", 9], ["c", 3], ["b"], ["a"]])',"[None, 9]"],['play(1, [["a", 1], ["b", 2], ["a"], ["b"]])',"[None, 2]"],['play(2, [["x"]])',"[None]"]],r:()=>many(5,()=>`play(${int(1,3)}, [${many(int(6,10),()=>{const k=one([..."abcd"]);return int(0,1)?`["${k}", ${int(1,99)}]`:`["${k}"]`}).join(", ")}, ["a"], ["b"], ["c"]])`),
 w:"This is an LRU cache, for \"least recently used\". Many interviewers want it without the dictionary's memory for order. Then you join two structures: a dictionary to find an item, and a chain linked both ways to move it to the end. In the tests, a move with two parts is a put, and one with a single part is a get."}
 ];
+window.INTERVIEW={Q,every,FZX};
 const solved=new Set;let qi=0,qh=0;
-const qrun=(s,o)=>{const q=PY.run(s,o),x=Q[qi];if(q.err){$("qM").innerHTML="";return q}const r=check(s,x.p||"",x.t),n=r.filter(y=>y[3]).length,all=n==r.length;if(all&&s!=x.s)solved.add(qi);if(!q.out)q.out="Your code ran. The test results are below.";$("qM").innerHTML=`<p><b>${n} of ${r.length}</b> tests pass. ${all?`<span class="ok">${s==x.s?"This is one good answer.":"Solved."}</span> ${x.w}`:"Take the first one that fails, and follow it through your code by hand."}</p>`+table(r)+(all?`<p>${solved.size} of ${Q.length} solved since you opened this page.</p>`:"");marks();return q};
+const qrun=(s,o)=>{const q=PY.run(s,o),x=Q[qi];if(q.err){$("qM").innerHTML="";return q}const {r,all,say}=every(s,x);if(all&&s!=x.s)solved.add(qi);if(!q.out)q.out="Your code ran. The test results are below.";$("qM").innerHTML=`<p>${say} ${all?`<span class="ok">${s==x.s?"This is one good answer.":"Solved."}</span> ${x.w}`:"Take the first one that fails, and follow it through your code by hand."}</p>`+table(r)+(all?`<p>${solved.size} of ${Q.length} solved since you opened this page.</p>`:"");marks();return q};
 const marks=()=>[...$("qB").children].forEach((b,k)=>{b.classList.toggle("on",k==qi);b.setAttribute("aria-pressed",k==qi);b.textContent=`${k+1}. ${Q[k].n}${solved.has(k)?" (solved)":""}`});
 $("qB").innerHTML=Q.map((x,k)=>`<button type="button" data-k="${k}"></button>`).join("");
 const qe=PY.mount($("qE"),{code:Q[0].c,rows:14,label:"Your answer",resetLabel:"Start this one again",run:qrun});
