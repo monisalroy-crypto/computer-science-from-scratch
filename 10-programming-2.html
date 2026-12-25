@@ -147,7 +147,7 @@ for a in (Animal("It"),
 <h2>Strings: text you can slice</h2>
 <div class="two">
 <div>
-<p>A <a class="term" href="#words" data-g="string">string</a> is a list of characters, so each character has an <b>index</b>, a position number that starts at 0. Lists work the same way, as you'll see in the Data structures lesson. You can pick one character, take a <b>slice</b>, change case, search inside it, or count its length.</p>
+<p>A <a class="term" href="#words" data-g="string">string</a> is a row of characters. Each character has an <b>index</b>, a position number that starts at 0. Lists work the same way, as you'll see in the Data structures lesson. But you can change an item inside a list, and you can't change a letter inside a string. You make a new string. You can pick one character, take a <b>slice</b>, change case, search inside it, or count its length.</p>
 <pre>word = <span class="s">"COMPUTER"</span>
 word[<span class="n">0</span>]        <span class="c"># "C"</span>
 word[<span class="n">0</span>:<span class="n">4</span>]      <span class="c"># "COMP"  (from 0 up to, not including, 4)</span>
@@ -169,7 +169,8 @@ word.lower()   <span class="c"># "computer"</span>
 <h2>Scope: where a variable can be seen</h2>
 <div class="two">
 <div>
-<p>A variable made inside a function is <a class="term" href="#words" data-g="scope">local</a>: it only exists while that function runs, and other code can't see it. A variable made outside every function is <b>global</b>: everything can see it.</p>
+<p>A variable made inside a function is <a class="term" href="#words" data-g="scope">local</a>: only code inside that function can see it. Each call gets its own, and it's usually gone when the call ends. A variable made outside every function is <b>global</b>: every function in the same file can see it.</p>
+<p class="muted">There's one exception to "gone": a function made inside another one can keep the values around it. <a href="ways-to-program.html#remember">Ways to program</a> shows how.</p>
 <p>Why not make everything global? Because in a big program, any line anywhere could change it, and bugs become very hard to trace. Good code keeps variables as local as possible and passes values in and out through parameters and return values (see the Programming basics lesson).</p>
 <div id="scStep"></div>
 </div>
@@ -352,7 +353,8 @@ print(getattr(d, "bark")())</pre>
 <div id="quiz"></div>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
-<p>Facts last checked: <b>December 2026</b>. This lesson teaches common textbook ideas, so it has no single source to list.</p>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Where a name can be seen in Python.<span><a href="https://docs.python.org/3/reference/executionmodel.html">Execution model</a>, Python documentation.</span></li></ul>
 <div class="srckeep"></div></div><!--/sources--></div></section>
 
 </main>
@@ -369,7 +371,7 @@ gl:[
  ["inherit","Inheritance","A class taking on everything from a more general class, then adding its own extras.","A sports car is a car, plus a spoiler.","class Dog(Pet)"],
  ["string","String","Text: a sequence of characters.","Beads on a thread.","\"COMPUTER\""],
  ["slice","Slice","Part of a string or list, from one index up to another.","Cutting a few slices from a loaf.","word[0:4] is \"COMP\""],
- ["scope","Scope (local and global)","Where in a program a variable can be seen and used. Local: inside one function only. Global: everywhere.","Notes on your own desk versus notes on the office noticeboard.","A variable made inside a function is local."],
+ ["scope","Scope (local and global)","Where in a program a variable can be seen and used. Local: inside one function. Global: in the whole file.","Notes on your own desk versus notes on the office noticeboard.","A variable made inside a function is local."],
  ["prng","Pseudo-random numbers","Numbers from a formula that look random but repeat exactly from the same starting seed.","A shuffled deck you can re-shuffle the same way if you remember how.","random.randint(1, 6)"],
  ["sim","Simulation","A program that imitates a real process, often many times, to study what happens.","A flight simulator.","Rolling virtual dice 10,000 times."],
  ["exception","Exception","An error that happens while a program runs.","A fire alarm going off mid-meeting.","ZeroDivisionError, FileNotFoundError"],
@@ -383,8 +385,8 @@ quiz:[
 ["You call biscuit.feed(). What changes?",["Every pet's hunger","Only Biscuit's hunger","Nothing","The class itself"],1,"Each object has its own attributes."],
 ["A Dog class inherits from Pet. What does Dog get?",["Nothing","Everything Pet has, plus anything Dog adds","Only Pet's name","A copy of Cat"],1,"That's inheritance."],
 ["word = \"COMPUTER\". What is word[0:4]?",["\"COMPU\"","\"COMP\"","\"OMPU\"","\"C\""],1,"From index 0 up to, but not including, 4."],
-["A variable created inside a function is...",["Global","Local: only usable inside that function","Deleted before it's made","Saved to a file"],1,"It disappears when the function ends."],
-["Rolling two dice 10,000 times, which total comes up most often?",["2","7","12","All the same"],1,"Six of the 36 combinations add to 7."],
+["A variable created inside a function is...",["Global","Local: only usable inside that function","Deleted before it's made","Saved to a file"],1,"Code outside the function can't see it."],
+["You roll two dice. Which total is the most likely?",["2","7","12","All the same"],1,"Six of the 36 combinations add to 7. No other total has that many."],
 ["What does try/except (or try/catch) do?",["Makes code faster","Catches an error and handles it instead of crashing","Deletes bugs","Encrypts data"],1,"Plan B for when something goes wrong."],
 ["\"age = 250\" passes a type check but fails which check?",["Presence","Range","Format","None"],1,"It's a number, but not a sensible age."],
 ["Opening a file in \"w\" (write) mode...",["Adds to the end","Wipes it and starts fresh","Only reads it","Deletes the computer"],1,"Use \"a\" to append instead."],

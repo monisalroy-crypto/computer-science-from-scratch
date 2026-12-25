@@ -208,7 +208,7 @@ const S=[
 {n:"Read the newest",t:"<p>Server C was off during a save, and now it's back with old data. Write <code>load(replicas)</code>. It looks at all the replicas that are up. If they aren't more than half, it returns <code>None</code>. If they are, it returns the value with the <b>highest version</b>.</p>",
  add:[["load",`def load(replicas):
     return None`]],
- k:[["r = [Replica(), Replica(), Replica()]\nr[2].up = False\nsave(r, 1, 412)\nr[2].up = True\nr[0].up = False\nprint(load(r))","412"],["r = [Replica(), Replica(), Replica()]\nsave(r, 1, 10)\nr[0].up = False\nsave(r, 2, 7)\nr[0].up = True\nprint(load(r))","7"],["r = [Replica(), Replica(), Replica()]\nsave(r, 1, 10)\nr[0].up = r[1].up = False\nprint(load(r))","None"]],
+ k:[["r = [Replica(), Replica(), Replica()]\nr[2].up = False\nsave(r, 1, 412)\nr[2].up = True\nr[0].up = False\nprint(load(r))","412"],["r = [Replica(), Replica(), Replica()]\nsave(r, 1, 10)\nr[0].up = False\nsave(r, 2, 7)\nr[0].up = True\nprint(load(r))","7"],["r = [Replica(), Replica(), Replica()]\nsave(r, 1, 10)\nr[0].up = r[1].up = False\nprint(load(r))","None"],["r = [Replica(), Replica(), Replica(), Replica()]\nsave(r, 1, 10)\nr[0].up = r[1].up = False\nprint(load(r))","None"]],
  h:["alive = [r for r in replicas if r.up]","max(alive, key=lambda r: r.version) is the replica with the newest version. The biggest value isn't always the newest."],
  a:[["load",`def load(replicas):
     alive = [r for r in replicas if r.up]
@@ -233,7 +233,7 @@ const S=[
             r.value = newest.value
             fixed = fixed + 1
     return fixed`]],w:"The app now survives lost messages, lost answers and a stopped server."}];
-const P={key:"distributed",steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
+const P={key:"distributed",r:2,steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
 PROJECT.decide($("dc"),[
 ["The network splits. One gate can only reach one of the three servers. What should it do?",[["Stop counting until the network is back",1,"The count is never wrong, but the gate stands still. That's right when a mistake can't be undone, and hard to explain to a queue in the rain."],["Keep counting, and merge later",1,"The queue moves. For a while, nobody knows the exact total. Visitor counts add up well afterward, but two people buying the same seat wouldn't. Banks often choose this too: a cash machine that's cut off may still pay out small amounts, and the bank settles up later."],["Pretend everything is fine",0,"The gate shows a number that may be wrong, and nobody is told. Whatever you choose, say so on the screen."]]],
 ["How long should the server remember request numbers?",[["Forever",0,"It's safe, but the list grows without end."],["For a day",1,"Nobody retries a gate scan after a day. You have to pick a time that's longer than any retry, and write it down."],["For one second",0,"A phone that comes back after a minute gets counted twice. That's the bug you've just fixed."]]],

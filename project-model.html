@@ -133,7 +133,7 @@ const S=[
  add:[["accuracy",`def accuracy(guesses, rows):
     return 0`],["most_common",`def most_common(rows):
     return 0`]],
- k:[["print(accuracy([1, 0, 1, 1], [[5, 1], [5, 1], [5, 1], [5, 0]]))","0.5"],["print(most_common([[1, 1], [2, 1], [3, 0]]), most_common([[1, 1], [2, 0]]))","1 0"],["train, valid, test = split(data)\nguess = most_common(train)\nprint(guess, round(accuracy([guess] * 12, valid), 2))","0 0.5"]],
+ k:[["print(accuracy([1, 0, 1, 1], [[5, 1], [5, 1], [5, 1], [5, 1]]))","0.75"],["print(most_common([[1, 1], [2, 1], [3, 0]]), most_common([[1, 1], [2, 0]]))","1 0"],["train, valid, test = split(data)\nguess = most_common(train)\nprint(guess, round(accuracy([guess] * 12, valid), 2))","0 0.5"]],
  h:["zip(guesses, rows) pairs each guess with its row. row[-1] is the label.","sum(row[-1] for row in rows) counts the ones."],
  a:[["accuracy",`def accuracy(guesses, rows):
     right = 0
@@ -167,7 +167,7 @@ const S=[
  add:[["distance",`def distance(a, b):
     return 0`],["predict",`def predict(train, lim, row, k):
     return 0`]],
- k:[["print(distance([0, 0], [3, 4]), distance([1, 1], [1, 1]))","25 0"],["t = [[0, 0, 0], [1, 1, 0], [9, 9, 1], [10, 10, 1], [8, 9, 1]]\nlim = limits(t)\nprint(predict(t, lim, [9, 8, 0], 3), predict(t, lim, [1, 0, 1], 1), predict(t, lim, [2, 1, 0], 3))","1 0 0"],["train, valid, test = split(data)\nlim = limits(train)\nguesses = [predict(train, lim, row, 5) for row in valid]\nprint(round(accuracy(guesses, valid), 2))","0.92"]],
+ k:[["print(distance([0, 0], [3, 4]), distance([1, 1], [1, 1]))","25 0"],["t = [[0, 0, 0], [1, 1, 0], [9, 9, 1], [10, 10, 1], [8, 9, 1]]\nlim = limits(t)\nprint(predict(t, lim, [9, 8, 0], 3), predict(t, lim, [1, 0, 1], 1), predict(t, lim, [2, 1, 0], 3), predict([t[0], t[4]], lim, [9, 8, 0], 2))","1 0 0 0"],["train, valid, test = split(data)\nlim = limits(train)\nguesses = [predict(train, lim, row, 5) for row in valid]\nprint(round(accuracy(guesses, valid), 2))","0.92"]],
  h:["Scale the new row once, then scale each training row to compare.","sorted(train, key=lambda r: distance(scaled(r, lim), me))[:k] gives the k nearest.","Add up the labels of those k rows. If votes * 2 > k, it's a 1."],
  a:[["distance",`def distance(a, b):
     return sum((x - y) ** 2 for x, y in zip(a, b))`],["predict",`def predict(train, lim, row, k):
@@ -215,7 +215,7 @@ const S=[
     guesses = [predict(train, lim, row, k) for row in test]
     right = sum(1 for guess, row in zip(guesses, test) if guess == row[-1])
     return k, right, len(test)`]],w:"Whatever the number is, that's your honest result. If you now go back and tune until it improves, it stops being one."}];
-const P={key:"model",v:2,steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
+const P={key:"model",v:2,r:2,steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
 PROJECT.decide($("dc"),[
 ["A shop wants to use this to sort avocados for sale as \"ready to eat\". What matters most?",[["High precision",1,"Customers who buy a hard one feel cheated. Some ripe ones will wait in the wrong box, so watch that they don't spoil."],["High recall",0,"Nearly all ripe ones are found, but more hard ones slip in with them. That fits better if you're looking for fruit to use up today."],["High accuracy",0,"One number hides which mistake you're making. If only 2 of 100 are ripe, saying \"never ripe\" is 98% accurate."]]],
 ["The model works in the shop where you collected the data. Another shop wants it too.",[["Just use it there",0,"Their lights, their variety and their way of pressing may differ. The model may be quietly wrong."],["Collect a small new test there first",1,"It costs an afternoon. Then you know, and you can add their examples to the training data."]]],

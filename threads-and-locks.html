@@ -202,6 +202,24 @@
 <li><b>Channel:</b> a conveyor belt between two threads. One puts things on, the other takes them off. If the belt is empty, the taker waits. Go is built around this idea.</li>
 <li><b>Guard:</b> a condition at the door. "Take a cake only <b>when</b> there's a cake." Until then, the thread sleeps, and is woken when something changes. When it wakes, it has to look again, because another thread may have been faster.</li>
 </ul>
+<p>Here's a channel in Python, where it's called a <code>Queue</code>. A baker puts cakes on the belt, and the main program packs them. Neither touches the other's data, and there's no lock to forget: the queue has its own inside.</p>
+<pre>from queue import Queue
+from threading import Thread
+
+belt = Queue()
+
+def baker():
+    for n in range(3):
+        belt.put(n)
+    belt.put(None)  # no more
+
+Thread(target=baker).start()
+while True:
+    cake = belt.get()  # waits
+    if cake is None:
+        break
+    print("Packed cake", cake)</pre>
+<p>It prints <code>Packed cake 0</code>, then 1, then 2. <code>get()</code> waits if the belt is empty. The <code>None</code> at the end means "no more", or the packer would wait forever.</p>
 <h3 id="steal" style="margin-top:28px">Helping out at the other end</h3>
 <p>Each core has its own list of small jobs. One is finished early, another still has a pile. What now? The free one takes a job from the other's list. That's called <b>work stealing</b>.</p>
 <p>The clever part is which end it takes from. The owner puts jobs on one end and takes them from the same end. The helper takes from the <b>other</b> end. So they hardly ever reach for the same job, and rarely have to wait for each other. The jobs at the far end are also the oldest, and often the largest, so one trip is worth it. A list that's open at both ends is called a <b>deque</b>. Java and many other languages share out work this way.</p>

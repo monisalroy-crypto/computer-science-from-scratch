@@ -65,7 +65,8 @@ function parser(T){let p=0,tip=0;const t=()=>T[p],is=v=>(t().k=="kw"||t().k=="op
   if(eat("update")){const n=name("a table name");need("set");const set=list(()=>{const c=name("a column");need("=");return[c,expr()]});return{k:"update",n,set,where:eat("where")?expr():null,line}}
   if(eat("delete")){need("from");const n=name("a table name");return{k:"delete",n,where:eat("where")?expr():null,line}}
   if(t().k=="name"&&low(t().v)=="pragma"){const a=T.slice(p+1,p+4).map(x=>low(String(x.v)));if(a[0]=="foreign_keys"&&a[1]=="="&&/^(on|1|true|yes)$/.test(a[2])){p+=4;return{k:"fkon",line}}throw new SqlErr("Not available here: this PRAGMA",line,"The one it knows is PRAGMA foreign_keys = ON.")}
-  for(const w of ["begin","commit","rollback"])if(eat(w)){eat("transaction");return{k:w,line}}
+  if(t().k=="name"&&low(t().v)=="start"&&low(String(T[p+1]?.v))=="transaction"){p+=2;return{k:"begin",line}}
+  for(const w of ["begin","commit","end","rollback"])if(eat(w)){eat("transaction");return{k:w=="end"?"commit":w,line}}
   bad(`A statement can't start with ${x.raw||x.v}`,"Start with SELECT, INSERT, UPDATE, DELETE or CREATE TABLE.")}
  return{all(){const o=[];while(t().k!="end"){if(eat(";"))continue;tip=0;const s=stmt();if(tip)s.tip="WHERE keeps a row only when the whole condition is true. Comparing a value with NULL using signs such as = or < gives NULL, which means \"unknown\". To test for a missing value, write IS NULL or IS NOT NULL.";o.push(s);if(t().k!="end"&&!is(";"))bad(`Didn't expect ${t().k=="str"?"'"+t().v+"'":t().raw||t().v} here`,"Is a comma or a semicolon missing just before it?")}return o}}}
 
@@ -148,7 +149,10 @@ class DB{constructor(){this.t=new Map();this.back=null;this.work=0}
   case"begin":if(this.back)throw new SqlErr("A transaction is already open",line);this.back=this.snap();return{note:"Transaction started. Nothing is final until COMMIT."};
   case"commit":if(!this.back)throw new SqlErr("There's no transaction to commit",line,"Start one with BEGIN.");this.back=null;return{note:"Committed. The changes are saved."};
   case"rollback":if(!this.back)throw new SqlErr("There's no transaction to undo",line,"Start one with BEGIN.");this.t=this.back;this.back=null;return{note:"Rolled back. Everything since BEGIN is undone."}}}
- run(text){const results=[];this.work=0;let S;try{S=parser(lex(text)).all()}catch(x){return fail(x,results)}for(const s of S){try{const r=this.do(s);results.push(s.tip?{...r,tip:s.tip}:r)}catch(x){return fail(x,results,s.line)}}return{results,err:null}}}
+ /* stop: do only so many statements. again: the last query once more, for example after new rows. crash: the power fails, and everything that wasn't committed is lost */
+ again(){if(!this.q)return{results:[],err:null};this.work=0;try{return{results:[this.do(this.q)],err:null}}catch(x){return fail(x,[],1)}}
+ crash(){if(this.back){this.t=this.back;this.back=null}}
+ run(text,stop=Infinity){const results=[];this.work=0;let S;try{S=parser(lex(text)).all()}catch(x){return fail(x,results)}this.count=S.length;for(const s of S.slice(0,stop)){try{if(s.k=="select")this.q=s;const r=this.do(s);results.push(s.tip?{...r,tip:s.tip}:r)}catch(x){return fail(x,results,s.line)}}return{results,err:null}}}
 function fail(x,results,line){if(x instanceof RangeError)x=new SqlErr("This query is nested too deeply",line);if(!(x instanceof SqlErr))x=new SqlErr("This small database can't run that. A full one may",line);return{results,err:{msg:x.message,line:x.line||line||1,hint:x.hint||""}}}
 const h=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* results as HTML tables, and as plain text for checks */

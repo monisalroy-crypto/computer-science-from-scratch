@@ -284,7 +284,7 @@ cases("iv",[
 ],"Moment","These habits help at work too.");
 
 /* run the learner's code, then each test as an expression; post = helper code added after theirs */
-const check=(src,post,tests)=>tests.map(([x,w])=>{const t=PY.run(src+"\n"+post+`\nanswer_ = ${x}\n`,{input:""}),g=t.err?(t.err.type=="Stopped"?"It never finished":t.err.type):t.get("answer_");return[x,w,g,!t.err&&g!==undefined&&PY.same(g,w)]});
+const check=(src,post,tests)=>tests.map(([x,w])=>{const t=PY.run(src+"\n"+post+`\nanswer_ = ${x}\nprint(answer_)\n`,{input:"",vals:true}),v=PY.run(`print(${w})`,{vals:true}).vals,g=t.err?(t.err.type=="Stopped"?"It never finished":t.err.type):t.get("answer_");return[x,w,g,!t.err&&g!==undefined&&PY.alike(t.vals.slice(-1),v)]});
 const table=r=>`<table class="stack"><thead><tr><th>Test</th><th>Should be</th><th>Your answer</th></tr></thead><tbody>${r.map(x=>`<tr><td data-label="Test"><code>${esc(x[0])}</code></td><td data-label="Should be"><code>${esc(x[1])}</code></td><td data-label="Your answer"><b class="${x[3]?"ok":"no"}">${esc(x[2])}${x[3]?"":" (wrong)"}</b></td></tr>`).join("")}</tbody></table>`;
 
 const FZ=`def fizzbuzz(last):

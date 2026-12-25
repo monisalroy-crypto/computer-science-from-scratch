@@ -144,6 +144,7 @@ INSERT INTO loans (id, person_id, tool_id, out_on, due_on, back_on) VALUES
   (5, 2, 1, '2026-02-10', '2026-02-17', '2026-02-15'),
   (6, 4, 2, '2026-03-14', '2026-03-18', NULL);`;
 const T9="INSERT INTO people (id, name) VALUES (901, 'Test'); INSERT INTO tools (id, name, kind) VALUES (901, 'Test', 'x'); ";
+const NEW="INSERT INTO people (id, name) VALUES (950, 'Eve'); INSERT INTO tools (id, name, kind) VALUES (950, 'Axe', 'hand'); INSERT INTO loans (id, person_id, tool_id, out_on, due_on) VALUES (950, 950, 5, '2026-03-02', '2026-03-12');";
 const S=[
 {n:"A table for tools",t:"<p>The table for people is there. Under it, make <code>tools</code> with three columns: <code>id</code>, which is the primary key, <code>name</code>, which must be filled in, and <code>kind</code>, which may be empty.</p>",
  add:[["CREATE TABLE people",PEOPLE],["-- tools","-- tools\n"]],
@@ -154,7 +155,7 @@ const S=[
  k:[[T9+"INSERT INTO loans (id, person_id, tool_id, out_on, due_on) VALUES (901, 901, 901, '2026-01-01', '2026-01-08'); SELECT person_id, tool_id, back_on FROM loans WHERE id = 901;","901 | 901 | NULL"],[T9+"INSERT INTO loans (id, person_id, tool_id, out_on, due_on) VALUES (901, 999, 901, '2026-01-01', '2026-01-08'); SELECT 1;","refused"],[T9+"INSERT INTO loans (id, person_id, tool_id, out_on, due_on) VALUES (901, 901, 999, '2026-01-01', '2026-01-08'); SELECT 1;","refused"],[T9+"INSERT INTO loans (id, person_id, tool_id, out_on, due_on) VALUES (901, 901, 901, NULL, '2026-01-08'); SELECT 1;","refused"]],
  h:["A pointing column looks like this: person_id INTEGER NOT NULL REFERENCES people(id)","A column that may be empty has no NOT NULL."],a:[["-- loans",LOANS("")]],w:"Nobody can lend a tool that doesn't exist. One warning if you take your program elsewhere: SQLite ignores these links until you tell it to check them. Write PRAGMA foreign_keys = ON; as the first line, each time you connect. This page checks them always, and accepts that line too."},
 {n:"Who has what?",t:"<p>The data has arrived. Write a query under it that shows everything that's out right now: the person's name, the tool's name, and <code>out_on</code>, with the oldest loan first.</p>",
- add:[["-- the data so far",DATA],["-- who has what","-- who has what\n"]],k:[[null,"Cy | Drill | 2026-03-09\nAna | Saw | 2026-03-10\nDi | Ladder | 2026-03-14"]],
+ add:[["-- the data so far",DATA],["-- who has what","-- who has what\n"]],k:[[null,"Cy | Drill | 2026-03-09\nAna | Saw | 2026-03-10\nDi | Ladder | 2026-03-14"],[NEW,"Eve | Rake | 2026-03-02\nCy | Drill | 2026-03-09\nAna | Saw | 2026-03-10\nDi | Ladder | 2026-03-14","again"]],
  h:["Start FROM loans, then JOIN people ON people.id = loans.person_id. Do the same for tools.","Both tables have a column called name, so say which: people.name.","Still out means back_on IS NULL."],
  a:[["-- the data so far",DATA],["-- who has what",`-- who has what
 SELECT people.name, tools.name, loans.out_on
@@ -164,7 +165,7 @@ JOIN tools  ON tools.id = loans.tool_id
 WHERE loans.back_on IS NULL
 ORDER BY loans.out_on;`]],w:"Three tables of numbers and dates turned into one answer that a person can read."},
 {n:"What can I borrow?",t:"<p>Show the names of the tools that are <b>not</b> out, in alphabetical order. Careful: some tools have never been lent at all.</p>",
- add:[["-- free now","-- free now\n"]],k:[[null,"Rake\nSander"]],
+ add:[["-- free now","-- free now\n"]],k:[[null,"Rake\nSander"],[NEW,"Axe\nSander","again"]],
  h:["First think of the opposite: which tool_ids are out?","SELECT tool_id FROM loans WHERE back_on IS NULL gives those. Put it in parentheses after NOT IN."],
  a:[["-- free now",`-- free now
 SELECT name
@@ -172,7 +173,7 @@ FROM tools
 WHERE id NOT IN (SELECT tool_id FROM loans WHERE back_on IS NULL)
 ORDER BY name;`]],w:"NOT IN is safe here because tool_id can never be NULL. With a NULL in that list, the answer would be empty."},
 {n:"Worth its money?",t:"<p>Which tools are popular? Show each tool's name and how often it was lent, the most popular first. For a tie, sort by name. Tools that were never lent must show 0.</p>",
- add:[["-- popular","-- popular\n"]],k:[[null,"Drill | 3\nLadder | 2\nSaw | 1\nRake | 0\nSander | 0"]],
+ add:[["-- popular","-- popular\n"]],k:[[null,"Drill | 3\nLadder | 2\nSaw | 1\nRake | 0\nSander | 0"],[NEW,"Drill | 3\nLadder | 2\nRake | 1\nSaw | 1\nAxe | 0\nSander | 0","again"]],
  h:["LEFT JOIN keeps each tool, even without a loan.","COUNT(loans.id) counts only real loans. COUNT(*) would give the Rake a 1.","ORDER BY can have two parts: the count DESC, then the name."],
  a:[["-- popular",`-- popular
 SELECT tools.name, COUNT(loans.id) AS times
@@ -185,7 +186,7 @@ ORDER BY times DESC, tools.name;`]],w:"Now the street can decide with facts whet
  h:["A rule can go on its own line, after the last column: CHECK (due_on >= out_on)","When back_on is NULL, the comparison is unknown, and CHECK lets unknown pass. That's what you want here."],
  a:[["-- loans",LOANS(",\n  CHECK (due_on >= out_on),\n  CHECK (back_on >= out_on)")]],w:"You changed the design after the data was in, and everything still works. That's worth a small cheer."},
 {n:"Friendly reminders",t:"<p>Today is 2026-03-20. Show who's late: the person's name, the tool's name and <code>due_on</code>, the most overdue first.</p>",
- add:[["-- late","-- late\n"]],k:[[null,"Cy | Drill | 2026-03-16\nDi | Ladder | 2026-03-18"]],
+ add:[["-- late","-- late\n"]],k:[[null,"Cy | Drill | 2026-03-16\nDi | Ladder | 2026-03-18"],[NEW,"Eve | Rake | 2026-03-12\nCy | Drill | 2026-03-16\nDi | Ladder | 2026-03-18","again"]],
  h:["It's your query from step 3, with one more condition.","due_on < '2026-03-20', and the tool must still be out."],
  a:[["-- late",`-- late
 SELECT people.name, tools.name, loans.due_on
@@ -195,8 +196,8 @@ JOIN tools  ON tools.id = loans.tool_id
 WHERE loans.back_on IS NULL
   AND loans.due_on < '2026-03-20'
 ORDER BY loans.due_on;`]]},
-{n:"A safe hand-over",t:"<p>On 2026-03-20, Cy brings back the drill (loan 3) and Bo (person 2) takes it straight away, due 2026-03-27. Those are two changes that belong together. Write both inside one transaction, so that they happen together or not at all.</p>",
- add:[["-- hand-over","-- hand-over\nBEGIN;\n\nCOMMIT;"]],k:[["SELECT person_id, out_on, due_on, back_on FROM loans WHERE tool_id = 1 AND out_on >= '2026-03-09' ORDER BY out_on;","3 | 2026-03-09 | 2026-03-16 | 2026-03-20\n2 | 2026-03-20 | 2026-03-27 | NULL"],["SELECT COUNT(*) FROM loans WHERE back_on IS NULL;","3"]],
+{n:"A safe hand-over",t:"<p>On 2026-03-20, Cy brings back the drill (loan 3) and Bo (person 2) takes it straight away, due 2026-03-27. Those are two changes that belong together. Write both inside one transaction, so that they happen together or not at all.</p><p>The last check tests exactly that. It cuts the power after each of your statements, and then looks at what was saved.</p>",
+ add:[["-- hand-over","-- hand-over\nBEGIN;\n\nCOMMIT;"]],k:[["SELECT person_id, out_on, due_on, back_on FROM loans WHERE tool_id = 1 AND out_on >= '2026-03-09' ORDER BY out_on;","3 | 2026-03-09 | 2026-03-16 | 2026-03-20\n2 | 2026-03-20 | 2026-03-27 | NULL"],["SELECT COUNT(*) FROM loans WHERE back_on IS NULL;","3"],["SELECT person_id, back_on FROM loans WHERE tool_id = 1 AND out_on >= '2026-03-09' ORDER BY out_on, id;","3 | 2026-03-20\n2 | NULL",["crash","3 | NULL"]]],
  h:["The first change is an UPDATE. Don't forget WHERE id = 3, or every loan is returned.","The second is an INSERT into loans, for person 2 and tool 1. Leave out the id and this database picks the next one, as SQLite does. (In PostgreSQL, you ask for that when you make the table.)"],
  a:[["-- hand-over",`-- hand-over
 BEGIN;
@@ -204,7 +205,7 @@ UPDATE loans SET back_on = '2026-03-20' WHERE id = 3;
 INSERT INTO loans (person_id, tool_id, out_on, due_on)
 VALUES (2, 1, '2026-03-20', '2026-03-27');
 COMMIT;`]],w:"Try COMMIT again as ROLLBACK, and look at what's in the table."}];
-const P={key:"database",lang:"sql",steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
+const P={key:"database",lang:"sql",r:2,steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
 PROJECT.decide($("dc"),[
 ["Should tools have a column in_stock, set to yes or no?",[["Yes, it's quicker to read",0,"Now the same fact lives in two places: in in_stock and in the loans. One day someone updates only one of them, and the database disagrees with itself. Very large systems do accept this for speed, with care."],["No, work it out from the loans",1,"There's one source of truth, so it can't contradict itself. The question costs a little more work, and an index makes that small."]]],
 ["Di moves away. What happens to Di's row?",[["Delete the person and all their loans",0,"The history of the ladder is gone, and your count of popular tools changes. Sometimes the law or a person's request does require deleting, so plan for it."],["Add a column left_on, and keep the row",1,"The history stays correct. Queries must remember to leave out people who have left. Don't keep personal details that you no longer need."]]],

@@ -198,7 +198,7 @@ add(e, "Soup", 600, "food")
 add(e, "Bread", 500, "food")
 print(report(e, 2000))`,"food $11.00\ntravel $2.50\nTotal $13.50\nLeft $6.50"],[`e = []
 add(e, "Shoes", 5000, "clothes")
-print(report(e, 4650))`,"clothes $50.00\nTotal $50.00\nOver by $3.50"],["print(report([], 1000))","Total $0.00\nLeft $10.00"]],
+print(report(e, 4650))`,"clothes $50.00\nTotal $50.00\nOver by $3.50"],["print(report([], 1000))\nprint(report([], 0))","Total $0.00\nLeft $10.00\nTotal $0.00\nLeft $0.00"]],
  h:["You've already written the hard parts: by_kind, total and money.","sorted(totals, key=totals.get, reverse=True) gives the kinds, the biggest first.","left = budget - total(expenses). If left is below 0, show -left."],
  a:[["report",`def report(expenses, budget):
     lines = []
@@ -233,7 +233,7 @@ def save(expenses):
     except ValueError:
         return []
     return data if type(data) == list else []`]],w:"It checks the list, but not each entry in it. A program that reads files from strangers checks every entry too, as the health data project does. Now add a few expenses of your own at the bottom, print the report, and press Run."}];
-const P={key:"expenses",r:3,steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
+const P={key:"expenses",r:4,steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
 $("heroOut").textContent=PY.run(PROJECT.answer(P,6)+`
 e = []
 add(e, "Groceries", 6420, "food")
