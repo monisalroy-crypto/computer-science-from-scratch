@@ -135,11 +135,13 @@ const GL="    global last_id\n";
 const LIST0=`    if method == "GET" and path == "/notes":
         return 200, list(notes.values())`;
 const FIND=`def find(path):
+    if type(path) != str or not path.startswith("/notes/"):
+        return None
     part = path[len("/notes/"):]
-    if not path.startswith("/notes/") or not part.isascii() or not part.isdecimal() or len(part) > 9:
+    if not part.isascii() or not part.isdecimal() or len(part) > 9:
         return None
     return notes.get(int(part))`;
-const WHO=`    user = tokens.get(token)
+const WHO=`    user = tokens.get(token) if type(token) == str else None
     if user is None:
         return 401, "log in first"`;
 const MINE=`    if method == "GET" and path == "/notes":
@@ -178,17 +180,17 @@ const S=[
  k:[['status, answer = handle("GET", "/notes")\nprint(status, len(answer), answer[1]["text"])',"200 3 Call Di"],['print(handle("GET", "/cats"))',"(404, 'not found')"],['print(handle("POST", "/cats"))',"(404, 'not found')"]],
  h:["Check both: method == \"GET\" and path == \"/notes\"","list(notes.values()) gives the notes without their numbers.","return 200, something gives back two values at once."],
  a:[["notes",NOTES],["handle",H(LIST0)]],w:"That's a working API. It's also wide open, as you'll see."},
-{n:"One note",t:"<p><code>GET /notes/2</code> should return note 2 on its own. If there's no such note, or if the last part isn't a number, return 404. It must never crash, whatever the path says.</p><p>You can rely on one thing: the method, the path and the token always arrive as text, or the token is missing. The web server in front of your function makes sure of that. What the text <b>says</b> can be anything.</p><p>A helper called <code>find</code> keeps this tidy: it gets the path, and returns the note or <code>None</code>.</p>",
+{n:"One note",t:"<p><code>GET /notes/2</code> should return note 2 on its own. If there's no such note, or if the last part isn't a number, return 404. It must never crash, whatever arrives as the path.</p><p>A web server normally hands your function the path as text. But a program that calls <code>handle</code> by mistake with <code>None</code> or a number shouldn't bring it down either. So check that it's text before you take it apart. If it isn't, the answer is 404.</p><p>A helper called <code>find</code> keeps this tidy: it gets the path, and returns the note or <code>None</code>.</p>",
  add:[["find",`def find(path):
     # "/notes/2" -> note 2, or None
     return None`]],
- k:[['print(handle("GET", "/notes/2", "key-bo"))',"(200, {'id': 2, 'owner': 'bo', 'text': 'Call Di'})"],['print(handle("GET", "/notes/99", "key-bo"))',"(404, 'not found')"],['print(handle("GET", "/notes/cat", "key-bo")[0], handle("GET", "/notes/", "key-bo")[0])',"404 404"],['print(handle("GET", "/notes/" + "9" * 5000, "key-bo")[0], handle("GET", "/notes/٢", "key-bo")[0])',"404 404"]],
- h:['path.startswith("/notes/") tells you whether it\'s about one note.','path[len("/notes/"):] is the part after it. Use isascii() and isdecimal() before int(). (isdecimal() alone also accepts digits of other scripts, such as ٢. isdigit() even accepts signs such as ², which int() refuses.) int() also refuses more than 4,300 digits, so check len(part) too.',"notes.get(number) gives None if it isn't there."],
+ k:[['print(handle("GET", "/notes/2", "key-bo"))',"(200, {'id': 2, 'owner': 'bo', 'text': 'Call Di'})"],['print(handle("GET", "/notes/99", "key-bo"))',"(404, 'not found')"],['print(handle("GET", "/notes/cat", "key-bo")[0], handle("GET", "/notes/", "key-bo")[0])',"404 404"],['print(handle("GET", "/notes/" + "9" * 5000, "key-bo")[0], handle("GET", "/notes/٢", "key-bo")[0])',"404 404"],['for bad in [None, 5, [], {}]:\n    print(handle("GET", bad, "key-bo")[0])',"404\n404\n404\n404"]],
+ h:['path.startswith("/notes/") tells you whether it\'s about one note. It works only on text, so ask type(path) != str before it.','path[len("/notes/"):] is the part after it. Use isascii() and isdecimal() before int(). (isdecimal() alone also accepts digits of other scripts, such as ٢. isdigit() even accepts signs such as ², which int() refuses.) int() also refuses more than 4,300 digits, so check len(part) too.',"notes.get(number) gives None if it isn't there."],
  a:[["find",FIND],["handle",H(LIST0+"\n"+ONE)]]},
-{n:"Who are you?",t:'<p>Now lock the door. <code>tokens</code> says which token belongs to whom. If the token is missing or unknown, return <code>401</code> and <code>"log in first"</code>, for <b>every</b> request.</p>',
+{n:"Who are you?",t:'<p>Now lock the door. <code>tokens</code> says which token belongs to whom. If the token is missing, unknown or not text, return <code>401</code> and <code>"log in first"</code>, for <b>every</b> request.</p>',
  add:[["tokens",TOK]],
- k:[['print(handle("GET", "/notes"))',"(401, 'log in first')"],['print(handle("GET", "/notes/2", "key-wrong"))',"(401, 'log in first')"],['print(handle("GET", "/notes/1", "key-ana")[0])',"200"]],drops:[0],
- h:["tokens.get(token) gives the person's name, or None.","Put this check first, so that nothing can happen before it."],
+ k:[['print(handle("GET", "/notes"))',"(401, 'log in first')"],['print(handle("GET", "/notes/2", "key-wrong"))',"(401, 'log in first')"],['print(handle("GET", "/notes/1", "key-ana")[0])',"200"],['for bad in [[], {}, 5, ["key-ana"]]:\n    print(handle("GET", "/notes", bad)[0])',"401\n401\n401\n401"]],drops:[0],
+ h:["tokens.get(token) gives the person's name, or None. A list or a dictionary can't be looked up in a dictionary, so Python stops with a TypeError. Check first that the token is text.","Put this check first, so that nothing can happen before it."],
  a:[["tokens",TOK],["handle",H(WHO+"\n"+LIST0+"\n"+ONE)]],w:"That was authentication: who are you?"},
 {n:"Only your own",t:"<p>Ana can still read Bo's notes. That's one of the most common holes in real APIs. Fix it in both places:</p><ul><li><code>GET /notes</code> lists only the person's own notes.</li><li><code>GET /notes/2</code> gives 404 if the note belongs to someone else.</li></ul>",
  k:[['print([n["id"] for n in handle("GET", "/notes", "key-ana")[1]])',"[1, 3]"],['print([n["id"] for n in handle("GET", "/notes", "key-bo")[1]])',"[2]"],['print(handle("GET", "/notes/2", "key-ana"))',"(404, 'not found')"]],
@@ -210,13 +212,13 @@ const S=[
  k:[['print([handle("GET", "/notes", "key-ana", None, t)[0] for t in range(7)])',"[200, 200, 200, 200, 200, 429, 429]"],['for t in range(6):\n    handle("GET", "/notes", "key-ana", None, t)\nprint(handle("GET", "/notes", "key-bo", None, 6)[0], handle("GET", "/notes", "key-ana", None, 60)[0], handle("GET", "/notes", "key-ana", None, 60)[0])',"200 200 429"]],
  h:["First keep only the recent times: [t for t in seen.get(user, []) if now - t < 60]","If there are 5 or more, refuse. If not, add now and store the list."],
  a:[["seen","seen = {}"],["handle",H(GL+WHO+"\n"+LIM+"\n"+MINE+"\n"+POST+"\n"+ONEM+"\n"+DEL)]],w:"This limit counts only people who are logged in. Somebody who guesses tokens gets a 401 each time and is never slowed down, and seen never forgets a person who stopped coming. A real service also limits by address, and throws old entries away. Now go to the next section, and attack it."}];
-const P={key:"api",v:2,r:2,steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
+const P={key:"api",v:2,r:3,steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
 const AT=[["Ask without logging in",'print(handle("GET", "/notes/1")[0])',["401"],"A stranger reads a private note."],
 ["Read someone else's note",'print("Call Di" in str(handle("GET", "/notes/2", "key-ana")))',["False"],"Ana can read what Bo wrote."],
 ["Look for it in the list",'print("Call Di" in str(handle("GET", "/notes", "key-ana")))',["False"],"Bo's note leaks out through the list."],
 ["Delete someone else's note",'handle("DELETE", "/notes/2", "key-ana")\nprint(2 in notes)',["True"],"Ana can destroy Bo's data."],
 ["Write a note in someone else's name",'print(handle("POST", "/notes", "key-ana", {"text": "x", "owner": "bo", "id": 2}))',v=>!/'owner': 'bo'/.test(v)&&!/'id': 2\b/.test(v)&&/^\(201/.test(v),"A forged note gets in, or adding notes doesn't work yet."],
-["Send nonsense",'for d in [None, [], 5, "text", {"text": None}, {"text": ["a"]}]:\n    print(handle("POST", "/notes", "key-ana", d, 0)[0], end=" ")',v=>v.split(" ").every(x=>/^4\d\d$/.test(x)),"The server crashes, or saves nonsense."],
+["Send nonsense",'for d in [None, [], 5, "text", {"text": None}, {"text": ["a"]}]:\n    print(handle("POST", "/notes", "key-ana", d, 0)[0], end=" ")\nprint(handle("GET", None, "key-bo")[0], handle("GET", "/notes", ["key-bo"])[0])',v=>v.split(" ").every(x=>/^4\d\d$/.test(x)),"The server crashes, or saves nonsense."],
 ["Flood it",'print([handle("GET", "/notes", "key-ana", None, 0)[0] for i in range(50)].count(429) >= 40)',["True"],"One person can use up the whole server."]];
 $("atGo").addEventListener("click",()=>{const code=(SAVE.read("cs-proj").api||{}).code||"";let held=0;const rows=AT.map(([n,call,want,bad])=>{const r=PY.run(`${code}\nprint("@@@")\n${call}`,{input:"",echo:false}),got=r.out.split("@@@\n").pop().trim(),ok=!r.err&&(typeof want=="function"?want(got):want.includes(got));held+=ok;return `<div><b class="${ok?"ok":"no"}">${ok?"Held":"Broken"}</b> · ${n}${ok?"":`<br>${bad}${r.err?` (Your code stopped with ${esc(r.err.type)}.)`:""}`}</div>`});
  $("atL").innerHTML=rows.join("")+`<p><b>${held} of ${AT.length} held.</b> ${held==AT.length?"Your API stood up to all of them. Real attackers have a longer list, which is why professionals also use tested frameworks and outside reviews.":"Each broken one is a step above that isn't finished yet, or a bug to find."}</p>`});
