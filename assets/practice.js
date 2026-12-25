@@ -302,7 +302,7 @@ function read(t){t=String(t).trim().replace(/[−–]/g,"-").replace(/^\$\s*/,""
 /* "ok", "no", or a sentence that says what to fix */
 function judge(st,vals){const A=st.f?st.a:[st.a];let ok=true;for(let i=0;i<A.length;i++){const where=st.f?` in "${st.f[i]}"`:"";if(!String(vals[i]??"").trim())return st.f?`Something is missing${where}.`:"Type a number first.";const r=read(vals[i]);if(!r)return /\d\s+[\d.,]/.test(String(vals[i]))?`There's a space between the digits${where}. Did you mean one number? Write 1 1/2 as 1.5.`:`That isn't a number I can read${where}. Type something like 12, −3, 0.25 or 1/4.`;
   let v=r.v;if(r.pc&&!st.pc){if(!st.p)return `This isn't a percentage${where}. Leave out the % sign.`;v/=100}
-  const tol=(st.tol??.0005)+1e-9;if(st.p&&!r.pc&&v>1&&Math.abs(v/100-A[i])<=tol)return `A chance is never more than 1. Did you mean ${num(v)}%? Then type the % sign too.`;
+  const tol=(st.tol??(Number.isInteger(+A[i].toFixed(9))?0:.0005))+1e-9;if(st.p&&!r.pc&&v>1&&Math.abs(v/100-A[i])<=tol)return `A chance is never more than 1. Did you mean ${num(v)}%? Then type the % sign too.`;
   if(st.pc&&!r.pc&&v<1&&Math.abs(v*100-A[i])<=tol&&Math.abs(v-A[i])>tol)return `The question asks for percent. Your number would be ${num(v*100)}%.`;
   if(Math.abs(v-A[i])>tol)ok=false}return ok?"ok":"no"}
 const optT=o=>Array.isArray(o)?o[0]:o;

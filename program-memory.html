@@ -104,7 +104,7 @@ print(test())</pre>
 <p style="margin-top:14px"><b>If it never stops,</b> the pile grows until there's no room. That's a stack overflow. Python stops you first, with a RecursionError, usually after about 1,000 calls.</p>
 </div>
 <div class="panel"><pre style="margin:0 0 14px">def fact(n):
-    if n == 1:
+    if n <= 1:
         return 1
     return n * fact(n - 1)
 
@@ -291,7 +291,7 @@ gl:[
 quiz:[
 ["What happens to a function's stack frame when the function ends?",["It stays forever","It's removed","It moves to the disk","It's copied"],1,"The top tray comes off the pile."],
 ["In Python, a = [1, 2] and then b = a. You add 3 to b. What is a?",["[1, 2]","[1, 2, 3]","[3]","An error"],1,"Both names point to the same list."],
-["How do you get a separate list?",["b = a","b = a.copy()","b == a","copy b"],1,"Then changes to one don't touch the other."],
+["How do you get a separate list?",["b = a","b = a.copy()","b == a","copy b"],1,"Then adding to one list doesn't change the other. The copy is only one level deep, so lists inside the list are still shared. copy.deepcopy(a) copies those too."],
 ["What causes a stack overflow?",["A file that's too big","A function that keeps calling itself without stopping","Too many windows","A virus"],1,"Every call adds a frame, until there's no room."],
 ["With reference counting, when is an object removed?",["Every hour","When its count reaches 0","When you close the program","When it's big"],1,"Nothing points to it, so nobody can miss it."],
 ["Why isn't counting enough on its own?",["Numbers can be wrong","Two objects that point at each other keep each other's count above 0","It's too fast","It only works for text"],1,"That's why Python also checks for loops."],

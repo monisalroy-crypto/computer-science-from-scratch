@@ -290,6 +290,7 @@ const table=r=>`<table class="stack"><thead><tr><th>Test</th><th>Should be</th><
 /* the fixed tests first. If they all pass, new random ones: s is the page's own answer, which says what's right. One that failed is tried first the next time */
 const {int,pick:one,many}=PY.rnd,every=(src,x)=>{const r=check(src,x.p||"",x.t),n=r.filter(y=>y[3]).length;if(n<r.length)return{r,n,all:false,say:`<b>${n} of ${r.length}</b> tests pass.`};
  const more=[...(x.miss?[x.miss]:[]),...x.r()],q=check(src,x.p||"",more.map(e=>[e,PY.run(`${x.s}\n${x.p||""}\nanswer_ = ${e}\n`,{input:""}).get("answer_")])),f=q.find(y=>!y[3]);x.miss=f?f[0]:null;
+ if(!f&&x.lim){const m=x.lim(src);if(m)return{r,n,all:false,part:m,say:`<b>${n} of ${n}</b> tests pass, and so do ${q.length} more with new random values.`}}
  return f?{r:[...r,f],n,all:false,say:`<b>${n} of ${n}</b> tests pass, but a new one with random values doesn't. It's the last one in the table.`}:{r,n,all:true,say:`<b>${n} of ${n}</b> tests pass, and so do ${q.length} more with new random values, such as <code>${esc(q.at(-1)[0])}</code>.`}};
 const FZ=`def fizzbuzz(last):
     result = []
@@ -331,6 +332,25 @@ stepper("tsS",TX.map((s,k)=>({t:`Price <b>$${s.p}</b>. It needs a partner of 50 
 const W="lullaby",WX=[];{let a=0,best="";for(let i=0;i<W.length;i++){const j=W.slice(a,i).indexOf(W[i]),old=a;if(j>=0)a+=j+1;const now=W.slice(a,i+1),up=now.length>best.length;if(up)best=now;WX.push({a,i,old,now,best,up,rep:j>=0})}}
 stepper("wnS",WX.map(s=>({t:`The front takes in <b>${W[s.i]}</b>. `+(s.rep?`There's already one in the window, so the back moves past it. `:`It's new. `)+`Window: <b>${s.now}</b>. `+(s.up?`<span class="ok">Longest so far: ${s.best.length}.</span>`:`The longest is still ${s.best.length}.`)})),(_,k)=>{const s=WX[k];$("wnD").innerHTML=[...W].map((c,n)=>`<span class="${n>=s.a&&n<=s.i?"in":""}">${c}</span>`).join("");$("wnD").setAttribute("aria-label",`The word ${W}. The window holds ${s.now}`);$("wnC").innerHTML=`Longest so far: <b>${s.best}</b>, ${s.best.length} letter${s.best.length==1?"":"s"}`});
 
+/* a list that counts how often somebody looks at an item */
+const LOOK=`class Look_:
+    def __init__(self, items, looks):
+        self.items = items
+        self.looks = looks
+    def __len__(self):
+        return len(self.items)
+    def __getitem__(self, i):
+        if type(i) != int:
+            return Look_(self.items[i], self.looks)
+        self.looks[0] = self.looks[0] + 1
+        return self.items[i]
+    def index(self, x):
+        for i in range(len(self.items)):
+            if self[i] == x:
+                return i
+        raise ValueError("not in the list")
+    def count(self, x):
+        return sum([1 for y in self if y == x])`;
 const Q=[
 {n:"Two prices",q:"Give the <b>positions</b> of the two prices that add up to the target, smaller position first. Positions start at 0. If there's no such pair, give <code>None</code>.",
 c:`def two_prices(prices, target):
@@ -425,7 +445,11 @@ s:`def first_bad(versions):
         else:
             low = mid + 1
     return low
-`,t:[["first_bad([False, False, True, True])","2"],["first_bad([True])","0"],["first_bad([False, False])","2"],["first_bad([])","0"],["first_bad([False] * 700 + [True] * 300)","700"]],r:()=>[...many(3,()=>`first_bad([False] * ${int(1,400)} + [True] * ${int(1,400)})`),`first_bad([False] * ${int(1,9)})`],
+`,t:[["first_bad([False, False, True, True])","2"],["first_bad([True])","0"],["first_bad([False, False])","2"],["first_bad([])","0"],["first_bad([False] * 700 + [True] * 300)","700"]],r:()=>[...many(3,()=>`first_bad([False] * ${int(1,400)} + [True] * ${int(1,400)})`),`first_bad([False] * ${int(1,9)})`],lim:src=>{const k=int(300,800),q=PY.run(`${src}
+${LOOK}
+looks_ = [0]
+answer_ = first_bad(Look_([False] * ${k} + [True] * ${1000-k}, looks_))
+`,{input:""}),n=q.err?0:+q.get("looks_").replace(/\D/g,"");return n>100?`The answers are right, but your code looked at the list <b>${n} times</b> for 1,000 versions. Halving needs only about 10 looks. Can you skip half of the list each time?`:""},
 w:"O(log n): about 10 looks for 1,000 versions. What's always true: everything before low is good, and everything from high on is bad."},
 {n:"Climbing stairs",q:"You climb 1 or 2 stairs at a time. In <b>how many ways</b> can you climb n stairs? For 3 stairs there are 3: 1+1+1, 1+2 and 2+1.",
 c:`def ways(n):
@@ -581,7 +605,7 @@ w:"This is an LRU cache, for \"least recently used\". Many interviewers want it 
 ];
 window.INTERVIEW={Q,every,FZX};
 const solved=new Set;let qi=0,qh=0;
-const qrun=(s,o)=>{const q=PY.run(s,o),x=Q[qi];if(q.err){$("qM").innerHTML="";return q}const {r,all,say}=every(s,x);if(all&&s!=x.s)solved.add(qi);if(!q.out)q.out="Your code ran. The test results are below.";$("qM").innerHTML=`<p>${say} ${all?`<span class="ok">${s==x.s?"This is one good answer.":"Solved."}</span> ${x.w}`:"Take the first one that fails, and follow it through your code by hand."}</p>`+table(r)+(all?`<p>${solved.size} of ${Q.length} solved since you opened this page.</p>`:"");marks();return q};
+const qrun=(s,o)=>{const q=PY.run(s,o),x=Q[qi];if(q.err){$("qM").innerHTML="";return q}const {r,all,say,part}=every(s,x);if(all&&s!=x.s)solved.add(qi);if(!q.out)q.out="Your code ran. The test results are below.";$("qM").innerHTML=`<p>${say} ${all?`<span class="ok">${s==x.s?"This is one good answer.":"Solved."}</span> ${x.w}`:(p=>p||"Take the first one that fails, and follow it through your code by hand.")(part)}</p>`+table(r)+(all?`<p>${solved.size} of ${Q.length} solved since you opened this page.</p>`:"");marks();return q};
 const marks=()=>[...$("qB").children].forEach((b,k)=>{b.classList.toggle("on",k==qi);b.setAttribute("aria-pressed",k==qi);b.textContent=`${k+1}. ${Q[k].n}${solved.has(k)?" (solved)":""}`});
 $("qB").innerHTML=Q.map((x,k)=>`<button type="button" data-k="${k}"></button>`).join("");
 const qe=PY.mount($("qE"),{code:Q[0].c,rows:14,label:"Your answer",resetLabel:"Start this one again",run:qrun});

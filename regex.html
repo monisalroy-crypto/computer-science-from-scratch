@@ -60,7 +60,7 @@
 <tr><td><code>*</code></td><td>None, one or more</td><td><code>go*al</code> matches gal and goooal</td></tr>
 <tr><td><code>?</code></td><td>One or none, so it's optional</td><td><code>colou?r</code> matches color and colour</td></tr>
 <tr><td><code>{4}</code></td><td>Exactly that many</td><td><code>\d{4}</code> matches 2026</td></tr>
-<tr><td><code>^ $</code></td><td>The start and the end</td><td><code>^\d+$</code> means digits and nothing else</td></tr>
+<tr><td><code>^ $</code></td><td>The start and the end</td><td><code>^\d+$</code> means digits and nothing else. (In Python, <code>$</code> also fits just before a line break at the very end. Use <code>re.fullmatch</code> there)</td></tr>
 <tr><td><code>\</code></td><td>Takes away a special meaning</td><td><code>\.</code> matches a real period</td></tr>
 </tbody></table>
 </div></section>
@@ -182,7 +182,7 @@ quiz:[
 ["Which text does colou?r match?",["Only colour","Only color","Both color and colour","colouur"],2,"The ? makes the u optional."],
 ["What does the + mean in \\d+?",["Add the numbers","One or more digits","Exactly one digit","A plus sign"],1,"It repeats the thing just before it."],
 ["You want to match a real period. What do you write?",[".","\\.","[^.]","dot"],1,"On its own, a dot means any character. The backslash takes away that meaning."],
-["What does ^\\d{4}$ match?",["Any text with four digits in it somewhere","Exactly four digits and nothing else","Four letters","The number 4"],1,"^ is the start and $ is the end, so nothing else fits."],
+["On this page, which uses JavaScript's rules, what does ^\\d{4}$ match?",["Any text with four digits in it somewhere","Exactly four digits and nothing else","Four letters","The number 4"],1,"^ is the start and $ is the end, so nothing else fits. Python's $ would also allow one line break at the end, so use re.fullmatch there."],
 ["Which does gr[ae]y NOT match?",["gray","grey","graey","All of them match"],2,"Square brackets stand for one character, not two."],
 ["Why does \".+\" grab too much?",["It's broken","+ takes as much as it can, so it runs to the last quote","Quotes are special","It only works in Python"],1,"It's greedy. Use \".+?\" or \"[^\"]+\"."],
 ["What's the best way to check that an email address is real?",["A very long pattern","Count the letters","Send a message to it","Check that it ends in .com"],2,"A pattern only checks the shape."],

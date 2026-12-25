@@ -122,13 +122,15 @@ const TWICE=`def no_twice(pairs):
     if len(fields) < len(pairs):
         raise ValueError("a field comes twice")
     return fields`;
+const ODD=`def no_constant(name):
+    raise ValueError(name + " is not allowed in JSON")`;
 const READ=`import json
 
 def read_message(text):
     if type(text) != str:
         return None
     try:
-        message = json.loads(text, object_pairs_hook=no_twice)
+        message = json.loads(text, object_pairs_hook=no_twice, parse_constant=no_constant)
     except (ValueError, RecursionError):
         return None
     return message if type(message) == dict else None`;
@@ -162,13 +164,13 @@ ${b}    results.append({"id": message["id"], "patient": number, "test": message[
     seen[message["id"]] = message
     return "stored"`;
 const S=[
-{n:"Read the message",t:"<p>Messages arrive as text. Write <code>read_message(text)</code>, which returns the message as a dictionary. If the text isn't JSON, or if it's JSON but not a dictionary, return <code>None</code>. It must never crash, whatever it gets, even if it isn't text at all.</p><p><b>A trap:</b> a damaged message can hold the same field twice, such as two birth dates. Python would quietly keep the last one, and the result could land with the wrong patient. Such a message must give <code>None</code> too, because nobody can know which one is right.</p><p>The helper <code>no_twice</code> is ready. Hand it to Python like this: <code>json.loads(text, object_pairs_hook=no_twice)</code>. Python then calls it for every <code>{...}</code>, also the inner ones, and it raises a <code>ValueError</code> if a field comes twice.</p>",
- add:[["no_twice",TWICE],["read_message",`import json
+{n:"Read the message",t:"<p>Messages arrive as text. Write <code>read_message(text)</code>, which returns the message as a dictionary. If the text isn't JSON, or if it's JSON but not a dictionary, return <code>None</code>. It must never crash, whatever it gets, even if it isn't text at all.</p><p><b>A trap:</b> a damaged message can hold the same field twice, such as two birth dates. Python would quietly keep the last one, and the result could land with the wrong patient. Such a message must give <code>None</code> too, because nobody can know which one is right.</p><p>The helper <code>no_twice</code> is ready. Hand it to Python like this: <code>json.loads(text, object_pairs_hook=no_twice)</code>. Python then calls it for every <code>{...}</code>, also the inner ones, and it raises a <code>ValueError</code> if a field comes twice.</p><p><b>A second trap:</b> the JSON standard has no <code>NaN</code> and no <code>Infinity</code>, but Python reads them anyway. Other programs may refuse such a message, or read it differently, so it must give <code>None</code>. The helper <code>no_constant</code> is ready for this. Add <code>parse_constant=no_constant</code> in the same call.</p>",
+ add:[["no_twice",TWICE],["no_constant",ODD],["read_message",`import json
 
 def read_message(text):
     return json.loads(text)`]],
- k:[['print(read_message(\'{"id": "lab-1"}\'))',"{'id': 'lab-1'}"],['print(read_message(\'{"id": "lab\'), read_message(""), read_message("[1, 2]"))',"None None None"],['print(read_message(\'{"id": "lab-1", "id": "lab-2"}\'))\nprint(read_message(\'{"patient": {"name": "Ana Silva", "born": "1980-04-02", "born": "1992-11-30"}}\'))',"None\nNone"],['print(read_message(None), read_message(5), read_message("[" * 100000))',"None None None"]],
- h:["json.loads raises a ValueError when the text is damaged, and no_twice raises one when a field comes twice. One try and except catches both.","Two more things can go wrong. If it isn't text, check that first: type(text) != str. And thousands of brackets inside each other make Python give up with a RecursionError. You can catch two kinds at once: except (ValueError, RecursionError):","type(message) == dict checks what kind of thing you got."],a:[["no_twice",TWICE],["read_message",READ]]},
+ k:[['print(read_message(\'{"id": "lab-1"}\'))',"{'id': 'lab-1'}"],['print(read_message(\'{"id": "lab\'), read_message(""), read_message("[1, 2]"))',"None None None"],['print(read_message(\'{"id": "lab-1", "id": "lab-2"}\'))\nprint(read_message(\'{"patient": {"name": "Ana Silva", "born": "1980-04-02", "born": "1992-11-30"}}\'))',"None\nNone"],['print(read_message(None), read_message(5), read_message("[" * 100000))',"None None None"],['print(read_message(\'{"id": "lab-1", "note": NaN}\'), read_message(\'{"id": "lab-1", "note": Infinity}\'), read_message(\'{"id": "lab-1", "patient": {"age": -Infinity}}\'))',"None None None"],['print(read_message(\'{"id": "lab-1", "note": \' + "9" * 5000 + "}"))',"None"]],
+ h:["json.loads raises a ValueError when the text is damaged, no_twice raises one when a field comes twice, and no_constant raises one for NaN and Infinity. One try and except catches them all. (Python also raises it for a whole number with more than 4,300 digits.)","Two more things can go wrong. If it isn't text, check that first: type(text) != str. And thousands of brackets inside each other make Python give up with a RecursionError. You can catch two kinds at once: except (ValueError, RecursionError):","type(message) == dict checks what kind of thing you got."],a:[["no_twice",TWICE],["no_constant",ODD],["read_message",READ]]},
 {n:"What's missing?",t:"<p>Write <code>missing(message)</code>. It returns a list of the parts that aren't there, in this order: <code>id</code>, <code>patient</code>, <code>test</code>, <code>value</code>, <code>unit</code>. Something counts as missing if the key isn't there, or if its value is <code>None</code> or an empty text.</p><p>Watch out: a value of <code>0</code> is a real value, and isn't missing.</p>",
  add:[["missing",`def missing(message):
     return []`]],
@@ -256,7 +258,7 @@ def receive(text):
             allowed = True
     log.append((who, number, allowed))
     return current(number) if allowed else None`]],w:"The result got to the right place, once, in one unit, and you can show who looked at it."}];
-const P={key:"health",v:3,r:4,steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
+const P={key:"health",v:3,r:5,steps:S};window.PROJ=P;PROJECT.build($("pj"),P);
 PROJECT.decide($("dc"),[
 ["A name is spelled \"Bo Chan\" in the message and \"Bo Chen\" in the record. The birth date matches.",[["Match it automatically",0,"It's probably the same person. Probably isn't enough when a wrong match can harm someone."],["Put it on a list for a person to check",1,"It takes someone's time each day, but a human looks at the doubtful ones. Many hospitals work this way."],["Throw it away",0,"A result that someone is waiting for vanishes, and nobody knows."]]],
 ["In an emergency, a doctor who isn't on the team needs the record.",[["Refuse, because rules are rules",0,"The patient could come to harm while someone looks for permission."],["Let them in, ask for a reason, and check it later",1,"This is often called \"breaking the glass\". It only works if someone really reads those log entries afterward."],["Let every doctor see everything",0,"It's simple, and it opens the door to curiosity. Famous patients and neighbors get looked up."]]],

@@ -466,11 +466,12 @@ print(biggest)</pre>
 <li>A <b>recursive case</b>: do a little work, then call itself on a smaller problem.</li>
 </ul>
 <pre style="background:#05070d;color:#d7e0ff;border-radius:12px;padding:12px;font:14px/1.6 'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;overflow-x:auto">def factorial(n):
-    if n == 1:          # base case
+    if n <= 1:          # base case: 0! and 1! are both 1
         return 1
     return n * factorial(n - 1)   # recursive case
 
 factorial(4)   # 4 × 3 × 2 × 1 = 24</pre>
+<p>This works for whole numbers from 0 up. There's no factorial of a negative number, so a careful program would refuse one instead of answering 1.</p>
 <p>Each call waits on the <b>call stack</b> (see the Data structures lesson) until the one above it returns. Merge sort, earlier on this page, is recursive: sort each half, by sorting each half of that, and so on. Recursion is also natural for trees, like folders inside folders.</p>
 </div>
 <div class="panel">

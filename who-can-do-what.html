@@ -52,7 +52,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p class="msg" id="aaM" aria-live="polite" style="margin-top:14px"></p>
 <div class="row"><button type="button" class="primary" id="aaX" hidden>Next one</button></div>
 </div>
-<div class="panel"><p style="margin-top:0"><b>In web answers:</b></p><p><b>401</b> means "I don't know who you are. Sign in."</p><p style="margin-bottom:0"><b>403</b> means "I know who you are, and the answer is no."</p></div>
+<div class="panel"><p style="margin-top:0"><b>In web answers:</b></p><p><b>401</b> means "I don't know who you are. Sign in."</p><p style="margin-bottom:0"><b>403</b> means "I understood you, and the answer is no." Usually you're signed in, but may not do this.</p></div>
 </div>
 <h3 id="body" style="margin-top:28px">Your body as a password</h3>
 <p>A phone doesn't store a photo of your finger. It stores a few measurements from it, in a protected part of the chip. Each time, it compares: similar enough? So the answer is never simply yes or no, but "how similar", and somebody has to choose the limit:</p>
@@ -81,7 +81,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <h2>Look inside a token, and forge it</h2>
 <div class="two">
 <div>
-<p>A common kind of token is the <a class="term" href="#words" data-g="jwt">JWT</a>. It has three parts: how it's signed, what it says, and the signature. Anyone can <b>read</b> it, so never put secrets in. But can you change it?</p>
+<p>A common kind of token is the <a class="term" href="#words" data-g="jwt">JWT</a>. It has three parts: how it's signed, what it says, and the signature. Anyone who has it can <b>read</b> it, so never put secrets in. (This is about the usual, signed kind. There's also an encrypted kind.) But can you change it?</p>
 <div class="ctl"><label for="jwR">Role</label></div><div class="row" id="jwR"></div>
 <label class="sw"><input type="checkbox" id="jwF"> I also make up a new signature</label>
 <p class="msg" id="jwM" aria-live="polite" style="margin-top:14px"></p>
@@ -183,7 +183,7 @@ gl:[
 ["authn","Authentication","Checking who somebody is.","Showing your passport.","Password and a code"],
 ["authz","Authorization","Deciding what somebody may do.","Which doors your card opens.","\"Only managers can give refunds\""],
 ["sess","Session","The site's own note that you're signed in, found by a random number in a cookie.","A cloakroom ticket.","Ends when you sign out"],
-["jwt","JWT","A signed token that carries facts about you. Anyone can read it, and nobody can change it unnoticed.","A stamped festival wristband.","Often valid for minutes"],
+["jwt","JWT","A token that carries facts about you. The usual kind is signed: anyone who has it can read it, and nobody can change it unnoticed.","A stamped festival wristband.","Often valid for minutes"],
 ["sso","Single sign-on","Signing in once for many apps.","One key card for the whole building.","At most large companies"],
 ["oauth","OAuth","A way to let an app act for you, without giving it your password.","A valet key that starts the car but doesn't open the trunk.","\"Allow access to your photos?\""],
 ["oidc","OpenID Connect","A layer on OAuth that tells an app who you are.","A letter of introduction.","\"Sign in with Google\""],
@@ -193,8 +193,8 @@ gl:[
 ["lp","Least privilege","Giving only the rights that are needed.","The plumber gets the key to the cellar, not to the safe.","A report program that may only read"]
 ],
 quiz:[
-["\"I know who you are, but you may not open this.\" Which question was answered with no?",["Authentication","Authorization","Encryption","Backup"],1,"In web answers, that's 403."],
-["Why should you never put a secret into a JWT?",["It gets too long","Anyone who has it can read it","It's forbidden by law","It breaks the signature"],1,"Signed isn't the same as locked."],
+["\"I know who you are, but you may not open this.\" Which question was answered with no?",["Authentication","Authorization","Encryption","Backup"],1,"In web answers, that's usually 403."],
+["Why should you never put a secret into an ordinary, signed JWT?",["It gets too long","Anyone who has it can read it","It's forbidden by law","It breaks the signature"],1,"Signed isn't the same as locked. Only the rarer, encrypted kind hides what it says."],
 ["You change \"customer\" to \"admin\" in your token. What does a careful server do?",["Makes you admin","Refuses, because the signature no longer fits","Asks for money","Restarts"],1,"You'd need the server's key to sign it again."],
 ["What's the main point of OAuth?",["Longer passwords","An app can act for you without ever seeing your password","Faster pages","Hiding your name"],1,"And you can take the permission back."],
 ["\"Sign in with Google\" uses which layer to say who you are?",["OpenID Connect","SQL","DHCP","SMTP"],0,"It's built on top of OAuth."],

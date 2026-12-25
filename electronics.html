@@ -131,7 +131,7 @@ input[type=range]{width:100%}
 <tr><td>Readings jump about</td><td>Electrical noise adds small wobbles</td><td>Take several readings and average them</td></tr>
 <tr><td>Small changes are missed</td><td>The steps are too big</td><td>Use an ADC with more bits, which costs more or takes longer</td></tr>
 <tr><td>The program gets stuck</td><td>Bugs happen, and nobody is there to restart a fridge</td><td>Use a watchdog: a timer that restarts the chip if the program stops checking in</td></tr>
-<tr><td>The power fails</td><td>Batteries die</td><td>Decide beforehand what's safe. A fire door should unlock. A safe should stay locked</td></tr>
+<tr><td>The power fails</td><td>Batteries die</td><td>Decide beforehand what's safe. People must always be able to get out through an exit door. A safe should stay locked</td></tr>
 </tbody></table>
 <h3 style="margin-top:26px">How small are the steps?</h3>
 <label for="rsN"><b>Bits in the ADC:</b> <span id="rsV"></span></label><input type="range" id="rsN" min="4" max="16" value="10">
@@ -187,7 +187,7 @@ quiz:[
 ["Why put a diode across a lock or motor?",["To make it quieter","To absorb the voltage spike when it's switched off","To make it stronger","To change its color"],1,"Coils push back when they're switched off, and the spike can damage the chip."],
 ["You want your phone to turn on a kettle. What's the safe choice?",["Wire a relay into the kettle","Connect the plug to an Arduino","A ready-made smart plug that's rated for the kettle","Tape the switch down"],2,"Leave household electricity to finished, tested products."],
 ["The sensor reads 24.7 when the room is 25.0. What's a likely reason?",["The program is broken","The ADC works in steps, so it lands on the nearest one below","25 isn't a real number","The room moved"],1,"With 10 bits, each step here is about half a degree."],
-["A fire door has an electric lock. What should it do if the power fails?",["Unlock","Stay locked","Flash","Restart"],0,"People must be able to get out. Engineers decide the safe state beforehand."]
+["An exit door has an electric lock. What matters most if the power fails?",["People inside can still get out","Nobody can open it at all","The door flashes","The lock restarts"],0,"Some doors unlock. Others stay locked from the outside, but still open from the inside by hand. Local fire and building codes say what's allowed."]
 ]};
 </script>
 <script src="assets/site.js"></script>

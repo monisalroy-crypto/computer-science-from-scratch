@@ -157,7 +157,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <h2>The chip that guesses</h2>
 <div class="two">
 <div>
-<p>A processor starts the next orders before the last ones are finished. But at an "if", it doesn't know yet where to go. So it <b>guesses</b>, with the help of the past. If it's right, no time is lost. If it's wrong, it throws the work away.</p>
+<p>A processor starts the next orders before the last ones are finished. But at an "if", it doesn't know yet where to go. So it <b>guesses</b>, with the help of the past. If it's right, no time is lost. If it's wrong, it throws the work away. The program's results are the same as if it had never happened. But the work can leave traces, for example in the cache, and <a href="chip-security.html">attacks such as Spectre</a> read them.</p>
 <p>This simple <a class="term" href="#words" data-g="branch">predictor</a> remembers how sure it is. It must be wrong twice before it changes its mind. Choose what really happens:</p>
 <div class="row" id="guB"></div>
 <p class="msg" id="guM" aria-live="polite" style="margin-top:14px"></p>
@@ -345,7 +345,7 @@ quiz:[
 ["What's special about RISC-V?",["It's the fastest","Its instruction set is open for everyone to use","It needs no power","It's only for games"],1,"Nobody has to pay for the language itself."],
 ["Why do phones have small cores?",["For children","To save battery on easy work","They're cheaper to mail","For better photos"],1,"The big ones sleep most of the time."],
 ["What does SIMD do?",["It cools the chip","One order works on several numbers","It deletes files","It guesses"],1,"Like a cutter with eight blades."],
-["What happens when a chip guesses an \"if\" wrongly?",["The program crashes","It throws away the work it started and goes the other way","Nothing, it doesn't matter","It asks the user"],1,"The result is right in the end. Only time is lost."],
+["What happens when a chip guesses an \"if\" wrongly?",["The program crashes","It throws away the work it started and goes the other way","Nothing, it doesn't matter","It asks the user"],1,"The program's results stay right, and some time is lost. But traces can remain, for example in the cache. The Chip security lesson shows how attackers use them."],
 ["What's a TPU made for?",["Printing","Multiplying and adding, as AI needs it","Storing photos","Wi-Fi"],1,"It can do little else, but it does this very well."],
 ["Your laptop is slow when you write letters. Would a 32-core processor help?",["Yes, 32 times","Hardly. Writing doesn't need many cores","Yes, but only at night","It would get slower"],1,"First look at memory and disk."],
 ["Chip A has 5 GHz and needs 2 beats for each instruction. Chip B has 3 GHz and needs 1. Which is faster for the same instructions?",["A, because 5 is more than 3","B","Both the same","You can't tell without the color"],1,"A does 2.5 billion instructions a second, and B does 3 billion."],

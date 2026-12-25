@@ -73,7 +73,7 @@
 </div>
 <table class="stack" style="margin-top:22px"><thead><tr><th>Method</th><th>Plain meaning</th><th>Safe to send twice?</th></tr></thead><tbody>
 <tr><td>GET</td><td>Show me this</td><td>Yes. It changes nothing</td></tr>
-<tr><td>POST</td><td>Add a new one</td><td>No. You may get two</td></tr>
+<tr><td>POST</td><td>Hand something in, often to add a new one</td><td>Not by itself. You may get two</td></tr>
 <tr><td>PATCH</td><td>Change part of this one</td><td>It depends on the change</td></tr>
 <tr><td>PUT</td><td>Replace this one with what I'm sending</td><td>Yes. The end result is the same</td></tr>
 <tr><td>DELETE</td><td>Remove this one</td><td>Yes. It's still gone the second time</td></tr>
@@ -220,10 +220,10 @@ gl:[
 quiz:[
 ["Which job belongs to the backend?",["Making a button blue","Deciding the final price of an order","Scrolling the page","Choosing the font"],1,"The user's device can be tampered with. Rules about money belong on the server."],
 ["What does GET /books/2 ask for?",["Two new books","To delete book 2","The details of book number 2","The second page of the website"],2,"GET reads. The path says what to read."],
-["You press Pay twice, and a plain POST is sent twice. What might happen?",["Two orders","Nothing, ever","The first order is deleted","The server turns into a client"],0,"POST adds something new each time. The How apps talk lesson shows how a label on the request prevents this."],
+["You press Pay twice, and a plain POST is sent twice. What might happen?",["Two orders","Nothing, ever","The first order is deleted","The server turns into a client"],0,"Nobody promises that a repeated POST is harmless. Unless the server guards against it, the effect may happen twice. The How apps talk lesson shows how a label on the request prevents this."],
 ["Your phone app already checks the form. Why check again on the server?",["Servers get bored","It makes the page prettier","To slow down fast users","Someone can send a request without using your app"],3,"Checks on the phone help honest users. Checks on the server protect the data."],
 ["You're logged in as Ana and you ask for Omar's order. What should the server do?",["Show it, because you're logged in","Refuse, because you may not see it","Ask for a photo","Log Omar out"],1,"You passed authentication. This is authorization, and the answer is no."],
-["Which status code means \"you need to log in first\"?",["200","401","404","500"],1,"Its official name is Unauthorized, but it means that the server doesn't know who you are. 403 is for \"I know you, and no\"."],
+["Which status code means \"you need to log in first\"?",["200","401","404","500"],1,"Its official name is Unauthorized, but it means that the server doesn't know who you are. 403 means that the server understood you and refuses. Often that's because you're logged in, but may not do this."],
 ["How should a server keep passwords?",["As plain text, so support can help","Hashed with a slow password method and a salt","Written backwards","In the log"],1,"Then a stolen database doesn't hand over the passwords."],
 ["The database stops answering. What should the customer see?",["The full error, with the database address","Nothing at all","A clear apology, what to do next, and a reference","A 200, so that they don't worry"],2,"The technical details go in the log, where only the team can read them."],
 ["What does a status code starting with 5 mean?",["It worked","The request needs changing","The page moved","The server failed"],3,"4 points at the request. 5 points at the server."],

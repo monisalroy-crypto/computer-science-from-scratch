@@ -219,6 +219,25 @@ print(line.pop())         # Cem</pre>
 <p class="msg" id="tMsg" aria-live="polite"></p>
 </div>
 </div>
+<h3 id="visit" style="margin-top:28px">Visiting every node</h3>
+<p>Sometimes you need everything in the tree, not just one number. Going through all nodes is called a <b>traversal</b>, and the question is when you take the node itself: before, between or after its two sides. Take a tree with 4 at the top, 2 and 6 below it, and 1, 3, 5 and 7 as leaves.</p>
+<table class="stack"><thead><tr><th>Order</th><th>What it does at each node</th><th>Result</th><th>Good for</th></tr></thead><tbody>
+<tr><td>Pre-order</td><td>Node, left side, right side</td><td>4, 2, 1, 3, 6, 5, 7</td><td>Copying a tree, or printing folders with what's in them</td></tr>
+<tr><td>In-order</td><td>Left side, node, right side</td><td>1, 2, 3, 4, 5, 6, 7</td><td>In a search tree: everything in sorted order</td></tr>
+<tr><td>Post-order</td><td>Left side, right side, node</td><td>1, 3, 2, 5, 7, 6, 4</td><td>Adding up folder sizes, because the parts come first</td></tr>
+<tr><td>Level by level</td><td>The top row, then the next one</td><td>4, 2, 6, 1, 3, 5, 7</td><td>Finding what's closest to the top</td></tr>
+</tbody></table>
+<pre>tree = (4, (2, (1, None, None), (3, None, None)),
+           (6, (5, None, None), (7, None, None)))
+
+def in_order(node):
+    if node is None:          # nothing here, so stop
+        return []
+    value, left, right = node
+    return in_order(left) + [value] + in_order(right)
+
+print(in_order(tree))         # [1, 2, 3, 4, 5, 6, 7]</pre>
+<p>Move <code>[value]</code> to the front for pre-order, or to the end for post-order. The first three go deep before they go wide, and a function that <a href="07-algorithms.html#recursion">calls itself</a> does that by nature. Level by level needs a line (a queue) instead.</p>
 </div></section>
 
 <section class="band pale" id="graph"><div class="in">

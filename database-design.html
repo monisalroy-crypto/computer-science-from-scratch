@@ -58,6 +58,12 @@
 <div class="panel tw sets" id="nfT" tabindex="0" aria-label="The tables at this step"></div>
 </div>
 <div class="note" style="margin-top:20px"><b>An old saying sums it up:</b> every column should depend on the key, the whole key, and nothing but the key.</div>
+<table class="stack" style="margin-top:20px"><thead><tr><th>Step</th><th>The question</th><th>What goes wrong otherwise</th></tr></thead><tbody>
+<tr><td>First normal form</td><td>Does each cell hold only one value?</td><td>"Mug, Pen" in one cell is hard to count, search or link</td></tr>
+<tr><td>Second normal form</td><td>If the key has several columns: does every other column need all of them?</td><td>The price of a mug is repeated in every order that has one</td></tr>
+<tr><td>Third normal form</td><td>Does every column depend on the key itself, and not on another column?</td><td>Sam's town is repeated in each of Sam's orders, and one copy gets forgotten</td></tr>
+</tbody></table>
+<p>All three prevent the same trouble: a fact that's stored twice can disagree with itself. Sometimes teams repeat a fact on purpose, to make reading faster. Then the program must keep the copies in step.</p>
 </div></section>
 
 <section class="band pale" id="er"><div class="in">
@@ -71,6 +77,14 @@
 </div>
 <div class="panel"><svg id="erD" viewBox="0 0 340 200" role="img"></svg><p class="muted" style="margin:10px 0 0">The three-pronged end means "many".</p></div>
 </div>
+<h3 id="totables" style="margin-top:28px">From the drawing to the tables</h3>
+<p>Each box becomes a table, and each fact about it becomes a column. The lines become keys:</p>
+<table class="stack"><thead><tr><th>The line</th><th>Where the link goes</th><th>Example</th></tr></thead><tbody>
+<tr><td>One to one</td><td>Often one table is enough. If there are two, one holds the other's key, and no key may appear twice</td><td>A person and a passport</td></tr>
+<tr><td>One to many</td><td>A foreign key on the "many" side</td><td>Each order holds a <code>customer_id</code></td></tr>
+<tr><td>Many to many</td><td>A third table with both keys</td><td>Each row links one student with one class</td></tr>
+</tbody></table>
+<p>Ask one more question about each end: may it be empty? A customer can have no orders yet, but an order without a customer makes no sense. So <code>customer_id</code> gets the rule NOT NULL.</p>
 </div></section>
 
 <section class="band" id="rules"><div class="in">

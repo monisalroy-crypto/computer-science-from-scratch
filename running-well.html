@@ -129,7 +129,7 @@ database    #########  2.7 s</pre>
 <h2>Why the average lies</h2>
 <div class="two">
 <div>
-<p>"Our pages take 0.3 seconds on average." It sounds good. But who are the people who wait? Teams look at <a class="term" href="#words" data-g="pct">percentiles</a> instead. <b>p95</b> means: 95 of 100 visits were at least this quick.</p>
+<p>"Our pages take 0.3 seconds on average." It sounds good. But who are the people who wait? Teams look at <a class="term" href="#words" data-g="pct">percentiles</a> instead. <b>p95</b> means: about 95 of 100 visits took this long or less.</p>
 <div class="ctl"><label>Visits out of 100 that hit a slow machine: <span id="avV"></span><input type="range" id="avR" min="0" max="12"></label></div>
 <p class="msg" id="avM" aria-live="polite" style="margin-top:14px"></p>
 </div>
@@ -253,7 +253,7 @@ gl:[
 ["log","Log","Lines of text about single events.","A diary.","\"Payment 8812 refused\""],
 ["trace","Trace","The path of one request through all the parts, with times.","Tracking a package.","Shop, then stock, then bank"],
 ["obs","Observability","Being able to see from outside what's going on inside.","A car with good instruments.","Metrics, traces and logs together"],
-["pct","Percentile","The value that a certain share of all cases stays below.","\"Taller than 95 of 100 children.\"","p95 = 0.8 seconds"],
+["pct","Percentile","The value that a certain share of all cases doesn't go above.","\"Taller than 95 of 100 children.\"","p95 = 0.8 seconds"],
 ["oncall","On call","Being the person who's called when something breaks.","A doctor with a pager.","One week each, in turns"],
 ["runbook","Runbook","Written steps for a known problem.","The instructions beside a fire extinguisher.","\"If the disk is full, then…\""],
 ["prof","Profiler","Shows where a program spends its time.","A stopwatch for each part of the kitchen.","62% in the database"],
@@ -266,7 +266,7 @@ quiz:[
 ["The error budget is used up. What does a sensible team do?",["Release more features","Pause new things and repair what breaks","Raise the prices","Switch off the measuring"],1,"The number decides, not the mood."],
 ["Which of these is one of the four signals?",["The color of the page","How many requests fail","The number of employees","The weather"],1,"Slow, busy, errors, full."],
 ["Which clue shows in WHICH part a request got stuck?",["A trace","The average","The logo","A backup"],0,"It follows one request through all the parts."],
-["What does \"p95 is 2 seconds\" mean?",["95 people waited 2 seconds","95 of 100 visits took at most 2 seconds","Everything takes 2 seconds","95% of visits failed"],1,"And 5 of 100 took even longer."],
+["What does \"p95 is 2 seconds\" mean?",["95 people waited 2 seconds","95 of 100 visits took at most 2 seconds","Everything takes 2 seconds","95% of visits failed"],1,"The slowest 5 or so took at least that long."],
 ["What should wake somebody at night?",["One slow visit","Customers can't pay","A disk that will be full in three weeks","A new version of a library"],1,"People are affected, and someone can act."],
 ["A part takes 5% of the time. What's the most you can save by speeding it up?",["5%","50%","95%","Everything"],0,"Amdahl's law. So measure first."],
 ["You make a backup every 24 hours. How much work can you lose at worst?",["Nothing","Almost a whole day","A minute","A year"],1,"Everything since the last backup."],
