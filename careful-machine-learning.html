@@ -147,7 +147,7 @@
 <div class="card"><h3>The tools</h3><p>A list of the libraries and their versions.</p></div>
 <div class="card"><h3>The seed</h3><p>The start number for all random choices. Then try several seeds, and report them all, not just the best.</p></div>
 </div>
-<p style="margin-top:16px">Even so, two graphics chips can add numbers in a different order and end up with slightly different results. Report the spread, and it won't matter.</p>
+<p style="margin-top:16px">Even so, two graphics chips can add numbers in a different order and end up with slightly different results. Report the spread as well. Then others can see whether their result fits yours, even if it isn't exactly the same.</p>
 <h3 style="margin-top:26px">Try it in Python</h3>
 <p>Five-fold cross-validation from scratch. The "model" guesses the average of its k nearest neighbors. Which k does best?</p>
 <div id="mE"></div>
@@ -227,9 +227,9 @@ function temp(){const T=+$("tp").value/10,B=Array.from({length:5},()=>[0,0,0]);f
 $("tp").addEventListener("input",temp);
 /* bootstrap */
 const BN=[20,50,200,1000,5000];
-function boot(){const n=BN[+$("bn").value],r=rng(n),c=[];for(let i=0;i<1000;i++){let k=0;if(n>1000){const u=Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r());k=Math.round(n*.9+u*Math.sqrt(n*.09))}else for(let j=0;j<n;j++)k+=r()<.9;c.push(k/n*100)}c.sort((a,b)=>a-b);const lo=c[25],hi=c[974],H=Array(31).fill(0);for(const v of c){const b=Math.round(v)-70;if(b>=0)H[b]++}const mx=Math.max(...H);$("bnV").textContent=n.toLocaleString("en-US")+" examples";
- $("bnS").innerHTML=H.map((h,i)=>`<rect x="${16+i*10}" y="${180-h/mx*150}" width="8.5" height="${h/mx*150}" fill="${i+70>=Math.round(lo)&&i+70<=Math.round(hi)?"var(--blue)":"var(--soft)"}"/>`).join("")+`<path d="M12 180H330" stroke="currentColor"/>`+[70,80,90,100].map(v=>`<text x="${20+(v-70)*10}" y="200" text-anchor="middle" font-size="14" fill="currentColor">${v}%</text>`).join("");$("bnS").setAttribute("aria-label",`Scores of 1,000 repeats spread from about ${m1(lo,1)} to ${m1(hi,1)} percent.`);
- $("bnM").innerHTML=`The score is 90%. In 1,000 repeats, 95 of 100 land between <b>${m1(lo,1)}% and ${m1(hi,1)}%</b>. ${n<=50?"That's a wide range.":n>=1000?"Now one point of difference starts to mean something.":"Better, but still several points wide."}`}
+function boot(){const n=BN[+$("bn").value],r=rng(n),c=[];for(let i=0;i<1000;i++){let k=0;if(n>1000){const u=Math.sqrt(-2*Math.log(1-r()))*Math.cos(2*Math.PI*r());k=Math.round(n*.9+u*Math.sqrt(n*.09))}else for(let j=0;j<n;j++)k+=r()<.9;c.push(k/n*100)}c.sort((a,b)=>a-b);const lo=c[25],hi=c[974],H=Array(51).fill(0);for(const v of c)H[Math.max(0,Math.round(v)-50)]++;const mx=Math.max(...H);$("bnV").textContent=n.toLocaleString("en-US")+" examples";
+ $("bnS").innerHTML=H.map((h,i)=>`<rect x="${16+i*6}" y="${180-h/mx*150}" width="5" height="${h/mx*150}" fill="${i+50>=Math.round(lo)&&i+50<=Math.round(hi)?"var(--blue)":"var(--soft)"}"/>`).join("")+`<path d="M12 180H330" stroke="currentColor"/>`+[50,60,70,80,90,100].map(v=>`<text x="${18.5+(v-50)*6}" y="200" text-anchor="middle" font-size="14" fill="currentColor">${v}%</text>`).join("");$("bnS").setAttribute("aria-label",`Scores of 1,000 repeats spread from about ${m1(lo,1)} to ${m1(hi,1)} percent.`);
+ $("bnM").innerHTML=`The score is 90%. In 1,000 repeats, 95 of 100 land between <b>${m1(lo,1)}% and ${m1(hi,1)}%</b>. ${n<=50?"That's a wide range.":n>=1000?"Now one point of difference starts to mean something.":"Better, but still several points wide."}${n>1000?" (To save time, this page draws the repeats for this size from a bell curve instead of picking every example.)":""}`}
 $("bn").addEventListener("input",boot);
 PY.mount($("mE"),{code:`# (hours of sun, liters of lemonade sold)
 data = [(1, 12), (9, 58), (4, 27), (7, 49), (2, 15), (6, 36), (10, 57),

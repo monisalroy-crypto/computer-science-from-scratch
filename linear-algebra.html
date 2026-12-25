@@ -82,7 +82,7 @@
 </div>
 <div class="panel"><div class="bars" id="dB" style="margin-top:0"></div><p class="msg" id="dM" aria-live="polite" style="margin:14px 0 0"></p></div>
 </div>
-<p style="margin-top:16px">The percentage divides the dot product by the two lengths, so that someone who gives high scores to everything doesn't win every time. That's called <a class="term" href="#words" data-g="cos">cosine similarity</a>. It stands for the angle between the two arrows: 100% means 0 degrees, the same direction. 0% means 90 degrees, a right angle. Recommendation systems and AI search both use it, usually beside other methods.</p>
+<p style="margin-top:16px">The percentage divides the dot product by the two lengths, so that someone who gives high scores to everything doesn't win every time. That's called <a class="term" href="#words" data-g="cos">cosine similarity</a>. It stands for the angle between the two arrows: 100% means 0 degrees, the same direction. 0% means 90 degrees, a right angle. (An arrow of length 0 has no direction, so there's nothing to compare.) Recommendation systems and AI search both use it, usually beside other methods.</p>
 </div></section>
 
 <section class="band" id="mat"><div class="in">
@@ -213,7 +213,7 @@ let tg=[1,2];function mix(){const a=+$("aA").value,b=+$("aB").value,x=2*a-b,y=a+
 const FM=["Space film","Love story","Scary film","Cartoon"],PP=[["Amir",[5,-3,4,-1]],["Bea",[-4,5,-5,3]],["Chen",[2,2,-2,5]]],my=[4,-2,3,1];
 $("dF").innerHTML=FM.map((f,i)=>`<label>${f}: <span id="df${i}V"></span><input type="range" id="df${i}" min="-5" max="5" value="${my[i]}"></label>`).join("");
 function taste(){const v=FM.map((_,i)=>{const x=+$("df"+i).value;$(`df${i}V`).textContent=m1(x);return x}),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),L=a=>Math.sqrt(dot(a,a)),r=PP.map(([n,w])=>[n,w,dot(v,w),L(v)?dot(v,w)/L(v)/L(w):0]),best=r.slice().sort((a,b)=>b[3]-a[3])[0];
- $("dB").innerHTML=r.map(([n,w,d,c])=>`<div class="bar"><b>${n}</b><div class="track"><div class="fill" style="width:${Math.abs(c)*100}%;background:${c<0?"var(--bad)":"var(--fill)"}"></div><em>${Math.round(Math.abs(c)*100)}% ${c<0?"opposite":"alike"}</em></div></div>`).join("");
+ $("dB").innerHTML=r.map(([n,w,d,c])=>`<div class="bar"><b>${n}</b><div class="track"><div class="fill" style="width:${Math.abs(c)*100}%;background:${c<0?"var(--bad)":"var(--fill)"}"></div><em>${L(v)?`${Math.round(Math.abs(c)*100)}% ${c<0?"opposite":"alike"}`:"no direction"}</em></div></div>`).join("");
  const b=best;$("dM").innerHTML=!L(v)?"All your scores are 0, so there's no direction to compare.":`Your closest match is <b>${b[0]}</b>, whose scores are [${b[1].map(m1).join(", ")}].<br>Dot product: ${v.map((x,i)=>`${m1(x)}×${m1(b[1][i])}`).join(" + ")} = <b>${m1(b[2])}</b>`}
 FM.forEach((_,i)=>$("df"+i).addEventListener("input",taste));
 

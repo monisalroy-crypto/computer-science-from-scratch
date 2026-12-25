@@ -159,7 +159,7 @@ print(max(tries, key=chance))</pre>
 <p class="msg" id="lkM" aria-live="polite" style="margin-top:14px"></p>
 <div class="row"><button type="button" class="primary" id="lkX" hidden>Next one</button></div>
 </div>
-<div class="panel"><p style="margin-top:0"><b>The question to ask:</b> at the moment when we need the prediction, would we really know this?</p><p style="margin-bottom:0">And be suspicious of a score that's too good. In real projects, 99.9% usually means a leak, not a genius.</p></div>
+<div class="panel"><p style="margin-top:0"><b>The question to ask:</b> at the moment when we need the prediction, would we really know this?</p><p style="margin-bottom:0">And be suspicious of a score that's too good. In real projects, 99.9% is a reason to look for a leak, not a genius.</p></div>
 </div>
 <h3 id="prepare" style="margin-top:28px">Getting the data ready</h3>
 <p>Real data is untidy: empty fields, words where you need numbers, and one column in grams while another is in tons. Each repair is a decision that changes the result.</p>
@@ -207,7 +207,7 @@ mae = sum(miss) / n
 sq = sum(m*m for m in miss) / n
 print(mae, round(sq ** 0.5, 1))</pre>
 <p>It prints <code>3.0 4.6</code>. The first is the average miss, <b>MAE</b>. The second, <b>RMSE</b>, squares the misses first, so one big one weighs more. Take it if big misses are especially bad.</p>
-<p>For yes or no, a model usually gives a number, and you choose the limit. Each limit catches some real cases and raises some false alarms. Draw both for all limits, and you get the <b>ROC curve</b>. The area under it, the <b>AUC</b>, is 1 for perfect and 0.5 for a coin toss. It has a simple meaning: how often does a real case get a higher number than a false one?</p>
+<p>For yes or no, a model usually gives a number, and you choose the limit. Each limit catches some real cases and raises some false alarms. Draw both for all limits, and you get the <b>ROC curve</b>. The area under it, the <b>AUC</b>, is 1 for perfect and 0.5 for a coin toss. It has a simple meaning: how often does a real case get a higher number than a false one? (If both get the same number, that counts as half.)</p>
 </div></section>
 
 <section class="band pale" id="trap"><div class="in">
@@ -237,7 +237,7 @@ print(mae, round(sq ** 0.5, 1))</pre>
 <h2>After launch: the world moves</h2>
 <div class="two">
 <div>
-<p>A model learned from last year's world. Then prices rise, slang changes, a new product appears. The model stays the same, and slowly gets worse. That's <a class="term" href="#words" data-g="drift">drift</a>.</p>
+<p>A model learned from last year's world. Then prices rise, slang changes, a new product appears. The model stays the same, and often slowly gets worse. That's <a class="term" href="#words" data-g="drift">drift</a>.</p>
 <div class="ctl"><label>Months after launch: <span id="dfV"></span><input type="range" id="dfR" min="0" max="12" value="0"></label></div>
 <label class="sw"><input type="checkbox" id="dfC"> Retrain every 3 months</label>
 <p class="msg" id="dfM" aria-live="polite" style="margin-top:8px"></p>
@@ -260,7 +260,7 @@ print(mae, round(sq ** 0.5, 1))</pre>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Split the data into training, validation and test sets.<span><a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets">Datasets: Dividing the original dataset</a>, Google.</span></li><li>The horse that watched faces, 1907.<span><a href="https://en.wikipedia.org/wiki/Clever_Hans">Clever Hans</a>, Wikipedia.</span></li><li>Wolves in snow, a trap set on purpose.<span><a href="https://ar5iv.labs.arxiv.org/html/1602.04938">&quot;Why Should I Trust You?&quot; Explaining the Predictions of Any Classifier</a>, Ribeiro and others, 2016.</span></li><li>Modern networks are often too sure.<span><a href="https://ar5iv.labs.arxiv.org/html/1706.04599">On Calibration of Modern Neural Networks</a>, Guo and others, 2017.</span></li></ul>
+<ul><li>Split the data into training, validation and test sets.<span><a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets">Datasets: Dividing the original dataset</a>, Google.</span></li><li>The horse that watched faces, 1907.<span><a href="https://en.wikipedia.org/wiki/Clever_Hans">Clever Hans</a>, Wikipedia.</span></li><li>Wolves in snow, a trap set on purpose.<span><a href="https://ar5iv.labs.arxiv.org/html/1602.04938">&quot;Why Should I Trust You?&quot; Explaining the Predictions of Any Classifier</a>, Ribeiro and others, 2016.</span></li><li>Modern networks are often too sure.<span><a href="https://ar5iv.labs.arxiv.org/html/1706.04599">On Calibration of Modern Neural Networks</a>, Guo and others, 2017.</span></li><li>Ties count one half in AUC.<span><a href="https://arxiv.org/pdf/1903.04881.pdf">ROC and AUC with a Binary Predictor: a Potentially Misleading Metric</a>, John Muschelli, arXiv.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets">Google, dividing the data</a>. The houses, customers, emails and drift chart are made up for this lesson. The learning on this page is real and runs on your device.</p></div></div><!--/sources-->
 </div></section>
 
@@ -281,7 +281,7 @@ gl:[
 ["leak","Data leakage","When the training data gives away the answer.","A question paper with the answers on the back.","\"Date of refund\" when predicting refunds"],
 ["fp","False alarm (false positive)","The model said yes, but the truth was no.","A smoke alarm set off by toast.","A real email in the spam folder"],
 ["fn","Miss (false negative)","The model said no, but the truth was yes.","A smoke alarm that sleeps through a fire.","Spam in your inbox"],
-["drift","Drift","The world changes, so an old model gets worse.","An old map of a growing city.","New slang, new prices"]
+["drift","Drift","The world changes, so an old model may get worse.","An old map of a growing city.","New slang, new prices"]
 ],
 quiz:[
 ["What does gradient descent do?",["Tries every possible setting","Changes the numbers step by step to be less wrong","Deletes bad data","Draws charts"],1,"Each step goes the way that lowers the loss."],

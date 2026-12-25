@@ -56,7 +56,7 @@ canvas.px{width:100%;height:auto;image-rendering:pixelated;border-radius:6px;dis
 <p style="margin-top:0"><b>Secret:</b> only the right people can read it. <br>Tool: encryption</p>
 <p><b>Unchanged:</b> nobody altered it on the way. <br>Tool: a keyed fingerprint</p>
 <p><b>Genuine:</b> it's from who it says. <br>Tool: a signature, with a certificate</p>
-<p style="margin-bottom:0"><b>Can't be denied:</b> the sender can't say later "that wasn't me". <br>Tool: a signature</p></div>
+<p style="margin-bottom:0"><b>Hard to deny:</b> it's strong evidence that the sender's key was used. It doesn't prove who used the key, because keys can be stolen. <br>Tool: a signature</p></div>
 </div>
 <h3 id="views" style="margin-top:28px">Three ways to look at a lock</h3>
 <p>A bridge can be looked at in three ways. Why does this shape carry weight? How exactly is it built? And is it the right bridge for this river? Cryptography is looked at in three ways too.</p>
@@ -215,7 +215,7 @@ print(times(amy, B) ==
 </div>
 <div class="panel"><svg id="tlD" viewBox="0 0 340 270" role="img"></svg></div>
 </div>
-<p style="margin-top:16px">The keys are thrown away afterwards. So even if a thief steals the shop's private key next year, yesterday's recorded traffic stays locked. That's called <a class="term" href="#words" data-g="fs">forward secrecy</a>.</p>
+<p style="margin-top:16px">The keys are thrown away afterwards. So even if a thief steals the shop's private key next year, yesterday's recorded traffic stays locked. That's called <a class="term" href="#words" data-g="fs">forward secrecy</a>. One exception: on a repeat visit, TLS 1.3 can send a first bit of data at once, before fresh keys are agreed (0-RTT). That early data doesn't have this protection.</p>
 <h3 id="ratchet" style="margin-top:28px">A new key for every message</h3>
 <p>In a chat, two phones may stay connected for years. If a thief gets the key once, must everything be lost, the past and the future? Messengers such as Signal and WhatsApp avoid that with two tricks at once.</p>
 <p><b>The past.</b> After each message, the key is put through a one-way function. The result is the next key, and the old one is deleted. You can go forward, never back.</p>
