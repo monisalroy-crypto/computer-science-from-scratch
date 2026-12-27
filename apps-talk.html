@@ -156,6 +156,16 @@
 <div id="kfRd"></div>
 <p class="msg" id="kfMsg" style="margin-top:14px" aria-live="polite"></p>
 </div>
+<h3 id="outbox" style="margin-top:28px">A crash between two steps</h3>
+<p>For each order, the shop does two things. It writes the order into its database, and it sends the event "order 7 placed", so that the email program and the warehouse can start. If the power fails right after the first step, order 7 is in the database, but the other programs don't know about it.</p>
+<p>Swapping the steps doesn't help. Then you could announce an order that was never saved. The trouble is that one job touches two systems, and there's no "all or nothing" across both.</p>
+<p>The trick is to write the announcement into the database too:</p>
+<ol>
+<li>In <b>one transaction</b>, save the order and add a row to a table called <b>outbox</b>: "tell everyone about order 7". The database keeps both or neither.</li>
+<li>A small helper program looks into the outbox, sends each message, and then deletes the row.</li>
+<li>If something crashes, the row is still there. The helper sends it later.</li>
+</ol>
+<p>This is called a <b>transactional outbox</b>. One catch remains: the helper may crash after sending and before deleting. Then the same message goes out twice. So the receivers must cope with repeats, and <a href="#retry">Trying again without paying twice</a> shows how.</p>
 </div></section>
 
 <section class="band pale" id="micro"><div class="in">
@@ -174,6 +184,16 @@
 <tr><td><b>Finding a fault</b></td><td>Look in one place.</td><td>Follow a request through many places.</td></tr>
 <tr><td><b>Many teams</b></td><td>They get in each other's way.</td><td>Each team looks after its own part.</td></tr>
 </tbody></table></div>
+<h3 id="find" style="margin-top:28px">How do services find each other?</h3>
+<p>The order service needs the stock service. But where is it? Copies come and go all day, and each new copy gets a new address. An address written into the program would soon be wrong.</p>
+<p>So there's a phone book that's always kept up to date. Finding an address in it is called <b>service discovery</b>:</p>
+<ul>
+<li><b>Sign up:</b> each new copy is added to the book when it starts.</li>
+<li><b>Look up:</b> the order service asks for the name "stock" and gets an address that works right now.</li>
+<li><b>Cross out:</b> every few seconds, each copy is asked "Are you all right?" That's a <b>health check</b>. A copy that doesn't answer is taken out of the book.</li>
+</ul>
+<p>In Kubernetes, you hardly notice this. All copies of the stock service share one name and one address that stay the same. The name is looked up with DNS, the same kind of directory that turns website names into addresses. Behind that address, the system keeps the list of copies that are ready for work. You tell it how to ask. If you don't, every copy that runs counts as ready, even one that's stuck.</p>
+<p>The book can be a few seconds behind. So a request may still go to a copy that has just died. That's why a caller also needs a time limit and a second try.</p>
 <h3 id="conway" style="margin-top:28px">Programs look like the teams that build them</h3>
 <p>In 1968, Melvin Conway noticed that organizations build systems that are a copy of how their people talk to each other. If three teams write a compiler, you're likely to get a compiler in three parts. This became known as <b>Conway's law</b>.</p>
 <p>It's a good test for microservices. If one team looks after nine small services, it has all the trouble of a network and none of the freedom. If nine teams must change one program, they stand in each other's way. So the question isn't only "How do we cut the program?" It's also "Who will look after each part?"</p>
@@ -276,7 +296,7 @@ with socket.create_connection(("127.0.0.1", 5000)) as c:
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>US rules require health plan data-sharing APIs, mostly from January 2027.<span><a href="https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f">CMS Interoperability and Prior Authorization Final Rule CMS-0057-F</a>, Centers for Medicare &amp; Medicaid Services. This can change. Next check due: January 2027.</span></li><li>Uber handles trillions of Kafka messages a day.<span><a href="https://uber.com/blog/kafka-async-queuing-with-consumer-proxy">Enabling Seamless Kafka Async Queuing with Consumer Proxy</a>, Uber, 2021.</span></li><li>A repeated request with the same key is carried out only once.<span><a href="https://docs.stripe.com/api/idempotent_requests">Idempotent requests</a>, Stripe.</span></li><li>Stripe keeps retrying a webhook for up to three days.<span><a href="https://docs.stripe.com/webhooks">Receive Stripe events in your webhook endpoint</a>, Stripe. This can change. Next check due: December 2027.</span></li><li>Reading doesn&#x27;t remove anything from Kafka.<span><a href="https://kafka.apache.org/intro/">Introduction</a>, Apache Kafka.</span></li><li>Conway&#x27;s law, 1968.<span><a href="https://www.martinfowler.com/bliki/ConwaysLaw.html">Conway&#x27;s Law</a>, Martin Fowler.</span></li></ul>
+<ul><li>US rules require health plan data-sharing APIs, mostly from January 2027.<span><a href="https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f">CMS Interoperability and Prior Authorization Final Rule CMS-0057-F</a>, Centers for Medicare &amp; Medicaid Services. This can change. Next check due: January 2027.</span></li><li>Uber handles trillions of Kafka messages a day.<span><a href="https://uber.com/blog/kafka-async-queuing-with-consumer-proxy">Enabling Seamless Kafka Async Queuing with Consumer Proxy</a>, Uber, 2021.</span></li><li>A repeated request with the same key is carried out only once.<span><a href="https://docs.stripe.com/api/idempotent_requests">Idempotent requests</a>, Stripe.</span></li><li>Stripe keeps retrying a webhook for up to three days.<span><a href="https://docs.stripe.com/webhooks">Receive Stripe events in your webhook endpoint</a>, Stripe. This can change. Next check due: December 2027.</span></li><li>Reading doesn&#x27;t remove anything from Kafka.<span><a href="https://kafka.apache.org/intro/">Introduction</a>, Apache Kafka.</span></li><li>Conway&#x27;s law, 1968.<span><a href="https://www.martinfowler.com/bliki/ConwaysLaw.html">Conway&#x27;s Law</a>, Martin Fowler.</span></li><li>An outbox table in the same transaction, and why receivers must cope with repeats.<span><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html">Transactional outbox pattern</a>, Amazon Web Services.</span></li><li>One name and one address for all copies of a service.<span><a href="https://kubernetes.io/docs/concepts/services-networking/service/">Service</a>, Kubernetes documentation.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://kafka.apache.org/intro/">Apache Kafka, introduction</a>; <a href="https://www.rabbitmq.com/docs/confirms">RabbitMQ, message acknowledgements</a>; <a href="https://uber.com/blog/kafka-async-queuing-with-consumer-proxy">Uber, Kafka at Uber (2021)</a>; <a href="https://netflixtechblog.com/how-and-why-netflix-built-a-real-time-distributed-graph-part-1-ingesting-and-processing-data-80113e124acc">Netflix tech blog (2025)</a>; <a href="https://docs.stripe.com/webhooks">Stripe, webhooks</a>; <a href="https://docs.stripe.com/api/idempotent_requests">Stripe, idempotent requests</a>; <a href="https://developers.google.com/identity/gsi/web/guides/overview">Google, Sign in with Google</a>; <a href="https://www.cms.gov/newsroom/fact-sheets/cms-interoperability-prior-authorization-final-rule-cms-0057-f">CMS, health plan API rule</a>. The shop, its orders and its replies are made up.</p></div></div><!--/sources-->
 </div></section>
 

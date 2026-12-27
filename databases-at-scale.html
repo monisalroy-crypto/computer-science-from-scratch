@@ -153,6 +153,18 @@ WHERE id = 5 AND version = 7;</pre>
 <div class="panel"><p style="margin-top:0;font-weight:700">Customers who must move</p><div class="srv" id="chD"></div></div>
 </div>
 <div class="note" style="margin-top:20px"><b>Leave sharding for last.</b> A question that needs all machines becomes slow, and a transaction across two machines becomes hard. First try better indexes, a cache, a larger machine and copies. Many big companies live happily with one well-kept main database for each system.</div>
+<h3 id="vnodes" style="margin-top:28px">Many small places on the ring</h3>
+<p>Each machine owns the stretch of the ring that ends at its place. A hash picks the places, so with one place each, chance decides who gets a long stretch. We tried it with four machines and the 10,000 customers from above:</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Places for each machine</th><th>Emptiest machine</th><th>Fullest machine</th></tr></thead><tbody>
+<tr><td data-label="Places for each machine">1</td><td data-label="Emptiest machine">33 customers</td><td data-label="Fullest machine">5,934 customers</td></tr>
+<tr><td data-label="Places for each machine">120</td><td data-label="Emptiest machine">2,305 customers</td><td data-label="Fullest machine">2,625 customers</td></tr>
+</tbody></table>
+<p>So the demo above gives each machine 120 places. They're called <b>virtual nodes</b>. Now everybody gets about the same. It helps in two more ways:</p>
+<ul>
+<li><b>When a machine dies</b>, its many short stretches go to different neighbors. With one place each, a single neighbor would get everything.</li>
+<li><b>A machine that's twice as strong</b> gets twice as many places, and so about twice as many customers.</li>
+</ul>
+<p>Amazon described this in 2007 for Dynamo, a store that its shopping cart used.</p>
 <h3 id="star" style="margin-top:28px">Too many fans</h3>
 <p>You've split your data neatly between ten machines. Then a singer with 100 million fans posts a photo. Everybody asks for the same row, on the same machine. It drowns, and the other nine are bored.</p>
 <p>This is a <b>hot key</b>. No clever split helps, because one key can't be divided by moving it. So people do this:</p>
@@ -203,7 +215,7 @@ WHERE id = 5 AND version = 7;</pre>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>The SQL standard&#x27;s own default is the strictest level, serializable.<span><a href="https://www.postgresql.org/docs/16/sql-set-transaction.html">SET TRANSACTION</a>, PostgreSQL documentation.</span></li><li>PostgreSQL starts with read committed.<span><a href="https://www.postgresql.org/docs/current/transaction-iso.html">Transaction Isolation</a>, PostgreSQL documentation.</span></li><li>43 seconds without a connection, and a day of repair.<span><a href="https://github.blog/news-insights/company-news/oct21-post-incident-analysis/">October 21 post-incident analysis</a>, GitHub, 2018.</span></li><li>What the strictest level promises, and that you must retry.<span><a href="https://www.postgresql.org/docs/current/transaction-iso.html">Transaction Isolation</a>, PostgreSQL documentation.</span></li><li>Three steps after a crash: analysis, redo, undo.<span><a href="https://en.wikipedia.org/wiki/Algorithms_for_Recovery_and_Isolation_Exploiting_Semantics">Algorithms for Recovery and Isolation Exploiting Semantics</a>, Wikipedia.</span></li></ul>
+<ul><li>The SQL standard&#x27;s own default is the strictest level, serializable.<span><a href="https://www.postgresql.org/docs/16/sql-set-transaction.html">SET TRANSACTION</a>, PostgreSQL documentation.</span></li><li>PostgreSQL starts with read committed.<span><a href="https://www.postgresql.org/docs/current/transaction-iso.html">Transaction Isolation</a>, PostgreSQL documentation.</span></li><li>43 seconds without a connection, and a day of repair.<span><a href="https://github.blog/news-insights/company-news/oct21-post-incident-analysis/">October 21 post-incident analysis</a>, GitHub, 2018.</span></li><li>What the strictest level promises, and that you must retry.<span><a href="https://www.postgresql.org/docs/current/transaction-iso.html">Transaction Isolation</a>, PostgreSQL documentation.</span></li><li>Three steps after a crash: analysis, redo, undo.<span><a href="https://en.wikipedia.org/wiki/Algorithms_for_Recovery_and_Isolation_Exploiting_Semantics">Algorithms for Recovery and Isolation Exploiting Semantics</a>, Wikipedia.</span></li><li>Virtual nodes, and their three advantages.<span><a href="https://www.cs.princeton.edu/courses/archive/fall15/cos518/papers/dynamo.pdf">Dynamo: Amazon&#x27;s Highly Available Key-value Store</a>, Giuseppe DeCandia and others, 2007.</span></li></ul>
 <div class="srckeep"><p class="src">Sources: <a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL, transaction isolation</a>, for the problems and levels. The customers are made up. The sharding numbers are worked out on your device.</p></div></div><!--/sources-->
 </div></section>
 

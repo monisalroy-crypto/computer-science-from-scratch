@@ -73,6 +73,14 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><svg id="caD" viewBox="0 0 340 230" role="img"></svg></div>
 </div>
 <p style="margin-top:16px">The hard part is the old copy. If you change a photo, the cache still has the previous one. You can delete it at each change, or let copies expire after a while. Ask: "how old may this be?" For a profile picture, an hour is fine. For a bank balance, no.</p>
+<h3 id="stampede" style="margin-top:28px">When a popular copy runs out</h3>
+<div class="two" style="margin:16px 0">
+<div><p>A new phone comes out, and the page about it is asked for 3,000 times a second. The cache answers nearly all of that. But each copy may be only 30 seconds old. Then it's thrown away. (The web servers in between are left out of the picture.)</p><div id="stS"></div></div>
+<div class="panel"><svg id="stD" viewBox="0 0 340 290" role="img"></svg></div>
+</div>
+<p>Two more tricks help. <b>Renew early:</b> make the new copy shortly before the old one runs out. <b>Don't let everything run out together:</b> if you fill the cache with a thousand pages at once, give each a slightly different time limit.</p>
+<p>In 2013, engineers at Facebook described how much the ticket does. For one week they watched the items that caused such rushes. At the worst moment, those items had sent 17,000 questions a second to the databases. With tickets, it was 1,300.</p>
+<p>A cache can also remember a "no". If a program keeps asking for a page that doesn't exist, there's never a copy, so each request reaches the database. Keep the answer "not found" for a short time too.</p>
 <h3 id="step" style="margin-top:28px">The same problem everywhere</h3>
 <p>As soon as there's a copy, it can be out of date. You'll meet that question at every level, and each has its own answer:</p>
 <table class="stack" style="margin-bottom:16px"><thead><tr><th>Where</th><th>What's copied</th><th>How it's kept right</th></tr></thead><tbody>
@@ -92,6 +100,10 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>In 2013, engineers at Twitter gave these numbers: about 300,000 timelines read each second, but only about 5,000 posts written. So they pushed. Each list was kept in fast memory.</p>
 <p>Then came the exception. A singer had 31 million followers. One post meant 31 million lists to change. So they mixed the two: posts from very popular people aren't pushed. They're added when you read.</p>
 <p>It's a pattern worth remembering. <b>Do the work on the side that happens less often</b>, and treat the few extreme cases on their own.</p>
+<div class="two" style="margin:16px 0">
+<div><p>Follow one post through both ways. Ana reads. Ben is a friend with 200 followers. The singer has 31 million.</p><div id="feS"></div></div>
+<div class="panel"><svg id="feD" viewBox="0 0 340 316" role="img"></svg></div>
+</div>
 </div></section>
 
 <section class="band" id="share"><div class="in">
@@ -105,6 +117,13 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <div class="panel"><p style="margin-top:0;font-weight:700">Requests waiting after one minute</p><div class="srv" id="lbD"></div></div>
 </div>
 <p style="margin-top:16px">This only works if any server can answer any request. So don't keep a visitor's cart in one server's memory. Keep it in the database or a shared cache. Servers like that are called <a class="term" href="#words" data-g="sless">stateless</a>, and you can add or remove them at any time.</p>
+<h3 id="sticky" style="margin-top:28px">Always the same server?</h3>
+<div class="two" style="margin:16px 0">
+<div><p>What goes wrong if a server does keep the visitor in its own memory? Follow Ana, who signs in to a shop.</p><div id="syS"></div></div>
+<div class="panel"><svg id="syD" viewBox="0 0 340 316" role="img"></svg></div>
+</div>
+<p>Sticky sessions are a quick fix for an old program that can't be changed easily. But they weaken the load balancer. It may choose freely only once for each visitor. After that, a full server keeps its visitors, and a new server stays nearly empty until new people come.</p>
+<p>There's a third way: the visitor carries the note. The server signs it, so that nobody can change it, and any server can check the signature. <a href="who-can-do-what.html#token">Look inside a token</a> shows how that works.</p>
 <h3 id="hot" style="margin-top:28px">When everybody wants the same thing</h3>
 <p>Sharing out the work helps only if the work can be shared. A video goes viral, and all the visitors want <b>one</b> row in <b>one</b> database. That's called a hot spot.</p>
 <ul>
@@ -204,6 +223,11 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><p style="margin-top:0"><b>A good order for any design:</b></p><ol style="margin-bottom:0"><li>Ask what it must do, and what it needn't do.</li><li>Estimate: readers, writers, storage.</li><li>Draw the simplest version that works.</li><li>Find the weakest part. Fix that one.</li><li>Say what you gave up.</li><li>Ask what happens when each box dies.</li></ol></div>
 </div>
+<h3 id="click" style="margin-top:28px">Follow one click</h3>
+<div class="two" style="margin:16px 0">
+<div><p>Now put the decisions together. Somebody makes the short link <b>k7Qx2mB</b>, and other people click on it.</p><div id="shS"></div></div>
+<div class="panel"><svg id="shD" viewBox="0 0 340 280" role="img"></svg></div>
+</div>
 <h3 id="short" style="margin-top:28px">Why seven characters are enough</h3>
 <p>A short link ends in a few letters and digits. How many do you need? There are 26 small letters, 26 capitals and 10 digits. That's 62 choices for each place.</p>
 <table class="stack" style="margin-bottom:16px"><thead><tr><th>Length</th><th>Possible links</th></tr></thead><tbody>
@@ -233,7 +257,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Snowflake: numbers made without a coordinator, 2010.<span><a href="https://blog.x.com/engineering/en_us/a/2010/announcing-snowflake">Announcing Snowflake</a>, Twitter Engineering, 2010.</span></li><li>300,000 timeline reads and 5,000 posts a second, 2013.<span><a href="https://highscalability.com/the-architecture-twitter-uses-to-deal-with-150m-active-users/">The Architecture Twitter Uses to Deal with 150M Active Users</a>, High Scalability, 2013.</span></li><li>One database question for many equal requests.<span><a href="https://discord.com/blog/how-discord-stores-trillions-of-messages">How Discord Stores Trillions of Messages</a>, Discord, 2023.</span></li><li>Counting roughly with at most 12 KB.<span><a href="https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/">HyperLogLog</a>, Redis documentation.</span></li><li>Turning away less important requests first.<span><a href="https://stripe.com/blog/rate-limiters">Scaling your API with rate limiters</a>, Stripe.</span></li><li>209 million requests in a day with 9 web servers.<span><a href="https://nickcraver.com/blog/2016/02/17/stack-overflow-the-architecture-2016-edition/">Stack Overflow: The Architecture, 2016 Edition</a>, Nick Craver, 2016.</span></li><li>3.5 billion requests, four times the earlier record.<span><a href="https://business.ticketmaster.com/press-release/taylor-swift-the-eras-tour-onsale-explained/">Taylor Swift: The Eras Tour Onsale Explained</a>, Ticketmaster, 2022.</span></li></ul>
+<ul><li>Snowflake: numbers made without a coordinator, 2010.<span><a href="https://blog.x.com/engineering/en_us/a/2010/announcing-snowflake">Announcing Snowflake</a>, Twitter Engineering, 2010.</span></li><li>300,000 timeline reads and 5,000 posts a second, 2013.<span><a href="https://highscalability.com/the-architecture-twitter-uses-to-deal-with-150m-active-users/">The Architecture Twitter Uses to Deal with 150M Active Users</a>, High Scalability, 2013.</span></li><li>One database question for many equal requests.<span><a href="https://discord.com/blog/how-discord-stores-trillions-of-messages">How Discord Stores Trillions of Messages</a>, Discord, 2023.</span></li><li>Counting roughly with at most 12 KB.<span><a href="https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/">HyperLogLog</a>, Redis documentation.</span></li><li>Turning away less important requests first.<span><a href="https://stripe.com/blog/rate-limiters">Scaling your API with rate limiters</a>, Stripe.</span></li><li>209 million requests in a day with 9 web servers.<span><a href="https://nickcraver.com/blog/2016/02/17/stack-overflow-the-architecture-2016-edition/">Stack Overflow: The Architecture, 2016 Edition</a>, Nick Craver, 2016.</span></li><li>3.5 billion requests, four times the earlier record.<span><a href="https://business.ticketmaster.com/press-release/taylor-swift-the-eras-tour-onsale-explained/">Taylor Swift: The Eras Tour Onsale Explained</a>, Ticketmaster, 2022.</span></li><li>A ticket for the first who misses: 17,000 questions a second became 1,300.<span><a href="https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/nishtala">Scaling Memcache at Facebook</a>, Rajesh Nishtala and others, 2013.</span></li><li>A sticky visitor is sent to another server if hers fails, and the load can become uneven.<span><a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html">Edit target group attributes</a>, Amazon Web Services documentation.</span></li></ul>
 <div class="srckeep"><p class="src">The sums on this page are real. The cache and the load balancer are small simulations with made-up visitors. The waiting times use the standard formula for a single queue in which both the arrivals and the time for each request vary at random.</p></div></div><!--/sources-->
 </div></section>
 
@@ -283,6 +307,53 @@ const ES=[100,1000,10000,100000,1000000,10000000],EY=[5,20,50,100,200];function 
 /* growing diagram: boxes appear step by step */
 const GT=["<b>Start.</b> One server does everything. It costs little and is easy to understand. For a new idea, that's right.","<b>The server is out of breath.</b> Put the database on its own machine. Now each can be sized for its job.","<b>One server isn't enough, and if it dies, the site is gone.</b> Add more, with a load balancer in front.","<b>The database is asked for the same popular things.</b> Put a cache in front of it.","<b>The database is a single point of failure.</b> Add a live copy, a {{repl}}. It can answer reads, and take over if the main one dies.","<b>Visitors far away wait for large photos.</b> Keep the pictures in file storage, with copies close to people: a CDN.","<b>Making small versions of each photo blocks the page.</b> Put that job in a queue. Workers do it a moment later."].map(t=>t.replace("{{repl}}","replica"));
 stepper("grS",GT.map(t=>({t})),(s,i)=>{const B=(x,y,w,t,n)=>`<rect x="${x-w/2}" y="${y-17}" width="${w}" height="34" rx="8" fill="${n==i&&i?"var(--hi)":"var(--card)"}" stroke="currentColor" stroke-width="2"/><text x="${x}" y="${y+5}" font-size="14" text-anchor="middle"${n==i&&i?' style="fill:#15161c"':""}>${t}</text>`,L=d=>`<path d="${d}" stroke="currentColor" stroke-width="2" fill="none"/>`;let o="";if(i<2){o+=L("M170 47V103")+(i?L("M170 137V198"):"")+B(170,120,150,i?"web server":"web + database",0)+(i?B(170,215,110,"database",1):"")}else{o+=L("M170 47V73M170 107L70 138M170 107V138M170 107L270 138");if(i<3)o+=L("M70 172L170 238M170 172V238M270 172L170 238");else o+=L("M70 172L170 188M170 172V188M270 172L170 188M170 222V238");o+=B(170,90,120,"load balancer",2)+[70,170,270].map(x=>B(x,155,84,"server",2)).join("")+(i>2?B(170,205,84,"cache",3):"")+B(170,255,100,"database",1);if(i>3)o+=L("M220 255H238")+B(284,255,92,"replica",4);if(i>4)o+=L("M130 30H92")+B(50,30,84,"CDN",5);if(i>5)o+=L("M70 172V188M70 222V238")+B(56,205,96,"queue",6)+B(56,255,96,"workers",6)}$("grD").innerHTML=o+B(170,30,80,"visitors",0);$("grD").setAttribute("aria-label",`Step ${i+1} of the system`)});
+
+/* step-through pictures. N: boxes {id:[x,y,width,name]}. Each step: t text, e arrows [from,to,label,kind], n notes under a box, bad/hot/off lists of boxes.
+   Dots travel along the arrows once, one arrow after the other. With reduced motion there are only the arrows. */
+function pic(k,N,steps,list){stepper(k+"S",steps,(s,i)=>{const svg=$(k+"D"),E=(s.e||[]),off=s.off||[],say=[];let o="",d=[];
+ const edge=(a,b)=>{const[x,y,w]=N[a],[u,v]=N[b],dx=u-x,dy=v-y,h=(s.n||{})[a]?26:17,m=Math.min(dx?(w/2+3)/Math.abs(dx):9,dy?(h+3)/Math.abs(dy):9);return[x+dx*m,y+dy*m]};
+ E.forEach(([a,b,l,q,lf],j)=>{let[x,y]=edge(a,b),[u,v]=edge(b,a);const L=Math.hypot(u-x,v-y),c=(u-x)/L,z=(v-y)/L,two=E.some(f=>f[0]==b&&f[1]==a),g=two?7:0;x-=z*g;u-=z*g;y+=c*g;v+=c*g;if(two&&Math.abs(c*z)>.2){x+=c*6;y+=z*6;u-=c*6;v-=z*6}
+  const col=q=="bad"?"var(--bad)":q=="many"?"var(--blue)":"currentColor",A=9;
+  o+=`<path d="M${x} ${y}L${u-c*A} ${v-z*A}" stroke="${col}" stroke-width="${q=="many"?6:2.5}" fill="none"${q=="wait"?' stroke-dasharray="5 5"':""}/><path d="M${u} ${v}L${u-c*A*1.4-z*7} ${v-z*A*1.4+c*7}L${u-c*A*1.4+z*7} ${v-z*A*1.4-c*7}Z" fill="${col}"/>`;
+  if(l){const t=two?(z*z>.5?.5:.5):.5,mx=x+(u-x)*t,my=y+(v-y)*t,ver=Math.abs(z)>.45,side=lf?-1:two?-Math.sign(z||1):1,r=ver&&side<0;d.push(`<text x="${mx+(ver?side*(Math.abs(c)>.3?16:9):0)}" y="${my+(ver?5:two&&c<0?-10:two?20:-9)}" font-size="13" text-anchor="${ver?(r?"end":"start"):"middle"}" paint-order="stroke" stroke="var(--card)" stroke-width="5" stroke-linejoin="round">${esc(l)}</text>`)}
+  say.push(`${N[a][3]} to ${N[b][3]}${l?": "+l:""}`);E[j].p=[x,y,u,v]});
+ for(const b in N){if((s.no||[]).includes(b))continue;const[x,y,w,t]=N[b],nt=(s.n||{})[b],hot=(s.hot||[]).includes(b),bad=(s.bad||[]).includes(b),h=nt?52:34;
+  o+=`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="8" fill="${hot?"var(--hi)":"var(--card)"}" stroke="${bad?"var(--bad)":"currentColor"}" stroke-width="${bad?4:2}"${off.includes(b)?' stroke-dasharray="5 4"':""}/><text x="${x}" y="${y+(nt?-4:5)}" font-size="14" text-anchor="middle"${hot?' style="fill:#15161c"':""}>${esc(t)}</text>${nt?`<text x="${x}" y="${y+15}" font-size="12" text-anchor="middle"${hot?' style="fill:#15161c"':bad?' style="fill:var(--bad)"':""}>${esc(nt)}</text>`:""}`;
+  if(nt||off.includes(b))say.push(`${t}: ${off.includes(b)?"out of order":""}${nt&&off.includes(b)?", ":""}${nt||""}`)}
+ svg.innerHTML=o+d.join("");svg.setAttribute("aria-label",`Picture for step ${i+1}. ${say.join(". ")}.`);
+ if(!RM&&svg.animate)E.forEach(([a,b,l,q],j)=>{const[x,y,u,v]=E[j].p;for(let r=0;r<(q=="many"?4:1);r++){const c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("r",6);c.setAttribute("fill",q=="bad"?"var(--bad)":"var(--blue)");c.setAttribute("stroke","var(--card)");c.setAttribute("stroke-width",2);c.setAttribute("opacity",0);svg.append(c);c.animate([{transform:`translate(${x}px,${y}px)`,opacity:1},{transform:`translate(${u}px,${v}px)`,opacity:1}],{duration:650,delay:150+j*600+r*130,easing:"ease-in-out"}).onfinish=()=>c.remove()}})})}
+
+pic("st",{v:[170,28,96,"visitors"],c:[170,140,96,"cache"],d:[170,258,110,"database"]},[
+{t:"<b>All is well.</b> The page is in the cache. The database has almost nothing to do.",e:[["v","c","3,000 a second","many"]],n:{c:"page: 29 s old"},hot:["c"]},
+{t:"<b>The copy runs out.</b> The very next request finds nothing in the cache.",e:[["v","c","3,000 a second","many"]],n:{c:"empty"},bad:["c"]},
+{t:"<b>Everybody goes to the database, with the same question.</b> If one answer takes half a second, about 1,500 requests are there before the first one is done.",e:[["v","c","3,000 a second","many"],["c","d","1,500 the same","bad"]],n:{c:"empty",d:"overloaded"},bad:["c","d"]},
+{t:"<b>It feeds itself.</b> The database gets slower, so the answer takes longer, so even more people ask. This is called a <b>cache stampede</b>.",e:[["v","c","3,000 a second","many"],["c","d","more and more","bad"]],n:{c:"still empty",d:"drowning"},bad:["c","d"]},
+{t:"<b>The fix: one ticket.</b> The first request that finds nothing gets a ticket and may ask the database. The others wait a moment, or get the old copy.",e:[["v","c","the others wait","wait"],["c","d","1 question"]],n:{c:"1 ticket given"},hot:["c"]},
+{t:"<b>Full again.</b> The answer comes back once, goes into the cache, and everyone gets it.",e:[["d","c","1 answer"],["c","v","to everyone","many"]],n:{c:"page: 0 s old"},hot:["c"]}]);
+
+pic("fe",{b:[62,30,84,"Ben"],s:[276,30,84,"singer"],p:[170,118,110,"all posts"],l:[78,212,124,"Ana's list"],o:[272,212,112,"other lists"],a:[170,288,84,"Ana"]},[
+{t:"<b>Pull, writing.</b> Ben posts a photo. It's stored once, and that's all.",e:[["b","p","1 post"]],hot:["p"],no:["s","l","o"]},
+{t:"<b>Pull, reading.</b> Ana opens the app. Now the system must collect the posts of all 200 people she follows, and sort them. She waits.",e:[["p","a","from 200 people","many"]],hot:["a"],no:["s","l","o"]},
+{t:"<b>Push, writing.</b> The post is stored. Then its number is put on the list of each of Ben's 200 followers. A queue does this in the background.",e:[["b","p","1 post"],["p","l",""],["p","o","199 more","many"]],hot:["l","o"],no:["s"]},
+{t:"<b>Push, reading.</b> Ana's list is ready before she opens the app. One look is enough.",e:[["l","a","ready","",1]],hot:["l"],no:["s","o"]},
+{t:"<b>The singer posts.</b> One post means 31 million lists to change. The queue is busy for a long time, and some fans see the post late.",e:[["s","p","1 post"],["p","l",""],["p","o","31 million","bad"]],bad:["o"]},
+{t:"<b>Mix the two.</b> The singer's post is stored only once. When Ana opens the app, she gets her ready list, and the singer's newest posts are added to it.",e:[["s","p","1 post"],["l","a","ready","",1],["p","a","the singer's newest"]],hot:["l","p"],no:["o"]}]);
+
+pic("sy",{a:[170,28,84,"Ana"],b:[170,112,124,"load balancer"],A:[76,200,104,"server A"],B:[264,200,104,"server B"],m:[170,280,130,"shared store"]},[
+{t:"<b>Ana signs in.</b> The load balancer happens to pick server A. It keeps a note in its own memory: \"Ana is signed in\".",e:[["a","b","sign in"],["b","A",""]],n:{A:"knows Ana"},hot:["A"],no:["m"]},
+{t:"<b>Her next click goes to server B.</b> The note is in A's memory, and B can't look in there. So B shows her the sign-in page.",e:[["a","b","my cart"],["b","B","","bad"]],n:{A:"knows Ana",B:"who are you?"},bad:["B"],no:["m"]},
+{t:"<b>A quick fix: sticky sessions.</b> The load balancer gives her browser a small cookie that stands for server A. From now on, it sends her there each time.",e:[["a","b","cookie: A"],["b","A",""]],n:{A:"knows Ana"},hot:["A"],no:["m"]},
+{t:"<b>Server A dies.</b> The balancer sends her to B. All that A kept only in its memory is lost. Ana must sign in again and fill a new cart.",e:[["a","b","cookie: A"],["b","B","","bad"]],n:{B:"who are you?"},bad:["B"],off:["A"],no:["m"]},
+{t:"<b>Better: move the note out.</b> Both servers keep their notes in one shared store. Now any server can serve her.",e:[["a","b","my cart"],["b","B",""],["B","m","Ana?"]],n:{m:"Ana: signed in"},hot:["m"]},
+{t:"<b>Now a server may die.</b> Hardly anybody notices. Only a click that A was just working on may need a second try. But look at the picture: the shared store has become the part that everything needs. So it gets a spare copy.",e:[["a","b","my cart"],["b","B",""],["B","m","Ana?"]],n:{m:"with a spare"},hot:["m"],off:["A"]}]);
+
+pic("sh",{v:[112,28,90,"browser"],s:[112,132,90,"server"],c:[286,132,90,"cache"],d:[280,250,104,"database"],q:[112,250,90,"queue"]},[
+{t:"<b>Make the link.</b> The server picks the code k7Qx2mB and saves one row: this code belongs to that long address.",e:[["v","s","long address"],["s","d","save"],["s","v","k7Qx2mB"]],hot:["d"],no:["c","q"]},
+{t:"<b>Somebody clicks.</b> The server looks in the cache first. The link is new, so it isn't there yet.",e:[["v","s","k7Qx2mB?"],["s","c","k7Qx2mB?"]],n:{c:"not here"},bad:["c"],no:["q"]},
+{t:"<b>So it asks the database.</b> Then it puts a copy of the answer into the cache, for the next visitor.",e:[["s","d","k7Qx2mB?"],["d","s","found"],["s","c","a copy"]],n:{c:"k7Qx2mB"},hot:["c"],no:["q"]},
+{t:"<b>The answer is \"go there\".</b> The server sends code 302 and the long address. The browser then opens that address by itself.",e:[["s","v","302"]],n:{c:"k7Qx2mB"},hot:["v"],no:["q"]},
+{t:"<b>Count later.</b> The server drops a note in a queue: \"one click\". Another program adds the notes up. If the counting breaks, links still work.",e:[["s","q","1 click"],["q","d","sums","wait"]],n:{c:"k7Qx2mB"},hot:["q"]},
+{t:"<b>The next 99 clicks.</b> The cache knows the answer. For finding the address, the database isn't needed at all.",e:[["v","s","k7Qx2mB?"],["s","c","99 times"],["c","s","found"],["s","v","302"],["s","q","clicks","wait"]],n:{c:"k7Qx2mB"},hot:["c"]}]);
 
 /* cache: 4,000 requests for 100 photos, popularity 1/rank, least recently used is thrown out */
 const cs=(()=>{let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647,w=Array.from({length:100},(_,i)=>1/(i+1)),t=w.reduce((a,b)=>a+b,0);return Array.from({length:4000},()=>{let x=r()*t,i=0;while(i<99&&(x-=w[i])>0)i++;return i})})();
