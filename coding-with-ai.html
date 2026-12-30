@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding with an AI assistant</title>
+<meta name="claude:search" content="Part of a beginner computer science course: how to write programs together with an AI assistant and stay in charge. You complete a request, catch a bug that the AI missed, decide which changes to accept, learn what never to share, and take a quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.panel svg{width:100%;height:auto;display:block;touch-action:manipulation}.panel svg text{font-family:var(--body);font-weight:700;fill:currentColor}
+.ctl{display:grid;gap:12px;margin-top:14px}.ctl label{display:block;font-weight:600}.ctl input[type=range]{width:100%}
+.opts2{display:grid;gap:8px;margin-top:14px}.opts2 button{text-align:left;width:100%}
+.tin{width:100%;font:18px var(--body);padding:10px 12px;min-height:48px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card);color:var(--ink)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px}.sw input{width:22px;height:22px;flex:none}
+canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--pale)}
+.doc{border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;margin:0 0 8px;background:var(--card)}.doc.hit{border:3px solid var(--blue)}.doc small{float:right;font-weight:600}
+.sent{font:14px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;background:#0b0c10;color:#e9ebf1;border-radius:10px;padding:14px;margin:14px 0 0}
+.tst{display:grid;grid-template-columns:1fr 74px;gap:6px 10px;align-items:center}.tst span:nth-child(even){text-align:center;font-weight:700;border-radius:6px;padding:4px 0;border:1.5px solid var(--line)}.tst .bad{background:var(--bad);color:var(--card)}
+</style>
+<link rel="stylesheet" href="assets/theme.css">
+<script src="assets/common.js"></script>
+</head>
+<body data-group="building">
+
+<header class="band"><div class="in hero">
+<div>
+<div class="tag" id="lessonTag">Computer science from scratch</div>
+<h1>Coding with an AI assistant</h1>
+<p>You write a wish in plain English, and a program appears. It runs. It even looks professional. <b>Is it right?</b></p>
+<p>This lesson is about the part that stays with you: saying clearly what you want, checking what you get, and knowing what never to hand over.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#what">A fast helper</a><a href="#ask">Say what you want</a><a href="#loop">Small steps</a><a href="#check">It runs. Is it right?</a><a href="#accept">Would you accept this?</a><a href="#packages">Packages that don't exist</a><a href="#share">What never to share</a><a href="#hands">When it has hands</a><a href="#stuck">Going in circles</a><a href="#learn">Learn, don't just copy</a><a href="#quiz-sec">Quiz</a></div></nav>
+<main id="main" tabindex="-1">
+
+<section class="band" id="words"><div class="in">
+<h2>Words you'll need</h2>
+<p>Each word is explained here first. Tap a word to see it. Later, any word with a dotted underline brings you back here.</p>
+<div class="terms" id="terms"></div>
+<div class="gcard" id="gcard" aria-live="polite"></div>
+</div></section>
+
+<section class="band pale" id="what"><div class="in">
+<span class="lv">Beginner: what it is and why</span>
+<h2>A fast helper who's new here</h2>
+<p>Imagine a new colleague. They've read more code than anybody, they type at lightning speed, and they never get tired. But today is their first day. They don't know your project, your customers, or why the odd line in the middle must stay. And they rarely say "I'm not sure".</p>
+<p>That's an <a class="term" href="#words" data-g="asst">AI coding assistant</a>. It comes in three forms:</p>
+<table class="stack"><thead><tr><th>Form</th><th>What it does</th><th>What you do</th></tr></thead><tbody>
+<tr><td data-label="Form"><b>Chat</b></td><td data-label="What it does">Answers questions, explains code, writes pieces</td><td data-label="What you do">Copy over what you need, and check it</td></tr>
+<tr><td data-label="Form"><b>Autocomplete</b></td><td data-label="What it does">Suggests the next lines while you type</td><td data-label="What you do">Accept or refuse each suggestion</td></tr>
+<tr><td data-label="Form"><b><a class="term" href="#words" data-g="agent">Coding agent</a></b></td><td data-label="What it does">Reads your files, changes them and runs commands</td><td data-label="What you do">Give the task, set limits, review the result</td></tr>
+</tbody></table>
+<p style="margin-top:16px">All three are built on a language model. It continues text in a likely way, as <a href="language-models.html">How chatbots work</a> explains. Likely code is often right code. Often isn't always.</p>
+</div></section>
+
+<section class="band" id="ask"><div class="in">
+<h2>Say what you want</h2>
+<div class="two">
+<div>
+<p>A library charges a fee for late books. You ask the assistant for the program. Everything you leave out, it has to <b>guess</b>. Add the missing parts, and watch the guesses disappear.</p>
+<label class="sw"><input type="checkbox" id="akA">The exact rule</label>
+<label class="sw"><input type="checkbox" id="akB">An example, with the right answer</label>
+<label class="sw"><input type="checkbox" id="akC">What must not change</label>
+<label class="sw"><input type="checkbox" id="akD">How to prove that it works</label>
+<p class="msg" id="akM" aria-live="polite" style="margin-top:14px"></p>
+</div>
+<div><pre class="sent" id="akX" style="margin-top:0" tabindex="0" aria-label="Your request"></pre></div>
+</div>
+<p style="margin-top:16px">Such a description is called a <a class="term" href="#words" data-g="spec">spec</a>. It doesn't have to be long. If you find it hard to write, that's useful news: you haven't decided yet what you want. You can also turn it around and say: "Ask me questions first, one at a time."</p>
+</div></section>
+
+<section class="band pale" id="loop"><div class="in">
+<h2>Small steps, and a way back</h2>
+<div class="two">
+<div>
+<p>One giant request gives you one giant change, and nobody can check that. Work in rounds instead:</p>
+<div id="loS"></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Why save before each round?</b></p><p>Because then a bad round costs you a minute, and not your evening. How to save and go back is in <a href="17-software-dev.html#git">Building software</a> and <a href="git-together.html">Working together with Git</a>.</p><p style="margin-bottom:0"><b>Good size for one round:</b> a change that you can read in full and explain to a friend.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="check"><div class="in">
+<span class="lv">Intermediate: how it works</span>
+<h2>It runs. Is it right?</h2>
+<div class="two">
+<div>
+<p><b>The rule:</b> the first 3 days are free. After that, each day costs $2. Nobody pays more than $20.</p>
+<p>An assistant wrote this program, with two tests, and reported: "Done! All tests pass." That's true. Press Run and see.</p>
+<p>Now think of a case that it <b>didn't</b> test. Add your test at the marked place, for example <code>[1, 0]</code>: one day late costs nothing. Then repair the program.</p>
+<p class="msg" id="ckM" aria-live="polite"></p>
+<div class="row"><button type="button" id="ckT">Add three tests for me</button><button type="button" id="ckA">Show me one repair</button></div>
+</div>
+<div id="ckE"></div>
+</div>
+<p style="margin-top:16px">Whoever writes the code <b>and</b> the tests makes the same mistake twice, whether it's a person or a machine. So bring your own cases. Good ones sit at the <b>edges</b>: zero, one, exactly at the limit, just above it, nothing at all, far too much.</p>
+</div></section>
+
+<section class="band pale" id="accept"><div class="in">
+<h2>Would you accept this?</h2>
+<div class="two">
+<div>
+<p>The assistant shows you its changes as a <a class="term" href="#words" data-g="diff">diff</a>: red lines go, green lines come. You're the one who says yes or no.</p>
+<p class="stepno" id="acN"></p>
+<p id="acQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="acO"></div>
+<p class="msg" id="acM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="acX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Five questions for every change</b></p><ol style="margin-bottom:0"><li>Does it do what I asked, and <b>only</b> that?</li><li>Do I understand it? If not, let it explain.</li><li>What did it <b>remove</b>?</li><li>Did somebody see it work, or did it only say so?</li><li>Does it touch passwords, money or other people's data? Then look twice.</li></ol></div>
+</div>
+<p style="margin-top:16px">Ask for <b>evidence, not promises</b>: the output of the tests, or a picture of the finished page. "It should work now" is a hope.</p>
+</div></section>
+
+<section class="band" id="packages"><div class="in">
+<h2>Packages that don't exist</h2>
+<p>Assistants like to use ready-made <a href="libraries.html">packages</a>. Sometimes they invent one. The name sounds perfectly sensible, but nobody has ever written it.</p>
+<p>In a study published in 2025, researchers had 16 language models write 576,000 pieces of code. At the commercial models, at least 5 in 100 package names were made up. At the open ones, it was almost 22 in 100. Models have changed since then, so today's numbers may be different.</p>
+<p>It gets dangerous when the same invented name comes up again and again. A criminal can register it, and fill it with harmful code. Then the install command <b>works</b>, and that's the problem. It's called <a class="term" href="#words" data-g="slop">slopsquatting</a>.</p>
+<p><b>Before you install:</b> look the name up in the official store, PyPI for Python or npm for JavaScript. Who's behind it? Since when? Does the project's own website point to it? An existing name alone proves nothing.</p>
+</div></section>
+
+<section class="band pale" id="share"><div class="in">
+<h2>What never to share</h2>
+<div class="two">
+<div>
+<p>Most assistants don't run on your computer. What you type, and often the files around it, travels to a company's servers. May it go there?</p>
+<p class="stepno" id="shN"></p>
+<p id="shQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="shO"></div>
+<p class="msg" id="shM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="shX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>Make it harmless first</b></p><ul style="margin-bottom:0"><li>Replace real people with invented ones. "Ada Example, born 1 January 1990" tests a form just as well.</li><li>Keep passwords and keys in a separate place that the assistant can't read. See <a href="secure-code.html#secret">Writing secure code</a>.</li><li>Look up the settings: is your text stored? Is it used for training?</li><li>At work or at school, ask which tools are allowed.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="hands"><div class="in">
+<span class="lv">Advanced: how it's built</span>
+<h2>When the helper has hands</h2>
+<p>A chat can only talk. An agent can delete a folder. So don't ask "do I trust it?", but <b>"what's the worst that can happen, and can I undo it?"</b></p>
+<table class="stack"><thead><tr><th>Step</th><th>Let it?</th><th>Why</th></tr></thead><tbody>
+<tr><td data-label="Step">Read the project, run the tests</td><td data-label="Let it?">Yes</td><td data-label="Why">Nothing gets lost</td></tr>
+<tr><td data-label="Step">Change files in the project</td><td data-label="Let it?">Yes, if everything is saved in Git</td><td data-label="Why">You can go back</td></tr>
+<tr><td data-label="Step">Install a package</td><td data-label="Let it?">Ask me first</td><td data-label="Why">Code from strangers comes in</td></tr>
+<tr><td data-label="Step">Delete data, publish, send, pay</td><td data-label="Let it?">Ask me every time</td><td data-label="Why">There's often no way back</td></tr>
+<tr><td data-label="Step">Work on the real customer database</td><td data-label="Let it?">No</td><td data-label="Why">Give it a copy with invented data</td></tr>
+</tbody></table>
+<p style="margin-top:16px">If an agent is to work without asking, put it in a closed room: a <a href="containers.html">container or a virtual machine</a> with nothing valuable inside.</p>
+<p>And remember that it reads a lot: web pages, error reports, other people's code. Instructions may be hidden there. See <a href="building-with-ai.html#inject">The hidden instruction</a>.</p>
+<h3 id="notes" style="margin-top:28px">A note on the door</h3>
+<p>Many tools read a file with standing instructions at the start, for example <code>AGENTS.md</code> or <code>CLAUDE.md</code>. It holds what a new colleague couldn't know:</p>
+<pre>Run the tests with: python -m pytest
+Dates are always written as 2026-12-30.
+Never change the folder "old_invoices".
+Ask before you add a package.</pre>
+<p>Keep it short, or parts of it will be overlooked. And it's only a request. Whatever must <b>never</b> happen needs a real lock: missing rights, not a friendly sentence.</p>
+</div></section>
+
+<section class="band pale" id="stuck"><div class="in">
+<h2>Going in circles</h2>
+<p>The assistant repairs a mistake. A new one appears. It repairs that, and the first one is back. Each time, it sounds just as confident. This can go on for hours.</p>
+<p><b>After two failed attempts, stop.</b> Then:</p>
+<ol>
+<li><b>Go back</b> to the last version that worked.</li>
+<li><b>Look for the cause yourself.</b> Read the error message, and cut the problem in half, as in <a href="debugging.html">Debugging and error messages</a>.</li>
+<li><b>Begin a new conversation.</b> A long one is full of wrong attempts, and the assistant keeps reading them.</li>
+<li><b>Say what you know now:</b> what should happen, what happens instead, the exact error, and what has already failed.</li>
+<li>Ask for <b>possible causes</b> first, and not for a repair.</li>
+</ol>
+</div></section>
+
+<section class="band" id="learn"><div class="in">
+<h2>Learn, don't just copy</h2>
+<div class="two">
+<div>
+<p>In an experiment from 2026, 52 programmers worked with a library that was new to them. Half of them had an AI assistant. Afterwards, everybody took a quiz without help:</p>
+<table class="stack"><thead><tr><th>Group</th><th>Average in the quiz</th></tr></thead><tbody>
+<tr><td data-label="Group">With the assistant</td><td data-label="Average">50%</td></tr>
+<tr><td data-label="Group">Without it</td><td data-label="Average">67%</td></tr>
+</tbody></table>
+<p style="margin-top:16px">They weren't clearly faster either. But the way they used it made a difference. Those who asked for explanations and thought along understood more than those who only had the work done.</p>
+<p class="muted">It's one small study, with one library and a quiz right afterwards. It was made by Anthropic, a company that sells an AI assistant itself.</p>
+</div>
+<div class="panel"><p style="margin-top:0"><b>So, while you're learning</b></p><ul style="margin-bottom:0"><li>Try it alone for ten minutes first. Then ask.</li><li>Ask for a <b>hint</b>, not the solution.</li><li>Let it explain line by line, and then explain it back in your own words.</li><li>Ask: "What would break if I removed this line?" Then remove it and see.</li><li>Once a week, write something small with no help at all.</li></ul></div>
+</div>
+<p style="margin-top:16px"><b>And who's responsible?</b> Whoever puts the code into the program. "The AI wrote it" helps nobody whose data is gone. That's why the most important skill isn't typing. It's being able to tell whether something is right.</p>
+</div></section>
+
+
+<section class="band pale" id="quiz-sec"><div class="in">
+<h2>Quick quiz</h2>
+<p>Score: <span id="score"></span> <span class="muted" id="scoreMsg"></span></p>
+<div id="quiz"></div>
+<button id="qReset">Try the quiz again</button>
+<!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
+<p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
+<ul><li>Made-up package names: at least 5.2% at commercial and 21.7% at open models, in 576,000 pieces of code.<span><a href="https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen">We Have a Package for You!</a>, USENIX Security 2025. This can change. Next check due: December 2027.</span></li><li>52 programmers, 50% against 67% in the quiz.<span><a href="https://www.anthropic.com/research/AI-assistance-coding-skills">How AI assistance impacts the formation of coding skills</a>, Anthropic, January 2026. This can change. Next check due: December 2027.</span></li><li>Clear specs, letting the agent run the checks, privacy, going in circles, and a closed room for agents that don't ask.<span><a href="https://missing.csail.mit.edu/2026/agentic-coding/">Agentic Coding</a>, The Missing Semester, MIT.</span></li></ul>
+<div class="srckeep"><p class="src">The library, its rule and all the changes shown here are made up. No AI model runs on this page. The limits in "When the helper has hands" and "after two failed attempts" are rules of thumb, not measured facts.</p></div></div><!--/sources-->
+</div></section>
+
+</main>
+<footer class="band" id="siteFooter"></footer>
+
+<script>
+window.PAGE={file:"coding-with-ai.html",
+gl:[
+["asst", "AI coding assistant", "A program with a language model that writes, changes or explains code.", "A very well-read colleague on the first day.", "A chat, suggestions while you type"],
+["agent", "Coding agent", "An assistant that reads files, changes them and runs commands until the task is done.", "A helper who has the key to the workshop.", "\"Find out why the test fails, and repair it\""],
+["spec", "Spec", "A short, exact description of what a program should do. Short for specification.", "An order at the carpenter's: size, wood, by when.", "First 3 days free, then $2 a day"],
+["diff", "Diff", "A list of the lines that were removed and added.", "A contract with the changes marked in color.", "- fee = 0   + fee = 2"],
+["edge", "Edge case", "An unusual input at the border of what's allowed.", "The guest who arrives one minute before closing.", "0 days, 3 days, an empty name"],
+["slop", "Slopsquatting", "Registering a package name that AI models tend to invent, and filling it with harmful code.", "Opening a fake shop at an address that a guidebook got wrong.", "A sensible name that nobody had ever used"]
+],
+quiz:[
+["What happens to the things that you leave out of your request?", ["The assistant refuses to work", "The assistant guesses them", "They're looked up in your head", "Nothing at all"], 1, "And it usually doesn't tell you that it guessed."],
+["The assistant wrote the code and the tests, and all of them pass. What do you know?", ["The program is right", "The code fits its own tests, but both can share the same mistake", "The program is fast", "You can delete the tests"], 1, "Bring your own cases, especially at the edges."],
+["Which is a good edge case for \"the first 3 days are free\"?", ["Exactly 3 days, and 4 days", "50 days", "Any Tuesday", "The color of the book"], 0, "Mistakes like to sit right at the border."],
+["A test fails. The assistant deletes the test. What do you say?", ["Great, all green", "No. The test may have found a real mistake", "Delete the other tests too", "Ask for a nicer color"], 1, "Switching off the smoke alarm doesn't put out the fire."],
+["The assistant suggests a package that you've never heard of. What first?", ["Install it, the name sounds good", "Look it up in the official store, and see who's behind it", "Install it twice", "Ask the same assistant whether it's sure"], 1, "Names can be invented, and criminals can register them."],
+["What may you paste into a public AI chat?", ["A customer list", "Your database password", "An error message without private data", "A patient's file"], 2, "Look through it first. Error messages sometimes contain names or keys."],
+["An agent should never delete the folder with the invoices. What's safest?", ["Write \"please don't\" in the notes file", "Give it no right to delete there, and keep a backup", "Hope", "Hide the folder on the desktop"], 1, "A sentence is a request. Missing rights are a lock."],
+["Two repairs have failed. What now?", ["Ask a third, fourth and fifth time", "Go back to the last working version, and look for the cause", "Buy a faster computer", "Delete the project"], 1, "A new conversation with what you now know often helps."],
+["In the study with 52 programmers, who understood more afterwards?", ["The group with the assistant, by far", "The group without it, on average", "Nobody took a quiz", "Both groups scored 100%"], 1, "67% against 50%. But asking for explanations helped."],
+["Who's responsible for code that an AI wrote?", ["The AI", "Nobody", "Whoever puts it into the program", "The computer shop"], 2, "So accept only what you understand and have checked."]
+]};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/py.js"></script>
+<script>
+{
+const {$,RM,esc,stepper}=SITE;
+const btns=(id,names,fn)=>{$(id).innerHTML=names.map((n,i)=>`<button type="button" data-i="${i}">${esc(n)}</button>`).join("");$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)})};
+const on=(id,i)=>[...$(id).children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+/* one question at a time: p = id prefix, list = [question, options, right, why] */
+function cases(p,list,word,end){let i=0,ok=0,first=true;const show=()=>{const c=list[i];first=true;$(p+"N").textContent=`${word} ${i+1} of ${list.length}`;$(p+"Q").textContent=c[0];$(p+"M").textContent="";$(p+"X").hidden=true;$(p+"O").innerHTML=c[1].map((o,k)=>`<button type="button" data-k="${k}">${esc(o)}</button>`).join("")};
+ $(p+"O").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const c=list[i],r=+b.dataset.k==c[2];if(r){if(first)ok++;[...$(p+"O").children].forEach(x=>{x.disabled=true;x.classList.toggle("on",x==b)});const last=i==list.length-1;$(p+"M").innerHTML=`<span class="ok">Yes.</span> ${c[3]}`+(last?` <b>${ok} of ${list.length} right first time.</b> ${end}`:"");$(p+"X").textContent=last?"Start again":"Next one";$(p+"X").hidden=false}else{first=false;b.disabled=true;$(p+"M").innerHTML='<span class="no">Not quite.</span> '+((c[4]||{})[b.dataset.k]||"Try another.")}});
+ $(p+"X").addEventListener("click",e=>{i++;if(i==list.length){i=0;ok=0}show();if(e.isTrusted)$(p+"O").firstElementChild.focus()});show()}
+const AK=[["akA","\n\nThe rule: the first 3 days are free.\nAfter that, $2 for each day.\nNever more than $20.","<b>how much</b> a day costs, and whether there's a limit"],["akB","\n\nExamples: 5 days late costs $4.\n1 day late costs $0.","what you mean by \"late\", because there's no example to check against"],["akC","\n\nChange only the file fees.py.\nDon't add any packages.","which files it may change, and whether it may add packages"],["akD","\n\nWrite tests for 0, 3, 4 and 50 days.\nRun them, and show me the output.","when it's <b>finished</b>. It will probably just say \"done\""]];
+function ask(){let t="Write a function that works out\nthe fee for a late library book.",g=[];for(const [id,add,miss] of AK){if($(id).checked)t+=add;else g.push(miss)}$("akX").textContent=t;$("akM").innerHTML=g.length?`<b>It still has to guess:</b><ul>${g.map(x=>`<li>${x}</li>`).join("")}</ul>`:'<span class="ok">Now it hardly has to guess.</span> And you can check the result against your own rule.'}
+AK.forEach(a=>$(a[0]).addEventListener("change",ask));
+stepper("loS",["<b>Save.</b> Everything works, and it's stored in Git. This is your way back.", "<b>Let it look first.</b> \"Read these two files. Tell me how the fee is worked out today. Don't change anything yet.\"", "<b>Ask for a plan.</b> It names the steps and the files. A wrong idea is cheap to correct now, and expensive later.", "<b>One change.</b> It writes the code for the first step only.", "<b>It checks itself.</b> It runs the tests, reads the errors and improves the code. That works far better than guessing.", "<b>You check.</b> You read the change, and try it yourself, with a case that the assistant didn't choose.", "<b>Good? Save again,</b> and take the next step. <b>Not good?</b> Go back to the first step, with a clearer request."].map(t=>({t})),()=>{});
+const CK="def late_fee(days):\n    fee = (days - 3) * 2\n    if fee > 20:\n        fee = 20\n    return fee\n\ntests = [\n    [5, 4],\n    [50, 20],\n    # Add your own tests here: [days, right fee]\n]\npassed = 0\nfor days, wanted in tests:\n    got = late_fee(days)\n    if got == wanted:\n        passed = passed + 1\n    else:\n        print(f\"{days} days: got {got}, wanted {wanted}\")\nprint(f\"{passed} of {len(tests)} tests passed\")",CM="    # Add your own tests here: [days, right fee]\n",CT="    [0, 0],\n    [1, 0],\n    [3, 0],\n";
+const ce=PY.mount($("ckE"),{rows:20,code:CK,onRun:r=>{const m=/(\d+) of (\d+) tests/.exec(r.out||""),neg=/got -/.test(r.out||"");$("ckM").innerHTML=r.err?"The program stopped with an error. Read its last line.":!m?"":neg?'<span class="no">There it is: a fee below zero.</span> The library would <b>pay</b> people for a book that is one day late. Now repair the function.':m[1]!=m[2]?`${m[1]} of ${m[2]}. Is the program wrong, or your test? Work it out by hand with the rule.`:m[2]<3?"Both tests pass, just as it said. But they only try 5 and 50 days. What about 1 day?":`<span class="ok">All ${m[2]} pass,</span> and this time some of the cases are yours.`}});
+$("ckT").addEventListener("click",()=>{ce.load(CK.replace(CM,CT));ce.run()});
+$("ckA").addEventListener("click",()=>{ce.load(CK.replace(CM,CT).replace("    if fee > 20:","    if fee < 0:\n        fee = 0\n    if fee > 20:"));ce.run()});
+cases("ac",[["Your task was to correct a spelling mistake in one heading. The change touches 41 files.", ["Accept: more is better", "Send it back: only the heading"], 1, "Nobody can check 41 files for one letter. Extra changes bring extra mistakes."], ["A test failed. The change removes the test. The report says \"all tests pass\".", ["Accept: everything's green", "Refuse, and ask why the test failed"], 1, "Watch for removed lines. This is an easy way to turn everything green."], ["The code contains this line: password = \"tulip-47\".", ["Refuse: it belongs in a safe store", "Accept: it's only for testing"], 0, "Code gets shared, and every old version is kept. If a real one was already saved there, replace it."], ["The change is 12 lines. You understand each of them. It shows the test results, and your own three cases pass as well.", ["Accept, and save", "Refuse, because an AI wrote it"], 0, "That's what good looks like. Where it came from doesn't matter now."], ["It works, but there's a part that you don't understand. It's about who may see which customer.", ["Accept: it works, after all", "Let it explain, and ask somebody who knows"], 1, "This is exactly where a hidden mistake costs the most."]],"Change","You stay the one who decides.");
+cases("sh",[["An error message from your own hobby project, without names or keys", ["Yes", "No"], 0, "This is what it's good at. Skim through the text first, because names sometimes hide in it."], ["The database password, so that it can \"quickly take a look\"", ["Yes", "No"], 1, "Never. Whoever has read it can use it. If it happened, make the password invalid and create a new one."], ["A table with 200 real patients, to test a program", ["Yes", "No"], 1, "Use invented patients. Health data is strictly protected in many countries."], ["Your employer's secret program", ["Only if the company allows this tool", "Yes, everybody does it"], 0, "It isn't yours to give away. Many companies have an approved tool for this."], ["A list of 20 invented customers for a test", ["Yes", "No"], 0, "Nobody can be harmed. You can even let the assistant invent them."]],"Item","When in doubt, invent the data.");
+SITE.boot(()=>ask());
+}
+</script>
+<script src="assets/home.js"></script>
+</body>
+</html>

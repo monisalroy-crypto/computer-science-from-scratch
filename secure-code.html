@@ -30,7 +30,7 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 <p>Most break-ins don't need a genius. They need a program that <b>believed something it shouldn't have believed</b>: a name, a number, a file, a promise.</p>
 <p>The good news is that a handful of habits prevent most of these holes. You don't have to be a security expert to learn them. For what attackers do with a hole, see the lesson Attacks and weak spots.</p>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#mix">One idea, many holes</a><a href="#door">Check at the door</a><a href="#hunt">Find the weak line</a><a href="#path">The file next door</a><a href="#fail">When the check breaks</a><a href="#secret">Where do keys belong?</a><a href="#bleed">Reading too far</a><a href="#nets">Five nets</a><a href="#list">Seven habits</a><a href="#quiz-sec">Quiz</a></div></nav>
+<nav class="jump" aria-label="Sections"><div class="scroll"><a href="#words">Words</a><a href="#mix">One idea, many holes</a><a href="#door">Check at the door</a><a href="#hunt">Find the weak line</a><a href="#path">The file next door</a><a href="#upload">A stranger's file</a><a href="#forged">The click you didn't make</a><a href="#fail">When the check breaks</a><a href="#secret">Where do keys belong?</a><a href="#bleed">Reading too far</a><a href="#nets">Five nets</a><a href="#list">Seven habits</a><a href="#quiz-sec">Quiz</a></div></nav>
 <main id="main" tabindex="-1">
 
 <section class="band" id="words"><div class="in">
@@ -102,6 +102,34 @@ canvas{width:100%;height:auto;display:block;border-radius:10px;background:var(--
 </div>
 <div class="panel"><pre class="scr" id="paX"></pre></div>
 </div>
+</div></section>
+
+<section class="band pale" id="upload"><div class="in">
+<h2>A stranger hands you a file</h2>
+<div class="two">
+<div>
+<p>A club's website lets members upload a photo. A photo is harmless. But the website doesn't get "a photo". It gets <b>a file that somebody calls a photo</b>.</p>
+<p class="stepno" id="upN"></p>
+<p id="upQ" style="font-weight:700;font-size:19px"></p>
+<div class="opts2" id="upO"></div>
+<p class="msg" id="upM" aria-live="polite" style="margin-top:14px"></p>
+<div class="row"><button type="button" class="primary" id="upX" hidden>Next one</button></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>The rules at the counter</b></p><ul style="margin-bottom:0"><li><b>Few kinds:</b> accept only the types you need, and look inside the file. Its name and its label can lie.</li><li><b>A size limit:</b> also for what comes out when a packed file is opened.</li><li><b>A new name:</b> the server makes one up. The visitor's name is never used as an address.</li><li><b>A separate place:</b> store it where nothing is ever run as a program.</li><li><b>Ask "may they?":</b> when it's uploaded, and again each time somebody opens it.</li></ul></div>
+</div>
+<p style="margin-top:16px">No single rule is enough. For files that other people will open, such as documents, add a virus scanner. If a storage service does this work for you, the rules are the same, but you have to switch them on.</p>
+</div></section>
+
+<section class="band" id="forged"><div class="in">
+<h2>The click you didn't make</h2>
+<div class="two">
+<div>
+<p>You're signed in to your club's website. In another tab, you open a page with funny cat pictures. What can that page do to your club account?</p>
+<div id="foS"></div>
+</div>
+<div class="panel"><p style="margin-top:0"><b>What helps</b></p><ul style="margin-bottom:0"><li>Use the protection that your web framework brings along. Find out whether it's switched on.</li><li>Put a secret, unguessable value into each form. The cat page can't know it.</li><li>Looking (GET) must never change anything. Deleting and paying need a different kind of request.</li><li>Tell the browser to keep the login cookie at home when a request comes from another site (<code>SameSite</code>). That's an extra layer, not the only one.</li><li>For big steps, ask for the password again.</li></ul></div>
+</div>
+<p style="margin-top:16px">This is a <a class="term" href="#words" data-g="csrf">forged request</a>, or CSRF. One warning: if an attacker can run a script <b>inside</b> your own site (XSS), these protections fall too. So close that hole first.</p>
 </div></section>
 
 <section class="band pale" id="fail"><div class="in">
@@ -193,6 +221,19 @@ it gets:   2,105,032,704 bytes</pre>
 <div class="panel"><p style="margin-top:0"><b>The nets</b></p><ul style="margin-bottom:0"><li><a class="term" href="#words" data-g="sast">Code scanner</a>: reads the code without running it</li><li><b>Parts checker:</b> knows which libraries have known holes</li><li><b>Secret finder:</b> looks for keys and passwords</li><li><a class="term" href="#words" data-g="fuzz">Fuzzer</a>: throws endless nonsense at the program until it falls over</li><li><b>A second person:</b> understands what the code is <b>meant</b> to do</li></ul></div>
 </div>
 <p style="margin-top:16px"><b>And code written by an AI?</b> It needs the same nets. It has learned from good and bad examples alike, and it sounds just as confident either way. Whoever puts it into the program is responsible for it.</p>
+<h3 id="parts" style="margin-top:28px">Check your parts yourself</h3>
+<p>The parts checker isn't only for large companies. For your own project, it's one line in the terminal. It compares your packages with a public list of known holes.</p>
+<table class="stack" style="margin-bottom:16px"><thead><tr><th>Language</th><th>Type this in the project's folder</th></tr></thead><tbody>
+<tr><td data-label="Language">JavaScript</td><td data-label="Type this"><code>npm audit</code></td></tr>
+<tr><td data-label="Language">Python</td><td data-label="Type this"><code>python -m pip install pip-audit</code>, then <code>pip-audit -r requirements.txt</code></td></tr>
+</tbody></table>
+<ol>
+<li><b>Read before you repair.</b> Is the package part of the finished program, or only a tool for building it? Does your program use the part with the hole?</li>
+<li><b>Update to the repaired version,</b> and run your tests again. Be careful with <code>npm audit fix --force</code>: it may install versions that don't fit your program.</li>
+<li><b>No repair yet?</b> Look for another package, or do without that function. Write down what you decided.</li>
+<li><b>Let it run by itself</b> at every change, and once a week. New holes are found in old packages.</li>
+</ol>
+<p>An empty list doesn't mean "safe". It means that nobody has reported anything yet.</p>
 <h3 id="engineering" style="margin-top:28px">Security as a building plan</h3>
 <p>A bridge engineer doesn't ask "will something happen?" but "what will happen when it does?". <b>Security engineering</b> does the same for systems. They should keep doing their job in spite of three things:</p>
 <table class="stack" style="margin-bottom:16px"><thead><tr><th>What</th><th>Example</th><th>Plan for it</th></tr></thead><tbody>
@@ -224,7 +265,7 @@ it gets:   2,105,032,704 bytes</pre>
 <button id="qReset">Try the quiz again</button>
 <!--sources--><div class="srcbox"><h3 id="sources">Sources and last check</h3>
 <p>Facts last checked: <b>December 2026</b>. These facts were checked against the pages listed. Common textbook points were not looked up one by one.</p>
-<ul><li>Access control is 1st, supply chain 3rd, injection 5th in OWASP&#x27;s 2025 list.<span><a href="https://top10.owasp.org/2025/0x00_2025-Introduction/">Introduction - OWASP Top 10:2025</a>, OWASP. This can change. Next check due: December 2028.</span></li><li>Heartbleed let strangers read secrets from OpenSSL&#x27;s memory.<span><a href="https://www.cisa.gov/news-events/alerts/2014/04/08/openssl-heartbleed-vulnerability">OpenSSL &#x27;Heartbleed&#x27; Vulnerability</a>, CISA.</span></li><li>Put text into a page with textContent.<span><a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html">Cross Site Scripting Prevention Cheat Sheet</a>, OWASP.</span></li></ul>
+<ul><li>Access control is 1st, supply chain 3rd, injection 5th in OWASP&#x27;s 2025 list.<span><a href="https://top10.owasp.org/2025/0x00_2025-Introduction/">Introduction - OWASP Top 10:2025</a>, OWASP. This can change. Next check due: December 2028.</span></li><li>Heartbleed let strangers read secrets from OpenSSL&#x27;s memory.<span><a href="https://www.cisa.gov/news-events/alerts/2014/04/08/openssl-heartbleed-vulnerability">OpenSSL &#x27;Heartbleed&#x27; Vulnerability</a>, CISA.</span></li><li>Put text into a page with textContent.<span><a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html">Cross Site Scripting Prevention Cheat Sheet</a>, OWASP.</span></li><li>Rules for uploaded files: few types, a size limit, a new name, a separate place.<span><a href="https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html">File Upload Cheat Sheet</a>, OWASP.</span></li><li>Forged requests: framework protection or tokens first, SameSite as an extra layer, and XSS defeats them.<span><a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html">Cross-Site Request Forgery Prevention Cheat Sheet</a>, OWASP.</span></li><li>What npm audit does, and why --force is risky.<span><a href="https://docs.npmjs.com/cli/v11/commands/npm-audit">npm audit</a>, npm Docs.</span></li><li>pip-audit checks Python packages for known holes.<span><a href="https://pypi.org/project/pip-audit">pip-audit</a>, PyPI.</span></li></ul>
 <div class="srckeep"><p class="src">The programs here are short examples, not complete ones. The best-known list of web mistakes is the <a href="https://top10.owasp.org/2025/0x00_2025-Introduction/">OWASP Top 10</a>. In its 2025 edition, "broken access control" is first, "software supply chain failures" third, "injection" fifth, and "mishandling of exceptional conditions" tenth.</p></div></div><!--/sources-->
 </div></section>
 
@@ -237,6 +278,7 @@ gl:[
 ["inj","Injection","Text from a stranger is carried out as a command.","A name on a form that says \"and give me the register\".","SQL injection, XSS"],
 ["allow","Allowlist","A list of what's permitted. Everything else is refused.","A guest list.","Only letters and digits"],
 ["trav","Path traversal","Climbing out of a folder with ../ to reach other files.","Asking for \"the room next to room 5\".","../../passwords.txt"],
+["csrf","Forged request","Another website makes your browser send a request that you didn't want. Also called CSRF.","Somebody slips a signed order form into your pile of mail.","A cat page that changes your email address"],
 ["closed","Fail closed","If the check breaks, the answer is no.","A safe that stays locked when the power fails.","Service down: no payout"],
 ["secret","Secret","A password or key that a program uses.","The key to the stock room.","An API key"],
 ["memsafe","Memory safety","The language prevents reading or writing past the end of something.","A ruler that ends where the paper ends.","Rust, Go, Java, Python"],
@@ -277,6 +319,9 @@ $("huC").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
 $("huX").addEventListener("click",e=>{hi++;if(hi==HU.length){hi=0;hok=0}hunt();if(e.isTrusted)$("huC").querySelector("button").focus()});
 
 const PA=["roses.jpg","../prices.txt","../../etc/passwords","summer/../roses.jpg"];let pa=0;const norm=p=>{const o=[];p.split("/").forEach(x=>{if(x=="..")o.pop();else if(x&&x!=".")o.push(x)});return"/"+o.join("/")};function path(){on("paB",pa);const s=$("paS").checked,full="/shop/pictures/"+PA[pa],r=norm(full),in_=r.startsWith("/shop/pictures/");$("paX").innerHTML=`asked for:\n  ${PA[pa]}\nput together:\n  ${full}\nreal address:\n  <mark>${r}</mark>\n\n${s&&!in_?"REFUSED":"SENT: "+r}`;$("paM").innerHTML=in_?"It's inside the folder, so it may be shown."+(pa==3?" The two dots alone aren't the crime. That's why you should check where the path <b>ends up</b>, not whether it contains dots.":""):s?'<span class="ok">Refused.</span> It would end outside the folder.':'<span class="no">A stranger is reading a file that was never meant for the web.</span> This is called path traversal.'}btns("paB",PA,i=>{pa=i;path()});$("paS").addEventListener("change",path);
+
+const UP=[["The file is called party.jpg. Inside is a program. Which rule notices it?", ["Look inside the file", "A size limit", "A new name", "A nicer button"], 0, "The first bytes of a real JPEG look a certain way. The name proves nothing."], ["A small packed file grows to 4,000 GB when it's opened. Which rule stops it?", ["A new name", "A limit on what comes out", "Ask \"may they?\"", "A separate place"], 1, "This is called a zip bomb. Count while unpacking, and stop early."], ["The file is called ../../start.html, and would replace the club's home page. Which rule stops it?", ["A size limit", "A virus scanner", "The server makes up a new name", "A longer password"], 2, "With a name such as 7f3a91.jpg, there's nothing left to climb with."], ["A program slipped through all the checks. Which rule keeps it from running?", ["A separate place where nothing is run", "A new name", "A size limit", "A friendly message"], 0, "There, it's only a file that lies around. That's why you use several layers."], ["Anyone who guesses the address can open a member's medical note. Which rule is missing?", ["Look inside the file", "A size limit", "A virus scanner", "Ask \"may they?\" at every opening"], 3, "A file needs the same question as every other record."]];cases("up",UP,"File","A file from a stranger needs more than one check.");
+stepper("foS",["You signed in to the club this morning. Your browser keeps a <b>cookie</b> that says so, and shows it at every visit to the club. You don't have to do anything.", "The cat page contains a hidden form. It's addressed to the <b>club</b>, and says: \"New email address: thief@example.com\".", "A small script sends the form. Your browser may do what it always does: it adds the club's cookie.", "The club sees a valid cookie, and changes your address. It can't tell that <b>you</b> never clicked anything.", "The thief asks the club for a new password. It's sent to the new address. The account is gone, and your password was never stolen."].map(t=>({t})),()=>{});
 
 const FL=[["Friendly","try:\n    ok = check(payout)\nexcept ServiceDown:\n    <mark>ok = True</mark>\n\nif ok:\n    pay_out(payout)",'<span class="no">Everything is paid out,</span> checked or not. An attacker now needs only one thing: to make the checking service fall over. That isn\'t hard.'],["Careful","ok = False\ntry:\n    ok = check(payout)\nexcept ServiceDown:\n    <mark>alarm('check is down')</mark>\n\nif ok:\n    pay_out(payout)",'<span class="ok">Nothing is paid out,</span> and somebody gets a message. It\'s annoying for a few customers, but it can be put right tomorrow. Lost money often can\'t.']];function fail(i){on("faB",i);$("faX").innerHTML=FL[i][1];$("faM").innerHTML=FL[i][2]}btns("faB",FL.map(f=>f[0]),fail);
 
