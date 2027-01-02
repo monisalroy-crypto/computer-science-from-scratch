@@ -152,7 +152,8 @@ for turn in range(4):
 <h2>A logarithm counts the halvings</h2>
 <div class="two">
 <div>
-<p>The word sounds frightening, but the question is simple: <b>how many times can I halve this before I reach 1?</b> That count is the <a class="term" href="#words" data-g="log">logarithm</a>, written <code>log₂</code> or "log base 2".</p>
+<p>The word sounds frightening, but the question is simple: <b>how many times can I halve this before I reach 1?</b> For 8, it's three times: 4, 2, 1. That count is the <a class="term" href="#words" data-g="log">logarithm</a>, written <code>log₂</code> or "log base 2".</p>
+<p>Most numbers don't land exactly on 1. Halve 10 three times and you have 1.25, so three halvings are too few and four are too many. The logarithm is then a number in between: log₂ of 10 is about 3.32. So a search among 10 sorted things needs at most 4 looks: three halvings, and one look at the last thing left.</p>
 <p>Make the number a thousand times bigger, and the count only goes up by about 10. That's why a good search still feels instant when the data gets huge.</p>
 <label for="lgN"><b>How many items?</b> <span id="lgV"></span></label><input type="range" id="lgN" min="1" max="12" value="6">
 </div>
@@ -209,7 +210,7 @@ gl:[
 ["modulo","Modulo (%)","What's left over after dividing. It wraps numbers round, like a clock.","10 o'clock plus 5 hours is 3 o'clock.","15 % 12 = 3, 7 % 2 = 1"],
 ["function","Function","A rule that turns what you put in into one answer.","A vending machine: the same button gives the same snack.","double(4) gives 8"],
 ["power","Power","A number multiplied by itself several times.","Folding paper: 2, 4, 8, 16 layers.","2 to the power 10 = 1,024"],
-["log","Logarithm","How many times you can divide a number down until you reach 1.","How many folds were made in the paper?","log₂ of 1,024 is 10"],
+["log","Logarithm","How many times you halve a number until you reach 1. It can be a number with a fraction. (Other bases divide by another number, such as 10.)","How many folds were made in the paper?","log₂ of 1,024 is 10"],
 ["set","Set","A group of different things, with no order and no repeats.","The guests at a party. Nobody is on the list twice.","{\"tea\", \"cake\"}"],
 ["factorial","Factorial (!)","A number multiplied by every whole number below it. It counts the ways to put things in order.","The ways to seat people in a row.","4! = 4 × 3 × 2 × 1 = 24"],
 ["prime","Prime number","A number above 1 that only divides evenly by 1 and itself.","A chocolate bar you can't break into equal rows, except one long row.","2, 3, 5, 7, 11, 13, 17"],
@@ -222,7 +223,7 @@ quiz:[
 ["8 bits can store 256 values. How many can 9 bits store?",["257","264","512","2,304"],2,"Each extra bit doubles it."],
 ["You have 1,000 names in order and halve the list each time. About how many looks do you need?",["10","100","500","1,000"],0,"1,000 is close to 1,024, which is 2 doubled ten times over."],
 ["Who likes tea but not cake? Which part of the picture is that?",["The overlap","Everything in both circles","Outside both circles","The tea circle without the overlap"],3,"You take the tea group and remove anyone who's also in the cake group."],
-["What does a logarithm (base 2) tell you?",["How many times you can halve a number until you reach 1","Half of a number","The number written backwards","The biggest number a computer can hold"],0,"It counts the halvings."],
+["What does a logarithm (base 2) tell you?",["How many times you can halve a number until you reach 1","Half of a number","The number written backwards","The biggest number a computer can hold"],0,"It counts the halvings. If you don't land exactly on 1, the logarithm is a number with a fraction: log₂ of 10 is about 3.32."],
 ["Which grows fastest as n gets bigger?",["n","2 × n","2 to the power n","n factorial"],3,"Doubling multiplies by 2 each step. Factorial multiplies by a bigger number every step."],
 ["Why is a sum that's easy forwards and hard backwards useful?",["It makes screens brighter","Others can see the answer without being able to work out your secret","It uses less paper","It sorts lists"],1,"Secure connections depend on sums like this."],
 ["When is halving a list NOT a good way to search it?",["When it's in order","When it's long","When it isn't in order","When it has names in it"],2,"If it's out of order, looking at the middle tells you nothing about which half to throw away."]
